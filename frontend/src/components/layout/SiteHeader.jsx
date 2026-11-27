@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Search, ChevronDown } from "lucide-react";
+import "./CommercialNav.css";
 import { PRIMARY_NAV } from "@/content/primaryNavigation.mjs";
 import { Logo } from "./Logo";
 import { LocationSearch } from "@/components/search/LocationSearch";
@@ -19,7 +20,7 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden items-center lg:flex">
           {PRIMARY_NAV.map(group => <div key={group.label} className="relative" onKeyDown={e=>{if(e.key==='Escape'){setActiveMenu('');e.currentTarget.querySelector('button')?.focus();}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setActiveMenu(v=>v===group.label?'':v);}}>
             <button type="button" className="flex min-h-11 items-center gap-1 px-3 py-2 text-[15px] font-semibold text-ink hover:text-electric-deep" aria-expanded={activeMenu===group.label} aria-controls={`header-menu-${group.label.toLowerCase()}`} onClick={()=>setActiveMenu(v=>v===group.label?'':group.label)}>{group.label} <ChevronDown size={16} aria-hidden="true"/></button>
-            {activeMenu===group.label&&<div id={`header-menu-${group.label.toLowerCase()}`} className="absolute left-0 top-full z-50 grid max-h-[calc(100dvh-80px)] overflow-y-auto w-64 rounded-xl border border-line bg-white p-2 shadow-lg">{group.links.map(n=><NavLink key={n.to} to={n.to} onClick={()=>setActiveMenu('')} className="block rounded-md px-3 py-2.5 text-[15px] font-semibold text-ink hover:bg-mist focus-visible:outline focus-visible:outline-2" data-testid={`nav-${n.to.slice(1).replaceAll('/','-')}`}>{n.label}</NavLink>)}</div>}
+            {activeMenu===group.label&&<div id={`header-menu-${group.label.toLowerCase()}`} className={`absolute left-0 top-full z-50 grid max-h-[calc(100dvh-80px)] overflow-y-auto w-64 rounded-xl border border-line bg-white p-2 shadow-lg ${group.label==='Internet'?'fin-nav-internet':''}`}>{group.links.map(n=><NavLink key={n.to} to={n.to} onClick={()=>setActiveMenu('')} className="block rounded-md px-3 py-2.5 text-[15px] font-semibold text-ink hover:bg-mist focus-visible:outline focus-visible:outline-2" data-testid={`nav-${n.to.slice(1).replaceAll('/','-')}`}>{n.label}</NavLink>)}</div>}
           </div>)}
         </nav>
         <div className="flex items-center gap-2">

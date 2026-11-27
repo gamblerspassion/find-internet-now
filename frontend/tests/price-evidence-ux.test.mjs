@@ -15,7 +15,7 @@ test('all historical provider price examples preserve a dated snapshot status, q
 test('the shopping UI shows dated terms, market restrictions and all tiers on demand, without fabricated current offers',()=>{
  const root=path.resolve(import.meta.dirname,'..');
  const ui=fs.readFileSync(path.join(root,'src/components/providers/PartnerPriceExamples.jsx'),'utf8');
- for(const token of ['p.checkedOn','p.terms','p.marketScope','prices.length > limit','Plan pricing history','p.checkedOn']) assert.ok(ui.includes(token),token);
+ for(const token of ['p.checkedOn','p.terms','p.marketScope','prices.length > limit','Previous advertised prices','p.checkedOn']) assert.ok(ui.includes(token),token);
  const copy=fs.readFileSync(path.join(root,'src/content/editorial.js'),'utf8');
  assert.match(copy,/dated plan example may appear for research/);
  assert.match(copy,/U\.S\. Census Geocoder/);

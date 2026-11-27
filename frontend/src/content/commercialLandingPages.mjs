@@ -1,7 +1,7 @@
 export const COMMERCIAL_LANDINGS = {
   "best-internet": {
     "title": "Best internet providers",
-    "description": "Compare providers by the needs of your household.",
+    "description": "Compare featured home internet providers by price, speed and connection type. Explore local network research and check options at your address.",
     "mode": "best",
     "tips": [
       "Compare the total monthly bill, download and upload speeds, and installation options.",
@@ -11,7 +11,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "cheap-internet": {
     "title": "Cheap internet plans",
-    "description": "Find lower-priced published plan examples.",
+    "description": "Compare published internet plans at $50 or less, estimate yearly costs and check lower-priced options at your address.",
     "mode": "cheap",
     "tips": [
       "Compare the regular bill after promotional discounts expire.",
@@ -21,7 +21,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "internet-deals": {
     "title": "Internet deals",
-    "description": "Explore published offers and their conditions.",
+    "description": "Compare published internet prices and provider-sourced mobile discounts. Review eligibility, offer terms and local availability.",
     "mode": "deals",
     "tips": [
       "Check whether a discount requires automatic payments or another service.",
@@ -31,7 +31,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "fastest-internet": {
     "title": "Fastest internet plans",
-    "description": "Compare advertised download speed tiers.",
+    "description": "Compare the highest advertised internet speed tiers, multi-gig options and original ZIP-level wired speed research.",
     "mode": "fast",
     "tips": [
       "Compare upload speeds as well as downloads.",
@@ -41,7 +41,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "gigabit-internet": {
     "title": "Gigabit internet plans",
-    "description": "Explore plans with advertised speeds of at least 1,000 Mbps.",
+    "description": "Compare 1 Gig and multi-gig internet plans, prices and reported local gigabit network options.",
     "mode": "gig",
     "tips": [
       "Gigabit plans can support many simultaneous high-bandwidth activities.",
@@ -51,7 +51,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "rural-internet": {
     "title": "Rural internet options",
-    "description": "Compare fixed wireless and satellite options alongside local wired networks.",
+    "description": "Explore rural internet options including fiber, fixed wireless and satellite, with original local network research.",
     "mode": "rural",
     "tips": [
       "Check local fiber and cable first; rural coverage varies substantially.",
@@ -61,7 +61,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "internet-for-gaming": {
     "title": "Internet for gaming",
-    "description": "Find a connection suited to online gaming.",
+    "description": "Compare wired internet for gaming, learn what affects latency and check providers and plans at your address.",
     "mode": "gaming",
     "tips": [
       "Latency and stability matter more than headline download speed for most games.",
@@ -71,7 +71,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "internet-for-remote-work": {
     "title": "Internet for working from home",
-    "description": "Compare connections for video calls and file transfers.",
+    "description": "Compare wired home internet plans for video calls and file transfers, with original upload-speed coverage research.",
     "mode": "work",
     "tips": [
       "Consider upload capacity for calls and cloud backups.",
@@ -81,7 +81,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "fiber-internet": {
     "title": "Fiber internet providers",
-    "description": "Compare published fiber plans and check which fiber networks reach your home.",
+    "description": "Compare fiber internet plans and prices, explore original fiber coverage research and check your address.",
     "mode": "fiber",
     "tips": [
       "Compare upload and download speeds, especially for video calls and large files.",
@@ -91,7 +91,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "5g-home-internet": {
     "title": "5G home internet providers",
-    "description": "Compare wireless home internet options and check service at your address.",
+    "description": "Compare wireless home internet plans and prices. Check 5G eligibility and explore reported fixed wireless coverage.",
     "mode": "wireless",
     "tips": [
       "Check signal and available network capacity at your address.",
@@ -101,7 +101,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "no-contract-internet": {
     "title": "No-contract internet",
-    "description": "Find internet options without a long-term commitment and compare cancellation terms.",
+    "description": "Compare provider-published no-annual-contract and month-to-month internet terms, prices and local options.",
     "mode": "contract",
     "tips": [
       "Ask whether a plan has a minimum service term or early termination fee.",
@@ -111,7 +111,7 @@ export const COMMERCIAL_LANDINGS = {
   },
   "internet-mobile-bundles": {
     "title": "Internet and mobile bundles",
-    "description": "Compare the total cost of home internet and mobile service.",
+    "description": "Compare sourced home internet and mobile discounts, eligibility and combined yearly costs. Check options at your address.",
     "mode": "bundle",
     "tips": [
       "Compare the combined monthly bill with buying both services separately.",
