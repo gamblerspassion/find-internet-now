@@ -13,8 +13,8 @@ export function ProviderMark({ profile, name, size = "md" }) {
   const failures = failed.key === key ? failed.urls : [];
   const src = images.find(url => !failures.includes(url));
   if (src) return <img src={src} alt={`${label} logo`}
-    className={`${dim} shrink-0 rounded-md border border-line bg-white object-contain p-1`}
-    loading="lazy" decoding="async" referrerPolicy="no-referrer"
+    className={`${dim} shrink-0 rounded-md border border-line bg-white object-contain p-0.5`}
+    loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin"
     onError={() => setFailed(previous => ({ key, urls: [...new Set([...(previous.key === key ? previous.urls : []), src])] }))}
     data-testid="provider-brand-logo" />;
   return (

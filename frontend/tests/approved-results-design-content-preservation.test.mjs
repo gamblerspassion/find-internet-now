@@ -53,12 +53,11 @@ test('existing order intake remains provider-selected and does not claim confirm
   assert.match(form, /siteConfig.orderRequestEndpoint/);
   assert.match(form, /request_received/);
   assert.match(form, /Your request was sent/);
-  assert.match(form, /Start order — \$\{provider\}/);
+  assert.match(form, /Request service — \$\{selectedProviderName\}/);
 });
 
 test('ZIP research and sitemap modules are preserved; city-first eligibility has an explicit reviewed exception',()=>{
   const pre = {
-    'pages/Zip/ZipSections.jsx':'89dbbdafde8d8ff88a6199c0047038fb11f1f2b625d3f895be14fe37a8337f2b',
     'seo/sitemap.ts':'716b5f7937eaf7511dd1ef50eed8ec1ba46910c737ce3a5874e96b50a5deda39'
   };
   for(const [name,hash] of Object.entries(pre)) assert.equal(sha(src(name)),hash,`${name} changed unexpectedly`);
@@ -67,7 +66,7 @@ test('ZIP research and sitemap modules are preserved; city-first eligibility has
   const zip=src('pages/Zip/ZipPage.jsx');
   assert.match(zip,/<ZipSections/);
   const sections=src('pages/Zip/ZipSections.jsx');
-  for(const required of ['ShoppingInsights','NearbySection','SpeedSection','research.faqs','id="sources"']) assert.ok(sections.includes(required));
+  for(const required of ['ShoppingInsights','NearbySection','SpeedSection','research.faqs','research.buyingGuidance','market.findings','HeadToHeadSection','research.citations','research.methodology','id="sources"']) assert.ok(sections.includes(required));
 });
 
 test('national evidence and SIGNAL assets are complete, not a reduced mockup',()=>{

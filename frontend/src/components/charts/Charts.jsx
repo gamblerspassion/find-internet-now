@@ -21,10 +21,10 @@ export function HBarChart({ rows, max, testId = "hbar-chart" }) {
     <ul className="space-y-3" data-testid={testId}>
       {rows.map((r, i) => (
         <li key={r.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
-          <span className={`truncate text-sm ${r.emphasis ? "font-bold text-ink" : "font-medium text-slate"}`}>{r.label}</span>
+          <span className={`break-words text-base ${r.emphasis ? "font-bold text-ink" : "font-medium text-slate"}`}>{r.label}</span>
           <span className="fin-mono-num text-sm text-ink">{fmtVal(r.value, r.unit)}</span>
           <span className="col-span-2 h-3 overflow-hidden rounded-sm bg-line/70" aria-hidden="true">
-            <span className="block h-full rounded-sm" style={{ width: `${Math.max(2, ((typeof r.value === "number" ? r.value : 0) / top) * 100)}%`, background: r.emphasis ? "var(--fin-flare)" : colorFor(r, i) }} />
+            <span className="block h-full rounded-sm" style={{ width: `${Math.max(0, Math.min(100, ((typeof r.value === "number" ? r.value : 0) / Math.max(top,1)) * 100))}%`, background: r.emphasis ? "var(--fin-flare)" : colorFor(r, i) }} />
           </span>
         </li>
       ))}
@@ -40,13 +40,13 @@ export function SpeedLadder({ rows, testId = "speed-ladder" }) {
     <div data-testid={testId}>
       <div className="relative ml-[38%] h-5 border-b border-ink sm:ml-[30%]" aria-hidden="true">
         {ticks.map((t) => (
-          <span key={t} className="absolute -translate-x-1/2 font-mono text-[10px] font-bold text-dim" style={{ left: `${pos(t)}%` }}>{fmtMbps(t)}</span>
+          <span key={t} className="absolute -translate-x-1/2 font-mono text-xs font-bold text-dim" style={{ left: `${pos(t)}%` }}>{fmtMbps(t)}</span>
         ))}
       </div>
       <ul className="mt-2 space-y-2.5">
         {rows.map((r, i) => (
           <li key={r.key} className="grid grid-cols-[38%_1fr] items-center gap-3 sm:grid-cols-[30%_1fr]">
-            <span className="truncate text-sm font-semibold text-ink">{r.label}</span>
+            <span className="break-words text-base font-semibold text-ink">{r.label}</span>
             <span className="relative h-7 rounded-sm bg-mist">
               {ticks.map((t) => <span key={t} className="absolute inset-y-0 w-px bg-line" style={{ left: `${pos(t)}%` }} aria-hidden="true" />)}
               {typeof r.value === "number" ? (
@@ -76,7 +76,7 @@ export function DeltaChart({ rows, testId = "delta-chart" }) {
         return (
           <li key={r.key} className="grid grid-cols-[minmax(0,1fr)_90px_80px] items-center gap-3 py-2.5">
             <span className="min-w-0">
-              <span className={`block truncate text-sm ${r === self ? "font-bold text-ink" : "font-medium text-slate"}`}>{r.label}</span>
+              <span className={`block break-words text-base ${r === self ? "font-bold text-ink" : "font-medium text-slate"}`}>{r.label}</span>
               <span className="mt-1 block h-1.5 rounded-full bg-line"><span className="block h-full rounded-full" style={{ width: `${((typeof r.value === "number" ? r.value : 0) / top) * 100}%`, background: r === self ? "var(--fin-flare)" : "var(--fin-electric)" }} /></span>
             </span>
             <span className="fin-mono-num text-right text-sm text-ink">{fmtVal(r.value, r.unit)}</span>

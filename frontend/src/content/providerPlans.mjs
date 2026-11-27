@@ -115,14 +115,18 @@ export function getProviderPlanExamples(brandId, state = "", technology = "") {
 export function mergeRequestPlans(localPlans = [], retailPlans = []) {
   const result = [];
   const seenIds = new Set();
-  const seenTiers = new Set();
   for (const plan of [...localPlans, ...retailPlans]) {
     if (!plan || plan.isDemo || !plan.planId || !plan.name) continue;
     const tierName = String(plan.shortName || plan.name).split(' · ').pop();
     const speed = Number(plan.downloadMbps) || 0;
+    const family = plan.programId || "";
     const tierKey = `${slug(tierName)}|${speed}`;
-    if (seenIds.has(plan.planId) || seenTiers.has(tierKey)) continue;
-    seenIds.add(plan.planId); seenTiers.add(tierKey);
+    if (seenIds.has(plan.planId) || result.some(previous => {
+      const previousName = String(previous.shortName || previous.name).split(" · ").pop();
+      return `${slug(previousName)}|${Number(previous.downloadMbps)||0}` === tierKey &&
+        (!family || !previous.programId || family===previous.programId);
+    })) continue;
+    seenIds.add(plan.planId);
     result.push(plan);
   }
   return result;
@@ -136,6 +140,14 @@ export function providerPageRequestOffer(brandId, brandName, plans = getProvider
     technology:plans.length && plans.every(p=>p.technology==='dsl') ? 'dsl' : null,
     sellable:false, source:'internet4all_retail_plan_selection', orderHref:null,
   } : null;
+}
+
+/** Preserve the regional shopping scope, even when a ZIP feed returns another service family.
+ * A scoped offer is always an inquiry, never a live checkout. */
+export function regionalRequestOffer(brandId,brandName,plans=[],{programIds=[],technologies=[],zips=[]}={}) {
+  const ids=[...new Set(programIds.filter(Boolean))];
+  const base=providerPageRequestOffer(brandId,brandName,plans)||{providerId:brandId,providerName:brandName,plans:[],sellable:false,orderHref:null};
+  return {...base,programId:ids.length===1?ids[0]:base.programId||null,technology:technologies.length===1?technologies[0]:base.technology||null,requestScope:{zips:[...new Set(zips.filter(z=>/^\d{5}$/.test(z)))],programIds:ids,technologies:[...new Set(technologies.filter(Boolean))]}};
 }
 
 export function providerPriceHeadline(plans) {

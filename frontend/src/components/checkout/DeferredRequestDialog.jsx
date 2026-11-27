@@ -29,7 +29,7 @@ export function OnlineRequestDialog(props) {
   if (!open) return null;
   return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent className="max-w-xl border-2 border-ink bg-white">
-      <DialogTitle>{props.provider ? `Start order — ${props.provider}` : 'Start your internet order'}</DialogTitle>
+      <DialogTitle>{props.provider ? `Request service — ${props.provider}` : 'Request internet service'}</DialogTitle>
       <DialogDescription role="status">{error ? 'The order form could not load. Please try again.' : 'Loading your order form…'}</DialogDescription>
       {error && <button type="button" className="fin-btn fin-btn-primary" onClick={() => setAttempt(n => n+1)}>Try again</button>}
     </DialogContent>

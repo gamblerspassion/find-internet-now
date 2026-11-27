@@ -14,7 +14,7 @@ test("national hero uses optimized static artwork while preserving the real loca
   assert.match(hero, /home-static-map-disclosure/);
   assert.match(hero, /Illustrative network visualization/);
   assert.match(hero, /LocationSearch/);
-  assert.match(hero, /Find Providers/);
+  assert.match(hero, /See My Options/);
   assert.match(hero, /loading="eager"/);
   assert.doesNotMatch(hero, /^import[^\n]*(?:MapCanvas|HomeMapChrome|MapAttribution)|<MapCanvas|<HomeMapChrome|mapRef=|useState\(|onClick=|onWheel=/m);
   assert.ok(fs.statSync(path.join(root, "public/images/national-network-hero.webp")).size > 10_000);

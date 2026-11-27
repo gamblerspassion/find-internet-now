@@ -10,13 +10,14 @@ import { MapHeroLocationSearch } from "@/components/search/MapHeroLocationSearch
 import { ProviderMark, TechTag } from '@/components/providers/ProviderMark';
 import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
 import { StaticShoppingMap } from '@/components/map/static/StaticShoppingMap';
-import { getProgramForBrand } from '@/data/commercial/partnerCatalog.mjs';
 import { Seo, ld } from '@/seo/Seo';
 import { isProviderStateIndexEligible } from '@/seo/indexEligibility';
 import { stateName } from '@/config/states';
-import { getProviderPlanExamples, providerPageRequestOffer, providerPriceHeadline } from '@/content/providerPlans.mjs';
+import { getProviderPlanExamples, regionalRequestOffer } from '@/content/providerPlans.mjs';
 import { OnlineRequestDialog } from '@/components/checkout/DeferredRequestDialog';
-import { LocalOfferCards, LocalShoppingFaq, localShoppingFaqData } from '@/components/providers/LocalOfferCards';
+import { RegionalProviderMetrics, RegionalProviderPlans } from "@/components/providers/RegionalProviderShopping";
+import { scopedPublishedPlans } from "@/content/providerCommercePresentation.mjs";
+import { LocalShoppingFaq, localShoppingFaqData } from '@/components/providers/LocalOfferCards';
 import { providerStateEvidenceMeta, providerStateEvidenceIntro } from '@/content/nationalPageFamilyContent.mjs';
 import { providerStateCityLink } from '@/content/providerStateCityLink.mjs';
 
@@ -35,12 +36,10 @@ export default function ProviderStatePage() {
   const crumbs=[{label:'Home',href:'/'},{label:'Providers',href:'/providers'},{label:provider,href:`/providers/${providerId}`},{label:area,href:path}];
   const isIndexCandidate=record.seo_publication_approved===true && isProviderStateIndexEligible(record,profile);
   const reliableZipVariations=(record.within_city_variations||[]).filter(v=>v.sample_status==='supported');
-  const program=getProgramForBrand(record.brand_id,record.technologies);
   const planExamples=getProviderPlanExamples(record.brand_id,record.state);
-  const priceHeadline=providerPriceHeadline(planExamples);
-  const offer=providerPageRequestOffer(record.brand_id,provider,planExamples);
+  const displayPlans=scopedPublishedPlans(planExamples,{brandId:record.brand_id,technologies:record.technologies});
+  const offer=regionalRequestOffer(record.brand_id,provider,displayPlans,{technologies:record.technologies});
   const choose=(_,planId='')=>setRequest({open:true,planId});
-  const localBrand=[{id:record.brand_id,name:provider,href:`/providers/${providerId}`,subtitle:`Reported in ${record.reported_zip_count} ZIP areas`}];
   const faqs=localShoppingFaqData(area,provider);
   return <>
     <Seo title={`${provider} Internet in ${area} — Cities & Availability`}
@@ -55,17 +54,17 @@ export default function ProviderStatePage() {
       <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
         <div className="fin-map-hero-shopping min-w-0">
+          <RegionalProviderMetrics plans={displayPlans} zipCount={record.reported_zip_count} technologies={record.technologies} priceTestId="provider-state-starting-price"/>
+          <div className="mt-4" data-testid="provider-state-address-search"><button type="button" className="fin-btn-primary" onClick={()=>choose(null,'')}>Request {provider} Service</button></div>
           {isIndexCandidate && reliableZipVariations[0] && <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="provider-state-evidence-above-fold">
             <strong>Measured local difference:</strong> In {reliableZipVariations[0].city}, reported {reliableZipVariations[0].technology.replaceAll('_',' ')} coverage differs between ZIP {reliableZipVariations[0].higher_zip} ({reliableZipVariations[0].higher_pct}%) and ZIP {reliableZipVariations[0].lower_zip} ({reliableZipVariations[0].lower_pct}%).
             <p className="mt-1 text-xs text-slate">FCC {reliableZipVariations[0].source_period} ZIP-area observations, not household availability.</p>
           </div>}
-          <div className="mt-3 flex flex-wrap gap-2">{record.technologies.map(t=><TechTag tech={t} key={t}/>)}</div>
-          {priceHeadline && <p className="mt-3 text-sm font-semibold text-ink" data-testid="provider-state-starting-price">Plan examples from <strong className="font-display text-xl text-electric-deep">${priceHeadline.from.toFixed(2)}/mo</strong></p>}
-          <div className="mt-4" data-testid="provider-state-address-search"><a href="#provider-state-location-search" className="fin-btn-primary">Check {provider} at your address</a></div>
           <Link className="fin-link mt-4 inline-flex items-center gap-1 text-sm" to={`/internet/${state}`}>Explore all reported internet networks in {area} <ArrowRight className="h-4 w-4"/></Link>
       </div>
       <div id="local-coverage-map" className="fin-map-hero-map relative min-h-0" data-testid="provider-state-map-region"><StaticShoppingMap state={record.state} displayName={area} testId="provider-state-signal-map" /></div>
     </section>
+    <RegionalProviderPlans profile={profile} place={area} plans={displayPlans} onChoose={choose} id="state-plan-options"/>
     {isIndexCandidate && record.multi_city_source_evidence?.length>=2 && <Section id="regional-reported-zip-evidence"
       eyebrow="Statewide comparison from local reports" title={`How ${provider} network reports vary across ${area}`}
       lede="These are two ZIP-area examples from separate city areas with documented FCC locations. They are not household availability or statewide coverage percentages.">
@@ -91,7 +90,6 @@ export default function ProviderStatePage() {
         </div>)}
       </div>
     </Section>}
-    <LocalOfferCards place={area} brands={localBrand} state={record.state} onChoose={choose} id="state-plan-options"/>
     <Section id="cities" eyebrow="City-level network evidence" title={`Where ${provider} is reported in ${area}`}
       lede="Explore local city reports and internet options across the state.">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="provider-state-city-links">
@@ -124,7 +122,7 @@ export default function ProviderStatePage() {
 
     <LocalShoppingFaq place={area} provider={provider} providersCount={1} zipCount={record.reported_zip_count} onRequest={()=>choose(null,'')}/>
     <Section id="next" eyebrow="Next step" title={`Find current ${provider} service in ${area}`}>
-      <div className="rounded-lg border-2 border-ink bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><p className="max-w-xl text-slate">Choose a ZIP and check your address to see which internet options can actually be ordered. Our network research is only a starting point.</p><button type="button" onClick={() => choose(null,'')} className="fin-btn-primary mt-4 inline-flex shrink-0 items-center gap-2 sm:mt-0" data-testid="provider-state-bottom-check">Check {provider} at my address <ArrowRight className="h-4 w-4"/></button></div>
+      <div className="rounded-lg border-2 border-ink bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><p className="max-w-xl text-slate">Choose a ZIP and check your address to see which internet options can actually be ordered. Our network research is only a starting point.</p><button type="button" onClick={() => choose(null,'')} className="fin-btn-primary mt-4 inline-flex shrink-0 items-center gap-2 sm:mt-0" data-testid="provider-state-bottom-check">Request {provider} Service <ArrowRight className="h-4 w-4"/></button></div>
     </Section>
     <OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(r=>({...r,open}))}
       provider={provider} providerId={record.brand_id} state={record.state}

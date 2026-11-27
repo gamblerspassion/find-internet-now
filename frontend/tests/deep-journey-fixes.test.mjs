@@ -10,17 +10,19 @@ import { makeLead } from '../../netlify/functions/internet4all-sheet.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const source=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 
-test('375px mobile Compare has a visible inline, two-choice tray with direct actions',()=>{
+test('Comparison appears below the hero at mobile and desktop with both choices and direct actions',()=>{
  const list=source('src/components/providers/ProviderList.jsx');
+ const control=source('src/components/providers/LocalShoppingControls.jsx');
  const tray=source('src/components/providers/MobileCompareTray.jsx');
- assert.match(list,/selection.compare.enabled && <MobileCompareTray/);
- assert.match(list,/onCheck=\{id => \{ selectProvider\(id, true\); onCheck\?\.\(id\); \}\}/);
- assert.match(tray,/grid grid-cols-2 gap-2/);
- assert.match(tray,/xl:hidden/);
- assert.match(tray,/mobile-comparison-action-\$\{option\.providerId\}/);
- assert.match(tray,/ProviderAction option=\{option\}/);
+ assert.match(list,/href="#local-provider-compare"/);
+ assert.match(control,/show&&first&&second&&a!==b/);
+ assert.match(control,/options.map\(o=>/);
+ assert.match(tray,/grid grid-cols-2 gap-3/);
+ assert.doesNotMatch(tray,/xl:hidden/);
+ assert.match(tray,/mobile-comparison-action-\$\{o.providerId\}/);
+ assert.match(tray,/ProviderAction option=\{o\}/);
  assert.match(tray,/onClick=\{onClose\}/);
- assert.match(list,/onClose=\{\(\) => setCompare\(\{ enabled:false, a:null, b:null \}\)\}/);
+ assert.match(control,/onClose=\{\(\)=>setShow\(false\)\}/);
 });
 
 test('one-match and multi-match address choices prefill only the selected ZIP, no URL PII',()=>{

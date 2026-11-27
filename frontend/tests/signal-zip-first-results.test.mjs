@@ -81,7 +81,7 @@ test('offer cards keep branded ORDER CTA, hide historic price from headline, ret
  assert.match(card,/!price.historical/);
  assert.match(action,/const label = `Order \$\{name\}`/);
  assert.doesNotMatch(card,/onCompare|onViewCoverage|Why this provider appears|Past advertised from/);
- assert.ok(list.indexOf('featured.map')<list.indexOf('Filter results'));
+ assert.ok(list.indexOf('<ShoppingFilters')<list.indexOf('featured.map'));
  assert.match(partners,/commercial-starlink-featured/);
  assert.match(partners,/Order \{name\}/);
  assert.match(partners,/getPublicCheckoutHref/);

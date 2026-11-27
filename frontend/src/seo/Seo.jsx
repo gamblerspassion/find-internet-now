@@ -67,5 +67,5 @@ export const ld = {
     url: siteConfig.siteUrl,
     potentialAction: { "@type": "SearchAction", target: `${siteConfig.siteUrl}/find?q={query}`, "query-input": "required name=query" },
   }),
-  article: (a) => ({ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.dek, datePublished: a.published }),
+  article: (a) => ({ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.dek, ...(a.published ? {datePublished:a.published}:{}), publisher:{"@type":"Organization",name:siteConfig.name,url:siteConfig.siteUrl} }),
 };

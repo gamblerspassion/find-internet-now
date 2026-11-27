@@ -40,9 +40,9 @@ test('state hero shows six brands, the remainder accessible without creating dea
 });
 test('local plan requests and provider-city/state examples use their actual state',()=>{
  const local=src('components/providers/LocalOfferCards.jsx');
- assert.match(local,/state \? getProviderPlanExamples\(b\.id, state\)/);
+ assert.match(local,/getProviderPlanExamples\(b\.id,state,b\.technology\)/);
  const area=src('pages/Area/AreaPages.jsx');assert.match(area,/brands=\{shopperBrands\} state=\{overview\.state\}/);
- assert.match(src('pages/ProviderCity/ProviderCityPage.jsx'),/getProviderPlanExamples\(r\.brand_id,r\.state,localProgram\?\.technology\)/);
+ assert.match(src('pages/ProviderCity/ProviderCityPage.jsx'),/getProviderPlanExamples\(r\.brand_id,r\.state,program\.technology\)/);
  assert.match(src('pages/ProviderState/ProviderStatePage.jsx'),/getProviderPlanExamples\(record\.brand_id,record\.state\)/);
 });
 test('Ohio-only published Kinetic plan never appears as published in California',()=>{

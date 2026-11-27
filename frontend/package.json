@@ -63,6 +63,10 @@
     "zod": "3.24.4"
   },
   "scripts": {
+    "build:shopping-index": "node --experimental-strip-types scripts/build-local-shopping-index.mjs",
+    "prestart": "npm run build:shopping-index",
+    "prebuild": "npm run build:shopping-index",
+    "prebuild:spa": "node --experimental-strip-types scripts/build-local-shopping-index.mjs --allow-stash",
     "start": "craco start",
     "build": "craco build && node scripts/prerender.mjs",
     "build:spa": "craco build",

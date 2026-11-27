@@ -4,6 +4,7 @@ import { Section } from "@/components/layout/Primitives";
 import { ProviderMark } from "@/components/providers/ProviderMark";
 import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
 import { getProviderPlanExamples } from "@/content/providerPlans.mjs";
+import { scopedPublishedPlans } from "@/content/providerCommercePresentation.mjs";
 import { customerPlanTerms } from "@/content/customerPlanPresentation.mjs";
 
 /** Local shopping layer: only brands supplied by verified page-level market joins.
@@ -22,7 +23,7 @@ export function LocalOfferCards({ place, brands = [], onChoose, limit = 6, id = 
     lede="Browse local internet providers, compare plan prices and choose the offer you like." tone="mist">
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="local-shopping-plan-cards">
       {visible.map(b => {
-        const plans = (b.technology === "dsl" ? getProviderPlanExamples(b.id, state, "dsl") : state ? getProviderPlanExamples(b.id, state) : getProviderPlanExamples(b.id)).slice(0, 2);
+        const plans = scopedPublishedPlans(getProviderPlanExamples(b.id,state,b.technology),{brandId:b.id,technologies:b.technology?[b.technology]:[]}).slice(0, 2);
         const priced = plans.length > 0;
         return <article key={b.id} className="fin-brand-plan-card fin-premium-plan-card flex flex-col rounded-xl border-2 border-line bg-white p-5 shadow-sm" style={providerBrandCssVars(b.id)} data-testid={`local-offers-${b.id}`}>
           <div className="flex items-start justify-between gap-3">

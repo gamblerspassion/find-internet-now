@@ -12,7 +12,7 @@ export async function coalesceLead(event,lead,send){
  const now=Date.now();prune(now);
  // Ignore attribution and generated receipt. Distinct plan/service requests remain distinct.
  const extra=lead.message.match(/; Additional opt-in services: (.*)$/)?.[1]||'';
- const identity=[lead.form_type,lead.first_name,lead.last_name,lead.email,lead.phone.replace(/\D/g,''),lead.address,lead.city,lead.state,lead.zip,lead.provider,lead.requested_provider_slug,lead.plan,lead.message.match(/; Plan ID: ([\w.:-]+)/)?.[1],lead.need,lead.install_date,lead.dob,extra].map(norm);
+ const identity=[lead.form_type,lead.first_name,lead.last_name,lead.email,lead.phone.replace(/\D/g,''),lead.address,lead.city,lead.state,lead.zip,lead.provider,lead.requested_provider_slug,lead.plan,lead.message.match(/; Program ID: ([\w.:-]+)/)?.[1],lead.message.match(/; Plan ID: ([\w.:-]+)/)?.[1],lead.need,lead.install_date,lead.dob,extra].map(norm);
  const key=digest(identity);
  // Production may never silently fall back to instance-local duplicate protection.
  if(process.env.FIN_LEAD_DEDUP_MODE==='durable'||process.env.CONTEXT==='production'||process.env.REVIEW_ID||process.env.NETLIFY_BLOBS_CONTEXT||process.env.NETLIFY==='true'||process.env.AWS_LAMBDA_FUNCTION_NAME){

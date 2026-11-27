@@ -1,25 +1,11 @@
 import { ProviderAction } from "./ProviderAction";
-import { fmtMbps, fmtPct } from "./ProviderMark";
-
-/** Display the result where the second Compare button was tapped, including at 375px. */
+import { ProviderMark,fmtMbps,fmtPct } from "./ProviderMark";
+import { providerPriceSummary } from './providerPriceSummary.mjs';
+import { shoppingTypeLabel } from '@/content/localShoppingFilters.mjs';
+import { getPartnerPublishedSpeedMbps } from '@/data/commercial/currentPartnerPriceGuide.mjs';
+import { providerBrandCssVars } from '@/content/providerVisualTheme.mjs';
+import { cityProgramLogo } from '@/content/cityOfferBranding.mjs';
 export function MobileCompareTray({ first, second, onCheck, zip = "", state = "", intent = "", onClose }) {
-  if (!first || !second || first.providerId === second.providerId) return null;
-  return <section className="mt-2 rounded-xl border-2 border-electric bg-ice p-3 xl:hidden" aria-label={`${first.name} versus ${second.name}`} data-testid="mobile-provider-comparison">
-    <div className="mb-2 flex items-start justify-between gap-2">
-      <div><p className="text-[10px] font-bold uppercase tracking-wide text-electric-deep">Compare your choices</p><h3 className="font-display text-sm font-extrabold text-ink">Which provider fits your home?</h3></div>
-      <button type="button" onClick={onClose} className="min-h-10 shrink-0 rounded border border-line bg-white px-2 text-xs font-semibold text-ink" aria-label="Close provider comparison" data-testid="mobile-comparison-close">Close</button>
-    </div>
-    <div className="grid grid-cols-2 gap-2" data-testid="mobile-comparison-two-columns">
-      {[first, second].map(option => <div key={option.providerId} className="flex min-w-0 flex-col rounded-lg border border-line bg-white p-2" data-testid={`mobile-comparison-${option.providerId}`}>
-        <h4 className="break-words font-display text-[13px] font-extrabold leading-tight text-ink">{option.name}</h4>
-        <p className="mt-2 text-[11px] leading-snug text-slate">{option.technologies?.map(t => t.replaceAll("_", " ")).join(" · ") || "Internet"}</p>
-        <p className="mt-2 text-[11px] text-slate">Reported reach: <strong className="text-ink">{fmtPct(option.reportedCoveragePct)}</strong></p>
-        <p className="mt-1 text-[11px] text-slate">Max network speed: <strong className="text-ink">{fmtMbps(option.maxDownMbps)}</strong></p>
-        <div className="mt-auto pt-3"><ProviderAction option={option} onCheck={onCheck} zip={zip} state={state} intent={intent} page="zip-mobile-compare"
-          className="fin-results-order-button min-h-11 break-words text-[11px]"
-          testId={`mobile-comparison-action-${option.providerId}`} compact /></div>
-      </div>)}
-    </div>
-    <p className="mt-2 text-[11px] text-slate">Prices and plan choices can vary by address.</p>
-  </section>;
+ if (!first || !second || first.providerId === second.providerId) return null;
+ return <section className="fin-comparison-result" aria-label={`${first.name} versus ${second.name}`} data-testid="mobile-provider-comparison"><div className="flex items-center justify-between gap-3"><h3 className="text-xl font-extrabold text-ink">Side-by-side comparison</h3><button type="button" onClick={onClose} className="fin-btn-ghost min-h-11" aria-label="Close provider comparison" data-testid="mobile-comparison-close">Close</button></div><div className="grid grid-cols-2 gap-3" data-testid="mobile-comparison-two-columns">{[first,second].map(o=>{const price=providerPriceSummary(o,state);const published=o.partnerProgram?.id?getPartnerPublishedSpeedMbps(o.partnerProgram.id,state,o.commercialTechnology):null;return <article key={o.providerId} className="fin-comparison-brand" style={providerBrandCssVars(o.consumerBrandId||o.partnerProgram?.brandId||o.providerId)} data-testid={`mobile-comparison-${o.providerId}`}><ProviderMark size="hero" profile={{...o.profile,id:o.consumerBrandId||o.providerId,name:o.name,logoUrl:cityProgramLogo(o.partnerProgram||{})||o.profile?.logoUrl}}/><h4>{o.partnerProgram?.name||o.name}</h4><p>{o.technologies.map(shoppingTypeLabel).join(' · ')||'Internet'}</p>{price&&!price.historical?<><p className="fin-comparison-price">${price.amount.toLocaleString('en-US')}<small>/mo</small></p><span className="text-sm">{price.sourceKind==='address_qualified_offer'?'Offer price':'Published starting price'}</span>{price.terms&&<details className="fin-offer-terms"><summary>Offer terms</summary><span>{price.terms}</span></details>}</>:<p className="fin-comparison-unpriced">Request pricing</p>}<dl>{published!=null&&<div><dt>Advertised plans up to</dt><dd>{fmtMbps(published)}</dd></div>}{published==null&&<div><dt>Reported speed up to</dt><dd>{o.maxDownMbps!=null?fmtMbps(o.maxDownMbps):'Not listed'}</dd></div>}<div><dt>Reported local coverage</dt><dd>{o.reportedCoveragePct!=null?fmtPct(o.reportedCoveragePct):'Not comparable'}</dd></div></dl><div className="mt-auto pt-3"><ProviderAction option={o} onCheck={onCheck} zip={o.localZip||zip} state={state} intent={intent} page="local-compare" className="fin-results-order-button" testId={`mobile-comparison-action-${o.providerId}`} compact/></div></article>})}</div><p className="mt-3 text-sm text-slate">Plans, prices and speeds vary by address.</p></section>;
 }

@@ -56,8 +56,13 @@ test('ZIP partner candidates use named order request or the existing tracked Sta
  assert.match(panel,/Order \{name\}/);
  assert.match(panel,/getPublicCheckoutHref/);
  const hero=file('src/pages/Zip/ZipHero.jsx');
- assert.match(hero,/partnerChoices={extraOptions}/);
- assert.match(hero,/visibleCommercialCandidates/);
+ assert.match(hero,/<ProviderList options=\{options\} onCheck=\{onCheck\}/);
+ assert.doesNotMatch(hero,/partnerChoices=|<CommercialCandidatesPanel/);
+ const adapter=file('src/data/adapters/shoppingAdapter.ts');
+ assert.match(adapter,/localCandidateAllowed\(c,market.state/);
+ assert.match(adapter,/candidateOnly:true,commercialCandidate:c/);
+ assert.match(zip,/option\?\.candidateOnly && option.commercialCandidate/);
+ assert.match(file('src/components/providers/ProviderAction.jsx'),/getPublicCheckoutHref/);
 });
 
 test('confirmed order request attribution keeps map/card route, ZIP and device without PII',()=>{

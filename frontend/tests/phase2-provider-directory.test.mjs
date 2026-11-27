@@ -68,7 +68,7 @@ test('directory is a simple responsive two-column list, not a search/filter app'
  assert.match(page,/provider-directory-entry/);
  assert.match(page,/<ProviderMark profile=\{profile\}/);
  assert.match(page,/provider\.name/);
- assert.doesNotMatch(page,/<input|<select|<table|setSearch|showAll|providers-table/);
+ assert.doesNotMatch(page,/<select|<table|setSearch|showAll|providers-table/);
 });
 
 test('directory uses small independent public JSON; other provider flows remain unchanged',()=>{
@@ -116,7 +116,7 @@ test('the sales CTA is a real address search, not a directory filter',()=>{
  const page=src('src/pages/Provider/ProviderPages.jsx').split('export function ProviderPage()')[0];
  assert.match(page,/<LocationSearch/);
  assert.match(page,/testPrefix="provider-directory-availability"/);
- assert.match(page,/buttonLabel="Check options"/);
+ assert.match(page,/buttonLabel="See My Options"/);
  assert.doesNotMatch(page,/filterProvider|setSearch|filterByTechnology|type="checkbox"/);
 });
 

@@ -10,6 +10,8 @@ import {fileURLToPath} from 'node:url';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {renderHtmlDocument} from '../src/ssr/htmlDocument.mjs';
 import {assertRenderedContent,assertCrawlerDocument} from './html-crawl-contract.mjs';
+import {COMMERCIAL_PATHS} from '../src/content/commercialLandingPages.mjs';
+import {pageSeoSignals,cohortSeoSignals,verifyRenderedDestinations} from './seo-quality-audit.mjs';
 import {assertPublicationBuild} from './check-phase7-publication.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const {build}=await import('esbuild');
@@ -28,6 +30,7 @@ process.env.REACT_APP_MARKET_DATA_BASE_URL='/data';
 const read=p=>JSON.parse(fs.readFileSync(path.join(publicDir,p),'utf8'));
 const plan=read('data/seo/locked-city-first-manifest.json');
 const paths=new Set(['/', '/find','/explore','/moving','/lower-bill','/disconnected','/providers','/compare','/research','/technology','/about','/internet/oh','/internet/ny','/zip/45240','/zip/10001']);
+for(const p of COMMERCIAL_PATHS)paths.add(p);
 for(const [family,rows] of Object.entries(plan.familyPaths)){
  const indices=family==='provider'||family==='comparison'||family==='static'?rows.map((_,i)=>i):[0,Math.floor(rows.length/2),rows.length-1];
  for(const i of indices)if(rows[i])paths.add(rows[i]);
@@ -59,15 +62,20 @@ try{
    const structured=[...page.html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
    for(const [,json] of structured)JSON.parse(json);
    const h1=count(/<h1(?:\s|>)/gi),anchors=count(/<a\b[^>]*\bhref="\/(?!\/)[^"]*"/gi);
-   if(!h1||!anchors||page.head.noindex!==!release)throw new Error(`Initial HTML incomplete or robots gate changed: h1=${h1} links=${anchors}`);
+   if(h1!==1||!anchors||page.head.noindex!==!release)throw new Error(`Initial HTML incomplete or robots gate changed: h1=${h1} links=${anchors}`);
    assertCrawlerDocument(html,{canonical:process.env.REACT_APP_SITE_URL+route,noindex:!release});
    const expected=assertRenderedContent(page.html,ssr.expectedContent(route,page));
    if(page.head.canonical!==`${process.env.REACT_APP_SITE_URL}${route}`)throw Error(`Wrong canonical: ${page.head.canonical}`);
-   results.push({route,ok:true,h1,anchors,...expected,structuredData:structured.length,htmlBytes:Buffer.byteLength(html),gzipBytes:gzipSync(html).length,preloadBytes:Buffer.byteLength(JSON.stringify(page.preload)),renderMs:Math.round(performance.now()-start),title:page.head.title,canonical:page.head.canonical});
+   results.push({route,ok:true,h1,anchors,...expected,structuredData:structured.length,htmlBytes:Buffer.byteLength(html),gzipBytes:gzipSync(html).length,preloadBytes:Buffer.byteLength(JSON.stringify(page.preload)),renderMs:Math.round(performance.now()-start),title:page.head.title,canonical:page.head.canonical,seo:pageSeoSignals(page.html,page.head)});
   }catch(error){results.push({route,ok:false,error:error.message});}
  }
  const invalid=await ssr.render('/this-route-does-not-exist');
- const report={scope:release?'local React SSR, exact public-approved cohort, no deployment':'local React SSR, staging mode, no browser or deployment',routeCount:results.length,passed:results.filter(x=>x.ok).length,invalidRouteNotFound:invalid.notFound,results};
+ const good=results.filter(r=>r.ok);
+ const quality=cohortSeoSignals(good);
+ const linkDestinations=await verifyRenderedDestinations(good,ssr.auditRouteDestination);
+ // Avoid duplicating thousands of links per page in the saved report.
+ for(const r of good){r.seo.internalPageLinkCount=r.seo.internalPageLinks.length;delete r.seo.internalPageLinks;}
+ const report={quality,linkDestinations,scope:release?'local React SSR, exact public-approved cohort, no deployment':'local React SSR, staging mode, no browser or deployment',routeCount:results.length,passed:results.filter(x=>x.ok).length,invalidRouteNotFound:invalid.notFound,results};
  console.log(JSON.stringify(report,null,2));
- if(!invalid.notFound||results.some(r=>!r.ok))process.exitCode=1;
+ if(linkDestinations.failures.length||!invalid.notFound||results.some(r=>!r.ok)||Object.values(quality).some(rows=>rows.length))process.exitCode=1;
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { MainLayout } from "@/layouts/MainLayout";
+import { COMMERCIAL_LANDINGS } from "@/content/commercialLandingPages.mjs";
 import { INFO_PAGES } from "@/content/editorial";
 
 function ScrollToTop() {
@@ -19,6 +20,7 @@ export default function App({ pages }) {
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="find" element={<ExplorePage mode="find" />} />
+          {Object.keys(COMMERCIAL_LANDINGS).map(intent=><Route key={intent} path={intent} element={<IntentPage intent={intent}/>}/>)}
           <Route path="moving" element={<IntentPage intent="moving" />} />
           <Route path="lower-bill" element={<IntentPage intent="lower-bill" />} />
           <Route path="disconnected" element={<IntentPage intent="disconnected" />} />

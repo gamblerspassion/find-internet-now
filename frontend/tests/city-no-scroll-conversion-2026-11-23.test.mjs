@@ -32,7 +32,7 @@ test('city hero has offers left of map and unobtrusive floating search; ZIP hero
  const css=source('styles/provider-showcase.css');
  const zipHero=source('pages/Zip/ZipHero.jsx');
  const start=area.indexOf('<section className={`fin-area-hero');
- const offer=area.indexOf('<CityPartnerOffers compact',start);
+ const offer=area.indexOf('<AreaShopping',start);
  const map=area.indexOf('className="fin-area-map',start);
  assert.ok(start>=0&&offer>start&&map>start&&offer<map);
  assert.ok(area.indexOf('<MapHeroLocationSearch',start)>start && area.indexOf('<MapHeroLocationSearch',start)<map);
@@ -41,7 +41,7 @@ test('city hero has offers left of map and unobtrusive floating search; ZIP hero
  assert.match(shared,/fin-city-location-popover/);
  assert.match(area,/selectedZip=\{selectedZip\} onClearZip/);
  assert.match(cityOffers,/className="fin-city-hero-offer-list"/);
- assert.match(cityOffers,/Order \{program.name\}/);
+ assert.match(cityOffers,/>Get Connected <ArrowRight/);assert.match(cityOffers,/aria-label=\{`Get Connected — \$\{program.name\}`\}/);
  assert.match(cityOffers,/onChoose\(selected, display\.planId/);
  assert.match(cityOffers,/program\.checkoutHref/);
  assert.match(css,/\.fin-city-location-popover\s*\{position:absolute/);

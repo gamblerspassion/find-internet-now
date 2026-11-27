@@ -14,7 +14,7 @@ const source=p=>fs.readFileSync(path.join(root,p),'utf8');
 function loadShoppingAdapter(){
   const js=ts.transpileModule(source('src/data/adapters/shoppingAdapter.ts'),{fileName:'shoppingAdapter.ts',compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const module={exports:{}};
-  vm.runInNewContext(js,{exports:module.exports,module,require:(id)=>id.startsWith('../commercial/') ? require('../src/data/commercial/'+id.split('/').at(-1)) : require(id)});
+  vm.runInNewContext(js,{exports:module.exports,module,require:(id)=>id.startsWith('../commercial/') ? require('../src/data/commercial/'+id.split('/').at(-1)) : id.startsWith('../../content/') ? require('../src/content/'+id.split('/').at(-1)) : require(id)});
   return module.exports;
 }
 
@@ -72,7 +72,7 @@ test('all publicly reachable informational routes have SSR loaders and static as
 
 test('online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices',()=>{
   const form=source('src/components/checkout/OnlineRequestDialog.jsx');
-  assert.match(form,/planId:planOnLocationEdit\(f,f.state\)/);
+  assert.match(form,/planId:planOnLocationEdit\(f,f.state,e.target.value/);
   assert.match(form,/planId:planOnLocationEdit\(f,e.target.value.toUpperCase\(\).slice\(0,2\)\)/);
   const offer={sellable:false,plans:[{planId:'snapshot',sellable:false,isDemo:false}]};
   const base={initialState:'OH',initialPlanId:'snapshot',planId:'snapshot',offer,state:'OH'};

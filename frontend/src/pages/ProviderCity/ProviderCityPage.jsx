@@ -19,8 +19,10 @@ import { StaticShoppingMap } from "@/components/map/static/StaticShoppingMap";
 import { selectCityPartnerPrograms } from "@/content/cityPartnerPrograms.mjs";
 import { getProgramById } from "@/data/commercial/partnerCatalog.mjs";
 import { PartnerCheckoutLink } from "@/components/providers/PartnerCheckoutLink";
-import { LocalOfferCards, LocalShoppingFaq, localShoppingFaqData } from "@/components/providers/LocalOfferCards";
-import { providerPageRequestOffer, getProviderPlanExamples, providerPriceHeadline } from "@/content/providerPlans.mjs";
+import { RegionalProviderMetrics, RegionalProviderPlans } from "@/components/providers/RegionalProviderShopping";
+import { scopedPublishedPlans } from "@/content/providerCommercePresentation.mjs";
+import { LocalShoppingFaq, localShoppingFaqData } from "@/components/providers/LocalOfferCards";
+import { regionalRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
 
 /** One city/provider shopping route, created only from explicit brand-to-network identity links. */
 export default function ProviderCityPage() {
@@ -43,7 +45,8 @@ export default function ProviderCityPage() {
   const crumbs = [{ label: "Home", href: "/" }, { label: stateName(r.state), href: `/internet/${state}` }, { label: displayCity, href: cityPath }, { label: r.brand_name, href: path }];
   const zips = r.reported_zips || [];
   const types = r.technologies || [];
-  const localProgram = selectCityPartnerPrograms({[r.brand_id]:partnerCityPrograms},zips,r.state)[0];
+  const localPrograms = selectCityPartnerPrograms({[r.brand_id]:partnerCityPrograms},zips,r.state);
+  const localProgram = localPrograms[0];
   const partnerProgram = getProgramById(localProgram?.id);
   const localCandidateZips = localProgram?.zips || [];
   const maxDown = r.max_reported_download_mbps;
@@ -51,10 +54,9 @@ export default function ProviderCityPage() {
   const variationQuality = providerCityDifferenceSampleQuality(r);
   const localAnswer = localProviderAnswer(displayRecord);
   const evidenceInsight = providerCityEvidenceInsight(displayRecord);
-  const examplePlans=getProviderPlanExamples(r.brand_id,r.state,localProgram?.technology);
-  const priceHeadline=providerPriceHeadline(examplePlans);
-  const offer=providerPageRequestOffer(r.brand_id,r.brand_name,examplePlans);
-  const localBrand=[{id:r.brand_id,name:r.brand_name,technology:localProgram?.technology,href:`/providers/${r.brand_id}`,subtitle:`Reported in ${r.reported_zip_count} ZIP areas`}];
+  const examplePlans=localPrograms.length ? localPrograms.flatMap(program=>getProviderPlanExamples(r.brand_id,r.state,program.technology).filter(p=>p.programId===program.id)) : getProviderPlanExamples(r.brand_id,r.state);
+  const displayPlans=scopedPublishedPlans(examplePlans,{brandId:r.brand_id,technologies:types}).filter(p=>!localPrograms.length||localPrograms.some(program=>program.id===p.programId&&scopedPublishedPlans([p],{brandId:r.brand_id,technologies:[program.technology].filter(Boolean)}).length));
+  const offer=regionalRequestOffer(r.brand_id,r.brand_name,displayPlans,{programIds:localPrograms.map(p=>p.id),technologies:types,zips});
   const faqs=localShoppingFaqData(area,r.brand_name);
   return <>
     <Seo title={`${r.brand_name} Internet in ${area} — Coverage & Availability`}
@@ -69,10 +71,9 @@ export default function ProviderCityPage() {
       <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
           <div className="fin-map-hero-shopping min-w-0" data-testid="provider-city-shopping-panel">
-          <div className="mt-3 flex flex-wrap gap-2">{types.map(t => <TechTag key={t} tech={t} />)}</div>
-          {priceHeadline && <p className="mt-3 text-sm font-semibold text-ink" data-testid="provider-city-starting-price">Plan examples from <strong className="font-display text-xl text-electric-deep">${priceHeadline.from.toFixed(2)}/mo</strong></p>}
+          <RegionalProviderMetrics plans={displayPlans} zipCount={r.reported_zip_count} technologies={types} priceTestId="provider-city-starting-price"/>
           <div className="mt-4 flex flex-wrap gap-2">
-            {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Check service on Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Check my address <ArrowRight className="h-4 w-4" /></button>}
+            {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Order Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Request {r.brand_name} Service <ArrowRight className="h-4 w-4" /></button>}
             <Link className="fin-btn-secondary" to={cityPath}>Compare other providers</Link>
           </div>
         <p className="mt-2 text-xs text-slate">{r.reported_zip_count} ZIP areas · {maxDown ? `Up to ${fmtMbps(maxDown)} reported` : "Check available speeds"}</p>
@@ -81,7 +82,7 @@ export default function ProviderCityPage() {
             <StaticShoppingMap state={r.state} citySlug={city} displayName={area} testId="provider-city-signal-map" />
           </div>
     </section>
-    <LocalOfferCards place={area} brands={localBrand} state={r.state} onChoose={choose} id="city-provider-plans" />
+    <RegionalProviderPlans profile={profile||{id:r.brand_id,name:r.brand_name}} place={area} plans={displayPlans} onChoose={choose} id="city-provider-plans" program={partnerProgram} directCheckout={localCandidateZips.length>0}/>
     <Section id="local-coverage" eyebrow="Local availability" title={`Where ${r.brand_name} is reported around ${displayCity}`}
       lede={`Our network records include ${r.brand_name} in ${zips.length} ZIP areas associated with ${displayCity}. Your specific address may have different choices.`}>
       <div className="grid gap-7 lg:grid-cols-[1fr_300px]">
@@ -120,7 +121,7 @@ export default function ProviderCityPage() {
           <p className="mt-4 text-xs text-dim">Source: FCC broadband network data by ZIP area.</p>
           </>)}
         </div>
-        <div className="rounded-lg bg-ice p-6"><h3 className="font-display text-xl font-bold text-ink">Check your exact address</h3><p className="mt-3 text-sm text-slate">Explore the next step for this provider.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5">Check my address <ArrowRight className="h-4 w-4" /></button></div>
+        <div className="rounded-lg bg-ice p-6"><h3 className="font-display text-xl font-bold text-ink">Check your exact address</h3><p className="mt-3 text-sm text-slate">Explore the next step for this provider.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5">Request Service <ArrowRight className="h-4 w-4" /></button></div>
       </div>
     </Section>}
     {r.local_coverage_examples?.length >= 2 && <Section id="zip-by-zip-reported-coverage" eyebrow="Compare local areas" title={`${r.brand_name} coverage across ZIP areas near ${displayCity}`} lede={evidenceInsight ? "Explore the provider’s reported network footprint in ZIP areas around the city." : "Compare local ZIP areas with stronger and weaker reach in reported network footprints."}>
@@ -144,12 +145,12 @@ export default function ProviderCityPage() {
     </div>}
     {r.alternatives?.length > 0 && <Section id="alternatives" eyebrow="Compare providers" title={`Other internet options to check in ${displayCity}`} tone="mist" lede="Explore other internet providers with reported networks around the city.">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {r.alternatives.slice(0,6).map(a=>{const local=eligibleAlternativeSet.has(a.brand_id);return <Link key={a.brand_id} to={local ? `/internet/${state}/${city}/${a.brand_id}` : `/providers/${a.brand_id}`} className="rounded-lg border border-line bg-white p-3 transition-colors hover:border-electric" data-testid={`provider-city-alternative-${a.brand_id}`}><h3 className="font-display text-base font-bold text-ink">{a.name}</h3><p className="mt-2 text-sm text-slate">Reported in {a.reported_zip_count} ZIP areas</p><div className="mt-3 flex flex-wrap gap-1.5">{a.technologies.map(t=><TechTag key={t} tech={t} />)}</div><span className="fin-link mt-4 inline-flex items-center gap-1">{local ? 'View local options' : 'View provider overview'} <ArrowRight className="h-4 w-4" /></span></Link>})}
+        {r.alternatives.slice(0,6).map(a=>{const local=eligibleAlternativeSet.has(a.brand_id);return <Link key={a.brand_id} to={local ? `/internet/${state}/${city}/${a.brand_id}` : `/providers/${a.brand_id}`} className="rounded-lg border border-line bg-white p-3 transition-colors hover:border-electric" data-testid={`provider-city-alternative-${a.brand_id}`}><div className="flex items-center gap-3"><ProviderMark profile={{id:a.brand_id,name:a.name}} size="md"/><h3 className="font-display text-base font-bold text-ink">{a.name}</h3></div><p className="mt-2 text-sm text-slate">Reported in {a.reported_zip_count} ZIP areas</p><div className="mt-3 flex flex-wrap gap-1.5">{a.technologies.map(t=><TechTag key={t} tech={t} />)}</div><span className="fin-link mt-4 inline-flex items-center gap-1">{local ? 'View local options' : 'View provider overview'} <ArrowRight className="h-4 w-4" /></span></Link>})}
       </div>
     </Section>}
     <LocalShoppingFaq place={area} provider={r.brand_name} providersCount={1} zipCount={zips.length} onRequest={()=>choose(null,'')} />
     <Section id="choose" eyebrow="Next step" title={`Check ${r.brand_name} service at your home`}>
-      <div className="rounded-lg border-2 border-ink bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><p className="max-w-xl text-slate">Enter your street address to request a service check. We'll confirm the next steps by email. This does not place an order.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5 shrink-0 sm:mt-0" data-testid="provider-city-bottom-check">Check my address <ArrowRight className="h-4 w-4" /></button></div>
+      <div className="rounded-lg border-2 border-ink bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><p className="max-w-xl text-slate">Enter your street address to request a service check. We'll confirm the next steps by email. This does not place an order.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5 shrink-0 sm:mt-0" data-testid="provider-city-bottom-check">Request Service <ArrowRight className="h-4 w-4" /></button></div>
     </Section>
     <OnlineRequestDialog open={open} onOpenChange={setOpen} provider={r.brand_name} providerId={r.brand_id} state={r.state} city={r.city} eligibleZips={zips} operatorIds={r.operator_ids} offer={offer} initialPlanId={selectedPlanId} />
   </>;

@@ -1,3 +1,4 @@
+import { customerFacingText } from "@/content/customerFacingText.mjs";
 import { HBarChart, SpeedLadder, DeltaChart, ShareBars, StatHighlight, VersusChart, AlternativesList } from "@/components/charts/Charts";
 
 const TYPE_LABEL = {
@@ -33,15 +34,15 @@ function Chart({ finding, providerNames }) {
 /** Renders one structured research finding; chart is chosen from the finding's type/chart_type. */
 export function FindingBlock({ finding, providerNames, featured = false }) {
   return (
-    <article id={finding.id} className={`rounded-lg border-2 bg-white ${featured ? "border-ink" : "border-line"}`} data-testid={`finding-${finding.id}`} data-finding-type={finding.type}>
+    <article id={finding.id} className={`fin-research-finding rounded-xl border bg-white ${featured ? "fin-research-featured" : "border-line"}`} data-testid={`finding-${finding.id}`} data-finding-type={finding.type}>
       <header className="border-b border-line px-5 pb-4 pt-5 sm:px-6">
-        <p className="fin-eyebrow">Local internet research</p>
-        {finding.question && <p className="mt-2 text-sm font-semibold text-slate">{finding.question}</p>}
-        <h3 className={`mt-2 font-display font-bold leading-snug text-ink ${featured ? "text-2xl sm:text-[1.7rem]" : "text-xl"}`}>{finding.headline}</h3>
-        {finding.explanation && <p className="mt-2 text-[15px] leading-relaxed text-slate">{finding.explanation}</p>}
+        <p className="fin-eyebrow">{TYPE_LABEL[finding.type] || "Local internet research"}</p>
+        {finding.question && <p className="mt-2 text-sm font-semibold text-slate">{customerFacingText(finding.question)}</p>}
+        <h3 className={`mt-2 font-display font-bold leading-snug text-ink ${featured ? "text-2xl sm:text-[1.7rem]" : "text-xl"}`}>{customerFacingText(finding.headline)}</h3>
+        {finding.explanation && <p className="mt-2 text-[15px] leading-relaxed text-slate">{customerFacingText(finding.explanation)}</p>}
       </header>
       <div className="px-5 py-5 sm:px-6"><Chart finding={finding} providerNames={providerNames} /></div>
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-mist px-5 py-2.5 font-mono text-[11px] font-semibold text-slate sm:px-6">
+      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-mist px-5 py-2.5 text-sm font-semibold text-slate sm:px-6">
         {finding.sourcePeriod && <span>Period · {finding.sourcePeriod}</span>}
         {finding.evidenceRefs.length > 0 && (
           <a href="#sources" className="text-electric underline">View sources</a>
@@ -59,8 +60,8 @@ export function Methodology({ text, releaseId, testId = "methodology" }) {
         Methodology & data notes <span className="font-mono text-xs text-electric group-open:hidden">EXPAND +</span><span className="hidden font-mono text-xs text-electric group-open:inline">CLOSE −</span>
       </summary>
       <div className="space-y-2 border-t border-line px-5 py-4 text-sm leading-relaxed text-slate">
-        <p>{text || "Methodology text for this market is supplied by the research engine."}</p>
-        <p>Reported network presence reflects provider filings matched to ZIP Code Tabulation Areas. It is not a confirmation of service at any address.</p>
+        <p>{text || "See the dated sources for this area."}</p>
+        <p>Reported network presence reflects provider filings matched to Census ZIP areas. It is not a confirmation of service at any address.</p>
         {releaseId && <p className="text-xs">Network information is dated and may have changed since publication.</p>}
       </div>
     </details>
@@ -73,7 +74,7 @@ export function Citations({ citations }) {
     <ol className="space-y-2" data-testid="citations">
       {citations.map((c) => (
         <li key={c.id} id={`cite-${c.id}`} className="flex gap-3 text-sm text-slate">
-          <span className="font-mono text-xs font-bold text-electric">[{c.id}]</span>
+          <span className="font-bold text-electric" aria-hidden="true">•</span>
           <span>{c.url ? <a href={c.url} rel="noopener noreferrer" target="_blank" className="fin-link">{c.label}</a> : c.label}{c.period ? ` · ${c.period}` : ""}</span>
         </li>
       ))}

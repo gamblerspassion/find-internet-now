@@ -3,6 +3,7 @@
  * src/lib/client/submit-lead.ts. Environment variable is server-side only.
  */
 import { randomUUID } from 'node:crypto';
+import { verificationTaskLabel } from '../../frontend/src/content/requestVerificationRequirements.mjs';
 
 export const response = (statusCode, body) => ({statusCode,headers:{
   'Content-Type':'application/json; charset=utf-8',
@@ -43,6 +44,9 @@ export function selectedAdditionalServices(raw) {
   return notes;
 }
 
+const PROGRAM_BRAND=Object.freeze({'t-mobile-fiber':'metronet','frontier':'frontier','kinetic':'kinetic','att-fiber':'att','att-internet-air':'att','brightspeed':'brightspeed','verizon-fios':'verizon','verizon-5g-home':'verizon','spectrum':'spectrum','optimum':'optimum','xfinity':'xfinity','t-mobile-home-internet':'tmobile','starlink':'starlink'});
+export function knownRequestProgram(brand,program){return typeof program==='string'&&Object.hasOwn(PROGRAM_BRAND,program)&&(brand===PROGRAM_BRAND[program]||brand===program)?program:'';}
+
 /** Form fields are deliberately matched to original Internet4All LeadData. */
 export function makeLead(input,{formType='signup',receipt}={}) {
   const fullName=clean(input.name,100);
@@ -52,6 +56,11 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   const plan=clean(input.plan||input.planName,120);
   const planId=clean(input.planId,100);
   const planContext=/^[a-zA-Z0-9._:-]{1,100}$/.test(planId)?`; Plan ID: ${planId}`:'';
+  // Service family is non-sensitive request context, never proof of eligibility.
+  const program=knownRequestProgram(input.providerId,input.request_program_id);
+  const programContext=program?`; Program ID: ${program}`:'';
+  const verificationTask=formType==='signup'?verificationTaskLabel(program,clean(input.providerId,100)):'';
+  const verificationContext=verificationTask?`; Verification follow-up: ${verificationTask} (no credentials collected)`:'';
   const page=clean(input.page_url,500);
   let safePage='https://findinternetnow.com/';
   try { const url=new URL(page); if(url.protocol==='https:'&&!url.username&&!url.password&&['findinternetnow.com','www.findinternetnow.com'].includes(url.hostname))safePage=url.origin+url.pathname; }catch{}
@@ -84,7 +93,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
     requested_provider:provider ? `FindInternetNow | ${provider}`:'FindInternetNow',
     requested_provider_slug:clean(input.providerId,100),
     subject:'FindInternetNow internet service submission',
-    message:`Submission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${planContext}${extrasMessage}`,
+    message:`Submission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${programContext}${planContext}${verificationContext}${extrasMessage}`,
     page_url:safePage,
     source:'FindInternetNow',site_source:'FindInternetNow',
     consent:input.consent===true,

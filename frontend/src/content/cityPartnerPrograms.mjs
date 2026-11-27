@@ -32,5 +32,11 @@ export function selectCityPartnerPrograms(partnerCityEvidence = {}, associatedZi
       });
     }
   }
+  const spectrum=result.get('spectrum');
+  if(spectrum){
+    const counts={cable:new Set(),fiber:new Set()};
+    for(const row of partnerCityEvidence.spectrum||[]){const tech=commercialTechnology(row.technology);if(row.programId==='spectrum'&&counts[tech])for(const z of row.zips||[])if(allowedZips.has(String(z)))counts[tech].add(String(z));}
+    if(counts.cable.size||counts.fiber.size)spectrum.technology=counts.fiber.size>counts.cable.size?'fiber':'cable';
+  }
   return [...result.values()].sort((a,b)=>a.rank-b.rank || a.name.localeCompare(b.name));
 }

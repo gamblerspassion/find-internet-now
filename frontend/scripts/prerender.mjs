@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {COMMERCIAL_PATHS} from "../src/content/commercialLandingPages.mjs";
 import {spawnSync} from 'node:child_process';
 /**
  * Static prerender (SSG) for Find Internet Now.
@@ -77,6 +78,7 @@ const manifest=JSON.parse(fs.readFileSync(path.join(root,"public/data/seo/releas
 const retained=JSON.parse(fs.readFileSync(path.join(root,"public/data/seo/locked-city-first-manifest.json"),"utf8"));
 const paths = release?.paths || await ssr.collectPaths();
 const manifestSet=new Set(release?.paths || retained.candidatePaths);
+if(!release && process.env.REACT_APP_SEO_INDEX_MODE!=="public" && process.env.FIN_PRERENDER_MODE!=="all") for(const p of COMMERCIAL_PATHS)manifestSet.add(p);
 if(paths.some(p=>!manifestSet.has(p)))throw new Error("Unapproved route in prerender list");
 if(process.env.FIN_PRERENDER_MODE==="all" && paths.length!==(release?.approvedTotal ?? retained.candidateTotal))
   throw new Error(`Approved route/prerender count mismatch: ${paths.length}/${retained.candidateTotal}`);

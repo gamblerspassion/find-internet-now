@@ -1,3 +1,5 @@
+import { planComparisonFacts } from "@/content/providerCommercePresentation.mjs";
+import {isCurrentShoppingPlan} from "@/content/commercialPlanSelection.mjs";
 import { comparisonEvidenceMeta } from '@/content/nationalPageFamilyContent.mjs';
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -34,7 +36,7 @@ function Picker({ providers, a, b }) {
       <span className="flex items-center gap-2 text-sm font-semibold text-ink"><span className="h-3 w-3 rounded-sm" style={{ background: color }} />{label}</span>
       <select className="fin-input mt-1.5" value={val || ""} onChange={(e) => onChange(e.target.value)} data-testid={testId}>
         <option value="">Choose a provider</option>
-        {providers.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        {providers.map((p) => <option key={p.id} value={p.id} disabled={p.id===(testId==='compare-select-a'?selectedB:selectedA)}>{p.name}</option>)}
       </select>
     </label>
   );
@@ -47,7 +49,7 @@ function Picker({ providers, a, b }) {
   );
 }
 
-const priceText = plans => plans?.length
+const priceText = plans => comparisonPlanHighlights(plans)[0]
   ? `$${Number(comparisonPlanHighlights(plans)[0].priceMonthly).toFixed(2)}/mo` : "Request pricing";
 const quickLine = (profile,plans) => plans.length
   ? `${profile.name} has ${plans.length} internet plan ${plans.length===1?'option':'options'} to explore, starting at ${priceText(plans)}.`
@@ -62,7 +64,7 @@ function MatchupCorner({ profile, plans, side, onChoose }) {
     style={{ "--fin-match-accent": theme.accent, "--fin-match-soft": theme.soft }}
     data-testid={`compare-matchup-corner-${profile.id}`}>
     <span className="fin-matchup-corner-kicker">{side === "a" ? "01 / CORNER A" : "02 / CORNER B"}</span>
-    <div className="fin-matchup-brand-logo"><ProviderMark profile={profile} size="lg" /></div>
+    <div className="fin-matchup-brand-logo"><ProviderMark profile={profile} size="hero" /></div>
     <h2>{profile.name}</h2>
     <p className="fin-matchup-tech">{profile.technologies?.slice(0, 3).join(" · ") || "Internet service"}</p>
     <div className="fin-matchup-corner-stats">
@@ -71,7 +73,7 @@ function MatchupCorner({ profile, plans, side, onChoose }) {
     </div>
     <button type="button" className="fin-matchup-cta" onClick={() => onChoose(profile, "")}
       data-testid={`compare-matchup-request-${profile.id}`}>
-      Explore {profile.name} <ArrowRight size={18} aria-hidden="true" />
+      Request {profile.name} Service <ArrowRight size={18} aria-hidden="true" />
     </button>
   </article>;
 }
@@ -89,10 +91,10 @@ function MatchupHero({ pa, pb, aPlans, bPlans, sharedCount, providers, onChoose 
         <span className="fin-matchup-vs" aria-hidden="true">VS</span>
         <MatchupCorner profile={pb} plans={bPlans} side="b" onChoose={onChoose}/>
       </div>
-      <div className="fin-matchup-search-panel" data-testid="compare-matchup-address-search">
+      <details className="fin-matchup-address-disclosure" data-testid="compare-matchup-address-search"><summary>Check availability at your address</summary><div className="fin-matchup-search-panel">
         <div><h2>Which provider is right for your address?</h2><p>Enter your address or ZIP to explore internet options.</p></div>
-        <LocationSearch variant="compact" buttonLabel="Find internet" testPrefix="compare-hero-search" />
-      </div>
+        <LocationSearch variant="compact" buttonLabel="See My Options" testPrefix="compare-hero-search" />
+      </div></details>
       <nav className="fin-matchup-jump-links" aria-label="Comparison page sections">
         <a href="#quick-compare">At a glance</a><a href="#plans">Compare plans</a><a href="#shared">Local coverage</a><a href="#faq">FAQs</a>
       </nav>
@@ -112,7 +114,7 @@ function MatchupSpeedBars({pa, pb, topA, topB}) {
       return <div className="fin-matchup-speed-row" key={profile.id}>
         <div className="fin-matchup-speed-label"><span>{profile.name}</span><strong>{speed ? labelSpeed(speed) : "Not listed"}</strong></div>
         <div className="fin-matchup-speed-track" role="img" aria-label={`${profile.name}: ${speed ? labelSpeed(speed) : "no listed tier"}`}>
-          <span style={{width: `${speed ? Math.max(3, 100*speed/max) : 0}%`, background: theme.accent}}/>
+          <span style={{width: `${speed ? 100*speed/max : 0}%`, background: theme.accent}}/>
         </div>
       </div>;
     })}
@@ -123,16 +125,16 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
   const selected = comparisonPlanHighlights(plans);
   return <article className="fin-matchup-plan-card rounded-xl border-2 border-line bg-white p-5"
     style={{"--fin-match-accent":comparisonBrandTheme(profile.id).accent}} data-testid={`compare-plans-${profile.id}`}>
-    <div className="fin-matchup-plan-heading flex items-center gap-3"><ProviderMark profile={profile} size="lg" /><h3 className="font-display text-xl font-bold text-ink">{profile.name} plans & prices</h3></div>
+    <div className="fin-matchup-plan-heading flex items-center gap-3"><ProviderMark profile={profile} size="hero" /><h3 className="font-display text-xl font-bold text-ink">{profile.name} plans & prices</h3></div>
     {selected.length ? <div className="mt-4 space-y-3">{selected.map((plan,index)=><div key={plan.planId} className="rounded-lg border border-line bg-mist p-4" data-testid={`compare-plan-${profile.id}-${index}`}>
       <span className="text-[11px] font-bold uppercase tracking-wide text-electric-deep">{index===0?'Starting price':'Fastest plan'}</span>
       <p className="mt-1 font-semibold text-ink">{plan.shortName}</p>
       <p className="mt-2 font-display text-2xl font-extrabold text-ink">${Number(plan.priceMonthly).toFixed(2)}<span className="ml-1 text-sm font-normal text-slate">/mo</span></p>
       <p className="mt-1 text-sm text-slate">{labelSpeed(plan.downloadMbps)} advertised download</p>
       {plan.terms && <p className="mt-2 text-xs text-slate">{plan.terms}</p>}
-      <button type="button" className="fin-matchup-plan-cta mt-3 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,plan.planId)} data-testid={`compare-choose-${profile.id}-${plan.planId}`}>Get this offer <ArrowRight className="h-4 w-4" /></button>
+      <button type="button" className="fin-matchup-plan-cta mt-3 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,plan.planId)} data-testid={`compare-choose-${profile.id}-${plan.planId}`}>Request This Plan <ArrowRight className="h-4 w-4" /></button>
     </div>)}</div> : <p className="mt-4 text-sm text-slate">We can help compare {profile.name} options for your address, even without a listed plan price.</p>}
-    <button type="button" className="fin-matchup-outline-cta mt-4 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,'')} data-testid={`compare-request-${profile.id}`}>Check {profile.name} at my address <ArrowRight className="h-4 w-4"/></button>
+    <button type="button" className="fin-matchup-outline-cta mt-4 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,'')} data-testid={`compare-request-${profile.id}`}>Request {profile.name} Service <ArrowRight className="h-4 w-4"/></button>
     <Link to={`/providers/${profile.id}`} className="fin-link mt-3 block text-center text-sm">More about {profile.name}</Link>
   </article>;
 }
@@ -140,6 +142,7 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
 function ShopperSummary({pa,pb,aPlans,bPlans,sharedCount,onChoose}) {
   const topA=Math.max(0,...aPlans.map(p=>p.downloadMbps||0));
   const topB=Math.max(0,...bPlans.map(p=>p.downloadMbps||0));
+  const facts=planComparisonFacts(aPlans,bPlans);
   const entries=[
     ['Plans starting at',priceText(aPlans),priceText(bPlans)],
     ['Fastest listed plan',topA?labelSpeed(topA):'Ask about speeds',topB?labelSpeed(topB):'Ask about speeds'],
@@ -147,11 +150,11 @@ function ShopperSummary({pa,pb,aPlans,bPlans,sharedCount,onChoose}) {
     ['Reported ZIP overlap',`${sharedCount.toLocaleString()} shared areas`,`${sharedCount.toLocaleString()} shared areas`]
   ];
   return <Section id="quick-compare" eyebrow="At a glance" title={`${pa.name} vs ${pb.name}: plans, speeds and coverage`} lede={`${quickLine(pa,aPlans)} ${quickLine(pb,bPlans)} Use the local search and request form below to narrow your options.`}>
-    <MatchupSpeedBars pa={pa} pb={pb} topA={topA} topB={topB}/><div className="overflow-x-auto rounded-xl border-2 border-line bg-white" data-testid="compare-shopping-summary"><table className="fin-table min-w-[540px]"><thead><tr><th>Compare</th><th>{pa.name}</th><th>{pb.name}</th></tr></thead><tbody>
+    <div className="fin-matchup-decision-strip" data-testid="compare-decision-summary"><div><span>Published starting prices</span><strong>{facts.priceDifference===null?"Request pricing":facts.priceDifference===0?"Same listed starting price":`$${facts.priceDifference.toFixed(2)}/mo difference`}</strong><p>Compare complete offer terms.</p></div><div><span>Reported local overlap</span><strong>{sharedCount.toLocaleString()} ZIP areas</strong><p>Confirm options at your address.</p></div></div><MatchupSpeedBars pa={pa} pb={pb} topA={topA} topB={topB}/><div className="overflow-x-auto rounded-xl border-2 border-line bg-white" data-testid="compare-shopping-summary"><table className="fin-table min-w-[540px]"><thead><tr><th>Compare</th><th>{pa.name}</th><th>{pb.name}</th></tr></thead><tbody>
       {entries.map(([label,v1,v2])=><tr key={label}><td className="font-semibold text-ink">{label}</td><td>{v1}</td><td>{v2}</td></tr>)}
     </tbody></table></div>
     <div className="mt-5 grid gap-3 sm:grid-cols-2">
-      {[pa,pb].map(p=><button key={p.id} type="button" className="fin-btn-primary flex min-h-12 items-center justify-center gap-2" onClick={()=>onChoose(p,'')} data-testid={`compare-hero-request-${p.id}`}>Check {p.name} plans <ArrowRight className="h-4 w-4"/></button>)}
+      {[pa,pb].map(p=><button key={p.id} type="button" className="fin-btn-primary flex min-h-12 items-center justify-center gap-2" onClick={()=>onChoose(p,'')} data-testid={`compare-hero-request-${p.id}`}>Request {p.name} Service <ArrowRight className="h-4 w-4"/></button>)}
     </div>
     <p className="mt-3 text-xs text-slate">Prices shown are advertised examples. Plans and promotions vary by address.</p>
   </Section>;
@@ -196,17 +199,17 @@ export default function ComparePage() {
   if(res.status!=="success") return <Loading />;
   const {providers,pa,pb,markets=[],sharedCount=0,sharedStates=0,sharedByState={},suggestedPairs=[],providerInsights=[]}=res.data;
   const title=pa&&pb?`${pa.name} vs ${pb.name}`:'Compare internet providers';
-  const aPlans=pa?getProviderPlanExamples(pa.id):[];
-  const bPlans=pb?getProviderPlanExamples(pb.id):[];
+  const aPlans=pa?getProviderPlanExamples(pa.id).filter(isCurrentShoppingPlan):[];
+  const bPlans=pb?getProviderPlanExamples(pb.id).filter(isCurrentShoppingPlan):[];
   const canonical=pa&&pb?comparisonPath(pa.id,pb.id):'/compare';
-  const indexEligible=pa&&pb?isComparisonIndexEligible(pa.id,pb.id,sharedCount,aPlans,bPlans):!pair;
+  const indexEligible=pa&&pb?isComparisonIndexEligible(pa.id,pb.id,sharedCount):!pair;
   const faqs=pa&&pb?comparisonFaqs(pa,pb,aPlans,bPlans,sharedCount):[];
   const openRequest=(profile,planId='')=>{
     shopEvent('comparison_request_opened',{providerId:profile?.id||'',planId,compareA:pa?.id,compareB:pb?.id,page:'comparison-page'});
     setRequest({open:true,provider:profile,planId});
   };
   const choice=request.provider;
-  const choicePlans=choice?getProviderPlanExamples(choice.id):[];
+  const choicePlans=choice?getProviderPlanExamples(choice.id).filter(isCurrentShoppingPlan):[];
   const requestOffer=choice?providerPageRequestOffer(choice.id,choice.name,choicePlans):null;
   const crumbs=[{label:'Home',href:'/'},{label:'Compare',href:'/compare'},...(pa&&pb?[{label:title,href:canonical}]:[])];
   return <>
@@ -225,7 +228,7 @@ export default function ComparePage() {
         </div></div>}
     {pa&&pb ? <>
       <ShopperSummary pa={pa} pb={pb} aPlans={aPlans} bPlans={bPlans} sharedCount={sharedCount} onChoose={openRequest}/>
-      <Section id="plans" eyebrow="Compare prices" title={`${pa.name} and ${pb.name} internet plan examples`} tone="mist" lede="Choose a price or speed tier to request an offer for your home. If the provider you prefer is not suitable, we can help you compare other options.">
+      <Section id="plans" eyebrow="Compare prices" title={`${pa.name} and ${pb.name} internet plan examples`} tone="mist" lede="Compare published plans and check availability at your address.">
         <div className="grid gap-4 lg:grid-cols-2" data-testid="compare-price-cards">
           <ComparisonPlanCards profile={pa} plans={aPlans} onChoose={openRequest}/>
           <ComparisonPlanCards profile={pb} plans={bPlans} onChoose={openRequest}/>
@@ -264,7 +267,7 @@ export default function ComparePage() {
       </Section>
       <Section id="faq" eyebrow="Frequently asked questions" title={`${pa.name} vs ${pb.name} FAQs`}>
         <div className="mx-auto max-w-4xl divide-y divide-line overflow-hidden rounded-xl border border-line bg-white" data-testid="compare-faq-list">{faqs.map(([q,answer],i)=><details key={q} open={i===0} className="p-5"><summary className="cursor-pointer font-semibold text-ink">{q}</summary><p className="mt-3 text-sm leading-relaxed text-slate">{answer}</p></details>)}</div>
-        <button type="button" className="fin-btn-primary mx-auto mt-6 flex min-h-11 items-center gap-2" onClick={()=>openRequest(null,'')}>Get my internet options <ArrowRight className="h-4 w-4"/></button>
+        <button type="button" className="fin-btn-primary mx-auto mt-6 flex min-h-11 items-center gap-2" onClick={()=>openRequest(null,'')}>Request Service <ArrowRight className="h-4 w-4"/></button>
       </Section>
     </>:<Section id="popular" eyebrow="Popular matchups" title="Compare popular internet providers" lede="Pick two providers to review their reported networks, advertised plan examples and local options.">
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="compare-approved-pairs">{suggestedPairs.map(({a,b,nameA,nameB,sharedCount})=><li key={a+b}>
@@ -273,9 +276,9 @@ export default function ComparePage() {
           style={{ "--fin-match-accent-a": comparisonBrandTheme(a).accent, "--fin-match-accent-b": comparisonBrandTheme(b).accent }}
           data-testid={`compare-discovery-${a}-${b}`}>
           <div className="fin-matchup-discovery-brands">
-            <div className="fin-matchup-discovery-brand"><ProviderMark profile={{id:a,name:nameA}} size="lg" /><span>{nameA}</span></div>
+            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===a)||{id:a,name:nameA}} size="hero" /><span>{nameA}</span></div>
             <span className="fin-matchup-discovery-vs" aria-hidden="true">VS</span>
-            <div className="fin-matchup-discovery-brand"><ProviderMark profile={{id:b,name:nameB}} size="lg" /><span>{nameB}</span></div>
+            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===b)||{id:b,name:nameB}} size="hero" /><span>{nameB}</span></div>
           </div>
           <span className="mt-3 block text-xs font-normal text-slate">{sharedCount.toLocaleString()} shared ZIP areas</span>
           <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-ink">View head-to-head comparison <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>

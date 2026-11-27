@@ -47,7 +47,7 @@
 .fin-matchup-outline-cta:hover { background: #f1f5f9; }
 .fin-matchup-profile-card { border-top: 5px solid var(--fin-match-accent); border-color: var(--fin-match-accent); }
 .fin-matchup-discovery { color: #fff; background: radial-gradient(circle at 70% 0,#18466a 0,transparent 46%),#07182b; }
-.fin-matchup-discovery h1 { margin: 15px 0 10px; font-family: var(--fin-font-display,system-ui); font-size: clamp(34px,5vw,60px); font-weight: 900; text-align: center; }
+.fin-matchup-discovery h1 { color:#fff; margin: 15px 0 10px; font-family: var(--fin-font-display,system-ui); font-size: clamp(34px,5vw,60px); font-weight: 900; text-align: center; }
 .fin-matchup-discovery p { margin: 0 auto; color: #cadce6; text-align: center; max-width: 650px; }
 .fin-matchup-discovery .fin-matchup-eyebrow { justify-content: center; }
 .fin-matchup-discovery .max-w-3xl { margin-inline: auto; }
@@ -90,3 +90,7 @@
 @media(prefers-reduced-motion:reduce){.fin-matchup-discovery-card{transition:none}}
 
 .fin-matchup-hero h1 > span:not(.fin-matchup-title-vs){color:#fff;}
+
+.fin-matchup-hero h1,.fin-matchup-discovery h1{color:#fff!important}.fin-matchup-hero h1>span:not(.fin-matchup-title-vs){color:#fff!important}.fin-matchup-address-disclosure{max-width:1080px;margin:20px auto 0;color:#d9f5ef}.fin-matchup-address-disclosure>summary{cursor:pointer;font-weight:750;text-align:center;padding:12px}.fin-matchup-discovery-brand img{width:96px;height:54px}.fin-matchup-corner-stats span{font-size:13px}.fin-matchup-tech{font-size:14px}.fin-matchup-cta{font-size:15px}
+
+.fin-matchup-decision-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}.fin-matchup-decision-strip>div{border-radius:14px;padding:20px;background:#10283e;color:white;border-left:4px solid #7ee1be}.fin-matchup-decision-strip span{display:block;color:#b5d7e6;font-size:14px;font-weight:700}.fin-matchup-decision-strip strong{display:block;font-size:clamp(22px,2.8vw,34px);line-height:1.2;font-weight:850;letter-spacing:-.03em;margin:8px 0;color:#fff}.fin-matchup-decision-strip p{font-size:14px;color:#dce9ee}@media(max-width:540px){.fin-matchup-decision-strip{grid-template-columns:1fr;gap:9px}.fin-matchup-decision-strip>div{padding:16px}}

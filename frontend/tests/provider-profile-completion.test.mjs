@@ -81,10 +81,10 @@ test('provider page has visible price cards, FAQs, consumer comparisons and orde
   assert.match(page,/consumerComparisons/);
   assert.match(loader,/consumerComparisons = brandProfiles\.filter/);
   assert.match(sections,/provider-plan-request-\$\{p\.planId\}/);
-  assert.match(sections,/Choose this plan/);
+  assert.match(sections,/Request This Plan/);
   assert.match(sections,/provider-no-price-catalog/);
   assert.match(form,/initialPlanId/);
-  assert.match(form,/planId:planOnLocationEdit\(f,f\.state\)/);
+  assert.match(form,/planId:planOnLocationEdit\(f,f\.state,e\.target\.value/);
   assert.match(form,/source:"FindInternetNow"/);
   assert.match(form,/siteConfig\.orderRequestEndpoint/);
 });

@@ -9,8 +9,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const source=(p)=>fs.readFileSync(path.join(root,p),'utf8');
 const network=(providerId,technology='cable',coverage=80)=>({providerId,providerName:providerId,technology,reportedCoveragePct:coverage,maxDownMbps:1000,maxUpMbps:100});
 const brand={spectrum:{name:'Spectrum',operator_ids:['spectrum']},xfinity:{name:'Xfinity',operator_ids:['xfinity']},tmobile:{name:'T-Mobile Fiber',operator_ids:['metronet']}};
-const market=(networks)=>({networks});
-const partner=(provider,provider_id)=>({provider,provider_id});
+const market=(networks)=>({networks,zip:"45240",state:"OH",dataStatus:"DIRECT"});
+const partner=(provider,provider_id)=>({provider,provider_id,address_qualified:false,status:"area_candidate"});
 const commercial={candidates:[partner('Spectrum','spectrum'),partner('T-Mobile Fiber','metronet')]};
 
 test('archived price never ranks above the owner-ranked sellable partner candidates',()=>{

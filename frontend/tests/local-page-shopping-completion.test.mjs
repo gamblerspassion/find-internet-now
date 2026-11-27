@@ -9,7 +9,7 @@ const read=rel=>JSON.parse(code(rel));
 
 test('local offer cards use the recovered price examples and preselect an existing order request',()=>{
  const shopping=code('src/components/providers/LocalOfferCards.jsx');
- assert.match(shopping,/getProviderPlanExamples\(b\.id\)/);
+ assert.match(shopping,/scopedPublishedPlans\(getProviderPlanExamples\(b\.id,state,b\.technology\)/);
  assert.match(shopping,/onChoose\(b, plan\.planId\)/);
  assert.match(shopping,/onChoose\(b, ''\)/);
  assert.match(shopping,/customerPlanTerms\(plan.terms\)/);
@@ -35,11 +35,12 @@ test('city and state pages connect local brand identities to shared plan and FAQ
 test('provider-state and provider-city pages keep the selected plan through the same existing sheet intake',()=>{
  for(const rel of ['src/pages/ProviderCity/ProviderCityPage.jsx','src/pages/ProviderState/ProviderStatePage.jsx']){
   const source=code(rel);
-  assert.match(source,/LocalOfferCards/);
+  assert.match(source,/<RegionalProviderPlans/);
+  assert.match(source,/plans=\{displayPlans\}/);
   assert.match(source,/LocalShoppingFaq/);
   assert.match(source,/OnlineRequestDialog/);
   assert.match(source,/initialPlanId=/);
-  assert.match(source,/providerPageRequestOffer/);
+  assert.match(source,/regionalRequestOffer/);
   assert.match(source,/ld\.faq\(faqs\)/);
  }
  const form=code('src/components/checkout/OnlineRequestDialog.jsx');

@@ -42,6 +42,7 @@ test('both main and extra partner card systems use value-first merch, price, and
  }
  assert.match(source('components/providers/ProviderAction.jsx'), /Order \${name}/);
  assert.match(other,/Order \{name}/);
- assert.match(card,/Speeds up to/);
+ assert.match(card,/Advertised plans up to/);
+ assert.match(card,/Reported speeds up to/);
  assert.match(other,/Speeds up to/);
 });

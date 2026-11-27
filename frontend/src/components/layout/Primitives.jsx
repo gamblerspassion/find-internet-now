@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { FlaskConical } from "lucide-react";
 
 export function DemoBadge({ label = "Demo data", className = "" }) {
@@ -13,14 +14,16 @@ export function DemoBadge({ label = "Demo data", className = "" }) {
 }
 
 export function Section({ id, eyebrow, title, lede, children, className = "", tone = "white", aside }) {
-  const bg = tone === "mist" ? "bg-mist border-y border-line" : "bg-white";
+  const fallbackId=useId();
+  const headingId=`${id||fallbackId}-title`;
+  const bg = tone === "mint" ? "fin-section-mint" : tone === "mist" ? "bg-mist border-y border-line" : "bg-white";
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${bg} py-14 sm:py-20 ${className}`} data-testid={`section-${id}`}>
+    <section id={id} aria-labelledby={headingId} className={`${bg} py-14 sm:py-20 ${className}`} data-testid={`section-${id}`}>
       <div className="fin-container">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             {eyebrow && <p className="fin-eyebrow mb-3">{eyebrow}</p>}
-            <h2 id={`${id}-title`} className="fin-h2">{title}</h2>
+            <h2 id={headingId} className="fin-h2">{title}</h2>
             {lede && <p className="fin-lede mt-3">{lede}</p>}
           </div>
           {aside}

@@ -26,14 +26,14 @@
   .fin-eyebrow { @apply font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-electric; }
   .fin-h2 { @apply font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.1rem] leading-[1.1]; }
   .fin-lede { @apply text-base text-slate leading-relaxed md:text-lg; }
-  .fin-btn { @apply inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-[background-color,box-shadow,transform,color,border-color] duration-150 active:translate-y-px disabled:opacity-50 disabled:pointer-events-none; }
+  .fin-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-[background-color,box-shadow,transform,color,border-color] duration-150 active:translate-y-px disabled:opacity-50 disabled:pointer-events-none; }
   .fin-btn-primary { @apply fin-btn h-11 px-5 bg-electric text-white hover:bg-electric-hover shadow-[0_6px_16px_-8px_rgba(8,124,103,.65)]; }
   .fin-btn-lg { @apply h-14 px-7 text-base; }
   .fin-btn-sm { @apply h-9 px-3 text-sm; }
   .fin-btn-secondary { @apply fin-btn h-11 px-5 border-2 border-ink bg-white text-ink hover:bg-ink hover:text-white; }
   .fin-btn-ghost { @apply fin-btn h-11 px-4 text-ink hover:bg-ice; }
   .fin-input { @apply h-12 w-full rounded-md border-2 border-line-strong bg-white px-4 text-base text-ink placeholder:text-[#64748B] transition-[border-color,box-shadow] focus:border-electric focus:outline-none focus:ring-4 focus:ring-[#b9e8d7]; }
-  .fin-panel { @apply rounded-lg border border-line bg-white shadow-panel; }
+  .fin-panel { @apply rounded-lg border border-line bg-white shadow-panel; border-radius:var(--fin-radius-lg); }
   .fin-chip { @apply inline-flex h-9 items-center gap-2 rounded-full border-2 px-3.5 text-sm font-semibold transition-colors; }
   .fin-chip-off { @apply border-line-strong bg-white text-ink hover:border-ink; }
   .fin-chip-on { @apply border-electric bg-electric text-white; }
@@ -356,3 +356,8 @@ main [id] { scroll-margin-top: calc(var(--fin-header-h) + 96px); }
 
 /* Expandable results stay in initial HTML; the same real items are revealed by the existing controls. */
 [data-fin-disclosure-item][hidden] { display: none !important; }
+
+/* Accessible focus and reduced-motion preferences. */
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #1463d9;outline-offset:3px;}
+:where(section[id],main[id]){scroll-margin-top:90px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}

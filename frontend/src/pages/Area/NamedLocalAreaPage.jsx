@@ -1,3 +1,5 @@
+import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
+import { neighborhoodShoppingZips } from "@/content/localProviderVisibility.mjs";
 import {canonicalLocalParent} from '@/seo/localParentAliases.mjs';
 import {isNamedLocalityLabel} from '@/content/namedLocalityLabel.mjs';
 import { NamedAreaPeerComparison } from '@/components/research/NamedAreaPeerComparison';
@@ -18,10 +20,9 @@ import { MapHeroLocationSearch } from "@/components/search/MapHeroLocationSearch
 import { Seo, ld } from '@/seo/Seo';
 import { stateName } from '@/config/states';
 import { StaticShoppingMap } from '@/components/map/static/StaticShoppingMap';
-import { CityPartnerOffers } from '@/components/providers/CityPartnerOffers';
 import { selectCityPartnerPrograms } from '@/content/cityPartnerPrograms.mjs';
 import { OnlineRequestDialog } from '@/components/checkout/DeferredRequestDialog';
-import { providerPageRequestOffer, getProviderPlanExamples } from '@/content/providerPlans.mjs';
+import { regionalRequestOffer, getProviderPlanExamples } from '@/content/providerPlans.mjs';
 import { NeighborhoodGeographicContext } from '@/components/research/NeighborhoodGeographicContext';
 import { NeighborhoodNetworkResearch } from '@/components/research/NeighborhoodNetworkResearch';
 import { cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
@@ -42,7 +43,7 @@ export default function NamedLocalAreaPage() {
   const mappedBoundaryDescription=a.phase1Identity?.municipalBoundaryDescription||a.phase1Identity?.associationBoundaryDescription||a.phase1Identity?.censusPlaceBoundaryDescription||'';
   const correctedCityOutline=a.phase1Identity?.correctedCityBoundaryEvidence?.sourcePointInside === true ? a.phase1Identity.correctedCityBoundaryEvidence : null;
   const associationFootprint=Boolean(a.phase1Identity?.associationBoundaryDescription);
-  const mappedAreaZipLabel=associationFootprint ? 'Association footprint ZIP overlaps' : a.phase1Identity?.censusPlaceBoundaryDescription ? 'Census place ZIP overlaps' : mappedBoundaryDescription ? 'Mapped area ZIP overlaps' : 'Mapped neighborhood ZIP overlaps';
+  const mappedAreaZipLabel=associationFootprint ? 'ZIP areas overlapping this community' : 'Nearby ZIP areas';
   const separateCensusPlace=['MATCHED_CENSUS_PLACE_SEPARATE_IDENTITY_REVIEW','CONFIRMED_2025_SEPARATE_CENSUS_PLACE_WITH_2025_TILE'].includes(a.censusPlaceIdentityStatus);
   const historicMergedCommunity=a.censusPlaceIdentityStatus==='HISTORIC_PLACE_2020_CONSOLIDATED_INTO_CURRENT_CITY';
   const path=a.url;
@@ -58,15 +59,7 @@ export default function NamedLocalAreaPage() {
   // For source-point-verified city corrections use that actual point's ZCTA,
   // never the historic ZIPs from a wrongly assigned postal-city record.
   const verifiedSourcePointZctas=a.phase1Identity?.verifiedSourcePointZctas || [];
-  const areaZips=a.phase1Identity?.verifiedNeighborhoodZctaOverlap?.length
-    ? a.phase1Identity.verifiedNeighborhoodZctaOverlap
-    : a.phase1Identity?.verifiedCensusPlaceZctaOverlap?.length
-    ? a.phase1Identity.verifiedCensusPlaceZctaOverlap
-    : a.phase1Identity?.verifiedAssociationZctaOverlap?.length
-    ? a.phase1Identity.verifiedAssociationZctaOverlap
-    : verifiedSourcePointZctas.length ? verifiedSourcePointZctas
-    : outsideParentCity ? []
-    : a.phase1Identity?.safeOriginalPointCamera ? a.associatedZips : [];
+  const areaZips=neighborhoodShoppingZips(a);
   // If an old centroid disagrees with the associated research ZIPs, keep the
   // historical research readable, but do not suggest those ZIP-specific orders
   // as availability inside this named place.
@@ -80,7 +73,7 @@ export default function NamedLocalAreaPage() {
     {label:separateCensusPlace?`${a.parentCity} region`:outsideParentCity?`${contextualParentCity} area`:a.parentCity,href:contextualParentCityUrl},{label:a.name,href:path}];
   const openPlan=(p,planId)=>setRequest({open:true,program:p,planId});
   const selected=request.program;
-  const offer=selected?providerPageRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId)):null;
+  const offer=selected?regionalRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId),{programIds:[selected.programId],technologies:[selected.technology].filter(Boolean),zips:scopedZip?[scopedZip]:areaZips}):null;
   return <>
     <Seo title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}
@@ -89,20 +82,20 @@ export default function NamedLocalAreaPage() {
       <div className="fin-map-hero-header min-w-0">
         <div className="fin-city-hero-heading-row fin-map-hero-heading-row"><Breadcrumbs items={crumbs}/><MapHeroLocationSearch id="named-area-address-check" testId="named-area-hero-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" preferredState={a.state} testPrefix="named-area-search"/></MapHeroLocationSearch></div>
         <p className="text-xs font-bold uppercase tracking-[.16em] text-electric-deep">Local internet options</p>
-        <h1 className="mt-3 fin-results-h1 font-display font-extrabold text-ink">Internet providers in {a.name}</h1>
-        <p className="fin-map-hero-meta text-sm text-slate">{separateCensusPlace?`${stateName(a.state)}`:outsideParentCity?`Source location in ${contextualParentCity}, ${stateName(a.state)}`:`${a.parentCity}, ${stateName(a.state)}`} · {(a.phase1Identity?.verifiedNeighborhoodZctaOverlap?.length||a.phase1Identity?.verifiedAssociationZctaOverlap?.length||a.phase1Identity?.verifiedCensusPlaceZctaOverlap?.length) ? `${mappedAreaZipLabel}: ${areaZips.join(', ')}` : verifiedSourcePointZctas.length ? `Local source-point ZIP: ${verifiedSourcePointZctas.join(', ')}` : a.associatedZips.length ? `Related ZIP research: ${a.associatedZips.join(', ')}` : 'Address-level check needed'}</p>
+        <h1 className="mt-3 fin-results-h1 font-display font-extrabold text-ink">Internet providers {outsideParentCity&&!separateCensusPlace?"near":"in"} {a.name}</h1>
+        <p className="fin-map-hero-meta text-sm text-slate">{separateCensusPlace?`${stateName(a.state)}`:outsideParentCity?`Source location in ${contextualParentCity}, ${stateName(a.state)}`:`${a.parentCity}, ${stateName(a.state)}`} · {(a.phase1Identity?.verifiedNeighborhoodZctaOverlap?.length||a.phase1Identity?.verifiedAssociationZctaOverlap?.length||a.phase1Identity?.verifiedCensusPlaceZctaOverlap?.length) ? `${mappedAreaZipLabel}: ${areaZips.join(', ')}` : verifiedSourcePointZctas.length ? `Local ZIP: ${verifiedSourcePointZctas.join(', ')}` : a.associatedZips.length ? `Related ZIP research: ${a.associatedZips.join(', ')}` : 'Address-level check needed'}</p>
         {a.phase2StandaloneCityGuide && <Link className="mt-4 inline-block font-bold text-electric-deep underline" to={a.phase2StandaloneCityGuide}>Explore the independent {a.name} city guide →</Link>}
         {historicMergedCommunity && <p className="mt-2 text-sm leading-relaxed text-slate">Bethel Heights was consolidated into Springdale in August 2020. This is retained as historical local-community research, not a separate current municipality. <a href={a.phase1Identity?.consolidationSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Benton County consolidation order</a>.</p>}
-        {areaZips.length>1&&<div className="mt-2 flex flex-wrap items-center gap-2" data-testid="named-area-zip-scope"><label htmlFor="named-area-zip-focus" className="block text-sm font-semibold text-ink">Explore by ZIP area</label><select id="named-area-zip-focus" value={scopedZip} onChange={e=>focusZip(e.target.value)} className="rounded-lg border border-line bg-white px-3 py-2.5 font-semibold text-ink sm:max-w-xs"><option value="">All associated ZIP areas</option>{[...new Set(areaZips)].map(z=><option key={z} value={z}>ZIP {z}</option>)}</select>{scopedZip&&<Link to={`/zip/${scopedZip}`} className="block text-sm font-semibold text-electric-deep underline">Open full ZIP {scopedZip} research →</Link>}</div>}
+        {areaZips.length>1&&<div className="mt-2 flex flex-wrap items-center gap-2" data-testid="named-area-zip-scope"><label htmlFor="named-area-zip-focus" className="block text-sm font-semibold text-ink">Explore by ZIP area</label><select id="named-area-zip-focus" value={scopedZip} onChange={e=>focusZip(e.target.value)} className="rounded-lg border border-line bg-white px-3 py-2.5 font-semibold text-ink sm:max-w-xs"><option value="">All nearby ZIP areas</option>{[...new Set(areaZips)].map(z=><option key={z} value={z}>ZIP {z}</option>)}</select>{scopedZip&&<Link to={`/zip/${scopedZip}`} className="block text-sm font-semibold text-electric-deep underline">View ZIP {scopedZip} options →</Link>}</div>}
         {scopedZip&&areaZips.length===1&&<p className="mt-3 rounded-lg border border-line px-3 py-2 text-sm">Focusing on ZIP {scopedZip} · <Link className="underline" to={`/zip/${scopedZip}`}>Full ZIP research</Link></p>}
-        <p className="fin-results-intro">Compare local internet networks, then check your address for plans and availability.</p>
+        <p className="fin-results-intro">Compare internet providers, plans and local network coverage.</p>
       <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
         <div className="fin-map-hero-shopping min-w-0">
         <div id="named-area-plans" className="scroll-mt-24">
-        {programs.length?<CityPartnerOffers place={a.name} state={a.state} programs={programs} compact onChoose={openPlan} selectedZip={scopedZip} onClearZip={()=>focusZip('')}/>
-         :<><h2 className="font-display text-xl font-bold text-ink">Compare internet plans</h2><p className="mt-4 text-slate">Check your address to explore available internet plans.</p>
-          <button type="button" className="fin-btn-primary mt-4" onClick={()=>setRequest({open:true,program:null,planId:''})}>Get help finding internet</button></>}
+        {!programs.length && <><h2 className="font-display text-xl font-bold text-ink">Compare internet plans</h2><p className="mt-4 text-slate">Check your address to explore available internet plans.</p>
+          <button type="button" className="fin-btn-primary mt-4" onClick={()=>setRequest({open:true,program:null,planId:''})}>Request Service</button></>}
+          <AreaShopping key={`${a.name}:${scopedZip}`} place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip} onClearZip={()=>focusZip('')}/>
         </div>
         {mappedBoundaryDescription && a.phase1Identity?.geometrySourceUrl && <p className="px-1 text-xs leading-relaxed text-slate"><a className="font-semibold underline" href={a.phase1Identity.geometrySourceUrl} target="_blank" rel="noopener noreferrer">View geographic boundary source</a>.</p>}
         {correctedCityOutline?.residentialZctaOverlaps?.length>0 && <p className="px-1 text-xs leading-relaxed text-slate">Nearby ZIP areas: {correctedCityOutline.residentialZctaOverlaps.join(', ')}.</p>}
@@ -115,9 +108,11 @@ export default function NamedLocalAreaPage() {
       <div className="fin-container fin-local-shopping-nav-inner">
         <span className="fin-local-shopping-place"><strong>{a.name}</strong>{scopedZip && <small>ZIP {scopedZip}</small>}</span>
         <a className="fin-local-shopping-link" href="#named-area-plans">Compare plans</a>
-        <a className="fin-local-shopping-primary" href="#named-area-address-check">Check my address</a>
+        <a className="fin-local-shopping-primary" href="#named-area-address-check">See My Options</a>
       </div>
     </nav>
+    <AreaProviderCompare place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip}/>
+    <div className="fin-local-research-flow">
     <NeighborhoodDecisionResearch area={a} scopedZip={scopedZip} shoppingZips={areaZips} onFocusZip={focusZip} />
     <NamedAreaPeerComparison area={a} scopedZip={scopedZip} shoppingZips={areaZips} onFocusZip={focusZip} />
     <NeighborhoodGeographicContext area={a} scopedZip={scopedZip} shoppingZips={areaZips} onFocusZip={focusZip} />
@@ -145,6 +140,7 @@ export default function NamedLocalAreaPage() {
       <div className="flex flex-wrap gap-3">{[...new Set([...areaZips,...a.associatedZips])].map(z=><Link key={z} to={`/zip/${z}`} className="rounded-lg border border-line bg-white px-4 py-3 font-mono font-semibold text-electric-deep">ZIP {z} →</Link>)}</div>
       <Link to={contextualParentCityUrl} className="fin-link mt-5 inline-block font-bold">Compare internet across {contextualParentCity} →</Link>
     </Section>
+    </div>
     <OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(s=>({...s,open}))}
       zip={scopedZip||(areaZips.length===1?areaZips[0]:'')} city={separateCensusPlace?a.name:outsideParentCity?'':a.parentCity} state={a.state}
       provider={selected?.name||''} providerId={selected?.id||''} offer={offer} initialPlanId={request.planId}/>

@@ -1,3 +1,4 @@
+import {COMMERCIAL_PATHS} from "../content/commercialLandingPages.mjs";
 import {createHash} from "node:crypto";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
@@ -56,7 +57,7 @@ export async function collectPaths() {
   for(const family of ["city","neighborhood","zip","provider_city","provider_state","comparison","provider","static"]){
     for(const p of (families[family]||[]).slice(0,3))examples.push(p);
   }
-  return [...new Set([...examples,...local])].filter(p=>approved.includes(p));
+  return [...new Set([...examples,...local])].filter(p=>approved.includes(p)).concat(COMMERCIAL_PATHS.filter(p=>!approved.includes(p)));
 }
 
 export async function render(url) {

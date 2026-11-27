@@ -1,3 +1,4 @@
+import { customerFacingText, locationKindLabel } from "@/content/customerFacingText.mjs";
 import approval from '@/seo/publication-approval.json';
 import {protectZipLookup} from '@/seo/zipMigrationPolicy.mjs';
 import { useEffect, useId, useRef, useState } from "react";
@@ -175,22 +176,22 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
         <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float animate-rise" data-testid={`${testPrefix}-panel`}>
           {res?.message && (
             <p className="flex items-start gap-2 border-b border-line bg-flare-wash px-4 py-3 text-sm font-medium text-ink" data-testid={`${testPrefix}-status-${res.status}`}>
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-flare-ink" aria-hidden="true" /> {res.message}
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-flare-ink" aria-hidden="true" /> {customerFacingText(res.message)}
             </p>
           )}
-          {!res && loading && <p className="px-4 py-3 text-sm text-slate">Searching markets…</p>}
+          {!res && loading && <p className="px-4 py-3 text-sm text-slate">Finding locations…</p>}
           <ul id={listId} role="listbox" className="max-h-80 overflow-auto py-1">
             {(res?.suggestions || []).map((s, i) => {
-              const Icon = ICONS[s.kind];
+              const Icon = ICONS[s.kind] || MapPin;
               return (
                 <li key={s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
                   <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => choose(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-ink">{s.label}</span>
-                      <span className="block truncate text-sm text-slate">{s.sublabel}</span>
+                      <span className="block truncate font-semibold text-ink">{customerFacingText(s.label)}</span>
+                      <span className="block truncate text-sm text-slate">{customerFacingText(s.sublabel)}</span>
                     </span>
-                    <span className="fin-tag border-line-strong text-dim">{s.kind}</span>
+                    <span className="fin-tag border-line-strong text-dim">{locationKindLabel(s.kind)}</span>
                   </button>
                 </li>
               );

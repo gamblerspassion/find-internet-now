@@ -1,6 +1,7 @@
+import { correctSpectrumTechnology, localCandidateAllowed } from "../../content/localProviderVisibility.mjs";
 import type { MarketViewModel, ReportedNetwork } from "../../types/market";
 import { getProgramForCandidate, getPublicCheckoutHref, getProgramByName } from "../commercial/partnerCatalog.mjs";
-import { candidateRank, commercialTechnology, paidProgramInScope } from "../commercial/allSpeedMarketPolicy.mjs";
+import { candidateRank, commercialTechnology } from "../commercial/allSpeedMarketPolicy.mjs";
 import type { CommercialOffer, MarketOffers } from "../../types/offer";
 import type { ProviderProfile, Technology } from "../../types/provider";
 
@@ -41,7 +42,7 @@ export function buildProviderOptions(
   offers: MarketOffers | null,
   registry: Record<string, ProviderProfile> | null,
   consumerBrands: Record<string, { name: string; operator_ids: string[] }> = {},
-  commercialCandidates: { candidates?: { provider: string; provider_id: string; technology?: string; rank?: number; order_href?: string; address_qualified?: boolean }[] } | null = null,
+  commercialCandidates: { candidates?: { provider: string; provider_id: string; technology?: string; rank?: number; order_href?: string; address_qualified?: boolean; status?: string }[] } | null = null,
 ): ProviderOption[] {
   if (!market) return [];
   const brandByOperator = new Map<string, { id: string; name: string }>();
@@ -52,7 +53,7 @@ export function buildProviderOptions(
   market.networks.forEach((n) => groups.set(n.providerId, [...(groups.get(n.providerId) || []), n]));
   // An existing partner ZIP candidate earns prominent *address-check* placement,
   // never an invented orderable plan. FCC network identity remains independent.
-  const partners = (commercialCandidates?.candidates || []).filter(c=>paidProgramInScope(getProgramByName(c.provider),market.state || ""));
+  const partners = correctSpectrumTechnology(commercialCandidates?.candidates || [],market.dataStatus === "DIRECT" ? market.networks : []).filter(c=>localCandidateAllowed(c,market.state || "",market.zip));
   // Exact program names and retail identities come from the owner's archived
   // public 2026-11-14 ranked programs; never guess partner status from names.
   const candidateFor = (nets: ReportedNetwork[], brandId: string | null) =>
@@ -121,6 +122,7 @@ export function buildProviderOptions(
     if (o.partnerCandidate) return 1;
     if (o.offer?.sellable === true) return 0;
     const wired = o.technologies.some(t => t === "fiber" || t === "cable");
+    if ((o.reportedCoveragePct ?? 0) < 1) return 8;
     if (wired) return o.consumerBrandId ? 2 : 3;
     const wireless = o.technologies.includes("fixed_wireless");
     if (wireless) return o.consumerBrandId ? 4 : 5;

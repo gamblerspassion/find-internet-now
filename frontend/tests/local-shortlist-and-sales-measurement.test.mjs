@@ -26,7 +26,7 @@ test('provider cards use the strongest real tech-specific local reach, not an in
  assert.doesNotMatch(card,/providerLocalReason\(option\)|Why this provider appears/);
  assert.match(card,/const reach = fmtPct\(option.reportedCoveragePct\)/);
  assert.match(hero,/zip-evidence-mobile/);
- assert.match(hero,/Reported network reach and maximum speeds are not guaranteed household service/);
+ assert.match(hero,/Plans, prices and speeds vary by address/);
 });
 
 test('existing provider rankings remain untouched; there is no outcomes-based sort without real sales data',()=>{

@@ -16,7 +16,7 @@ export function PartnerPriceExamples({ program, compact = true, scope = "partner
       if (e.currentTarget.open) shopEvent("price_examples_opened", { zip, programId:program.id });
     }}>
       <summary className="cursor-pointer text-[11px] font-semibold text-electric-deep sm:text-xs">
-        Plan pricing history from ${summary.from.toFixed(2)}/mo
+        Previous advertised prices
       </summary>
       <div className="mt-3 grid gap-2 sm:grid-cols-2" data-testid={`${scope}-dated-plan-list`}>{prices.map((p,i) => (
         <div data-fin-disclosure-item="" hidden={!showAll && i>=limit} key={`${p.name}-${p.downloadMbps}-${p.monthlyUsd}`} className="rounded-md border border-line bg-ice px-3 py-2 text-xs">

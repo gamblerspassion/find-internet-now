@@ -62,9 +62,11 @@ test('name-search autocomplete resolves every moved name to its real city draft'
   assert.equal(hits[0].publicationStatus,'DRAFT_NOINDEX');
  }
 });
-test('named-area shopper uses verified source-point ZCTA, not original city ZIPs for offers',()=>{
+test('named-area shopper uses verified source-point ZCTA, not original city ZIPs for offers',async()=>{
  const src=fs.readFileSync(path.join(ROOT,'src/pages/Area/NamedLocalAreaPage.jsx'),'utf8');
- assert.match(src,/verifiedSourcePointZctas\.length \? verifiedSourcePointZctas/);
+ assert.match(src,/areaZips=neighborhoodShoppingZips\(a\)/);
+ const {neighborhoodShoppingZips}=await import('../src/content/localProviderVisibility.mjs');
+ assert.deepEqual(neighborhoodShoppingZips({associatedZips:['45240'],phase1Identity:{verifiedSourcePointZctas:['45218'],parentMunicipalGeography:{classification:'NAMED_AREA_POINT_IN_ANOTHER_EXISTING_CITY'}}}),['45218']);
  assert.match(src,/Historical source ZIP research only/);
- assert.match(src,/Local source-point ZIP/);
+ assert.match(src,/Local ZIP:/);
 });

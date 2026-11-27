@@ -36,5 +36,5 @@ test('featured city offer presents real brands and hero pricing, preserves map l
  assert.match(styles,/\.fin-premium-card \.fin-city-price-value strong/);
  assert.match(styles,/\.fin-city-shopping-hero \.fin-city-hero-offer\.is-featured/);
  assert.match(styles,/\.fin-city-hero-offer-logo img/);
- assert.ok(area.indexOf('<CityPartnerOffers compact')<area.indexOf('className="fin-area-map'));
+ assert.ok(area.indexOf('<AreaShopping')<area.indexOf('className="fin-area-map'));
 });

@@ -28,8 +28,9 @@ test('one compact source-backed offer row, without card research; all networks r
   assert.doesNotMatch(card,/onViewCoverage|onCompare|Why this provider appears/);
   assert.match(list,/shownFeatured = featured\.slice/);
   assert.match(list,/additional-reported-networks/);
-  assert.match(list,/More reported networks in this area/);
-  assert.match(list,/partnerCandidate/);
+  assert.match(list,/Other internet providers/);
+  assert.match(list,/isFeaturedOption/);
+  assert.match(src("src/content/localShoppingExperience.mjs"),/partnerCandidate/);
 });
 
 test('City, state and provider-city pages use compact real brand panels and the shared SIGNAL map', () => {
