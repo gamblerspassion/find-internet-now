@@ -81,7 +81,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const next=()=>setStep(n=>Math.min(3,n+1));
   const back=()=>setStep(n=>Math.max(1,n-1));
   const completeContact=Boolean(form.name.trim().length>=2&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&form.phone.replace(/\D/g,'').length>=10&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip));
-  const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
+  const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
     e.preventDefault();if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
     submitting.current=true;
