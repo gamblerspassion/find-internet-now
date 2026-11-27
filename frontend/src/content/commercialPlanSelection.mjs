@@ -11,11 +11,12 @@ const publicNationalPrice=p=>isCurrentShoppingPlan(p)&&p.sourceUrl&&p.sourceType
 export function allCommercialPlans(){
  return [...new Set(programs.map(p=>p.brandId))].flatMap(id=>getProviderPlanExamples(id).filter(p=>publicNationalPrice(p)&&byId.has(p.programId)).map(p=>({...p,id,connection:serviceTypes[p.programId]})));
 }
-export function commercialPlans(mode){
+export function commercialPlans(mode,{allTiers=false}={}){
  if(mode==='bundle')return []; // Bundle discounts have a separate evidence card; no invented combined price.
  const contract=new Set(CONTRACT_EVIDENCE.map(e=>e.programId));
  const filtered=allCommercialPlans().filter(p=>mode==='gig'?p.downloadMbps>=1000:mode==='fast'?p.downloadMbps>0:mode==='rural'?['fixed_wireless','satellite'].includes(p.connection):mode==='fiber'?p.connection==='fiber':mode==='wireless'?p.connection==='fixed_wireless':mode==='cheap'?p.priceMonthly<=50:mode==='gaming'?p.connection==='fiber':mode==='work'?p.connection==='fiber'||p.connection==='cable-or-fiber':mode==='contract'?contract.has(p.programId):true);
  const ranked=filtered.sort((a,b)=>['fast','gig'].includes(mode)?b.downloadMbps-a.downloadMbps||a.priceMonthly-b.priceMonthly:mode==='best'?byId.get(a.programId).rank-byId.get(b.programId).rank||a.priceMonthly-b.priceMonthly:a.priceMonthly-b.priceMonthly);
+ if(allTiers)return ranked;
  const seen=new Set();return ranked.filter(p=>{if(seen.has(p.programId))return false;seen.add(p.programId);return true;});
 }
 export function evidenceForMode(mode){

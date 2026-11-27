@@ -47,7 +47,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||"",city:draft?.city||city||"",state:draft?.state||state||""});
     setStep(1);setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent]);
-  const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip});
+  const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip,previousZip:f.zip,previousState:f.state});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
   useEffect(()=>{
     if(!open||!/^[0-9]{5}$/.test(form.zip)){setFeed(null);setLoading(false);return;}
@@ -139,7 +139,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           </label>
           {loading&&<p className="text-xs text-slate" role="status">Finding internet plan options for ZIP {form.zip}…</p>}
           {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
-            <select className={field} value={form.planId} onChange={set("planId")} data-testid="request-plan">
+            <select className={field} value={form.planId} onChange={e=>setForm(f=>({...f,planId:e.target.value,consent:false}))} data-testid="request-plan">
               <option value="">Please recommend a plan</option>
               {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? " — check price" : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
             </select>

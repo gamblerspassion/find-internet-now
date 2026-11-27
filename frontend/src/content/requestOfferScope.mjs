@@ -21,7 +21,9 @@ export function scopedRequestOffers({offer,feed,initialZip,initialState,zip,stat
 }
 export function requestProviderName({selectedId,initialId,initialName,activeOffer}={}){return activeOffer?.providerName||(selectedId&&selectedId===initialId?initialName:'')||selectedId||'Not sure';}
 export function canSubmitRequest({step,busy,completeContact,consent}={}){return step===3&&!busy&&completeContact===true&&consent===true;}
-export function planAfterMarketEdit({initialZip,initialState,initialPlanId,planId,offer,state,zip}={}){
+export function planAfterMarketEdit({initialZip,initialState,initialPlanId,planId,offer,state,zip,previousZip=initialZip,previousState=initialState}={}){
+ // Address-field blur/autofill may emit the same value. Do not discard a real selection.
+ if(sameRequestMarket(previousZip,previousState,zip,state))return planId||'';
  if(!stateMatches(initialState,state)||initialZip)return '';
  const plan=offer?.plans?.find(p=>p.planId===planId);
  if(offer?.requestScope&&!requestScopeApplies(offer,initialState,state,zip))return '';
