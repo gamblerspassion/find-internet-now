@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import "../NationalShopping.css";
 import { useState } from "react";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { useResource } from "@/hooks/useResource";
@@ -28,12 +29,13 @@ import { getProviderPlanExamples, providerPageRequestOffer, providerPriceHeadlin
  */
 export function ProvidersPage() {
   const res = useResource(loaders.providers());
+  const [query,setQuery]=useState("");
   if (res.status !== "success") return <Loading label="Loading provider directory…" />;
 
   const providers = res.data?.providers || [];
   const featured = featuredDirectoryProviders(providers);
   const groups = new Map();
-  for (const provider of providers) {
+  for (const provider of providers.filter(p=>p.name.toLowerCase().includes(query.trim().toLowerCase()))) {
     const first = provider.name?.trim().charAt(0)?.toUpperCase() || "#";
     const letter = /^[A-Z]$/.test(first) ? first : "#";
     if (!groups.has(letter)) groups.set(letter, []);
@@ -52,14 +54,14 @@ export function ProvidersPage() {
         jsonLd={[ld.breadcrumbs([{label:"Home",href:"/"},{label:"Internet providers",href:"/providers"}])]}
       />
       <main className="bg-white" data-testid="national-provider-directory">
-        <section className="border-b-2 border-electric bg-ink text-white" data-testid="provider-directory-shopping-hero">
+        <section className="fin-national-hero border-b-2 border-electric bg-ink text-white" data-testid="provider-directory-shopping-hero">
           <div className="fin-container py-9 sm:py-12">
             <p className="text-xs font-bold uppercase tracking-[.16em] text-electric">Internet providers nationwide</p>
             <h1 className="mt-3 max-w-4xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
               Explore internet providers in the U.S.
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-              Start with providers available through our shopping programs, or browse our complete A–Z reference list below.
+              Compare popular internet providers or browse the complete directory.
             </p>
             <div className="mt-7 max-w-3xl rounded-xl border border-white/20 bg-white p-4 text-ink shadow-lg sm:p-5" data-testid="provider-directory-check-availability">
               <p className="mb-2 text-sm font-bold text-ink sm:text-base">See which internet options are available at your address</p>
@@ -85,9 +87,9 @@ export function ProvidersPage() {
               {featured.map(provider => (
                 <li key={provider.profileId}>
                   <Link to={`/providers/${provider.profileId}`}
-                        className="flex min-h-[90px] h-full items-center gap-3 rounded-xl border border-line-strong bg-white p-3 transition-colors hover:border-electric hover:bg-mist focus-visible:outline-electric sm:p-4"
+                        style={providerBrandCssVars(provider.profileId)} className="fin-directory-featured-card"
                         data-testid={`featured-provider-${provider.profileId}`}>
-                    <ProviderMark profile={{id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null}} size="lg" />
+                    <ProviderMark profile={{id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null}} size="hero" />
                     <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-ink sm:text-base">{provider.name}</span>
                     <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />
                   </Link>
@@ -107,6 +109,8 @@ export function ProvidersPage() {
                 The directory includes companies outside our shopping programs.
               </p>
             </div>
+            <label className="fin-directory-search">Find a provider by name<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search providers" /></label>
+            <p role="status" className="text-sm text-slate">{directoryGroups.reduce((n,[,entries])=>n+entries.length,0)} providers found</p>
             <nav className="my-6 flex flex-wrap gap-1.5 sm:gap-2" aria-label="Jump to provider names by letter" data-testid="provider-directory-letters">
               {directoryGroups.map(([letter]) => (
                 <a key={letter} href={`#provider-letter-${letter === '#' ? 'numbers' : letter.toLowerCase()}`}
@@ -118,6 +122,7 @@ export function ProvidersPage() {
             </nav>
 
             <div className="space-y-9" data-testid="provider-directory-list">
+              {!directoryGroups.length&&<p>No providers match your search.</p>}
               {directoryGroups.map(([letter, entries]) => (
                 <section key={letter} id={`provider-letter-${letter === '#' ? 'numbers' : letter.toLowerCase()}`}
                          className="scroll-mt-8" aria-labelledby={`provider-heading-${letter === '#' ? 'numbers' : letter.toLowerCase()}`}>
@@ -199,7 +204,7 @@ export function ProviderPage() {
           <div className="fin-profile-breadcrumb"><Breadcrumbs items={crumbs} /></div>
           <div className="fin-profile-grid">
             <div className="fin-profile-main">
-              <div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/><span>INTERNET PLANS &amp; COVERAGE<br/><small>Explore with Find Internet Now</small></span></div>
+              <div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/><span>INTERNET PLANS &amp; COVERAGE</span></div>
               <h1>{profile.name}<span> Internet Plans &amp; Prices</span></h1>
               <p className="fin-profile-lead" data-testid="provider-editorial-intro">{content.lead}</p>
               <div className="fin-profile-tech" aria-label="Retail service types">{retailTechnologies.map(t=><TechTag key={t} tech={t}/>)}{profile.isFixture&&<DemoBadge/>}</div>
@@ -208,7 +213,7 @@ export function ProviderPage() {
                 <div><span>Advertised speeds up to</span><strong>{maxPublishedSpeed?fmtMbps(maxPublishedSpeed):'Varies'}</strong></div>
                 <div><span>Availability</span><strong>By address</strong></div>
               </div>
-              {priceHeadline&&<p className="fin-profile-price-note">Advertised examples. Discounts, plan terms and availability vary by address.</p>}
+              {priceHeadline&&<p className="fin-profile-price-note">Prices and offers vary by address.</p>}
               <div className="fin-profile-actions"><button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Check plans for my address <ArrowRight size={19}/></button><a href="#plans" className="fin-profile-secondary">Explore plans ↓</a></div>
               {profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-profile-official" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}
             </div>
@@ -216,7 +221,7 @@ export function ProviderPage() {
               <div className="fin-profile-service-panel">
                 <span className="fin-profile-panel-kicker">EXPLORE YOUR OPTIONS</span>
                 {productFamilies.length>0?<div className="fin-profile-families">{productFamilies.map(f=><a key={f.key} href={`#provider-family-${f.key}`} className="fin-profile-family"><div><strong>{f.label}</strong><span>{f.plans.length} plan {f.plans.length===1?'example':'examples'} · Compare options</span></div><ArrowRight size={19}/></a>)}</div>:<p className="fin-profile-empty">Compare internet options at your address.</p>}
-                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="compact" placeholder="Address or ZIP code" buttonLabel="Find plans" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plan availability and pricing depend on your address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
+                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="compact" placeholder="Address or ZIP code" buttonLabel="Find plans" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
               </div>
             </div>
           </div>

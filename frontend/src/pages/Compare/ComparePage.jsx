@@ -62,7 +62,7 @@ function MatchupCorner({ profile, plans, side, onChoose }) {
     style={{ "--fin-match-accent": theme.accent, "--fin-match-soft": theme.soft }}
     data-testid={`compare-matchup-corner-${profile.id}`}>
     <span className="fin-matchup-corner-kicker">{side === "a" ? "01 / CORNER A" : "02 / CORNER B"}</span>
-    <div className="fin-matchup-brand-logo"><ProviderMark profile={profile} size="lg" /></div>
+    <div className="fin-matchup-brand-logo"><ProviderMark profile={profile} size="hero" /></div>
     <h2>{profile.name}</h2>
     <p className="fin-matchup-tech">{profile.technologies?.slice(0, 3).join(" · ") || "Internet service"}</p>
     <div className="fin-matchup-corner-stats">
@@ -89,10 +89,10 @@ function MatchupHero({ pa, pb, aPlans, bPlans, sharedCount, providers, onChoose 
         <span className="fin-matchup-vs" aria-hidden="true">VS</span>
         <MatchupCorner profile={pb} plans={bPlans} side="b" onChoose={onChoose}/>
       </div>
-      <div className="fin-matchup-search-panel" data-testid="compare-matchup-address-search">
+      <details className="fin-matchup-address-disclosure" data-testid="compare-matchup-address-search"><summary>Check availability at your address</summary><div className="fin-matchup-search-panel">
         <div><h2>Which provider is right for your address?</h2><p>Enter your address or ZIP to explore internet options.</p></div>
         <LocationSearch variant="compact" buttonLabel="Find internet" testPrefix="compare-hero-search" />
-      </div>
+      </div></details>
       <nav className="fin-matchup-jump-links" aria-label="Comparison page sections">
         <a href="#quick-compare">At a glance</a><a href="#plans">Compare plans</a><a href="#shared">Local coverage</a><a href="#faq">FAQs</a>
       </nav>
@@ -123,7 +123,7 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
   const selected = comparisonPlanHighlights(plans);
   return <article className="fin-matchup-plan-card rounded-xl border-2 border-line bg-white p-5"
     style={{"--fin-match-accent":comparisonBrandTheme(profile.id).accent}} data-testid={`compare-plans-${profile.id}`}>
-    <div className="fin-matchup-plan-heading flex items-center gap-3"><ProviderMark profile={profile} size="lg" /><h3 className="font-display text-xl font-bold text-ink">{profile.name} plans & prices</h3></div>
+    <div className="fin-matchup-plan-heading flex items-center gap-3"><ProviderMark profile={profile} size="hero" /><h3 className="font-display text-xl font-bold text-ink">{profile.name} plans & prices</h3></div>
     {selected.length ? <div className="mt-4 space-y-3">{selected.map((plan,index)=><div key={plan.planId} className="rounded-lg border border-line bg-mist p-4" data-testid={`compare-plan-${profile.id}-${index}`}>
       <span className="text-[11px] font-bold uppercase tracking-wide text-electric-deep">{index===0?'Starting price':'Fastest plan'}</span>
       <p className="mt-1 font-semibold text-ink">{plan.shortName}</p>
@@ -273,9 +273,9 @@ export default function ComparePage() {
           style={{ "--fin-match-accent-a": comparisonBrandTheme(a).accent, "--fin-match-accent-b": comparisonBrandTheme(b).accent }}
           data-testid={`compare-discovery-${a}-${b}`}>
           <div className="fin-matchup-discovery-brands">
-            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===a)||{id:a,name:nameA}} size="lg" /><span>{nameA}</span></div>
+            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===a)||{id:a,name:nameA}} size="hero" /><span>{nameA}</span></div>
             <span className="fin-matchup-discovery-vs" aria-hidden="true">VS</span>
-            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===b)||{id:b,name:nameB}} size="lg" /><span>{nameB}</span></div>
+            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===b)||{id:b,name:nameB}} size="hero" /><span>{nameB}</span></div>
           </div>
           <span className="mt-3 block text-xs font-normal text-slate">{sharedCount.toLocaleString()} shared ZIP areas</span>
           <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-ink">View head-to-head comparison <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>

@@ -19,7 +19,13 @@ function normalizeArticle(a: any, fixture: boolean): ResearchArticle {
 }
 
 export async function listResearchArticles(): Promise<ResearchArticle[]> {
-  const j: any = await getJson(joinUrl(siteConfig.marketDataBaseUrl, "research/index.json"));
+  const url = joinUrl(siteConfig.marketDataBaseUrl, "research/index.json");
+  let j: any;
+  try { j = await getJson(url); } catch (error) {
+    if (url === "/data/research/index.json") throw error;
+    j = await getJson("/data/research/index.json");
+  }
+  if (!Array.isArray(j.articles)) throw new Error("Invalid research index");
   return (j.articles || []).map((a: any) => normalizeArticle(a, Boolean(j._fixture)));
 }
 

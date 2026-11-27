@@ -90,3 +90,5 @@
 @media(prefers-reduced-motion:reduce){.fin-matchup-discovery-card{transition:none}}
 
 .fin-matchup-hero h1 > span:not(.fin-matchup-title-vs){color:#fff;}
+
+.fin-matchup-hero h1,.fin-matchup-discovery h1{color:#fff!important}.fin-matchup-hero h1>span:not(.fin-matchup-title-vs){color:#fff!important}.fin-matchup-address-disclosure{max-width:1080px;margin:20px auto 0;color:#d9f5ef}.fin-matchup-address-disclosure>summary{cursor:pointer;font-weight:750;text-align:center;padding:12px}.fin-matchup-discovery-brand img{width:96px;height:54px}.fin-matchup-corner-stats span{font-size:13px}.fin-matchup-tech{font-size:14px}.fin-matchup-cta{font-size:15px}

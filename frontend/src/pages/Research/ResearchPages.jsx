@@ -1,3 +1,4 @@
+import "../NationalShopping.css";
 import { useParams, Link } from "react-router-dom";
 import { Download } from "lucide-react";
 import { useResource } from "@/hooks/useResource";
@@ -10,21 +11,23 @@ import { LocationSearch } from "@/components/search/LocationSearch";
 
 export function ResearchHome() {
   const res = useResource(loaders.research());
+  if (res.status === "error") return <div className="fin-container py-12"><EmptyState title="Research is temporarily unavailable."/><Link className="fin-link" to="/explore">Explore local coverage</Link><button className="fin-btn-secondary ml-4" onClick={()=>window.location.reload()}>Try again</button></div>;
   if (res.status !== "success") return <Loading />;
-  const [lead, ...rest] = res.data.articles;
+  const [lead, ...rest] = res.data.articles || [];
   return (
     <>
       <Seo title="Broadband Research Center" description="Original national broadband research: competition, speeds, geographic differences and connection alternatives." path="/research" />
-      <div className="border-b-2 border-ink bg-white">
+      <div className="fin-national-hero fin-research-hero">
         <div className="fin-container py-12">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Research", href: "/research" }]} />
           <p className="fin-eyebrow mt-6">Broadband intelligence</p>
-          <h1 className="mt-2 max-w-4xl font-display text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-6xl">Original research on how America connects.</h1>
+          <h1 className="mt-2 max-w-4xl font-display text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-6xl">Original research on how America connects.</h1><p className="fin-research-intro">Explore broadband competition, speeds and coverage across the United States.</p><div className="fin-research-links"><Link to="/explore">Explore coverage →</Link><Link to="/methodology">Our methodology →</Link></div>
         </div>
       </div>
-      <div className="fin-container grid gap-10 py-12 lg:grid-cols-[1.5fr_1fr]">
+      <div className="fin-container grid gap-6 py-12 lg:grid-cols-[1.3fr_1fr]">
+        {!lead&&<EmptyState title="No research articles are available right now."/>}
         {lead && (
-          <Link to={`/research/${lead.slug}`} className="group block" data-testid={`research-lead-${lead.slug}`}>
+          <Link to={`/research/${lead.slug}`} className="fin-research-lead group block" data-testid={`research-lead-${lead.slug}`}>
             <div className="fin-rule mb-5" />
             <p className="fin-eyebrow">{lead.category} · {lead.published}</p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight group-hover:text-electric sm:text-4xl">{lead.title}</h2>
@@ -32,9 +35,9 @@ export function ResearchHome() {
             {lead.findings[0] && <div className="mt-6"><FindingBlock finding={lead.findings[0]} /></div>}
           </Link>
         )}
-        <ul className="divide-y-2 divide-line border-y-2 border-ink">
+        <ul className="fin-research-grid">
           {rest.map((a) => (
-            <li key={a.slug}><Link to={`/research/${a.slug}`} className="group block py-5" data-testid={`research-item-${a.slug}`}>
+            <li key={a.slug}><Link to={`/research/${a.slug}`} className="fin-research-card group block" data-testid={`research-item-${a.slug}`}>
               <p className="fin-eyebrow">{a.category}</p>
               <h2 className="mt-1.5 font-display text-xl font-bold group-hover:text-electric">{a.title}</h2>
               <p className="mt-1 text-sm text-slate">{a.dek}</p>
@@ -49,18 +52,19 @@ export function ResearchHome() {
 export function ResearchArticle() {
   const { slug } = useParams();
   const res = useResource(loaders.article(slug));
+  if (res.status === "error") return <div className="fin-container py-12"><EmptyState title="Research is temporarily unavailable."/><Link className="fin-link" to="/explore">Explore local coverage</Link><button className="fin-btn-secondary ml-4" onClick={()=>window.location.reload()}>Try again</button></div>;
   if (res.status !== "success") return <Loading />;
   const { article: a } = res.data;
   if (!a) return <div className="fin-container py-20"><EmptyState title="Article not found." testId="article-not-found" /></div>;
   return (
     <article data-testid="research-article">
       <Seo title={a.title} description={a.dek} path={`/research/${a.slug}`} jsonLd={[ld.article(a)]} />
-      <header className="border-b-2 border-ink bg-mist fin-grid-bg">
+      <header className="fin-national-hero fin-research-hero">
         <div className="fin-container max-w-4xl py-14">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Research", href: "/research" }, { label: a.title, href: `/research/${a.slug}` }]} />
           <p className="fin-eyebrow mt-6">{a.category} · {a.published}</p>
           <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">{a.title}</h1>
-          <p className="fin-lede mt-4">{a.dek}</p>
+          <p className="fin-research-intro">{a.dek}</p>
           {a.isFixture && <div className="mt-4"><DemoBadge label="Demo article" /></div>}
         </div>
       </header>
