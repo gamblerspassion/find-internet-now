@@ -1,3 +1,4 @@
+import {keywordMarket} from './keywordMarketPriorities.mjs';
 /** Geographic discovery only; never used in provider or order selection. */
 export function compareGeographicPages(a,b){
  const rank=x=>Number.isInteger(x.coveragePageRank)&&x.coveragePageRank>0?x.coveragePageRank:Number.MAX_SAFE_INTEGER;
@@ -21,8 +22,8 @@ export function localResearchFocus(profiles=[],research={}){
 
 /** Rank the featured city shortcuts by the same geographic directory order.
  * The source-approved membership is preserved; never rank provider offers. */
-export function orderFeaturedStateCities(cities=[],approvedSlugs=[],directory=null){
+export function orderFeaturedStateCities(cities=[],approvedSlugs=[],directory=null,state=''){
  const approved=new Set(approvedSlugs);
  const ranks=new Map([...(directory?.cities||[]),...(directory?.phase2DraftCities||[]),...(directory?.phase2AdditionalDraftCities||[])].map(x=>[x.slug,x.coveragePageRank]));
- return cities.filter(c=>approved.has(c.slug)).map(c=>({...c,coveragePageRank:ranks.get(c.slug)})).sort(compareGeographicPages);
+ return cities.filter(c=>approved.has(c.slug)).map(c=>({...c,coveragePageRank:ranks.get(c.slug)})).sort((a,b)=>(keywordMarket(state,a.slug)?.rank??10000)-(keywordMarket(state,b.slug)?.rank??10000)||compareGeographicPages(a,b));
 }

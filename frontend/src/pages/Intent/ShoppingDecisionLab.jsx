@@ -9,7 +9,7 @@ export function ShoppingDecisionLab({mode}){const p=profiles[mode];const [v,set]
 const cost=v.every(x=>x!=='')?firstYearCost({intro:+v[0],regular:+v[1],months:+v[2],fees:+v[3],monthlyFees:+v[4]}):null;
 const stream=screens[0]*5+screens[1]*15+screens[2]*5;
 const bundleValid=bundle.every(x=>x!==''&&Number.isFinite(+x)&&+x>=0),difference=bundleValid?12*(+bundle[0]+ +bundle[1]- +bundle[2])- +bundle[3]:null;
-const speedValid=speeds.every(x=>x!==''&&Number.isFinite(+x)&&+x>0);
+const speedValid=speeds.length===4&&speeds.every(x=>x!==''&&Number.isFinite(+x)&&+x>0);
 return <section className="fin-decision-lab" id="decision-lab"><div className="fin-decision-heading"><p>YOUR SHOPPING LAB</p><h2>{p[0]}</h2><span>{p[1]}</span></div><div className="fin-decision-grid"><div>
 {['cheap','deals'].includes(mode)&&<div className="fin-decision-inputs">{['Introductory monthly rate','Regular monthly rate','Introductory months','One-time fees','Additional monthly fees'].map((label,i)=><label key={label}>{label}<input type="number" min="0" max={i===2?12:undefined} step={i===2?1:'.01'} value={v[i]} onChange={e=>set(a=>a.map((x,j)=>i===j?e.target.value:x))}/></label>)}</div>}
 {mode==='tv'&&<div className="fin-decision-inputs">{['Standalone internet monthly total','Separate TV monthly total','Bundle monthly total','Extra one-time bundle costs'].map((label,i)=><label key={label}>{label}<input type="number" min="0" step=".01" value={bundle[i]} onChange={e=>setBundle(a=>a.map((x,j)=>i===j?e.target.value:x))}/></label>)}</div>}

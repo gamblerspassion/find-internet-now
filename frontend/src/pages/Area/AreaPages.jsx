@@ -81,7 +81,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
   const path=localGuide?localGuidePath(overview.state,overview.citySlug):cityPath;
   const crumbs = [{ label: "Home", href: "/" }, { label: overview.stateName, href: `/internet/${overview.state.toLowerCase()}` }, ...(kind === "city" ? [{ label: overview.city, href: cityPath }] : []), ...(localGuide?[{label:"Affordable internet",href:path}]:[])];
   const total = overview.zips.length || 1;
-  const approvedStateCities = kind === "state" ? orderFeaturedStateCities(overview.cities, approvedCitySlugs, stateCityDirectory) : [];
+  const approvedStateCities = kind === "state" ? orderFeaturedStateCities(overview.cities, approvedCitySlugs, stateCityDirectory, overview.state) : [];
   // On city pages, satellite is a genuine category of local internet options.
   // A Starlink-led city must not display an empty "no networks" block merely
   // because it has no wired FCC reporters.
