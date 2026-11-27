@@ -134,11 +134,11 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan (optional)
             <select className={field} value={form.planId} onChange={set("planId")} data-testid="request-plan">
               <option value="">Please recommend a plan</option>
-              {plans.map(p=><option key={p.planId} value={p.planId}>{p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? ` — reference price $${p.priceMonthly}/mo` : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
+              {plans.map(p=><option key={p.planId} value={p.planId}>{p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? " — check price" : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
             </select>
           </label>:<p className="rounded bg-ice px-3 py-2 text-sm text-ink">Not seeing a plan you like? We can help you find the right internet option for your home.</p>}
           {plans.length>0 && <p className="text-xs text-slate">Check your address for available plans and offers.</p>}
-          {selected&&<p className="rounded bg-ice px-3 py-2 text-xs text-slate">{selected.name}{selected.priceMonthly!=null ? <> · {selected.isHistoricalExample ? "Reference price" : selected.marketSpecificPromotion ? "Select-market offer" : "Plan price"} <strong>${selected.priceMonthly}/mo</strong></>:null}. {selected.marketSpecificPromotion ? "Select-market promotion (address verification required)." : "We’ll check your address and follow up."}</p>}
+          {selected&&<p className="rounded bg-ice px-3 py-2 text-xs text-slate">{selected.name}{selected.priceMonthly!=null && !selected.isHistoricalExample ? <> · {selected.marketSpecificPromotion ? "Select-market offer" : "Plan price"} <strong>${selected.priceMonthly}/mo</strong></>:null}. {selected.marketSpecificPromotion ? "Select-market promotion (address verification required)." : "We’ll check your address and follow up."}</p>}
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
@@ -172,8 +172,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <h3 className="mb-2 font-semibold text-ink">Review your service request</h3>
             <p><strong>Provider:</strong> {selectedProviderName}</p>
             <p><strong>Plan:</strong> {selected?.name||"Request a recommendation"}</p>
-            {selected && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>{selected.isHistoricalExample ? "Reference price:" : "Plan price:"}</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
-            {selected && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
+            {selected && !selected.isHistoricalExample && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>Plan price:</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
+            {selected && !selected.isHistoricalExample && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
             <p><strong>Name:</strong> {form.name}</p>
             <p><strong>Contact:</strong> {form.phone} · {form.email}</p>
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>

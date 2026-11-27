@@ -186,7 +186,8 @@ export function ProviderPage() {
   const priceExamples = getProviderPlanExamples(profile.id);
   const currentExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.marketSpecificPromotion);
   const priceHeadline = providerPriceHeadline(currentExamples);
-  const productFamilies = groupProviderPlans(priceExamples, profile.id);
+  const shoppingExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.isDemo);
+  const productFamilies = groupProviderPlans(shoppingExamples, profile.id);
   const presentation = providerProfilePresentation(profile.id);
   const maxPublishedSpeed = Math.max(0,...currentExamples.map(p=>Number(p.downloadMbps)||0));
   const retailTechnologies = providerRetailTechnologies(profile, priceExamples);
@@ -228,7 +229,8 @@ export function ProviderPage() {
         </div>
       </section>
       <nav className="fin-provider-section-nav border-b border-line bg-white" style={providerBrandCssVars(profile.id)} aria-label="Provider page sections" data-testid="provider-section-navigation"><div className="fin-container flex flex-wrap gap-x-6 gap-y-2 py-3 text-xs font-semibold text-electric-deep sm:text-sm"><a href="#plans">Plans & prices</a><a href="#buyer-guide">Buying guide</a><a href="#compare">Compare providers</a><a href="#geography">Local coverage</a><a href="#questions">FAQs</a></div></nav>
-      <ProviderPlanCards key={profile.id} profile={profile} plans={priceExamples} program={partnerProgram} onChoose={choose} />
+      <ProviderPlanCards key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
+      {priceExamples.some(p=>p.isHistoricalExample)&&<Section id="past-prices" eyebrow="Pricing research" title="Previous advertised plans"><details className="rounded-lg border border-line p-4"><summary className="cursor-pointer font-semibold">View previous prices</summary><p className="mt-3 text-sm text-slate">Past advertised prices, not current offers.</p><ul className="mt-3 divide-y divide-line">{priceExamples.filter(p=>p.isHistoricalExample).map(p=><li key={p.planId} className="py-3"><strong>{p.shortName}</strong> · ${p.priceMonthly}/mo · {p.checkedOn}<p className="text-sm text-slate">{p.terms}</p></li>)}</ul></details></Section>}
       <ProviderBuyingGuide profile={profile} content={content} onChoose={choose} />
       <ProviderComparisons profile={profile} comparisons={consumerComparisons} />
       {providerInsight && <Section id="connections" eyebrow="Connection types" title={`Which internet connections ${profile.name} reports`} lede="Use the connection type to compare what may be available. A provider can use different technologies in different communities.">
@@ -264,7 +266,7 @@ export function ProviderPage() {
       <Section id="markets" eyebrow="Find internet locally" title={`Explore ${profile.name} near you`} lede={`Use the state links above or search any ZIP code. The locations below help you explore network reports; available plans require an address check.`}>
         {markets.length ? (
           <div className="overflow-x-auto rounded-lg border-2 border-ink"><table className="fin-table min-w-[640px]" data-testid="provider-markets-table">
-            <thead><tr><th>ZIP market</th><th>Technology</th><th>Max down</th><th>Max up</th><th>Reported reach</th></tr></thead>
+            <thead><tr><th>ZIP area</th><th>Technology</th><th>Max down</th><th>Max up</th><th>Reported reach</th></tr></thead>
             <tbody>{markets.flatMap((m) => m.networks.filter((n) => (profile.sourceOperatorIds || [profile.id]).includes(n.providerId)).map((n) => (
               <tr key={`${m.zip}-${n.technology}`}><td><Link to={`/zip/${m.zip}`} className="font-semibold text-electric hover:underline">{m.zip} · {m.areaLabel}, {m.state}</Link></td><td><TechTag tech={n.technology} /></td><td className="fin-mono-num !text-ink">{fmtMbps(n.maxDownMbps)}</td><td className="fin-mono-num !text-ink">{fmtMbps(n.maxUpMbps)}</td><td className="fin-mono-num !text-ink">{fmtPct(n.reportedCoveragePct)}</td></tr>)))}</tbody>
           </table></div>

@@ -1,5 +1,5 @@
-import { COMMERCIAL_PATHS } from "../src/content/commercialLandingPages.mjs";
 #!/usr/bin/env node
+import { COMMERCIAL_PATHS } from "../src/content/commercialLandingPages.mjs";
 /**
  * One source-evidence publication ledger for ALL route families. This file owns
  * sitemap candidates, national prerender route input, and audit reason codes.
@@ -137,7 +137,7 @@ for(const pair of pairs){
 }
 const staticPages=['/','/find','/providers','/compare','/research','/technology','/moving','/lower-bill','/disconnected','/about','/how-it-works','/methodology','/contact','/privacy','/terms'];
 for(const p of staticPages)add('static',p,true,'essential_site_route');
-for(const p of COMMERCIAL_PATHS)add('static',p,true,'commercial_landing_pending_render_qa');
+for(const p of COMMERCIAL_PATHS)add('static',p,false,'commercial_landing_pending_render_qa');
 for(const tech of ['fiber','cable','fixed-wireless','dsl','satellite'])add('static',`/technology/${tech}`,true,'technology_reference_guide');
 for(const article of json('research/index.json').articles)add('static',`/research/${article.slug}`,true,'sourced_research_guide');
 for(const arr of Object.values(approved))arr.sort();

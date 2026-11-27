@@ -1,3 +1,4 @@
+import {isCurrentShoppingPlan} from "@/content/commercialPlanSelection.mjs";
 import { comparisonEvidenceMeta } from '@/content/nationalPageFamilyContent.mjs';
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -130,7 +131,7 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
       <p className="mt-2 font-display text-2xl font-extrabold text-ink">${Number(plan.priceMonthly).toFixed(2)}<span className="ml-1 text-sm font-normal text-slate">/mo</span></p>
       <p className="mt-1 text-sm text-slate">{labelSpeed(plan.downloadMbps)} advertised download</p>
       {plan.terms && <p className="mt-2 text-xs text-slate">{plan.terms}</p>}
-      <button type="button" className="fin-matchup-plan-cta mt-3 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,plan.planId)} data-testid={`compare-choose-${profile.id}-${plan.planId}`}>Get this offer <ArrowRight className="h-4 w-4" /></button>
+      <button type="button" className="fin-matchup-plan-cta mt-3 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,plan.planId)} data-testid={`compare-choose-${profile.id}-${plan.planId}`}>Check this plan <ArrowRight className="h-4 w-4" /></button>
     </div>)}</div> : <p className="mt-4 text-sm text-slate">We can help compare {profile.name} options for your address, even without a listed plan price.</p>}
     <button type="button" className="fin-matchup-outline-cta mt-4 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,'')} data-testid={`compare-request-${profile.id}`}>Check {profile.name} at my address <ArrowRight className="h-4 w-4"/></button>
     <Link to={`/providers/${profile.id}`} className="fin-link mt-3 block text-center text-sm">More about {profile.name}</Link>
@@ -196,17 +197,17 @@ export default function ComparePage() {
   if(res.status!=="success") return <Loading />;
   const {providers,pa,pb,markets=[],sharedCount=0,sharedStates=0,sharedByState={},suggestedPairs=[],providerInsights=[]}=res.data;
   const title=pa&&pb?`${pa.name} vs ${pb.name}`:'Compare internet providers';
-  const aPlans=pa?getProviderPlanExamples(pa.id).filter(p=>!p.isHistoricalExample&&!p.marketSpecificPromotion&&!p.isDemo):[];
-  const bPlans=pb?getProviderPlanExamples(pb.id).filter(p=>!p.isHistoricalExample&&!p.marketSpecificPromotion&&!p.isDemo):[];
+  const aPlans=pa?getProviderPlanExamples(pa.id).filter(isCurrentShoppingPlan):[];
+  const bPlans=pb?getProviderPlanExamples(pb.id).filter(isCurrentShoppingPlan):[];
   const canonical=pa&&pb?comparisonPath(pa.id,pb.id):'/compare';
-  const indexEligible=pa&&pb?isComparisonIndexEligible(pa.id,pb.id,sharedCount,aPlans,bPlans):!pair;
+  const indexEligible=pa&&pb?isComparisonIndexEligible(pa.id,pb.id,sharedCount):!pair;
   const faqs=pa&&pb?comparisonFaqs(pa,pb,aPlans,bPlans,sharedCount):[];
   const openRequest=(profile,planId='')=>{
     shopEvent('comparison_request_opened',{providerId:profile?.id||'',planId,compareA:pa?.id,compareB:pb?.id,page:'comparison-page'});
     setRequest({open:true,provider:profile,planId});
   };
   const choice=request.provider;
-  const choicePlans=choice?getProviderPlanExamples(choice.id):[];
+  const choicePlans=choice?getProviderPlanExamples(choice.id).filter(isCurrentShoppingPlan):[];
   const requestOffer=choice?providerPageRequestOffer(choice.id,choice.name,choicePlans):null;
   const crumbs=[{label:'Home',href:'/'},{label:'Compare',href:'/compare'},...(pa&&pb?[{label:title,href:canonical}]:[])];
   return <>
@@ -225,7 +226,7 @@ export default function ComparePage() {
         </div></div>}
     {pa&&pb ? <>
       <ShopperSummary pa={pa} pb={pb} aPlans={aPlans} bPlans={bPlans} sharedCount={sharedCount} onChoose={openRequest}/>
-      <Section id="plans" eyebrow="Compare prices" title={`${pa.name} and ${pb.name} internet plan examples`} tone="mist" lede="Choose a price or speed tier to request an offer for your home. If the provider you prefer is not suitable, we can help you compare other options.">
+      <Section id="plans" eyebrow="Compare prices" title={`${pa.name} and ${pb.name} internet plan examples`} tone="mist" lede="Compare published plans and check availability at your address.">
         <div className="grid gap-4 lg:grid-cols-2" data-testid="compare-price-cards">
           <ComparisonPlanCards profile={pa} plans={aPlans} onChoose={openRequest}/>
           <ComparisonPlanCards profile={pb} plans={bPlans} onChoose={openRequest}/>

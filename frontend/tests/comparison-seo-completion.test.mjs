@@ -46,14 +46,15 @@ test('every selected comparison gives real offer choices or an honest no-price r
       const p=getProviderPlanExamples(brand);
       const high=comparisonPlanHighlights(p);
       assert.ok(high.length<=2);
-      if(p.length){
+      const current=p.filter(x=>!x.isHistoricalExample&&!x.marketSpecificPromotion&&!x.isDemo);
+      if(current.length){
         assert.ok(high.length>=1);
         assert.ok(high.every(x=>p.some(y=>y.planId===x.planId)));
-        const offer=providerPageRequestOffer(brand,brands[brand].name,p);
+        const offer=providerPageRequestOffer(brand,brands[brand].name,current);
         assert.equal(offer.sellable,false);
         for(const chosen of high)assert.ok(offer.plans.find(x=>x.planId===chosen.planId));
         examples.push(...high);
-      }else assert.equal(high.length,0);
+      }else {assert.equal(high.length,0);assert.equal(providerPageRequestOffer(brand,brands[brand].name,current),null);}
     }
   }
   assert.ok(examples.length>30);
