@@ -567,9 +567,9 @@ export const GUIDE_SOURCE_LINKS={
   "prepaid": [
     [
       "Xfinity NOW Internet",
-      "Prepaid internet without a credit check",
-      "Check address eligibility and initial payment.",
-      "https://www.xfinity.com/now/internet"
+      "NOW100: $30/mo; NOW200: $45/mo",
+      "Provider support lists 100 and 200 Mbps tiers, with no credit check or annual contract for eligible customers. Confirm current address eligibility, payment and actual speed terms directly.",
+      "https://www.xfinity.com/support/articles/now-internet-overview"
     ]
   ],
   "unlimited": [

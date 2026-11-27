@@ -122,6 +122,10 @@ const SHOPPING_CATEGORIES = [
   [Globe,"Internet deals","Compare published offers","/internet-deals"],
   [HomeIcon,"Gigabit internet","Compare 1 Gig and faster plans","/gigabit-internet"],
   [Smartphone,"Internet & mobile","Explore qualifying bundle savings","/internet-mobile-bundles"],
+  [Globe,"Cable internet","Compare cable-capable providers","/cable-internet"],
+  [HomeIcon,"Internet & TV","Compare package costs","/internet-tv-bundles"],
+  [Globe,"Satellite internet","Compare equipment and service","/satellite-internet"],
+  [HomeIcon,"Internet for apartments","Plan your move-in connection","/internet-for-apartments"],
 ];
 function ShoppingCategories(){return <Section id="shopping-categories" eyebrow="Shop by what matters" title="Find the right internet plan" className="!py-9 sm:!py-16" aside={<Link className="fin-btn-secondary" to="/best-internet">Explore all options</Link>}><div className="fin-home-category-grid">{SHOPPING_CATEGORIES.map(([Icon,title,description,to])=><Link key={to} to={to} className="fin-home-category"><span className="fin-home-category-icon"><Icon size={23} aria-hidden="true"/></span><span><strong>{title}</strong><small>{description}</small></span><ArrowRight size={19} aria-hidden="true"/></Link>)}</div></Section>;}
 const HOME_COMPARISONS=[['att','AT&T','xfinity','Xfinity'],['frontier','Frontier','brightspeed','Brightspeed'],['metronet','T-Mobile Fiber','frontier','Frontier']];
