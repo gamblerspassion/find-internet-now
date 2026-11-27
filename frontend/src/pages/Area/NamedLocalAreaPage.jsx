@@ -1,4 +1,4 @@
-import { AreaReportedProviders } from "@/components/providers/AreaReportedProviders";
+import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
 import { neighborhoodShoppingZips } from "@/content/localProviderVisibility.mjs";
 import {canonicalLocalParent} from '@/seo/localParentAliases.mjs';
 import {isNamedLocalityLabel} from '@/content/namedLocalityLabel.mjs';
@@ -20,7 +20,6 @@ import { MapHeroLocationSearch } from "@/components/search/MapHeroLocationSearch
 import { Seo, ld } from '@/seo/Seo';
 import { stateName } from '@/config/states';
 import { StaticShoppingMap } from '@/components/map/static/StaticShoppingMap';
-import { CityPartnerOffers } from '@/components/providers/CityPartnerOffers';
 import { selectCityPartnerPrograms } from '@/content/cityPartnerPrograms.mjs';
 import { OnlineRequestDialog } from '@/components/checkout/DeferredRequestDialog';
 import { providerPageRequestOffer, getProviderPlanExamples } from '@/content/providerPlans.mjs';
@@ -94,10 +93,9 @@ export default function NamedLocalAreaPage() {
         </div>
         <div className="fin-map-hero-shopping min-w-0">
         <div id="named-area-plans" className="scroll-mt-24">
-        {programs.length?<CityPartnerOffers place={a.name} state={a.state} programs={programs} compact onChoose={openPlan} selectedZip={scopedZip} onClearZip={()=>focusZip('')}/>
-         :<><h2 className="font-display text-xl font-bold text-ink">Compare internet plans</h2><p className="mt-4 text-slate">Check your address to explore available internet plans.</p>
+        {!programs.length && <><h2 className="font-display text-xl font-bold text-ink">Compare internet plans</h2><p className="mt-4 text-slate">Check your address to explore available internet plans.</p>
           <button type="button" className="fin-btn-primary mt-4" onClick={()=>setRequest({open:true,program:null,planId:''})}>Get help finding internet</button></>}
-          <AreaReportedProviders rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} programs={programs}/>
+          <AreaShopping key={`${a.name}:${scopedZip}`} place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip} onClearZip={()=>focusZip('')}/>
         </div>
         {mappedBoundaryDescription && a.phase1Identity?.geometrySourceUrl && <p className="px-1 text-xs leading-relaxed text-slate"><a className="font-semibold underline" href={a.phase1Identity.geometrySourceUrl} target="_blank" rel="noopener noreferrer">View geographic boundary source</a>.</p>}
         {correctedCityOutline?.residentialZctaOverlaps?.length>0 && <p className="px-1 text-xs leading-relaxed text-slate">Nearby ZIP areas: {correctedCityOutline.residentialZctaOverlaps.join(', ')}.</p>}
@@ -113,6 +111,8 @@ export default function NamedLocalAreaPage() {
         <a className="fin-local-shopping-primary" href="#named-area-address-check">Check my address</a>
       </div>
     </nav>
+    <AreaProviderCompare place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip}/>
+    <div className="fin-local-research-flow">
     <NeighborhoodDecisionResearch area={a} scopedZip={scopedZip} shoppingZips={areaZips} onFocusZip={focusZip} />
     <NamedAreaPeerComparison area={a} scopedZip={scopedZip} shoppingZips={areaZips} onFocusZip={focusZip} />
     <NeighborhoodGeographicContext area={a} scopedZip={scopedZip} shoppingZips={areaZips} onFocusZip={focusZip} />
@@ -140,6 +140,7 @@ export default function NamedLocalAreaPage() {
       <div className="flex flex-wrap gap-3">{[...new Set([...areaZips,...a.associatedZips])].map(z=><Link key={z} to={`/zip/${z}`} className="rounded-lg border border-line bg-white px-4 py-3 font-mono font-semibold text-electric-deep">ZIP {z} →</Link>)}</div>
       <Link to={contextualParentCityUrl} className="fin-link mt-5 inline-block font-bold">Compare internet across {contextualParentCity} →</Link>
     </Section>
+    </div>
     <OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(s=>({...s,open}))}
       zip={scopedZip||(areaZips.length===1?areaZips[0]:'')} city={separateCensusPlace?a.name:outsideParentCity?'':a.parentCity} state={a.state}
       provider={selected?.name||''} providerId={selected?.id||''} offer={offer} initialPlanId={request.planId}/>

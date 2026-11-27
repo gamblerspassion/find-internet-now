@@ -13,7 +13,7 @@ import { offerRailState, nextOfferRailScroll } from '@/content/localShoppingPres
 /** Displays actual city commercial programs, including single-program markets,
  * separate AT&T Fiber vs Internet Air, and Starlink's tracked handoff.
  */
-export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip }) {
+export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const listRef = useRef(null);
   const [scrollState, setScrollState] = useState({ more: false, back: false });
@@ -50,7 +50,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
         {(scrollState.more || scrollState.back) && <button type="button" className="fin-city-browse-offers" onClick={browseMore} aria-controls="city-offer-rail" data-testid="city-browse-more-offers">{scrollState.more ? <>More options <ChevronDown size={15} aria-hidden="true"/></> : <>Back to first <ChevronUp size={15} aria-hidden="true"/></>}</button>}
       </div>
     </div>
-    {filters.length > 0 && <div className="fin-city-offer-filters" role="group" aria-label="Filter internet options by connection type" data-testid="city-hero-tech-filters">
+    {showFilters && filters.length > 0 && <div className="fin-city-offer-filters" role="group" aria-label="Filter internet options by connection type" data-testid="city-hero-tech-filters">
       {filters.map(filter => <button type="button" key={filter.id}
         onClick={() => { setActiveFilter(filter.id); shopEvent('city_offer_filter', {category: filter.id, page:'city-hero'}); }} aria-pressed={activeCategory === filter.id}
         className={`fin-city-offer-filter ${activeCategory === filter.id ? 'is-active' : ''}`}>{filter.label}</button>)}
@@ -61,7 +61,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
           .filter(p => p.programId === program.id && p.isHistoricalExample !== true && !p.marketSpecificPromotion)
           .slice(0, 2);
         const selected = { id: program.brandId, name: program.name, programId: program.id, technology:program.technology };
-        const featured = program.id === programs[0]?.id;
+        const featured = program.id === (leadingProgramId||programs[0]?.id);
         const display = featuredOfferPresentation(program, state, plans);
         const price = cityPriceParts(display.price?.amount);
         return <article key={program.id}
@@ -75,7 +75,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
               {featured && <span className="fin-city-hero-featured-badge" data-testid="city-featured-provider-badge">✦ FEATURED</span>}
               <h3 className="fin-results-provider-name">{program.name}</h3>
               <span className="fin-results-provider-kind">{display.serviceType}</span>
-              {display.detail && <span className="fin-results-wireless-detail">{display.detail}</span>}
+              
             </div>
           </div>
           <div className="fin-results-provider-speed"><span className="fin-results-metric-eyebrow">{display.eyebrow}</span><strong>{display.benefit || (display.maxDown ? fmtMbps(display.maxDown) : 'See available speeds')}</strong></div>
@@ -83,7 +83,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
             {price ? <><span className="fin-results-metric-eyebrow">Starting at</span>
               <div className="fin-city-price-value" aria-label={`Starting at $${display.price.amount.toFixed(2)} per month`}>
                 <strong>${price.whole}{price.cents}<small>/mo</small></strong>
-              </div><span className="fin-results-price-qualifier" title={display.price.terms}>Confirm by address</span></> : <><span className="fin-results-metric-eyebrow">Plans</span><strong className="fin-results-provider-no-price">See available prices</strong></>}
+              </div><details className="fin-offer-terms"><summary>Offer terms</summary><span>{display.price.terms}</span></details></> : <><span className="fin-results-metric-eyebrow">Plans</span><strong className="fin-results-provider-no-price">See available prices</strong></>}
           </div>
           <div className="fin-results-provider-action">
           {program.checkoutHref ? <a href={program.checkoutHref} rel="noopener noreferrer sponsored" target="_blank" className="fin-results-order-button fin-city-offer-cta"

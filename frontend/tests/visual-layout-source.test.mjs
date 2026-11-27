@@ -28,7 +28,7 @@ test('one compact source-backed offer row, without card research; all networks r
   assert.doesNotMatch(card,/onViewCoverage|onCompare|Why this provider appears/);
   assert.match(list,/shownFeatured = featured\.slice/);
   assert.match(list,/additional-reported-networks/);
-  assert.match(list,/More reported networks in this area/);
+  assert.match(list,/Other internet providers/);
   assert.match(list,/partnerCandidate/);
 });
 

@@ -81,7 +81,8 @@ test('source-level map integration retains truthful geography and satellite engi
   assert.doesNotMatch(region,/legend:|ZIP-area outline|Local area boundary|State boundary/);
   assert.match(engine,/fin-region-outline-\$\{layerType\}/);
   assert.match(engine,/"literal", zips/);
-  assert.match(area,/CityPartnerOffers/);
+  assert.match(area,/<AreaShopping/);
+  assert.match(source('src/components/providers/AreaShopping.jsx'),/<CityPartnerOffers compact/);
   assert.match(area,/city-standalone-programs/);
 });
 
@@ -112,7 +113,7 @@ test('city map navigation only activates ZIP-to-city destinations after a releas
   const area=source('src/pages/Area/AreaPages.jsx');
   assert.match(map,/onZipClick: \(zip\) =>/);
   assert.match(map,/cbs\.current\.onZipClick/);
-  assert.match(area,/onClearZip=\{\(\) => setSelectedZip\(null\)\}/);
+  assert.match(area,/onClearZip=\{\(\)\s*=>\s*setSelectedZip\(null\)\}/);
   assert.match(area,/setSelectedZip\(normalized\)/);
 });
 

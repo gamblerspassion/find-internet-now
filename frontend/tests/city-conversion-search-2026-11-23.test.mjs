@@ -9,7 +9,7 @@ test('city shows genuine commercial program cards in LEFT HERO next to right map
   const area=src('pages/Area/AreaPages.jsx');
   const head=area.indexOf('<section className={`fin-area-hero');
   const map=area.indexOf('className="fin-area-map',head);
-  const heroOffers=area.indexOf('<CityPartnerOffers compact',head);
+  const heroOffers=area.indexOf('<AreaShopping',head);
   assert.ok(head>=0 && heroOffers>head && map>head && heroOffers<map);
   assert.match(area,/activeCityPrograms/);
   assert.match(area,/cityPrograms\.length === 0 && <LocalOfferCards/);

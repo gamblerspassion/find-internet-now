@@ -1,4 +1,4 @@
-import { AreaReportedProviders } from "@/components/providers/AreaReportedProviders";
+import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
 import {cityFirstSourceEvidence} from "@/seo/cityFirstEvidence.mjs";
 import { cityCheckoutZip } from "@/content/localShoppingPresentation.mjs";
 import { orderFeaturedStateCities } from "@/content/geographicPagePriority.mjs";
@@ -25,7 +25,6 @@ import { getInformationalPrice } from "@/data/commercial/informationalPricing.mj
 import { providerPageRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { LocalOfferCards, LocalShoppingFaq, localShoppingFaqData } from "@/components/providers/LocalOfferCards";
-import { CityPartnerOffers } from "@/components/providers/CityPartnerOffers";
 import { CensusCityResearch, CitySupplementResearch } from "@/components/research/CensusCityResearch";
 import { CityResearchSections } from "@/components/research/CityResearchSections";
 import { CityZipDeepDive } from "@/components/research/CityZipDeepDive";
@@ -159,9 +158,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
         <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
         <div className="fin-map-hero-shopping min-w-0 space-y-4">
-          {kind === "city" && activeCityPrograms.length > 0 &&
-            <CityPartnerOffers compact place={place} programs={activeCityPrograms} state={overview.state} onChoose={chooseLocal} selectedZip={selectedZip} onClearZip={() => setSelectedZip(null)} />}
-          {kind === "city" && <AreaReportedProviders rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} programs={activeCityPrograms}/> }
+          {kind === "city" && <AreaShopping key={`${place}:${selectedZip||""}`} place={place} state={overview.state} programs={activeCityPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal} selectedZip={selectedZip} onClearZip={()=>setSelectedZip(null)}/>}
           {kind === "city" && selectedZip && activeCityPrograms.length === 0 &&
             <div className="rounded-xl border border-line bg-white p-4 text-sm text-ink">
               <p className="font-bold">Explore more internet options in {overview.city}</p>
@@ -222,6 +219,8 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
           <StaticShoppingMap zip={kind === "city" ? selectedZip : null} state={overview.state} citySlug={kind === "city" ? routeParams.city : null} displayName={place} testId={`${kind}-map`} />
         </div>
       </section>
+      {kind === "city" && <AreaProviderCompare place={place} state={overview.state} programs={activeCityPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal} selectedZip={selectedZip}/>}
+      <div className="fin-local-research-flow">
       {kind === 'state' && <StateCityDirectory state={overview.state} stateName={overview.stateName} directory={stateCityDirectory} />}
       {kind === 'city' && !censusGuide?.newOverview && <CitySectionNavigation research={cityContent} hasPartnerPrograms={cityPrograms.length>0} namedAreasCount={namedAreas.length} hasDeepDive={Boolean(zipDeepDive?.zips?.length)} />}
       {kind === 'city' && cityPrograms.length === 0 && <LocalOfferCards place={place} brands={shopperBrands} state={overview.state} onChoose={chooseLocal} />}
@@ -332,6 +331,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
           {approvedStateCities.length > 24 && <details className="mt-5 rounded-md border border-line bg-white p-3" data-testid="state-more-approved-city-links"><summary className="cursor-pointer text-sm font-semibold text-electric-deep">More local city reports ({approvedStateCities.length - 24})</summary><ul className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-4">{approvedStateCities.slice(24).map(c => <li key={c.slug}><Link to={`/internet/${overview.state.toLowerCase()}/${c.slug}`} className="block rounded border border-line p-2 text-sm font-semibold text-ink hover:border-electric">{c.city}</Link></li>)}</ul></details>}
         </Section>
       )}
+      </div>
       <OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(r=>({...r,open}))}
         provider={request.brand?.name||''} providerId={request.brand?.id||''}
         state={overview.state} city={kind==='city'?overview.city:''}

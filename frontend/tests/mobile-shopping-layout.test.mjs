@@ -14,7 +14,8 @@ test('mobile first-view featured choices stay short; reported networks and filte
   assert.match(list,/additional = visible\.filter/);
   assert.match(list,/Show more featured providers/);
   assert.match(list,/additional-reported-networks/);
-  assert.match(list,/Filter results/);
+  assert.match(list,/<ShoppingFilters/);
+  assert.ok(list.indexOf("<ShoppingFilters")<list.indexOf("featured.map"));
   assert.match(list,/matchMedia\("\(min-width: 640px\)"\)/);
 });
 

@@ -43,7 +43,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       <span className="fin-results-provider-labels">
         <span className="fin-results-provider-name" title={name}>{name}</span>
         <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : primaryTechnology(option.networks?.length ? [[...option.networks].sort((a,b)=>(b.reportedCoveragePct??-1)-(a.reportedCoveragePct??-1))[0].technology] : option.commercialTechnology ? [option.commercialTechnology] : option.technologies))}</span>
-        {wirelessBenefit && <span className="fin-results-wireless-detail">{wirelessBenefit.detail}</span>}
+
         {eligible && leading && <span className="fin-results-provider-featured"><CheckCircle2 size={12} aria-hidden="true" /> Featured</span>}
       </span>
     </button>
@@ -55,10 +55,10 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       {currentPrice ? <>
         <span className="fin-results-metric-eyebrow">Starting at</span>
         <strong data-testid={`${key}-visible-price`}>${Number(currentPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
-        {!dslBenefit && currentPrice.sourceKind === "provider_public_website" && <span className="fin-results-price-qualifier" title={currentPrice.terms}>Check by address</span>}
+        {!dslBenefit && currentPrice.sourceKind === "provider_public_website" && <details className="fin-offer-terms"><summary>Offer terms</summary><span>{currentPrice.terms}</span></details>}
       </> : <>
         <span className="fin-results-metric-eyebrow">{eligible ? "Starting at" : "Availability"}</span>
-        <strong className="fin-results-provider-no-price">{eligible ? "See available prices" : "Check local options"}</strong>
+        <strong className="fin-results-provider-no-price">{eligible ? "Check plans" : "Check local options"}</strong>
       </>}
     </div>
     <div className="fin-results-provider-action">

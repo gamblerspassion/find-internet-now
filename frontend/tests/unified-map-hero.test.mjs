@@ -11,7 +11,7 @@ for(const page of pages)test(`${page}: shared heading, actual map, shopping and 
 });
 test('neighborhood retains original map identity, scope, cards, checkout, research and anchor',()=>{
  const s=read('src/pages/Area/NamedLocalAreaPage.jsx');
- for(const token of ['areaSlug={area}','citySlug={city}','zip={scopedZip || null}','focusZip','<CityPartnerOffers','<OnlineRequestDialog','<NeighborhoodDecisionResearch','<NeighborhoodGeographicContext','id="named-area-address-check"','id="named-area-plans"'])assert.ok(s.includes(token),token);
+ for(const token of ['areaSlug={area}','citySlug={city}','zip={scopedZip || null}','focusZip','<AreaShopping','<OnlineRequestDialog','<NeighborhoodDecisionResearch','<NeighborhoodGeographicContext','id="named-area-address-check"','id="named-area-plans"'])assert.ok(s.includes(token),token);
  assert.doesNotMatch(s,/fin-community-intro|LocationSearch variant="hero"|onPinClick=|onZipClick=/);
 });
 test('one desktop map geometry and one mobile source order; search is not hidden at desktop',()=>{

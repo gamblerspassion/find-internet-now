@@ -5,9 +5,6 @@ import { LocationSearch } from "@/components/search/LocationSearch";
 import { MapHeroLocationSearch } from "@/components/search/MapHeroLocationSearch";
 import { ProviderList } from "@/components/providers/ProviderList";
 import { StaticShoppingMap } from "@/components/map/static/StaticShoppingMap";
-import { CommercialCandidatesPanel } from "@/components/providers/CommercialCandidatesPanel";
-import { visibleCommercialCandidates } from "@/content/zipShoppingChoices.mjs";
-import { getProgramByName, getPublicCheckoutHref } from "@/data/commercial/partnerCatalog.mjs";
 import { readAddressMapPin } from "@/data/client/addressMapPin.mjs";
 import { getAddressDisplayDraft } from "@/data/client/addressDraft.mjs";
 
@@ -18,12 +15,9 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
   
   const [params] = useSearchParams();
   const intent = params.get("intent") || "";
-  const matched = options.filter(o => o.partnerCandidate).map(o => o.partnerCandidateName);
-  const moreCandidates = visibleCommercialCandidates(commercialCandidates, matched).filter(c => c.provider !== "Starlink" || Boolean(getPublicCheckoutHref(getProgramByName(c.provider), c)));
-  const extraOptions = moreCandidates.length ? <CommercialCandidatesPanel market={market} data={commercialCandidates} onInquiry={onInquiry} coveredProviders={matched} /> : null;
   const location = [market.areaLabel || market.city, market.state].filter(Boolean).join(", ");
   const searchedAddress = geographicLookup?.addressSearch ? getAddressDisplayDraft(market.zip) : null;
-  const hasOrderable = options.some(o => o.partnerCandidate || o.offer?.sellable === true || o.checkoutHref) || moreCandidates.length > 0;
+  const hasOrderable = options.some(o => o.partnerCandidate || o.offer?.sellable === true || o.checkoutHref);
 
   return <section className="fin-results-ui fin-map-hero" aria-labelledby="zip-h1" data-testid="zip-hero">
     <div className="fin-results-location fin-map-hero-header" data-testid="zip-location-header">
@@ -55,7 +49,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
         <button type="button" className="fin-results-order-button" onClick={() => onCheck?.("")}>Order internet service</button>
       </div>}
       <ProviderList options={options} onCheck={onCheck} scope="panel" initialLimit={6} zip={market.zip} state={market.state}
-        intent={intent} partnerChoices={extraOptions} />
+        intent={intent} />
       {geographicLookup && !searchedAddress && <p role="status" className="fin-results-small-note" data-testid="geographic-zip-notice">
         {geographicLookup.nearby ? "Showing nearby ZIP options. Confirm service for your address." : "Select a provider to check the available plans at your address."}
       </p>}

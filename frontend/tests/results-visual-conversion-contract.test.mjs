@@ -38,7 +38,7 @@ test('approved mobile shopping hierarchy, with current prices only on the offer 
   assert.match(card,/visible-price/);
   assert.match(card,/check-current-price/);
   assert.doesNotMatch(card,/Why this provider appears|Past advertised from/);
-  assert.ok(list.indexOf('featured.map') < list.indexOf('Filter results'));
+  assert.ok(list.indexOf('<ShoppingFilters') < list.indexOf('featured.map'));
   assert.match(src('pages/Zip/ZipPage.jsx'),/options.indexOf\(matchingRequested\) >= 3/);
 });
 

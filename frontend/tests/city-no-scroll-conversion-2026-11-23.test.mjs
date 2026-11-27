@@ -32,7 +32,7 @@ test('city hero has offers left of map and unobtrusive floating search; ZIP hero
  const css=source('styles/provider-showcase.css');
  const zipHero=source('pages/Zip/ZipHero.jsx');
  const start=area.indexOf('<section className={`fin-area-hero');
- const offer=area.indexOf('<CityPartnerOffers compact',start);
+ const offer=area.indexOf('<AreaShopping',start);
  const map=area.indexOf('className="fin-area-map',start);
  assert.ok(start>=0&&offer>start&&map>start&&offer<map);
  assert.ok(area.indexOf('<MapHeroLocationSearch',start)>start && area.indexOf('<MapHeroLocationSearch',start)<map);

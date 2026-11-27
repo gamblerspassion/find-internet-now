@@ -4,7 +4,7 @@ import { Section, EmptyState } from "@/components/layout/Primitives";
 import { FindingBlock, Methodology, Citations, FaqList } from "@/components/research/Research";
 import { ProviderComparisonTable, HeadToHead } from "@/components/comparison/Comparison";
 import { SpeedLadder } from "@/components/charts/Charts";
-import { fmtMbps, fmtPct } from "@/components/providers/ProviderMark";
+import { ProviderMark,fmtMbps, fmtPct } from "@/components/providers/ProviderMark";
 import { useSelection } from "@/hooks/useSelection";
 import { ProviderAction } from "@/components/providers/ProviderAction";
 import { marketGuidance, marketFAQs } from "@/content/marketContent";
@@ -32,9 +32,9 @@ function LocalDecisionComparison({ market, options, editorialDecision, onCheck }
   return <div className="overflow-x-auto rounded-lg border-2 border-ink bg-white" data-testid="zip-source-backed-comparison">
     <table className="fin-table min-w-[670px]">
       <caption className="sr-only">Selected locally reported networks compared using source evidence</caption>
-      <thead><tr><th>Network</th><th>Connection</th><th>Reported ZIP footprint</th><th>Advertised speed ceiling</th><th>Next step</th></tr></thead>
+      <thead><tr><th>Network</th><th>Connection</th><th>Reported coverage</th><th>Reported max speed</th><th>Next step</th></tr></thead>
       <tbody>{selected.map(o => <tr key={o.providerId}>
-        <th scope="row" className="!font-semibold !normal-case">{o.name}</th>
+        <th scope="row" className="!font-semibold !normal-case"><span className="flex items-center gap-2"><ProviderMark profile={{...o.profile,id:o.consumerBrandId||o.providerId,name:o.name}} size="lg"/>{o.name}</span></th>
         <td>{o.technologies.join(" / ").replaceAll("_", " ")}</td>
         <td className="fin-mono-num">{fmtPct(o.reportedCoveragePct)}</td>
         <td className="fin-mono-num">{fmtMbps(o.maxDownMbps)}</td>
@@ -43,7 +43,7 @@ function LocalDecisionComparison({ market, options, editorialDecision, onCheck }
           testId={`zip-local-compare-check-${o.providerId}`} /></td>
       </tr>)}</tbody>
     </table>
-    <p className="px-4 py-3 text-xs text-slate">FCC-reported ZIP-area network footprints can overlap. Speed figures are advertised network ceilings, not measured speeds, verified current prices, or a guarantee of service at one address. Only a current provider check can confirm an orderable plan.</p>
+    <p className="px-4 py-3 text-xs text-slate">Reported coverage can overlap. Speeds are reported maximums, not speed tests. Check your address for plans.</p>
   </div>;
 }
 
@@ -53,13 +53,13 @@ export function SectionNav({ market, options = [], blueprint, shoppingIntelligen
   const { selection } = useSelection();
   const selected = selection.providerEngaged ? options.find(o => o.providerId === selection.providerId) : null;
   const has = {
-    compare: true, intelligence: true, speeds: true, sources: true, "local-details": Boolean(shoppingIntelligence?.cards?.length),
+    "local-provider-compare": options.length>=2, compare: true, intelligence: true, speeds: true, sources: true, "local-details": Boolean(shoppingIntelligence?.cards?.length),
     nearby: market.borderPeers.length > 0 || market.findings.some((f) => f.type === "geographic_difference"),
     "head-to-head": market.findings.some((f) => f.type === "head_to_head"),
     guidance: market.research.buyingGuidance.length > 0 || Boolean(blueprint?.buyer_guidance_topics?.length),
     faq: market.research.faqs.length > 0 || Boolean(blueprint?.research_questions?.length),
   };
-  const links = [["compare", "All providers"], ["local-details", "Local details"], ["intelligence", "More research"], ["speeds", "Speeds"], ["nearby", "Nearby"], ["head-to-head", "Head-to-head"], ["guidance", "Buying guide"], ["faq", "FAQ"], ["sources", "Sources"]].filter(([id]) => has[id]);
+  const links = [["local-provider-compare", "Compare"], ["compare", "All providers"], ["local-details", "Local details"], ["intelligence", "More research"], ["speeds", "Speeds"], ["nearby", "Nearby"], ["head-to-head", "Head-to-head"], ["guidance", "Buying guide"], ["faq", "FAQ"], ["sources", "Sources"]].filter(([id]) => has[id]);
   return (
     <nav aria-label="On this page" className="sticky top-16 z-30 border-b border-line bg-white" data-testid="zip-section-nav">
       <div className="fin-container flex min-w-0 items-center gap-2 py-2">
@@ -95,8 +95,8 @@ function SpeedSection({ market, selectedFindingIds }) {
             <SpeedLadder rows={rows} testId="zip-speed-ladder" />
             <table className="fin-table mt-6">
               <caption className="sr-only">Speed summary by technology</caption>
-              <thead><tr><th>Technology</th><th>Max down</th><th>Max up</th><th>Networks</th><th>Reach</th></tr></thead>
-              <tbody>{market.speedSummary.map((s) => <tr key={s.technology}><td className="font-semibold !text-ink">{s.technologyLabel}</td><td className="fin-mono-num !text-ink">{fmtMbps(s.maxDownMbps)}</td><td className="fin-mono-num !text-ink">{fmtMbps(s.maxUpMbps)}</td><td className="fin-mono-num">{s.providerCount ?? "—"}</td><td className="fin-mono-num">{fmtPct(s.coveragePct)}</td></tr>)}</tbody>
+              <thead><tr><th>Technology</th><th>Max down</th><th>Max up</th><th>Networks</th>{market.speedSummary.some(s=>s.coveragePct!=null)&&<th>Reach</th>}</tr></thead>
+              <tbody>{market.speedSummary.map((s) => <tr key={s.technology}><td className="font-semibold !text-ink">{s.technologyLabel}</td><td className="fin-mono-num !text-ink">{fmtMbps(s.maxDownMbps)}</td><td className="fin-mono-num !text-ink">{fmtMbps(s.maxUpMbps)}</td><td className="fin-mono-num">{s.providerCount ?? "—"}</td>{market.speedSummary.some(s=>s.coveragePct!=null)&&<td className="fin-mono-num">{fmtPct(s.coveragePct)}</td>}</tr>)}</tbody>
             </table>
           </div>
           <div className="space-y-6">{findings.map((f) => <FindingBlock key={f.id} finding={f} />)}</div>
@@ -181,14 +181,14 @@ export function ZipSections({ market, options, providerNames, blueprint, shoppin
         ) : intel.length ? (
           <div className="grid gap-6 lg:grid-cols-2">{intel.map((f, i) => <div key={f.id} className={i === 0 && intel.length % 2 ? "lg:col-span-2" : ""}><FindingBlock finding={f} featured={i === 0} /></div>)}</div>
         ) : (
-          <EmptyState icon={Microscope} title="No research findings have been published for this market yet." body="Findings appear here when the research engine produces them for this ZIP." testId="zip-intel-empty" />
+          <EmptyState icon={Microscope} title="No research findings have been published for this market yet." body="Explore the provider options and nearby areas while more local data is available." testId="zip-intel-empty" />
         )}
         {editorialDecision?.research_links?.length > 0 && <nav aria-label="Related original research" className="mt-5 border-t border-line pt-3" data-testid="zip-research-bridge">
           <p className="mb-2 text-sm font-semibold text-ink">Explore the original research behind this local comparison</p>
           <ul className="flex flex-wrap gap-2">{editorialDecision.research_links.map(slug => <li key={slug}><Link className="fin-link text-sm" to={`/research/${slug}`}>{RESEARCH_LABELS[slug] || "Original broadband research"} →</Link></li>)}</ul>
         </nav>}
       </Section>
-      <Section id="compare" eyebrow="Detailed comparison" title={`Compare reported networks in ${market.areaLabel}`} lede="The network data and locally selected research use the same ZIP-level source. Comparing networks does not establish what can be ordered at one address.">
+      <Section id="compare" eyebrow="Detailed comparison" title={`Compare reported networks in ${market.areaLabel}`} lede="Compare reported speeds and coverage in your ZIP area.">
         <LocalDecisionComparison market={market} options={options} editorialDecision={editorialDecision} onCheck={onCheck} />
         <details className="mt-4 rounded-lg border border-line bg-white p-4" data-testid="zip-detailed-provider-comparison">
           <summary className="cursor-pointer font-semibold text-electric-deep">Open the full local network comparison ({options.length} providers)</summary>
@@ -199,10 +199,10 @@ export function ZipSections({ market, options, providerNames, blueprint, shoppin
       <NearbySection market={market} selectedFindingIds={selectedFindingIds} />
       <HeadToHeadSection market={market} options={options} providerNames={providerNames} />
       {guidance.length > 0 && (
-        <Section id="guidance" eyebrow="Choosing your internet" title={`Shopping for internet in ${market.areaLabel}`}>
-          <ol className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink md:grid-cols-2">
+        <Section id="guidance" eyebrow="Choosing your internet" title={`Shopping for internet in ${market.areaLabel}`} tone="mint">
+          <ol className="grid gap-4 md:grid-cols-2">
             {guidance.map((g, i) => (
-              <li key={g.title} className="bg-white p-6">
+              <li key={g.title} className="rounded-xl border border-line bg-white p-5">
                 <span className="fin-mono-num text-sm text-electric">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 text-lg font-bold">{g.title}</h3>
                 <p className="mt-1.5 text-[15px] text-slate">{g.body}</p>
