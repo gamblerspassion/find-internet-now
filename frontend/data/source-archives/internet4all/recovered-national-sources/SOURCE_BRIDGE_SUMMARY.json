@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-11-16T16:05:13.534095+00:00",
+  "scope": "HISTORICAL_SOURCE_RECONCILIATION_PRIVATE_ONLY",
+  "source_files_copied": 32,
+  "source_members_sha_verified": 32,
+  "current_zip_routes": 41730,
+  "current_zips_with_source_speed": 21010,
+  "r13_market_rows": 185206,
+  "r13_distinct_zips": 34365,
+  "r13_oldsite_approved_plans": 24,
+  "r13_oldsite_price_validation": "approved_site_snapshot_not_current_offer",
+  "source_join": {
+    "r13_provider_market": {
+      "rows": 185206,
+      "distinct_zips": 34365,
+      "zips_in_new_site": 34365,
+      "zips_not_in_new_site": 0
+    },
+    "r23_commercial_candidates": {
+      "rows": 191710,
+      "distinct_zips": 41721,
+      "zips_in_new_site": 41721,
+      "zips_not_in_new_site": 0
+    },
+    "r24_commercial_evidence": {
+      "rows": 191710,
+      "distinct_zips": 41721,
+      "zips_in_new_site": 41721,
+      "zips_not_in_new_site": 0
+    },
+    "r24_low_speed_recovery": {
+      "rows": 29417,
+      "distinct_zips": 17257,
+      "zips_in_new_site": 17257,
+      "zips_not_in_new_site": 0
+    },
+    "r24_fcc_reporter_technology": {
+      "rows": 424080,
+      "distinct_zips": 32931,
+      "zips_in_new_site": 32931,
+      "zips_not_in_new_site": 0
+    },
+    "r24_brand_technology": {
+      "rows": 232682,
+      "distinct_zips": 32931,
+      "zips_in_new_site": 32931,
+      "zips_not_in_new_site": 0
+    }
+  },
+  "legacy_other_tables": {
+    "r23_commercial_candidates": 191710,
+    "r24_commercial_evidence": 191710,
+    "r24_low_speed_recovery": 29417,
+    "r24_fcc_reporter_technology": 424080,
+    "r24_brand_technology": 232682,
+    "old_25pct_city": 2870,
+    "old_25pct_zip": 4433,
+    "old_provider_zip_matrix": 26471,
+    "old_keyword_ledger": 10856,
+    "old_high_intent_keywords": 288,
+    "old_plan_review_queue": 41
+  },
+  "legacy_plan_reconciliation_counts": {
+    "historical_price_and_name_match": 18,
+    "inactive_or_absent_new_site_program": 6
+  },
+  "no_live_price_updates": true,
+  "no_public_payout_exports": true,
+  "no_live_checkout_changes": true
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "fin.brick12-editorial-content-progress.v1",
+  "status": "PASS",
+  "prior_release": "Brick11",
+  "current_release": "Brick12",
+  "all_zip_lookups": 41730,
+  "old_review_cases": 753,
+  "new_review_cases": 431,
+  "resolved_reviews": 322,
+  "resolved_all_transition_to_quality": true,
+  "new_comparison_claims_source_verified": 26958,
+  "review_by_family": {
+    "zip": 267,
+    "city": 90,
+    "provider_city": 74
+  },
+  "remaining_zip_reasons": {
+    "no_verified_local_research_selected": 22,
+    "single_undifferentiated_research_topic": 49,
+    "same_substantive_evidence_signature_as_other_zip": 196
+  },
+  "duplicate_clusters_still_held": 15,
+  "largest_remaining_cluster": 142,
+  "source_verified_claims_by_category": {
+    "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP": 13683,
+    "SAME_NETWORK_LOCAL_TECHNOLOGY_GAP": 7689,
+    "LOCAL_FIBER_CABLE_FOOTPRINT_GAP": 5586
+  },
+  "seo_candidate_routes": 42929,
+  "keyword_audited_terms": 10856,
+  "keyword_route_owners": 42929,
+  "keyword_specific_existing_destinations": 2841,
+  "source_acceptance_checks": 34,
+  "automated_node_tests": 84,
+  "keyword_routing_tests": 4,
+  "production_build_attempted": false,
+  "sitemap_publication_approved": false,
+  "retail_quotes_from_reported_footprints": false
+}

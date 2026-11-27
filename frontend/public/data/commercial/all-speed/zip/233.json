@@ -1,0 +1,1 @@
+{"schema":"fin-all-speed-zip-overlay-v1","markets":{"23322":{"state":"VA","city":"Chesapeake","upsert":[{"provider":"Brightspeed","provider_id":"brightspeed","technology":"fiber","rank":5,"address_qualified":false,"status":"area_candidate","order_href":null,"source_basis":"FCC direct positive network report; existing partner program; order request only"}],"exclude":[]}}}

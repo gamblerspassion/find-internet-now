@@ -1,0 +1,8 @@
+[
+  {
+    "old": "/internet/dc/washington/areas/chevy-chase",
+    "candidate": "/internet/dc/chevy-chase",
+    "geoid": "2416620",
+    "reason": "CROSS_STATE_PLACE_ID_DO_NOT_PROMOTE"
+  }
+]

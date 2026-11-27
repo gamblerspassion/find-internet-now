@@ -1,0 +1,14 @@
+{
+  "named_area_parent_links_verified": 16223,
+  "parent_links_outside_locked_plan": 0,
+  "corrected_ventura_parent_links": 4,
+  "alias_records": 733,
+  "alias_sources_in_canonical_inventory": 0,
+  "holds": 752,
+  "hold_reasons": {
+    "HISTORICAL_IDENTITY_OR_NO_DIRECT_LOCAL_SOURCE": 21,
+    "DIRECT_LOCAL_EVIDENCE_NOT_YET_QUALIFIED:HISTORICAL_ZIP_CONTEXT_ONLY": 465,
+    "INDEPENDENT_OR_HISTORICAL_PLACE_IDENTITY": 11,
+    "GIS_IDENTIFIER_NOT_NEIGHBORHOOD_NAME": 255
+  }
+}

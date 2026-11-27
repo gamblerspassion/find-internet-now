@@ -1,0 +1,27 @@
+Provider,Tier,Website JSON price ($/mo),Annotated PDF price ($/mo),Dealer white sheet price ($/mo),Evidence / issue
+Frontier,200 Mbps,,29.99,-,Annotated PDF only; not confirmed on current dealer sheet
+Frontier,500 Mbps,29.99,44.99,-,Annotated PDF says $44.99; old catalog $29.99
+Frontier,1 Gig,49.99,64.99,64.99,White sheet and annotated PDF agree; old catalog lower
+Frontier,2 Gig,64.99,79.99,74.99,CONFLICT between Sep 28 white sheet and annotated PDF
+Frontier,5 Gig,89.99,104.99,-,Annotated PDF only; price not in white sheet
+Frontier,7 Gig,109.99,124.99,-,Annotated PDF only; price not in white sheet
+Kinetic,100 Mbps,19.99,19.99,-,Old site lists this but dealer white sheet starts at 300 Mbps
+Kinetic,300 Mbps,29.99,29.99,29.99,Agrees
+Kinetic,1 Gig,39.99,39.99,39.99,Agrees
+Kinetic,2 Gig,59.99,59.99,79.99,CONFLICT: current Sep 18 white sheet $79.99 vs old page $59.99
+Brightspeed,300 Mbps,-,-,-,"Dealer white sheet lists speed, no price"
+Brightspeed,500 Mbps,39.99,59.99,-,Annotated PDF replacement price; dealer white sheet has 600 Mbps not 500
+Brightspeed,600 Mbps,-,-,-,"Dealer white sheet lists speed, no price"
+Brightspeed,1 Gig,49.99,79.99,-,Annotated PDF replacement $79.99; not corroborated in dealer white sheet
+Brightspeed,2 Gig,69.99,89.99,-,Annotated PDF replacement $89.99; not corroborated in dealer white sheet
+Brightspeed,8 Gig,89.99,-,-,Annotated PDF crosses out 8 Gig card
+Optimum,300 Mbps,30.00,35.00,35.00,White sheet and annotated PDF agree; $10 AutoPay included
+Optimum,500 Mbps,40.00,45.00,45.00,White sheet and annotated PDF agree; $10 AutoPay included
+Optimum,1 Gig,50.00,55.00,55.00,White sheet and annotated PDF agree; $10 AutoPay included
+Optimum,2 Gig,60.00,65.00,-,Annotated PDF shows $65; not in white sheet offer table
+Optimum,8 Gig,90.00,-,-,"Old catalog only, not substantiated by uploaded offers"
+EarthLink,100 Mbps,49.95,49.95,-,White sheet lists speed but no price
+EarthLink,300 Mbps,54.95,54.95,49.95,CONFLICT: dealer white sheet 300 Mbps $49.95; equipment lease extra
+EarthLink,1 Gig,49.95 promo,49.95 promo,-,Old site says introductory promo; not verified in uploaded dealer sheet
+EarthLink,2 Gig,119.95,119.95,-,Old site only; not verified in uploaded dealer sheet
+EarthLink,5 Gig,189.95,189.95,-,Dealer white sheet lists up to 5 Gig but no price

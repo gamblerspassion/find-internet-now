@@ -1,0 +1,5 @@
+{
+  "_fixture": true,
+  "_notice": "No detailed coverage geometry is bundled. Add entries here (GeoJSON, PMTiles or H3) to activate map overlays.",
+  "layers": []
+}

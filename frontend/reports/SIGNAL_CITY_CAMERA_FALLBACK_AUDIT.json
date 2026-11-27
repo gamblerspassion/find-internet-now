@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "total_city_routes": 28527,
+  "existing_original_city_map_names": 15947,
+  "extra_city_camera_fallbacks": 4430,
+  "city_routes_without_location_specific_camera": 8150,
+  "zip_camera_source_count": 41721,
+  "per_state": {
+    "AK": {
+      "existing_zip_city_camera_fallback": 37,
+      "state_overview_only": 152
+    },
+    "AL": {
+      "existing_zip_city_camera_fallback": 98,
+      "state_overview_only": 97
+    },
+    "AR": {
+      "existing_zip_city_camera_fallback": 50,
+      "state_overview_only": 252
+    },
+    "AZ": {
+      "existing_zip_city_camera_fallback": 61,
+      "state_overview_only": 63
+    },
+    "CA": {
+      "existing_zip_city_camera_fallback": 241,
+      "state_overview_only": 211
+    },
+    "CO": {
+      "existing_zip_city_camera_fallback": 64,
+      "state_overview_only": 132
+    },
+    "CT": {
+      "existing_zip_city_camera_fallback": 78,
+      "state_overview_only": 9
+    },
+    "DC": {
+      "existing_zip_city_camera_fallback": 1,
+      "state_overview_only": 0
+    },
+    "DE": {
+      "existing_zip_city_camera_fallback": 13,
+      "state_overview_only": 12
+    },
+    "FL": {
+      "existing_zip_city_camera_fallback": 279,
+      "state_overview_only": 49
+    },
+    "GA": {
+      "existing_zip_city_camera_fallback": 91,
+      "state_overview_only": 161
+    },
+    "GU": {
+      "existing_zip_city_camera_fallback": 0,
+      "state_overview_only": 7
+    },
+    "HI": {
+      "existing_zip_city_camera_fallback": 32,
+      "state_overview_only": 5
+    },
+    "IA": {
+      "existing_zip_city_camera_fallback": 21,
+      "state_overview_only": 593
+    },
+    "ID": {
+      "existing_zip_city_camera_fallback": 27,
+      "state_overview_only": 97
+    },
+    "IL": {
+      "existing_zip_city_camera_fallback": 91,
+      "state_overview_only": 511
+    },
+    "IN": {
+      "existing_zip_city_camera_fallback": 57,
+      "state_overview_only": 259
+    },
+    "KS": {
+      "existing_zip_city_camera_fallback": 32,
+      "state_overview_only": 391
+    },
+    "KY": {
+      "existing_zip_city_camera_fallback": 115,
+      "state_overview_only": 103
+    },
+    "LA": {
+      "existing_zip_city_camera_fallback": 72,
+      "state_overview_only": 128
+    },
+    "MA": {
+      "existing_zip_city_camera_fallback": 100,
+      "state_overview_only": 10
+    },
+    "MD": {
+      "existing_zip_city_camera_fallback": 113,
+      "state_overview_only": 73
+    },
+    "ME": {
+      "existing_zip_city_camera_fallback": 47,
+      "state_overview_only": 23
+    },
+    "MI": {
+      "existing_zip_city_camera_fallback": 99,
+      "state_overview_only": 124
+    },
+    "MN": {
+      "existing_zip_city_camera_fallback": 93,
+      "state_overview_only": 355
+    },
+    "MO": {
+      "existing_zip_city_camera_fallback": 104,
+      "state_overview_only": 398
+    },
+    "MP": {
+      "existing_zip_city_camera_fallback": 0,
+      "state_overview_only": 3
+    },
+    "MS": {
+      "existing_zip_city_camera_fallback": 52,
+      "state_overview_only": 139
+    },
+    "MT": {
+      "existing_zip_city_camera_fallback": 65,
+      "state_overview_only": 192
+    },
+    "NC": {
+      "existing_zip_city_camera_fallback": 98,
+      "state_overview_only": 101
+    },
+    "ND": {
+      "existing_zip_city_camera_fallback": 7,
+      "state_overview_only": 276
+    },
+    "NE": {
+      "existing_zip_city_camera_fallback": 14,
+      "state_overview_only": 349
+    },
+    "NH": {
+      "existing_zip_city_camera_fallback": 29,
+      "state_overview_only": 25
+    },
+    "NJ": {
+      "existing_zip_city_camera_fallback": 122,
+      "state_overview_only": 57
+    },
+    "NM": {
+      "existing_zip_city_camera_fallback": 63,
+      "state_overview_only": 138
+    },
+    "NV": {
+      "existing_zip_city_camera_fallback": 28,
+      "state_overview_only": 31
+    },
+    "NY": {
+      "existing_zip_city_camera_fallback": 242,
+      "state_overview_only": 122
+    },
+    "OH": {
+      "existing_zip_city_camera_fallback": 158,
+      "state_overview_only": 51
+    },
+    "OK": {
+      "existing_zip_city_camera_fallback": 54,
+      "state_overview_only": 302
+    },
+    "OR": {
+      "existing_zip_city_camera_fallback": 61,
+      "state_overview_only": 90
+    },
+    "PA": {
+      "existing_zip_city_camera_fallback": 408,
+      "state_overview_only": 366
+    },
+    "PR": {
+      "existing_zip_city_camera_fallback": 0,
+      "state_overview_only": 88
+    },
+    "RI": {
+      "existing_zip_city_camera_fallback": 11,
+      "state_overview_only": 3
+    },
+    "SC": {
+      "existing_zip_city_camera_fallback": 77,
+      "state_overview_only": 69
+    },
+    "SD": {
+      "existing_zip_city_camera_fallback": 24,
+      "state_overview_only": 247
+    },
+    "TN": {
+      "existing_zip_city_camera_fallback": 72,
+      "state_overview_only": 63
+    },
+    "TX": {
+      "existing_zip_city_camera_fallback": 197,
+      "state_overview_only": 334
+    },
+    "UT": {
+      "existing_zip_city_camera_fallback": 41,
+      "state_overview_only": 101
+    },
+    "VA": {
+      "existing_zip_city_camera_fallback": 239,
+      "state_overview_only": 132
+    },
+    "VI": {
+      "existing_zip_city_camera_fallback": 0,
+      "state_overview_only": 4
+    },
+    "VT": {
+      "existing_zip_city_camera_fallback": 37,
+      "state_overview_only": 79
+    },
+    "WA": {
+      "existing_zip_city_camera_fallback": 103,
+      "state_overview_only": 131
+    },
+    "WI": {
+      "existing_zip_city_camera_fallback": 77,
+      "state_overview_only": 195
+    },
+    "WV": {
+      "existing_zip_city_camera_fallback": 111,
+      "state_overview_only": 171
+    },
+    "WY": {
+      "existing_zip_city_camera_fallback": 24,
+      "state_overview_only": 76
+    }
+  },
+  "method": "Original city cameras, then existing city-specific ZIP camera evidence. No state/context center is labeled an exact city location."
+}

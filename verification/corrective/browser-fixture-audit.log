@@ -1,0 +1,4 @@
+Fixture browser render cases 14
+Browser errors []
+External failure and recovery fixtures: {'outlineStillDrawn': True, 'vectorFailureCaught': True, 'unchanged': True} {'outlineStillDrawn': True, 'painted': True, 'vectorFailureCaught': False, 'complete': False, 'requested': 2, 'received': 0, 'unchanged': True} {'outlineStillDrawn': True, 'painted': True, 'vectorFailureCaught': False, 'complete': False, 'requested': 2, 'received': 1, 'unchanged': False} {'outlineStillDrawn': True, 'painted': True, 'vectorFailureCaught': False, 'complete': True, 'requested': 2, 'received': 2, 'unchanged': False}
+Live requests [{'url': 'https://tiles.openfreemap.org/styles/liberty', 'error': 'TimeoutError: signal timed out'}, {'url': 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/9/204/131', 'error': 'TimeoutError: signal timed out'}]

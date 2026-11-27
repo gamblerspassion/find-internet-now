@@ -1,0 +1,698 @@
+TAP version 13
+# (node:8557) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_phase4_full/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_phase4_full/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one-ZIP city with reviewed single-program answer passes; no minimum two ZIPs or providers
+ok 1 - one-ZIP city with reviewed single-program answer passes; no minimum two ZIPs or providers
+  ---
+  duration_ms: 1.947094
+  type: 'test'
+  ...
+# Subtest: one ZIP can produce one Starlink card, with its tracked link
+ok 2 - one ZIP can produce one Starlink card, with its tracked link
+  ---
+  duration_ms: 1.784723
+  type: 'test'
+  ...
+# Subtest: T-Mobile Home Internet is visible even when original catalog has featuredInSearch false
+ok 3 - T-Mobile Home Internet is visible even when original catalog has featuredInSearch false
+  ---
+  duration_ms: 0.244892
+  type: 'test'
+  ...
+# Subtest: T-Mobile Fiber and Home Internet are separately eligible offerings, not a two-provider gate
+ok 4 - T-Mobile Fiber and Home Internet are separately eligible offerings, not a two-provider gate
+  ---
+  duration_ms: 0.300044
+  type: 'test'
+  ...
+# Subtest: one AT&T Internet Air program and one AT&T Fiber program use distinct program records
+ok 5 - one AT&T Internet Air program and one AT&T Fiber program use distinct program records
+  ---
+  duration_ms: 0.22257
+  type: 'test'
+  ...
+# Subtest: out-of-market Xfinity excluded, while one permitted wired provider can appear alone
+ok 6 - out-of-market Xfinity excluded, while one permitted wired provider can appear alone
+  ---
+  duration_ms: 0.158845
+  type: 'test'
+  ...
+# Subtest: all 26,702 planned city pages have a source camera; 4,476 get ZIP-context outline ids
+ok 7 - all 26,702 planned city pages have a source camera; 4,476 get ZIP-context outline ids
+  ---
+  duration_ms: 150.700436
+  type: 'test'
+  ...
+# Subtest: source-level map integration retains truthful geography and satellite engine
+ok 8 - source-level map integration retains truthful geography and satellite engine
+  ---
+  duration_ms: 0.459701
+  type: 'test'
+  ...
+# Subtest: real one-ZIP city source offers AT&T Internet Air, Spectrum and Starlink through existing commercial index
+ok 9 - real one-ZIP city source offers AT&T Internet Air, Spectrum and Starlink through existing commercial index
+  ---
+  duration_ms: 45.147275
+  type: 'test'
+  ...
+# Subtest: city map navigation only activates ZIP-to-city destinations after a release switch
+ok 10 - city map navigation only activates ZIP-to-city destinations after a release switch
+  ---
+  duration_ms: 14.257078
+  type: 'test'
+  ...
+# Subtest: release-gated map navigation follows the canonical city for a consolidated single-ZIP town
+ok 11 - release-gated map navigation follows the canonical city for a consolidated single-ZIP town
+  ---
+  duration_ms: 1.925272
+  type: 'test'
+  ...
+# Subtest: only verified current program prices appear on new city offer cards
+ok 12 - only verified current program prices appear on new city offer cards
+  ---
+  duration_ms: 0.180748
+  type: 'test'
+  ...
+# Subtest: all modified React/TypeScript source files parse as actual JSX/TS
+ok 13 - all modified React/TypeScript source files parse as actual JSX/TS
+  ---
+  duration_ms: 787.498865
+  type: 'test'
+  ...
+# Subtest: the provider-city React route and SSR loader are connected
+ok 14 - the provider-city React route and SSR loader are connected
+  ---
+  duration_ms: 0.552569
+  type: 'test'
+  ...
+# Subtest: ZIP and regional map page families mount the noninteractive renderer; explorer mounts its engine
+ok 15 - ZIP and regional map page families mount the noninteractive renderer; explorer mounts its engine
+  ---
+  duration_ms: 4.586273
+  type: 'test'
+  ...
+# Subtest: homepage and initial explorer do not fetch the full national ZIP search registry
+ok 16 - homepage and initial explorer do not fetch the full national ZIP search registry
+  ---
+  duration_ms: 0.765564
+  type: 'test'
+  ...
+# Subtest: regional timeout keeps late-load recovery possible and hides failed imagery
+ok 17 - regional timeout keeps late-load recovery possible and hides failed imagery
+  ---
+  duration_ms: 0.3374
+  type: 'test'
+  ...
+# Subtest: address explorer keeps ZIP identity when national ZIP list is not preloaded
+ok 18 - address explorer keeps ZIP identity when national ZIP list is not preloaded
+  ---
+  duration_ms: 0.305002
+  type: 'test'
+  ...
+# Subtest: asynchronous selection cannot navigate after another selection or edit
+ok 19 - asynchronous selection cannot navigate after another selection or edit
+  ---
+  duration_ms: 0.468834
+  type: 'test'
+  ...
+# Subtest: national hero uses optimized static artwork while preserving the real location search
+ok 20 - national hero uses optimized static artwork while preserving the real location search
+  ---
+  duration_ms: 1.852534
+  type: 'test'
+  ...
+# Subtest: desktop image is north-aligned and mobile uses a centered dedicated crop
+ok 21 - desktop image is north-aligned and mobile uses a centered dedicated crop
+  ---
+  duration_ms: 0.94503
+  type: 'test'
+  ...
+# Subtest: the real interactive map is retained on the dedicated coverage page
+ok 22 - the real interactive map is retained on the dedicated coverage page
+  ---
+  duration_ms: 0.441064
+  type: 'test'
+  ...
+# Subtest: SIGNAL national H3 night coverage is visible at initial zoom 3.6
+ok 23 - SIGNAL national H3 night coverage is visible at initial zoom 3.6
+  ---
+  duration_ms: 0.484587
+  type: 'test'
+  ...
+# Subtest: SIGNAL night map coverage colors match Find Internet Now technology tokens
+ok 24 - SIGNAL night map coverage colors match Find Internet Now technology tokens
+  ---
+  duration_ms: 1.178656
+  type: 'test'
+  ...
+# Subtest: map controls, satellite underlay, map shell, and site style use one dark navy family
+ok 25 - map controls, satellite underlay, map shell, and site style use one dark navy family
+  ---
+  duration_ms: 0.942366
+  type: 'test'
+  ...
+# Subtest: fiber/cable lens gradients are distinct semantic colors, preserving original coverage engine
+ok 26 - fiber/cable lens gradients are distinct semantic colors, preserving original coverage engine
+  ---
+  duration_ms: 0.335206
+  type: 'test'
+  ...
+# Subtest: the actual SIGNAL map is configured as satellite-first, with source-backed maps and six existing tile layers
+ok 27 - the actual SIGNAL map is configured as satellite-first, with source-backed maps and six existing tile layers
+  ---
+  duration_ms: 511.014898
+  type: 'test'
+  ...
+# Subtest: the entire national SIGNAL map asset inventory is present, not a pilot ZIP subset
+ok 28 - the entire national SIGNAL map asset inventory is present, not a pilot ZIP subset
+  ---
+  duration_ms: 52.317977
+  type: 'test'
+  ...
+# Subtest: SIGNAL G2 controller can focus source-backed markets and real city/state cameras across the country
+ok 29 - SIGNAL G2 controller can focus source-backed markets and real city/state cameras across the country
+  ---
+  duration_ms: 227.492286
+  type: 'test'
+  ...
+# Subtest: mobile first-view featured choices stay short; reported networks and filters remain accessible
+ok 30 - mobile first-view featured choices stay short; reported networks and filters remain accessible
+  ---
+  duration_ms: 2.188582
+  type: 'test'
+  ...
+# Subtest: ZIP page renders location, offers, map before preserving all source research below
+ok 31 - ZIP page renders location, offers, map before preserving all source research below
+  ---
+  duration_ms: 0.717232
+  type: 'test'
+  ...
+# Subtest: provider ordering uses one consistent Order name CTA and avoids competing card buttons
+ok 32 - provider ordering uses one consistent Order name CTA and avoids competing card buttons
+  ---
+  duration_ms: 0.577736
+  type: 'test'
+  ...
+# Subtest: homepage collapses state directories and technology/speed guidance instead of deleting source information
+ok 33 - homepage collapses state directories and technology/speed guidance instead of deleting source information
+  ---
+  duration_ms: 0.36474
+  type: 'test'
+  ...
+# Subtest: homepage static visual does not present fake zoom/layer controls
+ok 34 - homepage static visual does not present fake zoom/layer controls
+  ---
+  duration_ms: 0.417168
+  type: 'test'
+  ...
+# Subtest: all 88 candidate maps are exact sourced city-boundary matches with no incorrect city, no SEO activation
+ok 35 - all 88 candidate maps are exact sourced city-boundary matches with no incorrect city, no SEO activation
+  ---
+  duration_ms: 0.675751
+  type: 'test'
+  ...
+# Subtest: municipal map assets and area-specific ZIP context match the original planned routes
+ok 36 - municipal map assets and area-specific ZIP context match the original planned routes
+  ---
+  duration_ms: 60.338987
+  type: 'test'
+  ...
+# Subtest: planning-area boundary descriptions are distinguished from legally definitive neighborhood borders
+ok 37 - planning-area boundary descriptions are distinguished from legally definitive neighborhood borders
+  ---
+  duration_ms: 0.592227
+  type: 'test'
+  ...
+# Subtest: SIGNAL cannot reuse one city overlay for two distinct neighborhoods or ZIP selections
+ok 38 - SIGNAL cannot reuse one city overlay for two distinct neighborhoods or ZIP selections
+  ---
+  duration_ms: 0.443818
+  type: 'test'
+  ...
+# Subtest: all Census-state camera jurisdictions have exact two-digit FIPS
+ok 39 - all Census-state camera jurisdictions have exact two-digit FIPS
+  ---
+  duration_ms: 3.268973
+  type: 'test'
+  ...
+# Subtest: all approved city pages have a source-derived outline, never a guessed city polygon
+ok 40 - all approved city pages have a source-derived outline, never a guessed city polygon
+  ---
+  duration_ms: 104.236913
+  type: 'test'
+  ...
+# Subtest: all 6,849 approved provider-city pages have a trustworthy Census place or a labeled ZIP-context outline
+ok 41 - all 6,849 approved provider-city pages have a trustworthy Census place or a labeled ZIP-context outline
+  ---
+  duration_ms: 50.028135
+  type: 'test'
+  ...
+# Subtest: all approved state pages can render an official matching state polygon
+ok 42 - all approved state pages can render an official matching state polygon
+  ---
+  duration_ms: 0.500371
+  type: 'test'
+  ...
+# Subtest: city fallback polygons are accurately labeled and use only associated ZCTAs
+ok 43 - city fallback polygons are accurately labeled and use only associated ZCTAs
+  ---
+  duration_ms: 358.327287
+  type: 'test'
+  ...
+# Subtest: official polygon vector tiles expose the geoid source-layer needed by the outline filter
+ok 44 - official polygon vector tiles expose the geoid source-layer needed by the outline filter
+  ---
+  duration_ms: 26.362831
+  type: 'test'
+  ...
+# Subtest: regional page families route the correct city slug to a single shared regional map
+ok 45 - regional page families route the correct city slug to a single shared regional map
+  ---
+  duration_ms: 5.721335
+  type: 'test'
+  ...
+# Subtest: resolution returns correct state/place/ZIP-context shapes and fails safe for unknown names
+ok 46 - resolution returns correct state/place/ZIP-context shapes and fails safe for unknown names
+  ---
+  duration_ms: 4.535618
+  type: 'test'
+  ...
+# Subtest: SIGNAL runtime renders real place/state filters, uses independently registered place tiles, and clears stale outlines
+ok 47 - SIGNAL runtime renders real place/state filters, uses independently registered place tiles, and clears stale outlines
+  ---
+  duration_ms: 8.52663
+  type: 'test'
+  ...
+# Subtest: production place pmtiles has 32,629 genuine 2025 Census place polygon IDs and zero tile decode failures
+ok 48 - production place pmtiles has 32,629 genuine 2025 Census place polygon IDs and zero tile decode failures
+  ---
+  duration_ms: 1.202902
+  type: 'test'
+  ...
+# Subtest: national page map audit reconciles every draft and all existing city cameras
+ok 49 - national page map audit reconciles every draft and all existing city cameras
+  ---
+  duration_ms: 0.217973
+  type: 'test'
+  ...
+# Subtest: actual additional Census town polygons are selectable and neighborhoods without source geometry are not
+ok 50 - actual additional Census town polygons are selectable and neighborhoods without source geometry are not
+  ---
+  duration_ms: 2.628554
+  type: 'test'
+  ...
+# Subtest: municipal neighborhood boundary must be a real polygon with matched authority, state, city and slug
+ok 51 - municipal neighborhood boundary must be a real polygon with matched authority, state, city and slug
+  ---
+  duration_ms: 0.218293
+  type: 'test'
+  ...
+# Subtest: named-area maps cannot render parent-city or ZIP outlines as if they were real neighborhood borders
+ok 52 - named-area maps cannot render parent-city or ZIP outlines as if they were real neighborhood borders
+  ---
+  duration_ms: 0.404909
+  type: 'test'
+  ...
+# Subtest: SIGNAL and MapLibre fallback use the same design tokens and satellite style
+ok 53 - SIGNAL and MapLibre fallback use the same design tokens and satellite style
+  ---
+  duration_ms: 0.95875
+  type: 'test'
+  ...
+# Subtest: resolved full address is shown at the matching ZIP and prefills the request
+ok 54 - resolved full address is shown at the matching ZIP and prefills the request
+  ---
+  duration_ms: 1.925342
+  type: 'test'
+  ...
+# Subtest: common no-comma street addresses are recognized for results and order prefill
+ok 55 - common no-comma street addresses are recognized for results and order prefill
+  ---
+  duration_ms: 0.671985
+  type: 'test'
+  ...
+# Subtest: display address expires and successful request clears both saved values
+ok 56 - display address expires and successful request clears both saved values
+  ---
+  duration_ms: 0.126257
+  type: 'test'
+  ...
+# Subtest: incorrect supplied ZIP is not presented at another destination ZIP
+ok 57 - incorrect supplied ZIP is not presented at another destination ZIP
+  ---
+  duration_ms: 0.266915
+  type: 'test'
+  ...
+# Subtest: structured geocoder output is used without leaking details in route state
+ok 58 - structured geocoder output is used without leaking details in route state
+  ---
+  duration_ms: 0.466882
+  type: 'test'
+  ...
+# Subtest: customer-facing ZIP heading uses address only for a successful address search
+ok 59 - customer-facing ZIP heading uses address only for a successful address search
+  ---
+  duration_ms: 0.2159
+  type: 'test'
+  ...
+# Subtest: desktop ZIP shopping remains left and SIGNAL map remains right
+ok 60 - desktop ZIP shopping remains left and SIGNAL map remains right
+  ---
+  duration_ms: 0.307105
+  type: 'test'
+  ...
+# Subtest: Phase 2 provider directory remains sales-first and lists exactly 350 sourced names
+ok 61 - Phase 2 provider directory remains sales-first and lists exactly 350 sourced names
+  ---
+  duration_ms: 2.063747
+  type: 'test'
+  ...
+# Subtest: an address with an entered ZIP stays personalized when the geocoder is unavailable
+ok 62 - an address with an entered ZIP stays personalized when the geocoder is unavailable
+  ---
+  duration_ms: 0.431429
+  type: 'test'
+  ...
+# Subtest: explore map preserves an address lookup when moving to ZIP results
+ok 63 - explore map preserves an address lookup when moving to ZIP results
+  ---
+  duration_ms: 0.397649
+  type: 'test'
+  ...
+# Subtest: unstructured street search can appear in a matched results heading without speculative prefill
+ok 64 - unstructured street search can appear in a matched results heading without speculative prefill
+  ---
+  duration_ms: 0.173998
+  type: 'test'
+  ...
+# Subtest: browser entry has no eager interactive engine import; override remains synchronous
+ok 65 - browser entry has no eager interactive engine import; override remains synchronous
+  ---
+  duration_ms: 1.165356
+  type: 'test'
+  ...
+# Subtest: shopping source import graph never reaches explorer, radar, or interactive libraries
+ok 66 - shopping source import graph never reaches explorer, radar, or interactive libraries
+  ---
+  duration_ms: 28.143523
+  type: 'test'
+  ...
+# Subtest: satellite defaults to combined lens and separates radar from individual technology filters
+ok 67 - satellite defaults to combined lens and separates radar from individual technology filters
+  ---
+  duration_ms: 0.402756
+  type: 'test'
+  ...
+# Subtest: national ZIP evidence is independently reconciled against direct market reporting and real outlines
+ok 68 - national ZIP evidence is independently reconciled against direct market reporting and real outlines
+  ---
+  duration_ms: 2398.424922
+  type: 'test'
+  ...
+# Subtest: real vector layer uses geoid matching, selected technology palette, hides on off, and retries
+ok 69 - real vector layer uses geoid matching, selected technology palette, hides on off, and retries
+  ---
+  duration_ms: 45.764539
+  type: 'test'
+  ...
+# Subtest: slow obsolete lens request cannot overwrite current lens
+ok 70 - slow obsolete lens request cannot overwrite current lens
+  ---
+  duration_ms: 22.631993
+  type: 'test'
+  ...
+# Subtest: destroyed explorer cannot install late coverage, invalid data rejected
+ok 71 - destroyed explorer cannot install late coverage, invalid data rejected
+  ---
+  duration_ms: 10.471171
+  type: 'test'
+  ...
+# Subtest: explorer keeps direct shopping navigation and accessible technology choices
+ok 72 - explorer keeps direct shopping navigation and accessible technology choices
+  ---
+  duration_ms: 0.32451
+  type: 'test'
+  ...
+# Subtest: dated Internet4All snapshots never become headline prices; current partner offers can
+ok 73 - dated Internet4All snapshots never become headline prices; current partner offers can
+  ---
+  duration_ms: 0.997497
+  type: 'test'
+  ...
+# Subtest: partner-only public starting prices never leak into FCC-only network cards
+ok 74 - partner-only public starting prices never leak into FCC-only network cards
+  ---
+  duration_ms: 0.541402
+  type: 'test'
+  ...
+# Subtest: approved mobile shopping hierarchy, with current prices only on the offer card
+ok 75 - approved mobile shopping hierarchy, with current prices only on the offer card
+  ---
+  duration_ms: 0.613358
+  type: 'test'
+  ...
+# Subtest: regional SIGNAL satellite engine remains available; ZIP results use the separate satellite iframe
+ok 76 - regional SIGNAL satellite engine remains available; ZIP results use the separate satellite iframe
+  ---
+  duration_ms: 0.288257
+  type: 'test'
+  ...
+# Subtest: original city camera remains the first source for a well-known city
+ok 77 - original city camera remains the first source for a well-known city
+  ---
+  duration_ms: 44.864847
+  type: 'test'
+  ...
+# Subtest: new source-backed city fallback focuses the actual city rather than national map
+ok 78 - new source-backed city fallback focuses the actual city rather than national map
+  ---
+  duration_ms: 44.916974
+  type: 'test'
+  ...
+# Subtest: city without source position falls back to real state overview without navigating away
+ok 79 - city without source position falls back to real state overview without navigating away
+  ---
+  duration_ms: 25.899404
+  type: 'test'
+  ...
+# Subtest: ZIP geography is still shown if the map market packet is missing
+ok 80 - ZIP geography is still shown if the map market packet is missing
+  ---
+  duration_ms: 2.905204
+  type: 'test'
+  ...
+# Subtest: missing city and invalid ZIP cannot fabricate coordinates
+ok 81 - missing city and invalid ZIP cannot fabricate coordinates
+  ---
+  duration_ms: 47.349797
+  type: 'test'
+  ...
+# Subtest: actual ZIP boundary and city-scale camera are passed to SIGNAL for 90210, 10001 and 45240
+ok 82 - actual ZIP boundary and city-scale camera are passed to SIGNAL for 90210, 10001 and 45240
+  ---
+  duration_ms: 30.73722
+  type: 'test'
+  ...
+# Subtest: postal-only ZIP 30301 uses true city-context camera but never invents polygon
+ok 83 - postal-only ZIP 30301 uses true city-context camera but never invents polygon
+  ---
+  duration_ms: 4.962271
+  type: 'test'
+  ...
+# Subtest: SIGNAL focus failures propagate instead of claiming a successful ZIP zoom
+ok 84 - SIGNAL focus failures propagate instead of claiming a successful ZIP zoom
+  ---
+  duration_ms: 3.842612
+  type: 'test'
+  ...
+# Subtest: SIGNAL controller awaits acceptance of focus command before reporting success
+ok 85 - SIGNAL controller awaits acceptance of focus command before reporting success
+  ---
+  duration_ms: 31.197261
+  type: 'test'
+  ...
+# Subtest: MapCanvas focus cannot run before mount resolves and does not silently swallow failures
+ok 86 - MapCanvas focus cannot run before mount resolves and does not silently swallow failures
+  ---
+  duration_ms: 0.515794
+  type: 'test'
+  ...
+# Subtest: results hierarchy uses provider cards before real SIGNAL on mobile; 51/49 desktop
+ok 87 - results hierarchy uses provider cards before real SIGNAL on mobile; 51/49 desktop
+  ---
+  duration_ms: 0.491589
+  type: 'test'
+  ...
+# Subtest: offer cards keep branded ORDER CTA, hide historic price from headline, retain tracked Starlink path
+ok 88 - offer cards keep branded ORDER CTA, hide historic price from headline, retain tracked Starlink path
+  ---
+  duration_ms: 0.308117
+  type: 'test'
+  ...
+# Subtest: actual shopping templates mount one static renderer, not legacy map engines or controls
+ok 89 - actual shopping templates mount one static renderer, not legacy map engines or controls
+  ---
+  duration_ms: 2.006572
+  type: 'test'
+  ...
+# Subtest: explorer is still separate; homepage artwork remains static
+ok 90 - explorer is still separate; homepage artwork remains static
+  ---
+  duration_ms: 0.714438
+  type: 'test'
+  ...
+# Subtest: location identity rejects malformed keys, uses route slugs and prioritizes a chosen ZIP
+ok 91 - location identity rejects malformed keys, uses route slugs and prioritizes a chosen ZIP
+  ---
+  duration_ms: 2.002837
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames zip:70130
+ok 92 - real compressed runtime geometry frames zip:70130
+  ---
+  duration_ms: 34.535887
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames zip:97208
+ok 93 - real compressed runtime geometry frames zip:97208
+  ---
+  duration_ms: 7.510024
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames state:ME
+ok 94 - real compressed runtime geometry frames state:ME
+  ---
+  duration_ms: 13.088327
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames city:ME:portland
+ok 95 - real compressed runtime geometry frames city:ME:portland
+  ---
+  duration_ms: 2.360136
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames area:CO:denver/auraria
+ok 96 - real compressed runtime geometry frames area:CO:denver/auraria
+  ---
+  duration_ms: 5.932328
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames zip:99501
+ok 97 - real compressed runtime geometry frames zip:99501
+  ---
+  duration_ms: 18.126435
+  type: 'test'
+  ...
+# Subtest: accepted address retains outline and only changes pin for valid same ZIP
+ok 98 - accepted address retains outline and only changes pin for valid same ZIP
+  ---
+  duration_ms: 1.327667
+  type: 'test'
+  ...
+# Subtest: failed catalog reads can be retried without caching an invalid outline
+ok 99 - failed catalog reads can be retried without caching an invalid outline
+  ---
+  duration_ms: 12.796184
+  type: 'test'
+  ...
+# Subtest: shipping geographic inventory and offline framing evidence reconcile exactly
+ok 100 - shipping geographic inventory and offline framing evidence reconcile exactly
+  ---
+  duration_ms: 0.261337
+  type: 'test'
+  ...
+# Subtest: Area/AreaPages: shared heading, actual map, shopping and expandable search
+ok 101 - Area/AreaPages: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 1.862549
+  type: 'test'
+  ...
+# Subtest: Area/NamedLocalAreaPage: shared heading, actual map, shopping and expandable search
+ok 102 - Area/NamedLocalAreaPage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.292243
+  type: 'test'
+  ...
+# Subtest: Zip/ZipHero: shared heading, actual map, shopping and expandable search
+ok 103 - Zip/ZipHero: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.164384
+  type: 'test'
+  ...
+# Subtest: ProviderCity/ProviderCityPage: shared heading, actual map, shopping and expandable search
+ok 104 - ProviderCity/ProviderCityPage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.153948
+  type: 'test'
+  ...
+# Subtest: ProviderState/ProviderStatePage: shared heading, actual map, shopping and expandable search
+ok 105 - ProviderState/ProviderStatePage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.197473
+  type: 'test'
+  ...
+# Subtest: neighborhood retains original map identity, scope, cards, checkout, research and anchor
+ok 106 - neighborhood retains original map identity, scope, cards, checkout, research and anchor
+  ---
+  duration_ms: 0.380944
+  type: 'test'
+  ...
+# Subtest: one desktop map geometry and one mobile source order; search is not hidden at desktop
+ok 107 - one desktop map geometry and one mobile source order; search is not hidden at desktop
+  ---
+  duration_ms: 0.751123
+  type: 'test'
+  ...
+# Subtest: home keeps static hero, explorer keeps real full-screen map with compact search
+ok 108 - home keeps static hero, explorer keeps real full-screen map with compact search
+  ---
+  duration_ms: 0.92465
+  type: 'test'
+  ...
+# Subtest: ZIP first viewport uses the approved 51/49 split, real SIGNAL and offer-first mobile
+ok 109 - ZIP first viewport uses the approved 51/49 split, real SIGNAL and offer-first mobile
+  ---
+  duration_ms: 1.965191
+  type: 'test'
+  ...
+# Subtest: one compact source-backed offer row, without card research; all networks reachable
+ok 110 - one compact source-backed offer row, without card research; all networks reachable
+  ---
+  duration_ms: 0.33078
+  type: 'test'
+  ...
+# Subtest: City, state and provider-city pages use compact real brand panels and the shared SIGNAL map
+ok 111 - City, state and provider-city pages use compact real brand panels and the shared SIGNAL map
+  ---
+  duration_ms: 0.428935
+  type: 'test'
+  ...
+# Subtest: Original SIGNAL engine stays the default and satellite remains selected
+ok 112 - Original SIGNAL engine stays the default and satellite remains selected
+  ---
+  duration_ms: 0.336458
+  type: 'test'
+  ...
+# Subtest: Verizon Fios and 5G service labels are distinct and grounded in real operator records
+ok 113 - Verizon Fios and 5G service labels are distinct and grounded in real operator records
+  ---
+  duration_ms: 11.645409
+  type: 'test'
+  ...
+# Subtest: ZIP source-backed research and local provider insights were preserved
+ok 114 - ZIP source-backed research and local provider insights were preserved
+  ---
+  duration_ms: 0.293084
+  type: 'test'
+  ...
+1..114
+# tests 114
+# suites 0
+# pass 114
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3720.604646

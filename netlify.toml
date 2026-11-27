@@ -1,0 +1,118 @@
+[build]
+  command = "cd frontend && npm run build:national"
+  publish = "frontend/build"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/internet-inquiry"
+  to = "/.netlify/functions/internet-inquiry"
+  status = 200
+
+[[redirects]]
+  from = "/api/location-resolve"
+  to = "/.netlify/functions/location-resolve"
+  status = 200
+
+[[redirects]]
+  from = "/api/order-request"
+  to = "/.netlify/functions/order-request"
+  status = 200
+
+# Route-aware national HTML pages: build:server uses the real existing React SSR.
+[[redirects]]
+  from = "/"
+  to = "/.netlify/functions/fin-render?path=/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/moving"
+  to = "/.netlify/functions/fin-render?path=/moving"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lower-bill"
+  to = "/.netlify/functions/fin-render?path=/lower-bill"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/disconnected"
+  to = "/.netlify/functions/fin-render?path=/disconnected"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/providers"
+  to = "/.netlify/functions/fin-render?path=/providers"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/compare"
+  to = "/.netlify/functions/fin-render?path=/compare"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/research"
+  to = "/.netlify/functions/fin-render?path=/research"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/technology"
+  to = "/.netlify/functions/fin-render?path=/technology"
+  status = 200
+  force = true
+
+# URL parameters preserve the requested source path for 404 and correct page loading.
+[[redirects]]
+  from = "/zip/:zip"
+  to = "/.netlify/functions/fin-render?path=/zip/:zip"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/internet/:state/:city/:brand"
+  to = "/.netlify/functions/fin-render?path=/internet/:state/:city/:brand"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/internet/:state/:city"
+  to = "/.netlify/functions/fin-render?path=/internet/:state/:city"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/internet/:state"
+  to = "/.netlify/functions/fin-render?path=/internet/:state"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/providers/:provider"
+  to = "/.netlify/functions/fin-render?path=/providers/:provider"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/compare/:pair"
+  to = "/.netlify/functions/fin-render?path=/compare/:pair"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/research/:article"
+  to = "/.netlify/functions/fin-render?path=/research/:article"
+  status = 200
+  force = true
+
+# Existing compiled JS, CSS and images take precedence over the SSR fallback.
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/fin-render?path=/:splat"
+  status = 200
+  force = false

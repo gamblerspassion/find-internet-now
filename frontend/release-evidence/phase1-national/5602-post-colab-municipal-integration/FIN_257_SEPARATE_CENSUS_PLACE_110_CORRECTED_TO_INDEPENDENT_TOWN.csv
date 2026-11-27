@@ -1,0 +1,111 @@
+planned_url,place_name,state,old_parent_city_url,official_2025_census_geoid,official_census_place_name,candidate_standalone_route,mapped_source,original_draft_preserved,original_zip_research_preserved,seo_indexing_approved
+/internet/az/glendale/areas/litchfield-park,Litchfield Park,AZ,/internet/az/glendale,0441330,Litchfield Park,/internet/az/litchfield-park,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/anaheim/areas/orange-park-acres,Orange Park Acres,CA,/internet/ca/anaheim,0654064,Orange Park Acres,/internet/ca/orange-park-acres,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/carlsbad/areas/lake-san-marcos,Lake San Marcos,CA,/internet/ca/carlsbad,0639724,Lake San Marcos,/internet/ca/lake-san-marcos,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/diamond-springs/areas/placerville,Placerville,CA,/internet/ca/diamond-springs,0657540,Placerville,/internet/ca/placerville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/fresno/areas/west-park,West Park,CA,/internet/ca/fresno,0684680,West Park,/internet/ca/west-park,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/mission-viejo/areas/ladera-ranch,Ladera Ranch,CA,/internet/ca/mission-viejo,0639114,Ladera Ranch,/internet/ca/ladera-ranch,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/orange/areas/el-modena,El Modena,CA,/internet/ca/orange,0622188,El Modena,/internet/ca/el-modena,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/palmdale/areas/quartz-hill,Quartz Hill,CA,/internet/ca/palmdale,0659052,Quartz Hill,/internet/ca/quartz-hill,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/san-bernardino/areas/muscoy,Muscoy,CA,/internet/ca/san-bernardino,0650132,Muscoy,/internet/ca/muscoy,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/san-jacinto/areas/east-hemet,East Hemet,CA,/internet/ca/san-jacinto,0620697,East Hemet,/internet/ca/east-hemet,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/san-mateo/areas/burlingame,Burlingame,CA,/internet/ca/san-mateo,0609066,Burlingame,/internet/ca/burlingame,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/santa-cruz/areas/pasatiempo,Pasatiempo,CA,/internet/ca/santa-cruz,0656028,Pasatiempo,/internet/ca/pasatiempo,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/santa-cruz/areas/twin-lakes,Twin Lakes,CA,/internet/ca/santa-cruz,0681050,Twin Lakes,/internet/ca/twin-lakes,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/whittier/areas/la-habra-heights,La Habra Heights,CA,/internet/ca/whittier,0639304,La Habra Heights,/internet/ca/la-habra-heights,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/yuba-city/areas/marysville,Marysville,CA,/internet/ca/yuba-city,0646170,Marysville,/internet/ca/marysville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ca/yuba-city/areas/olivehurst,Olivehurst,CA,/internet/ca/yuba-city,0653714,Olivehurst,/internet/ca/olivehurst,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/co/greeley/areas/la-salle,La Salle,CO,/internet/co/greeley,0843605,La Salle,/internet/co/la-salle,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/co/parker/areas/the-pinery,The Pinery,CO,/internet/co/parker,0877235,The Pinery,/internet/co/the-pinery,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ct/new-london/areas/groton,Groton,CT,/internet/ct/new-london,0934180,Groton,/internet/ct/groton,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/dc/washington/areas/chevy-chase,Chevy Chase,DC,/internet/dc/washington,2416620,Chevy Chase,/internet/dc/chevy-chase,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/de/wilmington/areas/bellefonte,Bellefonte,DE,/internet/de/wilmington,1004650,Bellefonte,/internet/de/bellefonte,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/cortez/areas/bradenton-beach,Bradenton Beach,FL,/internet/fl/cortez,1207975,Bradenton Beach,/internet/fl/bradenton-beach,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/deerfield-beach/areas/hillsboro-beach,Hillsboro Beach,FL,/internet/fl/deerfield-beach,1230850,Hillsboro Beach,/internet/fl/hillsboro-beach,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/deland/areas/de-land-southwest,De Land Southwest,FL,/internet/fl/deland,1216937,DeLand Southwest,/internet/fl/de-land-southwest,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/jacksonville/areas/atlantic-beach,Atlantic Beach,FL,/internet/fl/jacksonville,1202400,Atlantic Beach,/internet/fl/atlantic-beach,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/lehigh-acres/areas/gateway,Gateway,FL,/internet/fl/lehigh-acres,1225655,Gateway,/internet/fl/gateway,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/melbourne/areas/indialantic,Indialantic,FL,/internet/fl/melbourne,1233375,Indialantic,/internet/fl/indialantic,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/naples/areas/lely,Lely,FL,/internet/fl/naples,1239987,Lely,/internet/fl/lely,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/spring-hill/areas/heritage-pines,Heritage Pines,FL,/internet/fl/spring-hill,1229385,Heritage Pines,/internet/fl/heritage-pines,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/valrico/areas/seffner,Seffner,FL,/internet/fl/valrico,1264925,Seffner,/internet/fl/seffner,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/wellington/areas/loxahatchee-groves,Loxahatchee Groves,FL,/internet/fl/wellington,1241577,Loxahatchee Groves,/internet/fl/loxahatchee-groves,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/fl/west-palm-beach/areas/west-gate,West Gate,FL,/internet/fl/west-palm-beach,1276290,Westgate,/internet/fl/west-gate,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ga/hagan/areas/claxton,Claxton,GA,/internet/ga/hagan,1316600,Claxton,/internet/ga/claxton,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ga/savannah/areas/montgomery,Montgomery,GA,/internet/ga/savannah,1352332,Montgomery,/internet/ga/montgomery,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/id/idaho-falls/areas/lincoln,Lincoln,ID,/internet/id/idaho-falls,1647080,Lincoln,/internet/id/lincoln,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/il/chicago/areas/harwood-heights,Harwood Heights,IL,/internet/il/chicago,1733435,Harwood Heights,/internet/il/harwood-heights,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/il/elgin/areas/pingree-grove,Pingree Grove,IL,/internet/il/elgin,1759988,Pingree Grove,/internet/il/pingree-grove,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/il/schaumburg/areas/inverness,Inverness,IL,/internet/il/schaumburg,1737608,Inverness,/internet/il/inverness,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/in/greenwood/areas/new-whiteland,New Whiteland,IN,/internet/in/greenwood,1853874,New Whiteland,/internet/in/new-whiteland,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ky/bowling-green/areas/plano,Plano,KY,/internet/ky/bowling-green,2161536,Plano,/internet/ky/plano,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/md/bethesda/areas/chevy-chase-village,Chevy Chase Village,MD,/internet/md/bethesda,2416787,Chevy Chase Village,/internet/md/chevy-chase-village,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/md/bethesda/areas/kensington,Kensington,MD,/internet/md/bethesda,2443500,Kensington,/internet/md/kensington,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/md/towson/areas/lutherville,Lutherville,MD,/internet/md/towson,2448875,Lutherville,/internet/md/lutherville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/me/orono/areas/veazie,Veazie,ME,/internet/me/orono,2378815,Veazie,/internet/me/veazie,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/detroit/areas/grosse-pointe,Grosse Pointe,MI,/internet/mi/detroit,2635480,Grosse Pointe,/internet/mi/grosse-pointe,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/detroit/areas/grosse-pointe-farms,Grosse Pointe Farms,MI,/internet/mi/detroit,2635520,Grosse Pointe Farms,/internet/mi/grosse-pointe-farms,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/detroit/areas/highland-park,Highland Park,MI,/internet/mi/detroit,2638180,Highland Park,/internet/mi/highland-park,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/ferrysburg/areas/spring-lake,Spring Lake,MI,/internet/mi/ferrysburg,2675820,Spring Lake,/internet/mi/spring-lake,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/flint/areas/mount-morris,Mount Morris,MI,/internet/mi/flint,2655960,Mount Morris,/internet/mi/mount-morris,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/livonia/areas/farmington,Farmington,MI,/internet/mi/livonia,2627380,Farmington,/internet/mi/farmington,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/mi/southfield/areas/franklin,Franklin,MI,/internet/mi/southfield,2630340,Franklin,/internet/mi/franklin,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nc/east-flat-rock/areas/barker-heights,Barker Heights,NC,/internet/nc/east-flat-rock,3703640,Barker Heights,/internet/nc/barker-heights,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nc/fayetteville/areas/vander,Vander,NC,/internet/nc/fayetteville,3769740,Vander,/internet/nc/vander,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nc/hickory/areas/longview,Longview,NC,/internet/nc/hickory,3739280,Long View,/internet/nc/longview,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nc/high-point/areas/jamestown,Jamestown,NC,/internet/nc/high-point,3734300,Jamestown,/internet/nc/jamestown,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nc/wilmington/areas/belville,Belville,NC,/internet/nc/wilmington,3704950,Belville,/internet/nc/belville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nj/camden/areas/wood-lynne,Wood-Lynne,NJ,/internet/nj/camden,3482450,Woodlynne,/internet/nj/wood-lynne,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nj/mantoloking/areas/lavallette,Lavallette,NJ,/internet/nj/mantoloking,3439390,Lavallette,/internet/nj/lavallette,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nj/paterson/areas/haledon,Haledon,NJ,/internet/nj/paterson,3429070,Haledon,/internet/nj/haledon,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nj/princeton/areas/plainsboro-center,Plainsboro Center,NJ,/internet/nj/princeton,3459285,Plainsboro Center,/internet/nj/plainsboro-center,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nj/toms-river/areas/leisure-knoll,Leisure Knoll,NJ,/internet/nj/toms-river,3439883,Leisure Knoll,/internet/nj/leisure-knoll,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/nj/toms-river/areas/leisure-village-east,Leisure Village East,NJ,/internet/nj/toms-river,3439910,Leisure Village East,/internet/nj/leisure-village-east,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/beacon/areas/fishkill,Fishkill,NY,/internet/ny/beacon,3625967,Fishkill,/internet/ny/fishkill,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/clark-mills/areas/clinton,Clinton,NY,/internet/ny/clark-mills,3616419,Clinton,/internet/ny/clinton,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/jacksonville/areas/trumansburg,Trumansburg,NY,/internet/ny/jacksonville,3675506,Trumansburg,/internet/ny/trumansburg,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/utica/areas/new-hartford,New Hartford,NY,/internet/ny/utica,3650298,New Hartford,/internet/ny/new-hartford,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/west-point/areas/cold-spring,Cold Spring,NY,/internet/ny/west-point,3616936,Cold Spring,/internet/ny/cold-spring,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/west-point/areas/highland-falls,Highland Falls,NY,/internet/ny/west-point,3634495,Highland Falls,/internet/ny/highland-falls,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ny/yonkers/areas/bronxville,Bronxville,NY,/internet/ny/yonkers,3608532,Bronxville,/internet/ny/bronxville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/oh/akron/areas/barberton,Barberton,OH,/internet/oh/akron,3903828,Barberton,/internet/oh/barberton,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/oh/lorain/areas/sheffield-lake,Sheffield Lake,OH,/internet/oh/lorain,3972088,Sheffield Lake,/internet/oh/sheffield-lake,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/ok/oklahoma-city/areas/mustang,Mustang,OK,/internet/ok/oklahoma-city,4050100,Mustang,/internet/ok/mustang,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/or/albany/areas/millersburg,Millersburg,OR,/internet/or/albany,4148300,Millersburg,/internet/or/millersburg,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/or/medford/areas/jacksonville,Jacksonville,OR,/internet/or/medford,4137000,Jacksonville,/internet/or/jacksonville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/cherryville/areas/walnutport,Walnutport,PA,/internet/pa/cherryville,4280800,Walnutport,/internet/pa/walnutport,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/clark/areas/sharpsville,Sharpsville,PA,/internet/pa/clark,4269800,Sharpsville,/internet/pa/sharpsville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/cornwall/areas/lebanon-south,Lebanon South,PA,/internet/pa/cornwall,4242192,Lebanon South,/internet/pa/lebanon-south,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/dewart/areas/watsontown,Watsontown,PA,/internet/pa/dewart,4281616,Watsontown,/internet/pa/watsontown,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/drexel-hill/areas/east-lansdowne,East Lansdowne,PA,/internet/pa/drexel-hill,4221384,East Lansdowne,/internet/pa/east-lansdowne,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/gap/areas/christiana,Christiana,PA,/internet/pa/gap,4213512,Christiana,/internet/pa/christiana,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/gilberton/areas/frackville,Frackville,PA,/internet/pa/gilberton,4227232,Frackville,/internet/pa/frackville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/gratz/areas/lykens,Lykens,PA,/internet/pa/gratz,4245592,Lykens,/internet/pa/lykens,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/harrisburg/areas/paxtang,Paxtang,PA,/internet/pa/harrisburg,4258504,Paxtang,/internet/pa/paxtang,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/hershey/areas/hummelstown,Hummelstown,PA,/internet/pa/hershey,4236232,Hummelstown,/internet/pa/hummelstown,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/johnstown/areas/east-conemaugh,East Conemaugh,PA,/internet/pa/johnstown,4220992,East Conemaugh,/internet/pa/east-conemaugh,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/montgomeryville/areas/north-wales,North Wales,PA,/internet/pa/montgomeryville,4255512,North Wales,/internet/pa/north-wales,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/pittsburgh/areas/homestead,Homestead,PA,/internet/pa/pittsburgh,4235424,Homestead,/internet/pa/homestead,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/pittsburgh/areas/west-homestead,West Homestead,PA,/internet/pa/pittsburgh,4283200,West Homestead,/internet/pa/west-homestead,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/reading/areas/grill,Grill,PA,/internet/pa/reading,4231568,Grill,/internet/pa/grill,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/pa/reading/areas/kenhorst,Kenhorst,PA,/internet/pa/reading,4239256,Kenhorst,/internet/pa/kenhorst,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/sc/gloverville/areas/warrenville,Warrenville,SC,/internet/sc/gloverville,4574725,Warrenville,/internet/sc/warrenville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/sc/north-charleston/areas/ladson,Ladson,SC,/internet/sc/north-charleston,4539220,Ladson,/internet/sc/ladson,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/del-rio/areas/cienegas-terrace,Cienegas Terrace,TX,/internet/tx/del-rio,4814927,Cienegas Terrace,/internet/tx/cienegas-terrace,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/edinburg/areas/cesar-chavez,Cesar Chavez,TX,/internet/tx/edinburg,4814038,César Chávez,/internet/tx/cesar-chavez,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/frisco/areas/paloma-creek,Paloma Creek,TX,/internet/tx/frisco,4854868,Paloma Creek,/internet/tx/paloma-creek,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/frisco/areas/savannah,Savannah,TX,/internet/tx/frisco,4866000,Savannah,/internet/tx/savannah,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/gainesville/areas/lake-kiowa,Lake Kiowa,TX,/internet/tx/gainesville,4840624,Lake Kiowa,/internet/tx/lake-kiowa,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/la-blanca/areas/san-carlos,San Carlos,TX,/internet/tx/la-blanca,4865048,San Carlos,/internet/tx/san-carlos,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/mont-belvieu/areas/old-river-winfree,Old River-Winfree,TX,/internet/tx/mont-belvieu,4853824,Old River-Winfree,/internet/tx/old-river-winfree,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/new-london/areas/overton,Overton,TX,/internet/tx/new-london,4854432,Overton,/internet/tx/overton,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/stowell/areas/winnie,Winnie,TX,/internet/tx/stowell,4879792,Winnie,/internet/tx/winnie,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/texarkana/areas/red-lick,Red Lick,TX,/internet/tx/texarkana,4861172,Red Lick,/internet/tx/red-lick,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/texarkana/areas/wake-village,Wake Village,TX,/internet/tx/texarkana,4876096,Wake Village,/internet/tx/wake-village,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/waco/areas/woodway,Woodway,TX,/internet/tx/waco,4880224,Woodway,/internet/tx/woodway,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/tx/weatherford/areas/annetta,Annetta,TX,/internet/tx/weatherford,4803336,Annetta,/internet/tx/annetta,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/va/charlottesville/areas/pantops,Pantops,VA,/internet/va/charlottesville,5160512,Pantops,/internet/va/pantops,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/va/emory/areas/glade-spring,Glade Spring,VA,/internet/va/emory,5131056,Glade Spring,/internet/va/glade-spring,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/wi/mequon/areas/thiensville,Thiensville,WI,/internet/wi/mequon,5579475,Thiensville,/internet/wi/thiensville,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/wi/racine/areas/sturtevant,Sturtevant,WI,/internet/wi/racine,5577925,Sturtevant,/internet/wi/sturtevant,2025 CENSUS PLACE PMTILES,YES,YES,NO
+/internet/wi/rochester/areas/waterford,Waterford,WI,/internet/wi/rochester,5583825,Waterford,/internet/wi/waterford,2025 CENSUS PLACE PMTILES,YES,YES,NO

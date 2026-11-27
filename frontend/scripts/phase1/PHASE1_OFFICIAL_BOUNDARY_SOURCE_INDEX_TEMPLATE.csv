@@ -1,0 +1,2 @@
+state,parent_city_url,polygon_file,name_field,source_url,authority,vintage
+OH,/internet/oh/cincinnati,REPLACE_WITH_DOWNLOADED_MUNICIPAL_SHAPEFILE.zip,REPLACE_WITH_VERIFIED_NAME_FIELD,https://doi.org/10.7910/DVN/02NP1O,CDND_CITY_DEFINED,2025

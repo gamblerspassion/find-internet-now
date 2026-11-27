@@ -1,0 +1,43 @@
+{
+  "schema": "fin.complete-source-release.v3",
+  "name": "FIN_COMPLETE_NATIONAL_SHOPPING_ADDRESS_SEARCH_2026-11-16",
+  "full_source_not_patch": true,
+  "release_date": "2026-11-16",
+  "source_base": "FIN_NATIONAL_56STATE_PROVIDERSTATE_INTEGRATED_SOURCE_2026-11-16",
+  "features": [
+    "on-submit Census geographic address resolution",
+    "nearest-ZIP research fallback",
+    "secure proxy",
+    "ephemeral form prefill",
+    "geographic-shopping warning",
+    "full dated historical plan terms"
+  ],
+  "route_inventory": 80736,
+  "seo_proposed_index_candidates": 43052,
+  "lookup_zips": 41730,
+  "speed_zip_records": 32851,
+  "v11_jurisdictions": 56,
+  "v11_compressed_files": 997,
+  "verification": {
+    "node_tests_pass": 103,
+    "node_tests_failed": 0,
+    "v11_integrity_pass": true,
+    "national_data_pass": true,
+    "commerce_readiness_pass": true,
+    "routing_audit_errors": 0,
+    "legacy_source_bridge_verified": true
+  },
+  "gates_unverified": [
+    "React production build",
+    "live Census request",
+    "browser desktop/mobile",
+    "R2 public serving",
+    "live Resend email receipt",
+    "active address-qualified prices",
+    "authorized checkout for most providers",
+    "SEO publication"
+  ],
+  "production_build": "blocked_missing_dependencies",
+  "deploy_performed": false,
+  "historical_prices_current": false
+}

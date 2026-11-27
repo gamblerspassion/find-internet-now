@@ -1,0 +1,23 @@
+import { handler } from '../netlify/functions/internet-inquiry.mjs';
+import assert from 'node:assert/strict';
+const valid={name:'Real Customer',email:'person@example.org',phone:'5135550199',street:'123 Test Street',zip:'45240',provider:'T-Mobile Home Internet',consent:true};
+const event=(v=valid,headers={origin:'https://findinternetnow.com',host:'findinternetnow.com'})=>({httpMethod:'POST',body:JSON.stringify(v),headers});
+const oldFetch=globalThis.fetch;
+let checks=[];
+function test(name,condition){assert.ok(condition,name);checks.push({name,pass:true});}
+let r=await handler(event());test('unconfigured delivery returns 503',r.statusCode===503);
+r=await handler(event({...valid,consent:false}));test('consent required',r.statusCode===400);
+r=await handler(event(valid,{origin:'https://evil.tld',host:'findinternetnow.com'}));test('cross origin rejected',r.statusCode===403);
+r=await handler({httpMethod:'GET',headers:{}});test('GET refused',r.statusCode===405);
+r=await handler(event({...valid,zip:'12'}));test('invalid ZIP rejected',r.statusCode===400);
+process.env.RESEND_API_KEY='fake-test-token';process.env.FIN_LEADS_TO_EMAIL='test@company.example';process.env.FIN_LEADS_FROM_EMAIL='verified@example.org';
+let delivered;
+globalThis.fetch=async (url,options)=>{delivered={url,options};return {ok:true,status:200}};
+r=await handler(event({...valid,name:'Customer <script>alert(1)</script>'}));test('successful provider-specific delivery returns accepted',r.statusCode===200&&JSON.parse(r.body).status==='received');
+const body=JSON.parse(delivered.options.body);test('exact provider and ZIP delivered',body.text.includes('T-Mobile Home Internet')&&body.text.includes('ZIP: 45240'));
+test('email HTML escapes customer text',body.html.includes('&lt;script&gt;')&&!body.html.includes('<script>'));
+let callCount=0;globalThis.fetch=async ()=>{callCount++;return {ok:false,status:500}};
+r=await handler(event());test('Resend API refusal does not claim success',r.statusCode===503&&callCount===1);
+globalThis.fetch=async()=>{throw Error('simulated downstream timeout')};r=await handler(event());test('delivery exception does not claim success',r.statusCode===503);
+globalThis.fetch=oldFetch;
+console.log(JSON.stringify({status:'PASS',tests:checks.length,checks},null,2));

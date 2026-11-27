@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://broadbandnow.com/Idaho/Boise",
+    "status": "unavailable",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://broadbandnow.com/Idaho/Boise"
+  },
+  {
+    "url": "https://www.allconnect.com/local/id/boise",
+    "status": "unavailable",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://www.allconnect.com/local/id/boise"
+  },
+  {
+    "url": "https://www.highspeedinternet.com/id/boise",
+    "status": "unavailable",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://www.highspeedinternet.com/id/boise"
+  },
+  {
+    "url": "https://www.inmyarea.com/internet/idaho/boise",
+    "status": "unavailable",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://www.inmyarea.com/internet/idaho/boise"
+  }
+]

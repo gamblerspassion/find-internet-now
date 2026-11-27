@@ -1,0 +1,95 @@
+{
+  "feature": "14 consumer provider profile shopping completion",
+  "date": "2026-11-16",
+  "provider_profiles": {
+    "att": {
+      "price_examples": 4,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "spectrum": {
+      "price_examples": 4,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "xfinity": {
+      "price_examples": 3,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "verizon": {
+      "price_examples": 3,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "frontier": {
+      "price_examples": 6,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "brightspeed": {
+      "price_examples": 4,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "optimum": {
+      "price_examples": 5,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "kinetic": {
+      "price_examples": 10,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "metronet": {
+      "price_examples": 3,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "tmobile": {
+      "price_examples": 0,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "starlink": {
+      "price_examples": 0,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "hughesnet": {
+      "price_examples": 0,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "viasat": {
+      "price_examples": 0,
+      "guide_panels": 3,
+      "faq_count": 4
+    },
+    "altafiber": {
+      "price_examples": 0,
+      "guide_panels": 3,
+      "faq_count": 4
+    }
+  },
+  "total_profile_count": 14,
+  "test_files": 29,
+  "node_tests_passed": 111,
+  "node_tests_failed": 0,
+  "jsx_parse": "PASS",
+  "modified_components": [
+    "frontend/src/pages/Provider/ProviderPages.jsx",
+    "frontend/src/components/providers/ProviderShoppingSections.jsx",
+    "frontend/src/content/providerShoppingContent.mjs",
+    "frontend/src/content/providerPlans.mjs",
+    "frontend/src/components/checkout/OnlineRequestDialog.jsx",
+    "frontend/src/data/routeLoaders.js",
+    "frontend/tests/provider-profile-completion.test.mjs",
+    "frontend/tests/shopping-city-experience.test.mjs"
+  ],
+  "apps_script_modified": false,
+  "google_sheet_write_tested_live": false,
+  "npm_production_build": "not run; packages unavailable",
+  "production_deployed": false
+}

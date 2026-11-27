@@ -1,0 +1,14 @@
+{
+  "original_zip_seo_page_count": 32488,
+  "postal_only_in_original_approved_inventory": 0,
+  "original_approved_zip_family_actions": {
+    "CITY_CONTENT_OR_ZIP_LOOKUP_NO_SEPARATE_SEO": 2516,
+    "REPAIR_ZCTA_PARENT_BEFORE_URL_CHANGE": 25,
+    "RETAIN_DISTINCT_ZIP_RESEARCH_PENDING_EDITORIAL_QA": 3645,
+    "CONSOLIDATE_INTO_CITY_AND_REDIRECT_AFTER_QA": 23384,
+    "RESEARCH_NAMED_PLACE_REPLACEMENT_PENDING_GEOGRAPHY": 2918
+  },
+  "check_total": 32488,
+  "status": "EXACT_ROUTE_BY_ROUTE_PROPOSED_MIGRATION; NOT DEPLOYED",
+  "note": "The previous 25,925 arithmetic non-retained figure includes 23,384 city merges, 2,516 city/lookup-only pages, and 25 unresolved parent-ZCTA cases. 2,918 currently independent ZIP pages intersect historical named candidates; none has been redirected."
+}

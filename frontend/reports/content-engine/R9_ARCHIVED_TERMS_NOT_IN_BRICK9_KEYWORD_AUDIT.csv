@@ -1,0 +1,73 @@
+keyword,source_file,historical_avg_monthly_searches_reported,reported_competition_index,previous_intent,new_action,specific_service_intent,b2b_intent,paused_att_brand,unreliable_or_irrelevant,exact_query_gsc_match,market_eligibility,historic_only
+affordable internet in [state],Internet4ALLKeywords.txt,5000,72,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+apartment internet service,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best deal in my area,Internet4ALLKeywords.txt,500,89,location_lookup,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for apartment,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for gaming,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for netflix,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for new movers,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for remote work,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for streaming,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet for working from home,Internet4ALLKeywords.txt,500,67,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet provider [city],Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best internet providers in [state],Internet4ALLKeywords.txt,5000,78,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+best wifi for apartment,Internet4ALLKeywords.txt,500,91,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cable internet [city],Internet4ALLKeywords.txt,500,,technology,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheap internet [city],Internet4ALLKeywords.txt,500,,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheap internet for apartment,Internet4ALLKeywords.txt,500,,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheap internet for low income,Internet4ALLKeywords.txt,500,,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheap internet for seniors,Internet4ALLKeywords.txt,5000,87,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheap internet in [state],Internet4ALLKeywords.txt,5000,89,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheapest cable and internet,Internet4ALLKeywords.txt,5000,70,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+cheapest internet in [city],Internet4ALLKeywords.txt,500,,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+fast internet [city],Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+fast internet for video calls,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+fastest internet in [state],Internet4ALLKeywords.txt,5000,82,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+get home internet now,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+good and cheap wifi,Internet4ALLKeywords.txt,5000,93,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+good cheap internet providers,Internet4ALLKeywords.txt,5000,85,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+home internet in [state],Internet4ALLKeywords.txt,5000,77,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+home internet providers [city],Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet [city],Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet and cable providers near me,Internet4ALLKeywords.txt,5000,86,location_lookup,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet and tv packages,Internet4ALLKeywords.txt,5000,81,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet deals [city],Internet4ALLKeywords.txt,500,,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet deals in [state],Internet4ALLKeywords.txt,5000,84,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for 4k streaming,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for apartment,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for gaming,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for low income,Internet4ALLKeywords.txt,5000,81,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for multiple devices,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for new apartment,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for new home,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for seniors,Internet4ALLKeywords.txt,500,78,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for streaming,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet for working from home,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet options [city],Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet options for rural areas,Internet4ALLKeywords.txt,5000,49,rural_access,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet options in [state],Internet4ALLKeywords.txt,5000,71,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet plans [city],Internet4ALLKeywords.txt,500,,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet plans in [state],Internet4ALLKeywords.txt,5000,73,plan_value,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet providers [city],Internet4ALLKeywords.txt,5000,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet providers in [state],Internet4ALLKeywords.txt,5000,83,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet service [city],Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet setup new apartment,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet setup today,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet speed for gaming,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet speeds for working from home,Internet4ALLKeywords.txt,500,67,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet today,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+internet when moving,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+moving and need internet,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+moving to [city] internet,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+new internet service,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+no contract cable and internet,Internet4ALLKeywords.txt,500,29,technology,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+no contract internet,Internet4ALLKeywords.txt,500,29,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+quick internet setup,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+reliable internet for home office,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+rural internet near me,Internet4ALLKeywords.txt,5000,59,location_lookup,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+setting up internet in new home,Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+switching internet providers,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+wifi [city],Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+wifi providers [city],Internet4ALLKeywords.txt,500,,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+wifi providers in [state],Internet4ALLKeywords.txt,5000,86,general,REVIEW_NONBUYER_OR_MISC,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1
+work from home internet providers,Internet4ALLKeywords.txt,500,,general,ELIGIBLE_RESEARCH_BUYER_INTENT,0,0,0,0,NOT_YET_MAPPED,NOT_EVALUATED,1

@@ -1,0 +1,31 @@
+{
+  "schema": "fin.research60-source-bridge.v1",
+  "input_sha256": {
+    "r36": "26005392ce69d293a2ee076a14d603a406a27f517b8266d8755e54b0b01e0299",
+    "r35": "9d711805280ddb9ef773d4e2a83c8e1a12d65cd82f584198ea67d5603951b421"
+  },
+  "source_zip_records": 33791,
+  "source_accepted_metric_rows": {
+    "share_of_observed_h3_cells_reporting_fiber": 32931,
+    "share_observed_h3_cells_with_cable_not_fiber": 32931,
+    "share_observed_h3_cells_with_exactly_one_fiber_or_cable": 32931,
+    "share_of_observed_h3_cells_with_2plus_distinct_fiber_reporting_frns": 32931,
+    "fcc_fixed_wireless_reporter_groups": 32669,
+    "official_adjacent_zcta_count": 33791
+  },
+  "source_hold_reasons": {
+    "not_promoted_research_method": 1438639
+  },
+  "r36_applications_considered": 60,
+  "allowed_metrics": [
+    "share_of_observed_h3_cells_reporting_fiber",
+    "share_observed_h3_cells_with_cable_not_fiber",
+    "share_observed_h3_cells_with_exactly_one_fiber_or_cable",
+    "share_of_observed_h3_cells_with_2plus_distinct_fiber_reporting_frns",
+    "fcc_fixed_wireless_reporter_groups",
+    "official_adjacent_zcta_count"
+  ],
+  "vintage_handling": "H3 fractions are archival cell observations, never current retail availability; ZCTA intersections are geometry context, not municipal or postal household totals",
+  "output_sha256": "ec03fbc9eb98139f88b2df761effd7bf35d121cb7ca33b1b879c968c1c84dabb",
+  "output_size_bytes": 3587800
+}

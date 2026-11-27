@@ -1,0 +1,412 @@
+zip,state,city,reason,lead_topic,evidence_count
+00627,PR,Alianza,single_undifferentiated_research_topic,geography,3
+00692,PR,Vega Alta,single_undifferentiated_research_topic,geography,3
+00729,PR,Canóvanas,single_undifferentiated_research_topic,geography,3
+00745,PR,Río Grande,single_undifferentiated_research_topic,geography,3
+00772,PR,Loíza,single_undifferentiated_research_topic,geography,3
+00784,PR,Guayama,single_undifferentiated_research_topic,geography,3
+00913,PR,San Juan,single_undifferentiated_research_topic,speed,1
+00917,PR,San Juan,single_undifferentiated_research_topic,speed,1
+00918,PR,San Juan,single_undifferentiated_research_topic,speed,1
+02713,MA,Cuttyhunk,no_verified_local_research_selected,,0
+02903,RI,Providence,single_undifferentiated_research_topic,speed,1
+02910,RI,Cranston,single_undifferentiated_research_topic,speed,1
+03231,NH,East Andover,single_undifferentiated_research_topic,speed,1
+04570,ME,Squirrel Island,single_undifferentiated_research_topic,network,1
+04683,ME,Sunset,single_undifferentiated_research_topic,geography,3
+04737,ME,Clayton Lake,no_verified_local_research_selected,,0
+04852,ME,Monhegan,single_undifferentiated_research_topic,network,1
+08320,NJ,ZIP 08320,single_undifferentiated_research_topic,geography,3
+12421,NY,Denver,single_undifferentiated_research_topic,geography,3
+13633,NY,De Peyster,single_undifferentiated_research_topic,geography,3
+15432,PA,Dunlevy,single_undifferentiated_research_topic,network,1
+16220,PA,Crown,single_undifferentiated_research_topic,network,1
+16416,PA,Garland,single_undifferentiated_research_topic,network,1
+21824,MD,Smith Island,single_undifferentiated_research_topic,network,1
+21866,MD,Smith Island,single_undifferentiated_research_topic,network,1
+22427,VA,Bowling Green,single_undifferentiated_research_topic,geography,1
+22535,VA,Port Royal,single_undifferentiated_research_topic,geography,1
+23086,VA,King William,single_undifferentiated_research_topic,geography,3
+23106,VA,Manquin,single_undifferentiated_research_topic,geography,3
+23130,VA,Onemo,single_undifferentiated_research_topic,geography,3
+23440,VA,Tangier,single_undifferentiated_research_topic,network,1
+24221,VA,Stickleyville,single_undifferentiated_research_topic,geography,1
+24239,VA,Davenport,single_undifferentiated_research_topic,geography,3
+24265,VA,Keokee,single_undifferentiated_research_topic,geography,3
+24581,VA,Norwood,single_undifferentiated_research_topic,network,1
+24887,WV,Maybeury,single_undifferentiated_research_topic,network,1
+24895,WV,Gary,single_undifferentiated_research_topic,network,1
+28740,NC,Green Mountain,single_undifferentiated_research_topic,geography,3
+29518,SC,Cades,single_undifferentiated_research_topic,geography,3
+30598,GA,Toccoa Falls,single_undifferentiated_research_topic,geography,3
+30664,GA,Sharon,single_undifferentiated_research_topic,network,1
+35082,AL,HOLLINS,single_undifferentiated_research_topic,geography,3
+36753,AL,Mc Williams,single_undifferentiated_research_topic,network,1
+37730,TN,Eagan,single_undifferentiated_research_topic,geography,3
+37851,TN,Pruden,single_undifferentiated_research_topic,geography,3
+38946,MS,Morgan City,single_undifferentiated_research_topic,geography,3
+39529,MS,Stennis Space Center,single_undifferentiated_research_topic,geography,3
+39595,MS,Pascagoula,single_undifferentiated_research_topic,network,1
+41226,KY,Keaton,single_undifferentiated_research_topic,network,1
+41612,KY,Wheelwright,single_undifferentiated_research_topic,network,1
+41669,KY,Wheelwright,single_undifferentiated_research_topic,network,1
+41861,KY,Raven,single_undifferentiated_research_topic,network,1
+42056,KY,La Center,single_undifferentiated_research_topic,geography,1
+43436,OH,Isle Saint George,single_undifferentiated_research_topic,network,1
+47868,IN,Poland,single_undifferentiated_research_topic,geography,1
+50063,IA,Dallas Center,single_undifferentiated_research_topic,geography,1
+50521,IA,Burnside,single_undifferentiated_research_topic,network,1
+50535,IA,Early,single_undifferentiated_research_topic,geography,3
+50599,IA,Woolstock,single_undifferentiated_research_topic,geography,3
+51234,IA,Boyden,single_undifferentiated_research_topic,geography,1
+51235,IA,Doon,single_undifferentiated_research_topic,geography,1
+51248,IA,Sanborn,single_undifferentiated_research_topic,geography,1
+54458,WI,Nelsonville,single_undifferentiated_research_topic,network,1
+55329,MN,Eden Valley,single_undifferentiated_research_topic,geography,1
+56032,MN,Freeborn,single_undifferentiated_research_topic,geography,3
+56178,MN,Tyler,single_undifferentiated_research_topic,geography,3
+57356,SD,Lakeview Colony,single_undifferentiated_research_topic,geography,1
+57439,SD,Ferney,single_undifferentiated_research_topic,network,1
+57782,SD,Smithwick,single_undifferentiated_research_topic,network,1
+58531,ND,Riverdale,single_undifferentiated_research_topic,geography,3
+58735,ND,Douglas,single_undifferentiated_research_topic,geography,3
+59240,MT,Glentana,single_undifferentiated_research_topic,network,1
+59928,MT,Polebridge,single_undifferentiated_research_topic,geography,3
+61025,IL,East Dubuque,single_undifferentiated_research_topic,geography,1
+61048,IL,Lena,single_undifferentiated_research_topic,geography,3
+61085,IL,Stockton,single_undifferentiated_research_topic,geography,3
+61332,IL,Leonore,single_undifferentiated_research_topic,geography,1
+61454,IL,Lomax,single_undifferentiated_research_topic,geography,3
+62074,IL,New Douglas,single_undifferentiated_research_topic,geography,3
+63567,MO,Worthington,single_undifferentiated_research_topic,network,1
+64657,MO,McFall,single_undifferentiated_research_topic,geography,3
+67107,KS,Moundridge,single_undifferentiated_research_topic,geography,3
+67464,KS,Marquette,single_undifferentiated_research_topic,geography,3
+67505,KS,South Hutchinson,single_undifferentiated_research_topic,speed,1
+67629,KS,Clayton,single_undifferentiated_research_topic,geography,3
+67653,KS,Norcatur,single_undifferentiated_research_topic,geography,3
+68010,NE,Boys Town,single_undifferentiated_research_topic,speed,1
+68653,NE,Platte Center,single_undifferentiated_research_topic,geography,1
+71666,AR,Rohwer,single_undifferentiated_research_topic,network,1
+71745,AR,Harrell,no_verified_local_research_selected,,0
+72522,AR,Charlotte,single_undifferentiated_research_topic,geography,3
+72524,AR,Cord,single_undifferentiated_research_topic,geography,3
+73673,OK,Willow,single_undifferentiated_research_topic,geography,3
+73744,OK,Hitchcock,single_undifferentiated_research_topic,geography,3
+74442,OK,Indianola,single_undifferentiated_research_topic,geography,3
+74470,OK,Simms,single_undifferentiated_research_topic,geography,1
+74754,OK,Ringold,single_undifferentiated_research_topic,geography,3
+76228,TX,Bellevue,single_undifferentiated_research_topic,geography,3
+76824,TX,Bend,single_undifferentiated_research_topic,geography,3
+77455,TX,Louise,single_undifferentiated_research_topic,geography,3
+78007,TX,Calliham,single_undifferentiated_research_topic,geography,3
+78376,TX,Realitos,single_undifferentiated_research_topic,geography,3
+78677,TX,Wrightsboro,single_undifferentiated_research_topic,geography,3
+78837,TX,Comstock,single_undifferentiated_research_topic,geography,3
+78851,TX,Dryden,single_undifferentiated_research_topic,geography,3
+78871,TX,Langtry,single_undifferentiated_research_topic,geography,3
+80740,CO,Lindon,single_undifferentiated_research_topic,geography,1
+81227,CO,Garfield,single_undifferentiated_research_topic,geography,3
+81422,CO,Naturita,single_undifferentiated_research_topic,geography,3
+81424,CO,Nucla,single_undifferentiated_research_topic,geography,3
+82210,WY,Chugwater,single_undifferentiated_research_topic,geography,3
+82224,WY,Lost Springs,single_undifferentiated_research_topic,network,1
+82630,WY,Arminto,single_undifferentiated_research_topic,network,1
+83428,ID,Irwin,single_undifferentiated_research_topic,geography,3
+83666,ID,Placerville,single_undifferentiated_research_topic,network,1
+83845,ID,Moyie Springs,single_undifferentiated_research_topic,speed,1
+83874,ID,Murray,single_undifferentiated_research_topic,geography,3
+84046,UT,Manila,single_undifferentiated_research_topic,geography,3
+84533,UT,Halls Crossing,single_undifferentiated_research_topic,network,1
+84736,UT,Henrieville,single_undifferentiated_research_topic,network,1
+85341,AZ,Lukeville,single_undifferentiated_research_topic,geography,3
+85550,AZ,San Carlos,single_undifferentiated_research_topic,geography,3
+85922,AZ,Blue,single_undifferentiated_research_topic,geography,3
+86016,AZ,Gray Mountain,single_undifferentiated_research_topic,network,1
+86034,AZ,Whitecone,single_undifferentiated_research_topic,speed,1
+86506,AZ,Houck,single_undifferentiated_research_topic,speed,1
+86535,AZ,Dennehotso,single_undifferentiated_research_topic,network,1
+87064,NM,Coyote,single_undifferentiated_research_topic,network,1
+87554,NM,Petaca,single_undifferentiated_research_topic,network,1
+87750,NM,Valmora,no_verified_local_research_selected,,0
+88203,NM,Roswell,single_undifferentiated_research_topic,geography,5
+89191,NV,Nellis AFB,single_undifferentiated_research_topic,geography,3
+89409,NV,Gabbs,single_undifferentiated_research_topic,network,1
+89420,NV,Luning,single_undifferentiated_research_topic,network,1
+89422,NV,Mina,single_undifferentiated_research_topic,network,1
+89427,NV,Schurz,single_undifferentiated_research_topic,network,1
+89832,NV,Owyhee,single_undifferentiated_research_topic,network,1
+89834,NV,Tuscarora,single_undifferentiated_research_topic,geography,3
+92310,CA,Fort Irwin,no_verified_local_research_selected,,0
+92332,CA,Essex,single_undifferentiated_research_topic,network,1
+92389,CA,Tecopa,single_undifferentiated_research_topic,network,1
+93522,CA,Darwin,no_verified_local_research_selected,,0
+95417,CA,Branscomb,single_undifferentiated_research_topic,network,1
+95459,CA,Manchester,single_undifferentiated_research_topic,network,1
+95552,CA,Ruth,single_undifferentiated_research_topic,network,1
+95666,CA,Buckhorn,single_undifferentiated_research_topic,geography,3
+95910,CA,Alleghany,single_undifferentiated_research_topic,geography,3
+95930,CA,Clipper Mills,single_undifferentiated_research_topic,network,1
+95981,CA,Little Grass Valley,single_undifferentiated_research_topic,network,1
+96009,CA,Bieber,single_undifferentiated_research_topic,network,1
+96110,CA,Eagleville,single_undifferentiated_research_topic,geography,3
+97640,OR,Summer Lake,single_undifferentiated_research_topic,network,1
+97709,OR,Bend,single_undifferentiated_research_topic,geography,3
+97754,OR,Juniper Canyon,single_undifferentiated_research_topic,geography,3
+97841,OR,Imbler,single_undifferentiated_research_topic,geography,3
+97874,OR,Spray,single_undifferentiated_research_topic,geography,3
+97917,OR,ZIP 97917,no_verified_local_research_selected,,0
+98297,WA,Waldron,single_undifferentiated_research_topic,network,1
+98811,WA,Ardenvoir,single_undifferentiated_research_topic,geography,3
+98824,WA,George,single_undifferentiated_research_topic,speed,1
+98830,WA,Mansfield,single_undifferentiated_research_topic,geography,3
+98843,WA,Orondo,single_undifferentiated_research_topic,geography,3
+98851,WA,Soap Lake,single_undifferentiated_research_topic,geography,3
+98858,WA,Waterville,single_undifferentiated_research_topic,geography,3
+99119,WA,Cusick,single_undifferentiated_research_topic,geography,3
+99125,WA,Endicott,single_undifferentiated_research_topic,geography,3
+99136,WA,Hay,single_undifferentiated_research_topic,network,1
+99519,AK,Prudhoe Bay,single_undifferentiated_research_topic,geography,3
+99608,AK,Karluk,single_undifferentiated_research_topic,geography,3
+99660,AK,St. Paul,no_verified_local_research_selected,,0
+99689,AK,Yakutat,no_verified_local_research_selected,,0
+99695,AK,Ivanof Bay,no_verified_local_research_selected,,0
+99704,AK,Anderson,no_verified_local_research_selected,,0
+99707,AK,Fairbanks,single_undifferentiated_research_topic,geography,3
+99720,AK,Alatna,no_verified_local_research_selected,,0
+99726,AK,Evansville,no_verified_local_research_selected,,0
+99732,AK,Chicken,single_undifferentiated_research_topic,geography,3
+99733,AK,Circle,no_verified_local_research_selected,,0
+99738,AK,Eagle Village,single_undifferentiated_research_topic,geography,3
+99745,AK,Hughes,no_verified_local_research_selected,,0
+99746,AK,Huslia,no_verified_local_research_selected,,0
+99748,AK,Kaltag,no_verified_local_research_selected,,0
+99754,AK,Koyukuk,no_verified_local_research_selected,,0
+99765,AK,Nulato,no_verified_local_research_selected,,0
+99766,AK,Point Hope,single_undifferentiated_research_topic,network,1
+99782,AK,Wainwright,single_undifferentiated_research_topic,network,1
+99791,AK,Atqasuk,single_undifferentiated_research_topic,network,1
+99825,AK,Elfin Cove,no_verified_local_research_selected,,0
+99829,AK,Whitestone Logging Camp,single_undifferentiated_research_topic,network,1
+99832,AK,Sitka,single_undifferentiated_research_topic,geography,3
+99836,AK,Port Alexander,single_undifferentiated_research_topic,geography,3
+99841,AK,Tenakee Springs,single_undifferentiated_research_topic,geography,3
+99850,AK,Excursion Inlet,single_undifferentiated_research_topic,geography,3
+99903,AK,Wrangell,single_undifferentiated_research_topic,geography,3
+99923,AK,Hyder,no_verified_local_research_selected,,0
+99927,AK,Port Protection,single_undifferentiated_research_topic,geography,3
+07086,NJ,Hoboken,same_substantive_evidence_signature_as_other_zip,speed,2
+07401,NJ,Allendale,same_substantive_evidence_signature_as_other_zip,speed,2
+07407,NJ,Elmwood Park,same_substantive_evidence_signature_as_other_zip,speed,2
+07410,NJ,Fair Lawn,same_substantive_evidence_signature_as_other_zip,speed,2
+07423,NJ,Ho-Ho-Kus,same_substantive_evidence_signature_as_other_zip,speed,2
+07424,NJ,Woodland Park,same_substantive_evidence_signature_as_other_zip,speed,2
+07432,NJ,Midland Park,same_substantive_evidence_signature_as_other_zip,speed,2
+07446,NJ,Ramsey,same_substantive_evidence_signature_as_other_zip,speed,2
+07450,NJ,Ridgewood,same_substantive_evidence_signature_as_other_zip,speed,2
+07452,NJ,Glen Rock,same_substantive_evidence_signature_as_other_zip,speed,2
+07463,NJ,Waldwick,same_substantive_evidence_signature_as_other_zip,speed,2
+07481,NJ,Midland Park,same_substantive_evidence_signature_as_other_zip,speed,2
+07607,NJ,Maywood,same_substantive_evidence_signature_as_other_zip,speed,2
+07621,NJ,Bergenfield,same_substantive_evidence_signature_as_other_zip,speed,2
+07624,NJ,Closter,same_substantive_evidence_signature_as_other_zip,speed,2
+07626,NJ,Cresskill,same_substantive_evidence_signature_as_other_zip,speed,2
+07627,NJ,Demarest,same_substantive_evidence_signature_as_other_zip,speed,2
+07628,NJ,Dumont,same_substantive_evidence_signature_as_other_zip,speed,2
+07630,NJ,Emerson,same_substantive_evidence_signature_as_other_zip,speed,2
+07640,NJ,Harrington Park,same_substantive_evidence_signature_as_other_zip,speed,2
+07641,NJ,Haworth,same_substantive_evidence_signature_as_other_zip,speed,2
+07642,NJ,Hillsdale,same_substantive_evidence_signature_as_other_zip,speed,2
+07644,NJ,Lodi,same_substantive_evidence_signature_as_other_zip,speed,2
+07646,NJ,New Milford,same_substantive_evidence_signature_as_other_zip,speed,2
+07647,NJ,Northvale,same_substantive_evidence_signature_as_other_zip,speed,2
+07648,NJ,Norwood,same_substantive_evidence_signature_as_other_zip,speed,2
+07649,NJ,Oradell,same_substantive_evidence_signature_as_other_zip,speed,2
+07661,NJ,River Edge,same_substantive_evidence_signature_as_other_zip,speed,2
+07662,NJ,Rochelle Park,same_substantive_evidence_signature_as_other_zip,speed,2
+07663,NJ,Lodi,same_substantive_evidence_signature_as_other_zip,speed,2
+07677,NJ,Woodcliff Lake,same_substantive_evidence_signature_as_other_zip,speed,2
+07720,NJ,Bradley Beach,same_substantive_evidence_signature_as_other_zip,speed,2
+07803,NJ,Kenvil,same_substantive_evidence_signature_as_other_zip,speed,2
+08736,NJ,Manasquan,same_substantive_evidence_signature_as_other_zip,speed,2
+08750,NJ,Sea Girt,same_substantive_evidence_signature_as_other_zip,speed,2
+08846,NJ,Middlesex,same_substantive_evidence_signature_as_other_zip,speed,2
+08879,NJ,Sayreville,same_substantive_evidence_signature_as_other_zip,speed,2
+10461,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+10464,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+10465,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+10469,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+10473,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+10502,NY,Ardsley,same_substantive_evidence_signature_as_other_zip,speed,2
+10517,NY,Crompond,same_substantive_evidence_signature_as_other_zip,speed,2
+10520,NY,Croton-on-Hudson,same_substantive_evidence_signature_as_other_zip,speed,2
+10522,NY,Dobbs Ferry,same_substantive_evidence_signature_as_other_zip,speed,2
+10528,NY,Harrison,same_substantive_evidence_signature_as_other_zip,speed,2
+10530,NY,Hartsdale,same_substantive_evidence_signature_as_other_zip,speed,2
+10532,NY,Hawthorne,same_substantive_evidence_signature_as_other_zip,speed,2
+10533,NY,Irvington,same_substantive_evidence_signature_as_other_zip,speed,2
+10538,NY,Larchmont,same_substantive_evidence_signature_as_other_zip,speed,2
+10543,NY,Mamaroneck,same_substantive_evidence_signature_as_other_zip,speed,2
+10548,NY,Montrose,same_substantive_evidence_signature_as_other_zip,speed,2
+10562,NY,Ossining,same_substantive_evidence_signature_as_other_zip,speed,2
+10570,NY,Pleasantville,same_substantive_evidence_signature_as_other_zip,speed,2
+10573,NY,Rye Brook,same_substantive_evidence_signature_as_other_zip,speed,2
+10580,NY,Rye,same_substantive_evidence_signature_as_other_zip,speed,2
+10583,NY,Scarsdale,same_substantive_evidence_signature_as_other_zip,speed,2
+10591,NY,Tarrytown,same_substantive_evidence_signature_as_other_zip,speed,2
+10594,NY,Thornwood,same_substantive_evidence_signature_as_other_zip,speed,2
+10595,NY,Valhalla,same_substantive_evidence_signature_as_other_zip,speed,2
+10596,NY,Verplanck,same_substantive_evidence_signature_as_other_zip,speed,2
+10603,NY,White Plains,same_substantive_evidence_signature_as_other_zip,speed,2
+10606,NY,White Plains,same_substantive_evidence_signature_as_other_zip,speed,2
+10607,NY,Fairview,same_substantive_evidence_signature_as_other_zip,speed,2
+10706,NY,Hastings-on-Hudson,same_substantive_evidence_signature_as_other_zip,speed,2
+10709,NY,Eastchester,same_substantive_evidence_signature_as_other_zip,speed,2
+10801,NY,New Rochelle,same_substantive_evidence_signature_as_other_zip,speed,2
+10804,NY,New Rochelle,same_substantive_evidence_signature_as_other_zip,speed,2
+10805,NY,New Rochelle,same_substantive_evidence_signature_as_other_zip,speed,2
+10913,NY,Blauvelt,same_substantive_evidence_signature_as_other_zip,speed,2
+10920,NY,Congers,same_substantive_evidence_signature_as_other_zip,speed,2
+10952,NY,Airmont,same_substantive_evidence_signature_as_other_zip,speed,2
+10960,NY,Upper Nyack,same_substantive_evidence_signature_as_other_zip,speed,2
+10964,NY,Tappan,same_substantive_evidence_signature_as_other_zip,speed,2
+10965,NY,Pearl River,same_substantive_evidence_signature_as_other_zip,speed,2
+10977,NY,Chestnut Ridge,same_substantive_evidence_signature_as_other_zip,speed,2
+10983,NY,Tappan,same_substantive_evidence_signature_as_other_zip,speed,2
+10993,NY,West Haverstraw,same_substantive_evidence_signature_as_other_zip,speed,2
+11010,NY,Franklin Square,same_substantive_evidence_signature_as_other_zip,speed,2
+11023,NY,Great Neck,same_substantive_evidence_signature_as_other_zip,speed,2
+11024,NY,Kings Point,same_substantive_evidence_signature_as_other_zip,speed,2
+11030,NY,Manhasset,same_substantive_evidence_signature_as_other_zip,speed,2
+11050,NY,Port Washington,same_substantive_evidence_signature_as_other_zip,speed,2
+11229,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+11234,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+11236,NY,New York,same_substantive_evidence_signature_as_other_zip,speed,2
+11501,NY,Mineola,same_substantive_evidence_signature_as_other_zip,speed,2
+11507,NY,Albertson,same_substantive_evidence_signature_as_other_zip,speed,2
+11510,NY,Baldwin,same_substantive_evidence_signature_as_other_zip,speed,2
+11514,NY,Carle Place,same_substantive_evidence_signature_as_other_zip,speed,2
+11516,NY,Cedarhurst,same_substantive_evidence_signature_as_other_zip,speed,2
+11518,NY,East Rockaway,same_substantive_evidence_signature_as_other_zip,speed,2
+11520,NY,Freeport,same_substantive_evidence_signature_as_other_zip,speed,2
+11542,NY,Glen Cove,same_substantive_evidence_signature_as_other_zip,speed,2
+11545,NY,Old Brookville,same_substantive_evidence_signature_as_other_zip,speed,2
+11547,NY,Glenwood Landing,same_substantive_evidence_signature_as_other_zip,speed,2
+11548,NY,Brookville,same_substantive_evidence_signature_as_other_zip,speed,2
+11550,NY,Hempstead,same_substantive_evidence_signature_as_other_zip,speed,2
+11552,NY,West Hempstead,same_substantive_evidence_signature_as_other_zip,speed,2
+11553,NY,Uniondale,same_substantive_evidence_signature_as_other_zip,speed,2
+11554,NY,East Meadow,same_substantive_evidence_signature_as_other_zip,speed,2
+11557,NY,Hewlett Harbor,same_substantive_evidence_signature_as_other_zip,speed,2
+11558,NY,Barnum Island,same_substantive_evidence_signature_as_other_zip,speed,2
+11559,NY,Lawrence,same_substantive_evidence_signature_as_other_zip,speed,2
+11561,NY,Long Beach,same_substantive_evidence_signature_as_other_zip,speed,2
+11563,NY,Lynbrook,same_substantive_evidence_signature_as_other_zip,speed,2
+11565,NY,Malverne,same_substantive_evidence_signature_as_other_zip,speed,2
+11566,NY,Merrick,same_substantive_evidence_signature_as_other_zip,speed,2
+11569,NY,Point Lookout,same_substantive_evidence_signature_as_other_zip,speed,2
+11570,NY,Rockville Centre,same_substantive_evidence_signature_as_other_zip,speed,2
+11572,NY,Oceanside,same_substantive_evidence_signature_as_other_zip,speed,2
+11575,NY,Roosevelt,same_substantive_evidence_signature_as_other_zip,speed,2
+11576,NY,East Hills,same_substantive_evidence_signature_as_other_zip,speed,2
+11577,NY,Roslyn Heights,same_substantive_evidence_signature_as_other_zip,speed,2
+11579,NY,Sea Cliff,same_substantive_evidence_signature_as_other_zip,speed,2
+11580,NY,Valley Stream,same_substantive_evidence_signature_as_other_zip,speed,2
+11590,NY,Westbury,same_substantive_evidence_signature_as_other_zip,speed,2
+11596,NY,Williston Park,same_substantive_evidence_signature_as_other_zip,speed,2
+11598,NY,Woodmere,same_substantive_evidence_signature_as_other_zip,speed,2
+11701,NY,Amityville,same_substantive_evidence_signature_as_other_zip,speed,2
+11703,NY,North Babylon,same_substantive_evidence_signature_as_other_zip,speed,2
+11704,NY,West Babylon,same_substantive_evidence_signature_as_other_zip,speed,2
+11705,NY,Bayport,same_substantive_evidence_signature_as_other_zip,speed,2
+11709,NY,Bayville,same_substantive_evidence_signature_as_other_zip,speed,2
+11710,NY,Bellmore,same_substantive_evidence_signature_as_other_zip,speed,2
+11714,NY,Bethpage,same_substantive_evidence_signature_as_other_zip,speed,2
+11717,NY,Brentwood,same_substantive_evidence_signature_as_other_zip,speed,2
+11718,NY,Brightwaters,same_substantive_evidence_signature_as_other_zip,speed,2
+11721,NY,Centerport,same_substantive_evidence_signature_as_other_zip,speed,2
+11722,NY,Central Islip,same_substantive_evidence_signature_as_other_zip,speed,2
+11724,NY,Cold Spring Harbor,same_substantive_evidence_signature_as_other_zip,speed,2
+11725,NY,Commack,same_substantive_evidence_signature_as_other_zip,speed,2
+11726,NY,Copiague,same_substantive_evidence_signature_as_other_zip,speed,2
+11729,NY,Deer Park,same_substantive_evidence_signature_as_other_zip,speed,2
+11730,NY,East Islip,same_substantive_evidence_signature_as_other_zip,speed,2
+11731,NY,East Northport,same_substantive_evidence_signature_as_other_zip,speed,2
+11732,NY,Muttontown,same_substantive_evidence_signature_as_other_zip,speed,2
+11735,NY,East Farmingdale,same_substantive_evidence_signature_as_other_zip,speed,2
+11739,NY,Great River,same_substantive_evidence_signature_as_other_zip,speed,2
+11740,NY,Greenlawn,same_substantive_evidence_signature_as_other_zip,speed,2
+11743,NY,Lloyd Harbor,same_substantive_evidence_signature_as_other_zip,speed,2
+11751,NY,Islip,same_substantive_evidence_signature_as_other_zip,speed,2
+11752,NY,North Great River,same_substantive_evidence_signature_as_other_zip,speed,2
+11753,NY,Jericho,same_substantive_evidence_signature_as_other_zip,speed,2
+11754,NY,Kings Park,same_substantive_evidence_signature_as_other_zip,speed,2
+11755,NY,Lake Grove,same_substantive_evidence_signature_as_other_zip,speed,2
+11756,NY,Levittown,same_substantive_evidence_signature_as_other_zip,speed,2
+11757,NY,Lindenhurst,same_substantive_evidence_signature_as_other_zip,speed,2
+11758,NY,Massapequa,same_substantive_evidence_signature_as_other_zip,speed,2
+11762,NY,Massapequa Park,same_substantive_evidence_signature_as_other_zip,speed,2
+11767,NY,Nesconset,same_substantive_evidence_signature_as_other_zip,speed,2
+11768,NY,Fort Salonga,same_substantive_evidence_signature_as_other_zip,speed,2
+11769,NY,Oakdale,same_substantive_evidence_signature_as_other_zip,speed,2
+11771,NY,Oyster Bay Cove,same_substantive_evidence_signature_as_other_zip,speed,2
+11779,NY,Ronkonkoma,same_substantive_evidence_signature_as_other_zip,speed,2
+11780,NY,St. James,same_substantive_evidence_signature_as_other_zip,speed,2
+11783,NY,Seaford,same_substantive_evidence_signature_as_other_zip,speed,2
+11787,NY,Smithtown,same_substantive_evidence_signature_as_other_zip,speed,2
+11791,NY,Syosset,same_substantive_evidence_signature_as_other_zip,speed,2
+11793,NY,Wantagh,same_substantive_evidence_signature_as_other_zip,speed,2
+11795,NY,West Islip,same_substantive_evidence_signature_as_other_zip,speed,2
+11796,NY,West Sayville,same_substantive_evidence_signature_as_other_zip,speed,2
+11798,NY,Wyandanch,same_substantive_evidence_signature_as_other_zip,speed,2
+11801,NY,Hicksville,same_substantive_evidence_signature_as_other_zip,speed,2
+11803,NY,Plainview,same_substantive_evidence_signature_as_other_zip,speed,2
+11804,NY,Old Bethpage,same_substantive_evidence_signature_as_other_zip,speed,2
+11935,NY,Cutchogue,same_substantive_evidence_signature_as_other_zip,speed,2
+11948,NY,Laurel,same_substantive_evidence_signature_as_other_zip,speed,2
+11970,NY,Jamesport,same_substantive_evidence_signature_as_other_zip,speed,2
+11971,NY,Southold,same_substantive_evidence_signature_as_other_zip,speed,2
+11972,NY,Remsenburg-Speonk,same_substantive_evidence_signature_as_other_zip,speed,2
+11977,NY,Westhampton,same_substantive_evidence_signature_as_other_zip,speed,2
+15921,PA,Beaverdale,same_substantive_evidence_signature_as_other_zip,network,1
+15930,PA,Dunlo,same_substantive_evidence_signature_as_other_zip,network,1
+21627,MD,Crocheron,same_substantive_evidence_signature_as_other_zip,network,1
+40481,KY,Sandgap,same_substantive_evidence_signature_as_other_zip,geography,2
+40830,KY,Gulston,same_substantive_evidence_signature_as_other_zip,network,1
+40964,KY,Mary Alice,same_substantive_evidence_signature_as_other_zip,network,1
+41566,KY,Steele,same_substantive_evidence_signature_as_other_zip,geography,2
+51244,IA,Matlock,same_substantive_evidence_signature_as_other_zip,network,1
+56287,MN,Seaforth,same_substantive_evidence_signature_as_other_zip,network,1
+56659,MN,Max,same_substantive_evidence_signature_as_other_zip,geography,2
+56666,MN,Ponemah,same_substantive_evidence_signature_as_other_zip,geography,2
+57639,SD,Little Eagle,same_substantive_evidence_signature_as_other_zip,network,1
+58643,ND,Marmarth,same_substantive_evidence_signature_as_other_zip,geography,2
+72669,AR,Pindall,same_substantive_evidence_signature_as_other_zip,network,2
+74737,OK,Golden,same_substantive_evidence_signature_as_other_zip,network,1
+77623,TX,Bolivar Peninsula,same_substantive_evidence_signature_as_other_zip,network,2
+83827,ID,Elk River,same_substantive_evidence_signature_as_other_zip,network,1
+84034,UT,Ibapah,same_substantive_evidence_signature_as_other_zip,geography,2
+84094,UT,Sandy,same_substantive_evidence_signature_as_other_zip,speed,2
+84105,UT,Salt Lake City,same_substantive_evidence_signature_as_other_zip,speed,2
+89013,NV,Goldfield,same_substantive_evidence_signature_as_other_zip,network,1
+89026,NV,Jean,same_substantive_evidence_signature_as_other_zip,network,1
+92338,CA,Ludlow,same_substantive_evidence_signature_as_other_zip,network,1
+95925,CA,Challenge-Brownsville,same_substantive_evidence_signature_as_other_zip,network,1
+96132,CA,Termo,same_substantive_evidence_signature_as_other_zip,network,1
+99609,AK,Kasigluk,same_substantive_evidence_signature_as_other_zip,network,1
+99620,AK,Kotlik,same_substantive_evidence_signature_as_other_zip,network,1
+99638,AK,Nikolski,same_substantive_evidence_signature_as_other_zip,network,1
+99641,AK,Nunapitchuk,same_substantive_evidence_signature_as_other_zip,network,1
+99666,AK,Nunam Iqua,same_substantive_evidence_signature_as_other_zip,network,1
+99706,AK,Healy Lake,same_substantive_evidence_signature_as_other_zip,network,1
+99727,AK,Buckland,same_substantive_evidence_signature_as_other_zip,network,1
+99742,AK,Gambell,same_substantive_evidence_signature_as_other_zip,network,1
+99747,AK,Kaktovik,same_substantive_evidence_signature_as_other_zip,network,1
+99763,AK,Noorvik,same_substantive_evidence_signature_as_other_zip,network,1
+99769,AK,Savoonga,same_substantive_evidence_signature_as_other_zip,network,1
+99773,AK,Shungnak,same_substantive_evidence_signature_as_other_zip,network,1
+99778,AK,Teller,same_substantive_evidence_signature_as_other_zip,network,1
+99783,AK,Wales,same_substantive_evidence_signature_as_other_zip,network,1
+99785,AK,Brevig Mission,same_substantive_evidence_signature_as_other_zip,network,1
+99786,AK,Ambler,same_substantive_evidence_signature_as_other_zip,network,1
+99788,AK,Chalkyitsik,same_substantive_evidence_signature_as_other_zip,network,1

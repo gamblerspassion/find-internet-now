@@ -1,0 +1,38 @@
+import { useState } from "react";
+import { TECH_META } from "@/config/technologies";
+import { providerLogoSources } from "@/data/providers/logoDev.mjs";
+
+export function ProviderMark({ profile, name, size = "md" }) {
+  const label = profile?.name || name || "?";
+  const initials = label.replace(/[^A-Za-z0-9& ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+  const dim = size === "hero" ? "h-[60px] w-[104px] text-2xl" : size === "lg" ? "h-12 w-12 text-base" : size === "sm" ? "h-8 w-8 text-[11px]" : "h-10 w-10 text-sm";
+  const images = providerLogoSources(profile, label);
+  const key = images.join("|");
+  // Remember failures for the current provider only: local image -> Logo.dev -> initials.
+  const [failed, setFailed] = useState({ key: "", urls: [] });
+  const failures = failed.key === key ? failed.urls : [];
+  const src = images.find(url => !failures.includes(url));
+  if (src) return <img src={src} alt={`${label} logo`}
+    className={`${dim} shrink-0 rounded-md border border-line bg-white object-contain p-1`}
+    loading="lazy" decoding="async" referrerPolicy="no-referrer"
+    onError={() => setFailed(previous => ({ key, urls: [...new Set([...(previous.key === key ? previous.urls : []), src])] }))}
+    data-testid="provider-brand-logo" />;
+  return (
+    <span className={`${dim} grid shrink-0 place-items-center rounded-md font-mono font-bold text-white`}
+      style={{ background: profile?.brandColor || "#0B1634" }} aria-hidden="true" data-testid="provider-logo-fallback">
+      {initials}
+    </span>
+  );
+}
+
+export function TechTag({ tech }) {
+  const m = TECH_META[tech] || TECH_META.other;
+  return (
+    <span className="fin-tag border-line-strong bg-white text-ink" data-testid={`tech-tag-${tech}`}>
+      <span className="h-2 w-2 rounded-full" style={{ background: m.color }} aria-hidden="true" /> {m.label}
+    </span>
+  );
+}
+
+export const fmtMbps = (v) => (v === null || v === undefined ? "—" : v >= 1000 ? `${(v / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })} Gbps` : `${v} Mbps`);
+export const fmtPct = (v) => (v === null || v === undefined ? "—" : `${Number(v).toFixed(v % 1 ? 1 : 0)}%`);

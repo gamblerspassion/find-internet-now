@@ -1,0 +1,15 @@
+{
+  "schema": "fin.nonmarket-zip-value-repair.v1",
+  "enriched": [
+    {
+      "zip": "38077",
+      "provider": "Gibson Connect",
+      "technology": "fiber",
+      "reported_footprint_pct": 100.0,
+      "reported_locations": 54
+    }
+  ],
+  "held": [],
+  "preserved_fcc_source": true,
+  "note": "Independent local network findings retained for conversions. Only marketing the approved provider territory; no plans inferred."
+}

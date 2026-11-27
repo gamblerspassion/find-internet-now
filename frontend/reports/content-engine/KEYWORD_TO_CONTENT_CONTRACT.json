@@ -1,0 +1,59 @@
+{
+  "scope": "Research-grounded historical keyword planning only",
+  "page_families": {
+    "zip": {
+      "primary_intent": "internet providers in ZIP",
+      "data": "source-backed networks plus selected local findings",
+      "canonical": "/zip/{zip}",
+      "uniqueness": "at least one distinguishable consumer answer with numbers/links, not only ZIP substitution"
+    },
+    "city": {
+      "primary_intent": "internet providers in city",
+      "data": "rollup of quality ZIPs and local provider-city relationships",
+      "canonical": "/internet/{state}/{city}",
+      "uniqueness": "distinct provider roster, city ZIP variation, local lead findings"
+    },
+    "provider_city": {
+      "primary_intent": "brand internet availability in city",
+      "data": "verified brand alias + 2+ ZIP local evidence",
+      "canonical": "/internet/{state}/{city}/{brand}",
+      "uniqueness": "provider-specific geographic or technology difference"
+    },
+    "provider": {
+      "primary_intent": "provider internet connection types and reach",
+      "data": "validated consumer brand mapping",
+      "canonical": "/providers/{brand}",
+      "uniqueness": "brand-specific technology, local market and verifiable offers"
+    },
+    "comparison": {
+      "primary_intent": "provider A vs provider B",
+      "data": "actual overlap + network differences + source dates",
+      "canonical": "/compare/{a}-vs-{b}",
+      "uniqueness": "verified competing options; remain noindex without distinct useful content"
+    },
+    "research": {
+      "primary_intent": "original broadband findings",
+      "data": "national research with dated datasets and methodology",
+      "canonical": "/research/{slug}",
+      "uniqueness": "evidence-driven original result, not templated city copy"
+    },
+    "intent": {
+      "primary_intent": "moving / reduce bill / reconnect",
+      "data": "task-specific decision guidance + address lookup",
+      "canonical": "/{intent}",
+      "uniqueness": "distinct shopper decision path and sourced terms"
+    }
+  },
+  "intents": {
+    "plans_price": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+    "availability": "network_evidence_plus_address_qualification; never label ZIP presence as address availability",
+    "comparison": "two_real_overlapping_providers; explain technology/speed/reach; live price only if verified",
+    "reconnection": "alternatives_and_install_timing_if_verified; no unverified reconnection promises",
+    "moving": "destination_location_and_install_eligibility; date/transfer terms only if sourced",
+    "lower_bill": "cost_comparison_when_verified; historical plans not marketed as active savings",
+    "technology": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+    "provider_brand": "verified_brand_operator_network_mapping_and_local_variation",
+    "local_providers": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+    "general_buyer": "do_not_create_thin_keyword_page; serve_parent_hub_or_hold"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "state": "KS",
+  "source_rows_scanned": 984159,
+  "source_rows_joined": 984110,
+  "source_rows_unmapped": 49,
+  "mapped_zctas": 706,
+  "provider_technology_zip_records": 8656,
+  "compressed_objects": 23,
+  "compressed_bytes": 87524,
+  "low_speed_records_below_100mbps": 2280,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

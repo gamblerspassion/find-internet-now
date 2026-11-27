@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-11-26T17:26:12.700Z",
+  "scope": "Actual PSI lab measurements and separately reported CrUX p75; no simulated values",
+  "finIncluded": false,
+  "plannedRuns": 60,
+  "completed": 1,
+  "targets": {
+    "mobile": {
+      "score": 95,
+      "lcpMs": 1800,
+      "tbtMs": 150,
+      "cls": 0.05,
+      "transferBytes": 1500000,
+      "jsBytes": 250000
+    },
+    "desktop": {
+      "score": 95,
+      "lcpMs": 1200,
+      "tbtMs": 100,
+      "cls": 0.05,
+      "transferBytes": 2000000,
+      "jsBytes": 250000
+    }
+  },
+  "fieldTargets": {
+    "lcpMs": 1800,
+    "inpMs": 150,
+    "cls": 0.05
+  },
+  "rows": [
+    {
+      "site": "BroadbandNow",
+      "family": "home",
+      "url": "https://broadbandnow.com/",
+      "device": "mobile",
+      "run": 1,
+      "startedAt": "2026-11-26T17:26:12.609Z",
+      "status": "unavailable",
+      "error": "EAI_AGAIN"
+    }
+  ],
+  "groups": [
+    {
+      "site": "BroadbandNow",
+      "family": "home",
+      "device": "mobile",
+      "url": "https://broadbandnow.com/",
+      "status": "incomplete",
+      "validRuns": 0,
+      "expectedRuns": 3,
+      "lab": null,
+      "budgetChecks": null,
+      "budgetPass": null,
+      "fieldUrl": null,
+      "fieldOrigin": null,
+      "lighthouseVersion": null,
+      "config": null
+    }
+  ],
+  "comparisons": []
+}

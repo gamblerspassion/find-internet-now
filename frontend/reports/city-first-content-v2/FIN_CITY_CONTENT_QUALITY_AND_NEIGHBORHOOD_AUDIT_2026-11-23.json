@@ -1,0 +1,198 @@
+{
+  "source": "FIN_CITY_FIRST_CONSOLIDATED_MASTER_407PASS_2026-11-23.tar.zst",
+  "work": "comprehensive city ZIP-to-ZIP comparisons and regional source-backed synthesis",
+  "counts": {
+    "all_city_pages": 26702,
+    "single_zip": 24057,
+    "with_original_zip_findings": 26365,
+    "with_speed_examples": 26369,
+    "with_comparison": 2052,
+    "pending_render_qa": 26364,
+    "currently_flagged_seo_candidate": 2576,
+    "without_original_zip_findings": 337,
+    "multi_zip": 2645,
+    "multi_zip_with_comparison": 2052,
+    "multi_zip_with_two_or_more_source_profiles": 2331,
+    "multi_zip_without_comparison": 593
+  },
+  "neighborhood_queue": {
+    "total_historical_names": 19251,
+    "strict_parent_zip_candidates": 10035,
+    "overlapping_retained_local_pages": 6005
+  },
+  "page_budget": {
+    "total_v1_canonical": 40480,
+    "main_city_pages": 26702,
+    "retained_local_zip": 6563,
+    "neighborhood_new_canonical": 0
+  },
+  "quality_limits": [
+    "Most source-backed city copy is assembled from ZIP research, not independently human-edited for all 26,702 cities.",
+    "Meaningful measured ZIP contrasts exist for 2,052 of 2,645 multi-ZIP cities; 593 receive honest non-contrast reports.",
+    "Historical neighborhood associations and coordinates are not neighborhood polygons or final page approvals.",
+    "Editorial candidates are staged; indexation and ZIP redirects remain off pending rendered-page QA.",
+    "The React production build is not yet validated because node_modules are missing in the master source."
+  ],
+  "representative_cities": [
+    {
+      "url": "/internet/oh/cincinnati",
+      "zip_count": 25,
+      "research_zip_count": 24,
+      "network_zip_count": 24,
+      "comparison_summary": "The reported fiber footprint for altafiber Network Solutions differs between ZIP 45232 (43.3%) and ZIP 45224 (96.9%), a 53.6-point gap. These are separate ZIP-area network reports, not a citywide coverage estimate.",
+      "first_comparison": {
+        "technology": "fiber",
+        "period": "2025-12-31",
+        "difference_pp": 53.61,
+        "lower": {
+          "zip": "45232",
+          "technology": "fiber",
+          "reporter": "altafiber Network Solutions",
+          "reported_pct": 43.33,
+          "reported_locations": 572,
+          "source_location_universe": 1320,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:45232"
+        },
+        "higher": {
+          "zip": "45224",
+          "technology": "fiber",
+          "reporter": "altafiber Network Solutions",
+          "reported_pct": 96.94,
+          "reported_locations": 7158,
+          "source_location_universe": 7384,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:45224"
+        },
+        "measured_zips": 24,
+        "same_reporter": true,
+        "source_refs": [
+          "FCC:2025-12-31:ZCTA:45232",
+          "FCC:2025-12-31:ZCTA:45224"
+        ]
+      }
+    },
+    {
+      "url": "/internet/oh/forest-park",
+      "zip_count": 1,
+      "research_zip_count": 1,
+      "network_zip_count": 1,
+      "comparison_summary": null,
+      "first_comparison": null
+    },
+    {
+      "url": "/internet/ny/new-york",
+      "zip_count": 206,
+      "research_zip_count": 174,
+      "network_zip_count": 174,
+      "comparison_summary": "The reported fixed-wireless footprint for T-Mobile differs between ZIP 10307 (29.5%) and ZIP 11428 (98.3%), a 68.8-point gap. These are separate ZIP-area network reports, not a citywide coverage estimate.",
+      "first_comparison": {
+        "technology": "fixed_wireless",
+        "period": "2025-12-31",
+        "difference_pp": 68.83,
+        "lower": {
+          "zip": "10307",
+          "technology": "fixed_wireless",
+          "reporter": "T-Mobile",
+          "reported_pct": 29.48,
+          "reported_locations": 1048,
+          "source_location_universe": 3555,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:10307"
+        },
+        "higher": {
+          "zip": "11428",
+          "technology": "fixed_wireless",
+          "reporter": "T-Mobile",
+          "reported_pct": 98.31,
+          "reported_locations": 3194,
+          "source_location_universe": 3249,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:11428"
+        },
+        "measured_zips": 172,
+        "same_reporter": true,
+        "source_refs": [
+          "FCC:2025-12-31:ZCTA:10307",
+          "FCC:2025-12-31:ZCTA:11428"
+        ]
+      }
+    },
+    {
+      "url": "/internet/tx/houston",
+      "zip_count": 107,
+      "research_zip_count": 105,
+      "network_zip_count": 105,
+      "comparison_summary": "The leading reported fiber networks differ across the city’s ZIP areas: AT&T in ZIP 77054 (28.3%) versus Tachus Fiber Internet in ZIP 77345 (96.4%). Each number describes one network in its own ZIP area, not a combined citywide reach.",
+      "first_comparison": {
+        "technology": "fiber",
+        "period": "2025-12-31",
+        "difference_pp": 68.08,
+        "lower": {
+          "zip": "77054",
+          "technology": "fiber",
+          "reporter": "AT&T",
+          "reported_pct": 28.29,
+          "reported_locations": 656,
+          "source_location_universe": 2319,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:77054"
+        },
+        "higher": {
+          "zip": "77345",
+          "technology": "fiber",
+          "reporter": "Tachus Fiber Internet",
+          "reported_pct": 96.37,
+          "reported_locations": 8526,
+          "source_location_universe": 8847,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:77345"
+        },
+        "measured_zips": 105,
+        "same_reporter": false,
+        "source_refs": [
+          "FCC:2025-12-31:ZCTA:77054",
+          "FCC:2025-12-31:ZCTA:77345"
+        ]
+      }
+    },
+    {
+      "url": "/internet/ca/los-angeles",
+      "zip_count": 107,
+      "research_zip_count": 105,
+      "network_zip_count": 105,
+      "comparison_summary": "The leading reported fiber networks differ across the city’s ZIP areas: Spectrum in ZIP 91330 (3.1%) versus Frontier in ZIP 90291 (91.9%). Each number describes one network in its own ZIP area, not a combined citywide reach.",
+      "first_comparison": {
+        "technology": "fiber",
+        "period": "2025-12-31",
+        "difference_pp": 88.77,
+        "lower": {
+          "zip": "91330",
+          "technology": "fiber",
+          "reporter": "Spectrum",
+          "reported_pct": 3.1,
+          "reported_locations": 11,
+          "source_location_universe": 355,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:91330"
+        },
+        "higher": {
+          "zip": "90291",
+          "technology": "fiber",
+          "reporter": "Frontier",
+          "reported_pct": 91.87,
+          "reported_locations": 7549,
+          "source_location_universe": 8217,
+          "period": "2025-12-31",
+          "source_ref": "FCC:2025-12-31:ZCTA:90291"
+        },
+        "measured_zips": 104,
+        "same_reporter": false,
+        "source_refs": [
+          "FCC:2025-12-31:ZCTA:91330",
+          "FCC:2025-12-31:ZCTA:90291"
+        ]
+      }
+    }
+  ]
+}

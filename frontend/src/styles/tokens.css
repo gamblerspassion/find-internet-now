@@ -1,0 +1,71 @@
+/* Find Internet Now — design tokens. Single source of truth for colour, type, spacing, radii, shadows. */
+:root {
+  /* colour */
+  --fin-white: #ffffff;
+  --fin-mist: #f6f8fc;
+  --fin-ice: #eaf8f4;
+  --fin-ink: #0b1634;
+  --fin-ink-2: #15224a;
+  --fin-slate: #334155;
+  --fin-muted: #475569;
+  --fin-electric: #087c67;
+  --fin-electric-hover: #056a59;
+  --fin-electric-deep: #075845;
+  --fin-cyan: #0da5aa;
+  --fin-cyan-ink: #0e7490;
+  --fin-cyan-wash: #effdfa;
+  --fin-flare: #f97316;
+  --fin-flare-ink: #c2410c;
+  --fin-flare-wash: #fff7ed;
+  --fin-violet: #7c3aed;
+  --fin-line: #d9e2ee;
+  --fin-line-strong: #a9b8cc;
+  /* SIGNAL map + brand: navy surface and the same technology hues as provider cards. */
+  --fin-map-bg: #0b1634;
+  --fin-map-panel: rgba(11, 22, 52, 0.89);
+  --fin-map-panel-line: rgba(157, 225, 216, 0.42);
+  --fin-map-text: #f3fcfb;
+  --fin-map-muted: #bfd7da;
+  --fin-map-accent: #61e4c3;
+
+  /* technology palette (charts + map) */
+  --fin-tech-fiber: #0cad81;
+  --fin-tech-cable: #0891b2;
+  --fin-tech-fwa: #7c3aed;
+  --fin-tech-dsl: #ea580c;
+  --fin-tech-sat: #475569;
+
+  /* type */
+  --fin-font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --fin-font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fin-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  /* spacing scale (4px base) */
+  --fin-space-1: 4px;
+  --fin-space-2: 8px;
+  --fin-space-3: 12px;
+  --fin-space-4: 16px;
+  --fin-space-6: 24px;
+  --fin-space-8: 32px;
+  --fin-space-12: 48px;
+  --fin-space-16: 64px;
+  --fin-space-24: 96px;
+
+  /* radii */
+  --fin-radius-sm: 6px;
+  --fin-radius-md: 10px;
+  --fin-radius-lg: 14px;
+
+  /* shadows */
+  --fin-shadow-panel: 0 1px 0 rgba(11, 22, 52, 0.04), 0 8px 24px -12px rgba(11, 22, 52, 0.18);
+  --fin-shadow-float: 0 12px 32px -10px rgba(11, 22, 52, 0.28), 0 2px 6px rgba(11, 22, 52, 0.08);
+  --fin-shadow-lift: 0 18px 40px -16px rgba(37, 99, 235, 0.35);
+
+  /* controls */
+  --fin-btn-h-sm: 36px;
+  --fin-btn-h-md: 44px;
+  --fin-btn-h-lg: 56px;
+  --fin-header-h: 64px;
+
+  --radius: 0.625rem;
+}

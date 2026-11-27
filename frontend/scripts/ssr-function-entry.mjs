@@ -1,0 +1,60 @@
+/** Source for the on-demand, cached national HTML endpoint. Compiled with React
+ * and the existing SSR entry into a Netlify Node function by build-render-function.mjs.
+ */
+import { render, setJsonFetcher } from '../src/ssr/entry-server.jsx';
+import { loaderForPath } from '../src/data/routeLoaders.js';
+import { DataNotFoundError } from '../src/data/client/http.ts';
+import {createHash} from 'node:crypto';
+import approval from '../src/seo/publication-approval.json';
+import migration from '../src/seo/locked-zip-migration-candidates.json';
+import {makeZipMigrationPolicy} from '../src/seo/zipMigrationPolicy.mjs';
+import { TEMPLATE } from './generated-ssr-template.mjs';
+
+import { renderHtmlDocument } from '../src/ssr/htmlDocument.mjs';
+import { validPublicPagePath } from '../src/ssr/publicPaths.mjs';
+const migrationDigest=createHash("sha256").update(JSON.stringify(migration)).digest("hex");
+const zipMigration=makeZipMigrationPolicy(approval,migration,process.env.REACT_APP_SITE_URL,process.env.REACT_APP_SEO_INDEX_MODE,migrationDigest);
+let configured=false;
+function configure() {
+  if(configured)return;
+  // A public build reads small immutable JSON assets from the user's public
+  // data Worker/CDN. Do not load 704 MB of raw data into a serverless bundle.
+  const origin=(process.env.FIN_PUBLIC_DATA_ORIGIN||'').replace(/\/$/,'');
+  if(!/^https:\/\/[^/]+/.test(origin))throw new Error('FIN_PUBLIC_DATA_ORIGIN (HTTPS data Worker/CDN) is required.');
+  setJsonFetcher(async (url)=>{
+    const target=/^https:\/\//.test(url)?url:`${origin}${url.startsWith('/')?'':'/'}${url}`;
+    const res=await fetch(target,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)});
+    if(res.status===404)throw new DataNotFoundError(url);
+    if(!res.ok)throw new Error(`Data request failed (${res.status}).`);
+    const ct=res.headers.get('content-type')||'';
+    if(!ct.includes('json'))throw new Error('Unexpected data response type.');
+    return res.json();
+  });
+  configured=true;
+}
+function result(statusCode, body, contentType='text/plain; charset=utf-8') {
+  return { statusCode,headers:{'Content-Type':contentType,'Cache-Control':statusCode===200?'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400':'no-store','X-Content-Type-Options':'nosniff'},body };
+}
+export async function handler(event) {
+  if(!['GET','HEAD'].includes(event.httpMethod))return result(405,'Method not allowed');
+  const path=event.queryStringParameters?.path || event.path || '';
+  if(!validPublicPagePath(path))return result(404,'Page not found');
+  if(!loaderForPath(path))return result(404,'Page not found');
+  const redirect=zipMigration(path,event.queryStringParameters);
+  if(redirect)return {statusCode:301,headers:{Location:redirect,'Cache-Control':'public, max-age=300'},body:''};
+  try{
+    configure();
+    const safeQuery=new URLSearchParams();
+    for(const [key,value] of Object.entries(event.queryStringParameters||{})){
+      if(typeof value!=="string")continue;
+      if(key==="zip"&&/^\d{5}$/.test(value)||key==="provider"&&/^[a-z0-9-]{1,60}$/.test(value)||key==="intent"&&/^[a-z-]{1,30}$/.test(value)||key==="lookup"&&value==="1")safeQuery.set(key,value);
+    }
+    const rendered=await render(path+(safeQuery.size?"?"+safeQuery.toString():""));
+    if(rendered.notFound)return result(404,'Page not found');
+    if(!rendered.head?.title || !rendered.head?.description)return result(503,'Page metadata temporarily unavailable');
+    const body=renderHtmlDocument(TEMPLATE,rendered);
+    const response=result(200,event.httpMethod==='HEAD'?'':body,'text/html; charset=utf-8');
+    if(rendered.head.noindex!==false)response.headers['X-Robots-Tag']='noindex, nofollow';
+    return response;
+  }catch(error){console.error('Website page failed:',path,error?.message||error);return result(503,'Page temporarily unavailable');}
+}

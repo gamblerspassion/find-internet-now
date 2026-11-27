@@ -1,0 +1,15 @@
+{
+  "spatially_corrected_local_area_zip_suggestions": 1391,
+  "by_geo_authority": {
+    "neighborhood_polygon": 574,
+    "point_only": 622,
+    "association_footprint": 85,
+    "separate_census_place": 110
+  },
+  "no_automatic_redirects": true,
+  "old_source_research_kept": true,
+  "candidate_missing_a_discoverable_zip_or_original_search_record": 0,
+  "source_prefixes_before": 489,
+  "source_prefixes_after": 504,
+  "all_corrected_622_city_links_preserved": true
+}

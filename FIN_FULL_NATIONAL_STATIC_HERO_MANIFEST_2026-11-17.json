@@ -1,0 +1,50 @@
+{
+  "release": "FIN_FULL_NATIONAL_STATIC_HERO_2026-11-17",
+  "base": "FIN_FULL_NATIONAL_SHOPPING_UX_2026-11-17",
+  "changed_files": [
+    {
+      "path": "frontend/public/images/national-network-hero.webp",
+      "bytes": 371930,
+      "sha256": "f0fbb6e5c398f0d4e32defec07ff18a75bb449b0151b6283bea5b38ad0b2ed8f"
+    },
+    {
+      "path": "frontend/src/pages/Home/HomeHero.jsx",
+      "bytes": 3163,
+      "sha256": "d6fb5ee6349acded379a0d20366e8197dfe58fa374cf0f7382e12385a5677f37"
+    },
+    {
+      "path": "frontend/tests/home-coverage-first.test.mjs",
+      "bytes": 2032,
+      "sha256": "6cf414b260fe1c18b426d91ea9d05124815a9fcf35fa81747c18cc50ba1ed70a"
+    },
+    {
+      "path": "frontend/tests/map-brand-palette.test.mjs",
+      "bytes": 2456,
+      "sha256": "21461e4d885ff2fa1777e020ae690e8ee0d3164d93b27826969ae9d116424b87"
+    },
+    {
+      "path": "frontend/tests/mobile-shopping-layout.test.mjs",
+      "bytes": 3946,
+      "sha256": "2322bbae1b886ffc3210bc951d7f61b4bc08208341797e6d57155fc3bdbeb8a8"
+    }
+  ],
+  "homepage_behavior": "visual-only map artwork; location search remains functional and navigates to local results",
+  "live_map_preserved": [
+    "frontend/src/pages/Explore/ExplorePage.jsx",
+    "frontend/src/pages/Zip/ZipHero.jsx"
+  ],
+  "illustration_not_coverage_data": true,
+  "production_deploy": false,
+  "full_national_shards": {
+    "raw": 918,
+    "shopping": 918,
+    "editorial": 918
+  },
+  "zip_market_count": 41730,
+  "source_approved_routes": 42162,
+  "source_tests": {
+    "pass": 195,
+    "fail": 0,
+    "log": "FIN_FULL_NATIONAL_STATIC_HERO_TESTS.log"
+  }
+}

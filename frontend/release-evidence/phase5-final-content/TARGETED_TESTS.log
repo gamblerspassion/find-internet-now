@@ -1,0 +1,143 @@
+TAP version 13
+# { count: 24057, rich: 23743, findings: 3899, speeds: 250432 }
+# Subtest: owner locked inventory is active; all original records resolve to 55,781 distinct destinations with only 43 alias overlaps
+ok 1 - owner locked inventory is active; all original records resolve to 55,781 distinct destinations with only 43 alias overlaps
+  ---
+  duration_ms: 91.457874
+  type: 'test'
+  ...
+# Subtest: every ZIP stays searchable, only the 3,645 locked ZIP reports remain standalone; 24,057 city targets are unique
+ok 2 - every ZIP stays searchable, only the 3,645 locked ZIP reports remain standalone; 24,057 city targets are unique
+  ---
+  duration_ms: 1054.917637
+  type: 'test'
+  ...
+# Subtest: single-ZIP city content is actually assembled from all 24,057 original market records, with territory guard and source figures intact
+ok 3 - single-ZIP city content is actually assembled from all 24,057 original market records, with territory guard and source figures intact
+  ---
+  duration_ms: 6127.972087
+  type: 'test'
+  ...
+# Subtest: SSR and release gates use locked city-first manifest and block unapproved ZIP URLs; large release splits sitemap safely
+ok 4 - SSR and release gates use locked city-first manifest and block unapproved ZIP URLs; large release splits sitemap safely
+  ---
+  duration_ms: 65.469949
+  type: 'test'
+  ...
+# Subtest: new named and city evidence can qualify for future per-route approval without silently publishing drafts
+ok 5 - new named and city evidence can qualify for future per-route approval without silently publishing drafts
+  ---
+  duration_ms: 33.471654
+  type: 'test'
+  ...
+# Subtest: every geographic intersection has an actual mapped geometry and bounded area share, never serviceability
+ok 6 - every geographic intersection has an actual mapped geometry and bounded area share, never serviceability
+  ---
+  duration_ms: 499.958896
+  type: 'test'
+  ...
+# Subtest: all 41,730 ZIPs and all new city draft search routes are preserved
+ok 7 - all 41,730 ZIPs and all new city draft search routes are preserved
+  ---
+  duration_ms: 309.17787
+  type: 'test'
+  ...
+# Subtest: all ZIP mapped links resolve to an actual positive intersection and do not redirect
+ok 8 - all ZIP mapped links resolve to an actual positive intersection and do not redirect
+  ---
+  duration_ms: 172.997033
+  type: 'test'
+  ...
+# Subtest: search distinguishes exact names, ZIPs, and ambiguous same-name towns
+ok 9 - search distinguishes exact names, ZIPs, and ambiguous same-name towns
+  ---
+  duration_ms: 2.177076
+  type: 'test'
+  ...
+# Subtest: UI includes geographic context, draft search, explicit ZIP intent and no automatic migration
+ok 10 - UI includes geographic context, draft search, explicit ZIP intent and no automatic migration
+  ---
+  duration_ms: 3.698378
+  type: 'test'
+  ...
+# Subtest: all 1,384 locked neighborhood cases have additive source comparisons; inventory, city counts and existing review eligibility remain intact
+ok 11 - all 1,384 locked neighborhood cases have additive source comparisons; inventory, city counts and existing review eligibility remain intact
+  ---
+  duration_ms: 2958.798455
+  type: 'test'
+  ...
+# Subtest: only corroborated mapped ZIP or locality evidence qualifies; historical and nearby reports do not, and territory remains intact
+ok 12 - only corroborated mapped ZIP or locality evidence qualifies; historical and nearby reports do not, and territory remains intact
+  ---
+  duration_ms: 0.527623
+  type: 'test'
+  ...
+# Subtest: new component follows established shopping cards and preserves all existing research sections, map and checkout
+ok 13 - new component follows established shopping cards and preserves all existing research sections, map and checkout
+  ---
+  duration_ms: 0.545695
+  type: 'test'
+  ...
+# Subtest: research-to-shopping actions reuse the existing ZIP focus and do not broaden provider eligibility
+ok 14 - research-to-shopping actions reuse the existing ZIP focus and do not broaden provider eligibility
+  ---
+  duration_ms: 0.655964
+  type: 'test'
+  ...
+# Subtest: verified corrected parent-city points can support comparisons without treating ambiguous locations as neighborhoods
+ok 15 - verified corrected parent-city points can support comparisons without treating ambiguous locations as neighborhoods
+  ---
+  duration_ms: 1.76621
+  type: 'test'
+  ...
+# Subtest: mapped area comparison uses separate geometry and network percentages, respects Spectrum territory and preserves ZIP selection
+ok 16 - mapped area comparison uses separate geometry and network percentages, respects Spectrum territory and preserves ZIP selection
+  ---
+  duration_ms: 0.567526
+  type: 'test'
+  ...
+# Subtest: raw GIS IDs remain in the locked inventory but cannot be promoted as neighborhood names
+ok 17 - raw GIS IDs remain in the locked inventory but cannot be promoted as neighborhood names
+  ---
+  duration_ms: 3241.416911
+  type: 'test'
+  ...
+# Subtest: all mapped network display rows passed the original FCC audit; controls reuse existing plan selector
+ok 18 - all mapped network display rows passed the original FCC audit; controls reuse existing plan selector
+  ---
+  duration_ms: 3.517667
+  type: 'test'
+  ...
+# Subtest: named area comparisons require measured geometry or corroborated point, never historical postal association
+ok 19 - named area comparisons require measured geometry or corroborated point, never historical postal association
+  ---
+  duration_ms: 2.812871
+  type: 'test'
+  ...
+# Subtest: upload comparison uses distinct technologies from same reporting period and filters territory
+ok 20 - upload comparison uses distinct technologies from same reporting period and filters territory
+  ---
+  duration_ms: 1.030936
+  type: 'test'
+  ...
+# Subtest: every saved named peer comparison matches original source and locked city geography
+ok 21 - every saved named peer comparison matches original source and locked city geography
+  ---
+  duration_ms: 4168.619757
+  type: 'test'
+  ...
+# Subtest: new content stays after shopping hero and offers a return to current plan selector
+ok 22 - new content stays after shopping hero and offers a return to current plan selector
+  ---
+  duration_ms: 0.6741
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7636.902832

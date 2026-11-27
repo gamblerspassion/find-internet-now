@@ -1,0 +1,143 @@
+{
+  "schema": "fin.brick12-new-comparison-source-audit.v1",
+  "status": "PASS",
+  "zip_records_checked": 41730,
+  "source_contrast_claims_validated": 26958,
+  "by_category": {
+    "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP": 13683,
+    "SAME_NETWORK_LOCAL_TECHNOLOGY_GAP": 7689,
+    "LOCAL_FIBER_CABLE_FOOTPRINT_GAP": 5586
+  },
+  "unverified_retail_prices_used": false,
+  "same_period_same_denominator_required": true,
+  "lookup_zips_preserved": true,
+  "sample_real_comparisons": [
+    {
+      "zip": "06066",
+      "category": "LOCAL_FIBER_CABLE_FOOTPRINT_GAP",
+      "measurements": {
+        "fiber_network": "frontier",
+        "fiber_pct": 76.65,
+        "cable_network": "xfinity",
+        "cable_pct": 98.7,
+        "difference_pp": 22.05,
+        "source_universe": 8162
+      },
+      "explanation": "Frontier's fiber report covers 76.7% of locations in this ZIP-area report, while Xfinity's cable report covers 98.7%. The 22.0-point difference is reported network reach, not a shared-address service or price comparison; check the exact address for plans."
+    },
+    {
+      "zip": "06066",
+      "category": "SAME_NETWORK_LOCAL_TECHNOLOGY_GAP",
+      "measurements": {
+        "network": "frontier",
+        "technology_a": "dsl",
+        "pct_a": 21.01,
+        "technology_b": "fiber",
+        "pct_b": 76.65,
+        "difference_pp": 55.64,
+        "source_universe": 8162
+      },
+      "explanation": "Frontier reports 21.0% of reported locations in this ZIP for dsl and 76.7% for fiber\u2014a 55.6-point difference. Coverage for one technology must not be assumed to include the other at any individual address."
+    },
+    {
+      "zip": "06066",
+      "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+      "measurements": {
+        "wireless_network": "att_air",
+        "wireless_pct": 55.67,
+        "wired_network": "xfinity",
+        "wired_technology": "cable",
+        "wired_pct": 98.7,
+        "difference_pp": 43.03,
+        "source_universe": 8162
+      },
+      "explanation": "The local provider records show AT&T fixed wireless at 55.7% and Xfinity cable at 98.7%. The 43.0-point gap describes separate reports and not a price, shared-address choice, or combined household count."
+    },
+    {
+      "zip": "06807",
+      "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+      "measurements": {
+        "wireless_network": "att_air",
+        "wireless_pct": 26.74,
+        "wired_network": "optimum",
+        "wired_technology": "cable",
+        "wired_pct": 99.86,
+        "difference_pp": 73.12,
+        "source_universe": 2079
+      },
+      "explanation": "The local provider records show AT&T fixed wireless at 26.7% and Optimum cable at 99.9%. The 73.1-point gap describes separate reports and not a price, shared-address choice, or combined household count."
+    },
+    {
+      "zip": "07034",
+      "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+      "measurements": {
+        "wireless_network": "verizon",
+        "wireless_pct": 28.71,
+        "wired_network": "optimum",
+        "wired_technology": "cable",
+        "wired_pct": 99.89,
+        "difference_pp": 71.18,
+        "source_universe": 1874
+      },
+      "explanation": "The local provider records show Verizon fixed wireless at 28.7% and Optimum cable at 99.9%. The 71.2-point gap describes separate reports and not a price, shared-address choice, or combined household count."
+    },
+    {
+      "zip": "10001",
+      "category": "SAME_NETWORK_LOCAL_TECHNOLOGY_GAP",
+      "measurements": {
+        "network": "spectrum",
+        "technology_a": "cable",
+        "pct_a": 84.14,
+        "technology_b": "fiber",
+        "pct_b": 42.19,
+        "difference_pp": 41.95,
+        "source_universe": 832
+      },
+      "explanation": "Spectrum reports 84.1% of reported locations in this ZIP for cable and 42.2% for fiber\u2014a 42.0-point difference. Coverage for one technology must not be assumed to include the other at any individual address."
+    },
+    {
+      "zip": "10001",
+      "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+      "measurements": {
+        "wireless_network": "verizon",
+        "wireless_pct": 94.35,
+        "wired_network": "spectrum",
+        "wired_technology": "fiber",
+        "wired_pct": 42.19,
+        "difference_pp": 52.16,
+        "source_universe": 832
+      },
+      "explanation": "The local provider records show Verizon fixed wireless at 94.3% and Spectrum fiber at 42.2%. The 52.2-point gap describes separate reports and not a price, shared-address choice, or combined household count."
+    },
+    {
+      "zip": "37216",
+      "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+      "measurements": {
+        "wireless_network": "verizon",
+        "wireless_pct": 71.0,
+        "wired_network": "xfinity",
+        "wired_technology": "cable",
+        "wired_pct": 99.64,
+        "difference_pp": 28.64,
+        "source_universe": 8702
+      },
+      "explanation": "The local provider records show Verizon fixed wireless at 71.0% and Xfinity cable at 99.6%. The 28.6-point gap describes separate reports and not a price, shared-address choice, or combined household count."
+    },
+    {
+      "zip": "45240",
+      "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+      "measurements": {
+        "wireless_network": "verizon",
+        "wireless_pct": 70.01,
+        "wired_network": "spectrum",
+        "wired_technology": "cable",
+        "wired_pct": 99.61,
+        "difference_pp": 29.6,
+        "source_universe": 8952
+      },
+      "explanation": "The local provider records show Verizon fixed wireless at 70.0% and Spectrum cable at 99.6%. The 29.6-point gap describes separate reports and not a price, shared-address choice, or combined household count."
+    }
+  ],
+  "errors": [],
+  "publication_approved": false
+}

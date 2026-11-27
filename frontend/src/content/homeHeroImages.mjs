@@ -1,0 +1,3 @@
+/** Identical responsive candidates used by the picture and server-side preload. */
+export const homeHeroMobile={media:'(max-width: 1023px)',sizes:'(max-width: 390px) 390px, 100vw',srcSet:'/images/national-network-hero-mobile-480.webp 480w, /images/national-network-hero-mobile-768.webp 768w, /images/national-network-hero-mobile-960.webp 960w, /images/national-network-hero-mobile.webp 1185w'};
+export const homeHeroDesktop={media:'(min-width: 1024px)',sizes:'80vw',src:'/images/national-network-hero.webp',srcSet:'/images/national-network-hero-1120.webp 1120w, /images/national-network-hero-1440.webp 1440w, /images/national-network-hero.webp 1672w'};

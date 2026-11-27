@@ -1,0 +1,122 @@
+{
+  "locked_city_count": 28698,
+  "processed": 28698,
+  "unique_routes": 28698,
+  "unique_associated_zips": 39318,
+  "candidate_wired_zip_count": 19175,
+  "city_candidates": 28698,
+  "wired_candidate_cities": 16279,
+  "non_satellite_candidate_cities": 27592,
+  "dsl_candidate_cities": 6863,
+  "featured_candidate_cities": 26780,
+  "featured_wired_cities": 14782,
+  "draft_request_only_count": 1918,
+  "draft_wired_candidate_count": 1498,
+  "no_zip_count": 0,
+  "missing_overview": [],
+  "territory_review_city_program_pairs": 14,
+  "source_publication_status": "STAGING_ONLY",
+  "public_authorized": false,
+  "qualification": "candidate screening across associated ZIPs only; current sales channel and household reach not verified; draft pages remain request-only",
+  "provider": [
+    {
+      "program": "starlink",
+      "provider": "Starlink",
+      "candidate_cities": 28698,
+      "wired_cities": 0,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 1918,
+      "unique_associated_zips": 39318
+    },
+    {
+      "program": "t-mobile-home-internet",
+      "provider": "T-Mobile Home Internet",
+      "candidate_cities": 27049,
+      "wired_cities": 0,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 1912,
+      "unique_associated_zips": 31376
+    },
+    {
+      "program": "att-internet-air",
+      "provider": "AT&T Internet Air",
+      "candidate_cities": 23300,
+      "wired_cities": 0,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 1799,
+      "unique_associated_zips": 27173
+    },
+    {
+      "program": "frontier",
+      "provider": "Frontier",
+      "candidate_cities": 6162,
+      "wired_cities": 6162,
+      "dsl_cities": 3368,
+      "draft_address_request_only_cities": 485,
+      "unique_associated_zips": 6571
+    },
+    {
+      "program": "brightspeed",
+      "provider": "Brightspeed",
+      "candidate_cities": 4284,
+      "wired_cities": 4284,
+      "dsl_cities": 2865,
+      "draft_address_request_only_cities": 257,
+      "unique_associated_zips": 4386
+    },
+    {
+      "program": "att-fiber",
+      "provider": "AT&T Fiber",
+      "candidate_cities": 4090,
+      "wired_cities": 4090,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 806,
+      "unique_associated_zips": 5940
+    },
+    {
+      "program": "kinetic",
+      "provider": "Kinetic",
+      "candidate_cities": 2891,
+      "wired_cities": 2891,
+      "dsl_cities": 1150,
+      "draft_address_request_only_cities": 128,
+      "unique_associated_zips": 3004
+    },
+    {
+      "program": "optimum",
+      "provider": "Optimum",
+      "candidate_cities": 1700,
+      "wired_cities": 1700,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 186,
+      "unique_associated_zips": 1896
+    },
+    {
+      "program": "verizon-fios",
+      "provider": "Verizon Fios",
+      "candidate_cities": 1414,
+      "wired_cities": 1414,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 290,
+      "unique_associated_zips": 1608
+    },
+    {
+      "program": "t-mobile-fiber",
+      "provider": "T-Mobile Fiber",
+      "candidate_cities": 967,
+      "wired_cities": 967,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 195,
+      "unique_associated_zips": 1201
+    },
+    {
+      "program": "xfinity",
+      "provider": "Xfinity",
+      "candidate_cities": 414,
+      "wired_cities": 414,
+      "dsl_cities": 0,
+      "draft_address_request_only_cities": 29,
+      "unique_associated_zips": 497
+    }
+  ]
+}

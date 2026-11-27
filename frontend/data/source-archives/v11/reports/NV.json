@@ -1,0 +1,13 @@
+{
+  "state": "NV",
+  "source_rows_scanned": 344779,
+  "source_rows_joined": 343502,
+  "source_rows_unmapped": 1277,
+  "mapped_zctas": 182,
+  "provider_technology_zip_records": 2114,
+  "compressed_objects": 8,
+  "compressed_bytes": 24750,
+  "low_speed_records_below_100mbps": 458,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

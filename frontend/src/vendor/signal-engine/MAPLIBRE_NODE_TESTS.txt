@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: certified PMTiles source checksum + byte-accurate gateway range: state
+ok 1 - certified PMTiles source checksum + byte-accurate gateway range: state
+  ---
+  duration_ms: 60.598128
+  type: 'test'
+  ...
+# Subtest: certified PMTiles source checksum + byte-accurate gateway range: h3_r4
+ok 2 - certified PMTiles source checksum + byte-accurate gateway range: h3_r4
+  ---
+  duration_ms: 17.446754
+  type: 'test'
+  ...
+# {
+#   "passed": 19,
+#   "selectedMarkets": 3,
+#   "largeAtlas": true,
+#   "rendererRecreated": false
+# }
+# Subtest: tests/test_g2.mjs
+ok 2 - tests/test_g2.mjs
+  ---
+  duration_ms: 115.547826
+  type: 'test'
+  ...
+# {
+#   "passed": 13,
+#   "phase": "G2.1",
+#   "nationwide": true
+# }
+# Subtest: tests/test_g21.mjs
+ok 3 - tests/test_g21.mjs
+  ---
+  duration_ms: 53.910279
+  type: 'test'
+  ...
+# Subtest: zoom-adaptive national sources do not eagerly request 1.3GB archive at USA view
+ok 5 - zoom-adaptive national sources do not eagerly request 1.3GB archive at USA view
+  ---
+  duration_ms: 28.501238
+  type: 'test'
+  ...
+# Subtest: national map click resolves state FIPS, not an arbitrary city center
+ok 6 - national map click resolves state FIPS, not an arbitrary city center
+  ---
+  duration_ms: 21.111969
+  type: 'test'
+  ...
+# Subtest: nationwide ZCTA PMTiles click resolves real five digit geoid
+ok 7 - nationwide ZCTA PMTiles click resolves real five digit geoid
+  ---
+  duration_ms: 0.925562
+  type: 'test'
+  ...
+# Subtest: state FIPS lookup connects map click to all fifty-six source camera records
+ok 8 - state FIPS lookup connects map click to all fifty-six source camera records
+  ---
+  duration_ms: 3.630205
+  type: 'test'
+  ...
+# Subtest: stale previews cannot appear after map interactive readiness
+ok 9 - stale previews cannot appear after map interactive readiness
+  ---
+  duration_ms: 1.034222
+  type: 'test'
+  ...
+# Subtest: all five page routes use the shared MapLibre component, without Mapbox SDK
+ok 10 - all five page routes use the shared MapLibre component, without Mapbox SDK
+  ---
+  duration_ms: 2.610394
+  type: 'test'
+  ...
+# Subtest: map uses genuine PMTiles protocol, never Mapbox URL or token
+ok 11 - map uses genuine PMTiles protocol, never Mapbox URL or token
+  ---
+  duration_ms: 0.689828
+  type: 'test'
+  ...
+# Subtest: MapLibre does not initiate a fake preloadOnly map flight
+ok 12 - MapLibre does not initiate a fake preloadOnly map flight
+  ---
+  duration_ms: 0.218309
+  type: 'test'
+  ...
+# Subtest: native plan and provider survive the real landing-page query
+ok 13 - native plan and provider survive the real landing-page query
+  ---
+  duration_ms: 1.495956
+  type: 'test'
+  ...
+# Subtest: only active offers with both active territory and matching plan publish
+ok 14 - only active offers with both active territory and matching plan publish
+  ---
+  duration_ms: 0.646875
+  type: 'test'
+  ...
+# Subtest: unapproved external booking hosts and unsafe URLs blocked
+ok 15 - unapproved external booking hosts and unsafe URLs blocked
+  ---
+  duration_ms: 0.163388
+  type: 'test'
+  ...
+# Subtest: invalid signal query cannot trigger a modal
+ok 16 - invalid signal query cannot trigger a modal
+  ---
+  duration_ms: 0.388828
+  type: 'test'
+  ...
+# Subtest: existing modal trigger opens and prefills ZIP without skipping serious-buyer fields
+ok 17 - existing modal trigger opens and prefills ZIP without skipping serious-buyer fields
+  ---
+  duration_ms: 0.463387
+  type: 'test'
+  ...
+# Subtest: Astro change is a minimal additive patch and preserves existing submission backend
+ok 18 - Astro change is a minimal additive patch and preserves existing submission backend
+  ---
+  duration_ms: 0.913365
+  type: 'test'
+  ...
+# Subtest: 45246 source-confirmed FCC reporter/FRN/technology maps to real Layer6 H3 membership
+ok 19 - 45246 source-confirmed FCC reporter/FRN/technology maps to real Layer6 H3 membership
+  ---
+  duration_ms: 17.070153
+  type: 'test'
+  ...
+# Subtest: 32303 source-confirmed FCC reporter/FRN/technology maps to real Layer6 H3 membership
+ok 20 - 32303 source-confirmed FCC reporter/FRN/technology maps to real Layer6 H3 membership
+  ---
+  duration_ms: 2.004789
+  type: 'test'
+  ...
+# Subtest: 46805 source-confirmed FCC reporter/FRN/technology maps to real Layer6 H3 membership
+ok 21 - 46805 source-confirmed FCC reporter/FRN/technology maps to real Layer6 H3 membership
+  ---
+  duration_ms: 1.243136
+  type: 'test'
+  ...
+# Subtest: no fake provider geometry or unauthorized offers appear from this source
+ok 22 - no fake provider geometry or unauthorized offers appear from this source
+  ---
+  duration_ms: 0.332175
+  type: 'test'
+  ...
+# Subtest: selected H3 membership is applied as a filtered overlay, selected boundary layer remains above
+ok 23 - selected H3 membership is applied as a filtered overlay, selected boundary layer remains above
+  ---
+  duration_ms: 1.209147
+  type: 'test'
+  ...
+# Subtest: different distances yield cinematic flights rather than 0ms long jumps
+ok 24 - different distances yield cinematic flights rather than 0ms long jumps
+  ---
+  duration_ms: 1.265169
+  type: 'test'
+  ...
+# Subtest: official full polygon bounds used to calculate end camera, never city centroid
+ok 25 - official full polygon bounds used to calculate end camera, never city centroid
+  ---
+  duration_ms: 0.594168
+  type: 'test'
+  ...
+# Subtest: single MapLibre flight on same map instance (no preloadOnly)
+ok 26 - single MapLibre flight on same map instance (no preloadOnly)
+  ---
+  duration_ms: 1.054511
+  type: 'test'
+  ...
+# Subtest: map adapter never sets another style and returns a genuine flight plan
+ok 27 - map adapter never sets another style and returns a genuine flight plan
+  ---
+  duration_ms: 0.612275
+  type: 'test'
+  ...
+# Subtest: Night map uses source-valued MapLibre fill paint with the desired distinct three-color palette, no blur and no polygon outlines
+ok 28 - Night map uses source-valued MapLibre fill paint with the desired distinct three-color palette, no blur and no polygon outlines
+  ---
+  duration_ms: 1.205431
+  type: 'test'
+  ...
+# Subtest: All wireless green coverage cell IDs must come from the stored nationwide FCC provider index
+ok 29 - All wireless green coverage cell IDs must come from the stored nationwide FCC provider index
+  ---
+  duration_ms: 0.742025
+  type: 'test'
+  ...
+# Subtest: The existing live G2 map installs source-native FCC layers and maintains night coverage to zoom 13 when detailed tiles are unavailable
+ok 30 - The existing live G2 map installs source-native FCC layers and maintains night coverage to zoom 13 when detailed tiles are unavailable
+  ---
+  duration_ms: 0.967403
+  type: 'test'
+  ...
+# Subtest: Per-provider FCC cells are colored by technology, not by arbitrary decoration
+ok 31 - Per-provider FCC cells are colored by technology, not by arbitrary decoration
+  ---
+  duration_ms: 13.860724
+  type: 'test'
+  ...
+# SIGNAL tile gateway: Error: R2 tile unavailable: h3_coverage_r8.pmtiles @ 0
+# Subtest: valid cached 206 single-byte range of 1.3GB file without downloading full archive
+ok 32 - valid cached 206 single-byte range of 1.3GB file without downloading full archive
+  ---
+  duration_ms: 41.427515
+  type: 'test'
+  ...
+# Subtest: unaligned multi-chunk ranges return exact concatenated original bytes
+ok 33 - unaligned multi-chunk ranges return exact concatenated original bytes
+  ---
+  duration_ms: 76.912909
+  type: 'test'
+  ...
+# Subtest: suffix ranges including near archive end
+ok 34 - suffix ranges including near archive end
+  ---
+  duration_ms: 34.438623
+  type: 'test'
+  ...
+# Subtest: HEAD and CORS preflight do not access R2
+ok 35 - HEAD and CORS preflight do not access R2
+  ---
+  duration_ms: 1.025949
+  type: 'test'
+  ...
+# Subtest: malformed multi-range and oversize ranges correctly rejected
+ok 36 - malformed multi-range and oversize ranges correctly rejected
+  ---
+  duration_ms: 1.561171
+  type: 'test'
+  ...
+# Subtest: unknown filenames and traversal cannot read data
+ok 37 - unknown filenames and traversal cannot read data
+  ---
+  duration_ms: 0.67034
+  type: 'test'
+  ...
+# Subtest: without Range request refuses mass download
+ok 38 - without Range request refuses mass download
+  ---
+  duration_ms: 0.343072
+  type: 'test'
+  ...
+# Subtest: missing R2 chunk fails closed with clear 502
+ok 39 - missing R2 chunk fails closed with clear 502
+  ---
+  duration_ms: 1.296594
+  type: 'test'
+  ...
+# Subtest: simultaneous nonoverlapping chunks fetched with bounded concurrency
+ok 40 - simultaneous nonoverlapping chunks fetched with bounded concurrency
+  ---
+  duration_ms: 1560.199867
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4410.171426

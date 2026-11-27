@@ -1,0 +1,36 @@
+{
+  "schema": "fin.seo-publication-audit.v2",
+  "releaseId": "FIN_SEO_EVIDENCE_GATES_2026-11-22_V9_PASS8",
+  "sourceRelease": "FIN-V5.4-2026-11-15",
+  "publicationStatus": "SOURCE_INDEX_APPROVED_PENDING_RENDER_QA",
+  "sourceDecisionHash": "238edbdd236be3193359cea83aa5544653cbd3d52278e1e1ed30de0e980aab48",
+  "totals": {
+    "sourceZips": 41730,
+    "selectedZips": 32488,
+    "selectedCities": 2481,
+    "selectedProviderCities": 6849,
+    "selectedProviderProfiles": 14,
+    "selectedProviderStates": 256,
+    "selectedComparisons": 18,
+    "allSelectedPaths": 42184
+  },
+  "pathsByFamily": {
+    "static": 78,
+    "zip": 32488,
+    "city": 2481,
+    "provider_city": 6849,
+    "provider": 14,
+    "provider_state": 256,
+    "comparison": 18
+  },
+  "rawMarketShardCount": 918,
+  "rawMarketIntegrityComplete": true,
+  "heldReasons": {
+    "zip:context_only": 8799,
+    "zip:editorial_review": 411,
+    "zip:shopping_quality_hold": 32,
+    "static:no_distinct_state_shopper_findings": 2,
+    "provider_state:no_material_provider_state_local_difference": 1
+  },
+  "warning": "Source QA is not full raw-shard validation, HTML QA, published pages, or indexing by Google."
+}

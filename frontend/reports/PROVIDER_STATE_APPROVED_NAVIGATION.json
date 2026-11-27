@@ -1,0 +1,18 @@
+{
+  "schema": "fin.approved-provider-state-links.audit.v1",
+  "source": "seo/release-manifest.json",
+  "provider_state_records": 330,
+  "provider_state_city_rows": 10331,
+  "approved_provider_state_records": 256,
+  "approved_parent": {
+    "local_provider": 6819,
+    "city_overview": 2533,
+    "provider_overview": 85
+  },
+  "all_records": {
+    "local_provider": 6849,
+    "city_overview": 3395,
+    "provider_overview": 87
+  },
+  "missing_provider_city_source": 0
+}

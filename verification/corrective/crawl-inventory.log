@@ -1,0 +1,41 @@
+(node:7069) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/finfix/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/finfix/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "scope": "Source inventory and dry-run sitemap only; not rendered HTML or Google indexing",
+  "candidatePaths": 55781,
+  "sourceReviewEligible": 54144,
+  "lookupOnly": 1637,
+  "newlyHeld": 0,
+  "newlyEligible": 0,
+  "additionalProviderCityHolds": 0,
+  "effectiveSourceReviewEligible": 54144,
+  "approvedPublicPaths": 0,
+  "families": {
+    "city": 28698,
+    "comparison": 18,
+    "neighborhood": 16223,
+    "provider": 14,
+    "provider_city": 6849,
+    "provider_state": 256,
+    "static": 78,
+    "zip": 3645
+  },
+  "dryRunSitemapFiles": 9,
+  "dryRunSitemapUrls": 54144,
+  "dryRunCounts": {
+    "sitemap-city-001.xml": 25000,
+    "sitemap-city-002.xml": 3664,
+    "sitemap-comparison.xml": 18,
+    "sitemap-neighborhood.xml": 15175,
+    "sitemap-provider.xml": 14,
+    "sitemap-provider-city.xml": 6294,
+    "sitemap-provider-state.xml": 256,
+    "sitemap-static.xml": 78,
+    "sitemap-zip.xml": 3645
+  },
+  "newlyHeldPaths": [],
+  "newlyEligiblePaths": [],
+  "errors": []
+}

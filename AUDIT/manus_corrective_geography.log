@@ -1,0 +1,34 @@
+{
+  "city": {
+    "place": 24109,
+    "zcta-list": 4330,
+    "unavailable": 259
+  },
+  "provider_city": {
+    "place": 6731,
+    "zcta-list": 118
+  },
+  "provider_state": {
+    "state": 256
+  },
+  "neighborhood": {
+    "point": 4548,
+    "neighborhood": 10457,
+    "unavailable": 1217,
+    "place": 1
+  },
+  "zip": {
+    "zcta": 3645
+  },
+  "state": {
+    "state": 56
+  },
+  "all_lookup_zips": {
+    "point": 8712,
+    "zcta": 33018
+  },
+  "registered_polygon_issues": 0,
+  "source_candidate_sha256": "0746045a7e51fd162dc21dc432d25dcff8b896935991d54cd5896f039affcf08",
+  "place_tile_sha256": "07b9547b108faa59d7e95a82f420488b76347db10060222c749c5ad8a159e09c",
+  "scope": "Asset/route validation, not browser/tile network verification."
+}

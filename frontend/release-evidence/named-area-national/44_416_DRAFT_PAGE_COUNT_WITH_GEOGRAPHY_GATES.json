@@ -1,0 +1,26 @@
+{
+  "source_status": "EXACT_WORKING_DRAFT_URL_REGISTER_NOT_FINAL_PUBLISHED_SEO_COUNT",
+  "working_url_total": 44416,
+  "pages_by_type": {
+    "STATIC": 78,
+    "COMPARISON": 18,
+    "CITY_SINGLE_ZCTA": 24057,
+    "CITY_MULTI_ZCTA": 2645,
+    "UNVERIFIED_NAMED_NEIGHBORHOOD_DRAFT": 6287,
+    "PROVIDER_CITY": 6849,
+    "POTENTIAL_SEPARATE_CENSUS_TOWN_OR_SUBURB_DRAFT": 567,
+    "PROVIDER": 14,
+    "PROVIDER_STATE": 256,
+    "RETAINED_DIFFERENTIATED_ZIP_LOCAL_REPORT": 3645
+  },
+  "proposed_top_line": {
+    "existing_cities_suburbs": 26702,
+    "potential_separate_census_places": 567,
+    "unverified_named_local_areas": 6287,
+    "residual_distinct_zip_reports": 3645,
+    "other_existing_pages": 7215
+  },
+  "legacy_32488_seo_zip_audit": "ORIGINAL_32488_ZIP_SEO_MIGRATION_AUDIT.json",
+  "geographic_integrity": "567 proposed child named-place drafts match actual separate 2020 Census PLACE names; 6,287 have not matched Census PLACE names, which does not make them verified neighborhoods. Current draft URLs not production canonical URLs.",
+  "publishing_rule": "No named local draft may enter the public sitemap until geographic identity, distinctive content, and commercial offer scope are verified. Do not use the 44,416 figure as a proven final index count."
+}

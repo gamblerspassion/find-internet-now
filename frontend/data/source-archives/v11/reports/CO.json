@@ -1,0 +1,13 @@
+{
+  "state": "CO",
+  "source_rows_scanned": 944462,
+  "source_rows_joined": 944459,
+  "source_rows_unmapped": 3,
+  "mapped_zctas": 526,
+  "provider_technology_zip_records": 6743,
+  "compressed_objects": 19,
+  "compressed_bytes": 76878,
+  "low_speed_records_below_100mbps": 1620,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

@@ -1,0 +1,37 @@
+{
+  "release": "FIN_ZIP_MOBILE_CONVERSION_AND_ORDER_ATTRIBUTION_2026-11-17",
+  "base": "FIN_COVERAGE_UNIQUENESS_SPECTRUM_FINAL_2026-11-17 + FIN_Map_Conversion_and_Partner_Ranking_PATCH_2026-11-17",
+  "source_test_results": {
+    "passed": 150,
+    "failed": 0,
+    "command": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "national_data_audit": {
+    "errors": 0,
+    "direct_zips": 32931,
+    "context_zips": 8799
+  },
+  "features": [
+    "mobile_named_provider_actions",
+    "visible_partner_marker_mobile",
+    "sparse_zip_primary_candidates",
+    "candidate_provider_plan_handoff",
+    "intent_to_request_form",
+    "accepted_request_funnel_attribution",
+    "existing_sheet_message_attribution"
+  ],
+  "preserved": [
+    "provider_priority",
+    "Spectrum Cincinnati/Dayton territory",
+    "Starlink original tracked link",
+    "existing Internet4All Apps Script",
+    "FCC data"
+  ],
+  "not_verified": [
+    "production build",
+    "browser/mobile click-through",
+    "live Google Sheet submission",
+    "configured analytics transport",
+    "installed carrier orders"
+  ]
+}

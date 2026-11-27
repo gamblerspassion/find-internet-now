@@ -1,0 +1,1 @@
+{"schema":"fin-zip-to-named-area-candidates-v1","prefix":"013","zipCandidates":{"01301":[{"name":"Shelburne","url":"/internet/ma/greenfield/areas/shelburne","parentCityUrl":"/internet/ma/greenfield","parentCity":"Greenfield","confidence":"HISTORICAL_ZIP_ASSOCIATION_NEEDS_GEOMETRY"}]},"automaticRedirectsAllowed":false,"classification":"ZIP_ASSOCIATION_NOT_BOUNDARY"}

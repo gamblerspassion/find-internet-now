@@ -1,0 +1,27 @@
+{
+  "source": "Internet4ALL_Keyword_Inventory_Audited_2026-10-23.csv",
+  "source_keyword_count": 10856,
+  "original_buyer_keyword_count": 3773,
+  "in_scope_buyer_keyword_count": 3664,
+  "assigned_buyer_keywords": 3183,
+  "needs_review": 481,
+  "excluded": 7192,
+  "distinct_target_routes": 124,
+  "by_page_family": {
+    "technology": 741,
+    "provider": 1482,
+    "find": 787,
+    "city": 140,
+    "state": 25,
+    "provider_city": 7,
+    "intent": 1
+  },
+  "rules": [
+    "Historical buyer search terms are routed to actual pages only.",
+    "Common English words are not treated as town names or state abbreviations.",
+    "Phone-only shopping is excluded from this home internet site.",
+    "Only documented provider-city records can earn a local brand route.",
+    "Unknown geography routes visitors to location search rather than inventing a city.",
+    "Historical volumes are not current organic-search forecasts."
+  ]
+}

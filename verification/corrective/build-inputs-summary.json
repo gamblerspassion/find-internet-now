@@ -1,0 +1,8 @@
+{
+  "schema": "fin.active-build-inputs.v1",
+  "scope": "Build inputs only; complete public data/assets retained, historical QA and raw inputs remain in master. Not compiled or deployment-verified.",
+  "includedFiles": 28535,
+  "includedBytes": 2521276649,
+  "excludedFiles": 1943,
+  "excludedBytes": 674640810
+}

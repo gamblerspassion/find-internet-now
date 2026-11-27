@@ -1,0 +1,95 @@
+{
+  "metronet": {
+    "public_provider": "metronet",
+    "status": "active_network_research",
+    "priority": "terrestrial",
+    "full_footprint": true,
+    "commission_status": "needs_current_product_match"
+  },
+  "tmobile_fiber_separate": {
+    "public_provider": "metronet",
+    "status": "identity_review",
+    "priority": "terrestrial",
+    "full_footprint": true,
+    "commission_status": "needs_current_product_match"
+  },
+  "frontier": {
+    "public_provider": "frontier",
+    "status": "active",
+    "priority": "terrestrial",
+    "commission_status": "historical_rate_by_speed"
+  },
+  "brightspeed": {
+    "public_provider": "brightspeed",
+    "status": "active",
+    "priority": "terrestrial",
+    "commission_status": "historical_rate_by_speed_including_dsl"
+  },
+  "kinetic": {
+    "public_provider": "kinetic",
+    "status": "active",
+    "priority": "terrestrial",
+    "commission_status": "historical_rate_by_speed_including_copper"
+  },
+  "optimum": {
+    "public_provider": "optimum",
+    "status": "active",
+    "priority": "terrestrial",
+    "commission_status": "needs_current_product_match"
+  },
+  "spectrum_oh": {
+    "public_provider": "spectrum",
+    "status": "online_cincinnati_dayton",
+    "priority": "terrestrial",
+    "commission_status": "needs_current_product_match"
+  },
+  "altafiber": {
+    "public_provider": "altafiber",
+    "status": "active_network_research",
+    "priority": "terrestrial",
+    "full_footprint": true,
+    "commission_status": "needs_current_product_match"
+  },
+  "att_fiber": {
+    "public_provider": "att",
+    "status": "active_owner_instruction_2026_10_30",
+    "priority": "terrestrial",
+    "commission_status": "needs_current_product_match"
+  },
+  "earthlink": {
+    "public_provider": "earthlink",
+    "status": "active",
+    "priority": "address_qualified",
+    "commission_status": "historical_hyperlink_verified_reference"
+  },
+  "verizon_oh": {
+    "public_provider": "verizon",
+    "status": "ohio_anywhere_research",
+    "priority": "wireless",
+    "commission_status": "needs_current_product_match"
+  },
+  "starlink": {
+    "public_provider": "starlink",
+    "status": "pending_national",
+    "priority": "satellite_fallback",
+    "commission_status": "net60_150_submitted_order_pending_activation"
+  },
+  "viasat": {
+    "public_provider": "viasat",
+    "status": "potential",
+    "priority": "satellite_fallback",
+    "commission_status": "pending"
+  },
+  "att_air": {
+    "public_provider": "att-air",
+    "status": "pending",
+    "priority": "wireless",
+    "commission_status": "pending"
+  },
+  "tmobile_home": {
+    "public_provider": "t-mobile",
+    "status": "research_only",
+    "priority": "wireless",
+    "commission_status": "pending"
+  }
+}

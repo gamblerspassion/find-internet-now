@@ -1,0 +1,13 @@
+{
+  "state": "NH",
+  "source_rows_scanned": 192058,
+  "source_rows_joined": 192058,
+  "source_rows_unmapped": 0,
+  "mapped_zctas": 247,
+  "provider_technology_zip_records": 2625,
+  "compressed_objects": 9,
+  "compressed_bytes": 26725,
+  "low_speed_records_below_100mbps": 755,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

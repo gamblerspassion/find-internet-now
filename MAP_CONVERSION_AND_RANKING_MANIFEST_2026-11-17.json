@@ -1,0 +1,68 @@
+{
+  "release": "FIN_MAP_CONVERSION_AND_PARTNER_RANKING_2026-11-17",
+  "based_on": "FIN_COVERAGE_UNIQUENESS_SPECTRUM_FINAL_2026-11-17",
+  "changed_files": [
+    {
+      "path": "frontend/src/components/providers/ProviderAction.jsx",
+      "bytes": 1538,
+      "sha256": "dd8c187d2c291ee63b0f63cf57ed136146310c5dde2df3f142e7763ee237a77d"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderCard.jsx",
+      "bytes": 5337,
+      "sha256": "6f5c83b4f3725d0e93e150a4777c86286f9b0e0f280b12140e907a1468b0a91b"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderList.jsx",
+      "bytes": 2901,
+      "sha256": "46b4674503b97890d6f99f1bb07cd7f0c402a5ac3cec14c8d1eddf3f4e31a77f"
+    },
+    {
+      "path": "frontend/src/data/adapters/shoppingAdapter.ts",
+      "bytes": 5322,
+      "sha256": "96906576f27c5144ff96366ae01b7da2bcf0f52354df762a19c020d527d74970"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipHero.jsx",
+      "bytes": 5666,
+      "sha256": "507b1e6e4790196c1aa66844f96e8fe7e5a87a0a16e9b0d30023d0f70e1110ac"
+    },
+    {
+      "path": "frontend/src/components/map/MapOverlays.jsx",
+      "bytes": 8676,
+      "sha256": "31d593c89e76c3574fae7d3ab1a4d252a69b9d03d46cbd9092fc60c22c62e76d"
+    },
+    {
+      "path": "frontend/src/components/map/MarketMap.jsx",
+      "bytes": 5958,
+      "sha256": "2206d41505e4811d554e82a4b197477f1ac2069258aa6ef046a5bff0707ab395"
+    },
+    {
+      "path": "frontend/src/analytics/shopEvents.mjs",
+      "bytes": 1091,
+      "sha256": "e3f3019f6a39397e812736a9e250c24edd5e78aec7b9f1d2f598fc6c2d580355"
+    },
+    {
+      "path": "frontend/tests/code-syntax.test.mjs",
+      "bytes": 2640,
+      "sha256": "b7ec91681e743260a7c4866e789e00cb6e11b24fe48b1ed675211ace2ba9f56b"
+    },
+    {
+      "path": "frontend/tests/map-conversion-and-partner-rank.test.mjs",
+      "bytes": 3894,
+      "sha256": "e79fd1620cb5f6dbc9a480f385c9f476c5778f4c5542e154f24d78abab3fe2d6"
+    }
+  ],
+  "tests": {
+    "status": "pass",
+    "count": 144,
+    "failed": 0
+  },
+  "test_scope": "node regression, jsx syntax, source contract; not browser or deployed check",
+  "unchanged": [
+    "carrier display ranking configuration",
+    "Spectrum Cincinnati/Dayton rule",
+    "Internet4All sheet and Apps Script",
+    "FCC national datasets"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "original_shortlist": 16255,
+  "additional_standalone_source_candidates": 22515,
+  "additional_lookup_only_source_candidates": 2474,
+  "lookup_only_reviewed": 2516,
+  "combined_source_candidates": 41244,
+  "migration_records": 24057,
+  "exception_records": 159,
+  "retention_decisions": {
+    "RETAIN_STANDALONE_SOURCE_CANDIDATE": 22515,
+    "PRESERVE_EXISTING_ROUTE_NO_AUTOMATIC_CONSOLIDATION": 869,
+    "KEEP_LOOKUP_AND_RESEARCH_ROUTE": 673
+  },
+  "public_indexing_changed": false,
+  "redirects_activated": 0,
+  "source_candidate_sha256": "80a77010f2c97f9d07045291d4285c7b51af853202afae8f388fa8144b75f9a6"
+}

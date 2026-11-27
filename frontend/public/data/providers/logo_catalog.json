@@ -1,0 +1,247 @@
+{
+  "schema": "fin-logo-catalog-v1",
+  "source": "user-owned prior website provider logo assets",
+  "logo_count": 30,
+  "assets": [
+    {
+      "name": "altafiber-logo.webp",
+      "bytes": 6464,
+      "sha256": "5b8cc80277ce7eff714f6bc10b61f874431dd794210549fa76f26b8e6a99c286",
+      "path": "/provider-logos/altafiber-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/altafiber-logo.webp"
+    },
+    {
+      "name": "astound-logo.webp",
+      "bytes": 2828,
+      "sha256": "1297255caafe437092f8000366d60e92ca24929720ec7343851798c40824c40e",
+      "path": "/provider-logos/astound-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/astound-logo.webp"
+    },
+    {
+      "name": "att-air-logo.webp",
+      "bytes": 1946,
+      "sha256": "71f23a2954ee34990f54c5f7c38af19eff05c5e679bbdc2fcd26ac3a979018b9",
+      "path": "/provider-logos/att-air-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/att-air-logo.webp"
+    },
+    {
+      "name": "att-fiber-logo.webp",
+      "bytes": 7078,
+      "sha256": "cc9c21e4e277e338f598fc4d29bb21b44e97e990d5d52e338feb7b80f2fcf318",
+      "path": "/provider-logos/att-fiber-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/att-fiber-logo.webp"
+    },
+    {
+      "name": "brightspeed-logo.webp",
+      "bytes": 2360,
+      "sha256": "fb9e243668fd2a1ced4b5a651eaca598a996c446d23108ab860215a423acc07c",
+      "path": "/provider-logos/brightspeed-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/brightspeed-logo.webp"
+    },
+    {
+      "name": "consolidated-communications-logo.webp",
+      "bytes": 3704,
+      "sha256": "39fa5f96097c9bafae1f6c0b179af4909ffdc5e0935e43483a83f32d851b2492",
+      "path": "/provider-logos/consolidated-communications-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/consolidated-communications-logo.webp"
+    },
+    {
+      "name": "cox-logo.webp",
+      "bytes": 2356,
+      "sha256": "0b956ae0d6622c497a4e0cf0391f523905bb253e0d16dd51ab68b0bfdd17e1b6",
+      "path": "/provider-logos/cox-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/cox-logo.webp"
+    },
+    {
+      "name": "earthlink-logo.webp",
+      "bytes": 1680,
+      "sha256": "c15cd31898df610bf5fc0aa6b15ee8d30877a69495d961e83bb8bf90c568cfeb",
+      "path": "/provider-logos/earthlink-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/earthlink-logo.webp"
+    },
+    {
+      "name": "fidium-logo.webp",
+      "bytes": 1934,
+      "sha256": "7c18f65358a31a3c0a3ebb89cdfab049c3c2500dc59f6ce7fdbefabe89201316",
+      "path": "/provider-logos/fidium-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/fidium-logo.webp"
+    },
+    {
+      "name": "frontier-logo.webp",
+      "bytes": 3812,
+      "sha256": "5f1592ff4b1406dfb32878947d4bbd6527049057841cfed3757efd9d13ea623c",
+      "path": "/provider-logos/frontier-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/frontier-logo.webp"
+    },
+    {
+      "name": "geolinks-logo.webp",
+      "bytes": 1598,
+      "sha256": "cdef26009f8209f7ed409aa7ba3983d05e1764f3ec79b0e3675d471d70a1a0c8",
+      "path": "/provider-logos/geolinks-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/geolinks-logo.webp"
+    },
+    {
+      "name": "google-fiber-logo.webp",
+      "bytes": 1772,
+      "sha256": "e4525656da8356cea26cd3bb87478ad6fb978f71cbc2b86d94ec0e2d742ac0c7",
+      "path": "/provider-logos/google-fiber-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/google-fiber-logo.webp"
+    },
+    {
+      "name": "hughesnet-logo.webp",
+      "bytes": 2676,
+      "sha256": "3a58e3d5bd51f1d86a7586936a60695d68069458fcc7093f5388404380f082e3",
+      "path": "/provider-logos/hughesnet-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/hughesnet-logo.webp"
+    },
+    {
+      "name": "kinetic-logo.webp",
+      "bytes": 2596,
+      "sha256": "596d4bb3d3e8844bfb3b79097ec55a7309cb5b62c73d7821c48b671956b39bdc",
+      "path": "/provider-logos/kinetic-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/kinetic-logo.webp"
+    },
+    {
+      "name": "lumen-logo.svg",
+      "bytes": 345,
+      "sha256": "da68411bbddd97880941910f1d29f9cff1f229d902f80f6ce46f7d6a176a57be",
+      "path": "/provider-logos/lumen-logo.svg",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/lumen-logo.svg"
+    },
+    {
+      "name": "lumen-logo.webp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "/provider-logos/lumen-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/lumen-logo.webp"
+    },
+    {
+      "name": "mediacom-logo.webp",
+      "bytes": 6512,
+      "sha256": "b71bba96617b7412666ef7b90b80b855792f86482089a2d5b023a88425eb0a31",
+      "path": "/provider-logos/mediacom-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/mediacom-logo.webp"
+    },
+    {
+      "name": "metronet-logo.webp",
+      "bytes": 2094,
+      "sha256": "4242d6464b3de40c1367b43c8b4e79fed940785e1959f1e747ed2758b642e2ec",
+      "path": "/provider-logos/metronet-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/metronet-logo.webp"
+    },
+    {
+      "name": "optimum-logo.webp",
+      "bytes": 4140,
+      "sha256": "40d49aab44975aa83d7e6f8f2d98ed5c0c7fe6873edea1e53eec52eb32d42e89",
+      "path": "/provider-logos/optimum-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/optimum-logo.webp"
+    },
+    {
+      "name": "sparklight-logo.webp",
+      "bytes": 2088,
+      "sha256": "5dc6cc85f0ece81b4286bcf97ecdb61d628ad3aa15a17fb8e0cc2cb09437e87d",
+      "path": "/provider-logos/sparklight-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/sparklight-logo.webp"
+    },
+    {
+      "name": "spectrum-logo.webp",
+      "bytes": 1616,
+      "sha256": "451487e70d9c62ffda0c93736ae60dac23f73c78e70c15df33cd7104f4ef31d3",
+      "path": "/provider-logos/spectrum-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/spectrum-logo.webp"
+    },
+    {
+      "name": "starlink-logo.webp",
+      "bytes": 4156,
+      "sha256": "4148db9fa0bdeae1f8d1df997c8963b21d871436d1ac831980e6447477607455",
+      "path": "/provider-logos/starlink-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/starlink-logo.webp"
+    },
+    {
+      "name": "tmobile-5g-logo.webp",
+      "bytes": 3630,
+      "sha256": "f7ae5ccd3607e4ccf1aa7dd0a5d8b35ca7289fd504dda7cbf2220c96173131ea",
+      "path": "/provider-logos/tmobile-5g-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/tmobile-5g-logo.webp"
+    },
+    {
+      "name": "tmobile-fiber-logo.webp",
+      "bytes": 2404,
+      "sha256": "3d89b176fee9feec1989a72e521def42aa58794e1b91296fe97b36d088025ff9",
+      "path": "/provider-logos/tmobile-fiber-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/tmobile-fiber-logo.webp"
+    },
+    {
+      "name": "uscellular-logo.webp",
+      "bytes": 2786,
+      "sha256": "32414fbdc04ef00245e436d1308e156b31d69142bdfb429ba0357eb5a204e6f3",
+      "path": "/provider-logos/uscellular-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/uscellular-logo.webp"
+    },
+    {
+      "name": "verizon-logo.webp",
+      "bytes": 2012,
+      "sha256": "9ad74614c0dede3e4a0235fd6c3b9ea9be1fb8c5999bbba5b183f244c53b8f21",
+      "path": "/provider-logos/verizon-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/verizon-logo.webp"
+    },
+    {
+      "name": "viasat-logo.webp",
+      "bytes": 4366,
+      "sha256": "40babe44afa9786fc9fd5d718f73d11dcf041ef2a1f5fb3b1f2c6ff478fe861d",
+      "path": "/provider-logos/viasat-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/viasat-logo.webp"
+    },
+    {
+      "name": "wow-logo.webp",
+      "bytes": 2710,
+      "sha256": "ef1ed1d2f8f55ada1db8a74c27c8e429648034c4aff9779942b86f5d2f3959cb",
+      "path": "/provider-logos/wow-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/wow-logo.webp"
+    },
+    {
+      "name": "xfinity-logo.webp",
+      "bytes": 5550,
+      "sha256": "a9eb92027e24e74a42c166501d911ccac838f7cf73a8a0da22b3285a16ef8554",
+      "path": "/provider-logos/xfinity-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/xfinity-logo.webp"
+    },
+    {
+      "name": "ziply-logo.webp",
+      "bytes": 2296,
+      "sha256": "65f62a417b4ce6d0d74da58e490e3ecace5a121fcb98cd77c3880e6c24462c4a",
+      "path": "/provider-logos/ziply-logo.webp",
+      "source_zip": "zipper-internet4all-website.zip",
+      "source_path": "zipper-internet4all-website/public/ziply-logo.webp"
+    }
+  ]
+}

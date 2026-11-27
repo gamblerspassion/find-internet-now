@@ -1,0 +1,61 @@
+{
+  "schema": "fin-2026-11-23-city-shopping-fallback-checkpoint-v1",
+  "base": "Assembled audited November 22 master + November 23 FCC, city-map, city-content and publication staging patches",
+  "page_budget": {
+    "city": 26702,
+    "local_zip": 6563,
+    "supporting": 7215,
+    "total": 40480
+  },
+  "shopping_restoration": {
+    "rosterCities": 26702,
+    "rosterStates": 51,
+    "originalDirectCitiesBefore": 26382,
+    "originalDirectCitiesAfter": 26382,
+    "candidateOnlyCities": 320,
+    "candidateOnlyZipPrograms": 390,
+    "candidateOnlyMultiProgramCities": 62,
+    "candidateOnlyWiredCities": 61,
+    "candidateOnlySatelliteOnly": 258,
+    "unsupportedCandidateRows": 0,
+    "xfinityOutOfScopeSkipped": 2,
+    "spectrumOutOfScopeSkipped": 0,
+    "rewrittenStates": 0
+  },
+  "publication_staging": {
+    "total": 26702,
+    "withSourceResearch": 26365,
+    "withoutSourceResearch": 337,
+    "eligibleForRenderReview": 26364,
+    "missingCommercialCandidate": 320,
+    "invalidResearchEvidence": 0,
+    "alreadyApproved": 0,
+    "stagedInOverviews": 26364,
+    "newlyWritten": 0,
+    "candidateOnlyProgramRoutes": 320,
+    "states": 51,
+    "oneZipPending": 23724,
+    "multiZipPending": 2640
+  },
+  "research_gap_categories": {
+    "CENSUS_POSTAL_NAME_SPLIT_REVIEW": 5,
+    "DIRECT_FCC_NETWORK_DATA_NO_EDITORIAL_FINDING": 18,
+    "ZIP_CANDIDATE_ONLY_NO_DIRECT_LOCAL_RESEARCH": 314
+  },
+  "publication_blocker_routes": 338,
+  "publication_blocker_routes_with_shopping_cards": 338,
+  "source_regression": {
+    "passed": 407,
+    "failed": 0,
+    "test_command": "node --experimental-strip-types --test --test-concurrency=5 tests/*.test.mjs"
+  },
+  "commercial_direct_evidence_unmodified": true,
+  "rebuilt_program_fallback_idempotent": true,
+  "city_review_staging_idempotent": true,
+  "new_sitemaps": 0,
+  "redirects_activated": false,
+  "production_build_verified": false,
+  "browser_visual_qa_verified": false,
+  "deployed": false,
+  "release_notes": "ZIP candidate programs support shopping, not city SEO approval; 18 network-only research cards improved; 5 name conflicts remain pending source-geometry reconciliation."
+}

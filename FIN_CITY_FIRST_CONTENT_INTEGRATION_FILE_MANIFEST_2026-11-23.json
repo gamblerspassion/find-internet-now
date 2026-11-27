@@ -1,0 +1,262 @@
+{
+  "created": "2026-11-23",
+  "base": "FIN audited source + 2026-11-23 city map patch",
+  "files": {
+    "frontend/public/data/city-research/AK.json": {
+      "bytes": 425354,
+      "sha256": "d41b7c15db96a276c29eb8569169bbcea6d8e9b2f8ef337747d58de72482d188"
+    },
+    "frontend/public/data/city-research/AL.json": {
+      "bytes": 1448130,
+      "sha256": "9dcb4d89d71cf006af42001641ac293d38d2b8ac30b80a1e3b0591d3a303ffa8"
+    },
+    "frontend/public/data/city-research/AR.json": {
+      "bytes": 1452797,
+      "sha256": "51f05a0f7c5d0c33839ae349f0599493afda9f6796fadc87f882e7c0c5e6ed0a"
+    },
+    "frontend/public/data/city-research/AZ.json": {
+      "bytes": 666228,
+      "sha256": "6d11cd744dffef7659f69c6d5b50be016104e666e173063485f2e96581deeddd"
+    },
+    "frontend/public/data/city-research/CA.json": {
+      "bytes": 3279835,
+      "sha256": "ea194587621e7d8a32179d381370d6e459e2039f4a9558d585d3eeded16948f7"
+    },
+    "frontend/public/data/city-research/CO.json": {
+      "bytes": 1086064,
+      "sha256": "e5f9364e345b39615ea0c7ad81ad13b24fc24def93e5ecf5ee34a58366775693"
+    },
+    "frontend/public/data/city-research/CT.json": {
+      "bytes": 624379,
+      "sha256": "f3d78628a5e15dab204a8452a76e352fc7b144e3d5becbd113fd1efa80dc6eae"
+    },
+    "frontend/public/data/city-research/DC.json": {
+      "bytes": 10334,
+      "sha256": "74d46719d574972d558ec42f063086ddb5e3cbd0ec1b8aa592c9a9bb6049991d"
+    },
+    "frontend/public/data/city-research/DE.json": {
+      "bytes": 158808,
+      "sha256": "33a2b762ae5fcfa203eea916c370aa4503a620820460a7f37071e86a5cb80646"
+    },
+    "frontend/public/data/city-research/FL.json": {
+      "bytes": 1913864,
+      "sha256": "82658605913553b4410c4ca2e367038a2e517bb53a5f6581ca98d14afee34381"
+    },
+    "frontend/public/data/city-research/GA.json": {
+      "bytes": 1707986,
+      "sha256": "6f8a825947fa05a73f8ba453016f804da0e822399cf824c452a3f04b04ef3f3b"
+    },
+    "frontend/public/data/city-research/HI.json": {
+      "bytes": 235141,
+      "sha256": "94f7b2741746479d32d2abc18bfbae630fecdbb912ab2aa04bf9accfb6c9d3ec"
+    },
+    "frontend/public/data/city-research/IA.json": {
+      "bytes": 2389174,
+      "sha256": "976c3b63d3ccc7405ec7a051173b712ce8ad84c8080307bcb99293c6bb48e438"
+    },
+    "frontend/public/data/city-research/ID.json": {
+      "bytes": 682771,
+      "sha256": "4dc337b8ffdbce8fd6abf2743363ab2ca1afb6bf1bb321ec08cb2d39f5fd8ad6"
+    },
+    "frontend/public/data/city-research/IL.json": {
+      "bytes": 3430619,
+      "sha256": "8923376bbfa96a8a86be6cdb50bf81defd4b62ab40a1ebb2d59497a78ddbad07"
+    },
+    "frontend/public/data/city-research/IN.json": {
+      "bytes": 1811435,
+      "sha256": "efd40b08af5dd0a27a8002edc650e1eb178bc168988686bda4323f8d8b819ff4"
+    },
+    "frontend/public/data/city-research/KS.json": {
+      "bytes": 1627269,
+      "sha256": "25ac8161f20a435d474a83bc874b1c592ef8e415e5aab454b982247beccafc1a"
+    },
+    "frontend/public/data/city-research/KY.json": {
+      "bytes": 1807224,
+      "sha256": "d0422020317d7b6cc9d5a6f98cf0febca7df79996ef08fb559e7644378090eb2"
+    },
+    "frontend/public/data/city-research/LA.json": {
+      "bytes": 1213168,
+      "sha256": "a85247e7385a69d01258952410cf61c85078588cc0e6217292674ff2370ad469"
+    },
+    "frontend/public/data/city-research/MA.json": {
+      "bytes": 975557,
+      "sha256": "ac446c9245d1f0d01d0bbd63aa4faf2b2f430eebb344106964a94a0835437c22"
+    },
+    "frontend/public/data/city-research/MD.json": {
+      "bytes": 1033633,
+      "sha256": "89ff6a6c22befb9d7c64b7806d9e79a041311efa831ce47c619948968e332202"
+    },
+    "frontend/public/data/city-research/ME.json": {
+      "bytes": 1137548,
+      "sha256": "9f0be08190242f713f16b37b01d05dca9b913331cc1c95723b92e97dd6c3caca"
+    },
+    "frontend/public/data/city-research/MI.json": {
+      "bytes": 2356760,
+      "sha256": "3eb66ca5112ed12604269d26afdfe791bc75bab22106d67af2116f0e34ab9808"
+    },
+    "frontend/public/data/city-research/MN.json": {
+      "bytes": 2143098,
+      "sha256": "0d50a1db97a06de9bb182e0dc4c9c09ec6347a648a0c3d7d35e3bc51defa3f97"
+    },
+    "frontend/public/data/city-research/MO.json": {
+      "bytes": 2453275,
+      "sha256": "ebea0735371e89cf7033ce563ebe27bdb862f209d9eea94cce16060e322a5a9a"
+    },
+    "frontend/public/data/city-research/MS.json": {
+      "bytes": 1085351,
+      "sha256": "d014b0f2179f7ae60ff9d39eae3cc69c5d3f48e0ea385e9a52c605b67b71c1e7"
+    },
+    "frontend/public/data/city-research/MT.json": {
+      "bytes": 849295,
+      "sha256": "6a9f3957e38f29ff5c0b6e1f8adca8da7a5061eb44312c2151c2d8a32d349053"
+    },
+    "frontend/public/data/city-research/NC.json": {
+      "bytes": 1997842,
+      "sha256": "63ea8d64663f43805fc07e2adc35ad58f4522da8a79e87b87f00938b0977cf37"
+    },
+    "frontend/public/data/city-research/ND.json": {
+      "bytes": 895521,
+      "sha256": "875d84757a6caff31762ad2649e6eaf90f01e6adf5996cbe96626e529e472fe5"
+    },
+    "frontend/public/data/city-research/NE.json": {
+      "bytes": 1406061,
+      "sha256": "356c92c2792215126ebe67291774689c51704b2f16aeac12dcaca93b601f9b55"
+    },
+    "frontend/public/data/city-research/NH.json": {
+      "bytes": 647920,
+      "sha256": "af526f7e9103b0ee1408204f2f929a15367de63562ac18c653477ab99ae1385b"
+    },
+    "frontend/public/data/city-research/NJ.json": {
+      "bytes": 1385627,
+      "sha256": "1fcbc9a330b6a6c1325921f924d5836fcd5c545273fcbcf44dadae2d74cf6774"
+    },
+    "frontend/public/data/city-research/NM.json": {
+      "bytes": 853128,
+      "sha256": "c36963fcee3c9a3bd647653e9f0fdea04311286b48db97790df85e2d7d41d6d3"
+    },
+    "frontend/public/data/city-research/NV.json": {
+      "bytes": 275380,
+      "sha256": "34f9fa7332fe0e0dd659f449a0a3baddfeeacab94d80adc19d77fa8bbe361abb"
+    },
+    "frontend/public/data/city-research/NY.json": {
+      "bytes": 3847998,
+      "sha256": "ddae5d2af5526ab837e5bd886fff267308470a3c53fbf7fcaf36d5cb0e1e51ea"
+    },
+    "frontend/public/data/city-research/OH.json": {
+      "bytes": 2933363,
+      "sha256": "b14e967a775aaf786b01dcc45aff904b82588b8ec754322f2f4b640ff797cbbf"
+    },
+    "frontend/public/data/city-research/OK.json": {
+      "bytes": 1516232,
+      "sha256": "13760662ca6838f6af79438f7713a4e04e34ecd06dcf64b025e85b2cedee6781"
+    },
+    "frontend/public/data/city-research/OR.json": {
+      "bytes": 984239,
+      "sha256": "0c40a50b2a0591eeca8e28dd0d0812cd7c1bb9a1c52c396213b6814601e43dce"
+    },
+    "frontend/public/data/city-research/PA.json": {
+      "bytes": 4270300,
+      "sha256": "6cc2fc1a26c61c39366bdaf16f3de72b8c0e05c974fb9a2e455260b16c62147f"
+    },
+    "frontend/public/data/city-research/RI.json": {
+      "bytes": 142010,
+      "sha256": "adbeefd334682663898a258822185ef955739368543221ed8483f33e416c68f5"
+    },
+    "frontend/public/data/city-research/SC.json": {
+      "bytes": 1029470,
+      "sha256": "77274d2bfe25fc1e642c94808066be6341aaf3f50ae7efbcde485cef4ffafdd6"
+    },
+    "frontend/public/data/city-research/SD.json": {
+      "bytes": 871978,
+      "sha256": "f325916a4660b67fbc745f30b18059a1bbd9ea608e94362423fafafbc78398a5"
+    },
+    "frontend/public/data/city-research/TN.json": {
+      "bytes": 1366062,
+      "sha256": "b13b0611571fe1aab9b13003f18041f9da60d13c5add230ada70ed1ad8d27a1a"
+    },
+    "frontend/public/data/city-research/TX.json": {
+      "bytes": 3970796,
+      "sha256": "860c6af157814ad5295d81eb92bf574be736f1fdb301b5fe22144825867599c5"
+    },
+    "frontend/public/data/city-research/UT.json": {
+      "bytes": 693260,
+      "sha256": "fc066ac3b024a48f012be1c5cfc063caf788bea62a9113b536c9ef6f63541d5a"
+    },
+    "frontend/public/data/city-research/VA.json": {
+      "bytes": 1994943,
+      "sha256": "bff662fc58b9e24f8609eff65bb5d4a8813366d9d4d4479372647c6d9de5d6bd"
+    },
+    "frontend/public/data/city-research/VT.json": {
+      "bytes": 724991,
+      "sha256": "e522289fe7b70474bfbc2bbf5c42c035c479191235f193686a1952f32677a4b0"
+    },
+    "frontend/public/data/city-research/WA.json": {
+      "bytes": 1336404,
+      "sha256": "bb18001718a4b067218778c966473f80e179a68aebb96a89a29b4cf8d2b0d0f6"
+    },
+    "frontend/public/data/city-research/WI.json": {
+      "bytes": 1940985,
+      "sha256": "1972398dfe988695009d298f46292fa67539f5f69d8bfe852e443e57c9f76f0b"
+    },
+    "frontend/public/data/city-research/WV.json": {
+      "bytes": 1744279,
+      "sha256": "73f438888fa0dece352d70cf40bd6916674aafee8aab492800c84d386920e05f"
+    },
+    "frontend/public/data/city-research/WY.json": {
+      "bytes": 420382,
+      "sha256": "5b73d1a70b490935c524a57a284b46bc4f82760080f4cde797902b5f4bb44093"
+    },
+    "frontend/public/data/city-research/manifest.json": {
+      "bytes": 4569,
+      "sha256": "509d02f120705cb04a80f5e12be19fa1d121c839c6822d90ce3578595c11368c"
+    },
+    "frontend/research_inputs/city-first-v1/canonical-city-zips.csv": {
+      "bytes": 1093076,
+      "sha256": "e8c8812eaa219b7e40ed3f8d64ad9756ba03a0d49c364c83cf4b29f32c2a66db"
+    },
+    "frontend/research_inputs/city-first-v1/independent-local-zips.csv": {
+      "bytes": 45946,
+      "sha256": "51fe60023d8017c8a1ab995834743aa7d623ca4cbada91d74dda972376f4c579"
+    },
+    "frontend/scripts/build-city-first-research.py": {
+      "bytes": 8501,
+      "sha256": "441b87933259a053c7533581f90d429d64096b97e3b764035931a21e4128219c"
+    },
+    "frontend/src/components/research/CityResearchSections.jsx": {
+      "bytes": 8864,
+      "sha256": "5ff504b9181fb678bae7a561d1a23fa2eb894b67d3e315f0dcd5b2ac80af4949"
+    },
+    "frontend/src/data/adapters/cityResearchAdapter.mjs": {
+      "bytes": 599,
+      "sha256": "2b54c49015940ded3a7802637225fcc4c0de7bb38b2f625ee6326f3907d0dac7"
+    },
+    "frontend/src/data/routeLoaders.js": {
+      "bytes": 14905,
+      "sha256": "41d5a33143a8e097cf12ecce99742bee1354577e3be9c2e6454e725ba831499f"
+    },
+    "frontend/src/pages/Area/AreaPages.jsx": {
+      "bytes": 30167,
+      "sha256": "a89ebdf615f273a0b26bc4038183a2b85e8fdb30832cd6f069d1b57261e7ebee"
+    },
+    "frontend/workers/fin-site-data/index.js": {
+      "bytes": 3476,
+      "sha256": "426c63e2f69b8d0959c0ecd5172982fa060acee71e5be7b5266ed01ab2f4906d"
+    },
+    "frontend/tests/city-first-content-integration-2026-11-23.test.mjs": {
+      "bytes": 4612,
+      "sha256": "d52a4d50d888580c588081176f01562c8ef724310ef4aabc2d53b8f612726b1e"
+    },
+    "frontend/tests/data-worker.test.mjs": {
+      "bytes": 3292,
+      "sha256": "a97919811866ea49f2c9a9ecd5b6c1d0eede9142a67c0cad61de85f747bc02d4"
+    },
+    "FIN_CITY_FIRST_CONTENT_INTEGRATION_READ_FIRST_2026-11-23.md": {
+      "bytes": 4465,
+      "sha256": "19dea1c581cf54d44c27cdc02557731313d9fa62926bed3f0814726e23ed741f"
+    },
+    "FIN_CITY_FIRST_CONTENT_INTEGRATION_QA_2026-11-23.json": {
+      "bytes": 4950,
+      "sha256": "3b9310caa0743536ac5d9880ee4640a55544e6ef298d73259bfe5dfda8a40544"
+    }
+  }
+}

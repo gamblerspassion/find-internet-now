@@ -1,0 +1,13 @@
+const zipOk=z=>typeof z==='string'&&/^\d{5}$/.test(z);
+const wired=new Set(['fiber','cable']);
+const number=x=>typeof x==='number'&&Number.isFinite(x);
+const positive=x=>number(x)&&x>0;
+export const decisionPercent=(n,d)=>positive(d)&&number(n)?Math.round(1000*n/d)/10:0;
+function footprint(r){const locations=r.reported_location_count,universe=r.source_location_universe;return wired.has(r.technology)&&r.operator_key&&r.reporter&&r.source_period&&r.reporting_basis&&positive(locations)&&positive(universe)&&locations<=universe?{operator:r.operator_key,reporter:r.reporter,technology:r.technology,locations,universe,period:r.source_period}:null;}
+function speedRow(r){const locations=r.source_reported_locations,gigLocations=r.speed_tier_reporting_locations?.[1000],multiGigLocations=r.speed_tier_reporting_locations?.[2000]??0,maxDown=r.reported_max_download_mbps; if(!wired.has(r.technology)||!r.reporter||!r.period||!r.source||!positive(locations)||!number(gigLocations)||gigLocations<10||gigLocations>locations||!number(multiGigLocations)||multiGigLocations<0||multiGigLocations>gigLocations||!positive(maxDown)||maxDown<1000||maxDown>10000)return null;return {reporter:r.reporter,technology:r.technology,locations,gigLocations,multiGigLocations,maxDown,period:r.period,source:r.source,providerId:r.provider_id??null};}
+export function buildZipDecisionEvidence(m){if(!zipOk(m?.zip)||m.network_data_status!=='DIRECT')return null;
+ const rows=(m.networks||[]).map(r=>({row:footprint(r),basis:r.reporting_basis})).filter(x=>x.row).sort((x,y)=>y.row.locations-x.row.locations||x.row.operator.localeCompare(y.row.operator));let pair=null;
+ for(let i=0;i<rows.length&&!pair;i++)for(let j=i+1;j<rows.length&&!pair;j++){const {row:a,basis}=rows[i],{row:b,basis:bb}=rows[j];if(a.operator!==b.operator&&a.universe===b.universe&&a.period===b.period&&basis===bb)pair={a,b,minBoth:Math.max(0,a.locations+b.locations-a.universe),maxBoth:Math.min(a.locations,b.locations)};}
+ const speed=(m.speed_summary||[]).map(speedRow).filter(Boolean).sort((a,b)=>Number(b.gigLocations<b.locations)-Number(a.gigLocations<a.locations)||b.locations-a.locations||a.reporter.localeCompare(b.reporter)||a.technology.localeCompare(b.technology))[0]||null;
+ return pair||speed?{zip:m.zip,pair,speed}:null;}
+export function selectLocalDecisionExamples(zips,byZip,geo=[]){const unique=[...new Set((zips||[]).filter(zipOk))],shares=new Map(geo.map(r=>[r.zip,r.sharePct]));const examples=unique.map(z=>byZip.get(z)).filter(Boolean).sort((a,b)=>(shares.get(b.zip)||0)-(shares.get(a.zip)||0)||Number(!!b.pair&&!!b.speed)-Number(!!a.pair&&!!a.speed)||a.zip.localeCompare(b.zip));return {associatedZipCount:unique.length,evidenceZipCount:examples.length,examples:examples.slice(0,3)};}

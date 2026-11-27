@@ -1,0 +1,108 @@
+﻿Wave,Consumer brand / network,Technology focus,Existing site profile,Stance coverage dataset,FCC provider ID,Research action,Brand mapping notes,FCC source
+01,Spectrum,Cable/Fiber,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Charter; channel-specific retail permissions,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,Frontier,Fiber/DSL,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Keep fiber and copper separately,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,Kinetic,Fiber/DSL,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Windstream retail brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,Optimum,Cable/Fiber,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Regional fiber versus coax footprints,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,Brightspeed,Fiber/DSL,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Tech-specific coverage,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,altafiber,Fiber,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Regional Cincinnati area focus,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,T-Mobile Fiber,Fiber,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Metronet/Lumos/i3 and other network partnerships need separate identities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,Metronet,Fiber,YES,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Link to T-Mobile Fiber where appropriate; no double count,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,Verizon 5G Home,Fixed Wireless,NO,YES,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Separate from mobile outdoor 5G maps; address eligibility differs,https://broadbandmap.fcc.gov/data-download/nationwide-data
+01,EarthLink,Reseller/Fiber/Wireless,YES,NO,UNMATCHED - VERIFY ID,Priority: coverage + brand mapping + verified plans,Not necessarily a facilities-based FCC filer; partner-network footprint must not be assumed,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Xfinity,Cable/Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Comcast consumer brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,AT&T Fiber,Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,AT&T retail brand; map filing entities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,AT&T Internet Air,Fixed Wireless,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Distinct from AT&T cellular outdoor coverage,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Verizon Fios,Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Distinct from Verizon fixed wireless,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,T-Mobile Home Internet,Fixed Wireless,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,5G Home product distinct from mobile coverage,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Cox,Cable/Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Cox residential network,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Google Fiber,Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,GFiber retail brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Quantum Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,CenturyLink/Lumen legacy mapping needs dated entities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,CenturyLink,Copper/Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Legacy brand; avoid double count with Quantum,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Lumen,Fiber/Copper,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Corporate and legacy reporting identity; distinguish residential,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Fidium,Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Consolidated retail brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Consolidated Communications,Fiber/Copper,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Parent/reporting identities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Ziply Fiber,Fiber/Copper,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Northwest; current reporting entities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,TDS Telecom,Fiber/Cable/DSL,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,TDS retail and filing names,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Astound Broadband,Cable/Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,RCN/Grande/Wave legacy entities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Mediacom,Cable/Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Xtream brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Sparklight,Cable/Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Cable One filing/brand relation,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,WOW!,Cable/Fiber,YES,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,WideOpenWest brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Breezeline,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Atlantic Broadband legacy,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Midco,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Regional operator,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,UScellular,Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Home internet vs outdoor mobile,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Rise Broadband,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Network footprint by technology,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Point Broadband,Fiber/Cable,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Regional operator,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Vyve Broadband,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,Regional operator,https://broadbandmap.fcc.gov/data-download/nationwide-data
+02,Windstream,Fiber/DSL,NO,NO,UNMATCHED - VERIFY ID,Priority: FCC mapping + national profiles,FCC entity mapping for Kinetic,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Lumos,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Separate legacy network from T-Mobile Fiber consumer identity,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,i3 Broadband,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Check T-Mobile transaction and current filing identifiers,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,GoNetspeed,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Check current affiliated networks,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Greenlight Networks,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Distinct regional legacy footprint,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Glo Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Shentel consumer fiber brand,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Shentel,Fiber/Cable,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Map to Glo and reporting identities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,C Spire,Fiber/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Mississippi region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Sonic,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,California,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Ting Internet,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Tucows retail network,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,ALLO Communications,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Midwest,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Bluepeak,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Great Plains / Mountain West,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Vexus Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Regional,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Ezee Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Growing multistate,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,IQ Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Southeast,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Gateway Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Midwest,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Clearwave Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Midwest and Southeast,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Ripple Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Regional,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,HyperFiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Regional,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,FiberFirst,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Regional,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,NOVOS Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Regional,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Surf Internet,Fiber/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Great Lakes region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,ImOn Communications,Fiber/Cable,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Midwest,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Wyyerd Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Southwest / California,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Conexon Connect,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Co-op affiliated coverage,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Dobson Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,South Central,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Great Plains Communications,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Nebraska and region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Ritter Communications,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Mid-South,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,IdeaTek,Fiber/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Kansas,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Hotwire Communications,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,MDU focus; availability may be building-specific,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Pavlov Media,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,MDU and student housing,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,LiveOak Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Southeast,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Wire 3,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Florida,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Open Fiber USA,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Retail/filer mapping required,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Intrepid Fiber Networks,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Wholesale retail relationship check,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Empire Access,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Northeast,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Tachus Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Texas,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,EPB Fiber Optics,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Chattanooga municipal utility,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,NextLight,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Longmont municipal,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,LUS Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Lafayette municipal,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,KUB Fiber,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Knoxville municipal,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Greenlight Community Broadband,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Wilson NC municipal; distinct from NY Greenlight Networks,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,FOCUS Broadband,Fiber/Cable,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,North Carolina,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,RiverStreet Networks,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Southeast rural,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,United Communications,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Tennessee and region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Hawaiian Telcom,Fiber/Copper,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Hawaii,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,GCI,Cable/Fiber/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Alaska,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Alaska Communications,Fiber/Copper/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Alaska,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,MTA,Fiber/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Alaska Matanuska,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Armstrong,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,PA/OH and region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Buckeye Broadband,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Ohio/Michigan,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Service Electric,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,PA region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,PenTeleData,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,PA network and retail partnerships,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Blue Ridge Communications,Cable/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,PA,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,HTC (Horry Telephone Cooperative),Fiber/Cable,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,South Carolina,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Summit Broadband,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Florida,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Blue Stream Fiber,Fiber/Cable,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,Florida MDU and communities,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Zentro Internet,Fiber/Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,MDU focus,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Honest Networks,Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,MDU focus,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Sail Internet,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,California,https://broadbandmap.fcc.gov/data-download/nationwide-data
+03,Monkeybrains,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Regional coverage + FCC identity,San Francisco area,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Starry Internet,Fixed Wireless,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Multi-dwelling markets; building qualification,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Nextlink Internet,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Regional rural broadband,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Wisper Internet,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Midwest,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Mercury Broadband,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Midwest,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Watch Communications,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Midwest,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Resound Networks,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,South Central,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,NMSurf,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,New Mexico region,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Cal.net,Fixed Wireless/Fiber,NO,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,California,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,GeoLinks,Fixed Wireless/Fiber,YES,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,California; already on website,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Hughesnet,Satellite,YES,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Geostationary satellite,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Viasat,Satellite,YES,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Geostationary satellite,https://broadbandmap.fcc.gov/data-download/nationwide-data
+04,Starlink,Satellite,YES,NO,UNMATCHED - VERIFY ID,Technology-specific coverage,Low Earth orbit; area/capacity/plan eligibility varies,https://broadbandmap.fcc.gov/data-download/nationwide-data

@@ -1,0 +1,14 @@
+{
+  "schema": "fin.brick12-editorial-holds.v1",
+  "total_hold_routes": 431,
+  "by_family": {
+    "zip": 267,
+    "city": 90,
+    "provider_city": 74
+  },
+  "other_older_source_index_exclusions_not_in_new_queue": true,
+  "lookup_routes_preserved": true,
+  "automatic_publication_approved": false,
+  "new_provider_city_exclusions_compared_to_brick10": 74,
+  "review_csv": "BRICK12_EDITORIAL_REVIEW_ACTIONS.csv"
+}

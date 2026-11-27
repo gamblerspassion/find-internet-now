@@ -1,0 +1,37 @@
+# Find Internet Now — Internet4All Address, Pricing and Sheet Integration
+
+**Source date:** 2026-11-16. **Scope:** New Site / Find Internet Now original source archive, extended in place. This is a SOURCE RELEASE, not a confirmed live deployment.
+
+## What is implemented in code
+
+1. **Search:** Netlify `/api/location-resolve` accepts a complete street address via POST. If `FIN_INTERNET4ALL_ADDRESS_API_URL` is set to the original private V9 `/api/providers` endpoint, the resolver asks that engine for indexed-address / FCC H3 / Census-block geographic evidence, returning only provider name, technology, maximum reported speed, geographic precision, and ZIP to the browser. No stored private street-address database, geocoder query or personally identifying address is sent through a URL. If V9 is not connected or times out, the code uses public Census street geocoding, then entered ZIP, then same-state nearest ZIP in lookupAdapter. All reports are geographic evidence, not provider-authorized address qualification. The code does not fabricate household serviceability.
+2. **Plans:** `scripts/build_internet4all_offers.py` compiles actual original Internet4All R13 approved public pricing and reference catalogs + R20 ZIP/plan matching into 893 public prefix files and one public plan catalog. Their direct FCC ZIP-market intersection covers 32,931 ZIP markets. The public records are historical price *examples*: NO compensation, payout, ranking score, client data, qualified checkout or fabricated live price. `getMarketOffers()` joins those records to the real FCC market operator IDs for ZIP pages and the three-step request form. An actually authorized ZIP-specific `/data/offers/{zip}.json` supersedes the archived catalog when supplied.
+3. **Customer form:** `OnlineRequestDialog.jsx` is the Internet4All three-step provider/plan -> customer details -> review/consent flow recreated inside the current React site. It accepts provider, optional plan, reason, full name, email, phone, service address, optional DOB and install preference; it does not collect SSNs in a browser form. It sends an **order request**, not a carrier order.
+4. **Original Internet4All Sheet:** Both `/api/order-request` and `/api/internet-inquiry` POST from the Netlify backend to the **EXISTING** Internet4All Google Apps Script `doPost` deployment; there is NO new Apps Script and NO modification to `Code.gs` or the Sheet. The existing deployment endpoint was recovered from the original Internet4All Astro source ZIP `.vscode/tasks.json` and verified against its `appscript/Code.gs` `Leads` tab and original `HEADERS`. `FIN_INTERNET4ALL_WEBHOOK_URL` can override this URL if Internet4All replaces its original deployment. Both requests use existing field names, notably `form_type`, `order_ref`, `first_name`, `last_name`, `address`, `city`, `state`, `zip`, `email`, `phone`, `dob`, `install_date`, `provider`, `plan`, `need`, `requested_provider`, `subject`, `message`, and `page_url`. The source marker appears as `FIN-...` in the existing `order_ref` column and `FindInternetNow` in existing `requested_provider`, `subject` and `message` columns. Additional `source` and `site_source` JSON properties are provided for future diagnostics but are NOT required/new Sheet columns. The server only acknowledges a request after the original script positively acknowledges it; an empty HTTP 200 is explicitly marked `sheet_write_confirmed:false`. There is no customer PII in logs or new external storage.
+5. **Cloudflare R2 data:** `frontend/workers/fin-site-data/index.js` permits the 893 new JSON offers shards and reference catalog to be served as public read-only files. National data audit passes.
+
+## Tests performed on extracted source (not historical log claims)
+
+- **27 out of 27** individual Node regression test files pass (total **108** checks). Includes provider-city source joins, national route inventory, address/geocoder stub, original Sheet forwarding stub, R2 Worker public data path validation, pricing feed provenance, full form fields, and source-specific privacy checks.
+- `node scripts/verify-national-data.mjs` exits zero with 41,730 ZIP markets, 32,931 direct ZIP markets, 918 original market shards and zero reported data errors.
+- TypeScript transform syntax checks on changed JS/JSX/TS files show no diagnostics.
+- `react-scripts` / `craco` are **not installed** in this offline runtime, so a complete CRA production bundle has NOT been generated or browser-tested in this build.
+
+## IMPORTANT: Remaining external connection checks before claiming live completion
+
+- **Indexed-household search:** Original V5/V8 state SQLite/public address archives were referenced in Drive but their physical source files were not reachable in the accessible listings. The V9 address-index server URL and token, if any, are also not available. Thus the source has a production-ready V9 adapter, but exact address-index/FCC H3 retrieval **cannot be independently demonstrated live** until the original V9 endpoint is accessible; until then the deployed site falls back to Census and ZIP evidence.
+- **Same original Sheet:** We recovered the existing Apps Script deployment URL from original Internet4All SOURCE, but did **not** POST a live personal submission or verify a real row on the user's Sheet; test requests used a mocked endpoint and asserting `status:'ok'`. Verify one explicitly authorized test submission after deploying Netlify. If Internet4All has redeployed its script after the archived website source, update `FIN_INTERNET4ALL_WEBHOOK_URL` to that **same existing** deployment (no new Apps Script).
+- **Host/CDN deployment:** Deploy this source to existing Netlify and its new offers JSON to the existing R2 public data release, using the existing Worker; run a real 10-address test set including addresses absent from the V5 public index and cross-border ZIPs. No deployment or Cloudflare R2 upload was performed here.
+- **Prices:** The recovered 2026 catalog is archived market research; confirm currently advertised rates before describing them as available checkout prices. Direct FCC ZIP footprint is not household orderability.
+
+## Changes and setup
+
+- `frontend/src/components/checkout/OnlineRequestDialog.jsx`: three-step order request and offer selection.
+- `frontend/src/data/adapters/offerAdapter.ts`: public historical ZIP-specific plan feed.
+- `frontend/src/data/adapters/lookupAdapter.ts`, `netlify/functions/location-resolve.mjs`, `frontend/src/components/search/LocationSearch.jsx`, `frontend/src/pages/Zip/ZipHero.jsx`: original address API bridge + Census + ZIP fallback and honest evidence display.
+- `netlify/functions/internet4all-sheet.mjs`, `netlify/functions/order-request.mjs`, `netlify/functions/internet-inquiry.mjs`: existing Internet4All Sheet forwarding, no new script, FIN source marker.
+- `frontend/workers/fin-site-data/index.js`, `frontend/public/data/offers/`: public R2 delivery.
+- `frontend/tests/`: integration/regression/source safety checks.
+- `frontend/.env.example`: optional server-only webhook override, indexed-address V9 URL, private token.
+
+**Run source checks:** `cd frontend && node scripts/verify-national-data.mjs` and `node --experimental-strip-types --test tests/order-request.test.mjs tests/address-geocoder.test.mjs tests/internet4all-pricing-bridge.test.mjs tests/data-worker.test.mjs`. The full provider-city test can take ~30 seconds.

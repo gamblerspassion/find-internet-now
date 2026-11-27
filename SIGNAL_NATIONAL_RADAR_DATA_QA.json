@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "full_zip_inventory": 41730,
+  "official_zcta": 32931,
+  "r4_shards": 4485,
+  "r3_shards": 773,
+  "unique_h3": 3196187,
+  "technologies": {
+    "fiber": 2093478,
+    "cable": 1068959,
+    "wireless": 2077180
+  },
+  "sample_locations": [
+    "90210",
+    "90024",
+    "10001",
+    "45240",
+    "99501",
+    "96815",
+    "32013"
+  ]
+}

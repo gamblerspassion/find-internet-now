@@ -1,0 +1,50 @@
+{
+  "scope": "local Node CPU microbenchmark and unbundled source sizes, not compiled browser timings",
+  "zipRows": 41730,
+  "queries": 192,
+  "oneTimeIndexMs": 22.7,
+  "oldCityMs": 1131.31,
+  "newCityMs": 38.16,
+  "sourceSizes": [
+    {
+      "file": "src/index.css",
+      "bytes": 26455,
+      "gzipBytes": 7045
+    },
+    {
+      "file": "src/styles/provider-showcase.css",
+      "bytes": 49277,
+      "gzipBytes": 10027
+    },
+    {
+      "file": "src/styles/tokens.css",
+      "bytes": 2100,
+      "gzipBytes": 900
+    },
+    {
+      "file": "src/components/map/static/visualRenderer.mjs",
+      "bytes": 11652,
+      "gzipBytes": 4794
+    },
+    {
+      "file": "src/components/map/static/visualResourceCache.mjs",
+      "bytes": 1255,
+      "gzipBytes": 636
+    },
+    {
+      "file": "src/components/map/static/StaticShoppingMap.jsx",
+      "bytes": 5436,
+      "gzipBytes": 2265
+    },
+    {
+      "file": "src/components/map/static/outlineFrame.mjs",
+      "bytes": 3860,
+      "gzipBytes": 1834
+    },
+    {
+      "file": "src/components/map/static/outlineCatalog.mjs",
+      "bytes": 2745,
+      "gzipBytes": 1298
+    }
+  ]
+}

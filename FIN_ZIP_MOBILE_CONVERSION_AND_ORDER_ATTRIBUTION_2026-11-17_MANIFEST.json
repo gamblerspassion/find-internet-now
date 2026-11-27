@@ -1,0 +1,91 @@
+{
+  "release": "FIN_ZIP_MOBILE_CONVERSION_AND_ORDER_ATTRIBUTION_2026-11-17",
+  "base": "FIN_COVERAGE_UNIQUENESS_SPECTRUM_FINAL_2026-11-17 + FIN_Map_Conversion_and_Partner_Ranking_PATCH_2026-11-17",
+  "modified_files": [
+    {
+      "path": "frontend/src/components/providers/ProviderAction.jsx",
+      "bytes": 1569,
+      "sha256": "458a4688602ad43dd3592f0f601a11490d3d5fdc42fe119508418e47c90baee0"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderCard.jsx",
+      "bytes": 5435,
+      "sha256": "0b4a418b571d3d60ba0e43fe8b739b322594e76cd3e827e57433574b2d417233"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderList.jsx",
+      "bytes": 3362,
+      "sha256": "329c501fb4184e62d7dc71127f0692dfc94242cb73308126577fdb33d7585b9f"
+    },
+    {
+      "path": "frontend/src/components/providers/CommercialCandidatesPanel.jsx",
+      "bytes": 3813,
+      "sha256": "5978b9f675ed14f00de9428b0a6c23e488a20270a19d0c9f367a082b8c886722"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipHero.jsx",
+      "bytes": 6501,
+      "sha256": "303f013639206b1866b97c2ac7f17911f7b6de750f0791191a8625012c71bacc"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipPage.jsx",
+      "bytes": 7466,
+      "sha256": "96d0d08376aaebf6ac7996655201784cda218009e11c8b9eb5bf177fd63c5b99"
+    },
+    {
+      "path": "frontend/src/components/map/MarketMap.jsx",
+      "bytes": 6011,
+      "sha256": "31c762a6fb52b2aea11021c5758cac60eb268e52acafbf5d99fa04809f3250ce"
+    },
+    {
+      "path": "frontend/src/components/map/MapOverlays.jsx",
+      "bytes": 8705,
+      "sha256": "6333a351973f3f683284dba4139c93ef26b40a45a4b9a96f8dc7712a2c4dc3ad"
+    },
+    {
+      "path": "frontend/src/components/checkout/OnlineRequestDialog.jsx",
+      "bytes": 15466,
+      "sha256": "f31174f4a51f7795a423689310ca712c25a68685d4850a47994542734a64f538"
+    },
+    {
+      "path": "frontend/src/analytics/shopEvents.mjs",
+      "bytes": 3115,
+      "sha256": "cdfb53f05d1c2d09fe1f7b6deb2fd8e240c8d8f67a9f699947e4a3f961e1233d"
+    },
+    {
+      "path": "frontend/src/content/requestIntent.mjs",
+      "bytes": 229,
+      "sha256": "b6c6332fb99c8bcc4df1667a1c22516bdcdbbfd74fb77d3ba0db0233f9bb9ff2"
+    },
+    {
+      "path": "frontend/src/content/zipShoppingChoices.mjs",
+      "bytes": 737,
+      "sha256": "0a560d205afd2d005ca4fe7e2c5646e41a97af8d8526450cd2a34804d7294faa"
+    },
+    {
+      "path": "netlify/functions/internet4all-sheet.mjs",
+      "bytes": 5840,
+      "sha256": "bcece13d5c7a5fdec38ac0822422ecbaef218deacc3fbb1120fe42a89a42f0cc"
+    },
+    {
+      "path": "frontend/tests/visual-layout-source.test.mjs",
+      "bytes": 3831,
+      "sha256": "2f5a96544b52d917fff17245ca2e25896e036317dc6c47a77cc0fd42e237aa3c"
+    },
+    {
+      "path": "frontend/tests/zip-conversion-clarity.test.mjs",
+      "bytes": 5783,
+      "sha256": "ce668774a6b82d32bea05e345adc291b30986ed9672ce537e22ea0ce9ab98b38"
+    }
+  ],
+  "tests": {
+    "passed": 150,
+    "failed": 0,
+    "command": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "audit": {
+    "errors": 0,
+    "direct_zips": 32931,
+    "context_zips": 8799
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "total_missing_original_city_findings": 337,
+  "by_action": {
+    "CENSUS_POSTAL_NAME_SPLIT_REVIEW": 5,
+    "DIRECT_FCC_NETWORK_DATA_NO_EDITORIAL_FINDING": 18,
+    "ZIP_CANDIDATE_ONLY_NO_DIRECT_LOCAL_RESEARCH": 314
+  },
+  "alias_research_candidates": [
+    {
+      "canonical_url": "/internet/ga/macon",
+      "city": "Macon",
+      "state": "GA",
+      "action": "CENSUS_POSTAL_NAME_SPLIT_REVIEW",
+      "residential_zips": "31207|31213",
+      "direct_network_zips": "0",
+      "source_backed_speed_examples": "0",
+      "commercial_program_ids": "",
+      "shopping_candidate_program_ids": "starlink",
+      "potential_alternate_census_slug": "macon-bibb-county",
+      "alternate_census_research_zips": "10",
+      "note": "Validate municipal/place identity and transfer/reconcile geography, do not copy unrelated area measurements."
+    },
+    {
+      "canonical_url": "/internet/hi/honolulu",
+      "city": "Honolulu",
+      "state": "HI",
+      "action": "CENSUS_POSTAL_NAME_SPLIT_REVIEW",
+      "residential_zips": "96848|96850",
+      "direct_network_zips": "0",
+      "source_backed_speed_examples": "0",
+      "commercial_program_ids": "",
+      "shopping_candidate_program_ids": "starlink",
+      "potential_alternate_census_slug": "urban-honolulu",
+      "alternate_census_research_zips": "9",
+      "note": "Validate municipal/place identity and transfer/reconcile geography, do not copy unrelated area measurements."
+    },
+    {
+      "canonical_url": "/internet/id/boise",
+      "city": "Boise",
+      "state": "ID",
+      "action": "CENSUS_POSTAL_NAME_SPLIT_REVIEW",
+      "residential_zips": "83720|83725",
+      "direct_network_zips": "0",
+      "source_backed_speed_examples": "0",
+      "commercial_program_ids": "",
+      "shopping_candidate_program_ids": "starlink",
+      "potential_alternate_census_slug": "boise-city",
+      "alternate_census_research_zips": "8",
+      "note": "Validate municipal/place identity and transfer/reconcile geography, do not copy unrelated area measurements."
+    },
+    {
+      "canonical_url": "/internet/in/indianapolis",
+      "city": "Indianapolis",
+      "state": "IN",
+      "action": "CENSUS_POSTAL_NAME_SPLIT_REVIEW",
+      "residential_zips": "46206",
+      "direct_network_zips": "0",
+      "source_backed_speed_examples": "0",
+      "commercial_program_ids": "",
+      "shopping_candidate_program_ids": "starlink",
+      "potential_alternate_census_slug": "indianapolis-city-balance",
+      "alternate_census_research_zips": "35",
+      "note": "Validate municipal/place identity and transfer/reconcile geography, do not copy unrelated area measurements."
+    },
+    {
+      "canonical_url": "/internet/tn/nashville",
+      "city": "Nashville",
+      "state": "TN",
+      "action": "CENSUS_POSTAL_NAME_SPLIT_REVIEW",
+      "residential_zips": "37201|37238",
+      "direct_network_zips": "0",
+      "source_backed_speed_examples": "0",
+      "commercial_program_ids": "",
+      "shopping_candidate_program_ids": "att-fiber|starlink",
+      "potential_alternate_census_slug": "nashville-davidson-metropolitan-government-balance",
+      "alternate_census_research_zips": "26",
+      "note": "Validate municipal/place identity and transfer/reconcile geography, do not copy unrelated area measurements."
+    }
+  ],
+  "network_source_note": "Original city research findings remain missing in 337; ZIP-candidate options restore shopping but do not grant editorial approval.",
+  "source": "Current FIN public/data/city-research and commercial/partner-city-by-state"
+}

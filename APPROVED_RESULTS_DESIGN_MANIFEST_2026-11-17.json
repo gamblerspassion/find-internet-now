@@ -1,0 +1,131 @@
+{
+  "release": "FIN_FULL_NATIONAL_APPROVED_RESULTS_DESIGN_2026-11-17",
+  "base": "FIN_FULL_NATIONAL_SIGNAL_RESULTS_RESTORED_2026-11-17",
+  "output": "complete national site source, NOT compiled production website",
+  "source_changes": [
+    {
+      "path": "frontend/src/pages/Zip/ZipHero.jsx",
+      "bytes": 5739,
+      "sha256": "b0ac64231e26369a5f0132c66e818aef49298369c53cc8d486bec945cbdb0d5f"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipPage.jsx",
+      "bytes": 9761,
+      "sha256": "5ac91bdc6c69b76cc838ef1fe16e0855fb41d6439f881e2e1f5b40789db3fa18"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderCard.jsx",
+      "bytes": 4391,
+      "sha256": "c05a32ff555e200cce03e561c8b05fd067676dab4140e2b1a85d4db166f6441d"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderList.jsx",
+      "bytes": 6431,
+      "sha256": "f375450ed9fa19d275d830f94cf2360f15b33c9a30a20b18eb66b4c154513827"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderAction.jsx",
+      "bytes": 1466,
+      "sha256": "dab3f6a84aea3671a13ce14bbb4980072ec3c59be0780b7b647ebbee37399963"
+    },
+    {
+      "path": "frontend/src/components/providers/CommercialCandidatesPanel.jsx",
+      "bytes": 4055,
+      "sha256": "8e8ccc2c5a994863be0cf7a858b59048d1447b75c86c11b81f21c96774de8f25"
+    },
+    {
+      "path": "frontend/src/components/providers/MobileCompareTray.jsx",
+      "bytes": 2401,
+      "sha256": "e332f41726bec26ba4bee5fe26ebc3c8995b132471d87415862a6af73d9497ad"
+    },
+    {
+      "path": "frontend/src/components/map/MarketMap.jsx",
+      "bytes": 6039,
+      "sha256": "ba805ec970042502ee590b351cdfb49ac1dfbd5409eff8c761eef25d3fe00bc5"
+    },
+    {
+      "path": "frontend/src/components/map/MapOverlays.jsx",
+      "bytes": 9004,
+      "sha256": "3395675901d280194c6e8bd10cc2c79652c7ee7939e9446a9aa3bcf4c8ae393f"
+    },
+    {
+      "path": "frontend/src/components/checkout/OnlineRequestDialog.jsx",
+      "bytes": 15856,
+      "sha256": "82bb67015c89982b6ef7e7d758374e22510549b093a8627ffc04e9de9dddecb3"
+    },
+    {
+      "path": "frontend/src/data/providers/logoDev.mjs",
+      "bytes": 6071,
+      "sha256": "13e57727d6959373f499388a97600b41683b950889dc4cd9579a3f01e7dfe0fd"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "bytes": 18573,
+      "sha256": "39cadf53d8af610c63e2aac805173d008567a2c62e58d1b8d666d6dab4fafb0d"
+    }
+  ],
+  "updated_tests": [
+    {
+      "path": "frontend/tests/approved-results-design-content-preservation.test.mjs",
+      "sha256": "a0eb1e8b672008b811754da3684641da59ed6ad679bb0b64450b95cfdcc737cc"
+    },
+    {
+      "path": "frontend/tests/mobile-shopping-layout.test.mjs",
+      "sha256": "af7bff40d1603546ce4436854c3cafdb133f8807051e9e6d435b25455fcd42be"
+    },
+    {
+      "path": "frontend/tests/results-visual-conversion-contract.test.mjs",
+      "sha256": "ed2b53d306a26c3dbe3c08d3e351ff9dd195a64c0c482d47c011bcb64ded8af4"
+    },
+    {
+      "path": "frontend/tests/map-conversion-and-partner-rank.test.mjs",
+      "sha256": "7b1e8aeb3b53b1a2f33dc258e9cbe9e1f89afe2c842421b266c8da99c65eeeec"
+    },
+    {
+      "path": "frontend/tests/visual-layout-source.test.mjs",
+      "sha256": "88878d8c77a9a593f50c723f8f547ca3908f04a2313201f931bb023df36b7598"
+    },
+    {
+      "path": "frontend/tests/zip-conversion-clarity.test.mjs",
+      "sha256": "d3f8d0ac3ff1c565e0fd776982f6b1d14d827cb5829f3e68ef78f7f78106d94b"
+    },
+    {
+      "path": "frontend/tests/signal-zip-first-results.test.mjs",
+      "sha256": "38eb30f80aa422eff7f31fd36a4862fa5af3d0e472a2c4ced746f5e1e9320937"
+    },
+    {
+      "path": "frontend/tests/deep-journey-fixes.test.mjs",
+      "sha256": "a1be7e9c6092f17d9582dc34f78c96d5fd6f6d908caac5c6bc853c7ff0a2b16b"
+    },
+    {
+      "path": "frontend/tests/local-shortlist-and-sales-measurement.test.mjs",
+      "sha256": "d0b7a3d7f8957a0e80f88d80e9b231571663e46edf5261784651939e3c85c114"
+    },
+    {
+      "path": "frontend/tests/provider-journey-continuity.test.mjs",
+      "sha256": "b50b80c26dde96baefefa4251c1a44c48969c384bd2705d701e238f729baff88"
+    }
+  ],
+  "source_data_retained": {
+    "market_shards": 918,
+    "shopping_guidance_shards": 918,
+    "editorial_shards": 918,
+    "searchable_zips": 41730
+  },
+  "tests": {
+    "completed_bounded_groups": 5,
+    "passed": 212,
+    "failed": 0,
+    "browser_render_verified": false,
+    "react_production_build_verified": false
+  },
+  "seo_preservation": {
+    "frontend/src/pages/Zip/ZipSections.jsx": "89dbbdafde8d8ff88a6199c0047038fb11f1f2b625d3f895be14fe37a8337f2b",
+    "frontend/src/seo/indexEligibility.js": "95b4b4a8bb76b2bc7c03db88efcf767a2d1adb6e70871e5b971155cd7ca66b6d",
+    "frontend/src/seo/sitemap.ts": "716b5f7937eaf7511dd1ef50eed8ec1ba46910c737ce3a5874e96b50a5deda39"
+  },
+  "reference_images": [
+    "design-reference/APPROVED_RESULTS_DESKTOP_REFERENCE.png",
+    "design-reference/APPROVED_RESULTS_MOBILE_REFERENCE.png"
+  ]
+}

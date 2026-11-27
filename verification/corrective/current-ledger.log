@@ -1,0 +1,35 @@
+(node:5218) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/finfix/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/finfix/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "schema": "fin.current-release-ledger.v1",
+  "scope": "Staging source eligibility only; no rendered or editorial approval",
+  "snapshot": {
+    "sha256": "89b14c7adcf9b641c0cc1ce1a96f041910bc0fbc53f923acaa0e3e8f7f2904bb",
+    "files": 28531,
+    "bytes": 2521342528
+  },
+  "candidateHash": "0746045a7e51fd162dc21dc432d25dcff8b896935991d54cd5896f039affcf08",
+  "sourceEligibleHash": "4f47c9a28790d9d629e2afbca88e1343297d72d55c073a4cc93cbf2bef5a2701",
+  "candidateTotal": 55781,
+  "sourceQualified": 54144,
+  "held": 1637,
+  "publicApproved": 0,
+  "activeRedirects": 0,
+  "sourceReviewCounts": {
+    "city": 28664,
+    "comparison": 18,
+    "neighborhood": 15175,
+    "provider": 14,
+    "provider_city": 6294,
+    "provider_state": 256,
+    "static": 78,
+    "zip": 3645
+  },
+  "legacyBaseline": {
+    "path": "public/data/seo/release-manifest.json",
+    "count": 42184,
+    "role": "historical eligibility input, not current release decision"
+  }
+}

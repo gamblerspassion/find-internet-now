@@ -1,0 +1,131 @@
+{
+  "schema": "fin.national-coverage-publishing-priority.v1",
+  "source": "Current 2026-11-17 source-content audit",
+  "ranking": "Within each geographic page family: descending strongest marketed terrestrial-provider coverage percentage, then 75%-covered provider count, 25%-covered provider count, distinct local facts and number of direct ZIPs. Provider display order is never altered.",
+  "families": {
+    "zip": {
+      "count": 32488,
+      "name": "ZIP_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/zip/47907",
+          "coverage_pct": "100.0",
+          "strongest_brand": "metronet"
+        },
+        {
+          "path": "/zip/16228",
+          "coverage_pct": "100.0",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/zip/45301",
+          "coverage_pct": "100.0",
+          "strongest_brand": "spectrum"
+        },
+        {
+          "path": "/zip/40536",
+          "coverage_pct": "100.0",
+          "strongest_brand": "att"
+        },
+        {
+          "path": "/zip/32307",
+          "coverage_pct": "100.0",
+          "strongest_brand": "verizon"
+        }
+      ]
+    },
+    "city": {
+      "count": 2481,
+      "name": "CITY_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/internet/pa/glenolden",
+          "coverage_pct": "99.97",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/il/roselle",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/pa/mount-lebanon",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/ma/lynn",
+          "coverage_pct": "99.94",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/nj/paterson",
+          "coverage_pct": "99.92",
+          "strongest_brand": "optimum"
+        }
+      ]
+    },
+    "provider_city": {
+      "count": 6849,
+      "name": "PROVIDER_CITY_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/internet/pa/glenolden/xfinity",
+          "coverage_pct": "99.97",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/il/roselle/xfinity",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/pa/mount-lebanon/xfinity",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/ma/lynn/xfinity",
+          "coverage_pct": "99.94",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/nj/paterson/optimum",
+          "coverage_pct": "99.92",
+          "strongest_brand": "optimum"
+        }
+      ]
+    },
+    "provider_state": {
+      "count": 238,
+      "name": "PROVIDER_STATE_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/providers/xfinity/il",
+          "coverage_pct": "97.93",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/ut",
+          "coverage_pct": "97.64",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/co",
+          "coverage_pct": "94.84",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/md",
+          "coverage_pct": "94.36",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/mn",
+          "coverage_pct": "93.88",
+          "strongest_brand": "xfinity"
+        }
+      ]
+    }
+  }
+}

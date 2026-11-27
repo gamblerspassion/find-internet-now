@@ -1,0 +1,985 @@
+{
+  "schema": "fin.editorial-national-audit.v1",
+  "source": "actual Brick9 market + blueprint shards",
+  "zip_examined": 41730,
+  "decisions": {
+    "LOOKUP_ONLY": 8799,
+    "QUALITY_CANDIDATE": 32520,
+    "EDITORIAL_REVIEW": 411
+  },
+  "selected_modules": {
+    "GEO13": 25682,
+    "NET05": 8530,
+    "SPD29": 7812,
+    "NET04": 3517,
+    "SPD27": 5291,
+    "GEO14": 4315,
+    "NET03": 9677,
+    "GEO15": 1650,
+    "SPD25": 15812,
+    "NET09": 17416,
+    "SPD26": 3564,
+    "SPD21": 1436,
+    "NET08": 5721,
+    "NET06": 372,
+    "NET02": 2725,
+    "SPD23": 605,
+    "GEO19": 718,
+    "GEO11": 257,
+    "SPD24": 8
+  },
+  "selected_question_families": {
+    "geography": 30972,
+    "network": 30542,
+    "alternatives": 25228,
+    "speed": 26716,
+    "archived_spatial": 1650
+  },
+  "distinct_evidence_fingerprints": 32540,
+  "evidence_fingerprint_collision_groups": 20,
+  "source_substantive_duplicate_candidate_count": 215,
+  "source_substantive_duplicate_candidate_groups": 20,
+  "semantic_duplicate_routes_held_for_review": 215,
+  "repeated_topic_groups_gt_10": 531,
+  "quality_candidates_in_repeated_topic_groups_gt_10": 18196,
+  "top_repeated_topic_groups": [
+    {
+      "pattern_fingerprint": "cec4f9b2e3667707d6cd",
+      "count": 391,
+      "example_zips": [
+        "01012",
+        "04408",
+        "04680",
+        "12927",
+        "12943"
+      ]
+    },
+    {
+      "pattern_fingerprint": "acd0ac0e558796b39b9e",
+      "count": 330,
+      "example_zips": [
+        "00601",
+        "00670",
+        "00786",
+        "00901",
+        "00950"
+      ]
+    },
+    {
+      "pattern_fingerprint": "e8a0286baa9c9aa30dfc",
+      "count": 320,
+      "example_zips": [
+        "04918",
+        "05463",
+        "05901",
+        "05907",
+        "07881"
+      ]
+    },
+    {
+      "pattern_fingerprint": "115fc8b68f3ddb005e63",
+      "count": 252,
+      "example_zips": [
+        "01029",
+        "04685",
+        "12923",
+        "13786",
+        "15928"
+      ]
+    },
+    {
+      "pattern_fingerprint": "8153320260cdfc97c3da",
+      "count": 251,
+      "example_zips": [
+        "00707",
+        "00719",
+        "00782",
+        "05826",
+        "05840"
+      ]
+    },
+    {
+      "pattern_fingerprint": "1c8d8bf169fe86918cf3",
+      "count": 209,
+      "example_zips": [
+        "29401",
+        "30127",
+        "30137",
+        "30168",
+        "30303"
+      ]
+    },
+    {
+      "pattern_fingerprint": "d56eae9470a07d95d1e8",
+      "count": 202,
+      "example_zips": [
+        "04442",
+        "05902",
+        "13450",
+        "13690",
+        "15646"
+      ]
+    },
+    {
+      "pattern_fingerprint": "3b72252c5aa2e847a8a6",
+      "count": 195,
+      "example_zips": [
+        "27313",
+        "28092",
+        "28202",
+        "28270",
+        "28778"
+      ]
+    },
+    {
+      "pattern_fingerprint": "2bd0405c3e19128754cc",
+      "count": 183,
+      "example_zips": [
+        "27103",
+        "27405",
+        "27410",
+        "27529",
+        "27591"
+      ]
+    },
+    {
+      "pattern_fingerprint": "be5086b1b991c937b038",
+      "count": 164,
+      "example_zips": [
+        "07086",
+        "07401",
+        "07407",
+        "07410",
+        "07423"
+      ]
+    },
+    {
+      "pattern_fingerprint": "472785df0a7596528c2a",
+      "count": 162,
+      "example_zips": [
+        "00765",
+        "00783",
+        "13684",
+        "22847",
+        "22922"
+      ]
+    },
+    {
+      "pattern_fingerprint": "62e04da2648b6f154ea7",
+      "count": 154,
+      "example_zips": [
+        "01258",
+        "04686",
+        "12922",
+        "13290",
+        "13488"
+      ]
+    },
+    {
+      "pattern_fingerprint": "1b1ae8c3d4d049eed6f5",
+      "count": 147,
+      "example_zips": [
+        "01077",
+        "01089",
+        "01106",
+        "01832",
+        "01834"
+      ]
+    },
+    {
+      "pattern_fingerprint": "64a14749ca6f3c74c229",
+      "count": 139,
+      "example_zips": [
+        "00646",
+        "01346",
+        "08323",
+        "12841",
+        "12973"
+      ]
+    },
+    {
+      "pattern_fingerprint": "9aa959e1f5e4fb39972b",
+      "count": 139,
+      "example_zips": [
+        "28052",
+        "28146",
+        "28147",
+        "28333",
+        "28352"
+      ]
+    },
+    {
+      "pattern_fingerprint": "1fa7c3c17ea202f1aaaf",
+      "count": 135,
+      "example_zips": [
+        "18434",
+        "18512",
+        "29410",
+        "29438",
+        "29841"
+      ]
+    },
+    {
+      "pattern_fingerprint": "e9b43a68aa3a41453d95",
+      "count": 133,
+      "example_zips": [
+        "00925",
+        "00934",
+        "03216",
+        "03287",
+        "04849"
+      ]
+    },
+    {
+      "pattern_fingerprint": "44bea6ac44aa8355458b",
+      "count": 133,
+      "example_zips": [
+        "03221",
+        "03227",
+        "03255",
+        "03601",
+        "03607"
+      ]
+    },
+    {
+      "pattern_fingerprint": "671b2edd62d67343cd42",
+      "count": 133,
+      "example_zips": [
+        "16863",
+        "22504",
+        "22711",
+        "22719",
+        "23889"
+      ]
+    },
+    {
+      "pattern_fingerprint": "41d165c899fca37e0479",
+      "count": 132,
+      "example_zips": [
+        "28150",
+        "28152",
+        "28358",
+        "28379",
+        "28607"
+      ]
+    },
+    {
+      "pattern_fingerprint": "b2313abbb7afafb7b6f2",
+      "count": 129,
+      "example_zips": [
+        "18403",
+        "29403",
+        "30025",
+        "30121",
+        "30171"
+      ]
+    },
+    {
+      "pattern_fingerprint": "bd350ef1677ff69a5652",
+      "count": 126,
+      "example_zips": [
+        "00631",
+        "01072",
+        "04292",
+        "04441",
+        "24244"
+      ]
+    },
+    {
+      "pattern_fingerprint": "31eaea07f0a2c1ccc731",
+      "count": 119,
+      "example_zips": [
+        "00664",
+        "01367",
+        "02841",
+        "04478",
+        "12928"
+      ]
+    },
+    {
+      "pattern_fingerprint": "82cfd886961b9ddfdedf",
+      "count": 117,
+      "example_zips": [
+        "30062",
+        "30067",
+        "30068",
+        "30106",
+        "30120"
+      ]
+    },
+    {
+      "pattern_fingerprint": "9a7db9c2323fc4133036",
+      "count": 116,
+      "example_zips": [
+        "00638",
+        "12131",
+        "12194",
+        "12955",
+        "13731"
+      ]
+    },
+    {
+      "pattern_fingerprint": "125c7bbc3af106456d91",
+      "count": 114,
+      "example_zips": [
+        "06807",
+        "06830",
+        "07005",
+        "07011",
+        "07012"
+      ]
+    },
+    {
+      "pattern_fingerprint": "01cacf78be8f65106747",
+      "count": 111,
+      "example_zips": [
+        "01867",
+        "02186",
+        "03878",
+        "05055",
+        "05403"
+      ]
+    },
+    {
+      "pattern_fingerprint": "6196eb10f8a592d84a99",
+      "count": 108,
+      "example_zips": [
+        "06061",
+        "06063",
+        "06226",
+        "06234",
+        "06249"
+      ]
+    },
+    {
+      "pattern_fingerprint": "2cde63a7115cbf0a6235",
+      "count": 107,
+      "example_zips": [
+        "02807",
+        "02872",
+        "04635",
+        "04851",
+        "21627"
+      ]
+    },
+    {
+      "pattern_fingerprint": "50af8b7bbfae4f99bd93",
+      "count": 107,
+      "example_zips": [
+        "10940",
+        "14450",
+        "14534",
+        "14549",
+        "14580"
+      ]
+    },
+    {
+      "pattern_fingerprint": "8def2d737c664ac696ea",
+      "count": 106,
+      "example_zips": [
+        "04410",
+        "04574",
+        "04648",
+        "05858",
+        "38374"
+      ]
+    },
+    {
+      "pattern_fingerprint": "b0c3c44a7b9bcb4e1afe",
+      "count": 106,
+      "example_zips": [
+        "30038",
+        "30040",
+        "30189",
+        "30213",
+        "30318"
+      ]
+    },
+    {
+      "pattern_fingerprint": "6ef0be060cfb9816594d",
+      "count": 99,
+      "example_zips": [
+        "03457",
+        "04617",
+        "15720",
+        "20693",
+        "24536"
+      ]
+    },
+    {
+      "pattern_fingerprint": "9fcbb47c727897d23316",
+      "count": 95,
+      "example_zips": [
+        "00611",
+        "22503",
+        "43902",
+        "50124",
+        "50217"
+      ]
+    },
+    {
+      "pattern_fingerprint": "ebcd30c07d273ab0e22b",
+      "count": 94,
+      "example_zips": [
+        "01071",
+        "01098",
+        "01301",
+        "01349",
+        "01360"
+      ]
+    },
+    {
+      "pattern_fingerprint": "727a951ced8a6929a54d",
+      "count": 92,
+      "example_zips": [
+        "27502",
+        "27523",
+        "27539",
+        "28273",
+        "28278"
+      ]
+    },
+    {
+      "pattern_fingerprint": "1f66506ffdc3caf3854d",
+      "count": 90,
+      "example_zips": [
+        "00907",
+        "03282",
+        "12015",
+        "12468",
+        "16830"
+      ]
+    },
+    {
+      "pattern_fingerprint": "88893e0fd118bdafd14e",
+      "count": 87,
+      "example_zips": [
+        "21555",
+        "24823",
+        "24943",
+        "24962",
+        "24985"
+      ]
+    },
+    {
+      "pattern_fingerprint": "6e6549ca4faa1893e8d7",
+      "count": 86,
+      "example_zips": [
+        "00738",
+        "00921",
+        "00923",
+        "00924",
+        "00927"
+      ]
+    },
+    {
+      "pattern_fingerprint": "ff3e7e30dd44433cb4fc",
+      "count": 86,
+      "example_zips": [
+        "03259",
+        "03464",
+        "04417",
+        "04766",
+        "04932"
+      ]
+    }
+  ],
+  "research60_decisions": {
+    "LOCAL_EVIDENCE_POOL": 19,
+    "CONDITIONAL_VERIFIED_COMPONENTS_ONLY": 7,
+    "MAP_OR_LOCAL_SECTION_EVIDENCE": 10,
+    "ON_DEMAND_ONLY": 2,
+    "HOLD_CROSS_PERIOD_CLAIMS": 8,
+    "HOLD_EXTERNAL": 2,
+    "INTERNAL_UNTIL_CURRENT_OFFER_PROVEN": 3,
+    "RESEARCH_HUB_OR_EDITORIAL_INPUT": 7,
+    "SEO_INTERNAL_ONLY": 2
+  },
+  "five_research_hub_articles": 5,
+  "original_r36_r35_source_bridge": "research-contract/source-bridge/r36_r35_accepted_zip_context.json.gz",
+  "source_validation_decisions": {
+    "excluded_not_comparable_direct_market_release": 8799,
+    "SPD29": 12363,
+    "R35_BORDER_MATCH": 32717,
+    "GEO15": 6286,
+    "SPD25": 16008,
+    "SPD26": 20898,
+    "NET09": 13683,
+    "NET08": 25384,
+    "SPD21": 6763,
+    "GEO19": 7269,
+    "NET06": 3710,
+    "NET03": 5586
+  },
+  "new_source_bounded_module_candidates": {
+    "SPD29": 12363,
+    "GEO15": 6286,
+    "SPD25": 16008,
+    "SPD26": 20898,
+    "NET09": 13683,
+    "NET08": 25384,
+    "SPD21": 6763,
+    "GEO19": 7269,
+    "NET06": 3710,
+    "NET03": 5586
+  },
+  "content_policy": {
+    "display": "1 lead + up to 3 evidence-backed complementary questions; no duplicate category/theme",
+    "compare": "explicit local operator IDs only, no automatic shopper prices from network data",
+    "quality": "review is not a deletion/noindex instruction; manual publication gate remains",
+    "history": "cross-period inference is held until independent releases are validated",
+    "context": "postal context never represented as address qualification"
+  },
+  "examples": [
+    {
+      "zip": "10001",
+      "city": "New York",
+      "state": "NY",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "fi_0f173c6c52d3df",
+      "lead_topic": "network",
+      "selected": [
+        {
+          "finding_id": "fi_0f173c6c52d3df",
+          "category": "SAME_NETWORK_LOCAL_TECHNOLOGY_GAP",
+          "question_family": "network",
+          "module": "NET08",
+          "score": 67.8,
+          "related_research": "fiber-vs-cable-zip-footprint-comparison"
+        },
+        {
+          "finding_id": "fi_d0009c5896729e",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 67.4,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        },
+        {
+          "finding_id": "fi_f19de1e70cfcc1",
+          "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+          "question_family": "alternatives",
+          "module": "NET09",
+          "score": 65.9,
+          "related_research": "fixed-wireless-and-wired-internet-alternatives"
+        }
+      ],
+      "comparison_provider_ids": [],
+      "research_links": [
+        "fiber-vs-cable-zip-footprint-comparison",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+        "fixed-wireless-and-wired-internet-alternatives"
+      ],
+      "evidence_count": 2,
+      "evidence_fingerprint": "01b17ffb2b47ccb94a9e",
+      "topic_fingerprint": "3d555b9f7636642a63c2",
+      "research60_methods": [
+        "A17",
+        "A35",
+        "A42"
+      ],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "33101",
+      "city": "Miami",
+      "state": "FL",
+      "decision": "LOOKUP_ONLY",
+      "reason": "context_only_no_direct_local_evidence",
+      "source_periods": [],
+      "lead_id": null,
+      "lead_topic": null,
+      "selected": [],
+      "comparison_provider_ids": [],
+      "research_links": [],
+      "evidence_count": 0,
+      "evidence_fingerprint": "643d5437104296e21d90",
+      "topic_fingerprint": "cf1cbb66a638b4860a51",
+      "research60_methods": [],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "40502",
+      "city": "Lexington-Fayette",
+      "state": "KY",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "fi_e90d323ecd8034",
+      "lead_topic": "network",
+      "selected": [
+        {
+          "finding_id": "fi_e90d323ecd8034",
+          "category": "LOCAL_FIBER_CABLE_FOOTPRINT_GAP",
+          "question_family": "network",
+          "module": "NET03",
+          "score": 76.4,
+          "related_research": "fiber-vs-cable-zip-footprint-comparison"
+        },
+        {
+          "finding_id": "fi_8ff5bd5ebc6701",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 74.0,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        },
+        {
+          "finding_id": "fi_2c297057398090",
+          "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+          "question_family": "alternatives",
+          "module": "NET09",
+          "score": 67.2,
+          "related_research": "fixed-wireless-and-wired-internet-alternatives"
+        }
+      ],
+      "comparison_provider_ids": [
+        "spectrum",
+        "metronet"
+      ],
+      "research_links": [
+        "fiber-vs-cable-zip-footprint-comparison",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+        "fixed-wireless-and-wired-internet-alternatives"
+      ],
+      "evidence_count": 2,
+      "evidence_fingerprint": "e4a57e99ce7a3d25d840",
+      "topic_fingerprint": "505bafc8f767cdef5015",
+      "research60_methods": [
+        "A10",
+        "A14",
+        "A35",
+        "A42"
+      ],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "43215",
+      "city": "Columbus",
+      "state": "OH",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "f_d973f79b80e39c",
+      "lead_topic": "geography",
+      "selected": [
+        {
+          "finding_id": "f_d973f79b80e39c",
+          "category": "CURRENT_NEIGHBOR_FIBER_GAP",
+          "question_family": "geography",
+          "module": "GEO13",
+          "score": 77.89,
+          "related_research": "broadband-differences-across-neighboring-zips"
+        },
+        {
+          "finding_id": "fi_27cf1179de91a6",
+          "category": "LOCAL_FIBER_CABLE_FOOTPRINT_GAP",
+          "question_family": "network",
+          "module": "NET03",
+          "score": 73.7,
+          "related_research": "fiber-vs-cable-zip-footprint-comparison"
+        },
+        {
+          "finding_id": "fi_471a2df0ae18c3",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 73.4,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        },
+        {
+          "finding_id": "fi_8a52df008e3b8e",
+          "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+          "question_family": "alternatives",
+          "module": "NET09",
+          "score": 63.6,
+          "related_research": "fixed-wireless-and-wired-internet-alternatives"
+        }
+      ],
+      "comparison_provider_ids": [
+        "spectrum"
+      ],
+      "research_links": [
+        "broadband-differences-across-neighboring-zips",
+        "fiber-vs-cable-zip-footprint-comparison",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+        "fixed-wireless-and-wired-internet-alternatives"
+      ],
+      "evidence_count": 4,
+      "evidence_fingerprint": "87b6d62b43379b19f482",
+      "topic_fingerprint": "ff704b4ddee3514a6cb6",
+      "research60_methods": [
+        "A09",
+        "A10",
+        "A14",
+        "A35",
+        "A42"
+      ],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "45218",
+      "city": "Greenhills",
+      "state": "OH",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "f_1c4e4e3aa855ea",
+      "lead_topic": "network",
+      "selected": [
+        {
+          "finding_id": "f_1c4e4e3aa855ea",
+          "category": "WIRED_CONCENTRATION",
+          "question_family": "network",
+          "module": "NET05",
+          "score": 79.76,
+          "related_research": "meaningful-wired-network-competition"
+        },
+        {
+          "finding_id": "f_38181e61503d09",
+          "category": "CURRENT_NEIGHBOR_FIBER_GAP",
+          "question_family": "geography",
+          "module": "GEO13",
+          "score": 78.71,
+          "related_research": "broadband-differences-across-neighboring-zips"
+        },
+        {
+          "finding_id": "fi_1a16b0d771d094",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 69.8,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        }
+      ],
+      "comparison_provider_ids": [
+        "spectrum",
+        "altafiber"
+      ],
+      "research_links": [
+        "meaningful-wired-network-competition",
+        "broadband-differences-across-neighboring-zips",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+      ],
+      "evidence_count": 4,
+      "evidence_fingerprint": "7520b3631201048a6001",
+      "topic_fingerprint": "c0a87dc1586041ec45a1",
+      "research60_methods": [
+        "A11",
+        "A14",
+        "A09"
+      ],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "45240",
+      "city": "Forest Park",
+      "state": "OH",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "f_9c4c1eb80c86ee",
+      "lead_topic": "geography",
+      "selected": [
+        {
+          "finding_id": "f_9c4c1eb80c86ee",
+          "category": "CURRENT_NEIGHBOR_FIBER_GAP",
+          "question_family": "geography",
+          "module": "GEO13",
+          "score": 78.71,
+          "related_research": "broadband-differences-across-neighboring-zips"
+        },
+        {
+          "finding_id": "fi_0dc538fa3e379d",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 69.8,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        },
+        {
+          "finding_id": "f_6bde1e93bf5fb7",
+          "category": "DUAL_WIRED",
+          "question_family": "network",
+          "module": "NET04",
+          "score": 62.4,
+          "related_research": "meaningful-wired-network-competition"
+        },
+        {
+          "finding_id": "fi_f49c8a4ac2030f",
+          "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+          "question_family": "alternatives",
+          "module": "NET09",
+          "score": 62.1,
+          "related_research": "fixed-wireless-and-wired-internet-alternatives"
+        }
+      ],
+      "comparison_provider_ids": [
+        "spectrum",
+        "altafiber"
+      ],
+      "research_links": [
+        "broadband-differences-across-neighboring-zips",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+        "meaningful-wired-network-competition",
+        "fixed-wireless-and-wired-internet-alternatives"
+      ],
+      "evidence_count": 4,
+      "evidence_fingerprint": "366cbc690bd0555170a5",
+      "topic_fingerprint": "78feb2f4943b143a6a51",
+      "research60_methods": [
+        "A09",
+        "A11",
+        "A36",
+        "A35",
+        "A42"
+      ],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "77002",
+      "city": "Houston",
+      "state": "TX",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "f_9d8e8cd888b10f",
+      "lead_topic": "geography",
+      "selected": [
+        {
+          "finding_id": "f_9d8e8cd888b10f",
+          "category": "CURRENT_NEIGHBOR_FIBER_GAP",
+          "question_family": "geography",
+          "module": "GEO13",
+          "score": 80.55,
+          "related_research": "broadband-differences-across-neighboring-zips"
+        },
+        {
+          "finding_id": "fi_961e2debe5bb55",
+          "category": "LOCAL_FIBER_CABLE_FOOTPRINT_GAP",
+          "question_family": "network",
+          "module": "NET03",
+          "score": 73.4,
+          "related_research": "fiber-vs-cable-zip-footprint-comparison"
+        },
+        {
+          "finding_id": "fi_35abf0e0aa41b8",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 71.8,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        },
+        {
+          "finding_id": "fi_ebe27ae85ae238",
+          "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+          "question_family": "alternatives",
+          "module": "NET09",
+          "score": 68.4,
+          "related_research": "fixed-wireless-and-wired-internet-alternatives"
+        }
+      ],
+      "comparison_provider_ids": [
+        "xfinity"
+      ],
+      "research_links": [
+        "broadband-differences-across-neighboring-zips",
+        "fiber-vs-cable-zip-footprint-comparison",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+        "fixed-wireless-and-wired-internet-alternatives"
+      ],
+      "evidence_count": 4,
+      "evidence_fingerprint": "1610c73cd6476691efa1",
+      "topic_fingerprint": "2e55c2ae5e3dd9389d6f",
+      "research60_methods": [
+        "A09",
+        "A10",
+        "A14",
+        "A35",
+        "A42"
+      ],
+      "historical_prices_are_active_offers": false
+    },
+    {
+      "zip": "90210",
+      "city": "Los Angeles",
+      "state": "CA",
+      "decision": "QUALITY_CANDIDATE",
+      "reason": "source_backed_distinct_shopper_questions",
+      "source_periods": [
+        "2025-12-31"
+      ],
+      "lead_id": "f_a4cd2afb3bd56c",
+      "lead_topic": "network",
+      "selected": [
+        {
+          "finding_id": "f_a4cd2afb3bd56c",
+          "category": "FIBER_CABLE_ASYMMETRY",
+          "question_family": "network",
+          "module": "NET03",
+          "score": 96.63,
+          "related_research": "fiber-vs-cable-zip-footprint-comparison"
+        },
+        {
+          "finding_id": "f_689e0b8645f28f",
+          "category": "CURRENT_NEIGHBOR_FIBER_GAP",
+          "question_family": "geography",
+          "module": "GEO13",
+          "score": 88.16,
+          "related_research": "broadband-differences-across-neighboring-zips"
+        },
+        {
+          "finding_id": "fi_f8d21e9f22082c",
+          "category": "FIBER_CABLE_REPORTED_SPEED_GAP",
+          "question_family": "speed",
+          "module": "SPD25",
+          "score": 80.8,
+          "related_research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
+        },
+        {
+          "finding_id": "fi_5d6ecf3a8c0357",
+          "category": "LOCAL_WIRED_WIRELESS_FOOTPRINT_GAP",
+          "question_family": "alternatives",
+          "module": "NET09",
+          "score": 66.3,
+          "related_research": "fixed-wireless-and-wired-internet-alternatives"
+        }
+      ],
+      "comparison_provider_ids": [
+        "spectrum",
+        "att"
+      ],
+      "research_links": [
+        "fiber-vs-cable-zip-footprint-comparison",
+        "broadband-differences-across-neighboring-zips",
+        "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+        "fixed-wireless-and-wired-internet-alternatives"
+      ],
+      "evidence_count": 4,
+      "evidence_fingerprint": "dfcfe7fd561b6bc98d85",
+      "topic_fingerprint": "3b72252c5aa2e847a8a6",
+      "research60_methods": [
+        "A10",
+        "A14",
+        "A09",
+        "A35",
+        "A42"
+      ],
+      "historical_prices_are_active_offers": false
+    }
+  ]
+}

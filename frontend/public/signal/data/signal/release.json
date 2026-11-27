@@ -1,0 +1,17 @@
+{
+  "version": "signal-map-engine-2026-11-01",
+  "status": "staged_requires_live_qa",
+  "source_release": [
+    "G211",
+    "G212",
+    "R13",
+    "R47",
+    "V19"
+  ],
+  "market_count": 41721,
+  "shard_count": 918,
+  "official_bbox_count": 33712,
+  "approved_price_market_count": 34329,
+  "public_json_bytes": 103191792,
+  "policy": "Published plans are archived advertised references and are never home-qualified; no active checkout without approved program configs."
+}

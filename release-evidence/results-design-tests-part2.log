@@ -1,0 +1,316 @@
+TAP version 13
+# Subtest: mobile first-view featured choices stay short; reported networks and filters remain accessible
+ok 1 - mobile first-view featured choices stay short; reported networks and filters remain accessible
+  ---
+  duration_ms: 3.40338
+  type: 'test'
+  ...
+# Subtest: ZIP page renders location, map, offers before preserving all source research below
+ok 2 - ZIP page renders location, map, offers before preserving all source research below
+  ---
+  duration_ms: 1.524997
+  type: 'test'
+  ...
+# Subtest: provider ordering uses one consistent Order name CTA and avoids competing card buttons
+ok 3 - provider ordering uses one consistent Order name CTA and avoids competing card buttons
+  ---
+  duration_ms: 0.791789
+  type: 'test'
+  ...
+# Subtest: homepage collapses state directories and technology/speed guidance instead of deleting source information
+ok 4 - homepage collapses state directories and technology/speed guidance instead of deleting source information
+  ---
+  duration_ms: 0.831162
+  type: 'test'
+  ...
+# Subtest: homepage static visual does not present fake zoom/layer controls
+ok 5 - homepage static visual does not present fake zoom/layer controls
+  ---
+  duration_ms: 0.513067
+  type: 'test'
+  ...
+# Subtest: full nation has a usable and unique navigation manifest, not a 260-page demo
+ok 6 - full nation has a usable and unique navigation manifest, not a 260-page demo
+  ---
+  duration_ms: 195.274144
+  type: 'test'
+  ...
+# Subtest: all national candidate URLs are accepted by the deployed HTML SSR route gate
+ok 7 - all national candidate URLs are accepted by the deployed HTML SSR route gate
+  ---
+  duration_ms: 169.222239
+  type: 'test'
+  ...
+# Subtest: SSR rejects unknown family structures, unsafe URLs, malformed ZIPs and extra segments
+ok 8 - SSR rejects unknown family structures, unsafe URLs, malformed ZIPs and extra segments
+  ---
+  duration_ms: 0.296856
+  type: 'test'
+  ...
+# Subtest: ZIP prerender uses precisely the same editorial eligibility as publication and on-page SEO
+ok 9 - ZIP prerender uses precisely the same editorial eligibility as publication and on-page SEO
+  ---
+  duration_ms: 0.791513
+  type: 'test'
+  ...
+# Subtest: order endpoint validates origin, required fields, consent and bot trap
+ok 10 - order endpoint validates origin, required fields, consent and bot trap
+  ---
+  duration_ms: 1.575455
+  type: 'test'
+  ...
+# Subtest: invalid webhook override returns unavailable without claiming Sheet delivery
+ok 11 - invalid webhook override returns unavailable without claiming Sheet delivery
+  ---
+  duration_ms: 0.968692
+  type: 'test'
+  ...
+# Subtest: rejects HTTPS webhooks that do not point to existing Google Apps Script endpoint
+ok 12 - rejects HTTPS webhooks that do not point to existing Google Apps Script endpoint
+  ---
+  duration_ms: 0.299096
+  type: 'test'
+  ...
+# Subtest: original Internet4All field names, receipt prefix and FindInternetNow source survive forwarding
+ok 13 - original Internet4All field names, receipt prefix and FindInternetNow source survive forwarding
+  ---
+  duration_ms: 2.231901
+  type: 'test'
+  ...
+# Subtest: a webhook error body or HTML response never produces false success
+ok 14 - a webhook error body or HTML response never produces false success
+  ---
+  duration_ms: 1.018478
+  type: 'test'
+  ...
+# Subtest: short inquiry forwards to same existing Apps Script with contact form type and source marker
+ok 15 - short inquiry forwards to same existing Apps Script with contact form type and source marker
+  ---
+  duration_ms: 0.498398
+  type: 'test'
+  ...
+# Subtest: same source marker and consistent field mapping for every submission
+ok 16 - same source marker and consistent field mapping for every submission
+  ---
+  duration_ms: 0.616338
+  type: 'test'
+  ...
+# Subtest: owner program sequence uses the 12 named priorities, not generic FCC ranking
+ok 17 - owner program sequence uses the 12 named priorities, not generic FCC ranking
+  ---
+  duration_ms: 1.392198
+  type: 'test'
+  ...
+# Subtest: historic price examples are explicitly not live or address-qualified
+ok 18 - historic price examples are explicitly not live or address-qualified
+  ---
+  duration_ms: 0.358481
+  type: 'test'
+  ...
+# Subtest: retail service variant is chosen by technology, not shared brand
+ok 19 - retail service variant is chosen by technology, not shared brand
+  ---
+  duration_ms: 0.215915
+  type: 'test'
+  ...
+# Subtest: real ZIP candidate drives priority only when reporter and technology correspond
+ok 20 - real ZIP candidate drives priority only when reporter and technology correspond
+  ---
+  duration_ms: 2.306933
+  type: 'test'
+  ...
+# Subtest: only owner supplied Starlink tracked link can start a direct external handoff
+ok 21 - only owner supplied Starlink tracked link can start a direct external handoff
+  ---
+  duration_ms: 0.848171
+  type: 'test'
+  ...
+# Subtest: customer app source does not embed private route/commission records
+ok 22 - customer app source does not embed private route/commission records
+  ---
+  duration_ms: 0.291812
+  type: 'test'
+  ...
+# Subtest: published price terms never leak internal partner distribution/channel notes
+ok 23 - published price terms never leak internal partner distribution/channel notes
+  ---
+  duration_ms: 0.928735
+  type: 'test'
+  ...
+# Subtest: partner candidates rank first without being sold as plans or fake household coverage
+ok 24 - partner candidates rank first without being sold as plans or fake household coverage
+  ---
+  duration_ms: 83.817866
+  type: 'test'
+  ...
+# Subtest: local provider content uses actual recorded geographic evidence, not invented plan prices
+ok 25 - local provider content uses actual recorded geographic evidence, not invented plan prices
+  ---
+  duration_ms: 1.599061
+  type: 'test'
+  ...
+# Subtest: existing content engine remains connected to all national market and provider-city page families
+ok 26 - existing content engine remains connected to all national market and provider-city page families
+  ---
+  duration_ms: 0.876758
+  type: 'test'
+  ...
+# Subtest: local candidate ZIPs determine partner prominence; not all US markets get each partner
+ok 27 - local candidate ZIPs determine partner prominence; not all US markets get each partner
+  ---
+  duration_ms: 12.572336
+  type: 'test'
+  ...
+# Subtest: one local provider brand can have separate fiber and wireless candidates
+ok 28 - one local provider brand can have separate fiber and wireless candidates
+  ---
+  duration_ms: 40.330263
+  type: 'test'
+  ...
+# Subtest: partner-city evidence is limited to direct network market ZIPs
+ok 29 - partner-city evidence is limited to direct network market ZIPs
+  ---
+  duration_ms: 117.503023
+  type: 'test'
+  ...
+# Subtest: only one real tracked provider checkout is present; no internal commissions
+ok 30 - only one real tracked provider checkout is present; no internal commissions
+  ---
+  duration_ms: 1.643727
+  type: 'test'
+  ...
+# Subtest: analytics interface does not leak shopper addresses, email or names
+ok 31 - analytics interface does not leak shopper addresses, email or names
+  ---
+  duration_ms: 0.297873
+  type: 'test'
+  ...
+# Subtest: one shared retailer action is reachable from ZIP, city and national provider routes
+ok 32 - one shared retailer action is reachable from ZIP, city and national provider routes
+  ---
+  duration_ms: 0.437463
+  type: 'test'
+  ...
+# Subtest: all historical provider price examples preserve a dated snapshot status, qualifiers and no checkout assertions
+ok 33 - all historical provider price examples preserve a dated snapshot status, qualifiers and no checkout assertions
+  ---
+  duration_ms: 2.874889
+  type: 'test'
+  ...
+# Subtest: the shopping UI shows dated terms, market restrictions and all tiers on demand, without fabricated current offers
+ok 34 - the shopping UI shows dated terms, market restrictions and all tiers on demand, without fabricated current offers
+  ---
+  duration_ms: 0.480425
+  type: 'test'
+  ...
+# Subtest: provider-state, provider-city and provider-profile searches keep brand through ZIP routing
+ok 35 - provider-state, provider-city and provider-profile searches keep brand through ZIP routing
+  ---
+  duration_ms: 2.18494
+  type: 'test'
+  ...
+# Subtest: Spectrum context stays within Cincinnati/Dayton region without affecting others
+ok 36 - Spectrum context stays within Cincinnati/Dayton region without affecting others
+  ---
+  duration_ms: 0.456061
+  type: 'test'
+  ...
+# Subtest: comparison table activates the clicked provider immediately rather than just updating URL
+ok 37 - comparison table activates the clicked provider immediately rather than just updating URL
+  ---
+  duration_ms: 0.304005
+  type: 'test'
+  ...
+# Subtest: changing provider query on the same ZIP reselects the requested provider
+ok 38 - changing provider query on the same ZIP reselects the requested provider
+  ---
+  duration_ms: 0.289824
+  type: 'test'
+  ...
+# Subtest: unmatched requested brands retain a visible next action without replacing them with another network
+ok 39 - unmatched requested brands retain a visible next action without replacing them with another network
+  ---
+  duration_ms: 1.116843
+  type: 'test'
+  ...
+# Subtest: provider-state bottom CTA opens branded form instead of abandoning state/provider on /find
+ok 40 - provider-state bottom CTA opens branded form instead of abandoning state/provider on /find
+  ---
+  duration_ms: 0.212891
+  type: 'test'
+  ...
+# Subtest: compact sticky section CTA uses existing provider action only after a provider is engaged
+ok 41 - compact sticky section CTA uses existing provider action only after a provider is engaged
+  ---
+  duration_ms: 0.315952
+  type: 'test'
+  ...
+# Subtest: every one of the 14 retail-brand profiles has individual editorial content
+ok 42 - every one of the 14 retail-brand profiles has individual editorial content
+  ---
+  duration_ms: 1.558878
+  type: 'test'
+  ...
+# Subtest: all 14 consumer profiles have real researched plan prices, preserving marketing prices first
+ok 43 - all 14 consumer profiles have real researched plan prices, preserving marketing prices first
+  ---
+  duration_ms: 10.408318
+  type: 'test'
+  ...
+# Subtest: fallback plans match the original public Internet4All catalog without internal payout data
+ok 44 - fallback plans match the original public Internet4All catalog without internal payout data
+  ---
+  duration_ms: 1.318799
+  type: 'test'
+  ...
+# Subtest: provider page has visible price cards, FAQs, consumer comparisons and order handoff
+ok 45 - provider page has visible price cards, FAQs, consumer comparisons and order handoff
+  ---
+  duration_ms: 0.669274
+  type: 'test'
+  ...
+# Subtest: provider-state source inventory is national and limited to source-backed brand identities
+ok 46 - provider-state source inventory is national and limited to source-backed brand identities
+  ---
+  duration_ms: 1.375691
+  type: 'test'
+  ...
+# Subtest: every provider-state summary is reproducible from actual provider-city data
+ok 47 - every provider-state summary is reproducible from actual provider-city data
+  ---
+  duration_ms: 111.801021
+  type: 'test'
+  ...
+# Subtest: provider-state research is routed for both client navigation and SSR
+ok 48 - provider-state research is routed for both client navigation and SSR
+  ---
+  duration_ms: 0.588743
+  type: 'test'
+  ...
+# Subtest: national SEO publisher and keyword inventory own the same provider-state paths
+ok 49 - national SEO publisher and keyword inventory own the same provider-state paths
+  ---
+  duration_ms: 0.266428
+  type: 'test'
+  ...
+# Subtest: public R2 release compiler and Worker both include provider-state data safely
+ok 50 - public R2 release compiler and Worker both include provider-state data safely
+  ---
+  duration_ms: 0.174213
+  type: 'test'
+  ...
+# Subtest: state shopping cards link to evidence-qualified provider-state guides, not only generic profiles
+ok 51 - state shopping cards link to evidence-qualified provider-state guides, not only generic profiles
+  ---
+  duration_ms: 0.493076
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1710.636008

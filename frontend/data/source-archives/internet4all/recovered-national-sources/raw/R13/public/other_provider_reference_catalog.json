@@ -1,0 +1,1839 @@
+{
+  "version": "R13-2026-10-30",
+  "warning": "Non-PV baseline reference only; do not override newer approved/current offers",
+  "providers": [
+    {
+      "provider_id": "spectrum",
+      "public_name": "Spectrum",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 30.0,
+      "starting_price_label": "Plans from $30.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "internet-advantage",
+          "name": "Internet Advantage",
+          "download_mbps": 100,
+          "monthly_price": 30.0,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Free modem",
+            "No data caps",
+            "No contracts",
+            "1-year price guarantee"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-premier",
+          "name": "Internet Premier",
+          "download_mbps": 500,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Free modem",
+            "No data caps",
+            "Great for 4K streaming",
+            "1-year price guarantee"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-gig",
+          "name": "Internet Gig",
+          "download_mbps": 1000,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "WiFi 7 router included",
+            "Spectrum Mobile (1 yr)",
+            "$500 contract buyout",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-gig-fiber",
+          "name": "Internet Gig Fiber",
+          "download_mbps": 1000,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical 1 Gig",
+            "WiFi 7 router included",
+            "Spectrum Mobile (1 yr)",
+            "$500 contract buyout"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-2-gig",
+          "name": "Internet 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 90.0,
+          "regular_price": 90.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "2 Gig symmetrical",
+            "WiFi 7 router included",
+            "Spectrum Mobile (1 yr)",
+            "$500 contract buyout"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "verizon",
+      "public_name": "Verizon 5G Home Internet",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 50.0,
+      "starting_price_label": "Plans from $50.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "5g-home",
+          "name": "5G Home",
+          "download_mbps": 300,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "4-year price lock",
+            "$35/mo with qualifying Verizon mobile plan",
+            "No equipment fees",
+            "Self-setup in minutes"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "5g-home-plus",
+          "name": "5G Home Plus",
+          "download_mbps": 1000,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "4-year price lock",
+            "$45/mo with qualifying Verizon mobile plan",
+            "Premium streaming perks",
+            "Wi-Fi Cloud storage"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "5g-home-ultimate",
+          "name": "5G Home Ultimate",
+          "download_mbps": 1000,
+          "monthly_price": 85.0,
+          "regular_price": 85.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price lock",
+            "$60/mo with qualifying Verizon mobile plan",
+            "Premium hardware included",
+            "Best 5G experience"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "att",
+      "public_name": "AT&T Fiber",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 35.0,
+      "starting_price_label": "Plans from $35.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "internet-300",
+          "name": "Internet 300",
+          "download_mbps": 300,
+          "monthly_price": 35.0,
+          "regular_price": 35.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$100 Reward Card",
+            "Symmetrical speeds",
+            "No equipment fees",
+            "AutoPay/Paperless discount"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-500",
+          "name": "Internet 500",
+          "download_mbps": 500,
+          "monthly_price": 45.0,
+          "regular_price": 45.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$100 Reward Card",
+            "Great for 4K streaming",
+            "No equipment fees",
+            "AutoPay/Paperless discount"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-1000",
+          "name": "Internet 1000",
+          "download_mbps": 1000,
+          "monthly_price": 60.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$100 Reward Card",
+            "1 Gig symmetrical",
+            "No equipment fees",
+            "Best for families"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-2000",
+          "name": "Internet 2000",
+          "download_mbps": 2000,
+          "monthly_price": 110.0,
+          "regular_price": 110.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$200 Reward Card",
+            "All-Fi Pro Wi-Fi 7 included",
+            "ActiveArmor security",
+            "Multi-gig speeds"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-5000",
+          "name": "Internet 5000",
+          "download_mbps": 5000,
+          "monthly_price": 180.0,
+          "regular_price": 180.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$200 Reward Card",
+            "All-Fi Pro Wi-Fi 7 included",
+            "ActiveArmor security",
+            "10 GbE port"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "att-air",
+      "public_name": "AT&T Air",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 47.0,
+      "starting_price_label": "Plans from $47.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "at-t-internet-air",
+          "name": "AT&T Internet Air",
+          "download_mbps": 200,
+          "monthly_price": 60.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "No annual contract",
+            "No equipment fees",
+            "Self-install",
+            "$100 Reward Card"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "at-t-internet-air-with-wireless-bundle",
+          "name": "AT&T Internet Air (with wireless bundle)",
+          "download_mbps": 200,
+          "monthly_price": 47.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$47/mo with eligible AT&T Wireless",
+            "$20/mo off if added within 30 days of new wireless plan",
+            "No equipment fees",
+            "$100 Reward Card"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "ziply",
+      "public_name": "Ziply Fiber",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 20.0,
+      "starting_price_label": "Plans from $20.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "ziply-fiber-100",
+          "name": "Ziply Fiber 100",
+          "download_mbps": 100,
+          "monthly_price": 20.0,
+          "regular_price": 20.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "No data caps",
+            "WiFi equipment included"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "ziply-fiber-300",
+          "name": "Ziply Fiber 300",
+          "download_mbps": 300,
+          "monthly_price": 35.0,
+          "regular_price": 35.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "No data caps",
+            "WiFi equipment included"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "ziply-fiber-1-gig",
+          "name": "Ziply Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 60.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "1 Gig symmetrical",
+            "No data caps",
+            "WiFi equipment included"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "ziply-fiber-2-gig",
+          "name": "Ziply Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 90.0,
+          "regular_price": 90.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "2 Gig symmetrical",
+            "FREE first month \u2014 limited time offer",
+            "Free professional installation",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "ziply-fiber-10-gig",
+          "name": "Ziply Fiber 10 Gig",
+          "download_mbps": 10000,
+          "monthly_price": 300.0,
+          "regular_price": 300.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "10 Gig symmetrical",
+            "Free professional installation",
+            "Fastest residential fiber available",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "ziply-fiber-50-gig",
+          "name": "Ziply Fiber 50 Gig",
+          "download_mbps": 50000,
+          "monthly_price": 900.0,
+          "regular_price": 900.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "50 Gig symmetrical",
+            "Free professional installation",
+            "Extreme speeds for power users",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "tmobile",
+      "public_name": "T-Mobile Fiber",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 55.0,
+      "starting_price_label": "Plans from $55.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "t-mobile-fiber-500",
+          "name": "T-Mobile Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 55.0,
+          "regular_price": 55.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "Wi-Fi 6 router included",
+            "No data caps",
+            "$200 back promo"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "t-mobile-fiber-1-gig",
+          "name": "T-Mobile Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 85.0,
+          "regular_price": 85.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical upload/download",
+            "Wi-Fi 6 router included",
+            "No data caps",
+            "$200 back promo"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "t-mobile-fiber-2-gig",
+          "name": "T-Mobile Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 70.0,
+          "regular_price": 100.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$70/mo with Fiber AutoPay + T-Mobile voice line",
+            "$200 back promo",
+            "$750 contract buyout",
+            "Free professional installation"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "cox",
+      "public_name": "Cox",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 30.0,
+      "starting_price_label": "Plans from $30.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "go-fast",
+          "name": "Go Fast",
+          "download_mbps": 100,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "1-year price lock",
+            "No annual contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "go-faster",
+          "name": "Go Faster",
+          "download_mbps": 250,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "1-year price lock",
+            "No annual contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "go-even-faster",
+          "name": "Go Even Faster",
+          "download_mbps": 500,
+          "monthly_price": 85.0,
+          "regular_price": 85.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "2-year price lock",
+            "Panoramic WiFi included (2 yrs)",
+            "No annual contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "go-super-fast",
+          "name": "Go Super Fast",
+          "download_mbps": 1000,
+          "monthly_price": 100.0,
+          "regular_price": 100.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "2-year price lock",
+            "Panoramic WiFi included (2 yrs)",
+            "No annual contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "go-beyond-fast",
+          "name": "Go Beyond Fast",
+          "download_mbps": 2000,
+          "monthly_price": 115.0,
+          "regular_price": 115.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "2-year price lock",
+            "Panoramic WiFi included (2 yrs)",
+            "No annual contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "connectassist",
+          "name": "ConnectAssist",
+          "download_mbps": 100,
+          "monthly_price": 30.0,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "For qualifying low-income households",
+            "$30/mo flat rate",
+            "No annual contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "tmobile-5g",
+      "public_name": "T-Mobile 5G Home Internet",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 30.0,
+      "starting_price_label": "Plans from $30.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "home-internet",
+          "name": "Home Internet",
+          "download_mbps": 245,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Price lock guarantee",
+            "Free gateway device",
+            "$200\u2013$300 Prepaid Mastercard",
+            "Streaming perks"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "home-internet-plus",
+          "name": "Home Internet Plus",
+          "download_mbps": 245,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Wi-Fi mesh system included",
+            "Unlimited tech support",
+            "Price lock guarantee",
+            "$200\u2013$300 Prepaid Mastercard"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "home-internet-bundled",
+          "name": "Home Internet (Bundled)",
+          "download_mbps": 245,
+          "monthly_price": 30.0,
+          "regular_price": 35.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "With premium T-Mobile phone plan",
+            "Price lock guarantee",
+            "Free gateway",
+            "Streaming perks"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "altafiber",
+      "public_name": "altafiber",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 30.0,
+      "starting_price_label": "Plans from $30.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fioptics-100",
+          "name": "Fioptics 100",
+          "download_mbps": 100,
+          "monthly_price": 30.0,
+          "regular_price": 45.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$30/mo for first 12 months",
+            "Free activation",
+            "No data caps",
+            "No contracts"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fioptics-400",
+          "name": "Fioptics 400",
+          "download_mbps": 400,
+          "monthly_price": 45.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$45/mo for first 12 months",
+            "Free activation",
+            "No data caps",
+            "No contracts"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fioptics-1-gig",
+          "name": "Fioptics 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 50.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$50/mo for 2 years",
+            "1 month free",
+            "eero Gateway included",
+            "Free activation"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fioptics-2-gig",
+          "name": "Fioptics 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 90.0,
+          "regular_price": 110.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$90/mo promotional rate",
+            "eero Gateway included",
+            "Free activation",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "xfinity",
+      "public_name": "Xfinity",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 20.0,
+      "starting_price_label": "Plans from $20.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "now-internet",
+          "name": "NOW Internet",
+          "download_mbps": 100,
+          "monthly_price": 30.0,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Prepaid \u2014 no credit check",
+            "Equipment included",
+            "All-in pricing"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "connect",
+          "name": "Connect",
+          "download_mbps": 150,
+          "monthly_price": 20.0,
+          "regular_price": 20.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Basic internet",
+            "Self-install available"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "connect-more",
+          "name": "Connect More",
+          "download_mbps": 300,
+          "monthly_price": 40.0,
+          "regular_price": 40.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price guarantee",
+            "Peacock Premium (2 yrs)",
+            "Xfinity Mobile (1 yr)"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fast",
+          "name": "Fast",
+          "download_mbps": 500,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price guarantee",
+            "Peacock Premium (2 yrs)",
+            "Xfinity Mobile (1 yr)"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "superfast",
+          "name": "Superfast",
+          "download_mbps": 800,
+          "monthly_price": 60.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price guarantee",
+            "Peacock Premium (2 yrs)",
+            "Xfinity Mobile (1 yr)"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "ultrafast",
+          "name": "Ultrafast",
+          "download_mbps": 1000,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price guarantee",
+            "Peacock Premium (2 yrs)",
+            "Xfinity Mobile (1 yr)"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "gigabit-extra",
+          "name": "Gigabit Extra",
+          "download_mbps": 1200,
+          "monthly_price": 80.0,
+          "regular_price": 80.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price guarantee",
+            "Peacock Premium (2 yrs)",
+            "Xfinity Mobile (1 yr)"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "gigabit-x2",
+          "name": "Gigabit x2",
+          "download_mbps": 2000,
+          "monthly_price": 100.0,
+          "regular_price": 100.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "5-year price guarantee",
+            "Peacock Premium (2 yrs)",
+            "Xfinity Mobile (1 yr)",
+            "Unlimited data"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "x10-fiber",
+          "name": "X10 Fiber",
+          "download_mbps": 10000,
+          "monthly_price": 299.95,
+          "regular_price": 299.95,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "10 Gbps symmetrical",
+            "Premium fiber service",
+            "Unlimited data"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "starlink",
+      "public_name": "Starlink",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 39.0,
+      "starting_price_label": "Plans from $39.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "starlink-residential-lite",
+          "name": "Starlink Residential Lite",
+          "download_mbps": 150,
+          "monthly_price": 80.0,
+          "regular_price": 80.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Deprioritized during peak hours",
+            "No contract",
+            "Hardware: $389"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "starlink-residential",
+          "name": "Starlink Residential",
+          "download_mbps": 150,
+          "monthly_price": 39.0,
+          "regular_price": 120.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$39/mo for first 6 months in select areas",
+            "Low latency",
+            "Self-install",
+            "No contract"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "starlink-priority",
+          "name": "Starlink Priority",
+          "download_mbps": 500,
+          "monthly_price": 250.0,
+          "regular_price": 250.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Prioritized network access",
+            "Faster speeds",
+            "Business-ready",
+            "Up to 500 Mbps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "viasat",
+      "public_name": "Viasat",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 39.99,
+      "starting_price_label": "Plans from $39.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "viasat-essentials",
+          "name": "Viasat Essentials",
+          "download_mbps": 12,
+          "monthly_price": 39.99,
+          "regular_price": 69.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$39.99/mo for first 3 months",
+            "$30/mo off for 3 months",
+            "Equipment lease: $15/mo",
+            "Available nationwide"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "viasat-unleashed",
+          "name": "Viasat Unleashed",
+          "download_mbps": 150,
+          "monthly_price": 119.0,
+          "regular_price": 119.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Unlimited data, no data caps",
+            "No contracts",
+            "Up to 150 Mbps",
+            "Equipment lease: $15/mo"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "hughesnet",
+      "public_name": "HughesNet",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 49.99,
+      "starting_price_label": "Plans from $49.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "select",
+          "name": "Select",
+          "download_mbps": 25,
+          "monthly_price": 49.99,
+          "regular_price": 74.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$49.99/mo for 12 months (then $74.99)",
+            "$25/mo off for 12 months",
+            "$100 Prepaid Mastercard",
+            "Built-in WiFi"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "elite",
+          "name": "Elite",
+          "download_mbps": 25,
+          "monthly_price": 64.99,
+          "regular_price": 89.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$64.99/mo for 12 months (then $89.99)",
+            "$25/mo off for 12 months",
+            "$100 Prepaid Mastercard",
+            "More data"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fusion-low-latency",
+          "name": "Fusion (Low-Latency)",
+          "download_mbps": 25,
+          "monthly_price": 94.99,
+          "regular_price": 119.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$94.99/mo for 12 months (then $119.99)",
+            "Combines satellite + wireless for lower latency",
+            "$25/mo off for 12 months",
+            "$100 Prepaid Mastercard"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "wow",
+      "public_name": "WOW!",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 30.0,
+      "starting_price_label": "Plans from $30.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fiber-100",
+          "name": "Fiber 100",
+          "download_mbps": 100,
+          "monthly_price": 30.0,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "No contracts",
+            "No data caps",
+            "Affordable fiber"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "No contracts",
+            "No data caps",
+            "Streaming ready"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 80.0,
+          "regular_price": 80.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Visa Rewards Card up to $300",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-1-2-gig",
+          "name": "Internet 1.2 Gig",
+          "download_mbps": 1200,
+          "monthly_price": 95.0,
+          "regular_price": 95.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Visa Rewards Card up to $300",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-3-gig",
+          "name": "Fiber 3 Gig",
+          "download_mbps": 3000,
+          "monthly_price": 100.0,
+          "regular_price": 100.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Visa Rewards Card up to $300",
+            "WiFi included",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "fidium",
+      "public_name": "Fidium",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 30.0,
+      "starting_price_label": "Plans from $30.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fidium-100",
+          "name": "Fidium 100",
+          "download_mbps": 100,
+          "monthly_price": 30.0,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Free professional installation",
+            "WiFi equipment included",
+            "No data caps",
+            "No contracts"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fidium-1-gig",
+          "name": "Fidium 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$150 Streaming Bonus Card",
+            "Free professional installation",
+            "WiFi equipment included",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fidium-2-gig",
+          "name": "Fidium 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 60.0,
+          "regular_price": 60.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "$150 Streaming Bonus Card",
+            "Free professional installation",
+            "WiFi equipment included",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "google-fiber",
+      "public_name": "Google Fiber",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 70.0,
+      "starting_price_label": "Plans from $70.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "1-gig",
+          "name": "1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Wi-Fi 6E router",
+            "Mesh extenders",
+            "Free installation",
+            "No equipment fees"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "3-gig",
+          "name": "3 Gig",
+          "download_mbps": 3000,
+          "monthly_price": 100.0,
+          "regular_price": 100.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Wi-Fi 6E router",
+            "Mesh extenders",
+            "Free installation",
+            "No equipment fees"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "8-gig",
+          "name": "8 Gig",
+          "download_mbps": 8000,
+          "monthly_price": 150.0,
+          "regular_price": 150.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Wi-Fi 6E router",
+            "Mesh extenders",
+            "Free installation",
+            "Fastest Google Fiber plan"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "geolinks",
+      "public_name": "GeoLinks",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 49.99,
+      "starting_price_label": "Plans from $49.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "clearfiber-10-mbps-residential",
+          "name": "ClearFiber 10 Mbps (Residential)",
+          "download_mbps": 10,
+          "monthly_price": 49.99,
+          "regular_price": 49.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Fixed wireless",
+            "Unlimited usage",
+            "Promotional pricing"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "clearfiber-25-mbps-residential",
+          "name": "ClearFiber 25 Mbps (Residential)",
+          "download_mbps": 25,
+          "monthly_price": 69.99,
+          "regular_price": 69.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Fixed wireless",
+            "Unlimited usage",
+            "Promotional pricing"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "clearfiber-business",
+          "name": "ClearFiber Business",
+          "download_mbps": 10000,
+          "monthly_price": 300.0,
+          "regular_price": 300.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Up to 10 Gbps",
+            "Custom enterprise solution",
+            "Save up to 40% with 36-month agreement",
+            "Dedicated support"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "uscellular",
+      "public_name": "U.S. Cellular",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 34.99,
+      "starting_price_label": "Plans from $34.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "5g-home-internet",
+          "name": "5G Home Internet",
+          "download_mbps": 200,
+          "monthly_price": 34.99,
+          "regular_price": 59.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$34.99/mo for 24 months with $15/mo credit",
+            "5-year price guarantee",
+            "No contracts",
+            "No equipment fees"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "5g-home-internet-with-mobile-bundle",
+          "name": "5G Home Internet (with mobile bundle)",
+          "download_mbps": 200,
+          "monthly_price": 34.99,
+          "regular_price": 59.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "With eligible U.S. Cellular mobile plan",
+            "5-year price guarantee",
+            "No contracts",
+            "No equipment fees"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "mediacom",
+      "public_name": "Mediacom",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 14.99,
+      "starting_price_label": "Plans from $14.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "internet-100",
+          "name": "Internet 100",
+          "download_mbps": 100,
+          "monthly_price": 49.99,
+          "regular_price": 49.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Good for basic use",
+            "Streaming ready"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-300",
+          "name": "Internet 300",
+          "download_mbps": 300,
+          "monthly_price": 30.0,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Promotional rate",
+            "Multiple devices",
+            "4K streaming"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "1-gig-internet",
+          "name": "1 Gig Internet",
+          "download_mbps": 1000,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "3-year price lock",
+            "eero 7 router included",
+            "Unlimited data",
+            "Gaming optimized"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "2-gig-internet",
+          "name": "2 Gig Internet",
+          "download_mbps": 2000,
+          "monthly_price": 70.0,
+          "regular_price": 70.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Rolling out in 2026",
+            "Unlimited data",
+            "Next-gen speeds"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "xtream-connect",
+          "name": "Xtream Connect",
+          "download_mbps": 100,
+          "monthly_price": 14.99,
+          "regular_price": 29.99,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "For qualifying low-income households",
+            "From $14.99/mo",
+            "Digital inclusion program"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "astound",
+      "public_name": "Astound Broadband",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 20.0,
+      "starting_price_label": "Plans from $20.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "internet-200",
+          "name": "Internet 200",
+          "download_mbps": 200,
+          "monthly_price": 20.0,
+          "regular_price": 35.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$20/mo promo for 12 months",
+            "No contracts",
+            "Good for streaming"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-400",
+          "name": "Internet 400",
+          "download_mbps": 400,
+          "monthly_price": 35.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "$35/mo promo for 12 months",
+            "No contracts",
+            "Multiple devices"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-1-gig",
+          "name": "Internet 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 50.0,
+          "regular_price": 65.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "No data caps",
+            "No contracts",
+            "eero Wi-Fi 6 router available"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-1-5-gig",
+          "name": "Internet 1.5 Gig",
+          "download_mbps": 1500,
+          "monthly_price": 70.0,
+          "regular_price": 85.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "Symmetrical fiber speeds",
+            "No data caps",
+            "No contracts",
+            "eero Pro 6E router"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "consolidated-communications",
+      "public_name": "Consolidated Communications",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 34.99,
+      "starting_price_label": "Plans from $34.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "dsl-starter",
+          "name": "DSL Starter",
+          "download_mbps": 25,
+          "monthly_price": 34.99,
+          "regular_price": 34.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Available in non-fiber areas",
+            "No contracts",
+            "Basic broadband"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 39.99,
+          "regular_price": 39.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "No contracts",
+            "No data caps",
+            "Free installation"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 49.99,
+          "regular_price": 49.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Flat-rate pricing",
+            "Wi-Fi 6E router + mesh extenders",
+            "Free installation",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-2-gig",
+          "name": "Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 79.99,
+          "regular_price": 79.99,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical 2 Gig",
+            "Wi-Fi 6E router + mesh extenders",
+            "Free installation",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "lumen",
+      "public_name": "Lumen",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 50.0,
+      "starting_price_label": "Plans from $50.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "simply-unlimited-internet",
+          "name": "Simply Unlimited Internet",
+          "download_mbps": 100,
+          "monthly_price": 50.0,
+          "regular_price": 50.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Price-for-life guarantee",
+            "No contracts",
+            "No data caps",
+            "AutoPay saves $5/mo"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-internet-500",
+          "name": "Fiber Internet 500",
+          "download_mbps": 500,
+          "monthly_price": 65.0,
+          "regular_price": 65.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "Price-for-life",
+            "No data caps",
+            "No contracts"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-internet-940",
+          "name": "Fiber Internet 940",
+          "download_mbps": 940,
+          "monthly_price": 75.0,
+          "regular_price": 75.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Price-for-life guarantee",
+            "Symmetrical Gig speeds",
+            "No data caps",
+            "No contracts"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-internet-2-gig",
+          "name": "Fiber Internet 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 130.0,
+          "regular_price": 130.0,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical 2 Gig",
+            "Price-for-life",
+            "No data caps",
+            "Multi-gig home network"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "metronet",
+      "public_name": "Metronet",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 24.95,
+      "starting_price_label": "Plans from $24.95/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fiber-100",
+          "name": "Fiber 100",
+          "download_mbps": 100,
+          "monthly_price": 24.95,
+          "regular_price": 24.95,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "Free router",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 49.95,
+          "regular_price": 49.95,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical speeds",
+            "Free router",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 69.95,
+          "regular_price": 69.95,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical Gig speeds",
+            "Free router",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-2-gig",
+          "name": "Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 99.95,
+          "regular_price": 99.95,
+          "price_kind": "site_legacy_reference_unverified",
+          "features": [
+            "Symmetrical 2 Gig",
+            "Free router",
+            "No contracts",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    },
+    {
+      "provider_id": "sparklight",
+      "public_name": "Sparklight",
+      "source_priority": 3,
+      "source_basis": "EXISTING_BASELINE_NOT_CURRENTLY_PRICE_VERIFIED",
+      "price_status": "reference_only",
+      "publishable_from_this_release": false,
+      "advertised_starting_price_usd": 19.99,
+      "starting_price_label": "Plans from $19.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "internet-100",
+          "name": "Internet 100",
+          "download_mbps": 100,
+          "monthly_price": 40.0,
+          "regular_price": 55.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "Free modem",
+            "No contracts",
+            "Good for basic use"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-300",
+          "name": "Internet 300",
+          "download_mbps": 300,
+          "monthly_price": 55.0,
+          "regular_price": 65.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "Free modem",
+            "No contracts",
+            "4K streaming ready"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "internet-1-gig",
+          "name": "Internet 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 70.0,
+          "regular_price": 80.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "3-year price guarantee",
+            "Free modem",
+            "No data caps",
+            "No contracts"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 75.0,
+          "regular_price": 85.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "Symmetrical fiber speeds",
+            "3-year price guarantee",
+            "Free modem",
+            "No data caps"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        },
+        {
+          "plan_id": "sparklight-value",
+          "name": "Sparklight Value",
+          "download_mbps": 50,
+          "monthly_price": 19.99,
+          "regular_price": 30.0,
+          "price_kind": "site_legacy_promo_unverified",
+          "features": [
+            "For qualifying low-income households",
+            "From $19.99/mo",
+            "Digital equity program"
+          ],
+          "source": "archived website baseline; not PV-approved",
+          "source_file_sha": null
+        }
+      ]
+    }
+  ]
+}

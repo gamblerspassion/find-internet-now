@@ -1,0 +1,2415 @@
+{
+  "source": "frontend/public/data/providers/registry.json",
+  "registryRecords": 2773,
+  "distinctNames": 2502,
+  "consumerBrands": 14,
+  "counts": {
+    "name_lookup": 2669,
+    "local_asset": 56,
+    "known_domain": 18,
+    "initials": 30
+  },
+  "note": "Remote candidates are NOT confirmed working logos. CDN verification was unavailable; name lookups may require review.",
+  "topMissingLocal": [
+    {
+      "id": "0021701891",
+      "name": "Nextlink",
+      "zipMarkets": 3264,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/nextlinkinternet.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016555849",
+      "name": "ZAYO GROUP LLC",
+      "zipMarkets": 3184,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/zayo.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003733813",
+      "name": "TPx Communications",
+      "zipMarkets": 2531,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/tpx.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024062309",
+      "name": "Rise Broadband",
+      "zipMarkets": 2075,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/risebroadband.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018421941",
+      "name": "Quantum Fiber",
+      "zipMarkets": 1608,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/quantumfiber.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003510195",
+      "name": "Lightpath",
+      "zipMarkets": 1502,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/lightpathfiber.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0009846494",
+      "name": "Hotwire Communications",
+      "zipMarkets": 1264,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/hotwirecommunications.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020926788",
+      "name": "GigFire",
+      "zipMarkets": 1260,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/gigfire.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0029595170",
+      "name": "Wisper ISP, LLC",
+      "zipMarkets": 1199,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wisper%20ISP%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004948105",
+      "name": "TDS Telecom",
+      "zipMarkets": 1051,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/tdstelecom.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0006097711",
+      "name": "FirstLight Fiber",
+      "zipMarkets": 1050,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/FirstLight%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002930980",
+      "name": "W A T C H TV",
+      "zipMarkets": 1004,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/W%20A%20T%20C%20H%20TV?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0035509769",
+      "name": "MN FWA Buyer",
+      "zipMarkets": 890,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/MN%20FWA%20Buyer?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015336449",
+      "name": "Breezeline",
+      "zipMarkets": 857,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/breezeline.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002621951",
+      "name": "Midco",
+      "zipMarkets": 780,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/midco.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0034742437",
+      "name": "Uniti Fiber GulfCo LLC",
+      "zipMarkets": 686,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Uniti%20Fiber%20GulfCo%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028957306",
+      "name": "Point Broadband Fiber Holding LLC",
+      "zipMarkets": 660,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Point%20Broadband%20Fiber%20Holding%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014817357",
+      "name": "UPN",
+      "zipMarkets": 645,
+      "method": "initials",
+      "logoCandidate": "",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015017189",
+      "name": "Bug Tussel Wireless",
+      "zipMarkets": 593,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Bug%20Tussel%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007566961",
+      "name": "TWN Communications",
+      "zipMarkets": 568,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/TWN%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001607225",
+      "name": "Viaero Wireless",
+      "zipMarkets": 549,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Viaero%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025151754",
+      "name": "Mercury Fiber",
+      "zipMarkets": 522,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Mercury%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003783123",
+      "name": "Valor Telecommunications of Texas, LP",
+      "zipMarkets": 496,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Valor%20Telecommunications%20of%20Texas%2C%20LP?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0029721511",
+      "name": "Conexon Connect LLC",
+      "zipMarkets": 485,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Conexon%20Connect%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025511759",
+      "name": "Everstream",
+      "zipMarkets": 456,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Everstream?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002064145",
+      "name": "Shentel",
+      "zipMarkets": 442,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/shentel.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003806668",
+      "name": "Cspire",
+      "zipMarkets": 434,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Cspire?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025148065",
+      "name": "Starry Inc",
+      "zipMarkets": 433,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/starry.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020434767",
+      "name": "CSpire Wireless",
+      "zipMarkets": 433,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/CSpire%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011548526",
+      "name": "PenTeleData",
+      "zipMarkets": 405,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/PenTeleData?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004965141",
+      "name": "Fusion",
+      "zipMarkets": 398,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Fusion?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016873374",
+      "name": "BridgeMAXX Suncoast Broadband",
+      "zipMarkets": 391,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/BridgeMAXX%20Suncoast%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020449831",
+      "name": "Ohio Transparent Telecom",
+      "zipMarkets": 389,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ohio%20Transparent%20Telecom?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0019066034",
+      "name": "Cogent Communication",
+      "zipMarkets": 381,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/cogentco.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003645843",
+      "name": "VTel Wireless Inc",
+      "zipMarkets": 360,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/VTel%20Wireless%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003765617",
+      "name": "ArmstrongUtilitiesInc",
+      "zipMarkets": 360,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ArmstrongUtilitiesInc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030753966",
+      "name": "unWired Broadband",
+      "zipMarkets": 357,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/unWired%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0019964311",
+      "name": "KWIKOM Communications",
+      "zipMarkets": 354,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/KWIKOM%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0029237369",
+      "name": "Vyve Broadband",
+      "zipMarkets": 343,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Vyve%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027133545",
+      "name": "Zito Media",
+      "zipMarkets": 328,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Zito%20Media?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027345693",
+      "name": "Everstream",
+      "zipMarkets": 314,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Everstream?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007690258",
+      "name": "ClearWave",
+      "zipMarkets": 314,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ClearWave?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015573256",
+      "name": "Bertram Communications",
+      "zipMarkets": 310,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Bertram%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020855656",
+      "name": "Cal.net",
+      "zipMarkets": 288,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Cal.net?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0008538555",
+      "name": "ACD.net",
+      "zipMarkets": 282,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ACD.net?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0008590846",
+      "name": "123.NET Inc",
+      "zipMarkets": 278,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/123.NET%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016085920",
+      "name": "Atlink Services",
+      "zipMarkets": 272,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Atlink%20Services?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018779009",
+      "name": "Vast Networks",
+      "zipMarkets": 267,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Vast%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023716145",
+      "name": "Smart Way Communications",
+      "zipMarkets": 262,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Smart%20Way%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024049215",
+      "name": "Surf Internet",
+      "zipMarkets": 260,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Surf%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026369231",
+      "name": "Redzone Wireless LLC",
+      "zipMarkets": 258,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Redzone%20Wireless%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005044375",
+      "name": "Fusion Cloud Services, Inc.",
+      "zipMarkets": 258,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Fusion%20Cloud%20Services%2C%20Inc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0017535386",
+      "name": "VTX Communications, LLC",
+      "zipMarkets": 257,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/VTX%20Communications%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0019297043",
+      "name": "Webpass, Inc.",
+      "zipMarkets": 247,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Webpass%2C%20Inc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018092593",
+      "name": "Visionary Broadband",
+      "zipMarkets": 213,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Visionary%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0009558909",
+      "name": "DigitalPath Inc",
+      "zipMarkets": 208,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/DigitalPath%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007427487",
+      "name": "Logix Communications LP",
+      "zipMarkets": 207,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Logix%20Communications%20LP?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016096752",
+      "name": "MetaLINK Technologies Inc",
+      "zipMarkets": 206,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/MetaLINK%20Technologies%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0013358395",
+      "name": "Etheric Networks",
+      "zipMarkets": 201,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Etheric%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0008064941",
+      "name": "AMA TechTel Communications",
+      "zipMarkets": 197,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/AMA%20TechTel%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0008410102",
+      "name": "Summit Broadband Inc.",
+      "zipMarkets": 195,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Summit%20Broadband%20Inc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023524705",
+      "name": "All Points Broadband",
+      "zipMarkets": 194,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/All%20Points%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020655486",
+      "name": "Aureon Communications, L.L.C.",
+      "zipMarkets": 193,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Aureon%20Communications%2C%20L.L.C.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024368151",
+      "name": "DQE Communications LLC",
+      "zipMarkets": 192,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/DQE%20Communications%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024930141",
+      "name": "Mercury Fiber",
+      "zipMarkets": 188,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Mercury%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018678110",
+      "name": "Wave Internet Technologies LLC",
+      "zipMarkets": 186,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wave%20Internet%20Technologies%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015798648",
+      "name": "IdeaTek",
+      "zipMarkets": 186,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/IdeaTek?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021833611",
+      "name": "PA.net",
+      "zipMarkets": 185,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/PA.net?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0033681230",
+      "name": "360 Broadband",
+      "zipMarkets": 185,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/360%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025942202",
+      "name": "Conxxus",
+      "zipMarkets": 183,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Conxxus?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007738446",
+      "name": "US Signal Company",
+      "zipMarkets": 181,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/US%20Signal%20Company?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004381380",
+      "name": "Great Plains Communications LLC",
+      "zipMarkets": 179,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Great%20Plains%20Communications%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003219227",
+      "name": "Blue Ridge Cable Technologies",
+      "zipMarkets": 178,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Blue%20Ridge%20Cable%20Technologies?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003734183",
+      "name": "Xtel Communications",
+      "zipMarkets": 174,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Xtel%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0006118814",
+      "name": "MVTV Wireless",
+      "zipMarkets": 173,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/MVTV%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0031743610",
+      "name": "Upward Broadband LLC",
+      "zipMarkets": 172,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Upward%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015340417",
+      "name": "Great Plains Broadband LLC",
+      "zipMarkets": 172,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Great%20Plains%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0032830051",
+      "name": "Ezee Fiber",
+      "zipMarkets": 171,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ezee%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0000017640",
+      "name": "Blue Stream",
+      "zipMarkets": 169,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Blue%20Stream?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018282137",
+      "name": "BAI Connect",
+      "zipMarkets": 169,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/BAI%20Connect?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023973480",
+      "name": "Neubeam",
+      "zipMarkets": 164,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Neubeam?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0031654841",
+      "name": "Metro Wireless",
+      "zipMarkets": 162,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Metro%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0009572884",
+      "name": "Ethos Broadband",
+      "zipMarkets": 162,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ethos%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0035883883",
+      "name": "Tristate Wi-Fi by Wi-Fiber",
+      "zipMarkets": 159,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Tristate%20Wi-Fi%20by%20Wi-Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0013769708",
+      "name": "Hunter Communications Inc",
+      "zipMarkets": 159,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Hunter%20Communications%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027932664",
+      "name": "SkyPacket",
+      "zipMarkets": 157,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/SkyPacket?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0013869250",
+      "name": "Unwired Ltd",
+      "zipMarkets": 157,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Unwired%20Ltd?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003767639",
+      "name": "TDS Telecom",
+      "zipMarkets": 155,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/tdstelecom.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014499438",
+      "name": "Rapid Systems",
+      "zipMarkets": 154,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Rapid%20Systems?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0017633405",
+      "name": "Total HighSpeed Internet Solutions",
+      "zipMarkets": 153,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Total%20HighSpeed%20Internet%20Solutions?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016079766",
+      "name": "Sonic Telecom, LLC",
+      "zipMarkets": 152,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Sonic%20Telecom%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007472319",
+      "name": "Stratus Networks Inc",
+      "zipMarkets": 150,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Stratus%20Networks%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001700863",
+      "name": "Pioneer Telephone Cooperative, Inc.",
+      "zipMarkets": 149,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Pioneer%20Telephone%20Cooperative%2C%20Inc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023093818",
+      "name": "In The Stix Broadband| LLC",
+      "zipMarkets": 146,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/In%20The%20Stix%20Broadband%7C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002430684",
+      "name": "Golden West Telecommunications",
+      "zipMarkets": 146,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Golden%20West%20Telecommunications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004325205",
+      "name": "Monmouth Telephone & Telegraph",
+      "zipMarkets": 144,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Monmouth%20Telephone%20%26%20Telegraph?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016095432",
+      "name": "Believe Broadband",
+      "zipMarkets": 143,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Believe%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018706002",
+      "name": "Vistabeam",
+      "zipMarkets": 143,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Vistabeam?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011412129",
+      "name": "SLICFiber",
+      "zipMarkets": 142,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/SLICFiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018269993",
+      "name": "Swyft Connect",
+      "zipMarkets": 134,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Swyft%20Connect?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007877517",
+      "name": "Syringa Networks, LLC",
+      "zipMarkets": 134,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Syringa%20Networks%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027535764",
+      "name": "Chisholm Broadband",
+      "zipMarkets": 133,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Chisholm%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014061097",
+      "name": "Aeronet Wireless Broadband LLC",
+      "zipMarkets": 132,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Aeronet%20Wireless%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001731470",
+      "name": "Claro",
+      "zipMarkets": 131,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Claro?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018137133",
+      "name": "Skyrunner Inc",
+      "zipMarkets": 131,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Skyrunner%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0012841458",
+      "name": "Neptuno Media",
+      "zipMarkets": 130,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Neptuno%20Media?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007864895",
+      "name": "Right Fiber",
+      "zipMarkets": 130,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Right%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0034671891",
+      "name": "Aristotle",
+      "zipMarkets": 130,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Aristotle?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024170359",
+      "name": "Vexus Fiber",
+      "zipMarkets": 130,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Vexus%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003737673",
+      "name": "Service Electric Cablevision,Inc.",
+      "zipMarkets": 129,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Service%20Electric%20Cablevision%2CInc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016230526",
+      "name": "Succeed.Net",
+      "zipMarkets": 129,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Succeed.Net?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023758238",
+      "name": "Bluepeak",
+      "zipMarkets": 128,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Bluepeak?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001844554",
+      "name": "NCREN",
+      "zipMarkets": 127,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/NCREN?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0013778857",
+      "name": "Liberty",
+      "zipMarkets": 126,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Liberty?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001940022",
+      "name": "Carolina West Wireless",
+      "zipMarkets": 126,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Carolina%20West%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0037494820",
+      "name": "E-vergent",
+      "zipMarkets": 126,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/E-vergent?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001568880",
+      "name": "GCI Communication Corp.",
+      "zipMarkets": 126,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/GCI%20Communication%20Corp.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027756949",
+      "name": "Hudson Valley Wireless",
+      "zipMarkets": 125,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Hudson%20Valley%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0006796643",
+      "name": "Armstrong Telecommunications Inc",
+      "zipMarkets": 125,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Armstrong%20Telecommunications%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023076508",
+      "name": "Midwest Energy & Communications",
+      "zipMarkets": 125,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Midwest%20Energy%20%26%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024730574",
+      "name": "DM Wireless LLC",
+      "zipMarkets": 124,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/DM%20Wireless%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021999305",
+      "name": "OSNET Wireless",
+      "zipMarkets": 124,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/OSNET%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020444741",
+      "name": "Choice Broadband",
+      "zipMarkets": 123,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Choice%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028956738",
+      "name": "RiverStreet Networks",
+      "zipMarkets": 121,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/RiverStreet%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025296351",
+      "name": "Wisp West, Celerity Internet",
+      "zipMarkets": 121,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wisp%20West%2C%20Celerity%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011227055",
+      "name": "NoaNet",
+      "zipMarkets": 121,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/NoaNet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014281588",
+      "name": "Citynet LLC",
+      "zipMarkets": 119,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Citynet%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016179855",
+      "name": "Anthem Broadband",
+      "zipMarkets": 119,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Anthem%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030112031",
+      "name": "PCs for People",
+      "zipMarkets": 118,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/PCs%20for%20People?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026771139",
+      "name": "Xtratyme Technologies Incorporated",
+      "zipMarkets": 117,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Xtratyme%20Technologies%20Incorporated?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030000723",
+      "name": "Netafy",
+      "zipMarkets": 115,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Netafy?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018207738",
+      "name": "Peninsula Fiber Network",
+      "zipMarkets": 115,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Peninsula%20Fiber%20Network?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020208500",
+      "name": "On-Ramp Indiana Inc",
+      "zipMarkets": 114,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/On-Ramp%20Indiana%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026646661",
+      "name": "GoNetspeed",
+      "zipMarkets": 113,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/GoNetspeed?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030804611",
+      "name": "Greenlight Networks",
+      "zipMarkets": 113,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Greenlight%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016098931",
+      "name": "Amplex Wireless",
+      "zipMarkets": 113,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Amplex%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003722410",
+      "name": "Northwest Communications, Inc.",
+      "zipMarkets": 113,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Northwest%20Communications%2C%20Inc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011119633",
+      "name": "Great Works Internet",
+      "zipMarkets": 112,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Great%20Works%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0010480978",
+      "name": "Allo Communications LLC",
+      "zipMarkets": 112,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Allo%20Communications%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0019496462",
+      "name": "Bloosurf LLC",
+      "zipMarkets": 111,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Bloosurf%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021977418",
+      "name": "Western Iowa Wireless",
+      "zipMarkets": 110,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Western%20Iowa%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014973705",
+      "name": "Lightspeed Networks",
+      "zipMarkets": 110,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Lightspeed%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0013397740",
+      "name": "Empire Long Distance Corporation",
+      "zipMarkets": 109,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Empire%20Long%20Distance%20Corporation?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016087876",
+      "name": "United Fiber",
+      "zipMarkets": 109,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/United%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0029822541",
+      "name": "Centric Fiber",
+      "zipMarkets": 108,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Centric%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016368920",
+      "name": "Hillbilly Wireless",
+      "zipMarkets": 108,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Hillbilly%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024065591",
+      "name": "Wireless Partners, LLC",
+      "zipMarkets": 106,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wireless%20Partners%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0032006249",
+      "name": "Ripple Fiber",
+      "zipMarkets": 105,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ripple%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0035811397",
+      "name": "Kwikbit",
+      "zipMarkets": 105,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Kwikbit?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003764487",
+      "name": "First Communications",
+      "zipMarkets": 105,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/First%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026675546",
+      "name": "Ting",
+      "zipMarkets": 104,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ting?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002735751",
+      "name": "Board of Trustees, Northern Michigan University",
+      "zipMarkets": 104,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Board%20of%20Trustees%2C%20Northern%20Michigan%20University?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004349734",
+      "name": "Clear Rate",
+      "zipMarkets": 102,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Clear%20Rate?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002505519",
+      "name": "Grand River Mutual Telephone Corporation",
+      "zipMarkets": 102,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Grand%20River%20Mutual%20Telephone%20Corporation?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0009118415",
+      "name": "Dobson Fiber",
+      "zipMarkets": 101,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Dobson%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004943221",
+      "name": "Peoples Communications",
+      "zipMarkets": 101,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Peoples%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016094708",
+      "name": "Air Advantage",
+      "zipMarkets": 100,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Air%20Advantage?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0006791602",
+      "name": "WIN LLC",
+      "zipMarkets": 100,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/WIN%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0009254095",
+      "name": "Brown Dog Networks",
+      "zipMarkets": 100,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Brown%20Dog%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003775244",
+      "name": "lumos",
+      "zipMarkets": 99,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/lumos?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005017298",
+      "name": "Troy Cablevision, Inc.",
+      "zipMarkets": 99,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Troy%20Cablevision%2C%20Inc.?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020854725",
+      "name": "Air Link Rural Broadband LLC",
+      "zipMarkets": 99,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Air%20Link%20Rural%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025360173",
+      "name": "Plains Internet LLC",
+      "zipMarkets": 99,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Plains%20Internet%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0033699505",
+      "name": "Virginia Broadband LLC",
+      "zipMarkets": 98,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Virginia%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015457351",
+      "name": "Kellin Communications",
+      "zipMarkets": 97,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Kellin%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0033249921",
+      "name": "Element8",
+      "zipMarkets": 96,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Element8?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014531073",
+      "name": "Allied Telecom Group LLC",
+      "zipMarkets": 95,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Allied%20Telecom%20Group%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003738655",
+      "name": "REV",
+      "zipMarkets": 95,
+      "method": "initials",
+      "logoCandidate": "",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027669977",
+      "name": "WeLink Communications Inc",
+      "zipMarkets": 95,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/WeLink%20Communications%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024688079",
+      "name": "Sail Internet",
+      "zipMarkets": 95,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Sail%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0022516330",
+      "name": "TDS Telecom",
+      "zipMarkets": 94,
+      "method": "known_domain",
+      "logoCandidate": "https://img.logo.dev/tdstelecom.com?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0031708613",
+      "name": "Vero Fiber",
+      "zipMarkets": 94,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Vero%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030204085",
+      "name": "Utah Broadband",
+      "zipMarkets": 94,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Utah%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005813316",
+      "name": "Pavlov Media",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Pavlov%20Media?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030311567",
+      "name": "Highline Internet",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Highline%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005097407",
+      "name": "SDN Communications",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/SDN%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005667076",
+      "name": "Comelec Internet Services",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Comelec%20Internet%20Services?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026075481",
+      "name": "i3 Broadband",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/i3%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0022810253",
+      "name": "AERUX BROADBAND",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/AERUX%20BROADBAND?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004339800",
+      "name": "Beehive Broadband",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Beehive%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0022205454",
+      "name": "SenaWave",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/SenaWave?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025297086",
+      "name": "AirFiber WISP",
+      "zipMarkets": 93,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/AirFiber%20WISP?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0006831713",
+      "name": "Skywire Networks",
+      "zipMarkets": 92,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Skywire%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0032580888",
+      "name": "Omni Fiber",
+      "zipMarkets": 92,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Omni%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018424440",
+      "name": "Lumos",
+      "zipMarkets": 92,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Lumos?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016004087",
+      "name": "Utah Telecommunication Open Infrastructure Agency",
+      "zipMarkets": 92,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Utah%20Telecommunication%20Open%20Infrastructure%20Agency?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027729573",
+      "name": "Firefly Fiber Broadband",
+      "zipMarkets": 91,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Firefly%20Fiber%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015592397",
+      "name": "Wired or Wireless Inc",
+      "zipMarkets": 91,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wired%20or%20Wireless%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003713906",
+      "name": "GoNetspeed",
+      "zipMarkets": 90,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/GoNetspeed?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018675256",
+      "name": "Micrologic",
+      "zipMarkets": 90,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Micrologic?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025619222",
+      "name": "Xiber LLC",
+      "zipMarkets": 89,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Xiber%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002388882",
+      "name": "Northeast Nebraska Telephone Company",
+      "zipMarkets": 89,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Northeast%20Nebraska%20Telephone%20Company?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001520980",
+      "name": "Hawaiian Telcom",
+      "zipMarkets": 89,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Hawaiian%20Telcom?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021234265",
+      "name": "VPNet",
+      "zipMarkets": 88,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/VPNet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003754785",
+      "name": "Service Electric Cable TV",
+      "zipMarkets": 88,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Service%20Electric%20Cable%20TV?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020088050",
+      "name": "Nuvera Communications",
+      "zipMarkets": 88,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Nuvera%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027924034",
+      "name": "Rural Telecommunications of America",
+      "zipMarkets": 88,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Rural%20Telecommunications%20of%20America?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028719698",
+      "name": "Bresco Broadband",
+      "zipMarkets": 87,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Bresco%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018547828",
+      "name": "Telefonica",
+      "zipMarkets": 86,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Telefonica?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030289649",
+      "name": "Connect2First",
+      "zipMarkets": 86,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Connect2First?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018293175",
+      "name": "Internet Services LLC",
+      "zipMarkets": 86,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Internet%20Services%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005059779",
+      "name": "NKTELCO - Goldstar",
+      "zipMarkets": 85,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/NKTELCO%20-%20Goldstar?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028909596",
+      "name": "Lakeland Internet",
+      "zipMarkets": 85,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Lakeland%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021274055",
+      "name": "Zentro",
+      "zipMarkets": 84,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Zentro?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0033105487",
+      "name": "FiberFirst, LLC",
+      "zipMarkets": 84,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/FiberFirst%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016893455",
+      "name": "Kansas Broadband Internet",
+      "zipMarkets": 83,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Kansas%20Broadband%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0033205766",
+      "name": "Syntrio",
+      "zipMarkets": 83,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Syntrio?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003666435",
+      "name": "NH Broadband",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/NH%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003785318",
+      "name": "HiawathaBroadbandCommunicationsInc",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/HiawathaBroadbandCommunicationsInc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028569010",
+      "name": "Stimulus Technologies",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Stimulus%20Technologies?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002334225",
+      "name": "Craw Kan Telephone Cooperative Inc",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Craw%20Kan%20Telephone%20Cooperative%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002323731",
+      "name": "KanOkla Communications",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/KanOkla%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002336105",
+      "name": "Nex-Tech",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Nex-Tech?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0017159856",
+      "name": "Cirra Networks",
+      "zipMarkets": 82,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Cirra%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001791995",
+      "name": "Inter-Mountain Cable Inc",
+      "zipMarkets": 81,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Inter-Mountain%20Cable%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001687979",
+      "name": "Guadalupe Valley Electric Coop",
+      "zipMarkets": 81,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Guadalupe%20Valley%20Electric%20Coop?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0031691322",
+      "name": "IQ Fiber",
+      "zipMarkets": 80,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/IQ%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001951144",
+      "name": "FOCUS BROADBAND",
+      "zipMarkets": 80,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/FOCUS%20BROADBAND?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023650807",
+      "name": "Fybercom LLC",
+      "zipMarkets": 80,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Fybercom%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011563277",
+      "name": "isp.net",
+      "zipMarkets": 80,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/isp.net?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028990836",
+      "name": "Zeta Broadband",
+      "zipMarkets": 79,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Zeta%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005283221",
+      "name": "MCTV",
+      "zipMarkets": 79,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/MCTV?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018590729",
+      "name": "Mainstream Fiber Networks LLC",
+      "zipMarkets": 79,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Mainstream%20Fiber%20Networks%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003741550",
+      "name": "ITC",
+      "zipMarkets": 79,
+      "method": "initials",
+      "logoCandidate": "",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016083198",
+      "name": "Consolidated Smart Broadband Systems",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Consolidated%20Smart%20Broadband%20Systems?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004331047",
+      "name": "Thacker-Grigsby Telephone Co Inc",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Thacker-Grigsby%20Telephone%20Co%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018976985",
+      "name": "M3 Wireless",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/M3%20Wireless?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027364959",
+      "name": "Truestream",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Truestream?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004322665",
+      "name": "ARVIG",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ARVIG?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014107205",
+      "name": "Royell Communications Inc",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Royell%20Communications%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0029531852",
+      "name": "ElektraFi LLC",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ElektraFi%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016715682",
+      "name": "Gtek Communications",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Gtek%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021389366",
+      "name": "Ridge Wireless Inc",
+      "zipMarkets": 78,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ridge%20Wireless%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023418973",
+      "name": "Urban Networks Inc",
+      "zipMarkets": 77,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Urban%20Networks%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020176699",
+      "name": "Fatbeam",
+      "zipMarkets": 77,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Fatbeam?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018168377",
+      "name": "KC Web",
+      "zipMarkets": 77,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/KC%20Web?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011210416",
+      "name": "Hunt Telecommunications",
+      "zipMarkets": 76,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Hunt%20Telecommunications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025801879",
+      "name": "LiteWire",
+      "zipMarkets": 76,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/LiteWire?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028543437",
+      "name": "Crowsnest Broadband LLC",
+      "zipMarkets": 75,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Crowsnest%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0012882643",
+      "name": "Pine Cellular Phones",
+      "zipMarkets": 75,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Pine%20Cellular%20Phones?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0010601185",
+      "name": "Foremost Telecommunications",
+      "zipMarkets": 75,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Foremost%20Telecommunications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027343177",
+      "name": "Andrena",
+      "zipMarkets": 74,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Andrena?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024109449",
+      "name": "BCI Mississippi Broadband LLC",
+      "zipMarkets": 74,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/BCI%20Mississippi%20Broadband%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021883640",
+      "name": "ArkLaNet",
+      "zipMarkets": 74,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ArkLaNet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004342473",
+      "name": "AVS Broadband",
+      "zipMarkets": 74,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/AVS%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0032168924",
+      "name": "Everfast Fiber",
+      "zipMarkets": 74,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Everfast%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024022451",
+      "name": "Foremost Telecommunications",
+      "zipMarkets": 74,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Foremost%20Telecommunications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0031547557",
+      "name": "Optical Communications Group Inc",
+      "zipMarkets": 73,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Optical%20Communications%20Group%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016079956",
+      "name": "Fourway",
+      "zipMarkets": 73,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Fourway?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004821989",
+      "name": "Illinois Net",
+      "zipMarkets": 73,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Illinois%20Net?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026290791",
+      "name": "Net Vision Communications",
+      "zipMarkets": 73,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Net%20Vision%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0024866964",
+      "name": "Hot Spot Broadband Inc",
+      "zipMarkets": 73,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Hot%20Spot%20Broadband%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0016251530",
+      "name": "Joink",
+      "zipMarkets": 72,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Joink?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027154608",
+      "name": "HomeWorks Connect",
+      "zipMarkets": 72,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/HomeWorks%20Connect?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0032869554",
+      "name": "Intrepid Fiber Networks",
+      "zipMarkets": 72,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Intrepid%20Fiber%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002644953",
+      "name": "PAUL BUNYAN COMMUNICATIONS",
+      "zipMarkets": 72,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/PAUL%20BUNYAN%20COMMUNICATIONS?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0009633983",
+      "name": "Alyrica",
+      "zipMarkets": 72,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Alyrica?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002531879",
+      "name": "Mark Twain Communications Company",
+      "zipMarkets": 71,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Mark%20Twain%20Communications%20Company?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004530812",
+      "name": "Kit Carson Internet",
+      "zipMarkets": 71,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Kit%20Carson%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018591826",
+      "name": "Worldnet Telecommunications",
+      "zipMarkets": 70,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Worldnet%20Telecommunications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0019156843",
+      "name": "North Coast Wireless Communications LLC",
+      "zipMarkets": 70,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/North%20Coast%20Wireless%20Communications%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026476333",
+      "name": "Stealth Broadband",
+      "zipMarkets": 70,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Stealth%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027379676",
+      "name": "ECFiber",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ECFiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004322350",
+      "name": "West Carolina Rural Telephone Cooperative Inc",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/West%20Carolina%20Rural%20Telephone%20Cooperative%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011414059",
+      "name": "United Communications Inc",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/United%20Communications%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0026694422",
+      "name": "UpNetWI",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/UpNetWI?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002320430",
+      "name": "Nex-Tech",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Nex-Tech?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0001607845",
+      "name": "ENMR Telephone Cooperative",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ENMR%20Telephone%20Cooperative?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0007011331",
+      "name": "White Cloud Communications",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/White%20Cloud%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020611620",
+      "name": "CentraCom",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/CentraCom?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018795427",
+      "name": "NMSurf",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/NMSurf?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0017389735",
+      "name": "Race Communications",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Race%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018247254",
+      "name": "101Netlink",
+      "zipMarkets": 69,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/101Netlink?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0012037123",
+      "name": "CMS Internet",
+      "zipMarkets": 68,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/CMS%20Internet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015683816",
+      "name": "ImOn Communications LLC",
+      "zipMarkets": 68,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ImOn%20Communications%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003784477",
+      "name": "Venture Communications Cooperative Inc",
+      "zipMarkets": 68,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Venture%20Communications%20Cooperative%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023480676",
+      "name": "San Diego Broadband",
+      "zipMarkets": 68,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/San%20Diego%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0011167079",
+      "name": "Salsgiver Inc",
+      "zipMarkets": 67,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Salsgiver%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0005030200",
+      "name": "LiveWireNet",
+      "zipMarkets": 67,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/LiveWireNet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028416626",
+      "name": "SimpleFiber Communications| SimpleFiber",
+      "zipMarkets": 66,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/SimpleFiber%20Communications%7C%20SimpleFiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0030198535",
+      "name": "Choptank Fiber, LLC",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Choptank%20Fiber%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0028145480",
+      "name": "Lockridge Networks",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Lockridge%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004327201",
+      "name": "Wabash Communications",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wabash%20Communications?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0027815794",
+      "name": "Wave Rural Connect, LLC",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Wave%20Rural%20Connect%2C%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0008358285",
+      "name": "Smartcom Telephone LLC",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Smartcom%20Telephone%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0021431440",
+      "name": "Ayera Technologies Inc",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ayera%20Technologies%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018525139",
+      "name": "Cruzio",
+      "zipMarkets": 65,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Cruzio?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025826207",
+      "name": "CarolinaConnect Cooperative Inc",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/CarolinaConnect%20Cooperative%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0034760900",
+      "name": "Tillman Fiber",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Tillman%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0003740040",
+      "name": "Polar Telecommunications Inc",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Polar%20Telecommunications%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0020338323",
+      "name": "Big River Broadband",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Big%20River%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0004940664",
+      "name": "Diode Cable Company",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Diode%20Cable%20Company?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023896962",
+      "name": "ZochNet",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/ZochNet?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0015656606",
+      "name": "Intermax Networks",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Intermax%20Networks?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0018122879",
+      "name": "Ethos Broadband",
+      "zipMarkets": 64,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Ethos%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0025753252",
+      "name": "Pilot Fiber",
+      "zipMarkets": 63,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Pilot%20Fiber?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0002432672",
+      "name": "Alliance Communications Cooperative Inc",
+      "zipMarkets": 63,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Alliance%20Communications%20Cooperative%20Inc?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0014645576",
+      "name": "Western Broadband",
+      "zipMarkets": 63,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/Western%20Broadband?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0010766228",
+      "name": "First Step Internet LLC",
+      "zipMarkets": 63,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/First%20Step%20Internet%20LLC?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    },
+    {
+      "id": "0023381999",
+      "name": "HDER LINK",
+      "zipMarkets": 62,
+      "method": "name_lookup",
+      "logoCandidate": "https://img.logo.dev/name/HDER%20LINK?token=REDACTED&size=128&format=webp&fallback=404",
+      "domainVerified": "not_live_checked"
+    }
+  ]
+}

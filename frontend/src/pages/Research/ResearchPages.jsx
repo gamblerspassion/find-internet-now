@@ -1,0 +1,96 @@
+import { useParams, Link } from "react-router-dom";
+import { Download } from "lucide-react";
+import { useResource } from "@/hooks/useResource";
+import { loaders } from "@/data/routeLoaders";
+import { Loading, EmptyState, DemoBadge } from "@/components/layout/Primitives";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { FindingBlock, Citations, Methodology } from "@/components/research/Research";
+import { Seo, ld } from "@/seo/Seo";
+import { LocationSearch } from "@/components/search/LocationSearch";
+
+export function ResearchHome() {
+  const res = useResource(loaders.research());
+  if (res.status !== "success") return <Loading />;
+  const [lead, ...rest] = res.data.articles;
+  return (
+    <>
+      <Seo title="Broadband Research Center" description="Original national broadband research: competition, speeds, geographic differences and connection alternatives." path="/research" />
+      <div className="border-b-2 border-ink bg-white">
+        <div className="fin-container py-12">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Research", href: "/research" }]} />
+          <p className="fin-eyebrow mt-6">Broadband intelligence</p>
+          <h1 className="mt-2 max-w-4xl font-display text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-6xl">Original research on how America connects.</h1>
+        </div>
+      </div>
+      <div className="fin-container grid gap-10 py-12 lg:grid-cols-[1.5fr_1fr]">
+        {lead && (
+          <Link to={`/research/${lead.slug}`} className="group block" data-testid={`research-lead-${lead.slug}`}>
+            <div className="fin-rule mb-5" />
+            <p className="fin-eyebrow">{lead.category} · {lead.published}</p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight group-hover:text-electric sm:text-4xl">{lead.title}</h2>
+            <p className="fin-lede mt-3">{lead.dek}</p>
+            {lead.findings[0] && <div className="mt-6"><FindingBlock finding={lead.findings[0]} /></div>}
+          </Link>
+        )}
+        <ul className="divide-y-2 divide-line border-y-2 border-ink">
+          {rest.map((a) => (
+            <li key={a.slug}><Link to={`/research/${a.slug}`} className="group block py-5" data-testid={`research-item-${a.slug}`}>
+              <p className="fin-eyebrow">{a.category}</p>
+              <h2 className="mt-1.5 font-display text-xl font-bold group-hover:text-electric">{a.title}</h2>
+              <p className="mt-1 text-sm text-slate">{a.dek}</p>
+            </Link></li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
+
+export function ResearchArticle() {
+  const { slug } = useParams();
+  const res = useResource(loaders.article(slug));
+  if (res.status !== "success") return <Loading />;
+  const { article: a } = res.data;
+  if (!a) return <div className="fin-container py-20"><EmptyState title="Article not found." testId="article-not-found" /></div>;
+  return (
+    <article data-testid="research-article">
+      <Seo title={a.title} description={a.dek} path={`/research/${a.slug}`} jsonLd={[ld.article(a)]} />
+      <header className="border-b-2 border-ink bg-mist fin-grid-bg">
+        <div className="fin-container max-w-4xl py-14">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Research", href: "/research" }, { label: a.title, href: `/research/${a.slug}` }]} />
+          <p className="fin-eyebrow mt-6">{a.category} · {a.published}</p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">{a.title}</h1>
+          <p className="fin-lede mt-4">{a.dek}</p>
+          {a.isFixture && <div className="mt-4"><DemoBadge label="Demo article" /></div>}
+        </div>
+      </header>
+      <div className="fin-container grid max-w-6xl gap-12 py-12 lg:grid-cols-[1fr_300px]">
+        <div className="space-y-10">
+          {a.body.map((b, i) => (
+            <section key={b.heading}>
+              <h2 className="font-display text-2xl font-bold">{b.heading}</h2>
+              <p className="mt-3 text-[17px] leading-relaxed text-slate">{b.text}</p>
+              {a.findings[i] && <div className="mt-6"><FindingBlock finding={a.findings[i]} featured /></div>}
+            </section>
+          ))}
+          {a.findings.slice(a.body.length).map((f) => <FindingBlock key={f.id} finding={f} />)}
+          <Methodology text="Article methodology is supplied with each research release." />
+          <div className="rounded-lg border-2 border-ink bg-mist p-5" data-testid="research-to-local-shopping">
+            <h2 className="font-display text-xl font-bold">Apply this research to your area</h2>
+            <p className="my-3 text-sm text-slate">National research describes reported network patterns, not a quote for your home. Search a ZIP to view its actual provider records, local comparisons, and address-check options.</p>
+            <LocationSearch variant="compact" testPrefix="research-to-local" />
+          </div>
+        </div>
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          {a.datasets.length > 0 && (
+            <div className="rounded-lg border-2 border-ink p-5" data-testid="article-datasets">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink">Datasets</p>
+              <ul className="mt-3 space-y-2">{a.datasets.map((d) => <li key={d.url}><a href={d.url} className="fin-link inline-flex items-center gap-1.5 text-sm" download><Download className="h-3.5 w-3.5" />{d.label} ({d.format})</a></li>)}</ul>
+            </div>
+          )}
+          <div className="rounded-lg border-2 border-line p-5"><p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">Sources</p><Citations citations={a.citations} /></div>
+        </aside>
+      </div>
+    </article>
+  );
+}

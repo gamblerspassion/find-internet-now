@@ -1,0 +1,240 @@
+{
+  "schema": "fin.city-geo18-analysis.v1",
+  "national_statistics": {
+    "seo_city_candidates_examined": 2585,
+    "geo18_measured_city_comparisons": 1106,
+    "insufficient_comparable_zip_evidence": 262,
+    "no_material_fiber_variation": 1217
+  },
+  "samples": [
+    {
+      "state": "AK",
+      "city": "Anchorage",
+      "slug": "anchorage",
+      "lower": [
+        "99516",
+        [
+          0.17,
+          "0004991444"
+        ]
+      ],
+      "higher": [
+        "99517",
+        [
+          44.79,
+          "0004991444"
+        ]
+      ]
+    },
+    {
+      "state": "AK",
+      "city": "Healy",
+      "slug": "healy",
+      "lower": [
+        "99760",
+        [
+          0.13,
+          "0004991444"
+        ]
+      ],
+      "higher": [
+        "99743",
+        [
+          27.29,
+          "0001573427"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Sylacauga",
+      "slug": "sylacauga",
+      "lower": [
+        "35149",
+        [
+          3.29,
+          "0030264402"
+        ]
+      ],
+      "higher": [
+        "35150",
+        [
+          61.95,
+          "0001745603"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Bessemer",
+      "slug": "bessemer",
+      "lower": [
+        "35020",
+        [
+          36.82,
+          "att"
+        ]
+      ],
+      "higher": [
+        "35022",
+        [
+          72.89,
+          "att"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "BIRMINGHAM",
+      "slug": "birmingham",
+      "lower": [
+        "35234",
+        [
+          19.46,
+          "att"
+        ]
+      ],
+      "higher": [
+        "35215",
+        [
+          80.16,
+          "att"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Clanton",
+      "slug": "clanton",
+      "lower": [
+        "35046",
+        [
+          63.58,
+          "0029779642"
+        ]
+      ],
+      "higher": [
+        "35045",
+        [
+          97.09,
+          "0029779642"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Pell City",
+      "slug": "pell-city",
+      "lower": [
+        "35125",
+        [
+          45.08,
+          "brightspeed"
+        ]
+      ],
+      "higher": [
+        "35054",
+        [
+          67.85,
+          "brightspeed"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Cullman",
+      "slug": "cullman",
+      "lower": [
+        "35055",
+        [
+          36.68,
+          "att"
+        ]
+      ],
+      "higher": [
+        "35058",
+        [
+          81.19,
+          "0030900039"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Hissop",
+      "slug": "hissop",
+      "lower": [
+        "35089",
+        [
+          30.1,
+          "0029779642"
+        ]
+      ],
+      "higher": [
+        "35136",
+        [
+          74.3,
+          "0029779642"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Tuscaloosa",
+      "slug": "tuscaloosa",
+      "lower": [
+        "35487",
+        [
+          5.26,
+          "0034742437"
+        ]
+      ],
+      "higher": [
+        "35406",
+        [
+          79.19,
+          "0003806668"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Northport",
+      "slug": "northport",
+      "lower": [
+        "35452",
+        [
+          13.52,
+          "att"
+        ]
+      ],
+      "higher": [
+        "35473",
+        [
+          51.46,
+          "att"
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Jasper",
+      "slug": "jasper",
+      "lower": [
+        "35503",
+        [
+          2.5,
+          "spectrum"
+        ]
+      ],
+      "higher": [
+        "35501",
+        [
+          23.58,
+          "0003806668"
+        ]
+      ]
+    }
+  ],
+  "source_note": "Comparisons use source period 2025-12-31 and separate ZIP denominators, not city-wide household shares."
+}

@@ -1,0 +1,129 @@
+{
+  "release": "SIGNAL-MAPLIBRE-NATIONAL-2026-11-01-CORRECTED",
+  "qa_passed": 25,
+  "qa_failed": 0,
+  "qa_unverified": 1,
+  "failures": [],
+  "checks": {
+    "release_source_counts": {
+      "pass": true,
+      "detail": {
+        "market_shards": 918,
+        "provider_h3_shards": 893
+      }
+    },
+    "918_public_market_shards": {
+      "pass": true,
+      "detail": "918"
+    },
+    "893_source_h3_shards": {
+      "pass": true,
+      "detail": "893"
+    },
+    "41721_complete_market_records": {
+      "pass": true,
+      "detail": "41721 records"
+    },
+    "33712_verified_official_bbox": {
+      "pass": true,
+      "detail": "33712 official bboxes"
+    },
+    "pricing_distinguishes_address_qualification": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "price_records_present": {
+      "pass": true,
+      "detail": "34329 markets have approved advertised tiers; NOT orderable"
+    },
+    "missing_state_remains_explicit": {
+      "pass": true,
+      "detail": "['72075', '71426']"
+    },
+    "six_official_tile_sets_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "tile_headers_are_pmtiles": {
+      "pass": true,
+      "detail": ""
+    },
+    "us_dimming_preserves_ohio_and_darkens_canada": {
+      "pass": true,
+      "detail": ""
+    },
+    "fixture_45246": {
+      "pass": true,
+      "detail": "Springdale"
+    },
+    "fixture_45240": {
+      "pass": true,
+      "detail": "Forest Park"
+    },
+    "fixture_32303": {
+      "pass": true,
+      "detail": "Tallahassee"
+    },
+    "fixture_46805": {
+      "pass": true,
+      "detail": "Fort Wayne"
+    },
+    "fixture_00601": {
+      "pass": true,
+      "detail": "Adjuntas"
+    },
+    "five_existing_astro_templates_share_one_hero": {
+      "pass": true,
+      "detail": "src/pages/index.astro, src/pages/internet-providers/[state].astro, src/pages/internet-providers/[city].astro, src/pages/internet-providers/zip/[zip].astro, src/pages/internet-providers/[stateAbbr]/[neighborhood].astro"
+    },
+    "original_checkout_route_preserved": {
+      "pass": true,
+      "detail": ""
+    },
+    "one_map_component_not_iframe": {
+      "pass": true,
+      "detail": ""
+    },
+    "missing_g212_product_loader_repaired": {
+      "pass": true,
+      "detail": ""
+    },
+    "embedded_large_v19_payload_absent": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_public_private_terms": {
+      "pass": true,
+      "detail": ""
+    },
+    "verified_cell_selector_452": {
+      "pass": true,
+      "detail": ""
+    },
+    "footer_engine_shell_js_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_H3_rendering_fallback": {
+      "pass": true,
+      "detail": ""
+    },
+    "not_yet_verified": {
+      "pass": null,
+      "detail": [
+        "MapLibre/Esri real imagery in supported browser",
+        "R2 Cloudflare HTTP Range+CORS and 1.3GB national r8 tile",
+        "approved live channel/offer configuration",
+        "authorized live order submission",
+        "Astro production build (npm dependencies inaccessible here)",
+        "mobile performance acceptance and screenshot verified"
+      ]
+    }
+  },
+  "renderer": "MapLibre GL JS 5.6.2 + PMTiles 3.2.1; Esri imagery",
+  "node_test_suite": {
+    "passed": 40,
+    "failed": 0,
+    "log": "MAPLIBRE_NODE_TESTS.txt"
+  }
+}

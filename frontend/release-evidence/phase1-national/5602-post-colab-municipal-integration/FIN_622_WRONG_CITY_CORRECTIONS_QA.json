@@ -1,0 +1,10 @@
+{
+  "records_with_confirmed_correct_parent_city": 622,
+  "source_files_changed": 229,
+  "all_622_matched_2025_census_city_ids": true,
+  "canonical_candidate_stored_as_future_review_not_published": true,
+  "original_urls_preserved": true,
+  "original_zip_research_preserved": true,
+  "auto_redirects_created": false,
+  "neighborhood_polygon_fabricated": false
+}

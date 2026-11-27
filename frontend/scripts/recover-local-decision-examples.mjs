@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';
+import {buildZipDecisionEvidence,selectLocalDecisionExamples} from '../src/content/localDecisionEvidence.mjs';
+import {comparableWiredRows,findLocalNetworkContrast} from '../src/content/localNetworkContrast.mjs';
+const R=path.resolve(import.meta.dirname,'..'),D=path.join(R,'public/data'),E=path.join(R,'release-evidence/reconstruction-2026-11-25');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));const list=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?list(path.join(d,x.name)):x.name.endsWith('.json')?[path.join(d,x.name)]:[]);
+const byZip=new Map(),wired=new Map();for(const p of list(path.join(D,'markets')))for(const m of Object.values(read(p).markets||{})){const d=buildZipDecisionEvidence(m),w=comparableWiredRows(m);if(d)byZip.set(m.zip,d);if(w.length)wired.set(m.zip,w)}
+const changed=[];let cities=0,areas=0,missingDecision=0,contrasts=0;
+function update(r,zips,geo=[]){if(!r?.reconstructedFromVerifiedSource)return false;const dec=selectLocalDecisionExamples(zips,byZip,geo),con=findLocalNetworkContrast(zips,wired);if(dec.evidenceZipCount)missingDecision++;if(con)contrasts++;r.phase5Decision=dec;r.phase5Contrast=con;return true;}
+for(const folder of ['phase2-census-guides','phase2-additional-guides','phase2-city-supplements'])for(const p of list(path.join(D,folder))){const d=read(p);let n=0;for(const r of Object.values(d.cities||{})){if(update(r,(r.profiles||[]).map(x=>x.zip)))n++}if(n){cities+=n;fs.writeFileSync(p,JSON.stringify(d)+'\n');changed.push(path.relative(R,p))}}
+for(const p of list(path.join(D,'phase3-neighborhoods/by-city'))){const d=read(p);let n=0;for(const a of Object.values(d.areas||{})){const r=a.research;if(update(r,(r?.profiles||[]).map(x=>x.zip),r?.geographicContext?.zipIntersections||[]))n++}if(n){areas+=n;fs.writeFileSync(p,JSON.stringify(d)+'\n');changed.push(path.relative(R,p))}}
+const qa={cities,areas,recordsWithDecisionEvidence:missingDecision,recordsWithContrast:contrasts,changed_files:changed,originalStoredExamplesUnchanged:true};fs.writeFileSync(path.join(E,'RECOVERED_LOCAL_DECISION_EXAMPLES_QA.json'),JSON.stringify(qa,null,2)+'\n');console.log(JSON.stringify({...qa,changed_files:changed.length}));

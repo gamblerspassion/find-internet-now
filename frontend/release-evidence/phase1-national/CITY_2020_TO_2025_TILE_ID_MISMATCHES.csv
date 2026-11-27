@@ -1,0 +1,4 @@
+url,state,name,census_2020_geoid,identity_status,reason
+/internet/ct/brookfield-center,CT,Brookfield Center,0908910,ONE_CENSUS_PLACE_WITH_ZCTA_OVERLAP,source_2020_place_id_not_present_in_2025_tile_archive
+/internet/il/gulfport,IL,Gulfport,1731992,ONE_CENSUS_PLACE_WITH_ZCTA_OVERLAP,source_2020_place_id_not_present_in_2025_tile_archive
+/internet/vt/perkinsville,VT,Perkinsville,5054850,ONE_CENSUS_PLACE_WITH_ZCTA_OVERLAP,source_2020_place_id_not_present_in_2025_tile_archive

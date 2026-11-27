@@ -1,0 +1,41 @@
+{
+  "scope": "Chromium actual local image requests and Canvas 2D fixture pixel comparison; not full React page or live imagery",
+  "responsiveCases": [
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "selected": "national-network-hero-mobile-480.webp",
+      "imageRequests": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "selected": "national-network-hero-mobile-960.webp",
+      "imageRequests": 1
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 1,
+      "selected": "national-network-hero-mobile-768.webp",
+      "imageRequests": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "selected": "national-network-hero-1440.webp",
+      "imageRequests": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "selected": "national-network-hero.webp",
+      "imageRequests": 1
+    }
+  ],
+  "pixelIdenticalFixture": true
+}

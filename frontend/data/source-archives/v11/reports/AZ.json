@@ -1,0 +1,13 @@
+{
+  "state": "AZ",
+  "source_rows_scanned": 961236,
+  "source_rows_joined": 959999,
+  "source_rows_unmapped": 1237,
+  "mapped_zctas": 418,
+  "provider_technology_zip_records": 4850,
+  "compressed_objects": 14,
+  "compressed_bytes": 56910,
+  "low_speed_records_below_100mbps": 992,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

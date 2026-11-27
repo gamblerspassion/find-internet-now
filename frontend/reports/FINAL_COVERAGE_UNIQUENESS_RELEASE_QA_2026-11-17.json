@@ -1,0 +1,242 @@
+{
+  "schema": "fin.coverage-uniqueness-final-qa.2026-11-17",
+  "seo_candidates": {
+    "sourceZips": 41730,
+    "selectedZips": 32488,
+    "selectedCities": 2481,
+    "selectedProviderCities": 6849,
+    "selectedProviderProfiles": 14,
+    "selectedProviderStates": 238,
+    "selectedComparisons": 21,
+    "allSelectedPaths": 42171
+  },
+  "publication_status": "candidate_inventory_not_editorially_published",
+  "source_content_audit": {
+    "page_families": {
+      "zip": {
+        "total": 32488,
+        "coverage_bands": {
+          "C_UNDER25": 5592,
+          "A_75PLUS": 12641,
+          "B_25TO75": 14255
+        },
+        "uniqueness_review": {
+          "DISTINCT_SOURCE_CONTENT": 32488
+        },
+        "review_or_enrich": 0
+      },
+      "city": {
+        "total": 2481,
+        "coverage_bands": {
+          "C_UNDER25": 170,
+          "A_75PLUS": 1258,
+          "B_25TO75": 1053
+        },
+        "uniqueness_review": {
+          "DISTINCT_SOURCE_CONTENT": 2481
+        },
+        "review_or_enrich": 0
+      },
+      "provider_city": {
+        "total": 6849,
+        "coverage_bands": {
+          "C_UNDER25": 2442,
+          "B_25TO75": 2943,
+          "A_75PLUS": 1464
+        },
+        "uniqueness_review": {
+          "DISTINCT_SOURCE_CONTENT": 6849
+        },
+        "review_or_enrich": 0
+      },
+      "provider_state": {
+        "total": 238,
+        "coverage_bands": {
+          "C_UNDER25": 93,
+          "B_25TO75": 124,
+          "A_75PLUS": 21
+        },
+        "uniqueness_review": {
+          "DISTINCT_SOURCE_CONTENT": 238
+        },
+        "review_or_enrich": 0
+      },
+      "provider": {
+        "total": 14,
+        "coverage_bands": {
+          "C_UNDER25": 14
+        },
+        "uniqueness_review": {
+          "DISTINCT_SOURCE_CONTENT": 14
+        },
+        "review_or_enrich": 0
+      }
+    },
+    "total_source_content_pages": 42070,
+    "remaining_source_content_repair_queue": 0,
+    "exact_source_normalized_duplicate_groups": 0
+  },
+  "spectrum": {
+    "approved_oh_zip_count": 185,
+    "oh_reported_zip_count": 137,
+    "out_of_scope_provider_city_candidates_removed": 858,
+    "city_comparisons_reviewed": 488,
+    "local_brand_replacements": 479,
+    "extra_numerical_replacements": 4,
+    "held_city_pages": 14
+  },
+  "weak_zip_repair": {
+    "schema": "fin.nonmarket-zip-value-repair.v1",
+    "enriched": [
+      {
+        "zip": "38077",
+        "provider": "Gibson Connect",
+        "technology": "fiber",
+        "reported_footprint_pct": 100.0,
+        "reported_locations": 54
+      }
+    ],
+    "held": [],
+    "preserved_fcc_source": true,
+    "note": "Independent local network findings retained for conversions. Only marketing the approved provider territory; no plans inferred."
+  },
+  "coverage_priorities": {
+    "zip": {
+      "count": 32488,
+      "name": "ZIP_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/zip/47907",
+          "coverage_pct": "100.0",
+          "strongest_brand": "metronet"
+        },
+        {
+          "path": "/zip/16228",
+          "coverage_pct": "100.0",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/zip/45301",
+          "coverage_pct": "100.0",
+          "strongest_brand": "spectrum"
+        },
+        {
+          "path": "/zip/40536",
+          "coverage_pct": "100.0",
+          "strongest_brand": "att"
+        },
+        {
+          "path": "/zip/32307",
+          "coverage_pct": "100.0",
+          "strongest_brand": "verizon"
+        }
+      ]
+    },
+    "city": {
+      "count": 2481,
+      "name": "CITY_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/internet/pa/glenolden",
+          "coverage_pct": "99.97",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/il/roselle",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/pa/mount-lebanon",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/ma/lynn",
+          "coverage_pct": "99.94",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/nj/paterson",
+          "coverage_pct": "99.92",
+          "strongest_brand": "optimum"
+        }
+      ]
+    },
+    "provider_city": {
+      "count": 6849,
+      "name": "PROVIDER_CITY_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/internet/pa/glenolden/xfinity",
+          "coverage_pct": "99.97",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/il/roselle/xfinity",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/pa/mount-lebanon/xfinity",
+          "coverage_pct": "99.95",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/ma/lynn/xfinity",
+          "coverage_pct": "99.94",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/internet/nj/paterson/optimum",
+          "coverage_pct": "99.92",
+          "strongest_brand": "optimum"
+        }
+      ]
+    },
+    "provider_state": {
+      "count": 238,
+      "name": "PROVIDER_STATE_PAGES_RANKED_BY_COVERAGE.csv",
+      "top_five": [
+        {
+          "path": "/providers/xfinity/il",
+          "coverage_pct": "97.93",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/ut",
+          "coverage_pct": "97.64",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/co",
+          "coverage_pct": "94.84",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/md",
+          "coverage_pct": "94.36",
+          "strongest_brand": "xfinity"
+        },
+        {
+          "path": "/providers/xfinity/mn",
+          "coverage_pct": "93.88",
+          "strongest_brand": "xfinity"
+        }
+      ]
+    }
+  },
+  "tests": {
+    "node_test_runner": "node --experimental-strip-types --test tests/*.test.mjs",
+    "passed": 140,
+    "failed": 0
+  },
+  "national_integrity_errors": 0,
+  "limitations": [
+    "FULL page content model is source-assembled; this is not a React HTML/browser render audit.",
+    "Previous bounded similarity scores retained for most pages. The seven high-risk city pages were recomputed against their previous and same-state flagged peers only.",
+    "Source SEO candidates are not live published/indexed URLs.",
+    "Spectrum Cincinnati/Dayton ZIP allowance is provisional based on ZIP-border geography, not a signed exact contract ZIP list.",
+    "No production browser or live Sheet submission check in this audit."
+  ]
+}

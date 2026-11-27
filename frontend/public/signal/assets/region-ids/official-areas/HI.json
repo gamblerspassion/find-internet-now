@@ -1,0 +1,1 @@
+{"schema":"fin-official-area-geometry-index-v1","state":"HI","source":"2025 US Census Place.pmtiles and verified GIS municipal polygons only","areas":{},"censusPlaces":{"pearl-city":{"waipio":{"status":"CENSUS_PLACE_ID_EXISTS_IN_2025_TILES","geoid":"1579860","source":"2025 SITE_BUNDLED_OFFICIAL_CENSUS_PLACE_PMTILES","google_index":"NEVER_APPROVE_FROM_MAP_MATCH_ALONE"}}}}

@@ -1,0 +1,14 @@
+{
+  "schema": "fin-area-map-readiness-2026-11-23",
+  "map_status": "SOURCE_MAP_OUTLINES_READY_NEIGHBORHOOD_GIS_NOT_INGESTED",
+  "counts": {
+    "named_drafts": 6854,
+    "separate_town_drafts": 567,
+    "separate_towns_with_official_2025_map_outline": 566,
+    "separate_towns_missing_2025_map_tile": 1
+  },
+  "state_files": 51,
+  "official_neighborhood_features_imported": 0,
+  "no_unverified_zip_context_accepted_as_neighborhood_outline": true,
+  "no_seo_status_changed": true
+}

@@ -1,0 +1,43 @@
+{
+  "release": "FIN_FULL_NATIONAL_CENTERED_HERO_2026-11-17",
+  "full_base": "FIN_FULL_NATIONAL_STATIC_HERO_2026-11-17",
+  "changed_files": [
+    {
+      "file": "frontend/src/pages/Home/HomeHero.jsx",
+      "bytes": 3391,
+      "sha256": "094fe3cb3d71d7386c72e17a94a6989f00bd7707caf7f2b02e57e9f0a6574ccf"
+    },
+    {
+      "file": "frontend/public/images/national-network-hero-mobile.webp",
+      "bytes": 308112,
+      "sha256": "2daadafbba2159814600f0d402c461d819719da411baf76c337f97ead3f96ee1"
+    },
+    {
+      "file": "frontend/tests/home-coverage-first.test.mjs",
+      "bytes": 2507,
+      "sha256": "156b477071ed6e25d22db9105fb9a8ee950ba8ab8c59e7e0474df7ac5f2478d6"
+    },
+    {
+      "file": "FIN_FULL_NATIONAL_CENTERED_HERO_READ_FIRST_2026-11-17.md",
+      "bytes": 1633,
+      "sha256": "3bcd09521dac584f8cb9c478b5e3e99cee249523181c6dfbc51698c9e2d50a3c"
+    }
+  ],
+  "regional_source_data_unchanged": true,
+  "national_shards_preserved": {
+    "market": 918,
+    "shopping": 918,
+    "editorial": 918
+  },
+  "searchable_zips_preserved": 41730,
+  "test_results": {
+    "passed": 196,
+    "failed": 0
+  },
+  "previews": [
+    "FIN_Static_Hero_Desktop_Centered.png",
+    "FIN_Static_Hero_Mobile_Centered.png"
+  ],
+  "react_production_build_verified": false,
+  "deployed": false
+}

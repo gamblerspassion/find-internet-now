@@ -1,0 +1,73 @@
+{
+  "result": "passed",
+  "syntax_checked_files": 134,
+  "syntax_errors": 0,
+  "sample_market_adapters_passed": 7,
+  "markets": [
+    {
+      "zip": "45240",
+      "networks": 12,
+      "speeds": 5,
+      "findings": 4,
+      "peers": 5,
+      "firstFinding": "altafiber Network Solutions and Spectrum report different advertised download ceilings"
+    },
+    {
+      "zip": "45680",
+      "networks": 14,
+      "speeds": 5,
+      "findings": 4,
+      "peers": 6,
+      "firstFinding": "South Point and bordering ZIP 45645 have different leading cable footprints"
+    },
+    {
+      "zip": "40509",
+      "networks": 16,
+      "speeds": 5,
+      "findings": 4,
+      "peers": 6,
+      "firstFinding": "Lexington-Fayette and bordering ZIP 40516 have different leading fiber footprints"
+    },
+    {
+      "zip": "86442",
+      "networks": 14,
+      "speeds": 5,
+      "findings": 4,
+      "peers": 4,
+      "firstFinding": "Bullhead City and bordering ZIP 89029 have different leading fiber footprints"
+    },
+    {
+      "zip": "00601",
+      "networks": 14,
+      "speeds": 0,
+      "findings": 3,
+      "peers": 8,
+      "firstFinding": "Adjuntas and bordering ZIP 00624 have different leading cable footprints"
+    },
+    {
+      "zip": "10001",
+      "networks": 24,
+      "speeds": 5,
+      "findings": 3,
+      "peers": 2,
+      "firstFinding": "More than one fiber-reporting brand has a meaningful local footprint"
+    },
+    {
+      "zip": "99552",
+      "networks": 4,
+      "speeds": 0,
+      "findings": 3,
+      "peers": 0,
+      "firstFinding": "United Utilities, Inc. has a substantially wider reported wired footprint than the next brand"
+    }
+  ],
+  "lookup_records": 41730,
+  "market_shards": 918,
+  "provider_reporter_identities": 2773,
+  "preview_zips": 260,
+  "demo_offer_files": 0,
+  "map_default": "MapLibre G2 with light vector style",
+  "full_react_build_performed": false,
+  "production_map_layers_connected": false,
+  "live_checkout_connected": false
+}

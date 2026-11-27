@@ -1,0 +1,1483 @@
+{
+  "schema": "fin.provider-directory.v1",
+  "description": "Source-curated alphabetical list, not individual provider profiles or current address-level availability",
+  "source": "FIN fixed broadband FCC registry + 14 explicit consumer brands",
+  "count": 350,
+  "providers": [
+    {
+      "name": "101Netlink",
+      "registryId": "0018247254"
+    },
+    {
+      "name": "123.NET Inc",
+      "registryId": "0008590846"
+    },
+    {
+      "name": "3 Rivers Communications",
+      "registryId": "0001646454"
+    },
+    {
+      "name": "360 Broadband",
+      "registryId": "0033681230"
+    },
+    {
+      "name": "ACD.net",
+      "registryId": "0008538555"
+    },
+    {
+      "name": "Aeneas Communications LLC",
+      "registryId": "0009361080"
+    },
+    {
+      "name": "Aeronet Wireless Broadband LLC",
+      "registryId": "0014061097"
+    },
+    {
+      "name": "AERUX BROADBAND",
+      "registryId": "0022810253"
+    },
+    {
+      "name": "Air Advantage",
+      "registryId": "0016094708"
+    },
+    {
+      "name": "Air Link Rural Broadband LLC",
+      "registryId": "0020854725"
+    },
+    {
+      "name": "AirFiber WISP",
+      "registryId": "0025297086"
+    },
+    {
+      "name": "Alamo Broadband",
+      "registryId": "0020896718"
+    },
+    {
+      "name": "All Points Broadband",
+      "registryId": "0023524705"
+    },
+    {
+      "name": "Alliance Communications Cooperative Inc",
+      "registryId": "0002432672"
+    },
+    {
+      "name": "ALLO Fiber",
+      "registryId": "0010480978",
+      "domain": "allofiber.com"
+    },
+    {
+      "name": "altafiber",
+      "registryId": "altafiber",
+      "profileId": "altafiber",
+      "logoUrl": "/provider-logos/altafiber-logo.webp"
+    },
+    {
+      "name": "Alyrica",
+      "registryId": "0009633983"
+    },
+    {
+      "name": "AMA TechTel Communications",
+      "registryId": "0008064941"
+    },
+    {
+      "name": "Amplex Internet",
+      "registryId": "0016098931"
+    },
+    {
+      "name": "Andrena",
+      "registryId": "0027343177"
+    },
+    {
+      "name": "Anthem Broadband",
+      "registryId": "0016179855"
+    },
+    {
+      "name": "Aristotle",
+      "registryId": "0034671891"
+    },
+    {
+      "name": "ArkLaNet",
+      "registryId": "0021883640"
+    },
+    {
+      "name": "Armstrong",
+      "registryId": "0003765617",
+      "domain": "armstrongonewire.com"
+    },
+    {
+      "name": "Arvig",
+      "registryId": "0004322665"
+    },
+    {
+      "name": "Astound Broadband",
+      "registryId": "0006178198",
+      "logoUrl": "/provider-logos/astound-logo.webp",
+      "domain": "astound.com"
+    },
+    {
+      "name": "AT&T",
+      "registryId": "att",
+      "profileId": "att",
+      "logoUrl": "/provider-logos/att-fiber-logo.webp"
+    },
+    {
+      "name": "Atlink Services",
+      "registryId": "0016085920"
+    },
+    {
+      "name": "AVS Broadband",
+      "registryId": "0004342473"
+    },
+    {
+      "name": "AW Broadband",
+      "registryId": "0021551585"
+    },
+    {
+      "name": "Ayera Technologies Inc",
+      "registryId": "0021431440"
+    },
+    {
+      "name": "BAI Connect",
+      "registryId": "0018282137"
+    },
+    {
+      "name": "BAM Broadband",
+      "registryId": "0032486052"
+    },
+    {
+      "name": "Bascom Communications",
+      "registryId": "0004319703"
+    },
+    {
+      "name": "BCI Mississippi Broadband LLC",
+      "registryId": "0024109449"
+    },
+    {
+      "name": "Beehive Broadband",
+      "registryId": "0004339800"
+    },
+    {
+      "name": "BEK Communications",
+      "registryId": "0002477636"
+    },
+    {
+      "name": "Believe Broadband",
+      "registryId": "0016095432"
+    },
+    {
+      "name": "Bertram Communications",
+      "registryId": "0015573256"
+    },
+    {
+      "name": "Big Red Communications",
+      "registryId": "0024493728"
+    },
+    {
+      "name": "Big River Broadband",
+      "registryId": "0020338323"
+    },
+    {
+      "name": "Blast Communications Inc",
+      "registryId": "0016083180"
+    },
+    {
+      "name": "Bloosurf LLC",
+      "registryId": "0019496462"
+    },
+    {
+      "name": "Blue Mountainnet",
+      "registryId": "0028886216"
+    },
+    {
+      "name": "Blue Ridge Cable Technologies",
+      "registryId": "0003219227"
+    },
+    {
+      "name": "Blue Stream",
+      "registryId": "0000017640"
+    },
+    {
+      "name": "Bluepeak",
+      "registryId": "0023758238",
+      "domain": "mybluepeak.com"
+    },
+    {
+      "name": "Bluespan Wireless",
+      "registryId": "0023030265"
+    },
+    {
+      "name": "Breezeline",
+      "registryId": "0015336449",
+      "domain": "breezeline.com"
+    },
+    {
+      "name": "Bresco Broadband",
+      "registryId": "0028719698"
+    },
+    {
+      "name": "BridgeMAXX Suncoast Broadband",
+      "registryId": "0016873374"
+    },
+    {
+      "name": "Brightspeed",
+      "registryId": "brightspeed",
+      "profileId": "brightspeed",
+      "logoUrl": "/provider-logos/brightspeed-logo.webp"
+    },
+    {
+      "name": "Broadband Corp",
+      "registryId": "0016419392"
+    },
+    {
+      "name": "Brown Dog Networks",
+      "registryId": "0009254095"
+    },
+    {
+      "name": "Buckeye Broadband",
+      "registryId": "0004319406"
+    },
+    {
+      "name": "Bug Tussel Wireless",
+      "registryId": "0015017189"
+    },
+    {
+      "name": "C Spire",
+      "registryId": "0003806668",
+      "domain": "cspire.com"
+    },
+    {
+      "name": "Cajun Broadband",
+      "registryId": "0026932426"
+    },
+    {
+      "name": "Cal.net",
+      "registryId": "0020855656"
+    },
+    {
+      "name": "Carolina West Wireless",
+      "registryId": "0001940022"
+    },
+    {
+      "name": "CarolinaConnect Cooperative Inc",
+      "registryId": "0025826207"
+    },
+    {
+      "name": "Cass Cable TV Inc",
+      "registryId": "0005257522"
+    },
+    {
+      "name": "CBN Inc",
+      "registryId": "0026756049"
+    },
+    {
+      "name": "CentraCom",
+      "registryId": "0020611620"
+    },
+    {
+      "name": "Centric Fiber",
+      "registryId": "0029822541"
+    },
+    {
+      "name": "CenturyLink",
+      "registryId": "0018626853",
+      "logoUrl": "/provider-logos/lumen-logo.webp"
+    },
+    {
+      "name": "Chariton Valley Communication Corporation",
+      "registryId": "0008437147"
+    },
+    {
+      "name": "Chisholm Broadband",
+      "registryId": "0027535764"
+    },
+    {
+      "name": "Choice Broadband",
+      "registryId": "0020444741"
+    },
+    {
+      "name": "Choptank Fiber, LLC",
+      "registryId": "0030198535"
+    },
+    {
+      "name": "Cirra Networks",
+      "registryId": "0017159856"
+    },
+    {
+      "name": "Citynet LLC",
+      "registryId": "0014281588"
+    },
+    {
+      "name": "Claro Internet",
+      "registryId": "0001731470"
+    },
+    {
+      "name": "Clear Rate",
+      "registryId": "0004349734"
+    },
+    {
+      "name": "Clearwave Fiber",
+      "registryId": "0007690258",
+      "domain": "clearwavefiber.com"
+    },
+    {
+      "name": "CMS Internet",
+      "registryId": "0012037123"
+    },
+    {
+      "name": "Comelec Internet Services",
+      "registryId": "0005667076"
+    },
+    {
+      "name": "Conexon Connect",
+      "registryId": "0029721511",
+      "domain": "conexonconnect.com"
+    },
+    {
+      "name": "Connect2First",
+      "registryId": "0030289649"
+    },
+    {
+      "name": "Consolidated Communications",
+      "registryId": "0007494776",
+      "logoUrl": "/provider-logos/consolidated-communications-logo.webp",
+      "domain": "consolidated.com"
+    },
+    {
+      "name": "Consolidated Smart Broadband Systems",
+      "registryId": "0016083198"
+    },
+    {
+      "name": "Conxxus",
+      "registryId": "0025942202"
+    },
+    {
+      "name": "Cox Communications",
+      "registryId": "0001834696",
+      "logoUrl": "/provider-logos/cox-logo.webp",
+      "domain": "cox.com"
+    },
+    {
+      "name": "Craw Kan Telephone Cooperative Inc",
+      "registryId": "0002334225"
+    },
+    {
+      "name": "Crowsnest Broadband LLC",
+      "registryId": "0028543437"
+    },
+    {
+      "name": "Cruzio",
+      "registryId": "0018525139"
+    },
+    {
+      "name": "CTC",
+      "registryId": "0003742467"
+    },
+    {
+      "name": "DigitalPath Inc",
+      "registryId": "0009558909"
+    },
+    {
+      "name": "Diode Cable",
+      "registryId": "0004940664"
+    },
+    {
+      "name": "DM Wireless LLC",
+      "registryId": "0024730574"
+    },
+    {
+      "name": "DMCI Broadband LLC",
+      "registryId": "0018069666"
+    },
+    {
+      "name": "Dobson Fiber",
+      "registryId": "0009118415"
+    },
+    {
+      "name": "E-vergent",
+      "registryId": "0037494820"
+    },
+    {
+      "name": "ECFiber",
+      "registryId": "0027379676"
+    },
+    {
+      "name": "Element8",
+      "registryId": "0033249921"
+    },
+    {
+      "name": "Empire Long Distance Corporation",
+      "registryId": "0013397740"
+    },
+    {
+      "name": "ENMR Telephone Cooperative",
+      "registryId": "0001607845"
+    },
+    {
+      "name": "EPB",
+      "registryId": "0018540237",
+      "domain": "epb.com"
+    },
+    {
+      "name": "Etex Communications",
+      "registryId": "0001665835"
+    },
+    {
+      "name": "Etheric Networks",
+      "registryId": "0013358395"
+    },
+    {
+      "name": "Ethos Broadband",
+      "registryId": "0009572884"
+    },
+    {
+      "name": "Everfast Fiber",
+      "registryId": "0032168924"
+    },
+    {
+      "name": "Evertek, Inc",
+      "registryId": "0011496445"
+    },
+    {
+      "name": "Ezee Fiber",
+      "registryId": "0032830051"
+    },
+    {
+      "name": "Fastwyre Broadband",
+      "registryId": "0007129216"
+    },
+    {
+      "name": "Federated Rural Electric Association",
+      "registryId": "0002652741"
+    },
+    {
+      "name": "FiberFirst, LLC",
+      "registryId": "0033105487"
+    },
+    {
+      "name": "Fidium Fiber",
+      "registryId": "curated-fidium-fiber",
+      "logoUrl": "/provider-logos/fidium-logo.webp",
+      "domain": "fidiumfiber.com"
+    },
+    {
+      "name": "Firefly Fiber Broadband",
+      "registryId": "0027729573"
+    },
+    {
+      "name": "First Step Internet LLC",
+      "registryId": "0010766228"
+    },
+    {
+      "name": "FOCUS BROADBAND",
+      "registryId": "0001951144"
+    },
+    {
+      "name": "Foremost Telecommunications",
+      "registryId": "0010601185"
+    },
+    {
+      "name": "Fourway",
+      "registryId": "0016079956"
+    },
+    {
+      "name": "Franklin Telephone Co. Inc",
+      "registryId": "0001742170"
+    },
+    {
+      "name": "Frontier",
+      "registryId": "frontier",
+      "profileId": "frontier",
+      "logoUrl": "/provider-logos/frontier-logo.webp"
+    },
+    {
+      "name": "Fuse Telecom LLC",
+      "registryId": "0029593969"
+    },
+    {
+      "name": "Fusion",
+      "registryId": "0004965141"
+    },
+    {
+      "name": "Fybercom LLC",
+      "registryId": "0023650807"
+    },
+    {
+      "name": "Gateway Fiber",
+      "registryId": "0028868248",
+      "domain": "gatewayfiber.com"
+    },
+    {
+      "name": "GCI",
+      "registryId": "0001568880",
+      "domain": "gci.com"
+    },
+    {
+      "name": "GeoLinks",
+      "registryId": "0023707953",
+      "logoUrl": "/provider-logos/geolinks-logo.webp"
+    },
+    {
+      "name": "GFiber",
+      "registryId": "0022069793",
+      "logoUrl": "/provider-logos/google-fiber-logo.webp",
+      "domain": "gfiber.com"
+    },
+    {
+      "name": "GFiber Webpass",
+      "registryId": "0019297043",
+      "logoUrl": "/provider-logos/google-fiber-logo.webp",
+      "domain": "webpass.net"
+    },
+    {
+      "name": "GigaBeam Networks, LLC",
+      "registryId": "0018473223"
+    },
+    {
+      "name": "GigFire",
+      "registryId": "0020926788"
+    },
+    {
+      "name": "Glenwood Telecommunications Inc",
+      "registryId": "0003776507"
+    },
+    {
+      "name": "Golden West Telecommunications",
+      "registryId": "0002430684"
+    },
+    {
+      "name": "GoNetspeed",
+      "registryId": "0026646661",
+      "domain": "gonetspeed.com"
+    },
+    {
+      "name": "Grand River Mutual Telephone Corporation",
+      "registryId": "0002505519"
+    },
+    {
+      "name": "Great Plains Broadband LLC",
+      "registryId": "0015340417"
+    },
+    {
+      "name": "Great Plains Communications LLC",
+      "registryId": "0004381380"
+    },
+    {
+      "name": "Great Works Internet",
+      "registryId": "0011119633"
+    },
+    {
+      "name": "Greenlight Networks",
+      "registryId": "0030804611",
+      "domain": "greenlightnetworks.com"
+    },
+    {
+      "name": "Gtek Communications",
+      "registryId": "0016715682"
+    },
+    {
+      "name": "Guadalupe Valley Electric Coop",
+      "registryId": "0001687979"
+    },
+    {
+      "name": "Hawaiian Telcom",
+      "registryId": "0001520980",
+      "domain": "hawaiiantel.com"
+    },
+    {
+      "name": "HBC",
+      "registryId": "0003785318"
+    },
+    {
+      "name": "HDER LINK",
+      "registryId": "0023381999"
+    },
+    {
+      "name": "Highline Internet",
+      "registryId": "0030311567"
+    },
+    {
+      "name": "Hillbilly Wireless",
+      "registryId": "0016368920"
+    },
+    {
+      "name": "HomeWorks Connect",
+      "registryId": "0027154608"
+    },
+    {
+      "name": "Hot Spot Broadband Inc",
+      "registryId": "0024866964"
+    },
+    {
+      "name": "Hotwire Communications",
+      "registryId": "0009846494"
+    },
+    {
+      "name": "Hudson Valley Wireless",
+      "registryId": "0027756949"
+    },
+    {
+      "name": "HughesNet",
+      "registryId": "hughesnet",
+      "profileId": "hughesnet",
+      "logoUrl": "/provider-logos/hughesnet-logo.webp"
+    },
+    {
+      "name": "Hunt Telecommunications",
+      "registryId": "0011210416"
+    },
+    {
+      "name": "Hunter Communications Inc",
+      "registryId": "0013769708"
+    },
+    {
+      "name": "i3 Broadband",
+      "registryId": "0026075481"
+    },
+    {
+      "name": "IdeaTek",
+      "registryId": "0015798648",
+      "domain": "ideatek.com"
+    },
+    {
+      "name": "Illinois Net",
+      "registryId": "0004821989"
+    },
+    {
+      "name": "ImOn Communications LLC",
+      "registryId": "0015683816"
+    },
+    {
+      "name": "Impact Internet",
+      "registryId": "0025140807"
+    },
+    {
+      "name": "In The Stix Broadband LLC",
+      "registryId": "0023093818"
+    },
+    {
+      "name": "InfoWest",
+      "registryId": "0031777865"
+    },
+    {
+      "name": "Inland Cellular LLC",
+      "registryId": "0022355762"
+    },
+    {
+      "name": "InNet Connections",
+      "registryId": "0030272017"
+    },
+    {
+      "name": "Inter-Mountain Cable Inc",
+      "registryId": "0001791995"
+    },
+    {
+      "name": "Intermax Networks",
+      "registryId": "0015656606"
+    },
+    {
+      "name": "Internet Services LLC",
+      "registryId": "0018293175"
+    },
+    {
+      "name": "Intrepid Fiber Networks",
+      "registryId": "0032869554"
+    },
+    {
+      "name": "IQ Fiber",
+      "registryId": "0031691322"
+    },
+    {
+      "name": "isp.net",
+      "registryId": "0011563277"
+    },
+    {
+      "name": "ITC",
+      "registryId": "0003741550"
+    },
+    {
+      "name": "Jo-Carroll Energy, Inc. (NFP)",
+      "registryId": "0002860468"
+    },
+    {
+      "name": "Joink",
+      "registryId": "0016251530"
+    },
+    {
+      "name": "Kalona Cooperative Telephone Company",
+      "registryId": "0002591154"
+    },
+    {
+      "name": "KanOkla Communications",
+      "registryId": "0002323731"
+    },
+    {
+      "name": "Kansas Broadband Internet",
+      "registryId": "0016893455"
+    },
+    {
+      "name": "KC Web",
+      "registryId": "0018168377"
+    },
+    {
+      "name": "Kellin Communications",
+      "registryId": "0015457351"
+    },
+    {
+      "name": "Kinetic",
+      "registryId": "kinetic",
+      "profileId": "kinetic",
+      "logoUrl": "/provider-logos/kinetic-logo.webp"
+    },
+    {
+      "name": "Kit Carson Internet",
+      "registryId": "0004530812"
+    },
+    {
+      "name": "Kwikbit",
+      "registryId": "0035811397"
+    },
+    {
+      "name": "KWIKOM Communications",
+      "registryId": "0019964311"
+    },
+    {
+      "name": "Lakeland Internet",
+      "registryId": "0028909596"
+    },
+    {
+      "name": "Liberty",
+      "registryId": "0013778857"
+    },
+    {
+      "name": "Lightspeed Networks",
+      "registryId": "0014973705"
+    },
+    {
+      "name": "Lingo Networks",
+      "registryId": "0019225366"
+    },
+    {
+      "name": "LiteWire",
+      "registryId": "0025801879"
+    },
+    {
+      "name": "LiveWireNet",
+      "registryId": "0005030200"
+    },
+    {
+      "name": "Lockridge Networks",
+      "registryId": "0028145480"
+    },
+    {
+      "name": "Lumos",
+      "registryId": "0003775244",
+      "domain": "lumosfiber.com"
+    },
+    {
+      "name": "M3 Wireless",
+      "registryId": "0018976985"
+    },
+    {
+      "name": "Mainstream Fiber Networks LLC",
+      "registryId": "0018590729"
+    },
+    {
+      "name": "Maquoketa Valley Electric Cooperative",
+      "registryId": "0025956137"
+    },
+    {
+      "name": "Mark Twain Communications Company",
+      "registryId": "0002531879"
+    },
+    {
+      "name": "Maxwire Inc",
+      "registryId": "0020419446"
+    },
+    {
+      "name": "MCTV",
+      "registryId": "0005283221"
+    },
+    {
+      "name": "Mediacom",
+      "registryId": "0007282312",
+      "logoUrl": "/provider-logos/mediacom-logo.webp",
+      "domain": "mediacomcable.com"
+    },
+    {
+      "name": "Mercury Fiber",
+      "registryId": "0025151754",
+      "domain": "mercuryfiber.com"
+    },
+    {
+      "name": "MetaLINK Technologies Inc",
+      "registryId": "0016096752"
+    },
+    {
+      "name": "Metro Wireless",
+      "registryId": "0031654841"
+    },
+    {
+      "name": "Metronet / T-Mobile Fiber",
+      "registryId": "metronet",
+      "profileId": "metronet",
+      "logoUrl": "/provider-logos/tmobile-fiber-logo.webp"
+    },
+    {
+      "name": "Michwave Technologies Inc",
+      "registryId": "0010716884"
+    },
+    {
+      "name": "Micrologic",
+      "registryId": "0018675256"
+    },
+    {
+      "name": "Mid-Rivers Communications",
+      "registryId": "0001646587"
+    },
+    {
+      "name": "Midco",
+      "registryId": "0002621951",
+      "domain": "midco.com"
+    },
+    {
+      "name": "Midwest Energy & Communications",
+      "registryId": "0023076508"
+    },
+    {
+      "name": "Monmouth Telephone & Telegraph",
+      "registryId": "0004325205"
+    },
+    {
+      "name": "MR Systems Wireless",
+      "registryId": "0021022215"
+    },
+    {
+      "name": "MVTV Wireless",
+      "registryId": "0006118814"
+    },
+    {
+      "name": "Nemont",
+      "registryId": "0001646470"
+    },
+    {
+      "name": "Neptuno Media",
+      "registryId": "0012841458"
+    },
+    {
+      "name": "NET Broadband, Inc",
+      "registryId": "0021535786"
+    },
+    {
+      "name": "Net Vision Communications",
+      "registryId": "0026290791"
+    },
+    {
+      "name": "Netafy",
+      "registryId": "0030000723"
+    },
+    {
+      "name": "Neubeam",
+      "registryId": "0023973480"
+    },
+    {
+      "name": "Nex-Tech",
+      "registryId": "0002336105"
+    },
+    {
+      "name": "Nextlink",
+      "registryId": "0021701891",
+      "domain": "nextlinkinternet.com"
+    },
+    {
+      "name": "NH Broadband",
+      "registryId": "0003666435"
+    },
+    {
+      "name": "NKTELCO - Goldstar",
+      "registryId": "0005059779"
+    },
+    {
+      "name": "NMSurf",
+      "registryId": "0018795427"
+    },
+    {
+      "name": "Noize Communications LLC",
+      "registryId": "0022012884"
+    },
+    {
+      "name": "North Coast Wireless Communications LLC",
+      "registryId": "0019156843"
+    },
+    {
+      "name": "North Dakota Telephone Company",
+      "registryId": "0002638641"
+    },
+    {
+      "name": "Northeast Nebraska Telephone Company",
+      "registryId": "0002388882"
+    },
+    {
+      "name": "Northwest Communications, Inc",
+      "registryId": "0003722410"
+    },
+    {
+      "name": "Nsight Telservices",
+      "registryId": "0004320545"
+    },
+    {
+      "name": "Nuvera Communications",
+      "registryId": "0020088050"
+    },
+    {
+      "name": "Ohio Transparent Telecom",
+      "registryId": "0020449831"
+    },
+    {
+      "name": "Omni Fiber",
+      "registryId": "0032580888"
+    },
+    {
+      "name": "On-Ramp Indiana Inc",
+      "registryId": "0020208500"
+    },
+    {
+      "name": "Optimum",
+      "registryId": "optimum",
+      "profileId": "optimum",
+      "logoUrl": "/provider-logos/optimum-logo.webp"
+    },
+    {
+      "name": "OSNET Wireless",
+      "registryId": "0021999305"
+    },
+    {
+      "name": "PA.net",
+      "registryId": "0021833611"
+    },
+    {
+      "name": "PAUL BUNYAN COMMUNICATIONS",
+      "registryId": "0002644953"
+    },
+    {
+      "name": "Pavlov Media",
+      "registryId": "0005813316"
+    },
+    {
+      "name": "PCs for People",
+      "registryId": "0030112031"
+    },
+    {
+      "name": "Peoples Communications",
+      "registryId": "0004943221"
+    },
+    {
+      "name": "Pilot Fiber",
+      "registryId": "0025753252"
+    },
+    {
+      "name": "Pine Cellular Phones",
+      "registryId": "0012882643"
+    },
+    {
+      "name": "Pioneer Telephone Cooperative, Inc",
+      "registryId": "0001700863"
+    },
+    {
+      "name": "Plains Internet LLC",
+      "registryId": "0025360173"
+    },
+    {
+      "name": "PocketiNet",
+      "registryId": "0007117237"
+    },
+    {
+      "name": "Polar Telecommunications Inc",
+      "registryId": "0003740040"
+    },
+    {
+      "name": "ProValue.Net",
+      "registryId": "0018242867"
+    },
+    {
+      "name": "Quantum Fiber",
+      "registryId": "0018421941",
+      "domain": "quantumfiber.com"
+    },
+    {
+      "name": "Race Communications",
+      "registryId": "0017389735"
+    },
+    {
+      "name": "Rapid Systems",
+      "registryId": "0014499438"
+    },
+    {
+      "name": "Redzone Wireless LLC",
+      "registryId": "0026369231"
+    },
+    {
+      "name": "REV",
+      "registryId": "0003738655"
+    },
+    {
+      "name": "Ridge Wireless Inc",
+      "registryId": "0021389366"
+    },
+    {
+      "name": "Right Fiber",
+      "registryId": "0007864895"
+    },
+    {
+      "name": "Ripple Fiber",
+      "registryId": "0032006249"
+    },
+    {
+      "name": "Rise Broadband",
+      "registryId": "0024062309",
+      "domain": "risebroadband.com"
+    },
+    {
+      "name": "RiverStreet Networks",
+      "registryId": "0028956738",
+      "domain": "myriverstreet.net"
+    },
+    {
+      "name": "Royell Communications Inc",
+      "registryId": "0014107205"
+    },
+    {
+      "name": "Rural Telecommunications of America",
+      "registryId": "0027924034"
+    },
+    {
+      "name": "Sail Internet",
+      "registryId": "0024688079"
+    },
+    {
+      "name": "Salsgiver Inc",
+      "registryId": "0011167079"
+    },
+    {
+      "name": "San Diego Broadband",
+      "registryId": "0023480676"
+    },
+    {
+      "name": "SenaWave",
+      "registryId": "0022205454"
+    },
+    {
+      "name": "Service Electric Cable TV",
+      "registryId": "0003754785"
+    },
+    {
+      "name": "Service Electric Cablevision,Inc",
+      "registryId": "0003737673"
+    },
+    {
+      "name": "Shentel",
+      "registryId": "0002064145"
+    },
+    {
+      "name": "SimpleFiber Communications SimpleFiber",
+      "registryId": "0028416626"
+    },
+    {
+      "name": "Skynet",
+      "registryId": "0018610774"
+    },
+    {
+      "name": "SkyPacket",
+      "registryId": "0027932664"
+    },
+    {
+      "name": "Skyrunner Inc",
+      "registryId": "0018137133"
+    },
+    {
+      "name": "Skywire Networks",
+      "registryId": "0006831713"
+    },
+    {
+      "name": "SLICFiber",
+      "registryId": "0011412129"
+    },
+    {
+      "name": "Smart Way Communications",
+      "registryId": "0023716145"
+    },
+    {
+      "name": "Smartcom Telephone LLC",
+      "registryId": "0008358285"
+    },
+    {
+      "name": "Smithville Communications",
+      "registryId": "0004322897"
+    },
+    {
+      "name": "Snappy Internet & Telecom",
+      "registryId": "0016479917"
+    },
+    {
+      "name": "Socket Telecom LLC",
+      "registryId": "0008515595"
+    },
+    {
+      "name": "Sonic",
+      "registryId": "0016079766",
+      "domain": "sonic.com"
+    },
+    {
+      "name": "South Central Communications",
+      "registryId": "0001607175"
+    },
+    {
+      "name": "Southern Light, LLC",
+      "registryId": "0006694111"
+    },
+    {
+      "name": "Southwest Oklahoma Telephone Company",
+      "registryId": "0004309522"
+    },
+    {
+      "name": "Sparklight",
+      "registryId": "0003474327",
+      "logoUrl": "/provider-logos/sparklight-logo.webp",
+      "domain": "sparklight.com"
+    },
+    {
+      "name": "Spectrum",
+      "registryId": "spectrum",
+      "profileId": "spectrum",
+      "logoUrl": "/provider-logos/spectrum-logo.webp"
+    },
+    {
+      "name": "SRT",
+      "registryId": "0004313342"
+    },
+    {
+      "name": "Starlink",
+      "registryId": "starlink",
+      "profileId": "starlink",
+      "logoUrl": "/provider-logos/starlink-logo.webp"
+    },
+    {
+      "name": "Starry Inc",
+      "registryId": "0025148065"
+    },
+    {
+      "name": "Stealth Broadband",
+      "registryId": "0026476333"
+    },
+    {
+      "name": "Stimulus Technologies",
+      "registryId": "0028569010"
+    },
+    {
+      "name": "Succeed.Net",
+      "registryId": "0016230526"
+    },
+    {
+      "name": "Summit Broadband Inc",
+      "registryId": "0008410102"
+    },
+    {
+      "name": "Surf Internet",
+      "registryId": "0024049215"
+    },
+    {
+      "name": "Swyft Connect",
+      "registryId": "0018269993"
+    },
+    {
+      "name": "Syntrio",
+      "registryId": "0033205766"
+    },
+    {
+      "name": "T-Mobile Home Internet",
+      "registryId": "0006945950",
+      "profileId": "tmobile",
+      "logoUrl": "/provider-logos/tmobile-5g-logo.webp"
+    },
+    {
+      "name": "Talkie Communications Inc",
+      "registryId": "0024272841"
+    },
+    {
+      "name": "TCW",
+      "registryId": "0032282907"
+    },
+    {
+      "name": "TDS Telecom",
+      "registryId": "0004948105",
+      "domain": "tdstelecom.com"
+    },
+    {
+      "name": "Telefonica",
+      "registryId": "0018547828"
+    },
+    {
+      "name": "Thacker-Grigsby Broadband",
+      "registryId": "0004331047"
+    },
+    {
+      "name": "The Junction Internet",
+      "registryId": "0023401425"
+    },
+    {
+      "name": "Tillman Fiber",
+      "registryId": "0034760900"
+    },
+    {
+      "name": "Ting",
+      "registryId": "0026675546"
+    },
+    {
+      "name": "TISD Inc",
+      "registryId": "0018569533"
+    },
+    {
+      "name": "Total HighSpeed Internet Solutions",
+      "registryId": "0017633405"
+    },
+    {
+      "name": "TRI-CO CONNECTIONS",
+      "registryId": "0027832633"
+    },
+    {
+      "name": "Tristate Wi-Fi",
+      "registryId": "0035883883"
+    },
+    {
+      "name": "Troy Cablevision, Inc",
+      "registryId": "0005017298"
+    },
+    {
+      "name": "Truestream",
+      "registryId": "0027364959"
+    },
+    {
+      "name": "Twin Valley",
+      "registryId": "0013436944"
+    },
+    {
+      "name": "TWN Communications",
+      "registryId": "0007566961"
+    },
+    {
+      "name": "United Communications Inc",
+      "registryId": "0011414059"
+    },
+    {
+      "name": "United Fiber",
+      "registryId": "0016087876"
+    },
+    {
+      "name": "United Wireless Communications, Inc",
+      "registryId": "0012662698"
+    },
+    {
+      "name": "unWired Broadband",
+      "registryId": "0030753966"
+    },
+    {
+      "name": "UpNetWI",
+      "registryId": "0026694422"
+    },
+    {
+      "name": "Upward Broadband LLC",
+      "registryId": "0031743610"
+    },
+    {
+      "name": "Urban Networks Inc",
+      "registryId": "0023418973"
+    },
+    {
+      "name": "Utah Broadband",
+      "registryId": "0030204085"
+    },
+    {
+      "name": "Valley Telephone Cooperative Inc",
+      "registryId": "0001685718"
+    },
+    {
+      "name": "Venture Communications Cooperative Inc",
+      "registryId": "0003784477"
+    },
+    {
+      "name": "Verizon",
+      "registryId": "verizon",
+      "profileId": "verizon",
+      "logoUrl": "/provider-logos/verizon-logo.webp"
+    },
+    {
+      "name": "Vermont Telephone Company",
+      "registryId": "0005209374"
+    },
+    {
+      "name": "Vero Fiber",
+      "registryId": "0031708613"
+    },
+    {
+      "name": "Vexus Fiber",
+      "registryId": "0024170359",
+      "domain": "vexusfiber.com"
+    },
+    {
+      "name": "Viaero Wireless",
+      "registryId": "0001607225"
+    },
+    {
+      "name": "Viasat",
+      "registryId": "viasat",
+      "profileId": "viasat",
+      "logoUrl": "/provider-logos/viasat-logo.webp"
+    },
+    {
+      "name": "Virginia Broadband LLC",
+      "registryId": "0033699505"
+    },
+    {
+      "name": "Visionary Broadband",
+      "registryId": "0018092593"
+    },
+    {
+      "name": "Vistabeam",
+      "registryId": "0018706002"
+    },
+    {
+      "name": "VPNet",
+      "registryId": "0021234265"
+    },
+    {
+      "name": "VTel Wireless Inc",
+      "registryId": "0003645843"
+    },
+    {
+      "name": "VTX Communications, LLC",
+      "registryId": "0017535386"
+    },
+    {
+      "name": "Vyve Broadband",
+      "registryId": "0029237369"
+    },
+    {
+      "name": "Wabash Communications",
+      "registryId": "0004327201"
+    },
+    {
+      "name": "WATCH Communications",
+      "registryId": "0002930980"
+    },
+    {
+      "name": "Wave Internet Technologies LLC",
+      "registryId": "0018678110"
+    },
+    {
+      "name": "Wave Rural Connect, LLC",
+      "registryId": "0027815794"
+    },
+    {
+      "name": "WeLink Communications Inc",
+      "registryId": "0027669977"
+    },
+    {
+      "name": "West Carolina Rural Telephone Cooperative Inc",
+      "registryId": "0004322350"
+    },
+    {
+      "name": "West Kentucky Rural Telephone Coop Corp Inc",
+      "registryId": "0001792621"
+    },
+    {
+      "name": "West River Telecommunications Cooperative",
+      "registryId": "0002477651"
+    },
+    {
+      "name": "Western Broadband",
+      "registryId": "0014645576"
+    },
+    {
+      "name": "Western Iowa Wireless",
+      "registryId": "0021977418"
+    },
+    {
+      "name": "Whip City Fiber",
+      "registryId": "0010568673"
+    },
+    {
+      "name": "White Cloud Communications",
+      "registryId": "0007011331"
+    },
+    {
+      "name": "WIN LLC",
+      "registryId": "0006791602"
+    },
+    {
+      "name": "Wired or Wireless Inc",
+      "registryId": "0015592397"
+    },
+    {
+      "name": "Wireless Partners, LLC",
+      "registryId": "0024065591"
+    },
+    {
+      "name": "Wisp West, Celerity Internet",
+      "registryId": "0025296351"
+    },
+    {
+      "name": "Wisper Internet",
+      "registryId": "0029595170",
+      "domain": "wisperisp.com"
+    },
+    {
+      "name": "Worldnet Telecommunications",
+      "registryId": "0018591826"
+    },
+    {
+      "name": "WOW!",
+      "registryId": "0001753557",
+      "logoUrl": "/provider-logos/wow-logo.webp",
+      "domain": "wowway.com"
+    },
+    {
+      "name": "Xfinity",
+      "registryId": "xfinity",
+      "profileId": "xfinity",
+      "logoUrl": "/provider-logos/xfinity-logo.webp"
+    },
+    {
+      "name": "Xiber LLC",
+      "registryId": "0025619222"
+    },
+    {
+      "name": "Xtel Communications",
+      "registryId": "0003734183"
+    },
+    {
+      "name": "Xtratyme Technologies Incorporated",
+      "registryId": "0026771139"
+    },
+    {
+      "name": "Zentro",
+      "registryId": "0021274055"
+    },
+    {
+      "name": "Zeta Broadband",
+      "registryId": "0028990836"
+    },
+    {
+      "name": "Ziply Fiber",
+      "registryId": "0029765211",
+      "logoUrl": "/provider-logos/ziply-logo.webp",
+      "domain": "ziplyfiber.com"
+    },
+    {
+      "name": "Zito Media",
+      "registryId": "0027133545"
+    },
+    {
+      "name": "ZochNet",
+      "registryId": "0023896962"
+    }
+  ]
+}

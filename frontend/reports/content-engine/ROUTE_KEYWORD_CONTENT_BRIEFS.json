@@ -1,0 +1,2137 @@
+{
+  "schema": "fin.keyword-route-briefs.v1",
+  "routes": [
+    {
+      "route": "/find",
+      "assigned_historical_terms": 787,
+      "intent_clusters": {
+        "local_providers": 524,
+        "plans_price": 140,
+        "availability": 102,
+        "lower_bill": 5,
+        "comparison": 12,
+        "technology": 4
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": true,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "attstore near me",
+        "internet carrier near me",
+        "internet carriers near me",
+        "internet companies near me",
+        "internet isp near me",
+        "internet providers near me",
+        "internet suppliers near me",
+        "isp near me"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/al/ozark",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ozark fiber internet"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ar/rogers",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "plans_price": 1
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "rogers internet plans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/az/phoenix",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber phoenix",
+        "fiber internet phoenix"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/az/tucson",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheapest internet in tucson"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 1,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber california",
+        "geolinks internet california service area"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/bell",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "plans_price": 1
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "bell internet plans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/los-angeles",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "local_providers": 2
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet los angeles",
+        "cheap internet providers los angeles"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/los-angeles/att",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "att fiber los angeles"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/sacramento",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheapest internet sacramento"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/san-diego",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "local_providers": 1,
+        "technology": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet san diego",
+        "fiber internet san diego"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/san-diego/att",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "att fiber internet san diego",
+        "att fiber san diego"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ca/san-francisco/att",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "att fiber san francisco"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/co/colorado-springs",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet colorado springs",
+        "fiber optic internet colorado springs"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/co/denver",
+      "assigned_historical_terms": 4,
+      "intent_clusters": {
+        "technology": 4
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber denver",
+        "fiber internet denver",
+        "fiber internet denver co",
+        "fiber optic internet denver"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/co/grand-junction",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet grand junction"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ct/new-haven",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in new haven ct"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet florida"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/clermont",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in clermont fl"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/jacksonville",
+      "assigned_historical_terms": 4,
+      "intent_clusters": {
+        "local_providers": 3,
+        "technology": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in jacksonville fl",
+        "cheap internet jacksonville fl",
+        "fiber internet jacksonville fl",
+        "internet in jacksonville fl"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/orlando",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet orlando",
+        "fiber optic internet orlando"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/saint-cloud",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in saint cloud fl"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/st-augustine",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in st augustine fl"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/st-petersburg",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet in st petersburg fl"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/fl/winter-haven",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in winter haven fl"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ga/atlanta",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber atlanta",
+        "fiber internet atlanta"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/hi",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet hawaii",
+        "hawaii fiber internet"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ia/des-moines",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "des moines fiber internet",
+        "fiber internet des moines"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/id",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber idaho"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/id/boise",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber boise"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/il",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber illinois"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/il/chicago",
+      "assigned_historical_terms": 4,
+      "intent_clusters": {
+        "local_providers": 2,
+        "technology": 2
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet chicago",
+        "cheap wifi chicago",
+        "fiber chicago",
+        "fiber internet chicago"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/in/bright",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "bright speed fiber"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/in/indianapolis",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet indianapolis"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ks",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber kansas"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ks/home",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "plans_price": 1
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "best deal for wifi at home"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ks/kansas-city",
+      "assigned_historical_terms": 5,
+      "intent_clusters": {
+        "technology": 3,
+        "local_providers": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber kansas city",
+        "cheap internet kansas city",
+        "cheapest internet kansas city",
+        "fiber internet kansas city",
+        "fiber kansas city"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ky/lexington",
+      "assigned_historical_terms": 3,
+      "intent_clusters": {
+        "technology": 2,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet lexington ky",
+        "fiber optic internet lexington ky",
+        "internet companies in lexington ky"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ky/louisville",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 1,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet louisville ky",
+        "internet in louisville ky"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ky/paducah",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in paducah ky"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ky/richmond",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in richmond ky"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/la/new-orleans/att",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "att fiber new orleans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ma/boston",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet boston"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/me",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber maine",
+        "fiber internet maine"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mi",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet michigan",
+        "google fiber michigan"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mi/grand-rapids",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet grand rapids mi"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mn",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber minnesota",
+        "fiber internet minnesota"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mo/columbia",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet columbia mo"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mo/jefferson-city",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet in jefferson city mo"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mo/springfield",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet springfield mo"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mo/st-louis",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet in st louis mo"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mt",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber montana"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/mt/missoula",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber missoula"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nc/charlotte",
+      "assigned_historical_terms": 8,
+      "intent_clusters": {
+        "technology": 3,
+        "local_providers": 5
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "google fiber charlotte",
+        "internet companies in charlotte nc",
+        "internet services in charlotte nc",
+        "cheap internet charlotte nc",
+        "fiber internet charlotte",
+        "fiber internet charlotte nc",
+        "internet in charlotte nc",
+        "wifi in charlotte nc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nc/durham",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in durham nc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nc/fayetteville",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet in fayetteville nc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nc/greenville",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "local_providers": 2
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet companies in greenville nc",
+        "internet in greenville nc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nc/jacksonville",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet jacksonville nc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nc/raleigh",
+      "assigned_historical_terms": 3,
+      "intent_clusters": {
+        "technology": 3
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber raleigh",
+        "fiber internet raleigh",
+        "fiber internet raleigh nc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ne/lincoln",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet lincoln ne"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ne/omaha",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet omaha",
+        "fiber optic internet omaha"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nh",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber new hampshire"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/nv/las-vegas",
+      "assigned_historical_terms": 4,
+      "intent_clusters": {
+        "technology": 3,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet las vegas",
+        "cheap internet las vegas",
+        "fiber las vegas",
+        "fiber optic internet las vegas"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ny/new-york",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "local_providers": 1,
+        "plans_price": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": true,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet new york",
+        "internet plans new york"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/oh",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet ohio"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/oh/cincinnati",
+      "assigned_historical_terms": 5,
+      "intent_clusters": {
+        "technology": 5
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "alta fiber cincinnati",
+        "cincinnati bell fiber optics",
+        "cincinnati fiber optics",
+        "fiber internet cincinnati",
+        "fiber optic internet cincinnati"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/oh/columbus",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet columbus ohio"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/oh/columbus/att",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "at&t fiber columbus ohio"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/oh/dayton",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "dayton ohio fiber internet",
+        "fiber internet dayton ohio"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ok/oklahoma-city",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet oklahoma city"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ok/tulsa",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "local_providers": 1,
+        "technology": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheapest internet in tulsa",
+        "fiber internet tulsa"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/or",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber oregon"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/or/portland",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet portland oregon"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/pa/philadelphia",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheap internet philadelphia"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/pa/pittsburgh",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheapest internet in pittsburgh"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/sc/greenville",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet greenville sc"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tn/knoxville",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "knoxville fiber internet"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tn/memphis",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet memphis",
+        "fiber internet memphis tn"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tn/nashville",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet nashville tn"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx",
+      "assigned_historical_terms": 3,
+      "intent_clusters": {
+        "technology": 3
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber texas",
+        "texas fiber",
+        "texas fiber internet"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/austin",
+      "assigned_historical_terms": 3,
+      "intent_clusters": {
+        "technology": 3
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber austin",
+        "fiber internet austin",
+        "fiber internet austin tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/copperas-cove",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in copperas cove tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/dallas",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in dallas tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/fort-worth",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet fort worth"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/houston",
+      "assigned_historical_terms": 6,
+      "intent_clusters": {
+        "local_providers": 3,
+        "technology": 2,
+        "plans_price": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": true,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in houston tx",
+        "cable in houston tx",
+        "cheapest internet provider houston",
+        "fiber internet houston tx",
+        "internet plans houston",
+        "wifi in houston tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/kingwood",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in kingwood tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/lubbock",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 1,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "cable providers in lubbock tx",
+        "cheapest internet in lubbock"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/mesquite",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in mesquite tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/san-antonio",
+      "assigned_historical_terms": 3,
+      "intent_clusters": {
+        "technology": 2,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber san antonio",
+        "cheap internet san antonio",
+        "fiber internet san antonio"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/san-antonio/att",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "att fiber san antonio"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/sugar-land",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in sugar land tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/tyler",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in tyler tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/tx/waco",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in waco tx"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ut",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet utah"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ut/provo",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber provo"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/ut/salt-lake-city",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber salt lake city"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/va/charlottesville",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in charlottesville va"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/va/christiansburg",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "local_providers": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "internet providers in christiansburg va"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/vt",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fidium fiber vermont"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wa",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber washington state",
+        "ziply fiber washington"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wa/olympia",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber olympia"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wa/seattle",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber seattle"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wa/spokane",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 1,
+        "local_providers": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber spokane",
+        "cheap internet spokane"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wa/vancouver",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "technology": 2
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "fiber internet vancouver wa",
+        "vancouver wa fiber internet"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wa/yakima",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "technology": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": false,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "ziply fiber yakima"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/internet/wi/milwaukee",
+      "assigned_historical_terms": 2,
+      "intent_clusters": {
+        "local_providers": 1,
+        "technology": 1
+      },
+      "most_common_cluster": "local_providers",
+      "price_offer_verification_needed": false,
+      "content_brief": "source_backed_provider_list_network_diff_neighbors_and_address_check",
+      "keyword_examples": [
+        "cheapest internet milwaukee",
+        "fiber internet milwaukee"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/moving",
+      "assigned_historical_terms": 1,
+      "intent_clusters": {
+        "moving": 1
+      },
+      "most_common_cluster": "moving",
+      "price_offer_verification_needed": false,
+      "content_brief": "destination_location_and_install_eligibility; date/transfer terms only if sourced",
+      "keyword_examples": [
+        "internet moving"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/altafiber",
+      "assigned_historical_terms": 18,
+      "intent_clusters": {
+        "plans_price": 12,
+        "availability": 3,
+        "technology": 1,
+        "comparison": 1,
+        "provider_brand": 1
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "altafiber 1 gig internet plan",
+        "altafiber 2 gig internet plan",
+        "altafiber 500 mbps internet plan",
+        "altafiber business internet pricing",
+        "altafiber deals",
+        "altafiber fiber availability by zip code",
+        "altafiber fiber internet for apartments",
+        "altafiber fiber vs cable internet"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/att",
+      "assigned_historical_terms": 559,
+      "intent_clusters": {
+        "technology": 160,
+        "provider_brand": 62,
+        "plans_price": 259,
+        "comparison": 11,
+        "availability": 67
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "at & t fiber",
+        "at& t near me",
+        "at&t & t near me",
+        "at&t fiber",
+        "at&t fiber internet",
+        "at&t fiber internet plans",
+        "att and t fiber",
+        "att fiber"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/brightspeed",
+      "assigned_historical_terms": 33,
+      "intent_clusters": {
+        "technology": 8,
+        "plans_price": 14,
+        "availability": 5,
+        "provider_brand": 6
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "brightspeed fiber",
+        "brightspeed fiber internet",
+        "brightspeed internet plans",
+        "brightspeed 1 gig internet plan",
+        "brightspeed 500 mbps internet plan",
+        "brightspeed availability",
+        "brightspeed business internet plans",
+        "brightspeed cost"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/frontier",
+      "assigned_historical_terms": 122,
+      "intent_clusters": {
+        "comparison": 2,
+        "technology": 27,
+        "plans_price": 50,
+        "provider_brand": 17,
+        "availability": 26
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "google fiber vs frontier fiber",
+        "frontier communications fiber optic",
+        "frontier communications internet plans",
+        "frontier fiber internet",
+        "frontier fiber optic",
+        "frontier fiber optic internet",
+        "frontier internet plans",
+        "frontier speed plans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/hughesnet",
+      "assigned_historical_terms": 35,
+      "intent_clusters": {
+        "plans_price": 25,
+        "availability": 7,
+        "provider_brand": 3
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "hughesnet plans",
+        "hughesnet pricing",
+        "hughesnet cost",
+        "hughesnet monthly cost",
+        "hughesnet availability",
+        "hughesnet data plan",
+        "hughesnet installation",
+        "hughesnet near me"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/kinetic",
+      "assigned_historical_terms": 32,
+      "intent_clusters": {
+        "technology": 8,
+        "plans_price": 14,
+        "provider_brand": 4,
+        "availability": 5,
+        "comparison": 1
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "kinetic fiber",
+        "kinetic fiber internet",
+        "kinetic internet plans",
+        "windstream internet deals",
+        "windstream internet plans",
+        "cost of windstream internet",
+        "kinetic 1 gig internet plan",
+        "kinetic 500 mbps internet plan"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/metronet",
+      "assigned_historical_terms": 5,
+      "intent_clusters": {
+        "technology": 2,
+        "availability": 1,
+        "plans_price": 1,
+        "provider_brand": 1
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": true,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "metronet fiber",
+        "metronet fiber internet",
+        "metronet availability",
+        "metronet deals",
+        "metronet service area"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/optimum",
+      "assigned_historical_terms": 107,
+      "intent_clusters": {
+        "plans_price": 67,
+        "technology": 9,
+        "provider_brand": 15,
+        "availability": 13,
+        "comparison": 3
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "optimum cable tv plans",
+        "optimum internet plans",
+        "optimum tv plans",
+        "cost of optimum internet",
+        "optimum deals",
+        "optimum fiber",
+        "optimum fiber internet",
+        "optimum fiber internet plans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/spectrum",
+      "assigned_historical_terms": 150,
+      "intent_clusters": {
+        "plans_price": 96,
+        "comparison": 5,
+        "technology": 4,
+        "availability": 15,
+        "provider_brand": 28,
+        "lower_bill": 2
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "spectrum internet plans",
+        "google fiber vs spectrum",
+        "cox internet vs spectrum",
+        "deals for spectrum internet",
+        "mediacom internet vs spectrum",
+        "spectrum cable deal",
+        "spectrum deal",
+        "spectrum deals"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/starlink",
+      "assigned_historical_terms": 42,
+      "intent_clusters": {
+        "plans_price": 22,
+        "availability": 8,
+        "provider_brand": 5,
+        "comparison": 7
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "starlink plans",
+        "starlink availability",
+        "starlink monthly cost",
+        "starlink dish cost",
+        "starlink installation",
+        "starlink near me",
+        "starlink equipment cost",
+        "starlink internet in my area"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/tmobile",
+      "assigned_historical_terms": 209,
+      "intent_clusters": {
+        "plans_price": 184,
+        "provider_brand": 13,
+        "comparison": 3,
+        "availability": 9
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "plans of t mobile",
+        "t mobile mobile plan",
+        "t mobile retailers near me",
+        "t mobile home internet vs 5g",
+        "t mobile 5g home internet plans",
+        "t mobile internet plans",
+        "t mobile magenta plans",
+        "t mobile overseas plan"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/verizon",
+      "assigned_historical_terms": 59,
+      "intent_clusters": {
+        "comparison": 1,
+        "plans_price": 34,
+        "technology": 10,
+        "provider_brand": 8,
+        "availability": 6
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "uscellular vs verizon",
+        "verizon 5g home internet plans",
+        "verizon fiber internet",
+        "verizon fios fiber internet",
+        "verizon fios fiber optic internet",
+        "verizon fios internet plans",
+        "verizon home internet plans",
+        "verizon internet plans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/viasat",
+      "assigned_historical_terms": 35,
+      "intent_clusters": {
+        "plans_price": 24,
+        "provider_brand": 4,
+        "availability": 7
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "viasat internet plans",
+        "viasat pricing",
+        "viasat cost",
+        "viasat monthly cost",
+        "viasat near me",
+        "viasat in my area",
+        "viasat availability",
+        "viasat data plans"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/providers/xfinity",
+      "assigned_historical_terms": 76,
+      "intent_clusters": {
+        "plans_price": 30,
+        "availability": 9,
+        "provider_brand": 10,
+        "comparison": 15,
+        "lower_bill": 2,
+        "technology": 10
+      },
+      "most_common_cluster": "plans_price",
+      "price_offer_verification_needed": true,
+      "content_brief": "verified_offers_price_fees_promo_expiry_address_check; do not claim current deals without feed",
+      "keyword_examples": [
+        "comcast deals",
+        "xfinity availability",
+        "xfinity near me",
+        "comcast internet plans",
+        "xfinity internet in my area",
+        "xfinity internet plans",
+        "xfinity internet promotions",
+        "xfinity promo"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/technology/cable",
+      "assigned_historical_terms": 220,
+      "intent_clusters": {
+        "comparison": 6,
+        "plans_price": 58,
+        "technology": 146,
+        "lower_bill": 3,
+        "availability": 7
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": true,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "tmobile home internet vs cable",
+        "cable and internet plans",
+        "cable co in my area",
+        "cable companies in my area",
+        "cable company in my area",
+        "cable internet plans",
+        "cable options in my area",
+        "cable options near me"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/technology/fiber",
+      "assigned_historical_terms": 502,
+      "intent_clusters": {
+        "technology": 365,
+        "plans_price": 79,
+        "availability": 48,
+        "comparison": 10
+      },
+      "most_common_cluster": "technology",
+      "price_offer_verification_needed": true,
+      "content_brief": "local_technology_distinctions_and_reported_speed_ceiling_not_guaranteed_plan",
+      "keyword_examples": [
+        "google fiber",
+        "google fiber plans",
+        "google fiber service area",
+        "fiber optic internet",
+        "fiber optic service providers",
+        "google fiber internet service",
+        "google fiber cities",
+        "google fiber gigabit"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    },
+    {
+      "route": "/technology/fixed-wireless",
+      "assigned_historical_terms": 19,
+      "intent_clusters": {
+        "plans_price": 6,
+        "availability": 2,
+        "technology": 1,
+        "general_buyer": 10
+      },
+      "most_common_cluster": "general_buyer",
+      "price_offer_verification_needed": true,
+      "content_brief": "do_not_create_thin_keyword_page; serve_parent_hub_or_hold",
+      "keyword_examples": [
+        "5g home internet plans",
+        "5g home internet availability",
+        "fixed wireless internet plans",
+        "fixed wireless internet providers near me",
+        "cheap wireless internet",
+        "best wireless internet in my area",
+        "cheap home wireless internet",
+        "cheap wireless internet near me"
+      ],
+      "current_demand": "UNKNOWN",
+      "publication_approval": false
+    }
+  ]
+}

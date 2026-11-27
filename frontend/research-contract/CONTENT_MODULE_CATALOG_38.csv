@@ -1,0 +1,39 @@
+module_id,name,family,sources,page_grain,eligibility,rendering,guardrails
+NET01,All locally reported networks,Network,FCC national,ZIP,All direct FCC ZIPs,provider/technology table,"Compare reported options, group aliases; one brand can appear under several FRNs/techs."
+NET02,Meaningful wired choices,Network,FCC national,"ZIP,city",At least two independent wired networks with usable footprint,competition count+bar,Exclude trivial footprints and avoid conflating FRNs with separately orderable providers.
+NET03,Fiber-versus-cable balance,Network,FCC national,"ZIP,city",Both fiber and cable reported,two-column comparison,Use same observation universe and largest network per technology; do not sum overlapping footprints.
+NET04,Closest wired competitor pair,Network,FCC national,ZIP,Two substantial wired networks,head-to-head table,Select locally interesting pair; do not auto-create pair×ZIP URLs.
+NET05,Network concentration,Network,FCC national,"ZIP,city,state",Two or more comparable networks,leader-gap visual,Internal dominance estimate; make sources and threshold explicit.
+NET06,Smaller local challenger,Network,FCC national,ZIP,One small network alongside a larger network,small-network feature,Do not suggest challenger has whole-ZIP availability.
+NET07,Fiber brand diversity,Network,FCC national+Research60 H3,"ZIP,city",Multiple fiber FRNs/brands,fiber network map/table,Independent retail brands require validated ownership mapping.
+NET08,Within-brand multi-technology,Network,FCC national,"ZIP,provider",One company reports multiple technologies,technology choices,Co-presence is not proof that the company is replacing old lines.
+NET09,Wired versus fixed wireless alternatives,Network,FCC national,ZIP,Both technology groups have meaningful presence,choice comparison,Wireless footprint may be broad; compare capability and terms without promising signals.
+NET10,Technology diversity,Network,FCC national,"ZIP,state",Any non-satellite FCC evidence,technology summary,Explain cable/fiber/DSL/FWA in customer language.
+GEO11,Bordering area comparison,Geography,Research60/R35 borders,ZIP,Official shared ZCTA border exists,neighbor comparison,No first-3 ZIP prefix proximity claims; compare separate denominators.
+GEO12,County peer contrast,Geography,R35 county intersections + FCC,"ZIP,county",Actual polygon county intersection and peers,county chart,Avoid calling intersecting ZCTA a wholly county-contained postal market.
+GEO13,Neighboring fiber difference,Geography,Research60,ZIP,Comparable neighboring source and metric,percentage-point chart,Use period/denominator-consistent percentage point differences.
+GEO14,Within-market H3 variation,Geography,Research60 H3/V9,"ZIP,city",Enough source H3 cells for contrast,small regional map,Cell fractions not household coverage; coverage overlay optional.
+GEO15,Fiber-only/cable-only H3 patterns,Geography,Research60 H3,ZIP,Both technologies vary geographically,coverage overlay,No street-address guarantees from H3.
+GEO16,Multi-fiber cells,Geography,Research60 H3,ZIP,More than one filing identity co-present,network competition map,FRN overlap is not necessarily retail choice.
+GEO17,Low terrestrial-report pockets,Geography,Research60 H3,ZIP,Source contains unmatched terrestrial cells,alternatives map,Unreported terrestrial does not prove unavailable service.
+GEO18,City-linked ZIP comparison,Geography,R35 city relationship+FCC,city,Two or more city-associated ZIPs,ZIP comparison table,Not an exact municipality household total.
+GEO19,State-relative market context,Geography,Research60+FCC,"ZIP,city,state",Comparable metric and state population of ZIPs,percentile/rank chart,Report percentile only if sample and method stated.
+GEO20,Geographic speed pockets,Geography,V11 speed + H3,"ZIP,city",Enough H3 speed observations,speed heatmap,H3 100/300/1000 count is not unique households unless deduplicated.
+SPD21,Local speed-tier ladder,Speed,V11 state shards,ZIP,V11 speed object and supported speed counts,25/100/300/1000/2000 chart,Do not claim one retail plan per threshold.
+SPD22,Fast-versus-slower tier reach,Speed,V11,"ZIP,city",At least two nonzero tiers,tier step-down report,Use per-technology/provider denominator; do not sum overlaps.
+SPD23,Highest reported downstream and upstream,Speed,V11,"ZIP,provider",Valid max_down and max_up,maximum speed table,"Advertised maximum, not measured download speed."
+SPD24,Upload-speed choice,Speed,V11,"ZIP,provider",Comparable verified reported upload fields,home office comparison,Distinguish advertised uplink from live retail offer speed.
+SPD25,Technology-speed comparison,Speed,V11,ZIP,At least two technologies and speed values,fiber/cable/FWA/DSL matrix,Do not infer availability merely from technology.
+SPD26,Gigabit and multi-gig context,Speed,V11,"ZIP,city,state",n1000/n2000 nonzero,high-speed comparison,"Coarse geographic market statistic, not guaranteed orderability."
+SPD27,Network footprint versus speed reach,Speed,V11 + FCC national,"ZIP,provider",Provider has presence and tier data,footprint/tier contrast,Only combine when source-universe compatible; otherwise dual-labeled separate views.
+SPD28,Regional fast-speed comparison,Speed,V11+geo,"city,county,state",Multiple validated markets,regional rankings/charts,No double-counting overlapping provider or ZIP locations.
+SPD29,Slow-speed and copper alternatives,Speed,V11+FCC national,ZIP,DSL/copper/FWA under 100 Mbps locally reported,practical alternatives guide,"Must be useful to underserved shoppers, not just gigabit buyers."
+SPD30,Buyer-use speed guidance,Speed,V11+offers,"ZIP,provider",Specific documented speed options,streaming/work/gaming fit,"Educational use-case thresholds, not a service performance test."
+COM31,Featured eligible partner offer,Commercial,private program config + FCC context,"ZIP,address",Active selling route and market match,hero offer + CTA,"Commercial priority explicit, no fake neutral ranking."
+COM32,Offer and network alternatives,Commercial,private partner + public FCC,"ZIP,address",A featured offer or network data,featured+alternatives,Other FCC networks may not be orderable through this website.
+COM33,Local provider head-to-head,Commercial,FCC+V11+verified offers,"ZIP,provider comparison",Meaningful local alternative,network/offer comparison,Do not create thousands of near-identical comparison URLs.
+COM34,Price/speed value explanation,Commercial,offer catalog,"ZIP,address",Current price effective + terms + market/channel,verified offer table,"Historical 53 snapshots are examples, not current price truth."
+EDT35,Local buyer FAQs,Editorial,selected validated findings+keywords,"ZIP,city",Distinct local concern,question and answer,"FAQ anchored to actual data, not broad repetitive boilerplate."
+RES36,City/state/county original rankings,Research,compiled facts+geometry,"city,county,state",Comparable normalized markets,regional research report,Rank only same metric and same geographic meaning.
+RES37,Citation-worthy network concentration maps,Research,Research60 H3 + geo polygons,"ZIP,city,region",Spatial joins validated,downloadable map/data,"Attribution, methodology, source vintage attached."
+RES38,Evidence and methodology record,Research,every published module,all public pages,Each numeric statement selected,source panel + dataset record,"Include source identity, reporting period, geographic basis and formula."

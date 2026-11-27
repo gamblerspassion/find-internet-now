@@ -1,0 +1,22 @@
+{
+  "rule": "Spectrum commercial visibility ONLY within Cincinnati/Dayton Ohio ZIP-border markets",
+  "seed_source": "Ohio market.area_label exactly Cincinnati or Dayton",
+  "border_expansion_hops": 3,
+  "seed_zip_count": 81,
+  "allowed_ohio_zips": 185,
+  "allowed_spectrum_city_slugs": 14,
+  "allowed_spectrum_reported_zips": 137,
+  "sample_allowed": [
+    "45240",
+    "45011",
+    "45324",
+    "45504"
+  ],
+  "sample_excluded": [
+    "43215",
+    "43004",
+    "41011",
+    "78250"
+  ],
+  "note": "Metro approximation based on source adjacency, pending exact provider sales-territory ZIP list; not a nationwide FCC coverage filter."
+}

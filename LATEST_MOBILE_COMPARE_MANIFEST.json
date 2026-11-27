@@ -1,0 +1,47 @@
+{
+  "release": "FIN_MOBILE_COMPARE_ADDRESS_INTENT_ATTRIBUTION_2026-11-17",
+  "date": "2026-11-17",
+  "base_archive": "FindInternetNow_PROVIDER_JOURNEY_Latest_Source_Light_2026-11-17.zip",
+  "base_sha256": "1b66e5a2aef5d0dbcb106538ddfb3793ed20b104ac4ae2ca8637d40159da292d",
+  "source_files_changed": 8,
+  "source_files_added": 2,
+  "patch_file_count": 10,
+  "regression_tests": {
+    "passed": 161,
+    "failed": 0
+  },
+  "national_data_validation": {
+    "errors": 0
+  },
+  "375px_browser_check": "isolated component rendered from actual JSX with mocked provider action and approximate styling; 2 columns, 2 visible actions, no horizontal overflow; not full application acceptance",
+  "changes": [
+    "Mobile ZIP compare tray after second selection with both existing provider actions",
+    "ZIP-bound address prefill for ambiguous selections; structured address when available, in-memory only",
+    "Intent preserved in no-market and help request paths",
+    "Comparison pair retained in request-received event and existing Internet4All Sheet message"
+  ],
+  "unchanged": [
+    "Provider ranking",
+    "Spectrum Cincinnati/Dayton sales territory",
+    "National FCC datasets",
+    "Provider action and existing order form",
+    "Existing Google Apps Script"
+  ],
+  "caveats": [
+    "No live browser end-to-end request verification",
+    "No full Netlify build or deployment in this checkout",
+    "Request received means accepted lead; does not prove carrier installation or payable sale"
+  ],
+  "file_hashes": {
+    "find-internet-now/netlify/functions/internet4all-sheet.mjs": "268d8189b631fb5e6b5ad43904e899de865f2cddaaa4a18e3a17a1edecae0b62",
+    "find-internet-now/frontend/src/analytics/shopEvents.mjs": "632af23d84abbb34aae6c9fff60227d5d9d9288bd3982f0b79f98404af6bc40e",
+    "find-internet-now/frontend/src/pages/Compare/ComparePage.jsx": "8b4340b65603290c4d7f17eaca31e6d230c3ca2a6ea79b67da727d4ab4d4a996",
+    "find-internet-now/frontend/src/pages/Zip/ZipPage.jsx": "3b100f1a13d0616dce31fb93298dec80f6a8fe1cf2119eca95e2550f8ac53a91",
+    "find-internet-now/frontend/src/data/client/addressDraft.mjs": "bf85dcfa34ebf33d7eda2a78f6eeb6425db4dfcfcf668210a5cb88e55cd0c718",
+    "find-internet-now/frontend/src/components/checkout/OnlineRequestDialog.jsx": "9fdd1ff12c1437ab193da54bf71ccb664339369163fc00819d39f625449cc319",
+    "find-internet-now/frontend/src/components/search/LocationSearch.jsx": "bea8515618de8a010caf335c95e9a8b7dd5beae00a0fcc869cb5ad668bf54395",
+    "find-internet-now/frontend/src/components/providers/ProviderList.jsx": "7e26c6814b2052bff89d4d12131cfe74c33e21718a306133c204e1babcd1ec26",
+    "find-internet-now/frontend/tests/deep-journey-fixes.test.mjs": "82e62bd912c3bd0e7b7b28c2dda7d74f0d4af7dad0ea5e699f5dd907043ba684",
+    "find-internet-now/frontend/src/components/providers/MobileCompareTray.jsx": "e01220a21c61d11322927bbbb7c6e449f48a4191f4276ce0dfa3edb3fe026354"
+  }
+}

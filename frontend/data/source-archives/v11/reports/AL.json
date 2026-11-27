@@ -1,0 +1,13 @@
+{
+  "state": "AL",
+  "source_rows_scanned": 1029558,
+  "source_rows_joined": 1029460,
+  "source_rows_unmapped": 98,
+  "mapped_zctas": 655,
+  "provider_technology_zip_records": 7294,
+  "compressed_objects": 21,
+  "compressed_bytes": 76051,
+  "low_speed_records_below_100mbps": 1724,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

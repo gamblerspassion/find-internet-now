@@ -1,0 +1,11 @@
+{
+  "source_name": "tab20_zcta520_place20_natl.txt",
+  "source_date": "2020 Census ZCTA to PLACE relationship",
+  "relationship_rows_with_both": 53319,
+  "distinct_zctas": 33791,
+  "draft_rows_checked": 6854,
+  "matched_census_2020_place_name_with_associated_zip": 567,
+  "without_same_name_census_place_relationship": 6287,
+  "enriched_city_source_files": 817,
+  "limitation": "This is 2020 Census place identity & ZCTA land overlap, NOT neighborhood boundaries or proof of commercial eligibility. Place matches are classified for separate-city/CDP review, not automatically turned into neighborhood SEO pages. 2025 boundary vintage remains to reconcile."
+}

@@ -1,0 +1,13 @@
+{
+  "files": 341,
+  "errors": [],
+  "missing": [
+    [
+      "scripts/ssr-function-entry.mjs",
+      "./generated-ssr-template.mjs"
+    ]
+  ],
+  "undeclared": [
+    "geojson"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "phase1_register_status": "EVIDENCE_SCOPED_CANDIDATE_UNIVERSE_NOT_FINAL_PUBLIC_URL_TOTAL",
+  "prior_working_url_count": 44416,
+  "duplicate_historical_drafts_consolidated_into_existing_city": 6,
+  "additional_from_historical_19251": {
+    "new_separate_census_place_candidates": 1127,
+    "additional_named_local_area_candidates": 519
+  },
+  "new_candidate_register_total": 46056,
+  "unique_candidate_urls": 46056,
+  "classified_candidate_types": {
+    "PRESERVE_ORIGINAL_SUPPORTING_URL": 7215,
+    "KEEP_CITY_MAIN_PAGE": 26702,
+    "DRAFT_NEIGHBORHOOD_OR_COMMUNITY": 6082,
+    "PROPOSE_SEPARATE_CENSUS_CITY_TOWN_OR_CDP": 760,
+    "HOLD_UNRESOLVED_HISTORICAL_LOCAL_IDENTITY": 6,
+    "RETAIN_ZIP_PENDING_AREA_CONVERSION": 3645,
+    "ADDITIONAL_2020_CENSUS_PLACE_CANDIDATE": 1127,
+    "ADDITIONAL_LOCAL_NAME_TO_MULTI_ZIP_CITY": 519
+  },
+  "geography_and_content_gate": "No candidate automatically activated in Google sitemap or redirected; require 2025 Census municipal polygons, authentic neighborhood boundaries, distinct local content, commercial eligibility, route QA",
+  "guaranteed_final_published_count": null,
+  "why_not_final": "Official neighborhood polygons for 206 cities and additional city GIS/OSM areas not yet imported; legacy data omits known named neighborhoods; some legacy names/ZIP associations conflict; editorial distinctness not verified."
+}

@@ -1,0 +1,62 @@
+TAP version 13
+# (node:6982) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_manus_seo_brick9/find-internet-now/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_manus_seo_brick9/find-internet-now/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: quality rule does not equate a source index candidate with a useful page
+not ok 1 - quality rule does not equate a source index candidate with a useful page
+  ---
+  duration_ms: 13.329621
+  type: 'test'
+  location: '/mnt/data/fin_manus_seo_brick9/find-internet-now/frontend/tests/manus-local-discovery.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/fin_manus_seo_brick9/find-internet-now/frontend/tests/manus-local-discovery.test.mjs:13:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: each approved local route equals the shared predicate, city source, and exact brand identity
+ok 2 - each approved local route equals the shared predicate, city source, and exact brand identity
+  ---
+  duration_ms: 655.959017
+  type: 'test'
+  ...
+# Subtest: page metadata, publication list and city brand links call the same eligibility predicate
+ok 3 - page metadata, publication list and city brand links call the same eligibility predicate
+  ---
+  duration_ms: 1.023951
+  type: 'test'
+  ...
+# Subtest: national candidate inventory reconciles without publishing an unreviewed site
+ok 4 - national candidate inventory reconciles without publishing an unreviewed site
+  ---
+  duration_ms: 0.271248
+  type: 'test'
+  ...
+# Subtest: moving, bill reduction, disconnected service have distinct useful guidance and real local search
+ok 5 - moving, bill reduction, disconnected service have distinct useful guidance and real local search
+  ---
+  duration_ms: 0.839293
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 749.984002

@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: all stable place identities are confirmed by archived map IDs, candidate registry and existing canonical plan
+ok 1 - all stable place identities are confirmed by archived map IDs, candidate registry and existing canonical plan
+  ---
+  duration_ms: 150.390114
+  type: 'test'
+  ...
+# Subtest: every planned directory search entry is present; no historical lookup is discarded
+ok 2 - every planned directory search entry is present; no historical lookup is discarded
+  ---
+  duration_ms: 84.801732
+  type: 'test'
+  ...
+# Subtest: both same-GEOID apostrophe variants supply canonical city research without replacing commercial overviews
+ok 3 - both same-GEOID apostrophe variants supply canonical city research without replacing commercial overviews
+  ---
+  duration_ms: 24.926324
+  type: 'test'
+  ...
+# Subtest: every planned neighborhood has research and all 538 omitted supplements have original noncanonical records
+ok 4 - every planned neighborhood has research and all 538 omitted supplements have original noncanonical records
+  ---
+  duration_ms: 845.789649
+  type: 'test'
+  ...
+# Subtest: all 291 supplemental research dispositions are independently verified against archived V11 rows and same-state direct ZIPs
+ok 5 - all 291 supplemental research dispositions are independently verified against archived V11 rows and same-state direct ZIPs
+  ---
+  duration_ms: 816.222301
+  type: 'test'
+  ...
+# Subtest: all retained geographic intersection records correspond to real source features and current locality point context has matching profiles
+ok 6 - all retained geographic intersection records correspond to real source features and current locality point context has matching profiles
+  ---
+  duration_ms: 998.239419
+  type: 'test'
+  ...
+# (node:11261) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/workers/fin-site-data/index.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current public data worker accepts exactly all actual package inventory paths
+ok 7 - current public data worker accepts exactly all actual package inventory paths
+  ---
+  duration_ms: 255.430496
+  type: 'test'
+  ...
+# Subtest: all 2516 saved ZIP retention decisions independently reproduce their original market criteria, with no new approval
+ok 8 - all 2516 saved ZIP retention decisions independently reproduce their original market criteria, with no new approval
+  ---
+  duration_ms: 5166.568434
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8542.30275

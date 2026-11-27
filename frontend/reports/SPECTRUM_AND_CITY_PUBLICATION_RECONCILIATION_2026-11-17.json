@@ -1,0 +1,76 @@
+{
+  "schema": "fin.territory-publication-reconciliation.v1",
+  "before": {
+    "cityPaths": 2495,
+    "providerCityPaths": 7707
+  },
+  "after": {
+    "city": 2481,
+    "provider_city": 6849,
+    "provider_state": 238
+  },
+  "held_cities": [
+    "/internet/ar/midway",
+    "/internet/ca/robbins",
+    "/internet/co/coal-creek",
+    "/internet/hi/waimea",
+    "/internet/id/pocatello",
+    "/internet/mi/chatham",
+    "/internet/nd/fort-totten",
+    "/internet/pa/coaldale",
+    "/internet/pa/pleasantville",
+    "/internet/va/belle-haven",
+    "/internet/va/claremont",
+    "/internet/va/rose-hill",
+    "/internet/wa/clear-lake",
+    "/internet/wa/port-hadlock-irondale"
+  ],
+  "spectrum_allowed_city_slugs": [
+    "beavercreek",
+    "centerville",
+    "cincinnati",
+    "clayton",
+    "dayton",
+    "hamilton",
+    "kettering",
+    "mack",
+    "middletown",
+    "oakwood",
+    "springfield",
+    "the-village-of-indian-hill",
+    "trotwood",
+    "west-milton"
+  ],
+  "spectrum_eligible_provider_city_slugs": [
+    "beavercreek",
+    "centerville",
+    "cincinnati",
+    "clayton",
+    "dayton",
+    "hamilton",
+    "kettering",
+    "mack",
+    "middletown",
+    "springfield",
+    "the-village-of-indian-hill",
+    "trotwood",
+    "west-milton"
+  ],
+  "spectrum_provider_city_paths": [
+    "/internet/oh/beavercreek/spectrum",
+    "/internet/oh/centerville/spectrum",
+    "/internet/oh/cincinnati/spectrum",
+    "/internet/oh/clayton/spectrum",
+    "/internet/oh/dayton/spectrum",
+    "/internet/oh/hamilton/spectrum",
+    "/internet/oh/kettering/spectrum",
+    "/internet/oh/mack/spectrum",
+    "/internet/oh/middletown/spectrum",
+    "/internet/oh/springfield/spectrum",
+    "/internet/oh/the-village-of-indian-hill/spectrum",
+    "/internet/oh/trotwood/spectrum",
+    "/internet/oh/west-milton/spectrum"
+  ],
+  "remaining_raw_provider_state_pairs": 330,
+  "note": "Only commercial visibility / SEO indexes changed. FCC raw data and all other provider shopping ranks unchanged."
+}

@@ -1,0 +1,130 @@
+{
+  "records": [
+    {
+      "route": "/internet/la/shenandoah",
+      "kind": "city",
+      "status": "RECOVERED_HISTORICAL_LOOKUP",
+      "geoid": "2269225",
+      "historicalGeoid": "2269225",
+      "zips": [
+        "70817",
+        "70816"
+      ],
+      "networkRows": 28,
+      "speedRows": 24,
+      "identityContext": {
+        "kind": "HISTORICAL_CDP_CURRENT_ID_REVIEW",
+        "relatedRoute": "",
+        "relatedName": "",
+        "note": "Historical 2020 Census place relationships retained; current boundary/identity not verified. No current independent municipality or serviceability asserted."
+      }
+    },
+    {
+      "route": "/internet/la/oak-hills-place",
+      "kind": "city",
+      "status": "RECOVERED_HISTORICAL_LOOKUP",
+      "geoid": "2256855",
+      "historicalGeoid": "2256855",
+      "zips": [
+        "70810"
+      ],
+      "networkRows": 13,
+      "speedRows": 11,
+      "identityContext": {
+        "kind": "HISTORICAL_CDP_CURRENT_ID_REVIEW",
+        "relatedRoute": "",
+        "relatedName": "",
+        "note": "Historical 2020 Census place relationships retained; current boundary/identity not verified. No current independent municipality or serviceability asserted."
+      }
+    },
+    {
+      "route": "/internet/la/village-saint-george",
+      "kind": "city",
+      "status": "RECOVERED_HISTORICAL_LOOKUP",
+      "geoid": "2278680",
+      "historicalGeoid": "2278680",
+      "zips": [
+        "70810"
+      ],
+      "networkRows": 13,
+      "speedRows": 11,
+      "identityContext": {
+        "kind": "HISTORICAL_CDP_CURRENT_ID_REVIEW",
+        "relatedRoute": "",
+        "relatedName": "",
+        "note": "Historical 2020 Census place relationships retained; current boundary/identity not verified. No current independent municipality or serviceability asserted."
+      }
+    },
+    {
+      "route": "/internet/ar/bethel-heights",
+      "kind": "city",
+      "status": "RECOVERED_HISTORICAL_LOOKUP",
+      "geoid": "0505740",
+      "historicalGeoid": "0505740",
+      "zips": [
+        "72764",
+        "72762"
+      ],
+      "networkRows": 32,
+      "speedRows": 28,
+      "identityContext": {
+        "kind": "HISTORICAL_MUNICIPALITY",
+        "relatedRoute": "/internet/ar/springdale",
+        "relatedName": "Springdale",
+        "note": "Prior Phase 1 identity decision documents consolidation; retain historical ZIP research, not a present-day independent municipality."
+      }
+    },
+    {
+      "route": "/internet/la/old-jefferson",
+      "kind": "city",
+      "status": "RECOVERED_HISTORICAL_LOOKUP",
+      "geoid": "2257705",
+      "historicalGeoid": "2257705",
+      "zips": [
+        "70817"
+      ],
+      "networkRows": 12,
+      "speedRows": 11,
+      "identityContext": {
+        "kind": "HISTORICAL_CDP_CURRENT_ID_REVIEW",
+        "relatedRoute": "",
+        "relatedName": "",
+        "note": "Historical 2020 Census place relationships retained; current boundary/identity not verified. No current independent municipality or serviceability asserted."
+      }
+    },
+    {
+      "route": "/internet/la/fort-johnson-north",
+      "kind": "city",
+      "status": "RECOVERED_OFFICIAL_RENAME",
+      "geoid": "2226674",
+      "historicalGeoid": "2226746",
+      "zips": [
+        "71446",
+        "71459"
+      ],
+      "networkRows": 23,
+      "speedRows": 19,
+      "identityContext": {
+        "kind": "CURRENT_CENSUS_RENAMED_PLACE",
+        "relatedRoute": "",
+        "relatedName": "Fort Polk North",
+        "note": "Official 2020 and 2025 Census records share ANSI 02402501, center and land area; renamed CDP. 2020 ZIP relationships retain old GEOID 2226746. Current map uses 2226674.",
+        "sources": [
+          "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_la.html",
+          "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_cdp_la.html"
+        ]
+      }
+    }
+  ],
+  "changed_files": [
+    "public/data/lookup/phase2-city-search/b.json",
+    "public/data/lookup/phase2-city-search/f.json",
+    "public/data/lookup/phase2-city-search/o.json",
+    "public/data/lookup/phase2-city-search/s.json",
+    "public/data/lookup/phase2-city-search/v.json",
+    "public/data/phase2-additional-guides/AR.json",
+    "public/data/phase2-additional-guides/LA.json",
+    "public/signal/assets/region-ids/cities/LA.json"
+  ],
+  "public_authorization_changed": false
+}

@@ -1,0 +1,784 @@
+{
+  "schema": "fin.comparison-seo-qa.v1",
+  "status": "source_complete_not_deployed",
+  "releaseDate": "2026-11-16",
+  "totalComparisons": 27,
+  "plansWithHistoricalExamples": 26,
+  "requestsAvailable": 54,
+  "totalDistinctPairs": 27,
+  "combinedZipOverlapEvidence": 130247,
+  "pages": [
+    {
+      "canonical": "/compare/att-vs-xfinity",
+      "title": "AT&T vs Xfinity",
+      "sharedZipAreas": 9812,
+      "brands": [
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        },
+        {
+          "id": "xfinity",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-xfinity-0",
+            "snapshot-xfinity-2"
+          ],
+          "lowestHistoricalMonthly": 45,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/att-vs-spectrum",
+      "title": "AT&T vs Spectrum",
+      "sharedZipAreas": 8963,
+      "brands": [
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        },
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/spectrum-vs-frontier",
+      "title": "Spectrum vs Frontier",
+      "sharedZipAreas": 2849,
+      "brands": [
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        },
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/spectrum-vs-xfinity",
+      "title": "Spectrum vs Xfinity",
+      "sharedZipAreas": 2101,
+      "brands": [
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        },
+        {
+          "id": "xfinity",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-xfinity-0",
+            "snapshot-xfinity-2"
+          ],
+          "lowestHistoricalMonthly": 45,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/att-vs-frontier",
+      "title": "AT&T vs Frontier",
+      "sharedZipAreas": 5432,
+      "brands": [
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        },
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/frontier-vs-brightspeed",
+      "title": "Frontier vs Brightspeed",
+      "sharedZipAreas": 653,
+      "brands": [
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        },
+        {
+          "id": "brightspeed",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-brightspeed-0",
+            "snapshot-brightspeed-3"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/spectrum-vs-brightspeed",
+      "title": "Spectrum vs Brightspeed",
+      "sharedZipAreas": 1992,
+      "brands": [
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        },
+        {
+          "id": "brightspeed",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-brightspeed-0",
+            "snapshot-brightspeed-3"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/xfinity-vs-frontier",
+      "title": "Xfinity vs Frontier",
+      "sharedZipAreas": 1974,
+      "brands": [
+        {
+          "id": "xfinity",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-xfinity-0",
+            "snapshot-xfinity-2"
+          ],
+          "lowestHistoricalMonthly": 45,
+          "requestForm": true
+        },
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/xfinity-vs-brightspeed",
+      "title": "Xfinity vs Brightspeed",
+      "sharedZipAreas": 984,
+      "brands": [
+        {
+          "id": "xfinity",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-xfinity-0",
+            "snapshot-xfinity-2"
+          ],
+          "lowestHistoricalMonthly": 45,
+          "requestForm": true
+        },
+        {
+          "id": "brightspeed",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-brightspeed-0",
+            "snapshot-brightspeed-3"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/att-vs-brightspeed",
+      "title": "AT&T vs Brightspeed",
+      "sharedZipAreas": 4120,
+      "brands": [
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        },
+        {
+          "id": "brightspeed",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-brightspeed-0",
+            "snapshot-brightspeed-3"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/att-vs-optimum",
+      "title": "AT&T vs Optimum",
+      "sharedZipAreas": 1836,
+      "brands": [
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        },
+        {
+          "id": "optimum",
+          "listedExamples": 5,
+          "featuredPlanIds": [
+            "snapshot-optimum-0",
+            "snapshot-optimum-4"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/frontier-vs-optimum",
+      "title": "Frontier vs Optimum",
+      "sharedZipAreas": 704,
+      "brands": [
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        },
+        {
+          "id": "optimum",
+          "listedExamples": 5,
+          "featuredPlanIds": [
+            "snapshot-optimum-0",
+            "snapshot-optimum-4"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/spectrum-vs-optimum",
+      "title": "Spectrum vs Optimum",
+      "sharedZipAreas": 477,
+      "brands": [
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        },
+        {
+          "id": "optimum",
+          "listedExamples": 5,
+          "featuredPlanIds": [
+            "snapshot-optimum-0",
+            "snapshot-optimum-4"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/xfinity-vs-optimum",
+      "title": "Xfinity vs Optimum",
+      "sharedZipAreas": 568,
+      "brands": [
+        {
+          "id": "xfinity",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-xfinity-0",
+            "snapshot-xfinity-2"
+          ],
+          "lowestHistoricalMonthly": 45,
+          "requestForm": true
+        },
+        {
+          "id": "optimum",
+          "listedExamples": 5,
+          "featuredPlanIds": [
+            "snapshot-optimum-0",
+            "snapshot-optimum-4"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/verizon-vs-tmobile",
+      "title": "Verizon vs T-Mobile Home Internet",
+      "sharedZipAreas": 30355,
+      "brands": [
+        {
+          "id": "verizon",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-verizon-5g-home-0"
+          ],
+          "lowestHistoricalMonthly": 60,
+          "requestForm": true
+        },
+        {
+          "id": "tmobile",
+          "listedExamples": 0,
+          "featuredPlanIds": [],
+          "lowestHistoricalMonthly": null,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/verizon-vs-xfinity",
+      "title": "Verizon vs Xfinity",
+      "sharedZipAreas": 10025,
+      "brands": [
+        {
+          "id": "verizon",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-verizon-5g-home-0"
+          ],
+          "lowestHistoricalMonthly": 60,
+          "requestForm": true
+        },
+        {
+          "id": "xfinity",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-xfinity-0",
+            "snapshot-xfinity-2"
+          ],
+          "lowestHistoricalMonthly": 45,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/spectrum-vs-verizon",
+      "title": "Spectrum vs Verizon",
+      "sharedZipAreas": 10408,
+      "brands": [
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        },
+        {
+          "id": "verizon",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-verizon-5g-home-0"
+          ],
+          "lowestHistoricalMonthly": 60,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/kinetic-vs-spectrum",
+      "title": "Kinetic vs Spectrum",
+      "sharedZipAreas": 848,
+      "brands": [
+        {
+          "id": "kinetic",
+          "listedExamples": 10,
+          "featuredPlanIds": [
+            "snapshot-kinetic-0",
+            "snapshot-kinetic-6"
+          ],
+          "lowestHistoricalMonthly": 19.99,
+          "requestForm": true
+        },
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/brightspeed-vs-kinetic",
+      "title": "Brightspeed vs Kinetic",
+      "sharedZipAreas": 345,
+      "brands": [
+        {
+          "id": "brightspeed",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-brightspeed-0",
+            "snapshot-brightspeed-3"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        },
+        {
+          "id": "kinetic",
+          "listedExamples": 10,
+          "featuredPlanIds": [
+            "snapshot-kinetic-0",
+            "snapshot-kinetic-6"
+          ],
+          "lowestHistoricalMonthly": 19.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/optimum-vs-kinetic",
+      "title": "Optimum vs Kinetic",
+      "sharedZipAreas": 104,
+      "brands": [
+        {
+          "id": "optimum",
+          "listedExamples": 5,
+          "featuredPlanIds": [
+            "snapshot-optimum-0",
+            "snapshot-optimum-4"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        },
+        {
+          "id": "kinetic",
+          "listedExamples": 10,
+          "featuredPlanIds": [
+            "snapshot-kinetic-0",
+            "snapshot-kinetic-6"
+          ],
+          "lowestHistoricalMonthly": 19.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/att-vs-kinetic",
+      "title": "AT&T vs Kinetic",
+      "sharedZipAreas": 2456,
+      "brands": [
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        },
+        {
+          "id": "kinetic",
+          "listedExamples": 10,
+          "featuredPlanIds": [
+            "snapshot-kinetic-0",
+            "snapshot-kinetic-6"
+          ],
+          "lowestHistoricalMonthly": 19.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/metronet-vs-spectrum",
+      "title": "Metronet / T-Mobile Fiber vs Spectrum",
+      "sharedZipAreas": 327,
+      "brands": [
+        {
+          "id": "metronet",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-t-mobile-fiber-0",
+            "snapshot-t-mobile-fiber-2"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        },
+        {
+          "id": "spectrum",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-spectrum-0",
+            "snapshot-spectrum-3"
+          ],
+          "lowestHistoricalMonthly": 30,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/metronet-vs-frontier",
+      "title": "Metronet / T-Mobile Fiber vs Frontier",
+      "sharedZipAreas": 225,
+      "brands": [
+        {
+          "id": "metronet",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-t-mobile-fiber-0",
+            "snapshot-t-mobile-fiber-2"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        },
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/metronet-vs-brightspeed",
+      "title": "Metronet / T-Mobile Fiber vs Brightspeed",
+      "sharedZipAreas": 98,
+      "brands": [
+        {
+          "id": "metronet",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-t-mobile-fiber-0",
+            "snapshot-t-mobile-fiber-2"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        },
+        {
+          "id": "brightspeed",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-brightspeed-0",
+            "snapshot-brightspeed-3"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/metronet-vs-att",
+      "title": "Metronet / T-Mobile Fiber vs AT&T",
+      "sharedZipAreas": 834,
+      "brands": [
+        {
+          "id": "metronet",
+          "listedExamples": 3,
+          "featuredPlanIds": [
+            "snapshot-t-mobile-fiber-0",
+            "snapshot-t-mobile-fiber-2"
+          ],
+          "lowestHistoricalMonthly": 35,
+          "requestForm": true
+        },
+        {
+          "id": "att",
+          "listedExamples": 4,
+          "featuredPlanIds": [
+            "snapshot-att-fiber-0",
+            "snapshot-att-fiber-3"
+          ],
+          "lowestHistoricalMonthly": 50,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/kinetic-vs-frontier",
+      "title": "Kinetic vs Frontier",
+      "sharedZipAreas": 259,
+      "brands": [
+        {
+          "id": "kinetic",
+          "listedExamples": 10,
+          "featuredPlanIds": [
+            "snapshot-kinetic-0",
+            "snapshot-kinetic-6"
+          ],
+          "lowestHistoricalMonthly": 19.99,
+          "requestForm": true
+        },
+        {
+          "id": "frontier",
+          "listedExamples": 6,
+          "featuredPlanIds": [
+            "snapshot-frontier-0",
+            "snapshot-frontier-5"
+          ],
+          "lowestHistoricalMonthly": 29.99,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    },
+    {
+      "canonical": "/compare/starlink-vs-tmobile",
+      "title": "Starlink vs T-Mobile Home Internet",
+      "sharedZipAreas": 31498,
+      "brands": [
+        {
+          "id": "starlink",
+          "listedExamples": 0,
+          "featuredPlanIds": [],
+          "lowestHistoricalMonthly": null,
+          "requestForm": true
+        },
+        {
+          "id": "tmobile",
+          "listedExamples": 0,
+          "featuredPlanIds": [],
+          "lowestHistoricalMonthly": null,
+          "requestForm": true
+        }
+      ],
+      "indexCandidate": true,
+      "reversedNoindex": true
+    }
+  ],
+  "noHistoricalPlanExamples": 1
+}

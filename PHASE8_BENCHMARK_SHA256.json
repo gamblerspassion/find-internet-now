@@ -1,0 +1,11 @@
+{
+  "FIN_Phase8_Competitor_Benchmark_Report_2026-11-26.md": "91f5aeb229dcdbf0a71292054b50d5eb819baa5ad87dfd01ec331377276dcd5f",
+  "frontend/scripts/phase8-benchmark.mjs": "a30cd1319bd4030af20be2e8f554e44c5f889a09c198e7d91b0ab3f6c6d1af91",
+  "frontend/tests/phase8-benchmark.test.mjs": "5dbc3d96e8da75493e5714276836241d13a982fa53fc46d8a3e3ae5c6af79626",
+  "frontend/release-evidence/phase8/backend-regression.log": "7e157e04d97bcd51181586f72faf81107a895bb1463edc956e01e2989fc0fefc",
+  "frontend/release-evidence/phase8/benchmark-test.log": "85eb19f6e8dad4d1803999a3243dff6dbd18bc7a6198d28a279b0316bbe3da70",
+  "frontend/release-evidence/phase8/chromium-network-probe.json": "3f5c1964c6014f9c2c75e36bc82cf499699be3a2aa5f28c185f5a61825aafdf5",
+  "frontend/release-evidence/phase8/frontend-regression.log": "4cea1db6e70880c33490d1dccabcb91dd85a8d612370e76985d917f704996c53",
+  "frontend/release-evidence/phase8/local-source-microbenchmark.json": "c72baa21366e6c1a11b5bfc387da843166de2ab7920b8ff272dd37540375124c",
+  "frontend/release-evidence/phase8/pagespeed-network-probe.json": "4f704a029cc2409b9900b0a7003ccd75d5d16f4c5d35a114844c704e37467638"
+}

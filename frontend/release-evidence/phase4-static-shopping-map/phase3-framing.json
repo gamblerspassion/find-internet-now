@@ -1,0 +1,45 @@
+{
+  "records": 86707,
+  "frames": 173414,
+  "routes": 55724,
+  "missingRoutes": [],
+  "failures": [],
+  "counts": {
+    "State area": 26,
+    "Local area": 17328,
+    "ZIP boundary": 33018,
+    "Postal area": 1714,
+    "State boundary": 56,
+    "City boundary": 24109,
+    "Neighborhood boundary": 10456
+  },
+  "maxRasterRequests": 25,
+  "minimumOutlineSpanPx": 6.662307143899369,
+  "addressContract": [
+    [
+      "verified matching ZIP",
+      true,
+      true
+    ],
+    [
+      "mismatched ZIP",
+      false,
+      false
+    ],
+    [
+      "unverified geocode",
+      false,
+      false
+    ],
+    [
+      "remote geocode",
+      false,
+      false
+    ],
+    [
+      "invalid geocode",
+      false,
+      false
+    ]
+  ]
+}

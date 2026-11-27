@@ -1,0 +1,72 @@
+{
+  "scope": "Isolated Chromium CSS/DOM fixture using shipped styles and actual offer-rail helpers; not rendered React pages or live checkout.",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 640,
+      "railCanReachLast": true,
+      "orderButtonsNotClipped": true,
+      "stickyNav": true,
+      "touchTargets": true,
+      "addressAnchorVisible": true,
+      "scrollSteps": 5,
+      "railOverflow": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "railCanReachLast": true,
+      "orderButtonsNotClipped": true,
+      "stickyNav": true,
+      "touchTargets": true,
+      "addressAnchorVisible": true,
+      "scrollSteps": 5,
+      "railOverflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "railCanReachLast": true,
+      "orderButtonsNotClipped": true,
+      "stickyNav": true,
+      "touchTargets": true,
+      "addressAnchorVisible": true,
+      "scrollSteps": 4,
+      "railOverflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "railCanReachLast": true,
+      "orderButtonsNotClipped": true,
+      "stickyNav": true,
+      "touchTargets": true,
+      "addressAnchorVisible": true,
+      "scrollSteps": 0,
+      "railOverflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "railCanReachLast": true,
+      "orderButtonsNotClipped": true,
+      "stickyNav": true,
+      "touchTargets": true,
+      "addressAnchorVisible": true,
+      "scrollSteps": 1,
+      "railOverflow": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "railCanReachLast": true,
+      "orderButtonsNotClipped": true,
+      "stickyNav": true,
+      "touchTargets": true,
+      "addressAnchorVisible": true,
+      "scrollSteps": 1,
+      "railOverflow": true
+    }
+  ],
+  "allPassed": true
+}

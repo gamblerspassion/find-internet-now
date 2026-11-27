@@ -1,0 +1,40 @@
+{
+  "prior_archive": "FIN_DISCOVERY_SEO_RECONCILED_SOURCE.tar.zst",
+  "members": 27314,
+  "unchanged_files": 26867,
+  "changed_files": [
+    "frontend/scripts/complete-publication-retention.py",
+    "frontend/scripts/finalize-coverage-directory-and-seo.py",
+    "frontend/public/data/seo/source-retention-manifest.json",
+    "frontend/src/components/research/LocalDecisionEvidence.jsx",
+    "frontend/src/components/research/NeighborhoodGeographicContext.jsx",
+    "frontend/src/components/research/LocalNetworkContrast.jsx",
+    "frontend/src/pages/Area/NamedLocalAreaPage.jsx",
+    "frontend/src/pages/Area/AreaPages.jsx",
+    "frontend/src/content/geographicPagePriority.mjs",
+    "frontend/release-evidence/completion/final-discovery/QA.json",
+    "frontend/release-evidence/completion/final-discovery/sitemap-zip.xml",
+    "frontend/release-evidence/completion/final-discovery/SOURCE_PUBLICATION_REVIEW_ORDER.csv",
+    "frontend/release-evidence/completion/SEO_RETENTION_QA.json",
+    "frontend/release-evidence/completion/SOURCE_RETENTION_CANDIDATES.json",
+    "frontend/tests/phase1-5602-post-colab-municipal-boundary-integration.test.mjs",
+    "frontend/tests/final-discovery-release.test.mjs",
+    "frontend/tests/completion-source-acceptance.test.mjs",
+    "frontend/tests/provider-city-data.test.mjs"
+  ],
+  "new_files": [
+    "frontend/tests/final-market-presentation.test.mjs",
+    "frontend/release-evidence/completion/LOOKUP_ZIP_RETENTION_REVIEW.csv",
+    "frontend/src/content/localResearchPresentation.mjs"
+  ],
+  "missing": [],
+  "root_names": [
+    "READ_FIRST_ROOT_RECOVERY.md",
+    "backend",
+    "frontend",
+    "netlify",
+    "netlify.toml",
+    "release-evidence",
+    "research_inputs"
+  ]
+}

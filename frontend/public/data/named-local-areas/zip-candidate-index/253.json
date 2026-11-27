@@ -1,0 +1,1 @@
+{"schema":"fin-zip-to-named-area-candidates-v1","prefix":"253","zipCandidates":{"25304":[{"name":"Rand","url":"/internet/wv/charleston/areas/rand","parentCityUrl":"/internet/wv/charleston","parentCity":"Charleston","confidence":"HISTORICAL_ZIP_ASSOCIATION_NEEDS_GEOMETRY"}]},"automaticRedirectsAllowed":false,"classification":"ZIP_ASSOCIATION_NOT_BOUNDARY"}

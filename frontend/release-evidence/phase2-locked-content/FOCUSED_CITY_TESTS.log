@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: each original Phase 2 outstanding city now has an actual rendered source-based treatment, not a new route
+ok 1 - each original Phase 2 outstanding city now has an actual rendered source-based treatment, not a new route
+  ---
+  duration_ms: 1993.92965
+  type: 'test'
+  ...
+# Subtest: intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+ok 2 - intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+  ---
+  duration_ms: 0.234171
+  type: 'test'
+  ...
+# Subtest: new decision content is wired into the actual route and existing city supplement, with research only scoping
+ok 3 - new decision content is wired into the actual route and existing city supplement, with research only scoping
+  ---
+  duration_ms: 0.613207
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2134.374438

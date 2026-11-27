@@ -1,0 +1,277 @@
+TAP version 13
+# Subtest: ZIP results show a clearly qualified archived price without inventing live availability
+ok 1 - ZIP results show a clearly qualified archived price without inventing live availability
+  ---
+  duration_ms: 1.232942
+  type: 'test'
+  ...
+# Subtest: partner-program historical prices remain visibly qualified
+ok 2 - partner-program historical prices remain visibly qualified
+  ---
+  duration_ms: 1.806321
+  type: 'test'
+  ...
+# Subtest: approved mobile shopping hierarchy, with current prices only on the offer card
+ok 3 - approved mobile shopping hierarchy, with current prices only on the offer card
+  ---
+  duration_ms: 1.566751
+  type: 'test'
+  ...
+# Subtest: real SIGNAL satellite engine and national tile archives remain the results map
+ok 4 - real SIGNAL satellite engine and national tile archives remain the results map
+  ---
+  duration_ms: 0.538933
+  type: 'test'
+  ...
+# (node:19767) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_visual_full/find-internet-now/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_visual_full/find-internet-now/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only supported direct local pages may be indexed
+ok 5 - only supported direct local pages may be indexed
+  ---
+  duration_ms: 1.152336
+  type: 'test'
+  ...
+# (node:19778) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19778) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_visual_full/find-internet-now/frontend/src/data/schemas/guards.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_visual_full/find-internet-now/frontend/package.json.
+# Subtest: actual national v1.2 shard is accepted
+ok 6 - actual national v1.2 shard is accepted
+  ---
+  duration_ms: 10.323811
+  type: 'test'
+  ...
+# Subtest: legacy fixture schema still works
+ok 7 - legacy fixture schema still works
+  ---
+  duration_ms: 0.277212
+  type: 'test'
+  ...
+# Subtest: unrecognized format rejected
+ok 8 - unrecognized format rejected
+  ---
+  duration_ms: 0.458117
+  type: 'test'
+  ...
+# Subtest: missing format rejected
+ok 9 - missing format rejected
+  ---
+  duration_ms: 0.24233
+  type: 'test'
+  ...
+# Subtest: wrong prefix and mismatched record rejected
+ok 10 - wrong prefix and mismatched record rejected
+  ---
+  duration_ms: 0.309809
+  type: 'test'
+  ...
+# Subtest: five-digit postal strings keep leading zeros
+ok 11 - five-digit postal strings keep leading zeros
+  ---
+  duration_ms: 0.131854
+  type: 'test'
+  ...
+# Subtest: ZIP provider results favor recognizable wired services, but preserve map identity and honest offer states
+ok 12 - ZIP provider results favor recognizable wired services, but preserve map identity and honest offer states
+  ---
+  duration_ms: 99.135992
+  type: 'test'
+  ...
+# Subtest: different connection products retain distinct source identities and current offers are always first
+ok 13 - different connection products retain distinct source identities and current offers are always first
+  ---
+  duration_ms: 29.522625
+  type: 'test'
+  ...
+# Subtest: city shopping uses actual provider-city data, not raw company IDs, and offers full navigation
+ok 14 - city shopping uses actual provider-city data, not raw company IDs, and offers full navigation
+  ---
+  duration_ms: 0.756494
+  type: 'test'
+  ...
+# Subtest: all publicly reachable informational routes have SSR loaders and static assets retain priority
+ok 15 - all publicly reachable informational routes have SSR loaders and static assets retain priority
+  ---
+  duration_ms: 0.503621
+  type: 'test'
+  ...
+# Subtest: online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices
+ok 16 - online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices
+  ---
+  duration_ms: 0.50526
+  type: 'test'
+  ...
+# Subtest: the shipped app provides native provider-city, city, ZIP, comparison and online request routes
+ok 17 - the shipped app provides native provider-city, city, ZIP, comparison and online request routes
+  ---
+  duration_ms: 0.610131
+  type: 'test'
+  ...
+# Subtest: original city camera remains the first source for a well-known city
+ok 18 - original city camera remains the first source for a well-known city
+  ---
+  duration_ms: 60.260668
+  type: 'test'
+  ...
+# Subtest: new source-backed city fallback focuses the actual city rather than national map
+ok 19 - new source-backed city fallback focuses the actual city rather than national map
+  ---
+  duration_ms: 96.183926
+  type: 'test'
+  ...
+# Subtest: city without source position falls back to real state overview without navigating away
+ok 20 - city without source position falls back to real state overview without navigating away
+  ---
+  duration_ms: 34.540914
+  type: 'test'
+  ...
+# Subtest: ZIP geography is still shown if the map market packet is missing
+ok 21 - ZIP geography is still shown if the map market packet is missing
+  ---
+  duration_ms: 3.960154
+  type: 'test'
+  ...
+# Subtest: missing city and invalid ZIP cannot fabricate coordinates
+ok 22 - missing city and invalid ZIP cannot fabricate coordinates
+  ---
+  duration_ms: 64.063797
+  type: 'test'
+  ...
+# Subtest: multi-technology Spectrum correctly yields cable and fiber map options
+ok 23 - multi-technology Spectrum correctly yields cable and fiber map options
+  ---
+  duration_ms: 12.691567
+  type: 'test'
+  ...
+# Subtest: a different reporter ID cannot be merged just because the brand label matches
+ok 24 - a different reporter ID cannot be merged just because the brand label matches
+  ---
+  duration_ms: 0.7046
+  type: 'test'
+  ...
+# Subtest: actual ZIP boundary and city-scale camera are passed to SIGNAL for 90210, 10001 and 45240
+ok 25 - actual ZIP boundary and city-scale camera are passed to SIGNAL for 90210, 10001 and 45240
+  ---
+  duration_ms: 35.987792
+  type: 'test'
+  ...
+# Subtest: postal-only ZIP 30301 uses true city-context camera but never invents polygon
+ok 26 - postal-only ZIP 30301 uses true city-context camera but never invents polygon
+  ---
+  duration_ms: 5.650133
+  type: 'test'
+  ...
+# Subtest: SIGNAL focus failures propagate instead of claiming a successful ZIP zoom
+ok 27 - SIGNAL focus failures propagate instead of claiming a successful ZIP zoom
+  ---
+  duration_ms: 4.493574
+  type: 'test'
+  ...
+# Subtest: SIGNAL controller awaits acceptance of focus command before reporting success
+ok 28 - SIGNAL controller awaits acceptance of focus command before reporting success
+  ---
+  duration_ms: 30.829235
+  type: 'test'
+  ...
+# Subtest: MapCanvas focus cannot run before mount resolves and does not silently swallow failures
+ok 29 - MapCanvas focus cannot run before mount resolves and does not silently swallow failures
+  ---
+  duration_ms: 0.674567
+  type: 'test'
+  ...
+# Subtest: results hierarchy uses real SIGNAL before provider cards on mobile; 51/49 desktop
+ok 30 - results hierarchy uses real SIGNAL before provider cards on mobile; 51/49 desktop
+  ---
+  duration_ms: 1.415914
+  type: 'test'
+  ...
+# Subtest: offer cards keep branded ORDER CTA, hide historic price from headline, retain tracked Starlink path
+ok 31 - offer cards keep branded ORDER CTA, hide historic price from headline, retain tracked Starlink path
+  ---
+  duration_ms: 0.436377
+  type: 'test'
+  ...
+# Subtest: ZIP first viewport uses the approved 51/49 split, real SIGNAL and map-first mobile
+ok 32 - ZIP first viewport uses the approved 51/49 split, real SIGNAL and map-first mobile
+  ---
+  duration_ms: 2.546049
+  type: 'test'
+  ...
+# Subtest: one compact source-backed offer row, without card research; all networks reachable
+ok 33 - one compact source-backed offer row, without card research; all networks reachable
+  ---
+  duration_ms: 0.479733
+  type: 'test'
+  ...
+# Subtest: City, state and provider-city pages use compact real brand panels and the shared SIGNAL map
+ok 34 - City, state and provider-city pages use compact real brand panels and the shared SIGNAL map
+  ---
+  duration_ms: 0.790915
+  type: 'test'
+  ...
+# Subtest: Original SIGNAL engine stays the default and satellite remains selected
+ok 35 - Original SIGNAL engine stays the default and satellite remains selected
+  ---
+  duration_ms: 0.922419
+  type: 'test'
+  ...
+# Subtest: Verizon Fios and 5G service labels are distinct and grounded in real operator records
+ok 36 - Verizon Fios and 5G service labels are distinct and grounded in real operator records
+  ---
+  duration_ms: 14.095606
+  type: 'test'
+  ...
+# Subtest: ZIP source-backed research and local provider insights were preserved
+ok 37 - ZIP source-backed research and local provider insights were preserved
+  ---
+  duration_ms: 0.483637
+  type: 'test'
+  ...
+# Subtest: partner paths become primary for sparse ZIPs and never duplicate shown partner rows
+ok 38 - partner paths become primary for sparse ZIPs and never duplicate shown partner rows
+  ---
+  duration_ms: 1.494931
+  type: 'test'
+  ...
+# Subtest: moving, lower-bill and disconnected ZIP intents still carry into the order request
+ok 39 - moving, lower-bill and disconnected ZIP intents still carry into the order request
+  ---
+  duration_ms: 0.449082
+  type: 'test'
+  ...
+# Subtest: mobile primary actions consistently say Order [provider] for eligible providers
+ok 40 - mobile primary actions consistently say Order [provider] for eligible providers
+  ---
+  duration_ms: 0.377096
+  type: 'test'
+  ...
+# Subtest: ZIP partner candidates use named order request or the existing tracked Starlink handoff
+ok 41 - ZIP partner candidates use named order request or the existing tracked Starlink handoff
+  ---
+  duration_ms: 1.266779
+  type: 'test'
+  ...
+# Subtest: confirmed order request attribution keeps map/card route, ZIP and device without PII
+ok 42 - confirmed order request attribution keeps map/card route, ZIP and device without PII
+  ---
+  duration_ms: 1.702365
+  type: 'test'
+  ...
+# Subtest: existing Internet4All lead payload stores safe conversion context without Apps Script changes
+ok 43 - existing Internet4All lead payload stores safe conversion context without Apps Script changes
+  ---
+  duration_ms: 0.476484
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1476.564469

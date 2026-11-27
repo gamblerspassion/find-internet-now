@@ -1,0 +1,3458 @@
+{
+  "schema": "fin.recovered-locality-point-context.v1",
+  "restored": [
+    {
+      "route": "/internet/ak/unalaska/areas/dutch-harbor",
+      "zip": "99685",
+      "center": [
+        -166.5422,
+        53.8898
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/adamsville/areas/grays-gardens",
+      "zip": "35005",
+      "center": [
+        -86.9767,
+        33.5954
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/adamsville/areas/longview-estates",
+      "zip": "35005",
+      "center": [
+        -86.9755,
+        33.602
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/adamsville/areas/longview-mobile-home-park",
+      "zip": "35005",
+      "center": [
+        -86.9805,
+        33.6087
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/alabaster/areas/willow-glen",
+      "zip": "35007",
+      "center": [
+        -86.8333,
+        33.1976
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/alabaster/areas/mission-hills",
+      "zip": "35007",
+      "center": [
+        -86.8378,
+        33.1912
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/alabaster/areas/scottsdale",
+      "zip": "35007",
+      "center": [
+        -86.8208,
+        33.209
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/bessemer/areas/circle-heights",
+      "zip": "35020",
+      "center": [
+        -86.9744,
+        33.3932
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/bessemer/areas/cloverdale",
+      "zip": "35020",
+      "center": [
+        -86.9558,
+        33.3895
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/bessemer/areas/longbrook-estates",
+      "zip": "35020",
+      "center": [
+        -86.95,
+        33.3909
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/bessemer/areas/new-village",
+      "zip": "35020",
+      "center": [
+        -86.9347,
+        33.3882
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/gadsden/areas/agricola",
+      "zip": "35904",
+      "center": [
+        -86.0166,
+        34.0598
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/big-spring-creek-subdivision",
+      "zip": "35976",
+      "center": [
+        -86.3297,
+        34.3104
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/lindsay-lane",
+      "zip": "35976",
+      "center": [
+        -86.3036,
+        34.3145
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/meadow-wood",
+      "zip": "35976",
+      "center": [
+        -86.3333,
+        34.3143
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/morrow-acres",
+      "zip": "35976",
+      "center": [
+        -86.2575,
+        34.3487
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/sandy-point-subdivision",
+      "zip": "35976",
+      "center": [
+        -86.2683,
+        34.3445
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/signal-point-subdivision",
+      "zip": "35976",
+      "center": [
+        -86.2522,
+        34.3687
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/guntersville/areas/sunrise-shores",
+      "zip": "35976",
+      "center": [
+        -86.3291,
+        34.322
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/mccalla/areas/red-hill-heights",
+      "zip": "35022",
+      "center": [
+        -87.025,
+        33.3496
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/al/oxford/areas/blue-pond",
+      "zip": "36203",
+      "center": [
+        -85.8041,
+        33.6118
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/oxford/areas/cheaha-acres",
+      "zip": "36203",
+      "center": [
+        -85.823,
+        33.589
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/oxford/areas/forest-hills",
+      "zip": "36203",
+      "center": [
+        -85.868,
+        33.6048
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/oxford/areas/jo-dell",
+      "zip": "36203",
+      "center": [
+        -85.8216,
+        33.6101
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/pell-city/areas/woodmont",
+      "zip": "35128",
+      "center": [
+        -86.2703,
+        33.5834
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/phenix-city/areas/carriage-hill",
+      "zip": "36867",
+      "center": [
+        -85.0241,
+        32.5021
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/phenix-city/areas/greenbrier",
+      "zip": "36867",
+      "center": [
+        -85.0277,
+        32.4932
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/phenix-city/areas/lakewood-heights",
+      "zip": "36867",
+      "center": [
+        -85.0285,
+        32.4976
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/pike-road/areas/eastwood-villa",
+      "zip": "36064",
+      "center": [
+        -86.055,
+        32.371
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/pike-road/areas/foxwood",
+      "zip": "36064",
+      "center": [
+        -86.1252,
+        32.321
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/scottsboro/areas/bradford-subdivision",
+      "zip": "35769",
+      "center": [
+        -86.0575,
+        34.597
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/scottsboro/areas/lakeview-shores",
+      "zip": "35769",
+      "center": [
+        -86.0289,
+        34.6106
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/scottsboro/areas/roseberry",
+      "zip": "35769",
+      "center": [
+        -86.025,
+        34.6354
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/sylacauga/areas/sunrise",
+      "zip": "35150",
+      "center": [
+        -86.2325,
+        33.1648
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/sylacauga/areas/the-moon",
+      "zip": "35150",
+      "center": [
+        -86.2386,
+        33.1585
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/al/sylacauga/areas/walco",
+      "zip": "35150",
+      "center": [
+        -86.2728,
+        33.1871
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/bryant/areas/careywood",
+      "zip": "72022",
+      "center": [
+        -92.4879,
+        34.6184
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/bryant/areas/edgewood",
+      "zip": "72022",
+      "center": [
+        -92.5057,
+        34.6126
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/bryant/areas/evergreen",
+      "zip": "72022",
+      "center": [
+        -92.4802,
+        34.6084
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/bryant/areas/raintree-acres",
+      "zip": "72022",
+      "center": [
+        -92.4821,
+        34.6143
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/bryant/areas/twin-oaks",
+      "zip": "72022",
+      "center": [
+        -92.4918,
+        34.6123
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/bryant/areas/richardson-place",
+      "zip": "72022",
+      "center": [
+        -92.5029,
+        34.5987
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ar/russellville/areas/norristown",
+      "zip": "72801",
+      "center": [
+        -93.1668,
+        35.2751
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/az/flagstaff/areas/sunnyside",
+      "zip": "86004",
+      "center": [
+        -111.618,
+        35.2109
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/az/sierra-vista/areas/fry",
+      "zip": "85635",
+      "center": [
+        -110.2951,
+        31.5568
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/az/yuma/areas/adobe-ridge",
+      "zip": "85365",
+      "center": [
+        -114.4945,
+        32.6931
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/az/yuma/areas/castle-view",
+      "zip": "85365",
+      "center": [
+        -114.4837,
+        32.6824
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/alameda/areas/fernside",
+      "zip": "94501",
+      "center": [
+        -122.2289,
+        37.7652
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/alameda/areas/south-shore",
+      "zip": "94501",
+      "center": [
+        -122.2578,
+        37.7597
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/alameda/areas/woodstock",
+      "zip": "94501",
+      "center": [
+        -122.2858,
+        37.7763
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/apple-valley/areas/sunset-hills",
+      "zip": "92308",
+      "center": [
+        -117.2223,
+        34.4956
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/apple-valley/areas/cotners-corner",
+      "zip": "92308",
+      "center": [
+        -117.1717,
+        34.4714
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/apple-valley/areas/lone-wolf-colony",
+      "zip": "92308",
+      "center": [
+        -117.1559,
+        34.4706
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/apple-valley/areas/desert-knolls-manor",
+      "zip": "92307",
+      "center": [
+        -117.2487,
+        34.5508
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/areas/hoosier-trailer-court",
+      "zip": "92627",
+      "center": [
+        -117.9206,
+        33.6445
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/areas/ponderosa-mobile-home-park",
+      "zip": "92627",
+      "center": [
+        -117.9109,
+        33.6472
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/areas/santa-ana-heights",
+      "zip": "92627",
+      "center": [
+        -117.8956,
+        33.6525
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/areas/thurin",
+      "zip": "92627",
+      "center": [
+        -117.9078,
+        33.6542
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/areas/tradewinds-trailer-village",
+      "zip": "92627",
+      "center": [
+        -117.9206,
+        33.6539
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/areas/cliff-haven",
+      "zip": "92627",
+      "center": [
+        -117.9156,
+        33.6325
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/lodi/areas/east-side",
+      "zip": "95240",
+      "center": [
+        -121.2433,
+        38.1352
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/lodi/areas/guild",
+      "zip": "95240",
+      "center": [
+        -121.2436,
+        38.1452
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/lodi/areas/pearson",
+      "zip": "95240",
+      "center": [
+        -121.2472,
+        38.1302
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/lodi/areas/pope",
+      "zip": "95240",
+      "center": [
+        -121.2436,
+        38.1416
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/murrieta/areas/mission-hills-mobile-home-park",
+      "zip": "92562",
+      "center": [
+        -117.2095,
+        33.5511
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/murrieta/areas/antelope-hills",
+      "zip": "92563",
+      "center": [
+        -117.167,
+        33.6056
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/murrieta/areas/warm-springs-mobile-home-park",
+      "zip": "92563",
+      "center": [
+        -117.1731,
+        33.5406
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/novato/areas/dewitt",
+      "zip": "94949",
+      "center": [
+        -122.5397,
+        38.0677
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/novato/areas/ignacio",
+      "zip": "94949",
+      "center": [
+        -122.5386,
+        38.0702
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/novato/areas/old-town",
+      "zip": "94947",
+      "center": [
+        -122.5689,
+        38.0958
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/novato/areas/rafael-village",
+      "zip": "94949",
+      "center": [
+        -122.5497,
+        38.0688
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/ontario/areas/ballou",
+      "zip": "91761",
+      "center": [
+        -117.607,
+        34.0492
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/ontario/areas/racimo",
+      "zip": "91761",
+      "center": [
+        -117.6114,
+        34.0625
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/ontario/areas/guasti",
+      "zip": "91761",
+      "center": [
+        -117.5864,
+        34.065
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/ontario/areas/champagne",
+      "zip": "91761",
+      "center": [
+        -117.5634,
+        34.0345
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/ontario/areas/creekside",
+      "zip": "91761",
+      "center": [
+        -117.5892,
+        34.0231
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/palm-desert/areas/silver-spur-mobile-manor",
+      "zip": "92260",
+      "center": [
+        -116.4064,
+        33.687
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/redlands/areas/lugonia-homes",
+      "zip": "92374",
+      "center": [
+        -117.1814,
+        34.0711
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/redlands/areas/plymouth-village",
+      "zip": "92373",
+      "center": [
+        -117.1717,
+        34.0436
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/redlands/areas/smiley-heights",
+      "zip": "92373",
+      "center": [
+        -117.1917,
+        34.0314
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/redlands/areas/sunkist",
+      "zip": "92374",
+      "center": [
+        -117.1909,
+        34.0772
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/redlands/areas/university-village",
+      "zip": "92374",
+      "center": [
+        -117.162,
+        34.0658
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/redlands/areas/warner",
+      "zip": "92374",
+      "center": [
+        -117.1464,
+        34.0609
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/salinas/areas/alisal",
+      "zip": "93905",
+      "center": [
+        -121.6177,
+        36.6791
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/santa-clara/areas/garden-court-mobile-home-village",
+      "zip": "95054",
+      "center": [
+        -121.958,
+        37.3819
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/santa-clara/areas/roundup-trailer-lodge",
+      "zip": "95054",
+      "center": [
+        -121.96,
+        37.3819
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/santa-maria/areas/casa-grande-mobile-home-park",
+      "zip": "93458",
+      "center": [
+        -120.4413,
+        34.9783
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/santa-maria/areas/el-capitan-village-mobile-home-park",
+      "zip": "93458",
+      "center": [
+        -120.4379,
+        34.9272
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/santa-maria/areas/la-maria-mobile-home-park",
+      "zip": "93458",
+      "center": [
+        -120.4418,
+        34.93
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/south-lake-tahoe/areas/al-tahoe",
+      "zip": "96150",
+      "center": [
+        -119.9835,
+        38.9419
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/south-lake-tahoe/areas/bijou",
+      "zip": "96150",
+      "center": [
+        -119.9685,
+        38.9466
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/south-lake-tahoe/areas/bijou-park",
+      "zip": "96150",
+      "center": [
+        -119.9588,
+        38.9494
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/south-lake-tahoe/areas/tahoe-keys",
+      "zip": "96150",
+      "center": [
+        -120.0135,
+        38.9316
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/south-lake-tahoe/areas/tallac-village",
+      "zip": "96150",
+      "center": [
+        -120.0219,
+        38.9218
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/sunnyvale/areas/aloha-mobile-village",
+      "zip": "94087",
+      "center": [
+        -122.0127,
+        37.3535
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/sunnyvale/areas/ranchero-thunderbird-mobile-home-court",
+      "zip": "94086",
+      "center": [
+        -122.003,
+        37.3563
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/sunnyvale/areas/rancho-la-mesa-mobile-home-court",
+      "zip": "94086",
+      "center": [
+        -122.0033,
+        37.3547
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/lake-village",
+      "zip": "92592",
+      "center": [
+        -117.1334,
+        33.4995
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/los-ranchitos",
+      "zip": "92592",
+      "center": [
+        -117.1342,
+        33.4834
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/windsor-crest",
+      "zip": "92592",
+      "center": [
+        -117.1331,
+        33.4931
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/country-manor-estates",
+      "zip": "92592",
+      "center": [
+        -117.1117,
+        33.4814
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/heritage-mobile-home-park",
+      "zip": "92591",
+      "center": [
+        -117.1184,
+        33.5178
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/colina-vista",
+      "zip": "92592",
+      "center": [
+        -117.1161,
+        33.4625
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/temecula/areas/rainbow-canyon-village",
+      "zip": "92592",
+      "center": [
+        -117.115,
+        33.457
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/tracy/areas/wainwright-village",
+      "zip": "95376",
+      "center": [
+        -121.4202,
+        37.738
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/twentynine-palms/areas/harmony-acres",
+      "zip": "92277",
+      "center": [
+        -116.1094,
+        34.1436
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/twentynine-palms/areas/smoke-tree",
+      "zip": "92277",
+      "center": [
+        -116.0903,
+        34.1353
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/twentynine-palms/areas/the-plaza",
+      "zip": "92277",
+      "center": [
+        -116.0542,
+        34.1503
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/vacaville/areas/ulatis-park",
+      "zip": "95688",
+      "center": [
+        -121.9889,
+        38.3582
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/vista/areas/gold-star-mobile-home",
+      "zip": "92083",
+      "center": [
+        -117.2498,
+        33.2023
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/vista/areas/mountain-view-mobile-estates",
+      "zip": "92083",
+      "center": [
+        -117.255,
+        33.2053
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/vista/areas/sycamore-creek-mobile-home-park",
+      "zip": "92084",
+      "center": [
+        -117.2342,
+        33.2078
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/vista/areas/the-palms-trailer-park",
+      "zip": "92083",
+      "center": [
+        -117.2562,
+        33.202
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/vista/areas/tiki-mobile-village",
+      "zip": "92083",
+      "center": [
+        -117.2692,
+        33.2062
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/wildomar/areas/sedco-hills",
+      "zip": "92530",
+      "center": [
+        -117.2909,
+        33.6417
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/ca/woodland/areas/browns-corner",
+      "zip": "95695",
+      "center": [
+        -121.8025,
+        38.6777
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/woodland/areas/idle-wheel-mobile-estates",
+      "zip": "95776",
+      "center": [
+        -121.7447,
+        38.6675
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/woodland/areas/leisureville-mobile-home-park",
+      "zip": "95776",
+      "center": [
+        -121.7597,
+        38.665
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ca/woodland/areas/royal-palms-mobile-estates",
+      "zip": "95776",
+      "center": [
+        -121.7492,
+        38.6692
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/co/commerce-city/areas/irondale",
+      "zip": "80022",
+      "center": [
+        -104.8972,
+        39.8494
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/co/commerce-city/areas/adams-city",
+      "zip": "80022",
+      "center": [
+        -104.9289,
+        39.8267
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/co/loveland/areas/high-plains-village",
+      "zip": "80538",
+      "center": [
+        -105.0176,
+        40.4122
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ct/middletown/areas/long-hill-estates",
+      "zip": "06457",
+      "center": [
+        -72.6759,
+        41.5384
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ct/stamford/areas/glenbrook",
+      "zip": "06906",
+      "center": [
+        -73.5262,
+        41.0648
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/lauderhill/areas/broward-estates",
+      "zip": "33311",
+      "center": [
+        -80.1934,
+        26.1256
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/fl/live-oak/areas/boys-ranch",
+      "zip": "32064",
+      "center": [
+        -82.9875,
+        30.3035
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/palm-harbor/areas/saint-george",
+      "zip": "34684",
+      "center": [
+        -82.7279,
+        28.0564
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/panama-city/areas/pine-hill",
+      "zip": "32401",
+      "center": [
+        -85.6558,
+        30.1651
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/pensacola/areas/east-hill",
+      "zip": "32501",
+      "center": [
+        -87.2009,
+        30.4262
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/pensacola/areas/guillemard-square",
+      "zip": "32501",
+      "center": [
+        -87.2167,
+        30.4267
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/pensacola/areas/north-highlands",
+      "zip": "32501",
+      "center": [
+        -87.2238,
+        30.4322
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/pensacola/areas/westpoint-heritage",
+      "zip": "32501",
+      "center": [
+        -87.2323,
+        30.4257
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/cherry-park",
+      "zip": "33563",
+      "center": [
+        -82.1085,
+        28.0267
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/east-side",
+      "zip": "33563",
+      "center": [
+        -82.1119,
+        28.0231
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/gibson-terrace",
+      "zip": "33563",
+      "center": [
+        -82.1117,
+        28.025
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/mimosa-park",
+      "zip": "33563",
+      "center": [
+        -82.1102,
+        28.0271
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/north-gibson-terrace",
+      "zip": "33563",
+      "center": [
+        -82.1112,
+        28.0262
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/palm-heights",
+      "zip": "33563",
+      "center": [
+        -82.1085,
+        28.0235
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/pineview",
+      "zip": "33563",
+      "center": [
+        -82.1079,
+        28.0284
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/fl/plant-city/areas/terry-park",
+      "zip": "33563",
+      "center": [
+        -82.1058,
+        28.0274
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/allatoona-quarters",
+      "zip": "30101",
+      "center": [
+        -84.6666,
+        34.0701
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/emerald-willows",
+      "zip": "30101",
+      "center": [
+        -84.6852,
+        34.0737
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/logan-meadow",
+      "zip": "30101",
+      "center": [
+        -84.6708,
+        34.0731
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/logan-trace",
+      "zip": "30101",
+      "center": [
+        -84.6722,
+        34.0715
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/mcguire-heights",
+      "zip": "30101",
+      "center": [
+        -84.6611,
+        34.0757
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/mitchell-hill",
+      "zip": "30101",
+      "center": [
+        -84.6713,
+        34.0673
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/modern-living-mobile-home-park",
+      "zip": "30101",
+      "center": [
+        -84.6791,
+        34.0751
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/summer-trace",
+      "zip": "30101",
+      "center": [
+        -84.6611,
+        34.0679
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/acworth/areas/lakeview-heights",
+      "zip": "30144",
+      "center": [
+        -84.6622,
+        34.0468
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/ga/brunswick/areas/glynnvilla",
+      "zip": "31520",
+      "center": [
+        -81.4876,
+        31.1474
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/brunswick/areas/gordon-oaks-homes",
+      "zip": "31520",
+      "center": [
+        -81.4937,
+        31.1399
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/brunswick/areas/mcintyre-court",
+      "zip": "31520",
+      "center": [
+        -81.4909,
+        31.1577
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/brunswick/areas/magnolia-park",
+      "zip": "31520",
+      "center": [
+        -81.4915,
+        31.1919
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/brunswick/areas/suburban-estates",
+      "zip": "31520",
+      "center": [
+        -81.4854,
+        31.2002
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/carrollton/areas/holly-heights",
+      "zip": "30117",
+      "center": [
+        -85.0949,
+        33.6071
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/carrollton/areas/lamplighter-square",
+      "zip": "30117",
+      "center": [
+        -85.0649,
+        33.5868
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/carrollton/areas/riverbend",
+      "zip": "30117",
+      "center": [
+        -85.0952,
+        33.5948
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/carrollton/areas/briarwood-estates",
+      "zip": "30117",
+      "center": [
+        -85.1102,
+        33.5582
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/dallas/areas/hart-circle",
+      "zip": "30132",
+      "center": [
+        -84.8391,
+        33.9304
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/dallas/areas/mount-tabor-trace",
+      "zip": "30132",
+      "center": [
+        -84.8355,
+        33.932
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/dallas/areas/mountain-trace",
+      "zip": "30132",
+      "center": [
+        -84.8444,
+        33.9248
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/dalton/areas/cannon-heights",
+      "zip": "30721",
+      "center": [
+        -84.9602,
+        34.7676
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/darien/areas/bel-air",
+      "zip": "31305",
+      "center": [
+        -81.4262,
+        31.3725
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kennesaw/areas/deerfield",
+      "zip": "30144",
+      "center": [
+        -84.6208,
+        34.0357
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kennesaw/areas/giles-crossing",
+      "zip": "30144",
+      "center": [
+        -84.6194,
+        34.0443
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kennesaw/areas/north-bridge-trace",
+      "zip": "30144",
+      "center": [
+        -84.6208,
+        34.0315
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kingsland/areas/creekwood",
+      "zip": "31548",
+      "center": [
+        -81.6948,
+        30.7941
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kingsland/areas/forest-ridge",
+      "zip": "31548",
+      "center": [
+        -81.6779,
+        30.7933
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kingsland/areas/the-lakes",
+      "zip": "31548",
+      "center": [
+        -81.6476,
+        30.7938
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kingsland/areas/the-meadows",
+      "zip": "31548",
+      "center": [
+        -81.709,
+        30.8044
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kingsland/areas/wolfbay",
+      "zip": "31548",
+      "center": [
+        -81.7023,
+        30.7994
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/kingsland/areas/woodhaven",
+      "zip": "31548",
+      "center": [
+        -81.7015,
+        30.8016
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/lagrange/areas/greenwich-woods-estates",
+      "zip": "30241",
+      "center": [
+        -85.0124,
+        33.0221
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/lagrange/areas/brookstone-estates",
+      "zip": "30241",
+      "center": [
+        -85.0069,
+        33.0598
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/lawrenceville/areas/regal-estates",
+      "zip": "30046",
+      "center": [
+        -84.0071,
+        33.9507
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/lawrenceville/areas/hanarry-estates",
+      "zip": "30046",
+      "center": [
+        -84.0069,
+        33.9421
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/lawrenceville/areas/village-gate",
+      "zip": "30046",
+      "center": [
+        -83.9624,
+        33.9623
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/roswell/areas/north-point",
+      "zip": "30075",
+      "center": [
+        -84.3899,
+        34.0154
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/smyrna/areas/farmstead",
+      "zip": "30080",
+      "center": [
+        -84.4852,
+        33.8854
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/snellville/areas/abington-park",
+      "zip": "30078",
+      "center": [
+        -83.9996,
+        33.852
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/snellville/areas/hickory-hills",
+      "zip": "30078",
+      "center": [
+        -84.0219,
+        33.8443
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/thomasville/areas/booker-heights",
+      "zip": "31792",
+      "center": [
+        -83.9938,
+        30.846
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/thomasville/areas/dewey-city",
+      "zip": "31792",
+      "center": [
+        -83.9985,
+        30.838
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/thomasville/areas/homestead-park",
+      "zip": "31792",
+      "center": [
+        -83.9991,
+        30.8402
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/thomasville/areas/mcloughlin-heights",
+      "zip": "31792",
+      "center": [
+        -83.9677,
+        30.8369
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/thomasville/areas/theodore-heights",
+      "zip": "31792",
+      "center": [
+        -83.9868,
+        30.8257
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/breeze-hill-estates",
+      "zip": "30188",
+      "center": [
+        -84.5249,
+        34.1095
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/cardinal-woods",
+      "zip": "30188",
+      "center": [
+        -84.5297,
+        34.1109
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/dobbs-estates",
+      "zip": "30188",
+      "center": [
+        -84.5141,
+        34.1037
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/joshua-landing",
+      "zip": "30188",
+      "center": [
+        -84.5258,
+        34.0976
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/pine-hill",
+      "zip": "30188",
+      "center": [
+        -84.526,
+        34.1001
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/arnold-mill",
+      "zip": "30188",
+      "center": [
+        -84.4985,
+        34.1037
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ga/woodstock/areas/nowlin-hall",
+      "zip": "30188",
+      "center": [
+        -84.4949,
+        34.1029
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/hi/pearl-city/areas/ewa-scofield-junction",
+      "zip": "96782",
+      "center": [
+        -157.9836,
+        21.4001
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/hi/pearl-city/areas/manana-housing",
+      "zip": "96782",
+      "center": [
+        -157.9811,
+        21.4016
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/hi/pearl-city/areas/pacific-palisades",
+      "zip": "96782",
+      "center": [
+        -157.9535,
+        21.4256
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/hi/pearl-city/areas/pearl-highlands",
+      "zip": "96782",
+      "center": [
+        -157.9755,
+        21.3989
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/id/pocatello/areas/alameda",
+      "zip": "83201",
+      "center": [
+        -112.4541,
+        42.8899
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/champaign/areas/campustown",
+      "zip": "61820",
+      "center": [
+        -88.2322,
+        40.1101
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/champaign/areas/midtown",
+      "zip": "61820",
+      "center": [
+        -88.2393,
+        40.1148
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/danville/areas/beeler-terrace",
+      "zip": "61832",
+      "center": [
+        -87.6253,
+        40.1298
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/decatur/areas/longview-place",
+      "zip": "62521",
+      "center": [
+        -88.9473,
+        39.852
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/hillsboro/areas/fairmont-place",
+      "zip": "62049",
+      "center": [
+        -89.499,
+        39.1562
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/oak-park/areas/edmund-f-burton-row-houses",
+      "zip": "60302",
+      "center": [
+        -87.7981,
+        41.885
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/il/oak-park/areas/ridgeland",
+      "zip": "60302",
+      "center": [
+        -87.7826,
+        41.8873
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/in/carmel/areas/prairie-view-subdivision",
+      "zip": "46033",
+      "center": [
+        -86.0517,
+        39.9825
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/in/carmel/areas/spring-creek-subdivision",
+      "zip": "46033",
+      "center": [
+        -86.0658,
+        39.9958
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/in/carmel/areas/woodfield-subdivision",
+      "zip": "46033",
+      "center": [
+        -86.0772,
+        39.9947
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/in/hammond/areas/columbia-center",
+      "zip": "46324",
+      "center": [
+        -87.4995,
+        41.5802
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/in/kokomo/areas/indian-heights",
+      "zip": "46902",
+      "center": [
+        -86.1256,
+        40.4273
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/la/hammond/areas/westdale",
+      "zip": "70401",
+      "center": [
+        -90.487,
+        30.5146
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/la/hammond/areas/whitmar-acres",
+      "zip": "70401",
+      "center": [
+        -90.472,
+        30.5282
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/la/hammond/areas/woodbridge",
+      "zip": "70401",
+      "center": [
+        -90.4773,
+        30.5371
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/la/kenner/areas/rex-trailer-court",
+      "zip": "70062",
+      "center": [
+        -90.2467,
+        29.9805
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/la/ruston/areas/la-mesa",
+      "zip": "71270",
+      "center": [
+        -92.6626,
+        32.5424
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/md/bowie/areas/essington",
+      "zip": "20716",
+      "center": [
+        -76.7314,
+        38.9479
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/md/bowie/areas/heather-hills",
+      "zip": "20716",
+      "center": [
+        -76.7272,
+        38.9507
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/md/bowie/areas/pin-oak-village",
+      "zip": "20716",
+      "center": [
+        -76.7275,
+        38.9446
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/md/bowie/areas/overbrook",
+      "zip": "20715",
+      "center": [
+        -76.7344,
+        38.9957
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/md/cockeysville/areas/hunt-valley",
+      "zip": "21030",
+      "center": [
+        -76.6411,
+        39.4998
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/me/portland/areas/garrison-hills-estates",
+      "zip": "04102",
+      "center": [
+        -70.3003,
+        43.6529
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/me/portland/areas/rosemont",
+      "zip": "04102",
+      "center": [
+        -70.2926,
+        43.6606
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/mi/westland/areas/norwayne",
+      "zip": "48186",
+      "center": [
+        -83.388,
+        42.2978
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/mn/minneapolis/areas/phillips",
+      "zip": "55407",
+      "center": [
+        -93.2571,
+        44.9549
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/mn/minneapolis/areas/longfellow-community",
+      "zip": "55406",
+      "center": [
+        -93.2256,
+        44.9426
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/mn/minnetonka/areas/hopkins",
+      "zip": "55345",
+      "center": [
+        -93.4627,
+        44.925
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/mn/red-wing/areas/pepin-woods-mobile-home-park",
+      "zip": "55066",
+      "center": [
+        -92.5556,
+        44.5444
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ms/flowood/areas/dogwood-place",
+      "zip": "39232",
+      "center": [
+        -90.0534,
+        32.3404
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ms/pascagoula/areas/east-side",
+      "zip": "39581",
+      "center": [
+        -88.5167,
+        30.3599
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ms/vicksburg/areas/bellemeade",
+      "zip": "39180",
+      "center": [
+        -90.8584,
+        32.3015
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/apex/areas/clairmont",
+      "zip": "27502",
+      "center": [
+        -78.8436,
+        35.7293
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/apex/areas/damont-hills",
+      "zip": "27502",
+      "center": [
+        -78.8375,
+        35.7274
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/apex/areas/irongate",
+      "zip": "27502",
+      "center": [
+        -78.8606,
+        35.7079
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/apex/areas/justice-heights",
+      "zip": "27502",
+      "center": [
+        -78.8603,
+        35.7276
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/apex/areas/scotts-mill",
+      "zip": "27502",
+      "center": [
+        -78.8839,
+        35.7267
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/apex/areas/shangri-la-mobile-home-park",
+      "zip": "27502",
+      "center": [
+        -78.8664,
+        35.7238
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/asheville/areas/biltmore-village",
+      "zip": "28803",
+      "center": [
+        -82.5417,
+        35.5672
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/asheville/areas/great-smokies",
+      "zip": "28806",
+      "center": [
+        -82.5823,
+        35.5936
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/asheville/areas/biltmore-south",
+      "zip": "28803",
+      "center": [
+        -82.5358,
+        35.5549
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/asheville/areas/east-view-association",
+      "zip": "28803",
+      "center": [
+        -82.5302,
+        35.5664
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/asheville/areas/oakley",
+      "zip": "28803",
+      "center": [
+        -82.5105,
+        35.5602
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/brevard/areas/franklin-park",
+      "zip": "28712",
+      "center": [
+        -82.7262,
+        35.2309
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/brevard/areas/mccrary-acres",
+      "zip": "28712",
+      "center": [
+        -82.7173,
+        35.2262
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/greenville/areas/baytree",
+      "zip": "27858",
+      "center": [
+        -77.3494,
+        35.5852
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/greenville/areas/heritage-village",
+      "zip": "27858",
+      "center": [
+        -77.3452,
+        35.586
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/greenville/areas/oakmont",
+      "zip": "27858",
+      "center": [
+        -77.3564,
+        35.5868
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/greenville/areas/sheraton-place",
+      "zip": "27858",
+      "center": [
+        -77.365,
+        35.5891
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/greenville/areas/highland-mobile-home-park",
+      "zip": "27858",
+      "center": [
+        -77.3211,
+        35.5799
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/greenville/areas/tuckahoe",
+      "zip": "27858",
+      "center": [
+        -77.3444,
+        35.5749
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/pineville/areas/falcon-bridge",
+      "zip": "28226",
+      "center": [
+        -80.8581,
+        35.0882
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/nc/randleman/areas/dayspring",
+      "zip": "27317",
+      "center": [
+        -79.7934,
+        35.8296
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/roxboro/areas/greenwood-acres",
+      "zip": "27573",
+      "center": [
+        -78.9861,
+        36.3551
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/roxboro/areas/longhurst",
+      "zip": "27573",
+      "center": [
+        -78.9669,
+        36.4251
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/roxboro/areas/madison-park",
+      "zip": "27573",
+      "center": [
+        -78.9722,
+        36.416
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/eastway-heights",
+      "zip": "28152",
+      "center": [
+        -81.5232,
+        35.2771
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/old-farm",
+      "zip": "28152",
+      "center": [
+        -81.5587,
+        35.2671
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/olsen-homes",
+      "zip": "28152",
+      "center": [
+        -81.5534,
+        35.2771
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/rocky-brook",
+      "zip": "28150",
+      "center": [
+        -81.5365,
+        35.2868
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/valleyhall",
+      "zip": "28150",
+      "center": [
+        -81.5048,
+        35.2948
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/washington-heights",
+      "zip": "28152",
+      "center": [
+        -81.5334,
+        35.2637
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/westwood-heights",
+      "zip": "28152",
+      "center": [
+        -81.5651,
+        35.2704
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/fairway-heights",
+      "zip": "28150",
+      "center": [
+        -81.5048,
+        35.3012
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/shelby/areas/brittain-village",
+      "zip": "28152",
+      "center": [
+        -81.5684,
+        35.2596
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/statesville/areas/cloverdale",
+      "zip": "28677",
+      "center": [
+        -80.8956,
+        35.786
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/statesville/areas/oakland-heights",
+      "zip": "28677",
+      "center": [
+        -80.9067,
+        35.7926
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nc/statesville/areas/valley-stream",
+      "zip": "28677",
+      "center": [
+        -80.8728,
+        35.7837
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nd/grand-forks-afb/areas/grand-forks-air-force-base",
+      "zip": "58205",
+      "center": [
+        -97.3866,
+        47.9549
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nh/lebanon/areas/meadow-brook-village",
+      "zip": "03784",
+      "center": [
+        -72.3023,
+        43.6512
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nh/lebanon/areas/pinewood-village",
+      "zip": "03784",
+      "center": [
+        -72.302,
+        43.6456
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nv/carson-city/areas/pinyon-hills",
+      "zip": "89701",
+      "center": [
+        -119.7007,
+        39.1502
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nv/henderson/areas/victory-village",
+      "zip": "89015",
+      "center": [
+        -114.9761,
+        36.0372
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nv/reno/areas/north-valley",
+      "zip": "89512",
+      "center": [
+        -119.7963,
+        39.556
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/nv/spring-valley/areas/the-lakes",
+      "zip": "89117",
+      "center": [
+        -115.2606,
+        36.1363
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/ny/new-rochelle/areas/wykagyl",
+      "zip": "10804",
+      "center": [
+        -73.799,
+        40.9415
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/ny/westmere/areas/mckownville",
+      "zip": "12203",
+      "center": [
+        -73.8476,
+        42.684
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/oh/austintown/areas/kirkhaven",
+      "zip": "44511",
+      "center": [
+        -80.7181,
+        41.0707
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/asbury-hills",
+      "zip": "43402",
+      "center": [
+        -83.6624,
+        41.3914
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/maple-hill-mobile-home-park",
+      "zip": "43402",
+      "center": [
+        -83.6463,
+        41.3906
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/meadowvale",
+      "zip": "43402",
+      "center": [
+        -83.6416,
+        41.3598
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/northridge-estates",
+      "zip": "43402",
+      "center": [
+        -83.6633,
+        41.3937
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/park-view-mobile-home-village",
+      "zip": "43402",
+      "center": [
+        -83.6463,
+        41.3884
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/quail-hollow",
+      "zip": "43402",
+      "center": [
+        -83.6736,
+        41.3887
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/the-village",
+      "zip": "43402",
+      "center": [
+        -83.6624,
+        41.3878
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/bowling-green/areas/westgate-homes",
+      "zip": "43402",
+      "center": [
+        -83.6713,
+        41.3687
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/hamilton/areas/columbia-heights",
+      "zip": "45013",
+      "center": [
+        -84.5819,
+        39.3884
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/hamilton/areas/grand-view",
+      "zip": "45013",
+      "center": [
+        -84.5688,
+        39.4153
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/hamilton/areas/river-view",
+      "zip": "45013",
+      "center": [
+        -84.5608,
+        39.4131
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/hamilton/areas/warwickshire",
+      "zip": "45013",
+      "center": [
+        -84.5575,
+        39.4159
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/hamilton/areas/fordson-heights",
+      "zip": "45011",
+      "center": [
+        -84.5358,
+        39.4084
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/allerton",
+      "zip": "44240",
+      "center": [
+        -81.3439,
+        41.1399
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/college-hill",
+      "zip": "44240",
+      "center": [
+        -81.3505,
+        41.1579
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/dartmouth-place",
+      "zip": "44240",
+      "center": [
+        -81.3508,
+        41.145
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/fraternity-circle",
+      "zip": "44240",
+      "center": [
+        -81.3443,
+        41.1432
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/holly-park-apartments",
+      "zip": "44240",
+      "center": [
+        -81.3334,
+        41.1533
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/summit-gardens",
+      "zip": "44240",
+      "center": [
+        -81.3303,
+        41.1361
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/kent/areas/university-woods",
+      "zip": "44240",
+      "center": [
+        -81.3408,
+        41.1591
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/massillon/areas/charity-rotch",
+      "zip": "44646",
+      "center": [
+        -81.5101,
+        40.8187
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/steubenville/areas/becker-highlands",
+      "zip": "43952",
+      "center": [
+        -80.6656,
+        40.3748
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/steubenville/areas/beverly-hills",
+      "zip": "43952",
+      "center": [
+        -80.6504,
+        40.377
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/steubenville/areas/buena-vista-heights",
+      "zip": "43952",
+      "center": [
+        -80.667,
+        40.3812
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/steubenville/areas/glendwell",
+      "zip": "43952",
+      "center": [
+        -80.6587,
+        40.3709
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/steubenville/areas/spahns-addition",
+      "zip": "43952",
+      "center": [
+        -80.6534,
+        40.3717
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/strongsville/areas/waterford-crossing",
+      "zip": "44149",
+      "center": [
+        -81.8538,
+        41.2876
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/oh/strongsville/areas/westwood-farms",
+      "zip": "44149",
+      "center": [
+        -81.8629,
+        41.3214
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/or/grants-pass/areas/fruitdale",
+      "zip": "97527",
+      "center": [
+        -123.3081,
+        42.4221
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/or/newport/areas/agate-beach",
+      "zip": "97365",
+      "center": [
+        -124.0618,
+        44.6773
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/pa/scranton/areas/morgan-manor",
+      "zip": "18508",
+      "center": [
+        -75.6813,
+        41.4559
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/fort-mill/areas/kanawha-hills",
+      "zip": "29715",
+      "center": [
+        -80.9378,
+        35.0024
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/fort-mill/areas/old-orchid",
+      "zip": "29715",
+      "center": [
+        -80.9559,
+        35.001
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/fort-mill/areas/whiteville-park",
+      "zip": "29715",
+      "center": [
+        -80.9392,
+        35.0129
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/goose-creek/areas/boulder-bluff",
+      "zip": "29445",
+      "center": [
+        -80.0293,
+        33.0279
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/goose-creek/areas/colonial-heights",
+      "zip": "29445",
+      "center": [
+        -80.0395,
+        33.0146
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/goose-creek/areas/foxborough",
+      "zip": "29445",
+      "center": [
+        -80.0504,
+        33.0224
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/goose-creek/areas/hound-run",
+      "zip": "29445",
+      "center": [
+        -80.047,
+        33.0143
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/goose-creek/areas/stratford-forest",
+      "zip": "29445",
+      "center": [
+        -80.057,
+        33.0191
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/homeland-park/areas/carolina-springs",
+      "zip": "29624",
+      "center": [
+        -82.6362,
+        34.4784
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/brierfield",
+      "zip": "29841",
+      "center": [
+        -81.9615,
+        33.521
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/crestland",
+      "zip": "29841",
+      "center": [
+        -81.9504,
+        33.5043
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/edgefield-heights",
+      "zip": "29841",
+      "center": [
+        -81.9562,
+        33.5043
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/martintowne",
+      "zip": "29841",
+      "center": [
+        -81.9734,
+        33.5237
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/pine-and-oak-woods",
+      "zip": "29841",
+      "center": [
+        -81.9623,
+        33.5104
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/pinehurst",
+      "zip": "29841",
+      "center": [
+        -81.9704,
+        33.5326
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-augusta/areas/rose-hill",
+      "zip": "29841",
+      "center": [
+        -81.9554,
+        33.5115
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/belle-park",
+      "zip": "29582",
+      "center": [
+        -78.6911,
+        33.8243
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/forest-lake",
+      "zip": "29582",
+      "center": [
+        -78.6914,
+        33.8288
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/heritage-shores",
+      "zip": "29582",
+      "center": [
+        -78.647,
+        33.8355
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/pinewood-acres",
+      "zip": "29582",
+      "center": [
+        -78.7161,
+        33.8113
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/robbers-roost-villas",
+      "zip": "29582",
+      "center": [
+        -78.6608,
+        33.8363
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/the-grove",
+      "zip": "29582",
+      "center": [
+        -78.6422,
+        33.8468
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/sc/north-myrtle-beach/areas/tilghman-estates",
+      "zip": "29582",
+      "center": [
+        -78.6567,
+        33.8266
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/belle-brook-estates",
+      "zip": "37620",
+      "center": [
+        -82.1848,
+        36.5626
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/briardale",
+      "zip": "37620",
+      "center": [
+        -82.179,
+        36.5723
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/cedar-valley",
+      "zip": "37620",
+      "center": [
+        -82.1749,
+        36.5695
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/driftwood",
+      "zip": "37620",
+      "center": [
+        -82.2229,
+        36.5548
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/fair-acres",
+      "zip": "37620",
+      "center": [
+        -82.2246,
+        36.5518
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/hunter-hills",
+      "zip": "37620",
+      "center": [
+        -82.1357,
+        36.5779
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/bristol/areas/west-ridge",
+      "zip": "37620",
+      "center": [
+        -82.2171,
+        36.5896
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/cleveland/areas/rolling-hills",
+      "zip": "37312",
+      "center": [
+        -84.9041,
+        35.1987
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/cleveland/areas/south-rolling-hills",
+      "zip": "37312",
+      "center": [
+        -84.9027,
+        35.1937
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/camelot",
+      "zip": "38555",
+      "center": [
+        -85.0416,
+        35.9495
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/cumberland-heights",
+      "zip": "38555",
+      "center": [
+        -85.0388,
+        35.9723
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/hillcrest",
+      "zip": "38555",
+      "center": [
+        -85.0333,
+        35.9737
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/mitchel-heights",
+      "zip": "38555",
+      "center": [
+        -85.0416,
+        35.9573
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/port-haven",
+      "zip": "38555",
+      "center": [
+        -85.0527,
+        35.9592
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/sparta-heights",
+      "zip": "38555",
+      "center": [
+        -85.0555,
+        35.9584
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/sunset-terrace",
+      "zip": "38555",
+      "center": [
+        -85.0472,
+        35.9556
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/crossville/areas/woodstock-estates",
+      "zip": "38555",
+      "center": [
+        -85.0402,
+        35.9542
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/jackson/areas/allenton-heights",
+      "zip": "38301",
+      "center": [
+        -88.8162,
+        35.6245
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/knoxville/areas/deep-creek",
+      "zip": "37921",
+      "center": [
+        -83.9894,
+        35.9837
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/maryville/areas/belmont-addition",
+      "zip": "37804",
+      "center": [
+        -83.9399,
+        35.7634
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/maryville/areas/bittle-heights",
+      "zip": "37804",
+      "center": [
+        -83.9463,
+        35.7792
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/maryville/areas/westfields",
+      "zip": "37804",
+      "center": [
+        -83.9357,
+        35.7692
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/smyrna/areas/davis-meadows",
+      "zip": "37167",
+      "center": [
+        -86.5303,
+        35.9426
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/smyrna/areas/oak-valley",
+      "zip": "37167",
+      "center": [
+        -86.5161,
+        35.959
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/smyrna/areas/tarrytown-estates",
+      "zip": "37167",
+      "center": [
+        -86.5292,
+        35.9476
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/smyrna/areas/valley-green-acres",
+      "zip": "37167",
+      "center": [
+        -86.5253,
+        35.9531
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tn/smyrna/areas/young-subdivision",
+      "zip": "37167",
+      "center": [
+        -86.4681,
+        35.989
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/tx/college-station/areas/spear",
+      "zip": "77840",
+      "center": [
+        -96.3369,
+        30.6016
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/beverly-heights",
+      "zip": "24517",
+      "center": [
+        -79.3081,
+        37.121
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/forest-hill",
+      "zip": "24517",
+      "center": [
+        -79.302,
+        37.1238
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/holly-hills-south",
+      "zip": "24517",
+      "center": [
+        -79.3164,
+        37.1215
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/lakewood",
+      "zip": "24517",
+      "center": [
+        -79.2825,
+        37.1299
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/moseley-heights",
+      "zip": "24517",
+      "center": [
+        -79.2925,
+        37.1196
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/seminole-ridge",
+      "zip": "24517",
+      "center": [
+        -79.2911,
+        37.1265
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/altavista/areas/valley-view-heights",
+      "zip": "24517",
+      "center": [
+        -79.2742,
+        37.1274
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/harrisonburg/areas/ashby-heights",
+      "zip": "22801",
+      "center": [
+        -78.8636,
+        38.4176
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/va/harrisonburg/areas/preston-heights",
+      "zip": "22801",
+      "center": [
+        -78.8623,
+        38.4412
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wa/edmonds/areas/firdale",
+      "zip": "98020",
+      "center": [
+        -122.3615,
+        47.7798
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wa/federal-way/areas/mirror-lake",
+      "zip": "98023",
+      "center": [
+        -122.3412,
+        47.3243
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wa/kent/areas/east-hill-meridian",
+      "zip": "98031",
+      "center": [
+        -122.1737,
+        47.4105
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wa/kirkland/areas/juanita",
+      "zip": "98033",
+      "center": [
+        -122.2071,
+        47.7032
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wa/sammamish/areas/klahanie",
+      "zip": "98029",
+      "center": [
+        -122.0084,
+        47.571
+      ],
+      "parentEvidence": "NAMED_AREA_POINT_IN_VERIFIED_PARENT_CENSUS_CITY"
+    },
+    {
+      "route": "/internet/wi/eau-claire/areas/putnam-heights",
+      "zip": "54701",
+      "center": [
+        -91.496,
+        44.7894
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wi/west-bend/areas/barton",
+      "zip": "53090",
+      "center": [
+        -88.1806,
+        43.4436
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/martinsburg/areas/adam-stephen-homes",
+      "zip": "25401",
+      "center": [
+        -77.9747,
+        39.4459
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/martinsburg/areas/boydville",
+      "zip": "25401",
+      "center": [
+        -77.9733,
+        39.4487
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/parkersburg/areas/fairview-heights",
+      "zip": "26101",
+      "center": [
+        -81.5204,
+        39.277
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/parkersburg/areas/fairway-acres",
+      "zip": "26104",
+      "center": [
+        -81.5118,
+        39.2815
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/parkersburg/areas/crestview-park",
+      "zip": "26101",
+      "center": [
+        -81.554,
+        39.2409
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/parkersburg/areas/south-hills-estates",
+      "zip": "26101",
+      "center": [
+        -81.5618,
+        39.2406
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/summersville/areas/bright-mountain-estates",
+      "zip": "26651",
+      "center": [
+        -80.8607,
+        38.282
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/summersville/areas/pine-trailer-park",
+      "zip": "26651",
+      "center": [
+        -80.8473,
+        38.2723
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    },
+    {
+      "route": "/internet/wv/summersville/areas/tara-estates",
+      "zip": "26651",
+      "center": [
+        -80.8359,
+        38.2932
+      ],
+      "parentEvidence": "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY"
+    }
+  ],
+  "held": [],
+  "modifiedFiles": 139,
+  "originalAreaAndMarketRecordsChanged": false,
+  "newZipAssociations": 0,
+  "publicationApprovalChanged": false,
+  "commercialChanged": false
+}

@@ -1,0 +1,280 @@
+{
+  "schema": "fin-city-research-build-qa-v1",
+  "statistics": {
+    "cities": 26702,
+    "city_single_zip": 24057,
+    "cities_with_research": 26365,
+    "cities_with_speed": 26369,
+    "city_local_zip_previews": 33415,
+    "independent_local_preview_links": 6563,
+    "source_network_zip_profiles": 30458,
+    "city_outlier_speed_rows_excluded_from_examples": 166,
+    "cities_needing_research": 337,
+    "city_multi_zip": 2645,
+    "multi_zip_with_comparison": 2052,
+    "multi_zip_without_measured_difference": 593,
+    "cities_without_speed": 333,
+    "source_market_zips": 33415,
+    "roster_zip_ids": 33415,
+    "local_zip_ids": 6563,
+    "states": 51
+  },
+  "files": [
+    {
+      "state": "AK",
+      "cities": 219,
+      "bytes": 548075
+    },
+    {
+      "state": "AL",
+      "cities": 501,
+      "bytes": 2525055
+    },
+    {
+      "state": "AR",
+      "cities": 527,
+      "bytes": 2218480
+    },
+    {
+      "state": "AZ",
+      "cities": 248,
+      "bytes": 1125864
+    },
+    {
+      "state": "CA",
+      "cities": 1117,
+      "bytes": 6074637
+    },
+    {
+      "state": "CO",
+      "cities": 387,
+      "bytes": 1709471
+    },
+    {
+      "state": "CT",
+      "cities": 202,
+      "bytes": 1287081
+    },
+    {
+      "state": "DC",
+      "cities": 2,
+      "bytes": 34455
+    },
+    {
+      "state": "DE",
+      "cities": 57,
+      "bytes": 295700
+    },
+    {
+      "state": "FL",
+      "cities": 603,
+      "bytes": 3902420
+    },
+    {
+      "state": "GA",
+      "cities": 575,
+      "bytes": 3181479
+    },
+    {
+      "state": "HI",
+      "cities": 80,
+      "bytes": 436702
+    },
+    {
+      "state": "IA",
+      "cities": 905,
+      "bytes": 3388827
+    },
+    {
+      "state": "ID",
+      "cities": 252,
+      "bytes": 953421
+    },
+    {
+      "state": "IL",
+      "cities": 1219,
+      "bytes": 5494994
+    },
+    {
+      "state": "IN",
+      "cities": 636,
+      "bytes": 3074674
+    },
+    {
+      "state": "KS",
+      "cities": 604,
+      "bytes": 2344743
+    },
+    {
+      "state": "KY",
+      "cities": 660,
+      "bytes": 2940969
+    },
+    {
+      "state": "LA",
+      "cities": 425,
+      "bytes": 2028517
+    },
+    {
+      "state": "MA",
+      "cities": 336,
+      "bytes": 1913107
+    },
+    {
+      "state": "MD",
+      "cities": 362,
+      "bytes": 1944146
+    },
+    {
+      "state": "ME",
+      "cities": 395,
+      "bytes": 1920017
+    },
+    {
+      "state": "MI",
+      "cities": 810,
+      "bytes": 4141852
+    },
+    {
+      "state": "MN",
+      "cities": 756,
+      "bytes": 3356252
+    },
+    {
+      "state": "MO",
+      "cities": 903,
+      "bytes": 3657756
+    },
+    {
+      "state": "MS",
+      "cities": 377,
+      "bytes": 1708638
+    },
+    {
+      "state": "MT",
+      "cities": 341,
+      "bytes": 1132252
+    },
+    {
+      "state": "NC",
+      "cities": 677,
+      "bytes": 3760534
+    },
+    {
+      "state": "ND",
+      "cities": 364,
+      "bytes": 1209544
+    },
+    {
+      "state": "NE",
+      "cities": 519,
+      "bytes": 2031166
+    },
+    {
+      "state": "NH",
+      "cities": 212,
+      "bytes": 1177510
+    },
+    {
+      "state": "NJ",
+      "cities": 489,
+      "bytes": 2679848
+    },
+    {
+      "state": "NM",
+      "cities": 327,
+      "bytes": 1148505
+    },
+    {
+      "state": "NV",
+      "cities": 104,
+      "bytes": 480902
+    },
+    {
+      "state": "NY",
+      "cities": 1384,
+      "bytes": 6714879
+    },
+    {
+      "state": "OH",
+      "cities": 1004,
+      "bytes": 5208906
+    },
+    {
+      "state": "OK",
+      "cities": 536,
+      "bytes": 2199117
+    },
+    {
+      "state": "OR",
+      "cities": 355,
+      "bytes": 1572862
+    },
+    {
+      "state": "PA",
+      "cities": 1499,
+      "bytes": 7457146
+    },
+    {
+      "state": "RI",
+      "cities": 49,
+      "bytes": 267399
+    },
+    {
+      "state": "SC",
+      "cities": 345,
+      "bytes": 1852722
+    },
+    {
+      "state": "SD",
+      "cities": 354,
+      "bytes": 1190318
+    },
+    {
+      "state": "TN",
+      "cities": 463,
+      "bytes": 2538370
+    },
+    {
+      "state": "TX",
+      "cities": 1374,
+      "bytes": 6613286
+    },
+    {
+      "state": "UT",
+      "cities": 251,
+      "bytes": 1094975
+    },
+    {
+      "state": "VA",
+      "cities": 707,
+      "bytes": 3353701
+    },
+    {
+      "state": "VT",
+      "cities": 249,
+      "bytes": 1142714
+    },
+    {
+      "state": "WA",
+      "cities": 475,
+      "bytes": 2170480
+    },
+    {
+      "state": "WI",
+      "cities": 681,
+      "bytes": 3178624
+    },
+    {
+      "state": "WV",
+      "cities": 620,
+      "bytes": 2763133
+    },
+    {
+      "state": "WY",
+      "cities": 165,
+      "bytes": 561588
+    }
+  ],
+  "publication_note": "Generated content is source-backed; no global SEO editorial approval or redirect is applied."
+}

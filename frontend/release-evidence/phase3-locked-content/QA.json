@@ -1,0 +1,25 @@
+{
+  "queue": 1384,
+  "treatments": {
+    "CITY_CORROBORATED_POINT_ZIP": 497,
+    "ASSOCIATED_ZIP_RESEARCH": 757,
+    "RELATED_CITY_OR_ADJACENT_ZIP": 9,
+    "INDEPENDENT_PLACE_CONTENT": 120,
+    "MAPPED_AREA_ZIP": 1
+  },
+  "networkRows": 13717,
+  "speedRows": 13841,
+  "independentCityLinks": 10,
+  "changedDataFiles": 393,
+  "inventoryChanged": false,
+  "shoppingInputChanged": false,
+  "neighborhoodSourceReviewEligible": 15446,
+  "neighborhoodRemainingContextualOrIndependent": 886,
+  "candidateTotal": 55781,
+  "sourceRowsVerified": 27558,
+  "sourceRegression": {
+    "passed": 607,
+    "failed": 0
+  },
+  "productionBuild": "DEFERRED"
+}

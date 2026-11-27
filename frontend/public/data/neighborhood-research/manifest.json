@@ -1,0 +1,12 @@
+{
+  "schema": "fin-neighborhood-research-qa-v1",
+  "stats": {
+    "candidate_names": 10035,
+    "names_with_original_zip_research": 9815,
+    "names_touching_existing_local_pages": 6005,
+    "source_zip_associations": 19083,
+    "state_shards": 51
+  },
+  "publication": false,
+  "geometry_review_required": true
+}

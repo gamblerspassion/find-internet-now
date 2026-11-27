@@ -1,0 +1,13 @@
+{
+  "state": "WY",
+  "source_rows_scanned": 205144,
+  "source_rows_joined": 202848,
+  "source_rows_unmapped": 2296,
+  "mapped_zctas": 179,
+  "provider_technology_zip_records": 1811,
+  "compressed_objects": 14,
+  "compressed_bytes": 21799,
+  "low_speed_records_below_100mbps": 570,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

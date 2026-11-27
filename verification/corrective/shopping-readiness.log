@@ -1,0 +1,73 @@
+(node:6670) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/finfix/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/finfix/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "schema": "fin.national-shopping-readiness.v1",
+  "source": "Current integrated 56-jurisdiction V11 + original Drive research source",
+  "scope": "national page families, provider identity, commerce completeness, source consistency",
+  "counts": {
+    "lookupZips": 41730,
+    "marketZips": 41730,
+    "directMarketZips": 32931,
+    "contextMarketZips": 8799,
+    "sourceSpeedEnrichedZips": 32851,
+    "zipSeoCandidates": 32488,
+    "providerStateSeoCandidates": 257,
+    "consumerBrands": 14,
+    "providerPrograms": 13,
+    "providerProgramsWithTrackedHandoff": 1,
+    "providerProgramsWithoutCheckout": 12,
+    "cityRoutes": 2481,
+    "providerCityRoutes": 6849,
+    "stateRoutes": 55,
+    "providerProfiles": 14,
+    "editorialMissing": 0,
+    "sourceSeoCandidates": 42184,
+    "ownerCsvRows": 42184
+  },
+  "verifiedCheckout": [
+    "starlink"
+  ],
+  "requestOnly": [
+    "t-mobile-fiber",
+    "frontier",
+    "kinetic",
+    "att-fiber",
+    "brightspeed",
+    "verizon-fios",
+    "spectrum",
+    "optimum",
+    "xfinity",
+    "t-mobile-home-internet",
+    "att-internet-air",
+    "verizon-5g-home"
+  ],
+  "issues": {
+    "PROVIDER_CITY_WITHOUT_CITY_OWNER": 22
+  },
+  "issueSamples": {
+    "PROVIDER_CITY_WITHOUT_CITY_OWNER": [
+      "/internet/ar/midway/tmobile",
+      "/internet/ar/midway/verizon",
+      "/internet/ca/robbins/tmobile",
+      "/internet/ca/robbins/verizon",
+      "/internet/co/coal-creek/tmobile",
+      "/internet/co/coal-creek/verizon",
+      "/internet/hi/waimea/tmobile",
+      "/internet/id/pocatello/tmobile",
+      "/internet/nd/fort-totten/att",
+      "/internet/nd/fort-totten/tmobile",
+      "/internet/pa/coaldale/att",
+      "/internet/pa/coaldale/tmobile"
+    ]
+  },
+  "criticalProductGaps": [
+    "No current address-quoted retail price feed verified for the listed partner programs",
+    "No verified checkout for most partner programs; online request is not a completed carrier order",
+    "Source-only SEO candidate count is not a rendered/browser-validated page count",
+    "Review market and retail brand mapping before treating FCC operators as shop choices"
+  ],
+  "publication": "not approved",
+  "built": false
+}

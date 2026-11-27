@@ -1,0 +1,62 @@
+{
+  "version": "FIN-PHASE1-CENSUS2020-IDENTITY-CROSSWALK-2026-11-23",
+  "status": "COMPLETE_SOURCE_2020_JOIN_PENDING_OFFICIAL_NEIGHBORHOOD_AND_2025_PLACE_GEOMETRY",
+  "integrity": {
+    "original_zip_seo_records": 32488,
+    "postal_only_in_original": 0,
+    "existing_city_pages": 26702,
+    "potential_independent_census_places": 567,
+    "named_area_candidates": 6287,
+    "site_working_urls": 44416,
+    "duplicate_working_urls": 0
+  },
+  "city_census_identity": {
+    "ONE_CENSUS_PLACE_WITH_ZCTA_OVERLAP": 22147,
+    "MULTIPLE_CENSUS_PLACE_IDENTITIES_SAME_LABEL": 47,
+    "NO_CENSUS_NAME_IN_STATE": 4438,
+    "UNIQUE_CENSUS_NAME_BUT_ZIP_DISJOINT": 70
+  },
+  "duplicate_main_city_place_geoids": 3,
+  "duplicate_main_city_urls_in_excess": 3,
+  "potential_census_place_identity": {
+    "SINGLE_2020_CENSUS_PLACE_IDENTITY": 567
+  },
+  "neighborhood_zip_context": {
+    "with_shared_parent_zip_evidence": 4251,
+    "same_zip_context_groups": 1214,
+    "exact_context_groups": 3250
+  },
+  "old_zip_actions": {
+    "CITY_CONTENT_OR_ZIP_LOOKUP_NO_SEPARATE_SEO": 2516,
+    "REPAIR_ZCTA_PARENT_BEFORE_URL_CHANGE": 25,
+    "RETAIN_DISTINCT_ZIP_RESEARCH_PENDING_EDITORIAL_QA": 3645,
+    "CONSOLIDATE_INTO_CITY_AND_REDIRECT_AFTER_QA": 23384,
+    "RESEARCH_NAMED_PLACE_REPLACEMENT_PENDING_GEOGRAPHY": 2918
+  },
+  "working_url_types": {
+    "STATIC": 78,
+    "COMPARISON": 18,
+    "CITY_SINGLE_ZCTA": 24057,
+    "CITY_MULTI_ZCTA": 2645,
+    "UNVERIFIED_NAMED_NEIGHBORHOOD_DRAFT": 6287,
+    "PROVIDER_CITY": 6849,
+    "POTENTIAL_SEPARATE_CENSUS_TOWN_OR_SUBURB_DRAFT": 567,
+    "PROVIDER": 14,
+    "PROVIDER_STATE": 256,
+    "RETAINED_DIFFERENTIATED_ZIP_LOCAL_REPORT": 3645
+  },
+  "sources": {
+    "2020_census_file": "/mnt/data/phase1_work/find-internet-now/frontend/research_inputs/city-first-v1/tab20_zcta520_place20_natl.txt",
+    "2020_census_sha256": "698a5dad71ed419411677d0ffd8ecd9331067f59c472cdd239b92c12f698285d",
+    "source_old_zip": "release-evidence/named-area-national/ORIGINAL_32488_APPROVED_ZIP_SEO_PAGE_MIGRATION_REGISTER.csv",
+    "source_working_url": "release-evidence/named-area-national/WORKING_44416_PAGE_REGISTER_WITH_PLACE_TYPE_GATES.csv",
+    "source_named": "release-evidence/named-area-national/NAMED_AREA_CENSUS_PLACE_IDENTITY_REVIEW.csv",
+    "method": "2020 Census ZCTA/PLACE file exact normalized name within ZIP, not street-address geometry"
+  },
+  "honest_limits": [
+    "A matching Census place name in overlapping ZCTAs does not independently certify precise municipality overlap or address serviceability.",
+    "Neighborhood association ZIPs do not certify polygons; no 6,287 pages are approved for the sitemap.",
+    "2025 PLACE boundaries and 2025 Harvard CDND neighborhood polygons have not been imported; public canonical page total is not final.",
+    "No automatic site redirects or SEO index updates were made."
+  ]
+}

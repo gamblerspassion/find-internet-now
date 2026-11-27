@@ -1,0 +1,4313 @@
+{
+  "schema": "fin.nonzip-v9-source-enrichment-recovered.v1",
+  "reviewed": 1076,
+  "enriched": 1076,
+  "records": [
+    {
+      "route": "/internet/al/birmingham/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/clanton/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/gadsden/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/gardendale/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/homewood/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/hoover/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/montgomery/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/pell-city/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/scottsboro/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/troy/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/al/vestavia-hills/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/bentonville/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/fort-smith/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/hot-springs/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/kirby/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/little-rock/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/melbourne/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/oxford/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/pearcy/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/pine-bluff/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/rogers/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/russellville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ar/springdale/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/az/casas-adobes/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/az/catalina-foothills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/az/gilbert/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/az/marana/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/az/oro-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/alameda/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/antioch/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/antioch/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/apple-valley/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/arden-arcade/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/berkeley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/beverly-hills/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/big-bear-lake/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/carlsbad/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/castro-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/chino/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/citrus-heights/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/citrus-heights/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/compton/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/concord/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/costa-mesa/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/covina/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/daly-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/davis/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/downey/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/durham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/east-los-angeles/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/east-los-angeles/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/eastern-goleta-valley/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/el-monte/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/elk-grove/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/folsom/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/fremont/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/fresno/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/glendora/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/guerneville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/hayward/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/hemet/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/irvine/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/lake-elsinore/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/lake-forest/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/livermore/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/livermore/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/lodi/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/los-gatos/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/manteca/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/marina/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/menifee/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/merced/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/merced/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/mission-viejo/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/monte-rio/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/monterey/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/mountain-view/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/murrieta/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/napa/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/newport-beach/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/north-highlands/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/novato/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/novato/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/oakland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/ontario/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/palo-alto/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/pasadena/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/pleasanton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/pomona/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/port-hueneme/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/prunedale/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/rancho-cordova/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/redding/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/redlands/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/redondo-beach/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/redondo-beach/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/redwood-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/richmond/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/rocklin/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/rocklin/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/roseville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/salinas/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/san-jacinto/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/san-leandro/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/san-mateo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/san-rafael/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/san-ramon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/santa-barbara/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/santa-clara/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/santa-cruz/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/santa-maria/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/santa-rosa/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/south-san-francisco/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/stockton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/sunnyvale/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/tahoma/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/torrance/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/tustin/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/vacaville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/vallejo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/vineyard/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/walnut-creek/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/walnut-grove/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/west-sacramento/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/whittier/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/yorba-linda/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ca/yuba-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/arvada/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/boulder/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/broomfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/cascade-chipita-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/castle-rock/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/centennial/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/commerce-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/greeley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/highlands-ranch/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/lakewood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/longmont/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/loveland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/pueblo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/thornton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/co/westminster/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/ansonia/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/ansonia/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/bridgeport/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/bristol/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/broad-brook/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/collinsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/cornwall-bridge/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/crystal-lake/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/crystal-lake/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/danbury/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/danbury/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/east-hartford/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/east-hartford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/essex-village/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/essex-village/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/hartford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/higganum/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/higganum/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/lakeville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/lakeville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/manchester/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/mashantucket/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/meriden/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/middletown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/milford-city-balance/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/milford-city-balance/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/milford-city-balance/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/moodus/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/moodus/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/naugatuck/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/naugatuck/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/new-britain/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/new-haven/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/new-haven/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/new-london/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/new-preston/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/new-preston/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/norwalk/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/norwalk/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/norwich/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/orange/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/orange/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/orange/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/oxoboxo-river/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/plattsville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/putnam/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/putnam/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/salmon-brook/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/stamford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/storrs/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/waterbury/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/waterbury/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/weatogue/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/weatogue/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/west-hartford/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/west-hartford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ct/wethersfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/de/dover/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/de/hockessin/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/de/newark/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/de/wilmington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/alachua/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/alturas/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/alturas/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/apopka/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/brandon/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/carrollwood/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/coconut-creek/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/coral-gables/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/coral-gables/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/coral-springs/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/coral-springs/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/cutler-bay/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/davie/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/deerfield-beach/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/deerfield-beach/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/doral/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/edgewater/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/englewood/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/englewood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/fort-pierce/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/gainesville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/holiday/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/hollywood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/kendall-west/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/kissimmee/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/lake-butler/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/lake-butler/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/lake-city/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/lakeland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/marco-island/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/merritt-island/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/miami-gardens/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/miami-lakes/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/miami-lakes/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/munson/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/nocatee/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/north-fort-myers/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/palm-beach-gardens/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/palm-coast/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/palm-springs/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/palmetto-bay/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/palmetto-bay/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/panama-city-beach/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/parkland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/pine-hills/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/plantation/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/pompano-beach/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/riverview/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/sanford/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/sarasota/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/sarasota/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/seminole/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/shady-hills/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/st-augustine/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/st-augustine/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/sunrise/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/tamarac/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/tamarac/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/tamiami/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/tampa/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/tampa/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/town-n-country/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/valrico/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/venice/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/westchester/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/westchester/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/fl/winter-haven/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/acworth/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/alpharetta/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/alpharetta/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/bainbridge/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/chamblee/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/conyers/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/cumming/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/cumming/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/dallas/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/dalton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/douglasville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/douglasville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/fayetteville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/forest-park/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/griffin/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/griffin/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/kennesaw/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/lagrange/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/lindale/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/mableton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/mcdonough/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/mcdonough/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/monroe/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/monroe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/mulberry/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/mulberry/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/mulberry/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/norcross/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/norcross/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/rome/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/rome/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/roswell/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/roswell/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/sandy-springs/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/savannah/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/savannah/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/smyrna/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/smyrna/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/snellville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/south-fulton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/st-simons/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/stonecrest/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/stonecrest/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/thomasville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/tifton/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/tucker/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/waycross/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/woodstock/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/woodstock/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ga/woodstock/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/arlington-heights/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/arlington-heights/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/aroma-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/aurora/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/belleville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/bloomington/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/bolingbrook/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/campton-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/champaign/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/chatham/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/cherry-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/crystal-lake/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/decatur/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/downers-grove/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/downers-grove/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/elgin/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/evanston/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/glenview/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/hoffman-estates/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/joliet/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/maywood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/morton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/naperville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/north-chicago/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/oak-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/orland-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/palatine/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/palatine/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/plainfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/rockford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/roselle/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/schaumburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/skokie/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/tinley-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/urbana/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/waukegan/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/waukegan/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/wheaton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/il/yorkville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/anderson/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/anderson/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/anderson/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/carmel/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/columbus/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/elkhart/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/elkhart/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/gary/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/gary/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/goshen/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/goshen/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/goshen/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/granger/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/greenwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/hammond/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/harlan/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/kokomo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/lawrence/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/marion/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/mishawaka/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/muncie/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/noblesville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/south-bend/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/valparaiso/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/valparaiso/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/west-lafayette/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/in/yorktown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/gardner/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/gardner/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/gardner/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/hutchinson/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/lenexa/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/maize/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/manhattan/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/olathe/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/olathe/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/olathe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ks/overland-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/annville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/ashland/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/covington/altafiber",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/dexter/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/greenup/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/hazard/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/london/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/louisville-jefferson-county-metro-government-balance/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/morehead/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/owensboro/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/owensboro/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/paducah/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/paducah/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/somerset/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/summersville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ky/vicco/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/bossier-city/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/cade/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/empire/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/greenwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/houma/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/lafayette/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/lake-charles/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/mandeville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/monroe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/pineville/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/la/sorrento/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/abington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/agawam-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/andover/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/arlington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/baldwinville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/barnstable-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/bellingham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/beverly/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/bridgewater-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/brockton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/brookline/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/burlington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/cambridge/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/chatham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/chicopee/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/cochituate/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/danvers/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/fall-river/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/fitchburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/forestdale/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/franklin-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/haverhill/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/holbrook/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/holyoke/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/hull/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/lawrence/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/leominster/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/lexington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/littleton-common/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/lowell/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/lynn/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/lynnfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/maynard/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/methuen/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/millers-falls/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/milton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/needham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/new-bedford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/newburyport/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/newton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/north-attleborough-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/north-eastham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/north-pembroke/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/norwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/palmer-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/pocasset/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/provincetown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/quincy/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/sagamore/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/somerset/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/somerville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/southbridge-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/taunton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/turners-falls/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/walpole/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/waltham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/wellesley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/westfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/weymouth-town/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/whitinsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ma/worcester/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/ashton-sandy-spring/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/aspen-hill/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/baltimore/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/bel-air-south/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/bowie/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/bryans-road/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/burtonsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/california/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/carney/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/columbia/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/crownsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/damascus/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/edgemere/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/eldersburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/ellicott-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/frederick/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/gaithersburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/green-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/honeygo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/kingsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/madison/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/odenton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/olney/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/perryville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/pikesville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/randallstown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/reisterstown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/riva/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/rockville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/salisbury/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/severn/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/severna-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/silver-spring/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/solomons/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/towson/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/urbana/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/waldorf/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/md/westminster/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/me/bath/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/me/sanford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/auburn-hills/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/auburn-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/blissfield/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/burton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/dearborn-heights/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/dearborn-heights/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/dearborn/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/east-lansing/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/flint/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/flint/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/forest-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/grand-rapids/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/highland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/howell/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/howell/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/jackson/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/kentwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/lake-leann/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/lake-orion/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/lansing/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/livonia/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/macomb/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/macomb/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/marine-city/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/marine-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/marysville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/midland/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/milford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/mount-clemens/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/muskegon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/new-haven/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/norton-shores/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/norton-shores/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/orchard-lake-village/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/orchard-lake-village/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/oxford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/paw-paw-lake/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/pontiac/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/portage/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/rochester-hills/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/rochester-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/romeo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/romulus/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/royal-oak/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/southfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/st-clair-shores/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/sterling-heights/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/troy/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/utica/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/walker/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/warren/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/westland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/white-lake/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/wyoming/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/wyoming/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mi/ypsilanti/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/blaine/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/bloomington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/brooklyn-center/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/brooklyn-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/burnsville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/burnsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/coon-rapids/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/eagan/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/eagan/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/eden-prairie/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/edina/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/golden-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/inver-grove-heights/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/inver-grove-heights/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/maple-grove/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/minnetonka/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/plymouth/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/st-louis-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mn/woodbury/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/ballwin/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/blue-springs/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/blue-springs/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/columbia/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/florissant/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/greenville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/jefferson-city/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/jefferson-city/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/lee-s-summit/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/maryland-heights/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/st-charles/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/st-francisville/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/st-joseph/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/mo/sugar-creek/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ms/gattman/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ms/hernando/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ms/jackson/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ms/southaven/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ms/southaven/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/apex/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/asheville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/burlington/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/chapel-hill/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/chapel-hill/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/concord/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/cove-creek/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/delway/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/etowah/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/falcon/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/goldston/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/greenville/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/hickory/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/hickory/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/high-point/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/kannapolis/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/lake-norman-of-catawba/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/lake-royale/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/lake-royale/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/new-bern/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/raleigh/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/randleman/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/red-oak/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/sanford/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/sanford/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/shelby/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/statesville/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/tyro/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/wilson/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/winston-salem/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nc/woodfin/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/derry/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/dover/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/east-merrimack/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/hampton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/laconia/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/lebanon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/manchester/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/rochester/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nh/south-hooksett/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/buena/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/camden/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/clayton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/east-orange/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/elizabeth/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/fanwood/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/fanwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/hackensack/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/hoboken/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/hoboken/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/juliustown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/kenvil/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/lincroft/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/lodi/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/mantoloking/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/mantoloking/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/martinsville/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/midland-park/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/moorestown-lenola/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/mount-royal/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/new-providence/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/new-providence/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/north-arlington/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/north-arlington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/ocean-gate/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/peapack-and-gladstone/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/pennsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/pine-brook/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/plainfield/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/plainfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/pompton-plains/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/princeton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/richwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/ross-corner/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/rutgers-university-livingston-campus/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/sayreville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/sewell/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/short-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/south-river/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/south-river/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/succasunna/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/toms-river/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/toms-river/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/upper-montclair/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/upper-montclair/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/vauxhall/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/vineland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nj/westfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nm/albuquerque/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nm/edgewood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nm/kirtland-afb/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nm/santa-fe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nv/fernley/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/nv/kingsbury/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/beacon/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/binghamton/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/conesus-lake/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/constantia/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/jefferson-valley-yorktown/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/lake-delta/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/new-rochelle/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/new-york/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/orangeburg/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/oriskany-falls/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/peach-lake/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/remsenburg-speonk/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/ridge/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/stony-point/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/tappan/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/tonawanda-town/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/valley-stream/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ny/westhampton/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/akron/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/bainbridge/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/beavercreek/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/brownsville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/centerville/altafiber",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/centerville/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/clayton/altafiber",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/clayton/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/cleveland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/columbus/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/columbus/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/cuyahoga-falls/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/dayton/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/dublin/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/gomer/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/hamilton/altafiber",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/hamilton/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/hamilton/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/kettering/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/lorain/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/lorain/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/lordstown/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/mack/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/massillon/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/middletown/altafiber",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/middletown/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/middletown/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/neffs/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/parma/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/springfield/altafiber",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/springfield/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/steubenville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/stewart/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/strongsville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/strongsville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/sunbury/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/sunbury/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/sunbury/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/the-village-of-indian-hill/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/trotwood/spectrum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/oh/warren/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ok/chewey/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ok/el-reno/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ok/fanshawe/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ok/midwest-city/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/albany/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/aloha/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/beaverton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/corvallis/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/gresham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/happy-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/hillsboro/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/lake-oswego/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/or/tigard/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/allentown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/baldwin/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/bethel-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/bethlehem/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/bethlehem/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/big-beaver/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/boyers/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/bryn-athyn/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/california/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/california/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/carlisle/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/cherry-valley/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/chester-heights/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/conyngham/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/cornwall/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/cornwall/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/drexel-hill/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/economy/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/enola/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/erie/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/fort-indiantown-gap/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/fort-washington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/fox-chapel/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/frazer/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/gap/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/gap/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/glenolden/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/gratz/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/gratz/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/harrisburg/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/harrisburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/hereford/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/hershey/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/horsham/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/hyndman/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/indian-lake/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/industry/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/intercourse/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/jefferson-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/jim-thorpe/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/jim-thorpe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/johnstown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/lake-winola/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/lancaster/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/lancaster/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/lancaster/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/lancaster/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/leetsdale/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/levittown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/little-meadows/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/mackeyville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/masthope/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/maytown/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/maytown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/mcelhattan/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/montgomeryville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/mount-lebanon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/murrysville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/murrysville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/needmore/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/nescopeck/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/new-castle/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/new-salem/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/newburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/ohioville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/penn-hills/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/penn-wynne/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/philadelphia/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/pymatuning-central/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/pymatuning-central/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/reading/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/reading/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/rogersville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/scranton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/seven-fields/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/shippingport/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/skippack/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/snydertown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/spring-house/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/state-college/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/state-line/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/susquehanna-trails/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/toughkenamon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/west-chester/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/white-oak/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/wilkes-barre/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/wind-ridge/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/wind-ridge/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/york/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/york/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/pa/zelienople/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ri/east-providence/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ri/pawtucket/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ri/woonsocket/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/fort-mill/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/gaffney/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/greenwood/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/greenwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/mount-pleasant/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/myrtle-beach/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/north-augusta/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/orangeburg/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/port-royal/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/ridgeland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/seneca/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/sc/winnsboro/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/bartlett/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/centerville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/centerville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/chattanooga/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/clarksville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/clarksville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/collegedale/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/coopertown/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/coopertown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/crossville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/franklin/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/germantown/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/germantown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/greeneville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/grimsley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/kingsport/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/knoxville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/lakewood-park/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/lakewood-park/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/lebanon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/lenoir-city/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/mercer/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/mosheim/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/murfreesboro/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tn/russellville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/anahuac/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/austin/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/austin/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/baytown/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/baytown/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/briar/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/bryan/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/carrollton/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/corpus-christi/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/denton/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/euless/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/flower-mound/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/flower-mound/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/galveston/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/georgetown/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/georgetown/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/gunter/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/houston/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/huntsville/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/huntsville/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/katy/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/katy/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/lake-cherokee/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/lindale/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/linn/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/longview/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/mckinney/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/mesquite/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/missouri-city/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/missouri-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/pearland/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/pearland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/pinehurst/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/pinehurst/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/port-arthur/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/round-rock/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/round-rock/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/rowlett/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/san-antonio/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/san-antonio/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/santa-fe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/sherman/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/st-hedwig/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/sugar-land/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/temple/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/texarkana/kinetic",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/texas-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/tomball/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/tyler/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/tx/wylie/optimum",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/clearfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/layton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/millcreek/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/orem/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/provo/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/riverside/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/salt-lake-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/sandy/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/south-jordan/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/taylorsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/west-jordan/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/ut/west-valley-city/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/abingdon/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/basye/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/blacksburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/buckhall/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/charlottesville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/chesterfield/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/concord/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/danville/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/gainesville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/glen-allen/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/harrisonburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/lake-monticello/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/laurel/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/marshall/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/mclean/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/mechanicsville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/midlothian/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/oak-level/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/patrick-springs/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/petersburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/reston/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/richmond/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/roanoke/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/sandston/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/suffolk/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/suffolk/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/tuckahoe/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/va/virginia-beach/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/vt/arlington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/vt/burlington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/vt/castleton-four-corners/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/vt/south-burlington/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/vt/west-rutland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/vt/winooski/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/amboy/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/auburn/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/bellevue/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/bothell/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/burien/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/cottage-lake/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/edmonds/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/everett/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/fairwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/federal-way/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/fort-lewis/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/issaquah/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/kent/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/kirkland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/lacey/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/lakewood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/lynnwood/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/mcchord-afb/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/olympia/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/parkland/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/port-orchard/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/renton/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/sammamish/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/shoreline/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/south-hill/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/spokane-valley/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/tukwila/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/tumwater/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/university-place/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wa/vancouver/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/eau-claire/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/hartford/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/janesville/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/kenosha/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/la-crosse/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/madison/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/rome/brightspeed",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/salem-lakes/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/suamico/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/watertown/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/wauwatosa/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/west-allis/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/west-bend/att",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/west-bend/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wi/weston/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/bradley/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/charleston/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/corinne/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/delbarton/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/dixie/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/harts/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/hundred/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/martinsburg/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/martinsburg/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/matoaka/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/nettie/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/parkersburg/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/quinwood/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/ranson/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/ranson/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/sissonville/xfinity",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/summersville/frontier",
+      "status": "ENRICHED"
+    },
+    {
+      "route": "/internet/wv/westover/xfinity",
+      "status": "ENRICHED"
+    }
+  ],
+  "recreated_from_original_evidence_additions": true,
+  "verified_current_provider_city_examples": true
+}

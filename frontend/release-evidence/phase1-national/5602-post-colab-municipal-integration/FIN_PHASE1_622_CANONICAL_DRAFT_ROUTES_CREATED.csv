@@ -1,0 +1,623 @@
+original_source_url,verified_city_route,canonical_draft_url,name,verified_point_zcta,original_historical_research_zips,source_research_retained,old_source_draft_retained,new_route_status
+/internet/il/oak-park/areas/austin,/internet/il/chicago,/internet/il/chicago/areas/austin,Austin,60644,60301|60302|60304,YES,YES,DRAFT_NOINDEX
+/internet/il/oak-park/areas/clyde,/internet/il/cicero,/internet/il/cicero/areas/clyde,Clyde,60804,60304,YES,YES,DRAFT_NOINDEX
+/internet/il/oak-park/areas/galewood,/internet/il/chicago,/internet/il/chicago/areas/galewood,Galewood,60707,60301|60302,YES,YES,DRAFT_NOINDEX
+/internet/il/oak-park/areas/hanson-park,/internet/il/chicago,/internet/il/chicago/areas/hanson-park,Hanson Park,60639,60302,YES,YES,DRAFT_NOINDEX
+/internet/il/oak-park/areas/mandell,/internet/il/chicago,/internet/il/chicago/areas/mandell,Mandell,60644,60304,YES,YES,DRAFT_NOINDEX
+/internet/il/waukegan/areas/chittenden,/internet/il/gurnee,/internet/il/gurnee/areas/chittenden,Chittenden,60031,60085|60087,YES,YES,DRAFT_NOINDEX
+/internet/il/waukegan/areas/five-points,/internet/il/north-chicago,/internet/il/north-chicago/areas/five-points,Five Points,60064,60085,YES,YES,DRAFT_NOINDEX
+/internet/il/madison/areas/east-saint-louis,/internet/il/east-st-louis,/internet/il/east-st-louis/areas/east-saint-louis,East Saint Louis,62201,62060,YES,YES,DRAFT_NOINDEX
+/internet/il/urbana/areas/downtown-champaign,/internet/il/champaign,/internet/il/champaign/areas/downtown-champaign,Downtown Champaign,61820,61801,YES,YES,DRAFT_NOINDEX
+/internet/il/aurora/areas/randall-hills,/internet/il/north-aurora,/internet/il/north-aurora/areas/randall-hills,Randall Hills,60542,60506,YES,YES,DRAFT_NOINDEX
+/internet/il/palatine/areas/creekside,/internet/il/rolling-meadows,/internet/il/rolling-meadows/areas/creekside,Creekside,60008,60067,YES,YES,DRAFT_NOINDEX
+/internet/il/palatine/areas/fairfax-village,/internet/il/rolling-meadows,/internet/il/rolling-meadows/areas/fairfax-village,Fairfax Village,60008,60067,YES,YES,DRAFT_NOINDEX
+/internet/il/palatine/areas/plum-grove-village,/internet/il/rolling-meadows,/internet/il/rolling-meadows/areas/plum-grove-village,Plum Grove Village,60008,60067,YES,YES,DRAFT_NOINDEX
+/internet/il/palatine/areas/winthrop-village,/internet/il/rolling-meadows,/internet/il/rolling-meadows/areas/winthrop-village,Winthrop Village,60008,60067,YES,YES,DRAFT_NOINDEX
+/internet/il/skokie/areas/edgebrook,/internet/il/chicago,/internet/il/chicago/areas/edgebrook,Edgebrook,60646,60076|60077,YES,YES,DRAFT_NOINDEX
+/internet/il/skokie/areas/forest-glen,/internet/il/chicago,/internet/il/chicago/areas/forest-glen,Forest Glen,60646,60076|60077,YES,YES,DRAFT_NOINDEX
+/internet/il/skokie/areas/sauganash,/internet/il/chicago,/internet/il/chicago/areas/sauganash,Sauganash,60646,60076|60077,YES,YES,DRAFT_NOINDEX
+/internet/il/arlington-heights/areas/williamsburg,/internet/il/rolling-meadows,/internet/il/rolling-meadows/areas/williamsburg,Williamsburg,60008,60005,YES,YES,DRAFT_NOINDEX
+/internet/il/evanston/areas/birchwood,/internet/il/chicago,/internet/il/chicago/areas/birchwood,Birchwood,60626,60201|60202|60208,YES,YES,DRAFT_NOINDEX
+/internet/il/evanston/areas/dolands-addition,/internet/il/chicago,/internet/il/chicago/areas/dolands-addition,Dolands Addition,60626,60201|60202|60208,YES,YES,DRAFT_NOINDEX
+/internet/il/evanston/areas/howard-district,/internet/il/chicago,/internet/il/chicago/areas/howard-district,Howard District,60626,60201|60202|60208,YES,YES,DRAFT_NOINDEX
+/internet/il/evanston/areas/rogers-park,/internet/il/chicago,/internet/il/chicago/areas/rogers-park,Rogers Park,60626,60201|60202|60208,YES,YES,DRAFT_NOINDEX
+/internet/il/evanston/areas/west-ridge,/internet/il/chicago,/internet/il/chicago/areas/west-ridge,West Ridge,60645,60201|60202,YES,YES,DRAFT_NOINDEX
+/internet/il/bloomington/areas/oasis-trailer-park,/internet/il/normal,/internet/il/normal/areas/oasis-trailer-park,Oasis Trailer Park,61761,61701|61704,YES,YES,DRAFT_NOINDEX
+/internet/il/orland-park/areas/goodings-grove,/internet/il/homer-glen,/internet/il/homer-glen/areas/goodings-grove,Goodings Grove,60491,60467,YES,YES,DRAFT_NOINDEX
+/internet/wi/milwaukee/areas/saint-francis,/internet/wi/st-francis,/internet/wi/st-francis/areas/saint-francis,Saint Francis,53235,53207|53221,YES,YES,DRAFT_NOINDEX
+/internet/va/midlothian/areas/hobby-hill-farms,/internet/va/richmond,/internet/va/richmond/areas/hobby-hill-farms,Hobby Hill Farms,23235,23113,YES,YES,DRAFT_NOINDEX
+/internet/va/midlothian/areas/pittaway-farms,/internet/va/richmond,/internet/va/richmond/areas/pittaway-farms,Pittaway Farms,23235,23113,YES,YES,DRAFT_NOINDEX
+/internet/va/midlothian/areas/twin-valley-farms,/internet/va/richmond,/internet/va/richmond/areas/twin-valley-farms,Twin Valley Farms,23235,23113,YES,YES,DRAFT_NOINDEX
+/internet/va/suffolk/areas/churchland-west,/internet/va/portsmouth,/internet/va/portsmouth/areas/churchland-west,Churchland West,23703,23435,YES,YES,DRAFT_NOINDEX
+/internet/va/suffolk/areas/peachtree,/internet/va/portsmouth,/internet/va/portsmouth/areas/peachtree,Peachtree,23703,23435,YES,YES,DRAFT_NOINDEX
+/internet/va/chester-gap/areas/heritage,/internet/va/front-royal,/internet/va/front-royal/areas/heritage,Heritage,22630,22623,YES,YES,DRAFT_NOINDEX
+/internet/va/blacksburg/areas/cumberland-forest,/internet/va/christiansburg,/internet/va/christiansburg/areas/cumberland-forest,Cumberland Forest,24073,24061,YES,YES,DRAFT_NOINDEX
+/internet/va/blacksburg/areas/mountain-top-estates,/internet/va/christiansburg,/internet/va/christiansburg/areas/mountain-top-estates,Mountain Top Estates,24073,24061,YES,YES,DRAFT_NOINDEX
+/internet/va/blacksburg/areas/old-farm-village,/internet/va/christiansburg,/internet/va/christiansburg/areas/old-farm-village,Old Farm Village,24073,24061,YES,YES,DRAFT_NOINDEX
+/internet/va/blacksburg/areas/raintree-village,/internet/va/christiansburg,/internet/va/christiansburg/areas/raintree-village,Raintree Village,24073,24061,YES,YES,DRAFT_NOINDEX
+/internet/va/norfolk/areas/dale-homes,/internet/va/portsmouth,/internet/va/portsmouth/areas/dale-homes,Dale Homes,23704,23507|23510|23517|23523,YES,YES,DRAFT_NOINDEX
+/internet/va/norfolk/areas/swanson-homes,/internet/va/portsmouth,/internet/va/portsmouth/areas/swanson-homes,Swanson Homes,23704,23504|23507|23510|23517|23523,YES,YES,DRAFT_NOINDEX
+/internet/va/arlington/areas/baileys-crossroads,/internet/va/bailey-s-crossroads,/internet/va/bailey-s-crossroads/areas/baileys-crossroads,Baileys Crossroads,22041,22201|22202|22203|22204|22205|22206|22207|22211|22214,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/elizabeth-acres,/internet/va/portsmouth,/internet/va/portsmouth/areas/elizabeth-acres,Elizabeth Acres,23701,23321,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/elizabeth-manor,/internet/va/portsmouth,/internet/va/portsmouth/areas/elizabeth-manor,Elizabeth Manor,23701,23321,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/green-lakes,/internet/va/portsmouth,/internet/va/portsmouth/areas/green-lakes,Green Lakes,23701,23321,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/manor-view,/internet/va/portsmouth,/internet/va/portsmouth/areas/manor-view,Manor View,23701,23321|23323,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/pine-acres,/internet/va/portsmouth,/internet/va/portsmouth/areas/pine-acres,Pine Acres,23701,23321,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/portsmouth-acres,/internet/va/portsmouth,/internet/va/portsmouth/areas/portsmouth-acres,Portsmouth Acres,23701,23321|23323,YES,YES,DRAFT_NOINDEX
+/internet/va/chesapeake/areas/stewart-manor,/internet/va/portsmouth,/internet/va/portsmouth/areas/stewart-manor,Stewart Manor,23701,23321,YES,YES,DRAFT_NOINDEX
+/internet/va/altavista/areas/pine-ridge,/internet/va/hurt,/internet/va/hurt/areas/pine-ridge,Pine Ridge,24563,24517,YES,YES,DRAFT_NOINDEX
+/internet/me/portland/areas/ferry-village,/internet/me/south-portland,/internet/me/south-portland/areas/ferry-village,Ferry Village,04106,04101|04102|04103|04108|04109,YES,YES,DRAFT_NOINDEX
+/internet/me/portland/areas/loveitts-field,/internet/me/south-portland,/internet/me/south-portland/areas/loveitts-field,Loveitts Field,04106,04101|04102|04108|04109,YES,YES,DRAFT_NOINDEX
+/internet/me/portland/areas/meeting-house-hill,/internet/me/south-portland,/internet/me/south-portland/areas/meeting-house-hill,Meeting House Hill,04106,04101|04102|04108|04109,YES,YES,DRAFT_NOINDEX
+/internet/me/portland/areas/willard-square,/internet/me/south-portland,/internet/me/south-portland/areas/willard-square,Willard Square,04106,04101|04102|04108|04109,YES,YES,DRAFT_NOINDEX
+/internet/de/newark/areas/kimberton,/internet/de/brookside,/internet/de/brookside/areas/kimberton,Kimberton,19713,19711|19716|19717,YES,YES,DRAFT_NOINDEX
+/internet/de/newark/areas/scottfield,/internet/de/brookside,/internet/de/brookside/areas/scottfield,Scottfield,19713,19716|19717,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/ahwatukee-foothills,/internet/az/phoenix,/internet/az/phoenix/areas/ahwatukee-foothills,Ahwatukee Foothills,85044,85283|85284,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/burgundy-hill,/internet/az/phoenix,/internet/az/phoenix/areas/burgundy-hill,Burgundy Hill,85044,85282|85283|85284,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/cambridge-heights,/internet/az/phoenix,/internet/az/phoenix/areas/cambridge-heights,Cambridge Heights,85044,85283|85284,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/cimarron,/internet/az/phoenix,/internet/az/phoenix/areas/cimarron,Cimarron,85042,85282|85283,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/desert-villas,/internet/az/phoenix,/internet/az/phoenix/areas/desert-villas,Desert Villas,85044,85282|85283|85284,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/greenhaven-mobile-park,/internet/az/phoenix,/internet/az/phoenix/areas/greenhaven-mobile-park,Greenhaven Mobile Park,85008,85281,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/minnesota-court,/internet/az/phoenix,/internet/az/phoenix/areas/minnesota-court,Minnesota Court,85008,85281,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/parkview-village-mobile-home-and-recreational-vehicle-park,/internet/az/phoenix,/internet/az/phoenix/areas/parkview-village-mobile-home-and-recreational-vehicle-park,Parkview Village Mobile Home and Recreational Vehicle Park,85008,85281,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/the-pointe-at-south-mountain,/internet/az/phoenix,/internet/az/phoenix/areas/the-pointe-at-south-mountain,The Pointe at South Mountain,85044,85282|85283,YES,YES,DRAFT_NOINDEX
+/internet/az/tempe/areas/tovrea,/internet/az/phoenix,/internet/az/phoenix/areas/tovrea,Tovrea,85034,85281,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/amberwood-north,/internet/az/phoenix,/internet/az/phoenix/areas/amberwood-north,Amberwood North,85308,85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/autumn-ridge,/internet/az/phoenix,/internet/az/phoenix/areas/autumn-ridge,Autumn Ridge,85308,85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/cactus-gale-v,/internet/az/phoenix,/internet/az/phoenix/areas/cactus-gale-v,Cactus Gale V,85304,85302|85304|85306,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/canyon-view,/internet/az/phoenix,/internet/az/phoenix/areas/canyon-view,Canyon View,85308,85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/cheyenne-village,/internet/az/phoenix,/internet/az/phoenix/areas/cheyenne-village,Cheyenne Village,85029,85302|85304,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/country-greens-at-villa-de-paz,/internet/az/phoenix,/internet/az/phoenix/areas/country-greens-at-villa-de-paz,Country Greens at Villa de Paz,85037,85307,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/desert-pines,/internet/az/phoenix,/internet/az/phoenix/areas/desert-pines,Desert Pines,85053,85306|85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/dunhill-meadows,/internet/az/phoenix,/internet/az/phoenix/areas/dunhill-meadows,Dunhill Meadows,85033,85303|85305|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/dunhill-place,/internet/az/phoenix,/internet/az/phoenix/areas/dunhill-place,Dunhill Place,85308,85306|85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/indian-springs,/internet/az/phoenix,/internet/az/phoenix/areas/indian-springs,Indian Springs,85033,85301|85303|85305|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/liberty-village,/internet/az/phoenix,/internet/az/phoenix/areas/liberty-village,Liberty Village,85037,85305|85307,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/long-haven-west-mobile-home-park,/internet/az/phoenix,/internet/az/phoenix/areas/long-haven-west-mobile-home-park,Long Haven West Mobile Home Park,85031,85301|85303|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/longhaven-west,/internet/az/phoenix,/internet/az/phoenix/areas/longhaven-west,Longhaven West,85031,85301|85303|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/maryvale,/internet/az/phoenix,/internet/az/phoenix/areas/maryvale,Maryvale,85031,85301|85303|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/maryvale-terrace,/internet/az/phoenix,/internet/az/phoenix/areas/maryvale-terrace,Maryvale Terrace,85033,85301|85303|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/overland-trail,/internet/az/phoenix,/internet/az/phoenix/areas/overland-trail,Overland Trail,85308,85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/palmaritas,/internet/az/phoenix,/internet/az/phoenix/areas/palmaritas,Palmaritas,85051,85301|85302|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/parkview-north,/internet/az/phoenix,/internet/az/phoenix/areas/parkview-north,Parkview North,85053,85304|85306|85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/phoenix-west-mobile-home-park,/internet/az/phoenix,/internet/az/phoenix/areas/phoenix-west-mobile-home-park,Phoenix West Mobile Home Park,85051,85301|85302,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/sahara-mobile-home-park,/internet/az/phoenix,/internet/az/phoenix/areas/sahara-mobile-home-park,Sahara Mobile Home Park,85051,85301|85302|85309,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/san-gabriel,/internet/az/phoenix,/internet/az/phoenix/areas/san-gabriel,San Gabriel,85308,85306|85308,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/verde-real,/internet/az/phoenix,/internet/az/phoenix/areas/verde-real,Verde Real,85053,85304|85306,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/villa-de-paz,/internet/az/phoenix,/internet/az/phoenix/areas/villa-de-paz,Villa de Paz,85037,85307,YES,YES,DRAFT_NOINDEX
+/internet/az/glendale/areas/westcliff-park,/internet/az/phoenix,/internet/az/phoenix/areas/westcliff-park,Westcliff Park,85306,85302|85304|85306,YES,YES,DRAFT_NOINDEX
+/internet/az/scottsdale/areas/desert-sage-mobile-manor,/internet/az/phoenix,/internet/az/phoenix/areas/desert-sage-mobile-manor,Desert Sage Mobile Manor,85008,85257,YES,YES,DRAFT_NOINDEX
+/internet/az/scottsdale/areas/desert-wind,/internet/az/phoenix,/internet/az/phoenix/areas/desert-wind,Desert Wind,85331,85266,YES,YES,DRAFT_NOINDEX
+/internet/az/scottsdale/areas/papago-peaks-village,/internet/az/phoenix,/internet/az/phoenix/areas/papago-peaks-village,Papago Peaks Village,85008,85251|85257,YES,YES,DRAFT_NOINDEX
+/internet/az/scottsdale/areas/sunset-ridge-i,/internet/az/phoenix,/internet/az/phoenix/areas/sunset-ridge-i,Sunset Ridge I,85254,85260,YES,YES,DRAFT_NOINDEX
+/internet/az/scottsdale/areas/trovia,/internet/az/phoenix,/internet/az/phoenix/areas/trovia,Trovia,85331,85266,YES,YES,DRAFT_NOINDEX
+/internet/nc/apex/areas/macgregor-park,/internet/nc/cary,/internet/nc/cary/areas/macgregor-park,MacGregor Park,27511,27502|27523|27539,YES,YES,DRAFT_NOINDEX
+/internet/nc/east-flat-rock/areas/kingswood,/internet/nc/flat-rock,/internet/nc/flat-rock/areas/kingswood,Kingswood,28731,28726|28790,YES,YES,DRAFT_NOINDEX
+/internet/nc/gastonia/areas/cramer-mountain,/internet/nc/cramerton,/internet/nc/cramerton/areas/cramer-mountain,Cramer Mountain,28032,28054|28056,YES,YES,DRAFT_NOINDEX
+/internet/nc/chapel-hill/areas/barrington-hills,/internet/nc/carrboro,/internet/nc/carrboro/areas/barrington-hills,Barrington Hills,27516,27516,YES,YES,DRAFT_NOINDEX
+/internet/nc/chapel-hill/areas/chicopee-hills,/internet/nc/durham,/internet/nc/durham/areas/chicopee-hills,Chicopee Hills,27707,27517,YES,YES,DRAFT_NOINDEX
+/internet/nc/chapel-hill/areas/eastwood-park,/internet/nc/durham,/internet/nc/durham/areas/eastwood-park,Eastwood Park,27517,27517,YES,YES,DRAFT_NOINDEX
+/internet/nc/chapel-hill/areas/falconbridge,/internet/nc/durham,/internet/nc/durham/areas/falconbridge,Falconbridge,27517,27517,YES,YES,DRAFT_NOINDEX
+/internet/nc/chapel-hill/areas/five-oaks,/internet/nc/durham,/internet/nc/durham/areas/five-oaks,Five Oaks,27707,27517,YES,YES,DRAFT_NOINDEX
+/internet/nc/chapel-hill/areas/ironwoods,/internet/nc/carrboro,/internet/nc/carrboro/areas/ironwoods,Ironwoods,27510,27516,YES,YES,DRAFT_NOINDEX
+/internet/nc/fayetteville/areas/pinewood-lakers,/internet/nc/hope-mills,/internet/nc/hope-mills/areas/pinewood-lakers,Pinewood Lakers,28348,28306,YES,YES,DRAFT_NOINDEX
+/internet/nc/fayetteville/areas/tranquil-acres,/internet/nc/eastover,/internet/nc/eastover/areas/tranquil-acres,Tranquil Acres,28312,28310,YES,YES,DRAFT_NOINDEX
+/internet/nc/charlotte/areas/falcon-bridge,/internet/nc/pineville,/internet/nc/pineville/areas/falcon-bridge,Falcon Bridge,28226,28226|28277,YES,YES,DRAFT_NOINDEX
+/internet/nc/raleigh/areas/heather-hills,/internet/nc/garner,/internet/nc/garner/areas/heather-hills,Heather Hills,27529,27603,YES,YES,DRAFT_NOINDEX
+/internet/nc/raleigh/areas/hopedale,/internet/nc/garner,/internet/nc/garner/areas/hopedale,Hopedale,27529,27603,YES,YES,DRAFT_NOINDEX
+/internet/nc/raleigh/areas/the-woodlands,/internet/nc/garner,/internet/nc/garner/areas/the-woodlands,The Woodlands,27529,27603,YES,YES,DRAFT_NOINDEX
+/internet/nc/raleigh/areas/tiffany-woods,/internet/nc/garner,/internet/nc/garner/areas/tiffany-woods,Tiffany Woods,27529,27603,YES,YES,DRAFT_NOINDEX
+/internet/ct/wethersfield/areas/glastonbury,/internet/ct/glastonbury-center,/internet/ct/glastonbury-center/areas/glastonbury,Glastonbury,06033,06109,YES,YES,DRAFT_NOINDEX
+/internet/ct/bridgeport/areas/trumbull,/internet/ct/trumbull-center,/internet/ct/trumbull-center/areas/trumbull,Trumbull,06611,06606|06608|06610,YES,YES,DRAFT_NOINDEX
+/internet/ct/west-hartford/areas/downtown-hartford,/internet/ct/hartford,/internet/ct/hartford/areas/downtown-hartford,Downtown Hartford,06103,06110|06117|06119,YES,YES,DRAFT_NOINDEX
+/internet/ct/new-haven/areas/branford,/internet/ct/branford-center,/internet/ct/branford-center/areas/branford,Branford,06405,06513,YES,YES,DRAFT_NOINDEX
+/internet/sc/gloverville/areas/deerwood,/internet/sc/aiken,/internet/sc/aiken/areas/deerwood,Deerwood,29803,29828|29851,YES,YES,DRAFT_NOINDEX
+/internet/sc/charleston/areas/faber-place,/internet/sc/north-charleston,/internet/sc/north-charleston/areas/faber-place,Faber Place,29405,29414,YES,YES,DRAFT_NOINDEX
+/internet/sc/charleston/areas/fetteressa,/internet/sc/north-charleston,/internet/sc/north-charleston/areas/fetteressa,Fetteressa,29418,29414,YES,YES,DRAFT_NOINDEX
+/internet/sc/rock-hill/areas/english-gardens,/internet/sc/york,/internet/sc/york/areas/english-gardens,English Gardens,29745,29733,YES,YES,DRAFT_NOINDEX
+/internet/sc/rock-hill/areas/lincoln-estates,/internet/sc/york,/internet/sc/york/areas/lincoln-estates,Lincoln Estates,29745,29733,YES,YES,DRAFT_NOINDEX
+/internet/sc/rock-hill/areas/musical-heights,/internet/sc/york,/internet/sc/york/areas/musical-heights,Musical Heights,29745,29733,YES,YES,DRAFT_NOINDEX
+/internet/sc/rock-hill/areas/pineview,/internet/sc/york,/internet/sc/york/areas/pineview,Pineview,29745,29733,YES,YES,DRAFT_NOINDEX
+/internet/sc/rock-hill/areas/poplar-acres,/internet/sc/york,/internet/sc/york/areas/poplar-acres,Poplar Acres,29745,29733,YES,YES,DRAFT_NOINDEX
+/internet/sc/rock-hill/areas/wooded-valley,/internet/sc/york,/internet/sc/york/areas/wooded-valley,Wooded Valley,29745,29733,YES,YES,DRAFT_NOINDEX
+/internet/sc/anderson/areas/carolina-springs,/internet/sc/homeland-park,/internet/sc/homeland-park/areas/carolina-springs,Carolina Springs,29624,29624,YES,YES,DRAFT_NOINDEX
+/internet/sc/greenville/areas/lake-forest-heights,/internet/sc/wade-hampton,/internet/sc/wade-hampton/areas/lake-forest-heights,Lake Forest Heights,29615,29614,YES,YES,DRAFT_NOINDEX
+/internet/sc/columbia/areas/brandywine,/internet/sc/forest-acres,/internet/sc/forest-acres/areas/brandywine,Brandywine,29206,29207,YES,YES,DRAFT_NOINDEX
+/internet/sc/columbia/areas/old-forest,/internet/sc/forest-acres,/internet/sc/forest-acres/areas/old-forest,Old Forest,29206,29203,YES,YES,DRAFT_NOINDEX
+/internet/sc/columbia/areas/ravinwood,/internet/sc/forest-acres,/internet/sc/forest-acres/areas/ravinwood,Ravinwood,29206,29207,YES,YES,DRAFT_NOINDEX
+/internet/sc/columbia/areas/rockbridge,/internet/sc/forest-acres,/internet/sc/forest-acres/areas/rockbridge,Rockbridge,29206,29207,YES,YES,DRAFT_NOINDEX
+/internet/wa/renton/areas/rainier-beach,/internet/wa/seattle,/internet/wa/seattle/areas/rainier-beach,Rainier Beach,98118,98056|98057,YES,YES,DRAFT_NOINDEX
+/internet/wa/everett/areas/picnic-point-north-lynnwood,/internet/wa/north-lynnwood,/internet/wa/north-lynnwood/areas/picnic-point-north-lynnwood,Picnic Point-North Lynnwood,98087,98204,YES,YES,DRAFT_NOINDEX
+/internet/wa/kennewick/areas/tri-cities,/internet/wa/pasco,/internet/wa/pasco/areas/tri-cities,Tri-Cities,99301,99336,YES,YES,DRAFT_NOINDEX
+/internet/wa/kennewick/areas/west-pasco,/internet/wa/pasco,/internet/wa/pasco/areas/west-pasco,West Pasco,99301,99336,YES,YES,DRAFT_NOINDEX
+/internet/wa/spokane/areas/trentwood,/internet/wa/spokane-valley,/internet/wa/spokane-valley/areas/trentwood,Trentwood,99216,99217,YES,YES,DRAFT_NOINDEX
+/internet/wa/spokane/areas/yardley,/internet/wa/spokane-valley,/internet/wa/spokane-valley/areas/yardley,Yardley,99212,99202|99207|99223,YES,YES,DRAFT_NOINDEX
+/internet/wa/bothell/areas/inglewood-finn-hill,/internet/wa/kirkland,/internet/wa/kirkland/areas/inglewood-finn-hill,Inglewood-Finn Hill,98034,98011,YES,YES,DRAFT_NOINDEX
+/internet/wa/bothell/areas/kingsgate,/internet/wa/kirkland,/internet/wa/kirkland/areas/kingsgate,Kingsgate,98034,98011,YES,YES,DRAFT_NOINDEX
+/internet/wa/bellevue/areas/city-of-sammamish,/internet/wa/sammamish,/internet/wa/sammamish/areas/city-of-sammamish,City of Sammamish,98074,98008,YES,YES,DRAFT_NOINDEX
+/internet/wa/bellevue/areas/east-seattle,/internet/wa/mercer-island,/internet/wa/mercer-island/areas/east-seattle,East Seattle,98040,98004,YES,YES,DRAFT_NOINDEX
+/internet/wa/kirkland/areas/matthews-beach,/internet/wa/seattle,/internet/wa/seattle/areas/matthews-beach,Matthews Beach,98125,98034,YES,YES,DRAFT_NOINDEX
+/internet/wa/kirkland/areas/sand-point,/internet/wa/seattle,/internet/wa/seattle/areas/sand-point,Sand Point,98115,98033|98034,YES,YES,DRAFT_NOINDEX
+/internet/wa/kirkland/areas/windermere,/internet/wa/seattle,/internet/wa/seattle/areas/windermere,Windermere,98105,98033,YES,YES,DRAFT_NOINDEX
+/internet/wa/lakewood/areas/joint-base-lewis-mcchord,/internet/wa/fort-lewis,/internet/wa/fort-lewis/areas/joint-base-lewis-mcchord,Joint Base Lewis McChord,98433,98498,YES,YES,DRAFT_NOINDEX
+/internet/wa/lakewood/areas/mcchord-air-force-base,/internet/wa/mcchord-afb,/internet/wa/mcchord-afb/areas/mcchord-air-force-base,McChord Air Force Base,98438,98498|98499,YES,YES,DRAFT_NOINDEX
+/internet/wa/issaquah/areas/klahanie,/internet/wa/sammamish,/internet/wa/sammamish/areas/klahanie,Klahanie,98029,98029,YES,YES,DRAFT_NOINDEX
+/internet/nv/las-vegas/areas/chinatown,/internet/nv/paradise,/internet/nv/paradise/areas/chinatown,Chinatown,89103,89102|89107,YES,YES,DRAFT_NOINDEX
+/internet/nv/las-vegas/areas/the-lakes,/internet/nv/spring-valley,/internet/nv/spring-valley/areas/the-lakes,The Lakes,89117,89102|89107|89117|89145,YES,YES,DRAFT_NOINDEX
+/internet/nv/north-las-vegas/areas/las-vegas-downtown,/internet/nv/las-vegas,/internet/nv/las-vegas/areas/las-vegas-downtown,Las Vegas DownTown,89101,89030|89032,YES,YES,DRAFT_NOINDEX
+/internet/nv/north-las-vegas/areas/west-las-vegas-historical,/internet/nv/las-vegas,/internet/nv/las-vegas/areas/west-las-vegas-historical,West Las Vegas (historical),89106,89030|89032,YES,YES,DRAFT_NOINDEX
+/internet/la/hammond/areas/genessee,/internet/la/natalbany,/internet/la/natalbany/areas/genessee,Genessee,70466,70401|70402,YES,YES,DRAFT_NOINDEX
+/internet/la/monroe/areas/sunshine-heights,/internet/la/claiborne,/internet/la/claiborne/areas/sunshine-heights,Sunshine Heights,71291,71212,YES,YES,DRAFT_NOINDEX
+/internet/la/shreveport/areas/bellaire,/internet/la/bossier-city,/internet/la/bossier-city/areas/bellaire,Bellaire,71112,71104|71105,YES,YES,DRAFT_NOINDEX
+/internet/la/shreveport/areas/coleman-park,/internet/la/bossier-city,/internet/la/bossier-city/areas/coleman-park,Coleman Park,71112,71101|71104,YES,YES,DRAFT_NOINDEX
+/internet/la/shreveport/areas/glendale,/internet/la/bossier-city,/internet/la/bossier-city/areas/glendale,Glendale,71111,71101|71104,YES,YES,DRAFT_NOINDEX
+/internet/la/shreveport/areas/west-gate-terrace,/internet/la/bossier-city,/internet/la/bossier-city/areas/west-gate-terrace,West Gate Terrace,71112,71101|71104|71105,YES,YES,DRAFT_NOINDEX
+/internet/la/new-orleans/areas/metairie-terrace,/internet/la/metairie,/internet/la/metairie/areas/metairie-terrace,Metairie Terrace,70001,70118|70124,YES,YES,DRAFT_NOINDEX
+/internet/la/metairie/areas/lakeshore-west,/internet/la/new-orleans,/internet/la/new-orleans/areas/lakeshore-west,Lakeshore West,70124,70002|70005,YES,YES,DRAFT_NOINDEX
+/internet/pa/reading/areas/berkshire-heights,/internet/pa/wyomissing,/internet/pa/wyomissing/areas/berkshire-heights,Berkshire Heights,19610,19601|19602|19604|19611,YES,YES,DRAFT_NOINDEX
+/internet/pa/reading/areas/wyomissing-hills,/internet/pa/wyomissing,/internet/pa/wyomissing/areas/wyomissing-hills,Wyomissing Hills,19610,19601|19611,YES,YES,DRAFT_NOINDEX
+/internet/pa/harrisburg/areas/catalina,/internet/pa/colonial-park,/internet/pa/colonial-park/areas/catalina,Catalina,17109,17103,YES,YES,DRAFT_NOINDEX
+/internet/pa/harrisburg/areas/fort-couch,/internet/pa/lemoyne,/internet/pa/lemoyne/areas/fort-couch,Fort Couch,17043,17101|17102|17120,YES,YES,DRAFT_NOINDEX
+/internet/wv/parkersburg/areas/forest-hills,/internet/wv/vienna,/internet/wv/vienna/areas/forest-hills,Forest Hills,26105,26101|26104,YES,YES,DRAFT_NOINDEX
+/internet/wv/parkersburg/areas/woodland-heights,/internet/wv/vienna,/internet/wv/vienna/areas/woodland-heights,Woodland Heights,26105,26101|26104,YES,YES,DRAFT_NOINDEX
+/internet/md/waldorf/areas/bennsville,/internet/md/bensville,/internet/md/bensville/areas/bennsville,Bennsville,20603,20695,YES,YES,DRAFT_NOINDEX
+/internet/md/greenbelt/areas/lanham-seabrook,/internet/md/lanham,/internet/md/lanham/areas/lanham-seabrook,Lanham-Seabrook,20706,20770|20771,YES,YES,DRAFT_NOINDEX
+/internet/md/burtonsville/areas/laurel-oaks,/internet/md/laurel,/internet/md/laurel/areas/laurel-oaks,Laurel Oaks,20707,20866,YES,YES,DRAFT_NOINDEX
+/internet/md/glen-burnie/areas/arundel-village,/internet/md/brooklyn-park,/internet/md/brooklyn-park/areas/arundel-village,Arundel Village,21225,21060,YES,YES,DRAFT_NOINDEX
+/internet/md/glen-burnie/areas/curtis-bay-industrial-area,/internet/md/baltimore,/internet/md/baltimore/areas/curtis-bay-industrial-area,Curtis Bay Industrial Area,21226,21060,YES,YES,DRAFT_NOINDEX
+/internet/md/glen-burnie/areas/hawkins-point,/internet/md/baltimore,/internet/md/baltimore/areas/hawkins-point,Hawkins Point,21226,21060,YES,YES,DRAFT_NOINDEX
+/internet/md/glen-burnie/areas/pumphrey,/internet/md/brooklyn-park,/internet/md/brooklyn-park/areas/pumphrey,Pumphrey,21225,21061,YES,YES,DRAFT_NOINDEX
+/internet/md/frederick/areas/colony-village,/internet/md/walkersville,/internet/md/walkersville/areas/colony-village,Colony Village,21793,21701,YES,YES,DRAFT_NOINDEX
+/internet/md/frederick/areas/deerfield,/internet/md/walkersville,/internet/md/walkersville/areas/deerfield,Deerfield,21793,21701,YES,YES,DRAFT_NOINDEX
+/internet/md/frederick/areas/fountain-rock-manor,/internet/md/walkersville,/internet/md/walkersville/areas/fountain-rock-manor,Fountain Rock Manor,21793,21701,YES,YES,DRAFT_NOINDEX
+/internet/md/frederick/areas/glade-town,/internet/md/walkersville,/internet/md/walkersville/areas/glade-town,Glade Town,21793,21701,YES,YES,DRAFT_NOINDEX
+/internet/md/towson/areas/bellona-gittings,/internet/md/baltimore,/internet/md/baltimore/areas/bellona-gittings,Bellona-Gittings,21212,21204|21252,YES,YES,DRAFT_NOINDEX
+/internet/md/towson/areas/idlewood,/internet/md/baltimore,/internet/md/baltimore/areas/idlewood,Idlewood,21239,21204|21252,YES,YES,DRAFT_NOINDEX
+/internet/md/towson/areas/lake-walker,/internet/md/baltimore,/internet/md/baltimore/areas/lake-walker,Lake Walker,21212,21204|21252,YES,YES,DRAFT_NOINDEX
+/internet/tx/houston/areas/airline-terrace,/internet/tx/aldine,/internet/tx/aldine/areas/airline-terrace,Airline Terrace,77037,77037|77038|77060,YES,YES,DRAFT_NOINDEX
+/internet/tx/houston/areas/aldine-meadows,/internet/tx/aldine,/internet/tx/aldine/areas/aldine-meadows,Aldine Meadows,77032,77032|77060,YES,YES,DRAFT_NOINDEX
+/internet/tx/houston/areas/oak-glen-place,/internet/tx/aldine,/internet/tx/aldine/areas/oak-glen-place,Oak Glen Place,77060,77037,YES,YES,DRAFT_NOINDEX
+/internet/tx/houston/areas/south-side-place,/internet/tx/west-university-place,/internet/tx/west-university-place/areas/south-side-place,South Side Place,77005,77025|77027|77030|77046,YES,YES,DRAFT_NOINDEX
+/internet/tx/houston/areas/traweek-gardens,/internet/tx/aldine,/internet/tx/aldine/areas/traweek-gardens,Traweek Gardens,77060,77037|77060,YES,YES,DRAFT_NOINDEX
+/internet/tx/dallas/areas/buckingham,/internet/tx/richardson,/internet/tx/richardson/areas/buckingham,Buckingham,75081,75240|75243|75251,YES,YES,DRAFT_NOINDEX
+/internet/tx/pasadena/areas/allendale,/internet/tx/houston,/internet/tx/houston/areas/allendale,Allendale,77017,77502|77506,YES,YES,DRAFT_NOINDEX
+/internet/tx/pasadena/areas/arlington-heights,/internet/tx/houston,/internet/tx/houston/areas/arlington-heights,Arlington Heights,77034,77502|77504|77506,YES,YES,DRAFT_NOINDEX
+/internet/tx/pasadena/areas/edgebrook-area,/internet/tx/houston,/internet/tx/houston/areas/edgebrook-area,Edgebrook Area,77034,77502|77504,YES,YES,DRAFT_NOINDEX
+/internet/tx/pasadena/areas/meadow-creek-village,/internet/tx/houston,/internet/tx/houston/areas/meadow-creek-village,Meadow Creek Village,77017,77502|77506,YES,YES,DRAFT_NOINDEX
+/internet/tx/pasadena/areas/meadowbrook-allendale,/internet/tx/houston,/internet/tx/houston/areas/meadowbrook-allendale,Meadowbrook / Allendale,77017,77502|77506,YES,YES,DRAFT_NOINDEX
+/internet/tx/pasadena/areas/parkland-village,/internet/tx/houston,/internet/tx/houston/areas/parkland-village,Parkland Village,77504,77502|77504|77505,YES,YES,DRAFT_NOINDEX
+/internet/tx/garland/areas/zacha-junction,/internet/tx/dallas,/internet/tx/dallas/areas/zacha-junction,Zacha Junction,75228,75041|75042,YES,YES,DRAFT_NOINDEX
+/internet/tx/san-antonio/areas/lackland-air-force-base,/internet/tx/lackland-afb,/internet/tx/lackland-afb/areas/lackland-air-force-base,Lackland Air Force Base,78236,78227|78237|78242|78252,YES,YES,DRAFT_NOINDEX
+/internet/tx/mcallen/areas/stonegate-colonia-number-2,/internet/tx/mission,/internet/tx/mission/areas/stonegate-colonia-number-2,Stonegate Colonia Number 2,78574,78501|78504,YES,YES,DRAFT_NOINDEX
+/internet/tx/sugar-land/areas/kings-landing,/internet/tx/houston,/internet/tx/houston/areas/kings-landing,Kings Landing,77083,77498,YES,YES,DRAFT_NOINDEX
+/internet/tx/irving/areas/gribble,/internet/tx/farmers-branch,/internet/tx/farmers-branch/areas/gribble,Gribble,75234,75039|75063,YES,YES,DRAFT_NOINDEX
+/internet/tx/irving/areas/highland,/internet/tx/dallas,/internet/tx/dallas/areas/highland,Highland,75229,75039|75062,YES,YES,DRAFT_NOINDEX
+/internet/tx/missouri-city/areas/chasewood,/internet/tx/houston,/internet/tx/houston/areas/chasewood,Chasewood,77489,77459|77489,YES,YES,DRAFT_NOINDEX
+/internet/tx/missouri-city/areas/fort-bend-houston,/internet/tx/houston,/internet/tx/houston/areas/fort-bend-houston,Fort Bend Houston,77489,77459|77489,YES,YES,DRAFT_NOINDEX
+/internet/tx/missouri-city/areas/hobby,/internet/tx/houston,/internet/tx/houston/areas/hobby,Hobby,77489,77459|77489,YES,YES,DRAFT_NOINDEX
+/internet/tx/missouri-city/areas/quail-glen,/internet/tx/houston,/internet/tx/houston/areas/quail-glen,Quail Glen,77489,77459|77489,YES,YES,DRAFT_NOINDEX
+/internet/mn/minneapolis/areas/glenwood-junction,/internet/mn/golden-valley,/internet/mn/golden-valley/areas/glenwood-junction,Glenwood Junction,55422,55401|55402|55403|55404|55405|55408|55411|55412|55413|55415,YES,YES,DRAFT_NOINDEX
+/internet/nj/newark/areas/elm-park-village,/internet/nj/east-orange,/internet/nj/east-orange/areas/elm-park-village,Elm Park Village,07017,07102|07103|07104|07106|07107|07108,YES,YES,DRAFT_NOINDEX
+/internet/nj/sayreville/areas/south-old-bridge,/internet/nj/old-bridge,/internet/nj/old-bridge/areas/south-old-bridge,South Old Bridge,08857,08872,YES,YES,DRAFT_NOINDEX
+/internet/nj/trenton/areas/mercerville-hamilton-square,/internet/nj/mercerville,/internet/nj/mercerville/areas/mercerville-hamilton-square,Mercerville-Hamilton Square,08619,08609|08611|08629,YES,YES,DRAFT_NOINDEX
+/internet/nj/camden/areas/cherry-hill,/internet/nj/cherry-hill-mall,/internet/nj/cherry-hill-mall/areas/cherry-hill,Cherry Hill,08002,08105|08110,YES,YES,DRAFT_NOINDEX
+/internet/nj/clifton/areas/little-falls,/internet/nj/great-notch,/internet/nj/great-notch/areas/little-falls,Little Falls,07424,07012|07013,YES,YES,DRAFT_NOINDEX
+/internet/ar/bryant/areas/sherwood-estates,/internet/ar/benton,/internet/ar/benton/areas/sherwood-estates,Sherwood Estates,72019,72022,YES,YES,DRAFT_NOINDEX
+/internet/ar/north-little-rock/areas/silver-creek,/internet/ar/sherwood,/internet/ar/sherwood/areas/silver-creek,Silver Creek,72120,72114|72116|72119,YES,YES,DRAFT_NOINDEX
+/internet/oh/youngstown/areas/kirkhaven,/internet/oh/austintown,/internet/oh/austintown/areas/kirkhaven,Kirkhaven,44511,44511,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/arbor-hills,/internet/oh/rossford,/internet/oh/rossford/areas/arbor-hills,Arbor Hills,43460,43609,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/bieber,/internet/oh/northwood,/internet/oh/northwood/areas/bieber,Bieber,43619,43605,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/east-lane-mobile-manor,/internet/oh/northwood,/internet/oh/northwood/areas/east-lane-mobile-manor,East Lane Mobile Manor,43605,43604|43605|43620,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/frances-gardens,/internet/oh/rossford,/internet/oh/rossford/areas/frances-gardens,Frances Gardens,43460,43609|43614,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/grassy-creek,/internet/oh/rossford,/internet/oh/rossford/areas/grassy-creek,Grassy Creek,43460,43609|43614,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/hayes-place,/internet/oh/northwood,/internet/oh/northwood/areas/hayes-place,Hayes Place,43619,43605,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/island-view,/internet/oh/rossford,/internet/oh/rossford/areas/island-view,Island View,43460,43607|43609|43614,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/moundview-park,/internet/oh/northwood,/internet/oh/northwood/areas/moundview-park,Moundview Park,43619,43604|43605,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/northcrest,/internet/oh/northwood,/internet/oh/northwood/areas/northcrest,Northcrest,43619,43605,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/northwood-estates-mobile-home-park,/internet/oh/northwood,/internet/oh/northwood/areas/northwood-estates-mobile-home-park,Northwood Estates Mobile Home Park,43619,43604|43605|43620,YES,YES,DRAFT_NOINDEX
+/internet/oh/toledo/areas/ranch-gardens,/internet/oh/rossford,/internet/oh/rossford/areas/ranch-gardens,Ranch Gardens,43460,43607|43609|43614,YES,YES,DRAFT_NOINDEX
+/internet/oh/columbus/areas/rose-hill-heights,/internet/oh/reynoldsburg,/internet/oh/reynoldsburg/areas/rose-hill-heights,Rose Hill Heights,43068,43213|43227|43232,YES,YES,DRAFT_NOINDEX
+/internet/oh/euclid/areas/wickliffe-heights,/internet/oh/wickliffe,/internet/oh/wickliffe/areas/wickliffe-heights,Wickliffe Heights,44092,44117|44123|44132,YES,YES,DRAFT_NOINDEX
+/internet/oh/dayton/areas/berkley-heights,/internet/oh/kettering,/internet/oh/kettering/areas/berkley-heights,Berkley Heights,45409,45402|45417|45469,YES,YES,DRAFT_NOINDEX
+/internet/oh/dayton/areas/greenmont,/internet/oh/kettering,/internet/oh/kettering/areas/greenmont,Greenmont,45420,45403|45410,YES,YES,DRAFT_NOINDEX
+/internet/oh/dayton/areas/southern-hills,/internet/oh/kettering,/internet/oh/kettering/areas/southern-hills,Southern Hills,45409,45402|45410|45417|45423|45428|45469,YES,YES,DRAFT_NOINDEX
+/internet/oh/clay-center/areas/crane-creek-place,/internet/oh/millbury,/internet/oh/millbury/areas/crane-creek-place,Crane Creek Place,43447,43408,YES,YES,DRAFT_NOINDEX
+/internet/oh/clay-center/areas/hille-farms,/internet/oh/millbury,/internet/oh/millbury/areas/hille-farms,Hille Farms,43447,43408,YES,YES,DRAFT_NOINDEX
+/internet/oh/clay-center/areas/lindbergh-heights,/internet/oh/millbury,/internet/oh/millbury/areas/lindbergh-heights,Lindbergh Heights,43447,43408,YES,YES,DRAFT_NOINDEX
+/internet/oh/clay-center/areas/updyke-addition,/internet/oh/millbury,/internet/oh/millbury/areas/updyke-addition,Updyke Addition,43447,43408,YES,YES,DRAFT_NOINDEX
+/internet/tn/knoxville/areas/audubon-hills,/internet/tn/farragut,/internet/tn/farragut/areas/audubon-hills,Audubon Hills,37934,37922,YES,YES,DRAFT_NOINDEX
+/internet/tn/knoxville/areas/kingsgate,/internet/tn/farragut,/internet/tn/farragut/areas/kingsgate,Kingsgate,37934,37922,YES,YES,DRAFT_NOINDEX
+/internet/tn/knoxville/areas/woodland-trace,/internet/tn/farragut,/internet/tn/farragut/areas/woodland-trace,Woodland Trace,37934,37922,YES,YES,DRAFT_NOINDEX
+/internet/tn/chattanooga/areas/belvoir-terrace,/internet/tn/east-ridge,/internet/tn/east-ridge/areas/belvoir-terrace,Belvoir Terrace,37412,37407,YES,YES,DRAFT_NOINDEX
+/internet/tn/chattanooga/areas/brookfield,/internet/tn/east-ridge,/internet/tn/east-ridge/areas/brookfield,Brookfield,37412,37404|37407|37410|37411,YES,YES,DRAFT_NOINDEX
+/internet/tn/chattanooga/areas/claremont,/internet/tn/east-ridge,/internet/tn/east-ridge/areas/claremont,Claremont,37412,37403|37404|37407|37408|37410|37450,YES,YES,DRAFT_NOINDEX
+/internet/tn/chattanooga/areas/mana-estates,/internet/tn/east-ridge,/internet/tn/east-ridge/areas/mana-estates,Mana Estates,37412,37407|37410,YES,YES,DRAFT_NOINDEX
+/internet/tn/chattanooga/areas/milbro-heights,/internet/tn/east-ridge,/internet/tn/east-ridge/areas/milbro-heights,Milbro Heights,37412,37407|37408|37409|37410,YES,YES,DRAFT_NOINDEX
+/internet/tn/chattanooga/areas/poindexter-heights,/internet/tn/east-ridge,/internet/tn/east-ridge/areas/poindexter-heights,Poindexter Heights,37412,37402|37403|37404|37407|37408|37410|37450,YES,YES,DRAFT_NOINDEX
+/internet/tn/franklin/areas/carriage-hills,/internet/tn/brentwood,/internet/tn/brentwood/areas/carriage-hills,Carriage Hills,37027,37067,YES,YES,DRAFT_NOINDEX
+/internet/tn/franklin/areas/crockett-springs,/internet/tn/brentwood,/internet/tn/brentwood/areas/crockett-springs,Crockett Springs,37027,37067,YES,YES,DRAFT_NOINDEX
+/internet/tn/russellville/areas/belair,/internet/tn/morristown,/internet/tn/morristown/areas/belair,Belair,37814,37860,YES,YES,DRAFT_NOINDEX
+/internet/tn/russellville/areas/fuller-estates,/internet/tn/morristown,/internet/tn/morristown/areas/fuller-estates,Fuller Estates,37813,37860,YES,YES,DRAFT_NOINDEX
+/internet/tn/russellville/areas/lampkin-acres,/internet/tn/morristown,/internet/tn/morristown/areas/lampkin-acres,Lampkin Acres,37814,37860,YES,YES,DRAFT_NOINDEX
+/internet/tn/memphis/areas/ellendale,/internet/tn/bartlett,/internet/tn/bartlett/areas/ellendale,Ellendale,38135,38134,YES,YES,DRAFT_NOINDEX
+/internet/ca/beverly-hills/areas/beverly-center,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/beverly-center,Beverly Center,90048,90211|90212,YES,YES,DRAFT_NOINDEX
+/internet/ca/beverly-hills/areas/beverly-grove,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/beverly-grove,Beverly Grove,90048,90211,YES,YES,DRAFT_NOINDEX
+/internet/ca/beverly-hills/areas/pico-robertson,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/pico-robertson,Pico-Robertson,90035,90211|90212,YES,YES,DRAFT_NOINDEX
+/internet/ca/moreno-valley/areas/march-air-force-base,/internet/ca/march-arb,/internet/ca/march-arb/areas/march-air-force-base,March Air Force Base,92518,92551|92553,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-clemente/areas/capistrano-terrace-mobile-home-park,/internet/ca/san-juan-capistrano,/internet/ca/san-juan-capistrano/areas/capistrano-terrace-mobile-home-park,Capistrano Terrace Mobile Home Park,92675,92673,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-clemente/areas/villa-san-juan-mobile-home-park,/internet/ca/san-juan-capistrano,/internet/ca/san-juan-capistrano/areas/villa-san-juan-mobile-home-park,Villa San Juan Mobile Home Park,92675,92672|92673,YES,YES,DRAFT_NOINDEX
+/internet/ca/vista/areas/rancho-calevero-mobile-home-park,/internet/ca/oceanside,/internet/ca/oceanside/areas/rancho-calevero-mobile-home-park,Rancho Calevero Mobile Home Park,92056,92081|92083|92084,YES,YES,DRAFT_NOINDEX
+/internet/ca/vista/areas/rancho-carlsbad-trailer-park,/internet/ca/carlsbad,/internet/ca/carlsbad/areas/rancho-carlsbad-trailer-park,Rancho Carlsbad Trailer Park,92010,92081,YES,YES,DRAFT_NOINDEX
+/internet/ca/fullerton/areas/anaheim-royal-mobile-home-park,/internet/ca/anaheim,/internet/ca/anaheim/areas/anaheim-royal-mobile-home-park,Anaheim Royal Mobile Home Park,92806,92831|92832|92835,YES,YES,DRAFT_NOINDEX
+/internet/ca/fullerton/areas/anaheim-shores,/internet/ca/anaheim,/internet/ca/anaheim/areas/anaheim-shores,Anaheim Shores,92801,92832|92833,YES,YES,DRAFT_NOINDEX
+/internet/ca/fullerton/areas/rancho-la-paz,/internet/ca/anaheim,/internet/ca/anaheim/areas/rancho-la-paz,Rancho La Paz,92801,92831|92832|92833|92835,YES,YES,DRAFT_NOINDEX
+/internet/ca/fullerton/areas/west-anaheim,/internet/ca/anaheim,/internet/ca/anaheim/areas/west-anaheim,West Anaheim,92801,92832|92833,YES,YES,DRAFT_NOINDEX
+/internet/ca/burbank/areas/la-paco,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/la-paco,La Paco,91601,91501|91502|91504|91505|91506,YES,YES,DRAFT_NOINDEX
+/internet/ca/burbank/areas/north-glendale,/internet/ca/glendale,/internet/ca/glendale/areas/north-glendale,North Glendale,91202,91501|91502,YES,YES,DRAFT_NOINDEX
+/internet/ca/burbank/areas/west-glendale,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/west-glendale,West Glendale,90039,91501|91502,YES,YES,DRAFT_NOINDEX
+/internet/ca/crestline/areas/rimforest,/internet/ca/lake-arrowhead,/internet/ca/lake-arrowhead/areas/rimforest,Rimforest,92378,92325,YES,YES,DRAFT_NOINDEX
+/internet/ca/crestline/areas/twin-peaks,/internet/ca/lake-arrowhead,/internet/ca/lake-arrowhead/areas/twin-peaks,Twin Peaks,92391,92325,YES,YES,DRAFT_NOINDEX
+/internet/ca/daly-city/areas/edgemar,/internet/ca/pacifica,/internet/ca/pacifica/areas/edgemar,Edgemar,94044,94015,YES,YES,DRAFT_NOINDEX
+/internet/ca/daly-city/areas/ingleside-heights,/internet/ca/san-francisco,/internet/ca/san-francisco/areas/ingleside-heights,Ingleside Heights,94132,94015,YES,YES,DRAFT_NOINDEX
+/internet/ca/daly-city/areas/oceanview,/internet/ca/san-francisco,/internet/ca/san-francisco/areas/oceanview,Oceanview,94112,94014,YES,YES,DRAFT_NOINDEX
+/internet/ca/daly-city/areas/outer-mission,/internet/ca/san-francisco,/internet/ca/san-francisco/areas/outer-mission,Outer Mission,94112,94014,YES,YES,DRAFT_NOINDEX
+/internet/ca/daly-city/areas/pacific-manor,/internet/ca/pacifica,/internet/ca/pacifica/areas/pacific-manor,Pacific Manor,94044,94015,YES,YES,DRAFT_NOINDEX
+/internet/ca/daly-city/areas/red-arrow-mobile-home-park,/internet/ca/south-san-francisco,/internet/ca/south-san-francisco/areas/red-arrow-mobile-home-park,Red Arrow Mobile Home Park,94080,94014|94015,YES,YES,DRAFT_NOINDEX
+/internet/ca/fremont/areas/jarvis-landing,/internet/ca/newark,/internet/ca/newark/areas/jarvis-landing,Jarvis Landing,94560,94555,YES,YES,DRAFT_NOINDEX
+/internet/ca/rancho-cucamonga/areas/north-fontana,/internet/ca/fontana,/internet/ca/fontana/areas/north-fontana,North Fontana,92336,91739,YES,YES,DRAFT_NOINDEX
+/internet/ca/alhambra/areas/wilmar,/internet/ca/monterey-park,/internet/ca/monterey-park/areas/wilmar,Wilmar,91755,91801|91803,YES,YES,DRAFT_NOINDEX
+/internet/ca/pasadena/areas/garvanza,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/garvanza,Garvanza,90042,91101|91103|91105|91125,YES,YES,DRAFT_NOINDEX
+/internet/ca/pasadena/areas/sierra-vista,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/sierra-vista,Sierra Vista,90032,91105|91125,YES,YES,DRAFT_NOINDEX
+/internet/ca/mountain-view/areas/the-greenhouse,/internet/ca/palo-alto,/internet/ca/palo-alto/areas/the-greenhouse,The Greenhouse,94303,94043,YES,YES,DRAFT_NOINDEX
+/internet/ca/seal-beach/areas/huntington-harbor-mobile-home-park,/internet/ca/huntington-beach,/internet/ca/huntington-beach/areas/huntington-harbor-mobile-home-park,Huntington Harbor Mobile Home Park,92649,90740|90743,YES,YES,DRAFT_NOINDEX
+/internet/ca/seal-beach/areas/huntington-harbour,/internet/ca/huntington-beach,/internet/ca/huntington-beach/areas/huntington-harbour,Huntington Harbour,92649,90740|90743,YES,YES,DRAFT_NOINDEX
+/internet/ca/seal-beach/areas/surfside,/internet/ca/huntington-beach,/internet/ca/huntington-beach/areas/surfside,Surfside,92649,90740,YES,YES,DRAFT_NOINDEX
+/internet/ca/los-angeles/areas/city-terrace,/internet/ca/east-los-angeles,/internet/ca/east-los-angeles/areas/city-terrace,City Terrace,90063,90033,YES,YES,DRAFT_NOINDEX
+/internet/ca/los-angeles/areas/graham,/internet/ca/florence-graham,/internet/ca/florence-graham/areas/graham,Graham,90001,90002,YES,YES,DRAFT_NOINDEX
+/internet/ca/los-angeles/areas/nadeau,/internet/ca/florence-graham,/internet/ca/florence-graham/areas/nadeau,Nadeau,90001,90002|90003,YES,YES,DRAFT_NOINDEX
+/internet/ca/los-angeles/areas/trousdale-estates,/internet/ca/beverly-hills,/internet/ca/beverly-hills/areas/trousdale-estates,Trousdale Estates,90210,90046|90069|90077|90210|91604,YES,YES,DRAFT_NOINDEX
+/internet/ca/los-angeles/areas/wellington-heights,/internet/ca/east-los-angeles,/internet/ca/east-los-angeles/areas/wellington-heights,Wellington Heights,90063,90023,YES,YES,DRAFT_NOINDEX
+/internet/ca/los-angeles/areas/wingfoot,/internet/ca/florence-graham,/internet/ca/florence-graham/areas/wingfoot,Wingfoot,90011,90011,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-mateo/areas/redwood-shores,/internet/ca/redwood-city,/internet/ca/redwood-city/areas/redwood-shores,Redwood Shores,94065,94403,YES,YES,DRAFT_NOINDEX
+/internet/ca/downey/areas/mccampbell,/internet/ca/pico-rivera,/internet/ca/pico-rivera/areas/mccampbell,McCampbell,90660,90240|90241|90242,YES,YES,DRAFT_NOINDEX
+/internet/ca/culver-city/areas/culver-junction,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/culver-junction,Culver Junction,90034,90232,YES,YES,DRAFT_NOINDEX
+/internet/ca/culver-city/areas/mar-vista,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/mar-vista,Mar Vista,90066,90230|90232,YES,YES,DRAFT_NOINDEX
+/internet/ca/culver-city/areas/palms,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/palms,Palms,90034,90230|90232,YES,YES,DRAFT_NOINDEX
+/internet/ca/culver-city/areas/sentous,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/sentous,Sentous,90016,90232,YES,YES,DRAFT_NOINDEX
+/internet/ca/south-san-francisco/areas/andry-mobile-home-park,/internet/ca/brisbane,/internet/ca/brisbane/areas/andry-mobile-home-park,Andry Mobile Home Park,94005,94080,YES,YES,DRAFT_NOINDEX
+/internet/ca/south-san-francisco/areas/bayshore,/internet/ca/daly-city,/internet/ca/daly-city/areas/bayshore,Bayshore,94014,94080,YES,YES,DRAFT_NOINDEX
+/internet/ca/costa-mesa/areas/ebbtide-mobile-home-park,/internet/ca/newport-beach,/internet/ca/newport-beach/areas/ebbtide-mobile-home-park,Ebbtide Mobile Home Park,92663,92627,YES,YES,DRAFT_NOINDEX
+/internet/ca/gardena/areas/bridgedale,/internet/ca/torrance,/internet/ca/torrance/areas/bridgedale,Bridgedale,90504,90247|90249,YES,YES,DRAFT_NOINDEX
+/internet/ca/gardena/areas/harbor-gateway,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/harbor-gateway,Harbor Gateway,90248,90247,YES,YES,DRAFT_NOINDEX
+/internet/ca/gardena/areas/moneta,/internet/ca/torrance,/internet/ca/torrance/areas/moneta,Moneta,90504,90247|90249,YES,YES,DRAFT_NOINDEX
+/internet/ca/coronado/areas/inspiration-point-north-san-diego,/internet/ca/san-diego,/internet/ca/san-diego/areas/inspiration-point-north-san-diego,"Inspiration Point North, San Diego",92101,92118,YES,YES,DRAFT_NOINDEX
+/internet/ca/fontana/areas/sunnyslope,/internet/ca/jurupa-valley,/internet/ca/jurupa-valley/areas/sunnyslope,Sunnyslope,92509,92337,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/foothill-ranch,/internet/ca/lake-forest,/internet/ca/lake-forest/areas/foothill-ranch,Foothill Ranch,92610,92618,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/foothill-ranch-historical,/internet/ca/lake-forest,/internet/ca/lake-forest/areas/foothill-ranch-historical,Foothill Ranch  (historical),92610,92618,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/newport-coast,/internet/ca/newport-beach,/internet/ca/newport-beach/areas/newport-coast,Newport Coast,92657,92603|92617,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/newport-coast-historical,/internet/ca/newport-beach,/internet/ca/newport-beach/areas/newport-coast-historical,Newport Coast  (historical),92657,92603,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/paularino,/internet/ca/costa-mesa,/internet/ca/costa-mesa/areas/paularino,Paularino,92626,92614,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/san-joaquin-hills,/internet/ca/newport-beach,/internet/ca/newport-beach/areas/san-joaquin-hills,San Joaquin Hills,92657,92603|92617|92697,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/san-joaquin-hills-historical,/internet/ca/newport-beach,/internet/ca/newport-beach/areas/san-joaquin-hills-historical,San Joaquin Hills  (historical),92657,92603|92617|92697,YES,YES,DRAFT_NOINDEX
+/internet/ca/irvine/areas/tustin-legacy,/internet/ca/tustin,/internet/ca/tustin/areas/tustin-legacy,Tustin Legacy,92782,92606|92612|92614,YES,YES,DRAFT_NOINDEX
+/internet/ca/redwood-city/areas/felton-gables,/internet/ca/menlo-park,/internet/ca/menlo-park/areas/felton-gables,Felton Gables,94025,94061|94063,YES,YES,DRAFT_NOINDEX
+/internet/ca/redwood-city/areas/henderson,/internet/ca/menlo-park,/internet/ca/menlo-park/areas/henderson,Henderson,94025,94063,YES,YES,DRAFT_NOINDEX
+/internet/ca/redwood-city/areas/park-forest,/internet/ca/menlo-park,/internet/ca/menlo-park/areas/park-forest,Park Forest,94025,94061|94063,YES,YES,DRAFT_NOINDEX
+/internet/ca/lake-elsinore/areas/sedco-hills,/internet/ca/wildomar,/internet/ca/wildomar/areas/sedco-hills,Sedco Hills,92530,92530|92532,YES,YES,DRAFT_NOINDEX
+/internet/ca/loma-linda/areas/east-colton-heights,/internet/ca/colton,/internet/ca/colton/areas/east-colton-heights,East Colton Heights,92324,92350|92354,YES,YES,DRAFT_NOINDEX
+/internet/ca/loma-linda/areas/marigold,/internet/ca/redlands,/internet/ca/redlands/areas/marigold,Marigold,92374,92350|92354,YES,YES,DRAFT_NOINDEX
+/internet/ca/loma-linda/areas/nevada,/internet/ca/redlands,/internet/ca/redlands/areas/nevada,Nevada,92373,92350|92354,YES,YES,DRAFT_NOINDEX
+/internet/ca/loma-linda/areas/victoria,/internet/ca/san-bernardino,/internet/ca/san-bernardino/areas/victoria,Victoria,92408,92350|92354,YES,YES,DRAFT_NOINDEX
+/internet/ca/escondido/areas/foothills-of-san-marcos-mobile-home-park,/internet/ca/san-marcos,/internet/ca/san-marcos/areas/foothills-of-san-marcos-mobile-home-park,Foothills of San Marcos Mobile Home Park,92069,92026,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-bernardino/areas/bethune,/internet/ca/colton,/internet/ca/colton/areas/bethune,Bethune,92324,92401|92410|92411|92415,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-bernardino/areas/north-norton,/internet/ca/highland,/internet/ca/highland/areas/north-norton,North Norton,92410,92369|92401|92404|92408|92410|92415,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-bernardino/areas/patton,/internet/ca/highland,/internet/ca/highland/areas/patton,Patton,92346,92404,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-bernardino/areas/rana,/internet/ca/colton,/internet/ca/colton/areas/rana,Rana,92324,92401|92410|92411|92415,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-bernardino/areas/warm-springs,/internet/ca/highland,/internet/ca/highland/areas/warm-springs,Warm Springs,92410,92369|92401|92404|92405|92415,YES,YES,DRAFT_NOINDEX
+/internet/ca/berkeley/areas/bushrod,/internet/ca/oakland,/internet/ca/oakland/areas/bushrod,Bushrod,94609,94702|94703|94704|94709|94710|94720,YES,YES,DRAFT_NOINDEX
+/internet/ca/berkeley/areas/el-toyonal,/internet/ca/orinda,/internet/ca/orinda/areas/el-toyonal,El Toyonal,94563,94708,YES,YES,DRAFT_NOINDEX
+/internet/ca/berkeley/areas/santa-fe,/internet/ca/oakland,/internet/ca/oakland/areas/santa-fe,Santa Fe,94608,94702|94703|94704|94710|94720,YES,YES,DRAFT_NOINDEX
+/internet/ca/claremont/areas/north-pomona,/internet/ca/pomona,/internet/ca/pomona/areas/north-pomona,North Pomona,91767,91711,YES,YES,DRAFT_NOINDEX
+/internet/ca/oceanside/areas/vista-manor-trailer-park,/internet/ca/vista,/internet/ca/vista/areas/vista-manor-trailer-park,Vista Manor Trailer Park,92083,92056,YES,YES,DRAFT_NOINDEX
+/internet/ca/tustin/areas/myford,/internet/ca/irvine,/internet/ca/irvine/areas/myford,Myford,92602,92782,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-leandro/areas/brookfield-village,/internet/ca/oakland,/internet/ca/oakland/areas/brookfield-village,Brookfield Village,94603,94577|94579,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-leandro/areas/russell-city,/internet/ca/hayward,/internet/ca/hayward/areas/russell-city,Russell City,94545,94578|94579,YES,YES,DRAFT_NOINDEX
+/internet/ca/monterey-park/areas/aurant,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/aurant,Aurant,90032,91754,YES,YES,DRAFT_NOINDEX
+/internet/ca/monterey-park/areas/belvedere-gardens,/internet/ca/east-los-angeles,/internet/ca/east-los-angeles/areas/belvedere-gardens,Belvedere Gardens,90022,91754|91755,YES,YES,DRAFT_NOINDEX
+/internet/ca/monterey-park/areas/maravilla-housing-project,/internet/ca/east-los-angeles,/internet/ca/east-los-angeles/areas/maravilla-housing-project,Maravilla Housing Project,90022,91754|91755,YES,YES,DRAFT_NOINDEX
+/internet/ca/whittier/areas/bartolo,/internet/ca/pico-rivera,/internet/ca/pico-rivera/areas/bartolo,Bartolo,90660,90601|90602,YES,YES,DRAFT_NOINDEX
+/internet/ca/newport-beach/areas/uc-irvine,/internet/ca/irvine,/internet/ca/irvine/areas/uc-irvine,UC Irvine,92617,92657|92660,YES,YES,DRAFT_NOINDEX
+/internet/ca/lakewood/areas/douglas-junction,/internet/ca/long-beach,/internet/ca/long-beach/areas/douglas-junction,Douglas Junction,90805,90712|90713,YES,YES,DRAFT_NOINDEX
+/internet/ca/palo-alto/areas/belle-haven,/internet/ca/menlo-park,/internet/ca/menlo-park/areas/belle-haven,Belle Haven,94025,94303,YES,YES,DRAFT_NOINDEX
+/internet/ca/palo-alto/areas/the-willows,/internet/ca/menlo-park,/internet/ca/menlo-park/areas/the-willows,The Willows,94025,94301|94303,YES,YES,DRAFT_NOINDEX
+/internet/ca/palo-alto/areas/vintage-oaks,/internet/ca/menlo-park,/internet/ca/menlo-park/areas/vintage-oaks,Vintage Oaks,94025,94303,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/brentwood-heights,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/brentwood-heights,Brentwood Heights,90049,90402|90403|90404,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/brentwood-park,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/brentwood-park,Brentwood Park,90049,90401|90402|90403|90404,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/mar-vista-houses,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/mar-vista-houses,Mar Vista Houses,90066,90401|90404|90405,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/pacific-palisades,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/pacific-palisades,Pacific Palisades,90272,90401|90402|90403,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/riviera,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/riviera,Riviera,90272,90401|90402|90403|90404,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/sawtelle,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/sawtelle,Sawtelle,90025,90401|90402|90403|90404|90405,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/venice,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/venice,Venice,90291,90401|90403|90404|90405,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-monica/areas/westgate,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/westgate,Westgate,90049,90401|90402|90403|90404,YES,YES,DRAFT_NOINDEX
+/internet/ca/carlsbad/areas/green-valley-mobile-estates,/internet/ca/encinitas,/internet/ca/encinitas/areas/green-valley-mobile-estates,Green Valley Mobile Estates,92024,92009|92011,YES,YES,DRAFT_NOINDEX
+/internet/ca/carlsbad/areas/leucadia,/internet/ca/encinitas,/internet/ca/encinitas/areas/leucadia,Leucadia,92024,92009|92011,YES,YES,DRAFT_NOINDEX
+/internet/ca/carlsbad/areas/riviera-mobile-home-park,/internet/ca/encinitas,/internet/ca/encinitas/areas/riviera-mobile-home-park,Riviera Mobile Home Park,92024,92009|92011,YES,YES,DRAFT_NOINDEX
+/internet/ca/carlsbad/areas/sea-aire-mobile-home-park,/internet/ca/encinitas,/internet/ca/encinitas/areas/sea-aire-mobile-home-park,Sea Aire Mobile Home Park,92024,92009|92011,YES,YES,DRAFT_NOINDEX
+/internet/ca/carlsbad/areas/south-oceanside,/internet/ca/oceanside,/internet/ca/oceanside/areas/south-oceanside,South Oceanside,92054,92008|92010,YES,YES,DRAFT_NOINDEX
+/internet/ca/carlsbad/areas/talich,/internet/ca/oceanside,/internet/ca/oceanside/areas/talich,Talich,92056,92008|92010,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/cerro-villa-heights,/internet/ca/villa-park,/internet/ca/villa-park/areas/cerro-villa-heights,Cerro Villa Heights,92861,92807|92808,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/del-cerro-mobile-home-estates,/internet/ca/placentia,/internet/ca/placentia/areas/del-cerro-mobile-home-estates,Del Cerro Mobile Home Estates,92870,92807,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/eldorado-mobile-home-estates,/internet/ca/garden-grove,/internet/ca/garden-grove/areas/eldorado-mobile-home-estates,Eldorado Mobile Home Estates,92840,92802,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/goldcrest-mobile-home-club,/internet/ca/garden-grove,/internet/ca/garden-grove/areas/goldcrest-mobile-home-club,Goldcrest Mobile Home Club,92840,92802,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/katella-mobile-home-estates,/internet/ca/stanton,/internet/ca/stanton/areas/katella-mobile-home-estates,Katella Mobile Home Estates,90680,92804,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/orange-mobile-home-park,/internet/ca/orange,/internet/ca/orange/areas/orange-mobile-home-park,Orange Mobile Home Park,92865,92806|92807,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/rancho-fullerton-mobile-home-estates,/internet/ca/fullerton,/internet/ca/fullerton/areas/rancho-fullerton-mobile-home-estates,Rancho Fullerton Mobile Home Estates,92833,92801,YES,YES,DRAFT_NOINDEX
+/internet/ca/anaheim/areas/tree-mobile-home-park,/internet/ca/fullerton,/internet/ca/fullerton/areas/tree-mobile-home-park,Tree Mobile Home Park,92833,92801,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/berrydale-trailer-park,/internet/ca/garden-grove,/internet/ca/garden-grove/areas/berrydale-trailer-park,Berrydale Trailer Park,92843,92706,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/emerald-isle-mobile-home-park,/internet/ca/garden-grove,/internet/ca/garden-grove/areas/emerald-isle-mobile-home-park,Emerald Isle Mobile Home Park,92843,92706,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/montesilla-mobile-home-club,/internet/ca/tustin,/internet/ca/tustin/areas/montesilla-mobile-home-club,Montesilla Mobile Home Club,92780,92701,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/park-royale,/internet/ca/orange,/internet/ca/orange/areas/park-royale,Park Royale,92868,92706,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/parque-santiago-mobile-home-park,/internet/ca/tustin,/internet/ca/tustin/areas/parque-santiago-mobile-home-park,Parque Santiago Mobile Home Park,92780,92701,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/ponderosa-mobile-home-estates,/internet/ca/anaheim,/internet/ca/anaheim/areas/ponderosa-mobile-home-estates,Ponderosa Mobile Home Estates,92802,92706,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/saddleback-mobile-lodge,/internet/ca/tustin,/internet/ca/tustin/areas/saddleback-mobile-lodge,Saddleback Mobile Lodge,92780,92701|92707,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/tustin-village-mobile-home-club,/internet/ca/tustin,/internet/ca/tustin/areas/tustin-village-mobile-home-club,Tustin Village Mobile Home Club,92780,92701|92707,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/west-anaheim-junction,/internet/ca/orange,/internet/ca/orange/areas/west-anaheim-junction,West Anaheim Junction,92868,92706,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-ana/areas/willowick-royal-mobile-home-park,/internet/ca/garden-grove,/internet/ca/garden-grove/areas/willowick-royal-mobile-home-park,Willowick Royal Mobile Home Park,92843,92703|92706,YES,YES,DRAFT_NOINDEX
+/internet/ca/victorville/areas/desert-knolls,/internet/ca/apple-valley,/internet/ca/apple-valley/areas/desert-knolls,Desert Knolls,92307,92395,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-clara/areas/alviso,/internet/ca/san-jose,/internet/ca/san-jose/areas/alviso,Alviso,95002,95054,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-marcos/areas/rancho-escondido-mobile-home-park,/internet/ca/escondido,/internet/ca/escondido/areas/rancho-escondido-mobile-home-park,Rancho Escondido Mobile Home Park,92026,92069|92096,YES,YES,DRAFT_NOINDEX
+/internet/ca/fairfield/areas/suisun,/internet/ca/suisun-city,/internet/ca/suisun-city/areas/suisun,Suisun,94585,94533,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/broderick,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/broderick,Broderick,95605,95811|95814|95816|95818|95833|95834,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/bryte,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/bryte,Bryte,95605,95833|95834,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/bryte-mobile-home-park,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/bryte-mobile-home-park,Bryte Mobile Home Park,95605,95811|95814|95833|95834,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/casa-mobile-home-park,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/casa-mobile-home-park,Casa Mobile Home Park,95691,95811|95814|95816|95818|95833,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/el-rancho-mobile-park,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/el-rancho-mobile-park,El Rancho Mobile Park,95691,95811|95814|95818,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/lovdal,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/lovdal,Lovdal,95691,95834,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/mikon,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/mikon,Mikon,95691,95833,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/peethill,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/peethill,Peethill,95691,95811|95814|95816|95818|95833,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/riverview,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/riverview,Riverview,95691,95822|95831,YES,YES,DRAFT_NOINDEX
+/internet/ca/sacramento/areas/westwind-estates,/internet/ca/west-sacramento,/internet/ca/west-sacramento/areas/westwind-estates,Westwind Estates,95605,95811|95814|95833|95834,YES,YES,DRAFT_NOINDEX
+/internet/ca/temecula/areas/linda-rose,/internet/ca/murrieta,/internet/ca/murrieta/areas/linda-rose,Linda Rose,92562,92590|92591,YES,YES,DRAFT_NOINDEX
+/internet/ca/temecula/areas/murrieta-hot-springs-historical,/internet/ca/murrieta,/internet/ca/murrieta/areas/murrieta-hot-springs-historical,Murrieta Hot Springs  (historical),92563,92591,YES,YES,DRAFT_NOINDEX
+/internet/ca/rialto/areas/la-cuesta-fontana,/internet/ca/fontana,/internet/ca/fontana/areas/la-cuesta-fontana,La Cuesta Fontana,92336,92377,YES,YES,DRAFT_NOINDEX
+/internet/ca/riverside/areas/rubidoux,/internet/ca/jurupa-valley,/internet/ca/jurupa-valley/areas/rubidoux,Rubidoux,92509,92501|92506|92521,YES,YES,DRAFT_NOINDEX
+/internet/ca/chula-vista/areas/fruitdale,/internet/ca/san-diego,/internet/ca/san-diego/areas/fruitdale,Fruitdale,91911,91910|91911,YES,YES,DRAFT_NOINDEX
+/internet/ca/chula-vista/areas/otay-mesa,/internet/ca/san-diego,/internet/ca/san-diego/areas/otay-mesa,Otay Mesa,92154,91911,YES,YES,DRAFT_NOINDEX
+/internet/ca/chula-vista/areas/paradise-hills,/internet/ca/san-diego,/internet/ca/san-diego/areas/paradise-hills,Paradise Hills,92139,91910,YES,YES,DRAFT_NOINDEX
+/internet/ca/alameda/areas/old-oakland,/internet/ca/oakland,/internet/ca/oakland/areas/old-oakland,Old Oakland,94607,94501,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-jose/areas/johnsville-mobile-home-park,/internet/ca/milpitas,/internet/ca/milpitas/areas/johnsville-mobile-home-park,Johnsville Mobile Home Park,95035,95132|95134,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-jose/areas/santa-clara-trailer-village,/internet/ca/santa-clara,/internet/ca/santa-clara/areas/santa-clara-trailer-village,Santa Clara Trailer Village,95054,95002|95134,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/atwater-village,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/atwater-village,Atwater Village,90039,91202|91203|91204|91205|91206|91207|91210,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/burbank-junction,/internet/ca/burbank,/internet/ca/burbank/areas/burbank-junction,Burbank Junction,91502,91201|91202,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/eagle-rock,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/eagle-rock,Eagle Rock,90041,91202|91203|91204|91205|91206|91207|91208|91210,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/glassell-park,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/glassell-park,Glassell Park,90065,91203|91204|91205|91206|91210,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/griffith-park,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/griffith-park,Griffith Park,90027,91201|91202|91203|91204|91207|91210,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/los-feliz,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/los-feliz,Los Feliz,90027,91203|91204|91210,YES,YES,DRAFT_NOINDEX
+/internet/ca/glendale/areas/silver-lake-heights,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/silver-lake-heights,Silver Lake Heights,90039,91204|91205|91210,YES,YES,DRAFT_NOINDEX
+/internet/ca/folsom/areas/la-cresta-village,/internet/ca/el-dorado-hills,/internet/ca/el-dorado-hills/areas/la-cresta-village,La Cresta Village,95762,95630,YES,YES,DRAFT_NOINDEX
+/internet/ca/folsom/areas/lakeridge-oaks,/internet/ca/el-dorado-hills,/internet/ca/el-dorado-hills/areas/lakeridge-oaks,Lakeridge Oaks,95762,95630|95671,YES,YES,DRAFT_NOINDEX
+/internet/ca/folsom/areas/ridgeview-village,/internet/ca/el-dorado-hills,/internet/ca/el-dorado-hills/areas/ridgeview-village,Ridgeview Village,95762,95630,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-diego/areas/highlands-mobile-home-park,/internet/ca/santee,/internet/ca/santee/areas/highlands-mobile-home-park,Highlands Mobile Home Park,92071,92119,YES,YES,DRAFT_NOINDEX
+/internet/ca/san-diego/areas/pleasant-valley-mobile-home-park,/internet/ca/santee,/internet/ca/santee/areas/pleasant-valley-mobile-home-park,Pleasant Valley Mobile Home Park,92071,92119,YES,YES,DRAFT_NOINDEX
+/internet/ca/buena-park/areas/anaheim-mobile-home-estates,/internet/ca/anaheim,/internet/ca/anaheim/areas/anaheim-mobile-home-estates,Anaheim Mobile Home Estates,92804,90620,YES,YES,DRAFT_NOINDEX
+/internet/ca/buena-park/areas/cherokee-mobile-gardens,/internet/ca/anaheim,/internet/ca/anaheim/areas/cherokee-mobile-gardens,Cherokee Mobile Gardens,92804,90620,YES,YES,DRAFT_NOINDEX
+/internet/ca/buena-park/areas/fuller-park,/internet/ca/fullerton,/internet/ca/fullerton/areas/fuller-park,Fuller Park,92833,90620|90621,YES,YES,DRAFT_NOINDEX
+/internet/ca/buena-park/areas/hansen,/internet/ca/anaheim,/internet/ca/anaheim/areas/hansen,Hansen,92804,90620,YES,YES,DRAFT_NOINDEX
+/internet/ca/buena-park/areas/la-belle-fontane-estates,/internet/ca/anaheim,/internet/ca/anaheim/areas/la-belle-fontane-estates,La Belle Fontane Estates,92801,90620|90621,YES,YES,DRAFT_NOINDEX
+/internet/ca/port-hueneme/areas/oxnard-shores,/internet/ca/oxnard,/internet/ca/oxnard/areas/oxnard-shores,Oxnard Shores,93035,93041|93043,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/americana-mobile-home-park,/internet/ca/westminster,/internet/ca/westminster/areas/americana-mobile-home-park,Americana Mobile Home Park,92683,92844,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/barber-city,/internet/ca/westminster,/internet/ca/westminster/areas/barber-city,Barber City,92683,92845,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/beach-west-mobile-home-estates,/internet/ca/stanton,/internet/ca/stanton/areas/beach-west-mobile-home-estates,Beach West Mobile Home Estates,92841,92841|92844|92845,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/parque-pacifico-mobile-home-park,/internet/ca/stanton,/internet/ca/stanton/areas/parque-pacifico-mobile-home-park,Parque Pacifico Mobile Home Park,90680,92841,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/rancho-thirty-nine-mobile-home-park,/internet/ca/stanton,/internet/ca/stanton/areas/rancho-thirty-nine-mobile-home-park,Rancho Thirty-nine Mobile Home Park,92841,92841|92845,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/sahara-mobile-home-park,/internet/ca/santa-ana,/internet/ca/santa-ana/areas/sahara-mobile-home-park,Sahara Mobile Home Park,92703,92843,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/the-gables,/internet/ca/santa-ana,/internet/ca/santa-ana/areas/the-gables,The Gables,92703,92843,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/town-and-country-villa,/internet/ca/santa-ana,/internet/ca/santa-ana/areas/town-and-country-villa,Town and Country Villa,92703,92843,YES,YES,DRAFT_NOINDEX
+/internet/ca/garden-grove/areas/villa-capri-mobile-home-park,/internet/ca/stanton,/internet/ca/stanton/areas/villa-capri-mobile-home-park,Villa Capri Mobile Home Park,92841,92841|92844|92845,YES,YES,DRAFT_NOINDEX
+/internet/ca/compton/areas/cota,/internet/ca/long-beach,/internet/ca/long-beach/areas/cota,Cota,90810,90220|90221,YES,YES,DRAFT_NOINDEX
+/internet/ca/compton/areas/dominguez,/internet/ca/carson,/internet/ca/carson/areas/dominguez,Dominguez,90810,90220|90221,YES,YES,DRAFT_NOINDEX
+/internet/ca/compton/areas/imperial-courts,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/imperial-courts,Imperial Courts,90059,90222,YES,YES,DRAFT_NOINDEX
+/internet/ca/compton/areas/north-long-beach,/internet/ca/long-beach,/internet/ca/long-beach/areas/north-long-beach,North Long Beach,90805,90221,YES,YES,DRAFT_NOINDEX
+/internet/ca/sunnyvale/areas/cuernavaca,/internet/ca/mountain-view,/internet/ca/mountain-view/areas/cuernavaca,Cuernavaca,94040,94085|94086|94087,YES,YES,DRAFT_NOINDEX
+/internet/ca/sunnyvale/areas/waverly-park,/internet/ca/mountain-view,/internet/ca/mountain-view/areas/waverly-park,Waverly Park,94040,94085|94086|94087,YES,YES,DRAFT_NOINDEX
+/internet/ca/mission-viejo/areas/el-toro-mobile-home-estates,/internet/ca/lake-forest,/internet/ca/lake-forest/areas/el-toro-mobile-home-estates,El Toro Mobile Home Estates,92630,92691|92692,YES,YES,DRAFT_NOINDEX
+/internet/ca/mission-viejo/areas/kimberly-gardens-mobile-home-park,/internet/ca/lake-forest,/internet/ca/lake-forest/areas/kimberly-gardens-mobile-home-park,Kimberly Gardens Mobile Home Park,92630,92691|92692,YES,YES,DRAFT_NOINDEX
+/internet/ca/mission-viejo/areas/prothero-mobile-home-park,/internet/ca/lake-forest,/internet/ca/lake-forest/areas/prothero-mobile-home-park,Prothero Mobile Home Park,92630,92691|92692,YES,YES,DRAFT_NOINDEX
+/internet/ca/mission-viejo/areas/serrano-place,/internet/ca/lake-forest,/internet/ca/lake-forest/areas/serrano-place,Serrano Place,92630,92691|92692,YES,YES,DRAFT_NOINDEX
+/internet/ca/covina/areas/charter-oak-mobile-estates,/internet/ca/san-dimas,/internet/ca/san-dimas/areas/charter-oak-mobile-estates,Charter Oak Mobile Estates,91773,91723|91724,YES,YES,DRAFT_NOINDEX
+/internet/ca/covina/areas/lone-hill-manor-mobile-home-park,/internet/ca/san-dimas,/internet/ca/san-dimas/areas/lone-hill-manor-mobile-home-park,Lone Hill Manor Mobile Home Park,91773,91723|91724,YES,YES,DRAFT_NOINDEX
+/internet/ca/torrance/areas/dolanco-junction,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/dolanco-junction,Dolanco Junction,90501,90501,YES,YES,DRAFT_NOINDEX
+/internet/ca/torrance/areas/ironsides,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/ironsides,Ironsides,90710,90501|90505,YES,YES,DRAFT_NOINDEX
+/internet/ca/torrance/areas/roosevelt,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/roosevelt,Roosevelt,90248,90501|90504,YES,YES,DRAFT_NOINDEX
+/internet/ca/long-beach/areas/royal-oak-mobile-home-park,/internet/ca/los-alamitos,/internet/ca/los-alamitos/areas/royal-oak-mobile-home-park,Royal Oak Mobile Home Park,90720,90808|90815|90840,YES,YES,DRAFT_NOINDEX
+/internet/ca/long-beach/areas/seal-beach-trailer-park,/internet/ca/seal-beach,/internet/ca/seal-beach/areas/seal-beach-trailer-park,Seal Beach Trailer Park,90740,90803|90840,YES,YES,DRAFT_NOINDEX
+/internet/ca/inglewood/areas/dorset-village,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/dorset-village,Dorset Village,90043,90301|90302|90305,YES,YES,DRAFT_NOINDEX
+/internet/ca/inglewood/areas/gramercy-park,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/gramercy-park,Gramercy Park,90047,90301|90303|90305,YES,YES,DRAFT_NOINDEX
+/internet/ca/inglewood/areas/hyde-park,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/hyde-park,Hyde Park,90043,90301|90302|90305,YES,YES,DRAFT_NOINDEX
+/internet/ca/inglewood/areas/manchester-square,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/manchester-square,Manchester Square,90047,90301|90303|90305,YES,YES,DRAFT_NOINDEX
+/internet/ca/inglewood/areas/van-ness,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/van-ness,Van Ness,90043,90302|90305,YES,YES,DRAFT_NOINDEX
+/internet/ca/inglewood/areas/westchester,/internet/ca/los-angeles,/internet/ca/los-angeles/areas/westchester,Westchester,90045,90301,YES,YES,DRAFT_NOINDEX
+/internet/ca/yorba-linda/areas/anaheim-hills,/internet/ca/anaheim,/internet/ca/anaheim/areas/anaheim-hills,Anaheim Hills,92807,92887,YES,YES,DRAFT_NOINDEX
+/internet/ca/yorba-linda/areas/friendly-village-of-anaheim,/internet/ca/anaheim,/internet/ca/anaheim/areas/friendly-village-of-anaheim,Friendly Village of Anaheim,92807,92886|92887,YES,YES,DRAFT_NOINDEX
+/internet/ca/santa-maria/areas/del-cielo-mobile-estates,/internet/ca/orcutt,/internet/ca/orcutt/areas/del-cielo-mobile-estates,Del Cielo Mobile Estates,93455,93454,YES,YES,DRAFT_NOINDEX
+/internet/ca/huntington-beach/areas/fountain-valley-mobile-home-estates,/internet/ca/fountain-valley,/internet/ca/fountain-valley/areas/fountain-valley-mobile-home-estates,Fountain Valley Mobile Home Estates,92708,92646,YES,YES,DRAFT_NOINDEX
+/internet/ca/huntington-beach/areas/rancho-la-siesta-mobile-home-park,/internet/ca/fountain-valley,/internet/ca/fountain-valley/areas/rancho-la-siesta-mobile-home-park,Rancho La Siesta Mobile Home Park,92708,92646,YES,YES,DRAFT_NOINDEX
+/internet/ga/kennesaw/areas/acworth-meadows,/internet/ga/acworth,/internet/ga/acworth/areas/acworth-meadows,Acworth Meadows,30101,30144,YES,YES,DRAFT_NOINDEX
+/internet/ga/kennesaw/areas/lakeview-heights,/internet/ga/acworth,/internet/ga/acworth/areas/lakeview-heights,Lakeview Heights,30144,30144|30152,YES,YES,DRAFT_NOINDEX
+/internet/ga/marietta/areas/ansley-forest,/internet/ga/woodstock,/internet/ga/woodstock/areas/ansley-forest,Ansley Forest,30188,30066,YES,YES,DRAFT_NOINDEX
+/internet/ga/marietta/areas/boulder-creek,/internet/ga/roswell,/internet/ga/roswell/areas/boulder-creek,Boulder Creek,30075,30062|30068,YES,YES,DRAFT_NOINDEX
+/internet/ga/marietta/areas/rose-garden-hills,/internet/ga/smyrna,/internet/ga/smyrna/areas/rose-garden-hills,Rose Garden Hills,30080,30067,YES,YES,DRAFT_NOINDEX
+/internet/ga/marietta/areas/wood-glen,/internet/ga/woodstock,/internet/ga/woodstock/areas/wood-glen,Wood Glen,30188,30066,YES,YES,DRAFT_NOINDEX
+/internet/ga/lindale/areas/saddle-mountain,/internet/ga/rome,/internet/ga/rome/areas/saddle-mountain,Saddle Mountain,30161,30147|30173,YES,YES,DRAFT_NOINDEX
+/internet/ga/fort-stewart/areas/bowen,/internet/ga/hinesville,/internet/ga/hinesville/areas/bowen,Bowen,31313,31314|31315,YES,YES,DRAFT_NOINDEX
+/internet/ga/fort-stewart/areas/bradwell-estates,/internet/ga/hinesville,/internet/ga/hinesville/areas/bradwell-estates,Bradwell Estates,31313,31314|31315,YES,YES,DRAFT_NOINDEX
+/internet/ga/fort-stewart/areas/harrison-heights,/internet/ga/hinesville,/internet/ga/hinesville/areas/harrison-heights,Harrison Heights,31313,31314|31315,YES,YES,DRAFT_NOINDEX
+/internet/ga/fort-stewart/areas/hidden-pines,/internet/ga/hinesville,/internet/ga/hinesville/areas/hidden-pines,Hidden Pines,31313,31314|31315,YES,YES,DRAFT_NOINDEX
+/internet/ga/fort-stewart/areas/lancaster-estates,/internet/ga/hinesville,/internet/ga/hinesville/areas/lancaster-estates,Lancaster Estates,31313,31314|31315,YES,YES,DRAFT_NOINDEX
+/internet/ga/fort-stewart/areas/olmstead,/internet/ga/hinesville,/internet/ga/hinesville/areas/olmstead,Olmstead,31313,31314|31315,YES,YES,DRAFT_NOINDEX
+/internet/ga/atlanta/areas/cumberland-bridge,/internet/ga/smyrna,/internet/ga/smyrna/areas/cumberland-bridge,Cumberland Bridge,30080,30327,YES,YES,DRAFT_NOINDEX
+/internet/ga/atlanta/areas/golden-acres,/internet/ga/east-point,/internet/ga/east-point/areas/golden-acres,Golden Acres,30344,30311,YES,YES,DRAFT_NOINDEX
+/internet/ga/atlanta/areas/starlight-hills,/internet/ga/sandy-springs,/internet/ga/sandy-springs/areas/starlight-hills,Starlight Hills,30342,30305|30326|30327,YES,YES,DRAFT_NOINDEX
+/internet/ga/atlanta/areas/tara-heights,/internet/ga/forest-park,/internet/ga/forest-park/areas/tara-heights,Tara Heights,30297,30354,YES,YES,DRAFT_NOINDEX
+/internet/ga/warner-robins/areas/ashlund-ridge,/internet/ga/centerville,/internet/ga/centerville/areas/ashlund-ridge,Ashlund Ridge,31028,31088|31093,YES,YES,DRAFT_NOINDEX
+/internet/ga/warner-robins/areas/mason-subdivision,/internet/ga/centerville,/internet/ga/centerville/areas/mason-subdivision,Mason Subdivision,31093,31088|31093,YES,YES,DRAFT_NOINDEX
+/internet/ga/warner-robins/areas/robins-air-force-base,/internet/ga/robins-afb,/internet/ga/robins-afb/areas/robins-air-force-base,Robins Air Force Base,31098,31088,YES,YES,DRAFT_NOINDEX
+/internet/ga/warner-robins/areas/sedgefield,/internet/ga/centerville,/internet/ga/centerville/areas/sedgefield,Sedgefield,31028,31088|31093,YES,YES,DRAFT_NOINDEX
+/internet/or/lake-oswego/areas/carson-heights,/internet/or/portland,/internet/or/portland/areas/carson-heights,Carson Heights,97219,97034|97035,YES,YES,DRAFT_NOINDEX
+/internet/or/portland/areas/ardenwald,/internet/or/milwaukie,/internet/or/milwaukie/areas/ardenwald,Ardenwald,97222,97202|97206,YES,YES,DRAFT_NOINDEX
+/internet/or/portland/areas/kellogg-park,/internet/or/milwaukie,/internet/or/milwaukie/areas/kellogg-park,Kellogg Park,97222,97202,YES,YES,DRAFT_NOINDEX
+/internet/or/portland/areas/rockwood,/internet/or/gresham,/internet/or/gresham/areas/rockwood,Rockwood,97233,97230|97233|97236,YES,YES,DRAFT_NOINDEX
+/internet/nh/franklin/areas/northfield,/internet/nh/tilton-northfield,/internet/nh/tilton-northfield/areas/northfield,Northfield,03276,03235,YES,YES,DRAFT_NOINDEX
+/internet/nh/franklin/areas/tilton,/internet/nh/tilton-northfield,/internet/nh/tilton-northfield/areas/tilton,Tilton,03276,03235,YES,YES,DRAFT_NOINDEX
+/internet/ne/bellevue/areas/offutt-air-force-base,/internet/ne/offutt-afb,/internet/ne/offutt-afb/areas/offutt-air-force-base,Offutt Air Force Base,68113,68005|68123,YES,YES,DRAFT_NOINDEX
+/internet/fl/miami/areas/biscayne-bay-view,/internet/fl/coral-gables,/internet/fl/coral-gables/areas/biscayne-bay-view,Biscayne Bay View,33143,33133,YES,YES,DRAFT_NOINDEX
+/internet/fl/miami/areas/cocoplum,/internet/fl/coral-gables,/internet/fl/coral-gables/areas/cocoplum,Cocoplum,33143,33133,YES,YES,DRAFT_NOINDEX
+/internet/fl/miami/areas/isle-of-normandy,/internet/fl/miami-beach,/internet/fl/miami-beach/areas/isle-of-normandy,Isle of Normandy,33141,33138,YES,YES,DRAFT_NOINDEX
+/internet/fl/miami/areas/tahiti,/internet/fl/coral-gables,/internet/fl/coral-gables/areas/tahiti,Tahiti,33143,33133|33145,YES,YES,DRAFT_NOINDEX
+/internet/fl/miami/areas/university-park,/internet/fl/westchester,/internet/fl/westchester/areas/university-park,University Park,33165,33144,YES,YES,DRAFT_NOINDEX
+/internet/fl/deerfield-beach/areas/pompano-beach-highlands,/internet/fl/pompano-beach,/internet/fl/pompano-beach/areas/pompano-beach-highlands,Pompano Beach Highlands,33064,33441|33442,YES,YES,DRAFT_NOINDEX
+/internet/fl/fort-lauderdale/areas/broward-estates,/internet/fl/lauderhill,/internet/fl/lauderhill/areas/broward-estates,Broward Estates,33311,33308|33311|33312|33315,YES,YES,DRAFT_NOINDEX
+/internet/fl/fort-lauderdale/areas/north-andrews-gardens,/internet/fl/oakland-park,/internet/fl/oakland-park/areas/north-andrews-gardens,North Andrews Gardens,33334,33305|33306|33309,YES,YES,DRAFT_NOINDEX
+/internet/fl/fort-lauderdale/areas/twin-lakes,/internet/fl/oakland-park,/internet/fl/oakland-park/areas/twin-lakes,Twin Lakes,33309,33304|33305|33306|33309,YES,YES,DRAFT_NOINDEX
+/internet/fl/spring-hill/areas/weeki-wachee-hills,/internet/fl/north-weeki-wachee,/internet/fl/north-weeki-wachee/areas/weeki-wachee-hills,Weeki Wachee Hills,34613,34608,YES,YES,DRAFT_NOINDEX
+/internet/fl/pompano-beach/areas/palm-aire,/internet/fl/fort-lauderdale,/internet/fl/fort-lauderdale/areas/palm-aire,Palm Aire,33309,33069,YES,YES,DRAFT_NOINDEX
+/internet/fl/pompano-beach/areas/tedder,/internet/fl/deerfield-beach,/internet/fl/deerfield-beach/areas/tedder,Tedder,33064,33060|33062|33064,YES,YES,DRAFT_NOINDEX
+/internet/fl/hollywood/areas/estates-of-fort-lauderdale-historical,/internet/fl/dania-beach,/internet/fl/dania-beach/areas/estates-of-fort-lauderdale-historical,Estates of Fort Lauderdale  (historical),33312,33020|33021|33022,YES,YES,DRAFT_NOINDEX
+/internet/fl/miami-beach/areas/downtown-miami,/internet/fl/miami,/internet/fl/miami/areas/downtown-miami,Downtown Miami,33130,33139,YES,YES,DRAFT_NOINDEX
+/internet/mi/lansing/areas/bretton-woods,/internet/mi/waverly,/internet/mi/waverly/areas/bretton-woods,Bretton Woods,48917,48906|48915|48933,YES,YES,DRAFT_NOINDEX
+/internet/ny/mount-vernon/areas/co-op-city,/internet/ny/new-york,/internet/ny/new-york/areas/co-op-city,Co-Op City,10475,10553,YES,YES,DRAFT_NOINDEX
+/internet/ny/mount-vernon/areas/wakefield,/internet/ny/new-york,/internet/ny/new-york/areas/wakefield,Wakefield,10466,10550|10552|10553,YES,YES,DRAFT_NOINDEX
+/internet/ny/yonkers/areas/riverdale,/internet/ny/new-york,/internet/ny/new-york/areas/riverdale,Riverdale,10471,10703|10704|10705,YES,YES,DRAFT_NOINDEX
+/internet/ny/yonkers/areas/woodlawn,/internet/ny/new-york,/internet/ny/new-york/areas/woodlawn,Woodlawn,10470,10701|10703|10704|10705|10708,YES,YES,DRAFT_NOINDEX
+/internet/ny/binghamton/areas/bible-school-park,/internet/ny/johnson-city,/internet/ny/johnson-city/areas/bible-school-park,Bible School Park,13790,13903|13905,YES,YES,DRAFT_NOINDEX
+/internet/ny/valley-stream/areas/meadowmere,/internet/ny/new-york,/internet/ny/new-york/areas/meadowmere,Meadowmere,11422,11580|11581,YES,YES,DRAFT_NOINDEX
+/internet/ny/valley-stream/areas/rosedale,/internet/ny/new-york,/internet/ny/new-york/areas/rosedale,Rosedale,11422,11580|11581,YES,YES,DRAFT_NOINDEX
+/internet/ny/white-plains/areas/greenburgh,/internet/ny/irvington,/internet/ny/irvington/areas/greenburgh,Greenburgh,10533,10603|10606,YES,YES,DRAFT_NOINDEX
+/internet/ny/white-plains/areas/purchase,/internet/ny/harrison,/internet/ny/harrison/areas/purchase,Purchase,10577,10601|10603|10605|10606,YES,YES,DRAFT_NOINDEX
+/internet/ny/albany/areas/mckownville,/internet/ny/westmere,/internet/ny/westmere/areas/mckownville,McKownville,12203,12203|12206|12208|12222,YES,YES,DRAFT_NOINDEX
+/internet/ny/buffalo/areas/amherst,/internet/ny/eggertsville,/internet/ny/eggertsville/areas/amherst,Amherst,14226,14214|14215|14216,YES,YES,DRAFT_NOINDEX
+/internet/ny/buffalo/areas/cheektowasa,/internet/ny/cheektowaga,/internet/ny/cheektowaga/areas/cheektowasa,Cheektowasa,14227,14206|14210|14211|14212|14215|14220,YES,YES,DRAFT_NOINDEX
+/internet/ms/flowood/areas/summerwood,/internet/ms/pearl,/internet/ms/pearl/areas/summerwood,Summerwood,39208,39232,YES,YES,DRAFT_NOINDEX
+/internet/ms/pascagoula/areas/sawmill-pointe,/internet/ms/moss-point,/internet/ms/moss-point/areas/sawmill-pointe,Sawmill Pointe,39563,39567|39581|39595,YES,YES,DRAFT_NOINDEX
+/internet/ms/jackson/areas/bates-park,/internet/ms/pearl,/internet/ms/pearl/areas/bates-park,Bates Park,39208,39201|39202|39210|39269,YES,YES,DRAFT_NOINDEX
+/internet/ms/jackson/areas/forest-green,/internet/ms/clinton,/internet/ms/clinton/areas/forest-green,Forest Green,39056,39209,YES,YES,DRAFT_NOINDEX
+/internet/ms/jackson/areas/melvin-heights,/internet/ms/pearl,/internet/ms/pearl/areas/melvin-heights,Melvin Heights,39208,39201|39202|39269,YES,YES,DRAFT_NOINDEX
+/internet/ms/jackson/areas/pine-park,/internet/ms/pearl,/internet/ms/pearl/areas/pine-park,Pine Park,39208,39201,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/bamberger-addition,/internet/ut/murray,/internet/ut/murray/areas/bamberger-addition,Bamberger Addition,84107,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/clover-crest-number-2,/internet/ut/murray,/internet/ut/murray/areas/clover-crest-number-2,Clover Crest Number 2,84123,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/clover-crest-number-3,/internet/ut/murray,/internet/ut/murray/areas/clover-crest-number-3,Clover Crest Number 3,84123,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/cloverwood,/internet/ut/taylorsville,/internet/ut/taylorsville/areas/cloverwood,Cloverwood,84123,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/germania-gardens,/internet/ut/murray,/internet/ut/murray/areas/germania-gardens,Germania Gardens,84123,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/majestic-village,/internet/ut/murray,/internet/ut/murray/areas/majestic-village,Majestic Village,84123,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/mandalay-terrace,/internet/ut/millcreek,/internet/ut/millcreek/areas/mandalay-terrace,Mandalay Terrace,84106,84106,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/mar-vian,/internet/ut/millcreek,/internet/ut/millcreek/areas/mar-vian,Mar Vian,84124,84106,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/riverbend,/internet/ut/murray,/internet/ut/murray/areas/riverbend,Riverbend,84123,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/village-gardens,/internet/ut/murray,/internet/ut/murray/areas/village-gardens,Village Gardens,84107,84114|84150,YES,YES,DRAFT_NOINDEX
+/internet/ut/salt-lake-city/areas/welby-avenue,/internet/ut/south-salt-lake,/internet/ut/south-salt-lake/areas/welby-avenue,Welby Avenue,84115,84106,YES,YES,DRAFT_NOINDEX
+/internet/ut/west-jordan/areas/glenmoor-country-estates,/internet/ut/south-jordan,/internet/ut/south-jordan/areas/glenmoor-country-estates,Glenmoor Country Estates,84009,84081,YES,YES,DRAFT_NOINDEX
+/internet/al/gardendale/areas/country-haven,/internet/al/kimberly,/internet/al/kimberly/areas/country-haven,Country Haven,35091,35071,YES,YES,DRAFT_NOINDEX
+/internet/al/huntsville/areas/madison-highlands,/internet/al/madison,/internet/al/madison/areas/madison-highlands,Madison Highlands,35758,35824,YES,YES,DRAFT_NOINDEX
+/internet/al/huntsville/areas/madison-point,/internet/al/madison,/internet/al/madison/areas/madison-point,Madison Point,35758,35824,YES,YES,DRAFT_NOINDEX
+/internet/al/gadsden/areas/stowers-hill,/internet/al/attalla,/internet/al/attalla/areas/stowers-hill,Stowers Hill,35954,35904,YES,YES,DRAFT_NOINDEX
+/internet/al/pike-road/areas/ranchette-estates,/internet/al/montgomery,/internet/al/montgomery/areas/ranchette-estates,Ranchette Estates,36117,36064,YES,YES,DRAFT_NOINDEX
+/internet/al/bessemer/areas/red-hill-heights,/internet/al/mccalla,/internet/al/mccalla/areas/red-hill-heights,Red Hill Heights,35022,35022,YES,YES,DRAFT_NOINDEX
+/internet/al/tuscaloosa/areas/huntington-place,/internet/al/northport,/internet/al/northport/areas/huntington-place,Huntington Place,35475,35487,YES,YES,DRAFT_NOINDEX
+/internet/al/tuscaloosa/areas/monterey-drive,/internet/al/northport,/internet/al/northport/areas/monterey-drive,Monterey Drive,35473,35406,YES,YES,DRAFT_NOINDEX
+/internet/al/tuscaloosa/areas/northcliff,/internet/al/northport,/internet/al/northport/areas/northcliff,Northcliff,35473,35406,YES,YES,DRAFT_NOINDEX
+/internet/al/tuscaloosa/areas/northcrest,/internet/al/northport,/internet/al/northport/areas/northcrest,Northcrest,35473,35406,YES,YES,DRAFT_NOINDEX
+/internet/al/birmingham/areas/cherokee-bend,/internet/al/mountain-brook,/internet/al/mountain-brook/areas/cherokee-bend,Cherokee Bend,35223,35212,YES,YES,DRAFT_NOINDEX
+/internet/al/birmingham/areas/fultondale-estates,/internet/al/fultondale,/internet/al/fultondale/areas/fultondale-estates,Fultondale Estates,35068,35207,YES,YES,DRAFT_NOINDEX
+/internet/al/birmingham/areas/graysons-addition,/internet/al/fultondale,/internet/al/fultondale/areas/graysons-addition,Graysons Addition,35207,35207|35234,YES,YES,DRAFT_NOINDEX
+/internet/al/birmingham/areas/stoneridge,/internet/al/irondale,/internet/al/irondale/areas/stoneridge,Stoneridge,35210,35206|35212,YES,YES,DRAFT_NOINDEX
+/internet/al/birmingham/areas/tarrant-garden-estates,/internet/al/tarrant,/internet/al/tarrant/areas/tarrant-garden-estates,Tarrant Garden Estates,35217,35206|35207|35212,YES,YES,DRAFT_NOINDEX
+/internet/al/adamsville/areas/graysville-heights,/internet/al/graysville,/internet/al/graysville/areas/graysville-heights,Graysville Heights,35073,35005,YES,YES,DRAFT_NOINDEX
+/internet/al/adamsville/areas/sherwood-hills,/internet/al/graysville,/internet/al/graysville/areas/sherwood-hills,Sherwood Hills,35073,35005,YES,YES,DRAFT_NOINDEX
+/internet/al/anniston/areas/hillcrest,/internet/al/saks,/internet/al/saks/areas/hillcrest,Hillcrest,36206,36205,YES,YES,DRAFT_NOINDEX
+/internet/al/anniston/areas/lakeview,/internet/al/oxford,/internet/al/oxford/areas/lakeview,Lakeview,36203,36201,YES,YES,DRAFT_NOINDEX
+/internet/al/anniston/areas/parkwood,/internet/al/saks,/internet/al/saks/areas/parkwood,Parkwood,36201,36201,YES,YES,DRAFT_NOINDEX
+/internet/al/mobile/areas/norwood,/internet/al/chickasaw,/internet/al/chickasaw/areas/norwood,Norwood,36611,36617,YES,YES,DRAFT_NOINDEX
+/internet/ks/kansas-city/areas/shawnee-mission,/internet/ks/mission,/internet/ks/mission/areas/shawnee-mission,Shawnee Mission,66202,66103,YES,YES,DRAFT_NOINDEX
+/internet/co/broomfield/areas/quail-hill,/internet/co/westminster,/internet/co/westminster/areas/quail-hill,Quail Hill,80023,80023,YES,YES,DRAFT_NOINDEX
+/internet/co/broomfield/areas/sheridan-green,/internet/co/westminster,/internet/co/westminster/areas/sheridan-green,Sheridan Green,80020,80020,YES,YES,DRAFT_NOINDEX
+/internet/co/arvada/areas/green-valley,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/green-valley,Green Valley,80033,80002,YES,YES,DRAFT_NOINDEX
+/internet/co/arvada/areas/happy-valley-gardens,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/happy-valley-gardens,Happy Valley Gardens,80033,80002,YES,YES,DRAFT_NOINDEX
+/internet/co/arvada/areas/north-green-valley,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/north-green-valley,North Green Valley,80033,80002,YES,YES,DRAFT_NOINDEX
+/internet/co/westminster/areas/far-horizon,/internet/co/arvada,/internet/co/arvada/areas/far-horizon,Far Horizon,80003,80031,YES,YES,DRAFT_NOINDEX
+/internet/co/westminster/areas/semper,/internet/co/arvada,/internet/co/arvada/areas/semper,Semper,80003,80031,YES,YES,DRAFT_NOINDEX
+/internet/co/westminster/areas/tennyson-park,/internet/co/arvada,/internet/co/arvada/areas/tennyson-park,Tennyson Park,80003,80030,YES,YES,DRAFT_NOINDEX
+/internet/co/aurora/areas/chapparal,/internet/co/centennial,/internet/co/centennial/areas/chapparal,Chapparal,80016,80016,YES,YES,DRAFT_NOINDEX
+/internet/co/aurora/areas/park-view,/internet/co/centennial,/internet/co/centennial/areas/park-view,Park View,80015,80016,YES,YES,DRAFT_NOINDEX
+/internet/co/aurora/areas/parkborough,/internet/co/centennial,/internet/co/centennial/areas/parkborough,Parkborough,80015,80016,YES,YES,DRAFT_NOINDEX
+/internet/co/aurora/areas/piney-creek,/internet/co/centennial,/internet/co/centennial/areas/piney-creek,Piney Creek,80015,80016,YES,YES,DRAFT_NOINDEX
+/internet/co/aurora/areas/piney-creek-ranches,/internet/co/centennial,/internet/co/centennial/areas/piney-creek-ranches,Piney Creek Ranches,80016,80016,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/aurora-heights,/internet/co/aurora,/internet/co/aurora/areas/aurora-heights,Aurora Heights,80010,80230,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/aurora-hills,/internet/co/aurora,/internet/co/aurora/areas/aurora-hills,Aurora Hills,80012,80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/boston-heights,/internet/co/aurora,/internet/co/aurora/areas/boston-heights,Boston Heights,80010,80239,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/carmody-estates,/internet/co/lakewood,/internet/co/lakewood/areas/carmody-estates,Carmody Estates,80227,80235,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/cherry-ridge,/internet/co/cherry-hills-village,/internet/co/cherry-hills-village/areas/cherry-ridge,Cherry Ridge,80121,80222|80237,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/colfax-village,/internet/co/aurora,/internet/co/aurora/areas/colfax-village,Colfax Village,80010,80207|80220|80230,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/del-mar,/internet/co/aurora,/internet/co/aurora/areas/del-mar,Del Mar,80010,80230,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/eastridge,/internet/co/aurora,/internet/co/aurora/areas/eastridge,Eastridge,80014,80224|80231|80237,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/fountain-side,/internet/co/aurora,/internet/co/aurora/areas/fountain-side,Fountain Side,80012,80224|80231|80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/friendly-village,/internet/co/aurora,/internet/co/aurora/areas/friendly-village,Friendly Village,80011,80249,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/gateway-park,/internet/co/aurora,/internet/co/aurora/areas/gateway-park,Gateway Park,80010,80207|80220|80239,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/green-gables,/internet/co/lakewood,/internet/co/lakewood/areas/green-gables,Green Gables,80227,80235,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/havana-village,/internet/co/aurora,/internet/co/aurora/areas/havana-village,Havana Village,80012,80224|80231|80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/highland-gardens,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/highland-gardens,Highland Gardens,80033,80211|80212,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/kirkgaard-acres,/internet/co/aurora,/internet/co/aurora/areas/kirkgaard-acres,Kirkgaard Acres,80011,80249,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/lakeview,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/lakeview,Lakeview,80033,80212,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/magnolia,/internet/co/aurora,/internet/co/aurora/areas/magnolia,Magnolia,80010,80239,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/nantucket,/internet/co/aurora,/internet/co/aurora/areas/nantucket,Nantucket,80010,80230|80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/norfolk-glen,/internet/co/aurora,/internet/co/aurora/areas/norfolk-glen,Norfolk Glen,80011,80239|80249,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/old-towne,/internet/co/aurora,/internet/co/aurora/areas/old-towne,Old Towne,80012,80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/olinger-gardens,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/olinger-gardens,Olinger Gardens,80214,80204|80211|80212,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/queensborough,/internet/co/aurora,/internet/co/aurora/areas/queensborough,Queensborough,80012,80231|80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/sable,/internet/co/aurora,/internet/co/aurora/areas/sable,Sable,80010,80239,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/spivak,/internet/co/lakewood,/internet/co/lakewood/areas/spivak,Spivak,80214,80204|80211|80212,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/sunnyvale,/internet/co/aurora,/internet/co/aurora/areas/sunnyvale,Sunnyvale,80010,80220|80224|80230|80247,YES,YES,DRAFT_NOINDEX
+/internet/co/denver/areas/westgate,/internet/co/lakewood,/internet/co/lakewood/areas/westgate,Westgate,80227,80235,YES,YES,DRAFT_NOINDEX
+/internet/co/colorado-springs/areas/elsmere,/internet/co/cimarron-hills,/internet/co/cimarron-hills/areas/elsmere,Elsmere,80915,80909|80914|80917|80922|80923|80938|80939|80951,YES,YES,DRAFT_NOINDEX
+/internet/co/golden/areas/applewood-village,/internet/co/wheat-ridge,/internet/co/wheat-ridge/areas/applewood-village,Applewood Village,80033,80401,YES,YES,DRAFT_NOINDEX
+/internet/ma/waltham/areas/auburndale,/internet/ma/newton,/internet/ma/newton/areas/auburndale,Auburndale,02466,02451|02453|02493,YES,YES,DRAFT_NOINDEX
+/internet/ma/waltham/areas/newton-corner,/internet/ma/newton,/internet/ma/newton/areas/newton-corner,Newton Corner,02458,02451|02452|02453,YES,YES,DRAFT_NOINDEX
+/internet/ma/waltham/areas/newtonville,/internet/ma/newton,/internet/ma/newton/areas/newtonville,Newtonville,02460,02452|02453,YES,YES,DRAFT_NOINDEX
+/internet/ma/waltham/areas/nonantum,/internet/ma/newton,/internet/ma/newton/areas/nonantum,Nonantum,02458,02451|02452|02453,YES,YES,DRAFT_NOINDEX
+/internet/ma/waltham/areas/west-newton,/internet/ma/newton,/internet/ma/newton/areas/west-newton,West Newton,02465,02451|02452|02453|02493,YES,YES,DRAFT_NOINDEX
+/internet/ma/andover/areas/south-lawrence,/internet/ma/lawrence,/internet/ma/lawrence/areas/south-lawrence,South Lawrence,01843,01810|01845,YES,YES,DRAFT_NOINDEX
+/internet/ma/somerville/areas/mid-cambridge,/internet/ma/cambridge,/internet/ma/cambridge/areas/mid-cambridge,Mid-Cambridge,02139,02143,YES,YES,DRAFT_NOINDEX
+/internet/ma/springfield/areas/agawam,/internet/ma/agawam-town,/internet/ma/agawam-town/areas/agawam,Agawam,01001,01103|01105|01107|01108|01144,YES,YES,DRAFT_NOINDEX
+/internet/ma/springfield/areas/north-chicopee,/internet/ma/chicopee,/internet/ma/chicopee/areas/north-chicopee,North Chicopee,01013,01104,YES,YES,DRAFT_NOINDEX
+/internet/ma/fall-river/areas/south-somerset,/internet/ma/somerset,/internet/ma/somerset/areas/south-somerset,South Somerset,02726,02720|02721|02724,YES,YES,DRAFT_NOINDEX
+/internet/ma/cambridge/areas/allston,/internet/ma/boston,/internet/ma/boston/areas/allston,Allston,02134,02138|02139,YES,YES,DRAFT_NOINDEX
+/internet/ma/cambridge/areas/inner-belt,/internet/ma/somerville,/internet/ma/somerville/areas/inner-belt,Inner Belt,02143,02139|02141|02142,YES,YES,DRAFT_NOINDEX
+/internet/ma/cambridge/areas/lower-allston,/internet/ma/boston,/internet/ma/boston/areas/lower-allston,Lower Allston,02134,02138|02139,YES,YES,DRAFT_NOINDEX
+/internet/ma/cambridge/areas/prospect-hill,/internet/ma/somerville,/internet/ma/somerville/areas/prospect-hill,Prospect Hill,02143,02138|02139|02141,YES,YES,DRAFT_NOINDEX
+/internet/ma/cambridge/areas/union-square,/internet/ma/somerville,/internet/ma/somerville/areas/union-square,Union Square,02143,02139|02141,YES,YES,DRAFT_NOINDEX
+/internet/ma/lexington/areas/north-waltham,/internet/ma/waltham,/internet/ma/waltham/areas/north-waltham,North Waltham,02452,02421,YES,YES,DRAFT_NOINDEX
+/internet/ma/somerset/areas/north-fall-river,/internet/ma/fall-river,/internet/ma/fall-river/areas/north-fall-river,North Fall River,02720,02725|02726,YES,YES,DRAFT_NOINDEX
+/internet/ma/needham/areas/newton-highlands,/internet/ma/newton,/internet/ma/newton/areas/newton-highlands,Newton Highlands,02459,02492|02494,YES,YES,DRAFT_NOINDEX
+/internet/ma/needham/areas/newton-lower-falls,/internet/ma/newton,/internet/ma/newton/areas/newton-lower-falls,Newton Lower Falls,02462,02492|02494,YES,YES,DRAFT_NOINDEX
+/internet/ma/needham/areas/newton-upper-falls,/internet/ma/newton,/internet/ma/newton/areas/newton-upper-falls,Newton Upper Falls,02464,02492|02494,YES,YES,DRAFT_NOINDEX
+/internet/ma/needham/areas/oak-hill-park,/internet/ma/newton,/internet/ma/newton/areas/oak-hill-park,Oak Hill Park,02459,02492|02494,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/braintree,/internet/ma/braintree-town,/internet/ma/braintree-town/areas/braintree,Braintree,02184,02169,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/dorchester-center,/internet/ma/boston,/internet/ma/boston/areas/dorchester-center,Dorchester Center,02124,02170|02171,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/dorchester-south,/internet/ma/boston,/internet/ma/boston/areas/dorchester-south,Dorchester South,02124,02170|02171,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/milton-center,/internet/ma/milton,/internet/ma/milton/areas/milton-center,Milton Center,02186,02170,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/milton-village,/internet/ma/milton,/internet/ma/milton/areas/milton-village,Milton Village,02186,02169|02170|02171,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/north-braintree,/internet/ma/braintree-town,/internet/ma/braintree-town/areas/north-braintree,North Braintree,02184,02169|02170,YES,YES,DRAFT_NOINDEX
+/internet/ma/quincy/areas/weymouth,/internet/ma/weymouth-town,/internet/ma/weymouth-town/areas/weymouth,Weymouth,02188,02169,YES,YES,DRAFT_NOINDEX
+/internet/ma/boston/areas/cambridgeport,/internet/ma/cambridge,/internet/ma/cambridge/areas/cambridgeport,Cambridgeport,02139,02115|02134|02215,YES,YES,DRAFT_NOINDEX
+/internet/ma/boston/areas/east-cambridge,/internet/ma/cambridge,/internet/ma/cambridge/areas/east-cambridge,East Cambridge,02142,02108|02109|02110|02111|02113|02114|02116|02129|02133|02203|02205|02210,YES,YES,DRAFT_NOINDEX
+/internet/ma/boston/areas/kendall-square,/internet/ma/cambridge,/internet/ma/cambridge/areas/kendall-square,Kendall Square,02142,02108|02111|02113|02114|02116|02133|02199|02203,YES,YES,DRAFT_NOINDEX
+/internet/ma/brookline/areas/aberdeen,/internet/ma/boston,/internet/ma/boston/areas/aberdeen,Aberdeen,02135,02445|02467,YES,YES,DRAFT_NOINDEX
+/internet/ma/brookline/areas/allstonbrighton,/internet/ma/boston,/internet/ma/boston/areas/allstonbrighton,Allston/Brighton,02135,02446,YES,YES,DRAFT_NOINDEX
+/internet/ma/brookline/areas/chestnut-hill,/internet/ma/newton,/internet/ma/newton/areas/chestnut-hill,Chestnut Hill,02467,02445,YES,YES,DRAFT_NOINDEX
+/internet/ma/new-bedford/areas/acushnet,/internet/ma/acushnet-center,/internet/ma/acushnet-center/areas/acushnet,Acushnet,02743,02719|02740|02745|02746,YES,YES,DRAFT_NOINDEX
+/internet/ma/arlington/areas/huron-village,/internet/ma/cambridge,/internet/ma/cambridge/areas/huron-village,Huron Village,02138,02474|02476,YES,YES,DRAFT_NOINDEX
+/internet/ma/arlington/areas/tufts-university,/internet/ma/medford,/internet/ma/medford/areas/tufts-university,Tufts University,02155,02474|02476,YES,YES,DRAFT_NOINDEX
+/internet/ma/arlington/areas/west-somervilledavis-square,/internet/ma/somerville,/internet/ma/somerville/areas/west-somervilledavis-square,West Somerville/Davis Square,02144,02474|02476,YES,YES,DRAFT_NOINDEX
+/internet/ma/lynn/areas/south-peabody,/internet/ma/peabody,/internet/ma/peabody/areas/south-peabody,South Peabody,01960,01901|01902|01904|01905,YES,YES,DRAFT_NOINDEX
+/internet/ma/milton/areas/clarendon-hills,/internet/ma/boston,/internet/ma/boston/areas/clarendon-hills,Clarendon Hills,02131,02186,YES,YES,DRAFT_NOINDEX
+/internet/ma/milton/areas/dorchester,/internet/ma/boston,/internet/ma/boston/areas/dorchester,Dorchester,02124,02186,YES,YES,DRAFT_NOINDEX
+/internet/ma/milton/areas/fairmount,/internet/ma/boston,/internet/ma/boston/areas/fairmount,Fairmount,02136,02186,YES,YES,DRAFT_NOINDEX
+/internet/ma/milton/areas/hyde-park,/internet/ma/boston,/internet/ma/boston/areas/hyde-park,Hyde Park,02136,02186,YES,YES,DRAFT_NOINDEX

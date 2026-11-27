@@ -1,0 +1,45 @@
+{
+  "release_status": "SOURCE_INDEX_APPROVED_PENDING_RENDER_QA",
+  "approved_routes": 42184,
+  "approved_by_family": {
+    "static": 78,
+    "zip": 32488,
+    "city": 2481,
+    "provider_city": 6849,
+    "provider": 14,
+    "provider_state": 256,
+    "comparison": 18
+  },
+  "source_zips": 41730,
+  "path_duplicate_count": 0,
+  "approvedPaths_count": 42184,
+  "data_evidence_counts": {
+    "city_found": 2481,
+    "approved_city_geo18": 1106,
+    "approved_city_local_findings": 2481,
+    "approved_city_network_compare": 2224,
+    "approved_city_local_choice": 141,
+    "provider_city_found": 6849,
+    "provider_city_variations": 5204,
+    "provider_city_examples": 6849,
+    "provider_city_competitor_comparison": 563,
+    "provider_state_found": 256,
+    "provider_state_variations": 251,
+    "provider_state_multi_city": 256,
+    "provider_state_multi_city_overlap": 157
+  },
+  "examples": {},
+  "v14_geo_files": 894,
+  "v14_lookup_files": 918,
+  "v14_map_widget_present": true,
+  "v14_external_runtime_dependency": true,
+  "map_assets_pmtiles": {
+    "place": 40010928,
+    "h3_coverage_r6": 43381732,
+    "county": 27418284,
+    "h3_coverage_r4": 1552641,
+    "zcta": 113098128,
+    "state": 7666853
+  },
+  "zipcode_map_policy": "index path elsewhere"
+}

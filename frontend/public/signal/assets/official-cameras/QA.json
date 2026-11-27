@@ -1,0 +1,12 @@
+{
+  "schema": "signal-g2-official-camera-qa-v1",
+  "zip_identifiers": 41721,
+  "official_zcta_polygon_cameras": 33791,
+  "market_zips_with_official_camera": 33712,
+  "market_zips_without_zcta": 8009,
+  "states_from_official_polygons": 56,
+  "cities_with_derived_context_cameras": 19588,
+  "prefix_shards": 896,
+  "all_market_zips_supported_by_existing_g1_7_camera_atlas": true,
+  "pass": true
+}

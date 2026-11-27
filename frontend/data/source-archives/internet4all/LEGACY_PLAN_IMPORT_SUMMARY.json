@@ -1,0 +1,11 @@
+{
+  "legacy_records": 41,
+  "decisions": {
+    "matched_price": 32,
+    "price_conflict": 3,
+    "provider_missing": 6
+  },
+  "source": "Internet4ALL SIGNAL_41_PUBLISHED_PROVIDER_PLANS.json",
+  "current_catalog": "Brick12 partnerCatalog.mjs",
+  "safety": "All legacy prices remain historical and are not verified current offers."
+}

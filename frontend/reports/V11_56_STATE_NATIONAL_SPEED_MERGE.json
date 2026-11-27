@@ -1,0 +1,360 @@
+{
+  "generated_at_utc": "2026-11-16T17:09:26.924098+00:00",
+  "build": "V11 speed merge \u2014 source backed",
+  "source_state_folders": 56,
+  "source_states": [
+    "AK",
+    "AL",
+    "AR",
+    "AS",
+    "AZ",
+    "CA",
+    "CO",
+    "CT",
+    "DC",
+    "DE",
+    "FL",
+    "GA",
+    "GU",
+    "HI",
+    "IA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "KY",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MI",
+    "MN",
+    "MO",
+    "MP",
+    "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NH",
+    "NJ",
+    "NM",
+    "NV",
+    "NY",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "PR",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VA",
+    "VI",
+    "VT",
+    "WA",
+    "WI",
+    "WV",
+    "WY"
+  ],
+  "input_speed_sidecar_files": 997,
+  "site_market_shards": 918,
+  "site_market_count": 41730,
+  "direct_network_markets": 32931,
+  "speed_enriched_market_count": 32851,
+  "research_markets": 32911,
+  "counts": {
+    "identical_speed_zip": 32851,
+    "source_rows_integrated": 381900,
+    "source_zip_not_direct_match": 908,
+    "source_files": 997,
+    "market_shards_modified": 255,
+    "new_or_repaired_source_speed_findings": 24
+  },
+  "state_reports": {
+    "AK": {
+      "zip_areas": 242,
+      "source_rows": 1066,
+      "sidecar_files": 5
+    },
+    "AL": {
+      "sidecar_files": 21,
+      "zip_areas": 632,
+      "source_rows": 7138
+    },
+    "AR": {
+      "sidecar_files": 17,
+      "zip_areas": 598,
+      "source_rows": 6302
+    },
+    "AS": {
+      "sidecar_files": 1
+    },
+    "AZ": {
+      "sidecar_files": 14,
+      "zip_areas": 411,
+      "source_rows": 4804
+    },
+    "CA": {
+      "sidecar_files": 60,
+      "zip_areas": 1751,
+      "source_rows": 22151
+    },
+    "CO": {
+      "sidecar_files": 19,
+      "zip_areas": 514,
+      "source_rows": 6639
+    },
+    "CT": {
+      "zip_areas": 283,
+      "source_rows": 3048,
+      "sidecar_files": 10
+    },
+    "DC": {
+      "zip_areas": 25,
+      "source_rows": 283,
+      "sidecar_files": 5
+    },
+    "DE": {
+      "zip_areas": 64,
+      "source_rows": 643,
+      "sidecar_files": 5
+    },
+    "FL": {
+      "zip_areas": 990,
+      "source_rows": 12382,
+      "sidecar_files": 25
+    },
+    "GA": {
+      "zip_areas": 717,
+      "source_rows": 8714,
+      "sidecar_files": 21
+    },
+    "GU": {
+      "zip_areas": 7,
+      "source_rows": 69,
+      "sidecar_files": 1
+    },
+    "HI": {
+      "zip_areas": 91,
+      "source_rows": 610,
+      "sidecar_files": 2
+    },
+    "IA": {
+      "zip_areas": 947,
+      "source_rows": 12733,
+      "sidecar_files": 27
+    },
+    "ID": {
+      "sidecar_files": 13,
+      "zip_areas": 274,
+      "source_rows": 3293
+    },
+    "IL": {
+      "zip_areas": 1373,
+      "source_rows": 17839,
+      "sidecar_files": 30
+    },
+    "IN": {
+      "zip_areas": 745,
+      "source_rows": 10660,
+      "sidecar_files": 20
+    },
+    "KS": {
+      "zip_areas": 691,
+      "source_rows": 8540,
+      "sidecar_files": 23
+    },
+    "KY": {
+      "sidecar_files": 29,
+      "zip_areas": 760,
+      "source_rows": 7467
+    },
+    "LA": {
+      "zip_areas": 521,
+      "source_rows": 5632,
+      "sidecar_files": 14
+    },
+    "MA": {
+      "zip_areas": 525,
+      "source_rows": 4747,
+      "sidecar_files": 19
+    },
+    "MD": {
+      "sidecar_files": 14,
+      "zip_areas": 460,
+      "source_rows": 4485
+    },
+    "ME": {
+      "sidecar_files": 12,
+      "zip_areas": 417,
+      "source_rows": 4534
+    },
+    "MI": {
+      "zip_areas": 974,
+      "source_rows": 12139,
+      "sidecar_files": 21
+    },
+    "MN": {
+      "sidecar_files": 20,
+      "zip_areas": 867,
+      "source_rows": 11369
+    },
+    "MO": {
+      "sidecar_files": 29,
+      "zip_areas": 1019,
+      "source_rows": 12463
+    },
+    "MP": {
+      "zip_areas": 3,
+      "source_rows": 15,
+      "sidecar_files": 1
+    },
+    "MS": {
+      "sidecar_files": 13,
+      "zip_areas": 421,
+      "source_rows": 5038
+    },
+    "MT": {
+      "sidecar_files": 13,
+      "zip_areas": 367,
+      "source_rows": 3133
+    },
+    "NC": {
+      "zip_areas": 821,
+      "source_rows": 9939,
+      "sidecar_files": 20
+    },
+    "ND": {
+      "sidecar_files": 14,
+      "zip_areas": 381,
+      "source_rows": 2839
+    },
+    "NE": {
+      "sidecar_files": 19,
+      "zip_areas": 578,
+      "source_rows": 8004
+    },
+    "NH": {
+      "zip_areas": 246,
+      "source_rows": 2618,
+      "sidecar_files": 9
+    },
+    "NJ": {
+      "zip_areas": 588,
+      "source_rows": 5489,
+      "sidecar_files": 20
+    },
+    "NM": {
+      "sidecar_files": 17,
+      "zip_areas": 365,
+      "source_rows": 3742
+    },
+    "NV": {
+      "sidecar_files": 8,
+      "zip_areas": 179,
+      "source_rows": 2088
+    },
+    "NY": {
+      "sidecar_files": 51,
+      "zip_areas": 1740,
+      "source_rows": 15608
+    },
+    "OH": {
+      "zip_areas": 1178,
+      "source_rows": 16099,
+      "sidecar_files": 29
+    },
+    "OK": {
+      "sidecar_files": 18,
+      "zip_areas": 654,
+      "source_rows": 8378
+    },
+    "OR": {
+      "sidecar_files": 12,
+      "zip_areas": 423,
+      "source_rows": 4906
+    },
+    "PA": {
+      "zip_areas": 1742,
+      "source_rows": 18514,
+      "sidecar_files": 46
+    },
+    "PR": {
+      "zip_areas": 131,
+      "source_rows": 2808,
+      "sidecar_files": 3
+    },
+    "RI": {
+      "zip_areas": 77,
+      "source_rows": 665,
+      "sidecar_files": 2
+    },
+    "SC": {
+      "zip_areas": 415,
+      "source_rows": 4725,
+      "sidecar_files": 10
+    },
+    "SD": {
+      "sidecar_files": 19,
+      "zip_areas": 370,
+      "source_rows": 3499
+    },
+    "TN": {
+      "sidecar_files": 20,
+      "zip_areas": 619,
+      "source_rows": 6949
+    },
+    "TX": {
+      "sidecar_files": 51,
+      "zip_areas": 1954,
+      "source_rows": 26766
+    },
+    "UT": {
+      "sidecar_files": 12,
+      "zip_areas": 291,
+      "source_rows": 3699
+    },
+    "VA": {
+      "zip_areas": 889,
+      "source_rows": 8475,
+      "sidecar_files": 32
+    },
+    "VI": {
+      "zip_areas": 6,
+      "source_rows": 38,
+      "sidecar_files": 1
+    },
+    "VT": {
+      "zip_areas": 256,
+      "source_rows": 2762,
+      "sidecar_files": 9
+    },
+    "WA": {
+      "sidecar_files": 15,
+      "zip_areas": 585,
+      "source_rows": 7072
+    },
+    "WI": {
+      "zip_areas": 770,
+      "source_rows": 9968,
+      "sidecar_files": 18
+    },
+    "WV": {
+      "sidecar_files": 24,
+      "zip_areas": 727,
+      "source_rows": 6519
+    },
+    "WY": {
+      "sidecar_files": 14,
+      "zip_areas": 177,
+      "source_rows": 1795
+    }
+  },
+  "source_basis": "FCC 2025-12 provider-reported maxima, ZIP approximations by Census 2020 crosswalk, not exact home availability",
+  "preserves_commercial_offers": true,
+  "notes": "All other jurisdictions stay as originally recorded. Run again with remaining state folders to expand deterministically."
+}

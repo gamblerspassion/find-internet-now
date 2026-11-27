@@ -1,0 +1,2290 @@
+{
+  "base_archive": "FIN_COMMERCIAL_INTEGRATED_RECONSTRUCTION_2026-11-25.tar.zst",
+  "base_archive_sha256": "8fdf53595ebe235033963fe7c4d15a2cf66fad1e9ef0432526808bce30c87d2c",
+  "status": "CURRENT_SOURCE_REPAIRED_HISTORICAL_PARITY_OPEN",
+  "includes_previous_refinement": true,
+  "files": [
+    {
+      "path": "frontend/public/data/city-research/AK.json",
+      "before_sha256": "1bba399968615c1b95c13dd2080b86c0f5f7e4190e1743f6a4fac36e3fbce9e2",
+      "previous_refinement_sha256": "1bba399968615c1b95c13dd2080b86c0f5f7e4190e1743f6a4fac36e3fbce9e2",
+      "after_sha256": "b53bf2596c52fc30ca01eb677d59086036d144adf422226a827da366fd955716",
+      "previous_full_audit_sha256": "b53bf2596c52fc30ca01eb677d59086036d144adf422226a827da366fd955716"
+    },
+    {
+      "path": "frontend/public/data/city-research/AL.json",
+      "before_sha256": "351ca355fa6a8cb9b4220e3220c157cf4742fd634cce9679f8bd419fa4d431a2",
+      "previous_refinement_sha256": "351ca355fa6a8cb9b4220e3220c157cf4742fd634cce9679f8bd419fa4d431a2",
+      "after_sha256": "e8c8120ff4ffe55644ea4f1a9811229168cc3bae30a44a353724dbe543f12eeb",
+      "previous_full_audit_sha256": "e8c8120ff4ffe55644ea4f1a9811229168cc3bae30a44a353724dbe543f12eeb"
+    },
+    {
+      "path": "frontend/public/data/city-research/AR.json",
+      "before_sha256": "1b2a8fc5d852a5ab7a3f9d76f6e1a728ff36ccafb4a127b2d641f88e99b19f0a",
+      "previous_refinement_sha256": "1b2a8fc5d852a5ab7a3f9d76f6e1a728ff36ccafb4a127b2d641f88e99b19f0a",
+      "after_sha256": "70a8b28e1596b2aeb54ff7c6ace842e9a0f73c27909febb0434a4bfd9d35c886",
+      "previous_full_audit_sha256": "70a8b28e1596b2aeb54ff7c6ace842e9a0f73c27909febb0434a4bfd9d35c886"
+    },
+    {
+      "path": "frontend/public/data/city-research/AZ.json",
+      "before_sha256": "bf383756feb0a6daad69f6d6787388f9a77de584ac88b04ee4c4f20a64dd9a50",
+      "previous_refinement_sha256": "bf383756feb0a6daad69f6d6787388f9a77de584ac88b04ee4c4f20a64dd9a50",
+      "after_sha256": "f2bfbe0ad5a29b6a70d9bb433bcd019d0b4f0d596093c4cb558b052c267e1ab4",
+      "previous_full_audit_sha256": "f2bfbe0ad5a29b6a70d9bb433bcd019d0b4f0d596093c4cb558b052c267e1ab4"
+    },
+    {
+      "path": "frontend/public/data/city-research/CA.json",
+      "before_sha256": "be78f9ddc9ae8e3c9ac90eb64e3bc99b109218b6de67ae5922d32db0f5bddc4d",
+      "previous_refinement_sha256": "be78f9ddc9ae8e3c9ac90eb64e3bc99b109218b6de67ae5922d32db0f5bddc4d",
+      "after_sha256": "592433a8943007fad0307c994037cab35bcaf529450cfe8dec190bddc8d76b69",
+      "previous_full_audit_sha256": "592433a8943007fad0307c994037cab35bcaf529450cfe8dec190bddc8d76b69"
+    },
+    {
+      "path": "frontend/public/data/city-research/CO.json",
+      "before_sha256": "e2148e8e8fda31bd5d7ff9a0110cc76f5ea281981d21e32997d5aba18cbf6b99",
+      "previous_refinement_sha256": "e2148e8e8fda31bd5d7ff9a0110cc76f5ea281981d21e32997d5aba18cbf6b99",
+      "after_sha256": "933d162f6c43e2de35f9f15f559d56deffd35cf776dd3f352a9d659decf9f52d",
+      "previous_full_audit_sha256": "933d162f6c43e2de35f9f15f559d56deffd35cf776dd3f352a9d659decf9f52d"
+    },
+    {
+      "path": "frontend/public/data/city-research/CT.json",
+      "before_sha256": "39dd2a54e6f1473bd0f74e299b91d22fb00b249a35ef97e9b50d9fdc21f3ff74",
+      "previous_refinement_sha256": "39dd2a54e6f1473bd0f74e299b91d22fb00b249a35ef97e9b50d9fdc21f3ff74",
+      "after_sha256": "bbb1f59e466d797de3fba86241bbe2d584cc4abc91cf6943756d4ebf85044b1e",
+      "previous_full_audit_sha256": "bbb1f59e466d797de3fba86241bbe2d584cc4abc91cf6943756d4ebf85044b1e"
+    },
+    {
+      "path": "frontend/public/data/city-research/DC.json",
+      "before_sha256": "13449ec3c9e31bc8b1146152dbf1b45a94771e0c350d5532aa9ce32cef00a873",
+      "previous_refinement_sha256": "13449ec3c9e31bc8b1146152dbf1b45a94771e0c350d5532aa9ce32cef00a873",
+      "after_sha256": "7047b69832068deed91f38e8e2e5e90322edde343bad12a3228dc3b6bf85f17e",
+      "previous_full_audit_sha256": "7047b69832068deed91f38e8e2e5e90322edde343bad12a3228dc3b6bf85f17e"
+    },
+    {
+      "path": "frontend/public/data/city-research/DE.json",
+      "before_sha256": "2afdb91c91e91bb60dd51d67e8f39ae0645f75d1ea6c3472ca227fc409fa2140",
+      "previous_refinement_sha256": "2afdb91c91e91bb60dd51d67e8f39ae0645f75d1ea6c3472ca227fc409fa2140",
+      "after_sha256": "8ba09f9f3ec96a1a860246360cf985fb06321ecfb8f5e4cf8873ceff388ff428",
+      "previous_full_audit_sha256": "8ba09f9f3ec96a1a860246360cf985fb06321ecfb8f5e4cf8873ceff388ff428"
+    },
+    {
+      "path": "frontend/public/data/city-research/FL.json",
+      "before_sha256": "0f54f8765da814e22cf5726da56d5b86402d9e0147fce4a684b3683a508aef9b",
+      "previous_refinement_sha256": "0f54f8765da814e22cf5726da56d5b86402d9e0147fce4a684b3683a508aef9b",
+      "after_sha256": "bed0ed9d655cb94199d14499a59d27b17f8d4521b73810decc2e2f035b7ceb14",
+      "previous_full_audit_sha256": "bed0ed9d655cb94199d14499a59d27b17f8d4521b73810decc2e2f035b7ceb14"
+    },
+    {
+      "path": "frontend/public/data/city-research/GA.json",
+      "before_sha256": "070093bb0cba37ff43e9d4ef9c0c72baeb8c974b05642b7a95c1298dc0f3138c",
+      "previous_refinement_sha256": "070093bb0cba37ff43e9d4ef9c0c72baeb8c974b05642b7a95c1298dc0f3138c",
+      "after_sha256": "93220a0b7679447ea6c394255445aab14f88534d704bbf196aee8dc33efd090c",
+      "previous_full_audit_sha256": "93220a0b7679447ea6c394255445aab14f88534d704bbf196aee8dc33efd090c"
+    },
+    {
+      "path": "frontend/public/data/city-research/HI.json",
+      "before_sha256": "34d5fbd11ff07f8fbf266b1fd794321ce2234caa6af03c8ab435d9109c0a2c91",
+      "previous_refinement_sha256": "34d5fbd11ff07f8fbf266b1fd794321ce2234caa6af03c8ab435d9109c0a2c91",
+      "after_sha256": "181a6e315f8ccc010f0f024e6e14f0a440b61cf346882288221fc10ed933019b",
+      "previous_full_audit_sha256": "181a6e315f8ccc010f0f024e6e14f0a440b61cf346882288221fc10ed933019b"
+    },
+    {
+      "path": "frontend/public/data/city-research/IA.json",
+      "before_sha256": "003869ced1da7537294d378ced8bf588d433cfb57eb531ed8aad1f024a6d521a",
+      "previous_refinement_sha256": "003869ced1da7537294d378ced8bf588d433cfb57eb531ed8aad1f024a6d521a",
+      "after_sha256": "d56f2c25c6c756500daca61343b3f8cdc768f0dbcdb97de23c19b7858b31992d",
+      "previous_full_audit_sha256": "d56f2c25c6c756500daca61343b3f8cdc768f0dbcdb97de23c19b7858b31992d"
+    },
+    {
+      "path": "frontend/public/data/city-research/ID.json",
+      "before_sha256": "49f4520ff01e836b11f24eacc12bcd8ac8bb54643ac95fe254c13345fd69d615",
+      "previous_refinement_sha256": "49f4520ff01e836b11f24eacc12bcd8ac8bb54643ac95fe254c13345fd69d615",
+      "after_sha256": "04a993a2fe771d67407da151c318fd2911a28f0d614fa607c7956bbcead20062",
+      "previous_full_audit_sha256": "04a993a2fe771d67407da151c318fd2911a28f0d614fa607c7956bbcead20062"
+    },
+    {
+      "path": "frontend/public/data/city-research/IL.json",
+      "before_sha256": "7b89cfb157faa20d505fd5e0066df1a54e4e5daab219722b5033585cbf13c400",
+      "previous_refinement_sha256": "7b89cfb157faa20d505fd5e0066df1a54e4e5daab219722b5033585cbf13c400",
+      "after_sha256": "1195d1818c53d12afb5536d6c8922e1324aa7dea714a774a55d539ae9e5810d1",
+      "previous_full_audit_sha256": "1195d1818c53d12afb5536d6c8922e1324aa7dea714a774a55d539ae9e5810d1"
+    },
+    {
+      "path": "frontend/public/data/city-research/IN.json",
+      "before_sha256": "96496d6558622a5341016a20a2755c1ef0b5b5b627f27627e3841f24a179a528",
+      "previous_refinement_sha256": "96496d6558622a5341016a20a2755c1ef0b5b5b627f27627e3841f24a179a528",
+      "after_sha256": "0cf3eb70f37714367d4c2bc41b70628171cab28e81098ecbbdbd23e11bc41836",
+      "previous_full_audit_sha256": "0cf3eb70f37714367d4c2bc41b70628171cab28e81098ecbbdbd23e11bc41836"
+    },
+    {
+      "path": "frontend/public/data/city-research/KS.json",
+      "before_sha256": "31e29e257b5f3b40bda46bded12c04702b36e351cf28c71b71a0a47cd0a05f63",
+      "previous_refinement_sha256": "31e29e257b5f3b40bda46bded12c04702b36e351cf28c71b71a0a47cd0a05f63",
+      "after_sha256": "a3857dd5baaae9ae37480431f76704ed03848ecbb084bd07d36745eabc55ee4d",
+      "previous_full_audit_sha256": "a3857dd5baaae9ae37480431f76704ed03848ecbb084bd07d36745eabc55ee4d"
+    },
+    {
+      "path": "frontend/public/data/city-research/KY.json",
+      "before_sha256": "26e71600f9378cc6e417b8c0f1153b6685da136ff89737e75a182975dfac375c",
+      "previous_refinement_sha256": "26e71600f9378cc6e417b8c0f1153b6685da136ff89737e75a182975dfac375c",
+      "after_sha256": "38cb0383b80ec3223b40751a2ee992c9b93a64af515595b5ed4774bbfd2384c3",
+      "previous_full_audit_sha256": "38cb0383b80ec3223b40751a2ee992c9b93a64af515595b5ed4774bbfd2384c3"
+    },
+    {
+      "path": "frontend/public/data/city-research/LA.json",
+      "before_sha256": "dae5a9adaf6fefab8e7b35a722db3ca93ba628a1366e6d02ec8f5d634fbaf294",
+      "previous_refinement_sha256": "dae5a9adaf6fefab8e7b35a722db3ca93ba628a1366e6d02ec8f5d634fbaf294",
+      "after_sha256": "76ec8c99ad2286215925ce200870d3538d990716c6084147a6cbac4940aaaee7",
+      "previous_full_audit_sha256": "76ec8c99ad2286215925ce200870d3538d990716c6084147a6cbac4940aaaee7"
+    },
+    {
+      "path": "frontend/public/data/city-research/MA.json",
+      "before_sha256": "8db459656f545d57fee670a526124325eafa233e572a19c1f8a0cabc9b251620",
+      "previous_refinement_sha256": "8db459656f545d57fee670a526124325eafa233e572a19c1f8a0cabc9b251620",
+      "after_sha256": "f329c3f10d7012c54b1379388267ae4e70ef708d00e6326ff81d14e628b6cad7",
+      "previous_full_audit_sha256": "f329c3f10d7012c54b1379388267ae4e70ef708d00e6326ff81d14e628b6cad7"
+    },
+    {
+      "path": "frontend/public/data/city-research/MD.json",
+      "before_sha256": "ebdc935ec1f853a0104de24ed026d1f06dbbc99f6cbaecb7c034a930ea1ae7a9",
+      "previous_refinement_sha256": "ebdc935ec1f853a0104de24ed026d1f06dbbc99f6cbaecb7c034a930ea1ae7a9",
+      "after_sha256": "a3430976c403ba0e7c9b428c2f29b27f27d6b6923bb3b0e2d65caf5af3ea2e4e",
+      "previous_full_audit_sha256": "a3430976c403ba0e7c9b428c2f29b27f27d6b6923bb3b0e2d65caf5af3ea2e4e"
+    },
+    {
+      "path": "frontend/public/data/city-research/ME.json",
+      "before_sha256": "1267d31e4c6bd1810019c4291141227dfa3228867e07ac6cdd32c6e4014f0af4",
+      "previous_refinement_sha256": "1267d31e4c6bd1810019c4291141227dfa3228867e07ac6cdd32c6e4014f0af4",
+      "after_sha256": "6c82ea6984abde67550d4608a04af181c6cbd0fb2049e66fd5b3bd75d379e050",
+      "previous_full_audit_sha256": "6c82ea6984abde67550d4608a04af181c6cbd0fb2049e66fd5b3bd75d379e050"
+    },
+    {
+      "path": "frontend/public/data/city-research/MI.json",
+      "before_sha256": "5e46d40e37263909e48acd6edac90d322ef501f702fd3e219f4f525ab7aae674",
+      "previous_refinement_sha256": "5e46d40e37263909e48acd6edac90d322ef501f702fd3e219f4f525ab7aae674",
+      "after_sha256": "3d436b0aecb6e019de2a5f769806ba6e57adbdd52ff35e363c70233c0d28c804",
+      "previous_full_audit_sha256": "3d436b0aecb6e019de2a5f769806ba6e57adbdd52ff35e363c70233c0d28c804"
+    },
+    {
+      "path": "frontend/public/data/city-research/MN.json",
+      "before_sha256": "725af79df03fc68fb8637524c16b5d14bdc13af309aa820ce53d84430148fb82",
+      "previous_refinement_sha256": "725af79df03fc68fb8637524c16b5d14bdc13af309aa820ce53d84430148fb82",
+      "after_sha256": "d9fe53234c1b372887571c4bff965393217b71c530fc76107b63b874d1eed65f",
+      "previous_full_audit_sha256": "d9fe53234c1b372887571c4bff965393217b71c530fc76107b63b874d1eed65f"
+    },
+    {
+      "path": "frontend/public/data/city-research/MO.json",
+      "before_sha256": "0fbea5130e07d3e791c95d8bcf0fad50b5564212ebf23bb6209c67ba1fc7f2e1",
+      "previous_refinement_sha256": "0fbea5130e07d3e791c95d8bcf0fad50b5564212ebf23bb6209c67ba1fc7f2e1",
+      "after_sha256": "2910ed2a924e1933967290ee117f168f7a9636021abd61e183098799ff662001",
+      "previous_full_audit_sha256": "2910ed2a924e1933967290ee117f168f7a9636021abd61e183098799ff662001"
+    },
+    {
+      "path": "frontend/public/data/city-research/MS.json",
+      "before_sha256": "3c3f48ba29322f3cb5429b150436f526ed9843d706734903b2878f45f2a6193c",
+      "previous_refinement_sha256": "3c3f48ba29322f3cb5429b150436f526ed9843d706734903b2878f45f2a6193c",
+      "after_sha256": "71ed8341bd6c3dac5b45cfaaf872431eb33e66df8b1d3180111b141768774357",
+      "previous_full_audit_sha256": "71ed8341bd6c3dac5b45cfaaf872431eb33e66df8b1d3180111b141768774357"
+    },
+    {
+      "path": "frontend/public/data/city-research/MT.json",
+      "before_sha256": "d7b64fca0c4229c3cac18b6e2ff40e8be2490f3d9618d5583aa23c167172c454",
+      "previous_refinement_sha256": "d7b64fca0c4229c3cac18b6e2ff40e8be2490f3d9618d5583aa23c167172c454",
+      "after_sha256": "a7e36eac3656930456de6bb12e8581efe0d3c3c21e5f1c7aa520b8fcfbb910ec",
+      "previous_full_audit_sha256": "a7e36eac3656930456de6bb12e8581efe0d3c3c21e5f1c7aa520b8fcfbb910ec"
+    },
+    {
+      "path": "frontend/public/data/city-research/NC.json",
+      "before_sha256": "8d3a37c9bf87723e23537d394df311f2d3f501987f68bd24d30ff7da479d8d01",
+      "previous_refinement_sha256": "8d3a37c9bf87723e23537d394df311f2d3f501987f68bd24d30ff7da479d8d01",
+      "after_sha256": "f22dbd9637db62c33124ca12fd48266329d33af99d7151b9784b165a7c19f430",
+      "previous_full_audit_sha256": "f22dbd9637db62c33124ca12fd48266329d33af99d7151b9784b165a7c19f430"
+    },
+    {
+      "path": "frontend/public/data/city-research/NE.json",
+      "before_sha256": "ff3cc148399516a0d0ef2dbb1083ec667d68d83cd6d454f091d71eac931aa09d",
+      "previous_refinement_sha256": "ff3cc148399516a0d0ef2dbb1083ec667d68d83cd6d454f091d71eac931aa09d",
+      "after_sha256": "9a71805fea28a7d08f6f3c0b01d4c201a7561a8b35db82d6ec6e842498f7f008",
+      "previous_full_audit_sha256": "9a71805fea28a7d08f6f3c0b01d4c201a7561a8b35db82d6ec6e842498f7f008"
+    },
+    {
+      "path": "frontend/public/data/city-research/NJ.json",
+      "before_sha256": "17dc256979fbb65931e6e0ca1f249039f388152c921fa72dbf780847f146bc40",
+      "previous_refinement_sha256": "17dc256979fbb65931e6e0ca1f249039f388152c921fa72dbf780847f146bc40",
+      "after_sha256": "37fb22eb5790290e4f0232ebc844b19e3b5e568bbc9b39c82330a477deef6cd3",
+      "previous_full_audit_sha256": "37fb22eb5790290e4f0232ebc844b19e3b5e568bbc9b39c82330a477deef6cd3"
+    },
+    {
+      "path": "frontend/public/data/city-research/NM.json",
+      "before_sha256": "fc2d4b9132963dc5c48302081559899549f5ff9d0d637043454255d0f7111cdb",
+      "previous_refinement_sha256": "fc2d4b9132963dc5c48302081559899549f5ff9d0d637043454255d0f7111cdb",
+      "after_sha256": "0eb73a2976609c087022bf23c5e09a8f93f16767da45617f073131fcd0c353f4",
+      "previous_full_audit_sha256": "0eb73a2976609c087022bf23c5e09a8f93f16767da45617f073131fcd0c353f4"
+    },
+    {
+      "path": "frontend/public/data/city-research/NY.json",
+      "before_sha256": "e3cd9decb5ca15fe6334854b306278b351861b31210fffc231d3c6de48b7ffec",
+      "previous_refinement_sha256": "e3cd9decb5ca15fe6334854b306278b351861b31210fffc231d3c6de48b7ffec",
+      "after_sha256": "5a03080ae86aca5cc09dbcfaac5037c033eea18760add74800495db9e8ee3fbe",
+      "previous_full_audit_sha256": "5a03080ae86aca5cc09dbcfaac5037c033eea18760add74800495db9e8ee3fbe"
+    },
+    {
+      "path": "frontend/public/data/city-research/OH.json",
+      "before_sha256": "b6784cc7f3042473b202e01af0311500852ecdfca0b9e60918fcfcf42c05720e",
+      "previous_refinement_sha256": "b6784cc7f3042473b202e01af0311500852ecdfca0b9e60918fcfcf42c05720e",
+      "after_sha256": "afb36feaa39ce243d6d4d3256a316a92458b85f152f5b0779f3ccf8951417da9",
+      "previous_full_audit_sha256": "afb36feaa39ce243d6d4d3256a316a92458b85f152f5b0779f3ccf8951417da9"
+    },
+    {
+      "path": "frontend/public/data/city-research/OK.json",
+      "before_sha256": "00a906f62e9a2a748ffd8483969e05cd3302e78bb3ea95099523a59a7d1dc6b2",
+      "previous_refinement_sha256": "00a906f62e9a2a748ffd8483969e05cd3302e78bb3ea95099523a59a7d1dc6b2",
+      "after_sha256": "117318c9c490e60af9bd17beef8a1e6a21148bdce0d5905661e6b990bc9cd6a3",
+      "previous_full_audit_sha256": "117318c9c490e60af9bd17beef8a1e6a21148bdce0d5905661e6b990bc9cd6a3"
+    },
+    {
+      "path": "frontend/public/data/city-research/OR.json",
+      "before_sha256": "52d0ceb029c96c2e7ade2eb26aff48b5d385f2a543a5271c1e7b2289ebdb5b28",
+      "previous_refinement_sha256": "52d0ceb029c96c2e7ade2eb26aff48b5d385f2a543a5271c1e7b2289ebdb5b28",
+      "after_sha256": "78cadb1370ed4b41af8495d2e59df0a3f559538fcd1f3df2ffabe1a26ff93f8d",
+      "previous_full_audit_sha256": "78cadb1370ed4b41af8495d2e59df0a3f559538fcd1f3df2ffabe1a26ff93f8d"
+    },
+    {
+      "path": "frontend/public/data/city-research/PA.json",
+      "before_sha256": "cee64f547af638b3f986e6eba78628d1f062ba0364e8ffc5eb8caa291d8e3cf3",
+      "previous_refinement_sha256": "cee64f547af638b3f986e6eba78628d1f062ba0364e8ffc5eb8caa291d8e3cf3",
+      "after_sha256": "98719f26bf7875a950f0ad409941698783e66e324b085f8acd855da221bd0c47",
+      "previous_full_audit_sha256": "98719f26bf7875a950f0ad409941698783e66e324b085f8acd855da221bd0c47"
+    },
+    {
+      "path": "frontend/public/data/city-research/SC.json",
+      "before_sha256": "0de1f364ece55e79ee1f1bcbaa533006a781015778711689c85230faa4ef58b9",
+      "previous_refinement_sha256": "0de1f364ece55e79ee1f1bcbaa533006a781015778711689c85230faa4ef58b9",
+      "after_sha256": "d9efabecff55ed0cbe65d28a90c01ed792afa17012ab3ee93b427ea1c52d3333",
+      "previous_full_audit_sha256": "d9efabecff55ed0cbe65d28a90c01ed792afa17012ab3ee93b427ea1c52d3333"
+    },
+    {
+      "path": "frontend/public/data/city-research/SD.json",
+      "before_sha256": "02eafeb870870b8e0a84e31baac7e4dad835fe577b32efe0bff595a53322c1d7",
+      "previous_refinement_sha256": "02eafeb870870b8e0a84e31baac7e4dad835fe577b32efe0bff595a53322c1d7",
+      "after_sha256": "0d8b63e05750f7aca72dfa505ca1eb460caf0da8dc216c5fa2373c306e9fe1c6",
+      "previous_full_audit_sha256": "0d8b63e05750f7aca72dfa505ca1eb460caf0da8dc216c5fa2373c306e9fe1c6"
+    },
+    {
+      "path": "frontend/public/data/city-research/TN.json",
+      "before_sha256": "8b3c51992ba305a87fcdaea6bc13cece568058292826f16df0eb1dbf945cb22f",
+      "previous_refinement_sha256": "8b3c51992ba305a87fcdaea6bc13cece568058292826f16df0eb1dbf945cb22f",
+      "after_sha256": "80bd2285898d50dfea36e3711f215566957ec75570dd1879c951e19a583fef95",
+      "previous_full_audit_sha256": "80bd2285898d50dfea36e3711f215566957ec75570dd1879c951e19a583fef95"
+    },
+    {
+      "path": "frontend/public/data/city-research/TX.json",
+      "before_sha256": "1e4ed7ca1ceebc0c455cf9a77fa16dfc2c590ae8e8b4a490b1654721eb21f5a7",
+      "previous_refinement_sha256": "1e4ed7ca1ceebc0c455cf9a77fa16dfc2c590ae8e8b4a490b1654721eb21f5a7",
+      "after_sha256": "ac5622dadd4145dfaa996bc0b99e73124ced3e48a0f642505ec16defcc8149a8",
+      "previous_full_audit_sha256": "ac5622dadd4145dfaa996bc0b99e73124ced3e48a0f642505ec16defcc8149a8"
+    },
+    {
+      "path": "frontend/public/data/city-research/UT.json",
+      "before_sha256": "006f4ed2fee135e9d33b5cbc2e357231267f68a0ac71daa01ee13f04b9ebfdb9",
+      "previous_refinement_sha256": "006f4ed2fee135e9d33b5cbc2e357231267f68a0ac71daa01ee13f04b9ebfdb9",
+      "after_sha256": "7eedc1e724740faa066133a33faa4187a779ef5f52aafba228e6d2a205289fe9",
+      "previous_full_audit_sha256": "7eedc1e724740faa066133a33faa4187a779ef5f52aafba228e6d2a205289fe9"
+    },
+    {
+      "path": "frontend/public/data/city-research/VA.json",
+      "before_sha256": "dc0ce3d7ba6dcc6b87791b0e98944d424fefc5137100459baec7f446bb8017c3",
+      "previous_refinement_sha256": "dc0ce3d7ba6dcc6b87791b0e98944d424fefc5137100459baec7f446bb8017c3",
+      "after_sha256": "7bff693ed87e92d40eeb3269b3b7214cb7dedf197a5bda301ad01e868fe42018",
+      "previous_full_audit_sha256": "7bff693ed87e92d40eeb3269b3b7214cb7dedf197a5bda301ad01e868fe42018"
+    },
+    {
+      "path": "frontend/public/data/city-research/WI.json",
+      "before_sha256": "9182cda1b7fb16d06451245c442ac89cbaec689229f03ce5733a3aa839f80f23",
+      "previous_refinement_sha256": "9182cda1b7fb16d06451245c442ac89cbaec689229f03ce5733a3aa839f80f23",
+      "after_sha256": "5f02cb9878103a48232ffdfc1891c417a10db41a7229daec031ddb998426bcc7",
+      "previous_full_audit_sha256": "5f02cb9878103a48232ffdfc1891c417a10db41a7229daec031ddb998426bcc7"
+    },
+    {
+      "path": "frontend/public/data/city-research/WV.json",
+      "before_sha256": "c5fbdca9be6e7d03b3484f7a6a7a4990845316335b636ba42b42f27e49bebb5f",
+      "previous_refinement_sha256": "c5fbdca9be6e7d03b3484f7a6a7a4990845316335b636ba42b42f27e49bebb5f",
+      "after_sha256": "bd97f2d56204fd21b3cdfec1f664c6e72c1b296f661e14ff38aea67d8e7ed0f3",
+      "previous_full_audit_sha256": "bd97f2d56204fd21b3cdfec1f664c6e72c1b296f661e14ff38aea67d8e7ed0f3"
+    },
+    {
+      "path": "frontend/public/data/city-research/WY.json",
+      "before_sha256": "89dd2faafcb1bcd6e14eb03ebd2ceff89f51f4d5ccaf8fcc815af7c5341a4e98",
+      "previous_refinement_sha256": "89dd2faafcb1bcd6e14eb03ebd2ceff89f51f4d5ccaf8fcc815af7c5341a4e98",
+      "after_sha256": "759a45fddb4543eebfcf001fad4ffa3770717d302f85b874dc3fae5dd99d3b56",
+      "previous_full_audit_sha256": "759a45fddb4543eebfcf001fad4ffa3770717d302f85b874dc3fae5dd99d3b56"
+    },
+    {
+      "path": "frontend/public/data/lookup/phase2-city-search/u.json",
+      "before_sha256": "87291a667ddd933d20ab653fa0f4e964adc71bca4ce3a7f0c661c5db7eb666b2",
+      "previous_refinement_sha256": "87291a667ddd933d20ab653fa0f4e964adc71bca4ce3a7f0c661c5db7eb666b2",
+      "previous_full_audit_sha256": "87291a667ddd933d20ab653fa0f4e964adc71bca4ce3a7f0c661c5db7eb666b2",
+      "after_sha256": "991ca6f0f60d5eea60ad4cfcd6a2e33cf08ad2af86d60edb5a772e86effbd364"
+    },
+    {
+      "path": "frontend/public/data/lookup/phase2-city-search/y.json",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "891fe02d6bb4aaafa014e10641568044a6c9856b85bd521b2977773a5c77f38b"
+    },
+    {
+      "path": "frontend/public/data/lookup/phase2-city-search/z.json",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "b03b2da1b704ae6ee2a155fa83f2de0936b81ea6b5c56cf4854ba8fd71576904"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/AK.json",
+      "before_sha256": "298fdba585bd90416c4886bd9ddcae23fe44c5f406d683c1b704ada4aa7319a7",
+      "previous_refinement_sha256": "298fdba585bd90416c4886bd9ddcae23fe44c5f406d683c1b704ada4aa7319a7",
+      "previous_full_audit_sha256": "298fdba585bd90416c4886bd9ddcae23fe44c5f406d683c1b704ada4aa7319a7",
+      "after_sha256": "66894a01b89093dd8ab5b80c4bfbdcf81b2a0c88abc3b735002cbec044d86ec4"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/AL.json",
+      "before_sha256": "528748627f009a252398f33881dd0517866d1c00a8331d5834a4ebd9d957f2e5",
+      "previous_refinement_sha256": "528748627f009a252398f33881dd0517866d1c00a8331d5834a4ebd9d957f2e5",
+      "previous_full_audit_sha256": "528748627f009a252398f33881dd0517866d1c00a8331d5834a4ebd9d957f2e5",
+      "after_sha256": "bb18984bc2aedf81888431361bb969dcc9aa3958962f2568698f8f89a2bc37a8"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/AR.json",
+      "before_sha256": "dd85c2c6088bc99c85fc2c1fdfa563d2f684fe7035e6dc57966fed84b5185887",
+      "previous_refinement_sha256": "dd85c2c6088bc99c85fc2c1fdfa563d2f684fe7035e6dc57966fed84b5185887",
+      "previous_full_audit_sha256": "dd85c2c6088bc99c85fc2c1fdfa563d2f684fe7035e6dc57966fed84b5185887",
+      "after_sha256": "3784aaba54d4976f39249c747161e900f413fb78353bb4661e58e57535df5a2a"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/HI.json",
+      "before_sha256": "c8361bcd90eb1398f170e1e03deed7297db5ee3fa4a30a0c75264262ee7bd593",
+      "previous_refinement_sha256": "c8361bcd90eb1398f170e1e03deed7297db5ee3fa4a30a0c75264262ee7bd593",
+      "previous_full_audit_sha256": "c8361bcd90eb1398f170e1e03deed7297db5ee3fa4a30a0c75264262ee7bd593",
+      "after_sha256": "32eff6263de9dee92aeab87bdca4664761900a971d1355dc311ae0bcb39c3ca8"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/IA.json",
+      "before_sha256": "a074daa0765456090ce135f267f05758ad55fcf02bfa16ac81c468b3b697603e",
+      "previous_refinement_sha256": "a074daa0765456090ce135f267f05758ad55fcf02bfa16ac81c468b3b697603e",
+      "previous_full_audit_sha256": "a074daa0765456090ce135f267f05758ad55fcf02bfa16ac81c468b3b697603e",
+      "after_sha256": "466f0980f4d5e6ed26abc6e3ce73b33dc2011e2f71c50cde6637fbd943e1442a"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/KS.json",
+      "before_sha256": "4d83d2fbc0cb666c3f8aaa1367c6d6c10a21482bbb337634ea4ffd05864a3b31",
+      "previous_refinement_sha256": "4d83d2fbc0cb666c3f8aaa1367c6d6c10a21482bbb337634ea4ffd05864a3b31",
+      "previous_full_audit_sha256": "4d83d2fbc0cb666c3f8aaa1367c6d6c10a21482bbb337634ea4ffd05864a3b31",
+      "after_sha256": "923f42689f70f69330a67b292a36e8e410a0cb6ff1281078313d7b276e141f1a"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/LA.json",
+      "before_sha256": "1b872e5735180784d98c75e3259c6a7ed05910a0f935dfc648f6ff394feeae17",
+      "previous_refinement_sha256": "1b872e5735180784d98c75e3259c6a7ed05910a0f935dfc648f6ff394feeae17",
+      "previous_full_audit_sha256": "1b872e5735180784d98c75e3259c6a7ed05910a0f935dfc648f6ff394feeae17",
+      "after_sha256": "d1e69aaf344a12c22475178085e44a4e8967ce8f4d16d4357a4f05d54162a054"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/MA.json",
+      "before_sha256": "73a83c7ca47926dbe9afee29e2ada4bb215ce3f3ac5a93fa731b8de8c0269b20",
+      "previous_refinement_sha256": "73a83c7ca47926dbe9afee29e2ada4bb215ce3f3ac5a93fa731b8de8c0269b20",
+      "previous_full_audit_sha256": "73a83c7ca47926dbe9afee29e2ada4bb215ce3f3ac5a93fa731b8de8c0269b20",
+      "after_sha256": "5587c8b8a66b279827aa79427f4050ce9904be2f49495a690cdbfcb69ed04ada"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/MN.json",
+      "before_sha256": "ec96e2dd41a50ede8807ce73a96f17d56b719a1c38bf3f2c3f5ba62ba07631e8",
+      "previous_refinement_sha256": "ec96e2dd41a50ede8807ce73a96f17d56b719a1c38bf3f2c3f5ba62ba07631e8",
+      "previous_full_audit_sha256": "ec96e2dd41a50ede8807ce73a96f17d56b719a1c38bf3f2c3f5ba62ba07631e8",
+      "after_sha256": "752e45cbcda820ab7f34eb49aa3dfe94dac1c16cfcd7ce908b10bf4fe308f519"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/MO.json",
+      "before_sha256": "78b1e227ce8fe874382eac55e63d670d161704264dc0ed46f0918087f228349b",
+      "previous_refinement_sha256": "78b1e227ce8fe874382eac55e63d670d161704264dc0ed46f0918087f228349b",
+      "previous_full_audit_sha256": "78b1e227ce8fe874382eac55e63d670d161704264dc0ed46f0918087f228349b",
+      "after_sha256": "1a6a3a86d0828fbc57dcaf89243a1f16a939b0c98f3d2efcd82e61be7ae4ce47"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/MS.json",
+      "before_sha256": "7ed22f2e860bc823f36e85df5d40edd2e17608b3fbb5b48206092acb725a92d2",
+      "previous_refinement_sha256": "7ed22f2e860bc823f36e85df5d40edd2e17608b3fbb5b48206092acb725a92d2",
+      "previous_full_audit_sha256": "7ed22f2e860bc823f36e85df5d40edd2e17608b3fbb5b48206092acb725a92d2",
+      "after_sha256": "c3140ba1275c0be199ad564b42ca618db0f795ca119dc29cf5077ca825ee5cd0"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/MT.json",
+      "before_sha256": "9d65fdba611e5723326594c7f5f4999a85f47c28f782ec8bef6bc94350f3869a",
+      "previous_refinement_sha256": "9d65fdba611e5723326594c7f5f4999a85f47c28f782ec8bef6bc94350f3869a",
+      "previous_full_audit_sha256": "9d65fdba611e5723326594c7f5f4999a85f47c28f782ec8bef6bc94350f3869a",
+      "after_sha256": "cb0aa158872ceb3e13bcda8151403f6e1db13e7a4fdd23306887fb6766d4a1ee"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/NE.json",
+      "before_sha256": "5da642c9b2372723cde7c6eb20c499c31c5856dd0fdbb5c40f8a3c30700e7cdf",
+      "previous_refinement_sha256": "5da642c9b2372723cde7c6eb20c499c31c5856dd0fdbb5c40f8a3c30700e7cdf",
+      "previous_full_audit_sha256": "5da642c9b2372723cde7c6eb20c499c31c5856dd0fdbb5c40f8a3c30700e7cdf",
+      "after_sha256": "9df9214ad432ce6977e23e5841b20b8bd250488838e13440e605a65d8fa5db4c"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/NM.json",
+      "before_sha256": "3cc373c5fac66b6fbfd9bf271a8900ea4458c15b684e91a7188b1184b5d86dec",
+      "previous_refinement_sha256": "3cc373c5fac66b6fbfd9bf271a8900ea4458c15b684e91a7188b1184b5d86dec",
+      "previous_full_audit_sha256": "3cc373c5fac66b6fbfd9bf271a8900ea4458c15b684e91a7188b1184b5d86dec",
+      "after_sha256": "8167728fc175f8c5b9df50426959a3f4ef48a7102b03b9847288d3ff4b93bb9c"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/NV.json",
+      "before_sha256": "f826d69dadb9727159f15bd1d4dfbbb28de4497b16bf97a8e3bfa5ee5f306c10",
+      "previous_refinement_sha256": "f826d69dadb9727159f15bd1d4dfbbb28de4497b16bf97a8e3bfa5ee5f306c10",
+      "previous_full_audit_sha256": "f826d69dadb9727159f15bd1d4dfbbb28de4497b16bf97a8e3bfa5ee5f306c10",
+      "after_sha256": "59554b19cddc84ed53d1862cbd9455c90e9760ae4f7e1004e1ada2e734f81203"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/SD.json",
+      "before_sha256": "9ed3e583d4b06d113e74caef1c2403366db636d12ef9bb10b8eafd21e816b8a8",
+      "previous_refinement_sha256": "9ed3e583d4b06d113e74caef1c2403366db636d12ef9bb10b8eafd21e816b8a8",
+      "previous_full_audit_sha256": "9ed3e583d4b06d113e74caef1c2403366db636d12ef9bb10b8eafd21e816b8a8",
+      "after_sha256": "be4fb7602d91dd9f02a2e771eb7fb65ff8ebb60a4d1dac1ce9b8f1356b4b1cb2"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/TN.json",
+      "before_sha256": "729ffb99462af9a6e795585aeaefdd41b2574ba057c37eb3c27e29adbaea7ced",
+      "previous_refinement_sha256": "729ffb99462af9a6e795585aeaefdd41b2574ba057c37eb3c27e29adbaea7ced",
+      "previous_full_audit_sha256": "729ffb99462af9a6e795585aeaefdd41b2574ba057c37eb3c27e29adbaea7ced",
+      "after_sha256": "6614e36e6df5bec768fdd82caec804fa4643dd1269a07393365c7ec1aa1ee03d"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/UT.json",
+      "before_sha256": "77b944e7bc834fabaae529036b802550413f52a34b39d74ef800e7ea859562f4",
+      "previous_refinement_sha256": "77b944e7bc834fabaae529036b802550413f52a34b39d74ef800e7ea859562f4",
+      "previous_full_audit_sha256": "77b944e7bc834fabaae529036b802550413f52a34b39d74ef800e7ea859562f4",
+      "after_sha256": "cc8a39f17b65b7c5f15b4d9e28f396fb618087b3608f89ed9dbf6763ac96f8b6"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/WA.json",
+      "before_sha256": "b124c72c832d204354449944e4990bc50096ed2a225ab6f6f610762c52c96854",
+      "previous_refinement_sha256": "b124c72c832d204354449944e4990bc50096ed2a225ab6f6f610762c52c96854",
+      "previous_full_audit_sha256": "b124c72c832d204354449944e4990bc50096ed2a225ab6f6f610762c52c96854",
+      "after_sha256": "cee15262fe89d39da598f2885ec84458aff410d263e56f96067f424a71b6eee8"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/WV.json",
+      "before_sha256": "9354a1922e03f83e60050d141ac7fd7710d19f9b9e218f2ea13d1ab2a9aba9d9",
+      "previous_refinement_sha256": "9354a1922e03f83e60050d141ac7fd7710d19f9b9e218f2ea13d1ab2a9aba9d9",
+      "previous_full_audit_sha256": "9354a1922e03f83e60050d141ac7fd7710d19f9b9e218f2ea13d1ab2a9aba9d9",
+      "after_sha256": "603feb326e13325a0eb9992ba32a6dde66f7428a60d8a3643c710e59979192e0"
+    },
+    {
+      "path": "frontend/public/data/phase2-additional-guides/WY.json",
+      "before_sha256": "00d65d2d1c98d0a260f62e6c8010d31acdbb0f14f2c82147ac2dfdafc40363b5",
+      "previous_refinement_sha256": "00d65d2d1c98d0a260f62e6c8010d31acdbb0f14f2c82147ac2dfdafc40363b5",
+      "previous_full_audit_sha256": "00d65d2d1c98d0a260f62e6c8010d31acdbb0f14f2c82147ac2dfdafc40363b5",
+      "after_sha256": "2668f0dd2700786c2dc268ff09f132fbf60011a229b4c014c1db38d97ccfc05e"
+    },
+    {
+      "path": "frontend/public/data/phase2-city-supplements/NY.json",
+      "before_sha256": "1f88a0109048fa9a27b8965f3889d99b10527160ab14ecd164015fa96c4dad59",
+      "previous_refinement_sha256": "1f88a0109048fa9a27b8965f3889d99b10527160ab14ecd164015fa96c4dad59",
+      "after_sha256": "9718b6e48e2f27b590fa9120ccb656ba0f26e3ab0079df66b879f5059bb3960b",
+      "previous_full_audit_sha256": "9718b6e48e2f27b590fa9120ccb656ba0f26e3ab0079df66b879f5059bb3960b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AK/anchorage.json",
+      "before_sha256": "1f867b514f3c90b3f17fc2cae40912a640d21e1e6b1aa70d68fcbd1afb750e26",
+      "previous_refinement_sha256": "1f867b514f3c90b3f17fc2cae40912a640d21e1e6b1aa70d68fcbd1afb750e26",
+      "after_sha256": "e85a10d6c66aace5aae7c17478070700c59937305c2ba2a2927f4078323593ab",
+      "previous_full_audit_sha256": "e85a10d6c66aace5aae7c17478070700c59937305c2ba2a2927f4078323593ab"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AK/unalaska.json",
+      "before_sha256": "cd08676713369a5c7d7c2f05b1aa828459ca604108df2369fb9ad2517a45558d",
+      "previous_refinement_sha256": "cd08676713369a5c7d7c2f05b1aa828459ca604108df2369fb9ad2517a45558d",
+      "previous_full_audit_sha256": "cd08676713369a5c7d7c2f05b1aa828459ca604108df2369fb9ad2517a45558d",
+      "after_sha256": "cf107b39801844cf08bc6310a6d714006f8c1347483a7bf6c102e5e05e7ebb3e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/adamsville.json",
+      "before_sha256": "0a674a68955b65e2cc1054480ac172f8b7c79a3ec974b739374ed875e44721d5",
+      "previous_refinement_sha256": "0a674a68955b65e2cc1054480ac172f8b7c79a3ec974b739374ed875e44721d5",
+      "previous_full_audit_sha256": "0a674a68955b65e2cc1054480ac172f8b7c79a3ec974b739374ed875e44721d5",
+      "after_sha256": "561994b7643d0d7ffe34a64c7ee7c78a70991055592bd7c41009e7a944bb319d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/alabaster.json",
+      "before_sha256": "7d81896e1a5884c88d12c847bd2938badbe4659f56104618b88207e0f5c6c3e2",
+      "previous_refinement_sha256": "7d81896e1a5884c88d12c847bd2938badbe4659f56104618b88207e0f5c6c3e2",
+      "previous_full_audit_sha256": "7d81896e1a5884c88d12c847bd2938badbe4659f56104618b88207e0f5c6c3e2",
+      "after_sha256": "fee5d939b1d27761c3594b1914cc4f4f211b02f50ed79e47418433ae5baa05ea"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/bessemer.json",
+      "before_sha256": "5096a29b07a6f72b6d2063e48e61bd2c13ffb078614f5a92808fb81c3982a1cd",
+      "previous_refinement_sha256": "5096a29b07a6f72b6d2063e48e61bd2c13ffb078614f5a92808fb81c3982a1cd",
+      "previous_full_audit_sha256": "5096a29b07a6f72b6d2063e48e61bd2c13ffb078614f5a92808fb81c3982a1cd",
+      "after_sha256": "f455f79c6563588bbfd499e1622f4fe3ce6c5c3a5079c1caedb075f472137d1a"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/gadsden.json",
+      "before_sha256": "3b9074bbc6dbb546f8807f197e213210c00ca9747938f8c12a61da4af860f61c",
+      "previous_refinement_sha256": "3b9074bbc6dbb546f8807f197e213210c00ca9747938f8c12a61da4af860f61c",
+      "previous_full_audit_sha256": "3b9074bbc6dbb546f8807f197e213210c00ca9747938f8c12a61da4af860f61c",
+      "after_sha256": "b5d0a8115e6b79e4057f8cd58cfb1d839128e6d7164b5e7cecadf7da8fb07b6a"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/guntersville.json",
+      "before_sha256": "d7b1c457855fd27b0b8165e32456141943c53699b6bcbb3ce00d8b75d7b921f6",
+      "previous_refinement_sha256": "d7b1c457855fd27b0b8165e32456141943c53699b6bcbb3ce00d8b75d7b921f6",
+      "previous_full_audit_sha256": "d7b1c457855fd27b0b8165e32456141943c53699b6bcbb3ce00d8b75d7b921f6",
+      "after_sha256": "fe618f45de78372acc8705619d5fe573bf8efa04663d6a3af7b0ce90cc6f5341"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/mccalla.json",
+      "before_sha256": "5e5120ce34302d7b0055c7f844436056ac193edd6ce2aaf50cba2bdf2e75dc27",
+      "previous_refinement_sha256": "5e5120ce34302d7b0055c7f844436056ac193edd6ce2aaf50cba2bdf2e75dc27",
+      "previous_full_audit_sha256": "5e5120ce34302d7b0055c7f844436056ac193edd6ce2aaf50cba2bdf2e75dc27",
+      "after_sha256": "dd097942f590a1fb62e554471b12152b2f4a6a38b209aad3af6298566a8a38b6"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/oxford.json",
+      "before_sha256": "74484019a21ddf5be1a0a5c869b1b33d4461dfd2824160b893899fba0ca21508",
+      "previous_refinement_sha256": "74484019a21ddf5be1a0a5c869b1b33d4461dfd2824160b893899fba0ca21508",
+      "previous_full_audit_sha256": "74484019a21ddf5be1a0a5c869b1b33d4461dfd2824160b893899fba0ca21508",
+      "after_sha256": "957c0eceb6544b055454da58f2dc8861d1879e6682205f583ad89a2c77db2562"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/pell-city.json",
+      "before_sha256": "59a9aec8b063c13a75994916effca0e95141418a9b13f9e8fe136f0a0d2cd6de",
+      "previous_refinement_sha256": "59a9aec8b063c13a75994916effca0e95141418a9b13f9e8fe136f0a0d2cd6de",
+      "previous_full_audit_sha256": "59a9aec8b063c13a75994916effca0e95141418a9b13f9e8fe136f0a0d2cd6de",
+      "after_sha256": "8dfc9b9b9e78fe80fbb8e2cce432126a988f29bb453af71550d895f0a8a8a722"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/phenix-city.json",
+      "before_sha256": "a146f3317c9219e9c31fd795168ca2323348a5d2e8149e691963e805f843a70b",
+      "previous_refinement_sha256": "a146f3317c9219e9c31fd795168ca2323348a5d2e8149e691963e805f843a70b",
+      "previous_full_audit_sha256": "a146f3317c9219e9c31fd795168ca2323348a5d2e8149e691963e805f843a70b",
+      "after_sha256": "e5b6b83f892d4e366bfa97cd371f175aa1832739f913e046e7dcc49d73f6a11d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/pike-road.json",
+      "before_sha256": "15444b6b4e9ddcfeb2a6c0c844202141a33d9825778707c8110eee8250f65741",
+      "previous_refinement_sha256": "15444b6b4e9ddcfeb2a6c0c844202141a33d9825778707c8110eee8250f65741",
+      "previous_full_audit_sha256": "15444b6b4e9ddcfeb2a6c0c844202141a33d9825778707c8110eee8250f65741",
+      "after_sha256": "ec9ba9dffecb13f4ffa3568df800c4b84656c755ff5343929f8d9aa4ff35cb1d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/scottsboro.json",
+      "before_sha256": "e2d2ae6393e9a539f5ac2d0359402fb5b3222a1c7c22bbe5eff3a8c379764344",
+      "previous_refinement_sha256": "e2d2ae6393e9a539f5ac2d0359402fb5b3222a1c7c22bbe5eff3a8c379764344",
+      "previous_full_audit_sha256": "e2d2ae6393e9a539f5ac2d0359402fb5b3222a1c7c22bbe5eff3a8c379764344",
+      "after_sha256": "67ad978b8986f28ddce6aecf0f35a93177648173c217e9b5a240f69876dd7c0f"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AL/sylacauga.json",
+      "before_sha256": "e8d89b12ad29802d9c84fdae1f0ba139fdd0ee3c3f9463c391f457dc0cad762a",
+      "previous_refinement_sha256": "e8d89b12ad29802d9c84fdae1f0ba139fdd0ee3c3f9463c391f457dc0cad762a",
+      "previous_full_audit_sha256": "e8d89b12ad29802d9c84fdae1f0ba139fdd0ee3c3f9463c391f457dc0cad762a",
+      "after_sha256": "9c9d31dfc8f2e8e546ca44803defb587f3d7ef8e4cb537a08c690c2a960b311b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AR/bryant.json",
+      "before_sha256": "4407c60ff48e313f1404b2a865f9978eb91413204670651f5305aef46a169f6b",
+      "previous_refinement_sha256": "4407c60ff48e313f1404b2a865f9978eb91413204670651f5305aef46a169f6b",
+      "previous_full_audit_sha256": "4407c60ff48e313f1404b2a865f9978eb91413204670651f5305aef46a169f6b",
+      "after_sha256": "955e77d640eceb5454f8ee284cff21dfc98e77d0dc4200f67c875fffb85f4295"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AR/russellville.json",
+      "before_sha256": "788a232bfa20a079863c0c1382e97ac8e49eb525048d0d8fb9faa971c276aa2d",
+      "previous_refinement_sha256": "788a232bfa20a079863c0c1382e97ac8e49eb525048d0d8fb9faa971c276aa2d",
+      "previous_full_audit_sha256": "788a232bfa20a079863c0c1382e97ac8e49eb525048d0d8fb9faa971c276aa2d",
+      "after_sha256": "3350fc0884ec59097168c5e5b8ef3780c8a4cd29f9a964345c254ccd90d918ed"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AZ/flagstaff.json",
+      "before_sha256": "321b0e803ccc7a0acc6ba3c24e2907b5642d7a24f2c29e104a7e055c0b013f05",
+      "previous_refinement_sha256": "321b0e803ccc7a0acc6ba3c24e2907b5642d7a24f2c29e104a7e055c0b013f05",
+      "previous_full_audit_sha256": "321b0e803ccc7a0acc6ba3c24e2907b5642d7a24f2c29e104a7e055c0b013f05",
+      "after_sha256": "8aea20a2ff0e4a6df894563f0ddeaed59cde7b8fd941cc904d17c1aeb42360a2"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AZ/sierra-vista.json",
+      "before_sha256": "89859a46fe2ee007bf5987fce06d9607ab52cb15541b4a53e2648bd2fd6dc304",
+      "previous_refinement_sha256": "89859a46fe2ee007bf5987fce06d9607ab52cb15541b4a53e2648bd2fd6dc304",
+      "previous_full_audit_sha256": "89859a46fe2ee007bf5987fce06d9607ab52cb15541b4a53e2648bd2fd6dc304",
+      "after_sha256": "39d846b45028a85b0355eb45d0a762d8c5554ab26fb22960ed9bb9941e6907a5"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/AZ/yuma.json",
+      "before_sha256": "984f7e882f18e672620ea353346119970045c51f4a9f2abb79eb58f74640bacc",
+      "previous_refinement_sha256": "984f7e882f18e672620ea353346119970045c51f4a9f2abb79eb58f74640bacc",
+      "previous_full_audit_sha256": "984f7e882f18e672620ea353346119970045c51f4a9f2abb79eb58f74640bacc",
+      "after_sha256": "1e6ba593a795f113b7f0c32fa7c2290c53c4c0546d5311bee0fec96c1d664f68"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/alameda.json",
+      "before_sha256": "ba38c123f1c55ec49ee6f5275d47e831925a413dc4350180de41cb33cfae9d4f",
+      "previous_refinement_sha256": "ba38c123f1c55ec49ee6f5275d47e831925a413dc4350180de41cb33cfae9d4f",
+      "previous_full_audit_sha256": "ba38c123f1c55ec49ee6f5275d47e831925a413dc4350180de41cb33cfae9d4f",
+      "after_sha256": "8baf35c4fdb4f9ff5dbb34aeac94be12e25086f35503b6f43bd14d3e551d0bd9"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/apple-valley.json",
+      "before_sha256": "0a48c2930397ee15100d15ee4952e50dd2b6f31ef7fa8ab746a5a2d949462f37",
+      "previous_refinement_sha256": "0a48c2930397ee15100d15ee4952e50dd2b6f31ef7fa8ab746a5a2d949462f37",
+      "previous_full_audit_sha256": "0a48c2930397ee15100d15ee4952e50dd2b6f31ef7fa8ab746a5a2d949462f37",
+      "after_sha256": "788c5b0f693a56122b698fa3d9cc7967385997d6cb6838776f850055e6814269"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/chula-vista.json",
+      "before_sha256": "cc49c061f3d062377d8267b410f59f20c516eaeb86101c8c8284a685933735d7",
+      "previous_refinement_sha256": "cc49c061f3d062377d8267b410f59f20c516eaeb86101c8c8284a685933735d7",
+      "after_sha256": "0164e1aecc054549d70aa78201e1b6a8768c7c62634e64a1ca9f231c6718857b",
+      "previous_full_audit_sha256": "0164e1aecc054549d70aa78201e1b6a8768c7c62634e64a1ca9f231c6718857b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/costa-mesa.json",
+      "before_sha256": "2dd7e0d2b16d1f45aa2fd813c4a1f857203e5fa341ca662e40372f18789f94b0",
+      "previous_refinement_sha256": "2dd7e0d2b16d1f45aa2fd813c4a1f857203e5fa341ca662e40372f18789f94b0",
+      "previous_full_audit_sha256": "2dd7e0d2b16d1f45aa2fd813c4a1f857203e5fa341ca662e40372f18789f94b0",
+      "after_sha256": "7182d63883940825b2846a55df700c5798811609b421843ebf84fff5b2584116"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/lodi.json",
+      "before_sha256": "a1cb78348c1b67f261626a9e060891581b57ecfdbaea3635d21dfc67cb89130b",
+      "previous_refinement_sha256": "a1cb78348c1b67f261626a9e060891581b57ecfdbaea3635d21dfc67cb89130b",
+      "previous_full_audit_sha256": "a1cb78348c1b67f261626a9e060891581b57ecfdbaea3635d21dfc67cb89130b",
+      "after_sha256": "5550f472dfc19523b8d54289302a353a26d6e1808c543202ad5c4d84dffcbe30"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/los-angeles.json",
+      "before_sha256": "e275d5ed8f92e706370d8322bd4a5499db6c1f00ce50f671427822ee0a770617",
+      "previous_refinement_sha256": "e275d5ed8f92e706370d8322bd4a5499db6c1f00ce50f671427822ee0a770617",
+      "after_sha256": "97d9c559753c2a3ea46c12d190c731a2fb330cbf9af245a4e31ad9522694e70b",
+      "previous_full_audit_sha256": "97d9c559753c2a3ea46c12d190c731a2fb330cbf9af245a4e31ad9522694e70b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/murrieta.json",
+      "before_sha256": "a38af822a0bfbdebaef9939449357e68cf222a58633a3379575921706189213f",
+      "previous_refinement_sha256": "a38af822a0bfbdebaef9939449357e68cf222a58633a3379575921706189213f",
+      "previous_full_audit_sha256": "a38af822a0bfbdebaef9939449357e68cf222a58633a3379575921706189213f",
+      "after_sha256": "57f54a463822ab5792b15c12a885e7c6e25fe510752e98cf4c6374e981e6e7fc"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/novato.json",
+      "before_sha256": "b11c6f7bbdbd3deb7bc385c15455aeb90156f73e8af6ff0bc26c1c82c442960c",
+      "previous_refinement_sha256": "b11c6f7bbdbd3deb7bc385c15455aeb90156f73e8af6ff0bc26c1c82c442960c",
+      "previous_full_audit_sha256": "b11c6f7bbdbd3deb7bc385c15455aeb90156f73e8af6ff0bc26c1c82c442960c",
+      "after_sha256": "7d50d7a1466600d84b02257ddce27d1683fc8ea6cd4c6d8578317aac19a53040"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/oceanside.json",
+      "before_sha256": "7f54f0b6ae9e15fd521aae3e969e806616452bd8c447af92a907d15e32c1ff8d",
+      "previous_refinement_sha256": "7f54f0b6ae9e15fd521aae3e969e806616452bd8c447af92a907d15e32c1ff8d",
+      "after_sha256": "176c458ac55d0135aad11d843b3c44407ac9317826f75f64de2923b988b13ebf",
+      "previous_full_audit_sha256": "176c458ac55d0135aad11d843b3c44407ac9317826f75f64de2923b988b13ebf"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/ontario.json",
+      "before_sha256": "793f128c6bec5227f078132383d7fff234d45e74b8bbd7ed80349ee180a6cf8e",
+      "previous_refinement_sha256": "793f128c6bec5227f078132383d7fff234d45e74b8bbd7ed80349ee180a6cf8e",
+      "previous_full_audit_sha256": "793f128c6bec5227f078132383d7fff234d45e74b8bbd7ed80349ee180a6cf8e",
+      "after_sha256": "3d94d51cfec8f3cb7227e30280d7db4473d3f96126b28a1c3688ba840880b5f3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/palm-desert.json",
+      "before_sha256": "e2168d77ef8cc844dd1993adc820f2289bdda481329e8e6864ede6d6e58d9a43",
+      "previous_refinement_sha256": "e2168d77ef8cc844dd1993adc820f2289bdda481329e8e6864ede6d6e58d9a43",
+      "previous_full_audit_sha256": "e2168d77ef8cc844dd1993adc820f2289bdda481329e8e6864ede6d6e58d9a43",
+      "after_sha256": "b97e7cc11f22be72f1c156be7e26ae184cf5b6cba87a17a567a9b78979c49a90"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/redlands.json",
+      "before_sha256": "ec2b8b9eabef5b53f79751e67bccd16b17aeac8bf7a8fdfacdd520d405cf6171",
+      "previous_refinement_sha256": "ec2b8b9eabef5b53f79751e67bccd16b17aeac8bf7a8fdfacdd520d405cf6171",
+      "previous_full_audit_sha256": "ec2b8b9eabef5b53f79751e67bccd16b17aeac8bf7a8fdfacdd520d405cf6171",
+      "after_sha256": "cf19a66b4d4a7a4907461c45796f632a70771aef6d9073cf9bb94e34758a5b76"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/salinas.json",
+      "before_sha256": "b889f8bd8c1af968508e20dfed934fd09830a349178e1b590e7ef6e50770ffc2",
+      "previous_refinement_sha256": "b889f8bd8c1af968508e20dfed934fd09830a349178e1b590e7ef6e50770ffc2",
+      "previous_full_audit_sha256": "b889f8bd8c1af968508e20dfed934fd09830a349178e1b590e7ef6e50770ffc2",
+      "after_sha256": "1d4c73d086ffaeefdeaa051f79704782236b195229d18b502ea9a051af3b26cd"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/san-diego.json",
+      "before_sha256": "9d9afb6c27c6f4d7f1203b94a15ebb0244d0453649a9fbf9497bdab830b9b749",
+      "previous_refinement_sha256": "9d9afb6c27c6f4d7f1203b94a15ebb0244d0453649a9fbf9497bdab830b9b749",
+      "after_sha256": "ca7bf25cb0dccebd7a8beb40a391c507e330bbe15cd12ef1da8c1e113e01cd59",
+      "previous_full_audit_sha256": "ca7bf25cb0dccebd7a8beb40a391c507e330bbe15cd12ef1da8c1e113e01cd59"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/san-francisco.json",
+      "before_sha256": "86ffd8578a3e77c7988f2aa966751276c4832c41c267c4d71c5ea68db6ac62cd",
+      "previous_refinement_sha256": "86ffd8578a3e77c7988f2aa966751276c4832c41c267c4d71c5ea68db6ac62cd",
+      "after_sha256": "5e5efeb62e26397cf7405e6457f9b4c98ceb6a50ffaa6d98bfcba231b82d2856",
+      "previous_full_audit_sha256": "5e5efeb62e26397cf7405e6457f9b4c98ceb6a50ffaa6d98bfcba231b82d2856"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/santa-clara.json",
+      "before_sha256": "4856256ce37909c7d76594519c75856b6ea68b59de3534a03c0c5b1282b1c22c",
+      "previous_refinement_sha256": "4856256ce37909c7d76594519c75856b6ea68b59de3534a03c0c5b1282b1c22c",
+      "previous_full_audit_sha256": "4856256ce37909c7d76594519c75856b6ea68b59de3534a03c0c5b1282b1c22c",
+      "after_sha256": "995ac2998eec9144cc0806179c3249ad414c0d663176d70f5afbc76f7ceb226d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/santa-maria.json",
+      "before_sha256": "797e4ef5da27efc79de85e5b50d7369d42c770636ff76a1b0fe66152df27c3a5",
+      "previous_refinement_sha256": "797e4ef5da27efc79de85e5b50d7369d42c770636ff76a1b0fe66152df27c3a5",
+      "previous_full_audit_sha256": "797e4ef5da27efc79de85e5b50d7369d42c770636ff76a1b0fe66152df27c3a5",
+      "after_sha256": "8830a2cd8fad9a99a3dbb55d6697aa77e03cc7e64f38e7bd46aa97aca0521ed0"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/simi-valley.json",
+      "before_sha256": "6d167eae55b07a2bc23a745a7f72abeca73d24535ab003b1d8bd8f961b8c8fab",
+      "previous_refinement_sha256": "6d167eae55b07a2bc23a745a7f72abeca73d24535ab003b1d8bd8f961b8c8fab",
+      "after_sha256": "51bf1309739d67d86a5b0f15a34e933e6984ee6aaf7a6df4d97f3bb96e708d7a",
+      "previous_full_audit_sha256": "51bf1309739d67d86a5b0f15a34e933e6984ee6aaf7a6df4d97f3bb96e708d7a"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/south-lake-tahoe.json",
+      "before_sha256": "819e1214bf0012d3c4492101e866f44979dc17a394725aa12166bc6004c0065e",
+      "previous_refinement_sha256": "819e1214bf0012d3c4492101e866f44979dc17a394725aa12166bc6004c0065e",
+      "previous_full_audit_sha256": "819e1214bf0012d3c4492101e866f44979dc17a394725aa12166bc6004c0065e",
+      "after_sha256": "4ff210c5091b0117906794ef0d8d732a84c2f2bdf2540f7038a2332376bd3085"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/sunnyvale.json",
+      "before_sha256": "cad11cfaa2e791224b5a5a5fc670f25c28360144cd38a17208c3316f898f96ce",
+      "previous_refinement_sha256": "cad11cfaa2e791224b5a5a5fc670f25c28360144cd38a17208c3316f898f96ce",
+      "previous_full_audit_sha256": "cad11cfaa2e791224b5a5a5fc670f25c28360144cd38a17208c3316f898f96ce",
+      "after_sha256": "ea23b6b2c79a5812961bdfbfda452eb374e7f4eea189b9d41b64592595710a37"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/temecula.json",
+      "before_sha256": "78e869cf796f30fa1878b60f676648420be678d00996f02956661076e66c4eda",
+      "previous_refinement_sha256": "78e869cf796f30fa1878b60f676648420be678d00996f02956661076e66c4eda",
+      "previous_full_audit_sha256": "78e869cf796f30fa1878b60f676648420be678d00996f02956661076e66c4eda",
+      "after_sha256": "5080f7a670a52cd3d0840043941c0d2bafc1d690cd83f6d58eb38bfe2d5af02a"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/tracy.json",
+      "before_sha256": "f4bd738dd3cf916f4d372bebdc00829a5a81118f05b17ed5e9dbcc04731429a0",
+      "previous_refinement_sha256": "f4bd738dd3cf916f4d372bebdc00829a5a81118f05b17ed5e9dbcc04731429a0",
+      "previous_full_audit_sha256": "f4bd738dd3cf916f4d372bebdc00829a5a81118f05b17ed5e9dbcc04731429a0",
+      "after_sha256": "52d8f7c488c1fd226c7b9b439862b11caf589ddb7cb63d829846507a3faccdba"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/twentynine-palms.json",
+      "before_sha256": "351e198f73e75e11a77e0077460cf3aa3e35eeb64415a83a6c858f8286a5fcbe",
+      "previous_refinement_sha256": "351e198f73e75e11a77e0077460cf3aa3e35eeb64415a83a6c858f8286a5fcbe",
+      "previous_full_audit_sha256": "351e198f73e75e11a77e0077460cf3aa3e35eeb64415a83a6c858f8286a5fcbe",
+      "after_sha256": "ea47443e4efd05df69c3992765dba22c96f1e1005f191e4693e1893d4343d6eb"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/vacaville.json",
+      "before_sha256": "4d0d2e42648f41b0ae74f5089ec05d49994cf951f2533d73c7da5d5290ec6428",
+      "previous_refinement_sha256": "4d0d2e42648f41b0ae74f5089ec05d49994cf951f2533d73c7da5d5290ec6428",
+      "previous_full_audit_sha256": "4d0d2e42648f41b0ae74f5089ec05d49994cf951f2533d73c7da5d5290ec6428",
+      "after_sha256": "807a96d4f9c4cd30c26070321451fa83671554a9b4820873f983474db59bf574"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/vista.json",
+      "before_sha256": "6f7ef9517ab92920044268396dfe8652c8ec49e46eb8b996741bc6668538f0e6",
+      "previous_refinement_sha256": "6f7ef9517ab92920044268396dfe8652c8ec49e46eb8b996741bc6668538f0e6",
+      "previous_full_audit_sha256": "6f7ef9517ab92920044268396dfe8652c8ec49e46eb8b996741bc6668538f0e6",
+      "after_sha256": "cfdc746645506f047b842848a6e9dfcfab1ea527cebf56e561dd973b8e3bf4e7"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/wildomar.json",
+      "before_sha256": "c880bf7de028ce98408ee8499d9101066d8bc34cb617f33acca93cbb83dfb9b2",
+      "previous_refinement_sha256": "c880bf7de028ce98408ee8499d9101066d8bc34cb617f33acca93cbb83dfb9b2",
+      "previous_full_audit_sha256": "c880bf7de028ce98408ee8499d9101066d8bc34cb617f33acca93cbb83dfb9b2",
+      "after_sha256": "62e661060b4e67d0ca09bf33cf4775cb209966cd31d16ccf7174d6a82d1d1c1c"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CA/woodland.json",
+      "before_sha256": "56f295050829a68008800afc9a04e6aec2807c7cec7a116e1501df9c3e881594",
+      "previous_refinement_sha256": "56f295050829a68008800afc9a04e6aec2807c7cec7a116e1501df9c3e881594",
+      "previous_full_audit_sha256": "56f295050829a68008800afc9a04e6aec2807c7cec7a116e1501df9c3e881594",
+      "after_sha256": "273bb932ee4d13da29df2ee282d9f03a1e7b8421c093244e81a9f2ea8d41b884"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CO/boulder.json",
+      "before_sha256": "7c0838cce8ea2323989e8abc4c78c29b4cc4e6d4bb2bd8181c6e771eb1f3d12c",
+      "previous_refinement_sha256": "7c0838cce8ea2323989e8abc4c78c29b4cc4e6d4bb2bd8181c6e771eb1f3d12c",
+      "after_sha256": "7ab8d847fe4c5bd60a0934b4b6678c7889cba0316ced75b62450c6c34c1004ba",
+      "previous_full_audit_sha256": "7ab8d847fe4c5bd60a0934b4b6678c7889cba0316ced75b62450c6c34c1004ba"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CO/commerce-city.json",
+      "before_sha256": "fd09494e0b9346a4bfb309995dbfc554cd9794d159236ccc47c939e47a2e0abe",
+      "previous_refinement_sha256": "fd09494e0b9346a4bfb309995dbfc554cd9794d159236ccc47c939e47a2e0abe",
+      "previous_full_audit_sha256": "fd09494e0b9346a4bfb309995dbfc554cd9794d159236ccc47c939e47a2e0abe",
+      "after_sha256": "ca40c687a90f375b1dc9e22a8d7607cd8ae74a83bbd67f988f0a22abbdc9e6b5"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CO/loveland.json",
+      "before_sha256": "08c2feb961d54873d23d40d29a20eeb77cc0a1a7eb8c5dbf2988278bccfd0181",
+      "previous_refinement_sha256": "08c2feb961d54873d23d40d29a20eeb77cc0a1a7eb8c5dbf2988278bccfd0181",
+      "previous_full_audit_sha256": "08c2feb961d54873d23d40d29a20eeb77cc0a1a7eb8c5dbf2988278bccfd0181",
+      "after_sha256": "bb4aa9cbfe1648f395c9137a9263d16ad03c2eacf9ae7134695ca9bee13c9e2a"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CT/hartford.json",
+      "before_sha256": "07310cdb6018d8c409d95b0223d46cc487989ebc27ea3a1c51c169661c2659b2",
+      "previous_refinement_sha256": "07310cdb6018d8c409d95b0223d46cc487989ebc27ea3a1c51c169661c2659b2",
+      "after_sha256": "8a7182e29e76bec89f09744dc61c55e24d0130fa3375a1ca30b5720bfd40b5b0",
+      "previous_full_audit_sha256": "8a7182e29e76bec89f09744dc61c55e24d0130fa3375a1ca30b5720bfd40b5b0"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CT/middletown.json",
+      "before_sha256": "d1990595295a4d0a60e97cddd939678e9639251dec85ce7ec2a00952a4f0cf9b",
+      "previous_refinement_sha256": "d1990595295a4d0a60e97cddd939678e9639251dec85ce7ec2a00952a4f0cf9b",
+      "previous_full_audit_sha256": "d1990595295a4d0a60e97cddd939678e9639251dec85ce7ec2a00952a4f0cf9b",
+      "after_sha256": "ca26a9cc62de32e3b56f5a7ffcc83a3aa994188ca2ea2fe65a1c4734016721e5"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/CT/stamford.json",
+      "before_sha256": "6c1775ad2b5b2eb8b1d17be333cb19accc881eea0768e5de650e06d33a93b7a3",
+      "previous_refinement_sha256": "6c1775ad2b5b2eb8b1d17be333cb19accc881eea0768e5de650e06d33a93b7a3",
+      "previous_full_audit_sha256": "6c1775ad2b5b2eb8b1d17be333cb19accc881eea0768e5de650e06d33a93b7a3",
+      "after_sha256": "8111c86416755af3389d8bfa0e33cab3d9f74bded4a8e10d811dbc0aea592e9e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/DC/washington.json",
+      "before_sha256": "9606d340f4b6d1fba520c7b1bdd33e30ea03625ec54677ca90eb5e198fe45d6d",
+      "previous_refinement_sha256": "9606d340f4b6d1fba520c7b1bdd33e30ea03625ec54677ca90eb5e198fe45d6d",
+      "after_sha256": "3e04966ae6a93a1c539e17da7645275907d634d93d406b794faa27a131fa4ef0",
+      "previous_full_audit_sha256": "3e04966ae6a93a1c539e17da7645275907d634d93d406b794faa27a131fa4ef0"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/lauderhill.json",
+      "before_sha256": "5ec3a3f20b607d022af253f1be02fb33ed9aab342e980f8d3de7d2cb9e894b57",
+      "previous_refinement_sha256": "5ec3a3f20b607d022af253f1be02fb33ed9aab342e980f8d3de7d2cb9e894b57",
+      "previous_full_audit_sha256": "5ec3a3f20b607d022af253f1be02fb33ed9aab342e980f8d3de7d2cb9e894b57",
+      "after_sha256": "aa182e1ae8a1582fedbfbe9fd62357d52856064f089a8f2492e764242021341f"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/live-oak.json",
+      "before_sha256": "9954a92bcc215e0e566455d0744e158debe627ecb5485f0a92ede3fd002a846c",
+      "previous_refinement_sha256": "9954a92bcc215e0e566455d0744e158debe627ecb5485f0a92ede3fd002a846c",
+      "previous_full_audit_sha256": "9954a92bcc215e0e566455d0744e158debe627ecb5485f0a92ede3fd002a846c",
+      "after_sha256": "41a6552f8c4b706fa3ba179d87ce5a4666cd6791cba90622bb66633945a6a871"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/palm-harbor.json",
+      "before_sha256": "a04cbd6c80e0b178b1138ef194ce4732c8be244dc55ce07a13efebf1dbbae08c",
+      "previous_refinement_sha256": "a04cbd6c80e0b178b1138ef194ce4732c8be244dc55ce07a13efebf1dbbae08c",
+      "previous_full_audit_sha256": "a04cbd6c80e0b178b1138ef194ce4732c8be244dc55ce07a13efebf1dbbae08c",
+      "after_sha256": "6c7b0bfad36584b411574394e37c185802b44903107db48eeffcb8028372df62"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/panama-city.json",
+      "before_sha256": "2e8405614100ac631ee9bd35e4f64492488d139ba447f9be3566f94b4fd98ae7",
+      "previous_refinement_sha256": "2e8405614100ac631ee9bd35e4f64492488d139ba447f9be3566f94b4fd98ae7",
+      "previous_full_audit_sha256": "2e8405614100ac631ee9bd35e4f64492488d139ba447f9be3566f94b4fd98ae7",
+      "after_sha256": "8046ccfc76c1ac690baaf3ffa4492e8c616b71c21103d00dfb5b54676ea00232"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/pensacola.json",
+      "before_sha256": "d5eebc9024e577465725330f17a9261c97dc9b177be526f582d19053c282b584",
+      "previous_refinement_sha256": "d5eebc9024e577465725330f17a9261c97dc9b177be526f582d19053c282b584",
+      "previous_full_audit_sha256": "d5eebc9024e577465725330f17a9261c97dc9b177be526f582d19053c282b584",
+      "after_sha256": "41c30349d28703a82558908ba2036e788e22ccc9f448744fdcec9cd842155e32"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/plant-city.json",
+      "before_sha256": "a7353ccbd2b5c3dfac831cfaeb5b99ebd4c122cc3d56a48d5b68e987d8c84a55",
+      "previous_refinement_sha256": "a7353ccbd2b5c3dfac831cfaeb5b99ebd4c122cc3d56a48d5b68e987d8c84a55",
+      "previous_full_audit_sha256": "a7353ccbd2b5c3dfac831cfaeb5b99ebd4c122cc3d56a48d5b68e987d8c84a55",
+      "after_sha256": "c60da69344b796cd16856dd3b460c166c3d68e62b83588da5778cfa600683c47"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/FL/tallahassee.json",
+      "before_sha256": "e11a7c923f818341c37c036ed7be9560ad24ba322cb553071397ec756cc7c9d7",
+      "previous_refinement_sha256": "e11a7c923f818341c37c036ed7be9560ad24ba322cb553071397ec756cc7c9d7",
+      "after_sha256": "8d3fd19f5c8cf7831ddf0eaefdf5ca2ed11b6de8d51c689fd25faa26e191c924",
+      "previous_full_audit_sha256": "8d3fd19f5c8cf7831ddf0eaefdf5ca2ed11b6de8d51c689fd25faa26e191c924"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/acworth.json",
+      "before_sha256": "70ab5e41b8f34a3037e838dc032c6ff570f43b67c76cb33cb9ddf9fae4feeba2",
+      "previous_refinement_sha256": "70ab5e41b8f34a3037e838dc032c6ff570f43b67c76cb33cb9ddf9fae4feeba2",
+      "previous_full_audit_sha256": "70ab5e41b8f34a3037e838dc032c6ff570f43b67c76cb33cb9ddf9fae4feeba2",
+      "after_sha256": "e358cd5e6d15c9f3b492c6fb522188c04f3ed286cef4f552c7d92e4b38b28599"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/atlanta.json",
+      "before_sha256": "1ecc5dac2957b49bbb2367dc5d7c8a560a5c112ca1d6d0d81c365a4452c3b18f",
+      "previous_refinement_sha256": "1ecc5dac2957b49bbb2367dc5d7c8a560a5c112ca1d6d0d81c365a4452c3b18f",
+      "after_sha256": "7e885c062c58bd82a90fe0b6f4416d0cbb99a70dad353774003b85c4bf7c0386",
+      "previous_full_audit_sha256": "7e885c062c58bd82a90fe0b6f4416d0cbb99a70dad353774003b85c4bf7c0386"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/brunswick.json",
+      "before_sha256": "aeef86eb795b57b89a6be01bb4baed3f751313f95abdd2e78889c35edc63287c",
+      "previous_refinement_sha256": "aeef86eb795b57b89a6be01bb4baed3f751313f95abdd2e78889c35edc63287c",
+      "previous_full_audit_sha256": "aeef86eb795b57b89a6be01bb4baed3f751313f95abdd2e78889c35edc63287c",
+      "after_sha256": "ed5fd9bb85fbb20d94a40aaeb75571ba2b6bd34ea5f4fd1932a76e03b1a93d2b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/carrollton.json",
+      "before_sha256": "0a8dc55c39224b863a1f64e311bd5733588bd3d01ad5148c1a00bf0819ee4034",
+      "previous_refinement_sha256": "0a8dc55c39224b863a1f64e311bd5733588bd3d01ad5148c1a00bf0819ee4034",
+      "previous_full_audit_sha256": "0a8dc55c39224b863a1f64e311bd5733588bd3d01ad5148c1a00bf0819ee4034",
+      "after_sha256": "1b94939a84e4110c97de1b0ada6c3d455486ecf14e8cc82116c4de66571ff41c"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/dallas.json",
+      "before_sha256": "a66f57bf9df58e48b6361d29e6a8f8b688f4df5228b1e92c988bf7e34d4bf1b2",
+      "previous_refinement_sha256": "a66f57bf9df58e48b6361d29e6a8f8b688f4df5228b1e92c988bf7e34d4bf1b2",
+      "previous_full_audit_sha256": "a66f57bf9df58e48b6361d29e6a8f8b688f4df5228b1e92c988bf7e34d4bf1b2",
+      "after_sha256": "ba8d980b03965ab2163b4c1589fa5084f32e25cf8365b59d23657f1d96cadfb8"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/dalton.json",
+      "before_sha256": "e9485a621c3d84e4193ae8dd4bacc0ce1443c1962f517a697542cb1396f4c28a",
+      "previous_refinement_sha256": "e9485a621c3d84e4193ae8dd4bacc0ce1443c1962f517a697542cb1396f4c28a",
+      "previous_full_audit_sha256": "e9485a621c3d84e4193ae8dd4bacc0ce1443c1962f517a697542cb1396f4c28a",
+      "after_sha256": "74743105731b308166365d30689b51e11970275900cf6290c48e8b42ef5da750"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/darien.json",
+      "before_sha256": "2ac9f0db274e0ff662cad7fdaff5f022d8cfa743857d6e6bc2a52592e3f17f0b",
+      "previous_refinement_sha256": "2ac9f0db274e0ff662cad7fdaff5f022d8cfa743857d6e6bc2a52592e3f17f0b",
+      "previous_full_audit_sha256": "2ac9f0db274e0ff662cad7fdaff5f022d8cfa743857d6e6bc2a52592e3f17f0b",
+      "after_sha256": "0708afd8adeb78447f9777372cd6506c1fb90e5a164a899157b79f89e8df6c40"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/kennesaw.json",
+      "before_sha256": "2911c8b5a2c435d4dc0596de34ffbdeb7c1bd9e26e00952b8ef6a3d80e0a4e17",
+      "previous_refinement_sha256": "2911c8b5a2c435d4dc0596de34ffbdeb7c1bd9e26e00952b8ef6a3d80e0a4e17",
+      "previous_full_audit_sha256": "2911c8b5a2c435d4dc0596de34ffbdeb7c1bd9e26e00952b8ef6a3d80e0a4e17",
+      "after_sha256": "5bd542e7d5b468e01ed3ab338e57d3cb28f1ce0f6d1c00bea9f7476eb1031069"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/kingsland.json",
+      "before_sha256": "2d0ef6296b6fd2032e1cecffadba740660775541813235320700c76cc7e4e394",
+      "previous_refinement_sha256": "2d0ef6296b6fd2032e1cecffadba740660775541813235320700c76cc7e4e394",
+      "previous_full_audit_sha256": "2d0ef6296b6fd2032e1cecffadba740660775541813235320700c76cc7e4e394",
+      "after_sha256": "1717cd485fd4330cac56c007117dfd6599caaa7d00d563f71ff2feb9b82beddc"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/lagrange.json",
+      "before_sha256": "346277bb38969168e3122f4d4230e9ce06af49f2c3ee8ed5139b2f26cf163865",
+      "previous_refinement_sha256": "346277bb38969168e3122f4d4230e9ce06af49f2c3ee8ed5139b2f26cf163865",
+      "previous_full_audit_sha256": "346277bb38969168e3122f4d4230e9ce06af49f2c3ee8ed5139b2f26cf163865",
+      "after_sha256": "8f231d977e6ed47087cfa0f5d46d00aec822cf144a5022ba515f5f12af9beda8"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/lawrenceville.json",
+      "before_sha256": "d717b5519c8ac1b308e04f2324052b2aede2c7b86936ae92b1f4c2815a87250f",
+      "previous_refinement_sha256": "d717b5519c8ac1b308e04f2324052b2aede2c7b86936ae92b1f4c2815a87250f",
+      "previous_full_audit_sha256": "d717b5519c8ac1b308e04f2324052b2aede2c7b86936ae92b1f4c2815a87250f",
+      "after_sha256": "f03a445b3ec9dfe5b1b203aec524d1b41aa4082c1caae2410af709d3e493f9ab"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/roswell.json",
+      "before_sha256": "2e315bbaf9995ff41beaccc17333a1544def6bc1ebe79d1cb627a81d339645ef",
+      "previous_refinement_sha256": "2e315bbaf9995ff41beaccc17333a1544def6bc1ebe79d1cb627a81d339645ef",
+      "previous_full_audit_sha256": "2e315bbaf9995ff41beaccc17333a1544def6bc1ebe79d1cb627a81d339645ef",
+      "after_sha256": "e2d60cc50abf9a72c420fac8730d8a215925ab2d69acf4ee2cd0e0dcf701cdd1"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/smyrna.json",
+      "before_sha256": "4e02181c0dd0604afd216153db6276b300ab7709293309eb7858fcdae51c3f3f",
+      "previous_refinement_sha256": "4e02181c0dd0604afd216153db6276b300ab7709293309eb7858fcdae51c3f3f",
+      "previous_full_audit_sha256": "4e02181c0dd0604afd216153db6276b300ab7709293309eb7858fcdae51c3f3f",
+      "after_sha256": "542d6e6a7474a49ba59c2524140fbfb1f57b1075e7a5f884515ed6d672195932"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/snellville.json",
+      "before_sha256": "0b738e5ac211bdbe7eff566c89a05e6b38e73b2261572300f7ca5e729deab34e",
+      "previous_refinement_sha256": "0b738e5ac211bdbe7eff566c89a05e6b38e73b2261572300f7ca5e729deab34e",
+      "previous_full_audit_sha256": "0b738e5ac211bdbe7eff566c89a05e6b38e73b2261572300f7ca5e729deab34e",
+      "after_sha256": "2d5ba38098278726155ab409e073eba3765e9d9015736ea3b4bce7574c28c792"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/thomasville.json",
+      "before_sha256": "07b880b7fae9130c05c5cd0426b35f0976e306a560c1530e03c0625afb04c8e4",
+      "previous_refinement_sha256": "07b880b7fae9130c05c5cd0426b35f0976e306a560c1530e03c0625afb04c8e4",
+      "previous_full_audit_sha256": "07b880b7fae9130c05c5cd0426b35f0976e306a560c1530e03c0625afb04c8e4",
+      "after_sha256": "5f335f2c31b992afb3a0eba9ae7dffe9e021f9d471e1b13814d089715e127482"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/valdosta.json",
+      "before_sha256": "3d8ed3a3f3755f32c826cdc754f03845bb93d7c19956b9607c26e6332f0f4286",
+      "previous_refinement_sha256": "3d8ed3a3f3755f32c826cdc754f03845bb93d7c19956b9607c26e6332f0f4286",
+      "after_sha256": "407aacd1fd5156d207cdf1b47099717912c20fb1c5e1dd1c3c490945adf197ea",
+      "previous_full_audit_sha256": "407aacd1fd5156d207cdf1b47099717912c20fb1c5e1dd1c3c490945adf197ea"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/GA/woodstock.json",
+      "before_sha256": "c94d34d84cf55408d95e0bdafc00605c614c99ec4cda59c8c00dc24656708b17",
+      "previous_refinement_sha256": "c94d34d84cf55408d95e0bdafc00605c614c99ec4cda59c8c00dc24656708b17",
+      "previous_full_audit_sha256": "c94d34d84cf55408d95e0bdafc00605c614c99ec4cda59c8c00dc24656708b17",
+      "after_sha256": "dadcab6a70e2ec9a1291c3e29723832e74ce9c9bc055dfc923aa477d245ab44d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/HI/pearl-city.json",
+      "before_sha256": "02372b1b054d5bf50de20f4ad9f3fbf0b02795f8593f901136f61186d617de0a",
+      "previous_refinement_sha256": "02372b1b054d5bf50de20f4ad9f3fbf0b02795f8593f901136f61186d617de0a",
+      "previous_full_audit_sha256": "02372b1b054d5bf50de20f4ad9f3fbf0b02795f8593f901136f61186d617de0a",
+      "after_sha256": "f5071f3eee549e46b94e7113627f53a4682d86ffabd11c056d23bc30b5c66574"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/ID/pocatello.json",
+      "before_sha256": "65a20b12ddfd3a5cdf423526aa330b79681eb61ebccba15dae03f660895ac40a",
+      "previous_refinement_sha256": "65a20b12ddfd3a5cdf423526aa330b79681eb61ebccba15dae03f660895ac40a",
+      "previous_full_audit_sha256": "65a20b12ddfd3a5cdf423526aa330b79681eb61ebccba15dae03f660895ac40a",
+      "after_sha256": "71997a30b1efc07974240530038e26f6e5695c7e2fac71c414937000a582f791"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IL/champaign.json",
+      "before_sha256": "960e5feefd58fce60936a70a6823fa299eeaa0e54e38aabdcae5389d5da5cc21",
+      "previous_refinement_sha256": "960e5feefd58fce60936a70a6823fa299eeaa0e54e38aabdcae5389d5da5cc21",
+      "previous_full_audit_sha256": "960e5feefd58fce60936a70a6823fa299eeaa0e54e38aabdcae5389d5da5cc21",
+      "after_sha256": "c4efd016b54b2dc59c4de2a74cdafcadcb3faeeffb608815537b44ea63b29520"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IL/cherry-valley.json",
+      "before_sha256": "a4957f2c61d95908323823fb3a38cf82d0ddc313be0324533a277b816a8fd5a6",
+      "previous_refinement_sha256": "a4957f2c61d95908323823fb3a38cf82d0ddc313be0324533a277b816a8fd5a6",
+      "after_sha256": "856dbebdb00ac290903bb31c50d82c8f16540b098afd351a70cdc29f59566395",
+      "previous_full_audit_sha256": "856dbebdb00ac290903bb31c50d82c8f16540b098afd351a70cdc29f59566395"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IL/danville.json",
+      "before_sha256": "9ed95e3cd5f704792d224864216a8eb3300cd9411954a7bc0c0fa5818c630937",
+      "previous_refinement_sha256": "9ed95e3cd5f704792d224864216a8eb3300cd9411954a7bc0c0fa5818c630937",
+      "previous_full_audit_sha256": "9ed95e3cd5f704792d224864216a8eb3300cd9411954a7bc0c0fa5818c630937",
+      "after_sha256": "b95c71595595708b811a7947d608bccd857ad228b7359aee2f31894e19a2b2a6"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IL/decatur.json",
+      "before_sha256": "09cfffce259b0758c4ef618c4b5919096d7647998a4cbf2f158ae47dbdbd449b",
+      "previous_refinement_sha256": "09cfffce259b0758c4ef618c4b5919096d7647998a4cbf2f158ae47dbdbd449b",
+      "previous_full_audit_sha256": "09cfffce259b0758c4ef618c4b5919096d7647998a4cbf2f158ae47dbdbd449b",
+      "after_sha256": "f80007443ba3307681938eecb42b263e89a005046eee7fb33de7b781014fd1d4"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IL/hillsboro.json",
+      "before_sha256": "3193e95fbccdf2b4e946124e5e74de0c3850081be688457729b59335a788be1f",
+      "previous_refinement_sha256": "3193e95fbccdf2b4e946124e5e74de0c3850081be688457729b59335a788be1f",
+      "previous_full_audit_sha256": "3193e95fbccdf2b4e946124e5e74de0c3850081be688457729b59335a788be1f",
+      "after_sha256": "8804acf76b387b8f73275d8626ce0ae528a4176188629674f4dd40e1373dac8d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IL/oak-park.json",
+      "before_sha256": "5300a665d1ed3dd2b3d8139705ce333656c0f3620831e1f41fc9402e9cb139f2",
+      "previous_refinement_sha256": "5300a665d1ed3dd2b3d8139705ce333656c0f3620831e1f41fc9402e9cb139f2",
+      "previous_full_audit_sha256": "5300a665d1ed3dd2b3d8139705ce333656c0f3620831e1f41fc9402e9cb139f2",
+      "after_sha256": "90e17a4dfc9537a9cac7dfdf9715fa0b8f296e8d99980a1b26ecb8fcfd861b5d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IN/carmel.json",
+      "before_sha256": "913811581c973a54cef7e50c7cd0d7541ff493c192bf546bd43298a84735a162",
+      "previous_refinement_sha256": "913811581c973a54cef7e50c7cd0d7541ff493c192bf546bd43298a84735a162",
+      "previous_full_audit_sha256": "913811581c973a54cef7e50c7cd0d7541ff493c192bf546bd43298a84735a162",
+      "after_sha256": "6ce9b697dc60296f5d43789f9789a58867f70e59e1f9d7d292070e76d3cdb0c0"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IN/hammond.json",
+      "before_sha256": "fa9c2160f042f4cbada534034248f82f4029344468fcf4a05cda4327aa072653",
+      "previous_refinement_sha256": "fa9c2160f042f4cbada534034248f82f4029344468fcf4a05cda4327aa072653",
+      "previous_full_audit_sha256": "fa9c2160f042f4cbada534034248f82f4029344468fcf4a05cda4327aa072653",
+      "after_sha256": "7768e3c5278ed3c3ae78e622c0f04cb781653c68e5a112e6a0c004d1f8d3cb2e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IN/indianapolis.json",
+      "before_sha256": "e3e26a6e95b5c95dcb5301756aed16cc7aaf5a0e8d96321b2c907c8b95edf187",
+      "previous_refinement_sha256": "e3e26a6e95b5c95dcb5301756aed16cc7aaf5a0e8d96321b2c907c8b95edf187",
+      "after_sha256": "b5eb51c2dcd10a3bc2fba2b0320f96d8e14529a35a9ce001f2c16d9776036474",
+      "previous_full_audit_sha256": "b5eb51c2dcd10a3bc2fba2b0320f96d8e14529a35a9ce001f2c16d9776036474"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/IN/kokomo.json",
+      "before_sha256": "1df06fcb6c52dd99e530d6468dc276089b460712b29c4c0faf6fbbcc2eeef584",
+      "previous_refinement_sha256": "1df06fcb6c52dd99e530d6468dc276089b460712b29c4c0faf6fbbcc2eeef584",
+      "previous_full_audit_sha256": "1df06fcb6c52dd99e530d6468dc276089b460712b29c4c0faf6fbbcc2eeef584",
+      "after_sha256": "60ca2b070739fa527d4f17467e01e82a39b087d6cba1628d373cc9655aaf98b3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/KS/kansas-city.json",
+      "before_sha256": "208eff70fbe66194374fc817eaeb32eba547f2ddda3e90653e4d4dbeda6cf21f",
+      "previous_refinement_sha256": "208eff70fbe66194374fc817eaeb32eba547f2ddda3e90653e4d4dbeda6cf21f",
+      "after_sha256": "4bf400888946e56f1b61a195fa99b11ad98c468ed3bbd9f1b075d79d85abae2b",
+      "previous_full_audit_sha256": "4bf400888946e56f1b61a195fa99b11ad98c468ed3bbd9f1b075d79d85abae2b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/KY/louisville.json",
+      "before_sha256": "6c85c381166f98c733dfebec8608fa5f763a4bdef48e6987b4d49b226e3c4f84",
+      "previous_refinement_sha256": "6c85c381166f98c733dfebec8608fa5f763a4bdef48e6987b4d49b226e3c4f84",
+      "after_sha256": "93a325c75cc830fd23bb2a85427adcefb8fc716fbb31d1a97b74a17c5fdeb480",
+      "previous_full_audit_sha256": "93a325c75cc830fd23bb2a85427adcefb8fc716fbb31d1a97b74a17c5fdeb480"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/LA/baton-rouge.json",
+      "before_sha256": "f83e1e334efbef189a828bda8eb115828b98e6e2c93d7c97449ae01ba68e0e42",
+      "previous_refinement_sha256": "f83e1e334efbef189a828bda8eb115828b98e6e2c93d7c97449ae01ba68e0e42",
+      "after_sha256": "723e55f1d04cc5e17ac5fa4baddcb754396fab2afee69f24132b2d8c1659e011",
+      "previous_full_audit_sha256": "723e55f1d04cc5e17ac5fa4baddcb754396fab2afee69f24132b2d8c1659e011"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/LA/hammond.json",
+      "before_sha256": "313f18e2d62a7f3ddd68b0cd2130a090e0b4214778d40f711da8380dce8e6929",
+      "previous_refinement_sha256": "313f18e2d62a7f3ddd68b0cd2130a090e0b4214778d40f711da8380dce8e6929",
+      "previous_full_audit_sha256": "313f18e2d62a7f3ddd68b0cd2130a090e0b4214778d40f711da8380dce8e6929",
+      "after_sha256": "2ae51fb22ff956c7c173d1292e76b4f92a643b23bb92afb2a3c074c2b2fb685d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/LA/kenner.json",
+      "before_sha256": "9fddbff8876cf2646517cf4c54094df42baec03492b44901e54cb8af5d5efa10",
+      "previous_refinement_sha256": "9fddbff8876cf2646517cf4c54094df42baec03492b44901e54cb8af5d5efa10",
+      "previous_full_audit_sha256": "9fddbff8876cf2646517cf4c54094df42baec03492b44901e54cb8af5d5efa10",
+      "after_sha256": "131e471040b2831ed5b20473639a1099a67b10eae8c31c0bd15cfcaf611fc0f5"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/LA/ruston.json",
+      "before_sha256": "052ec4d9f43e48e2d2ab26e37e2d0b8302d60b711c66b5e6107450e65d9376b2",
+      "previous_refinement_sha256": "052ec4d9f43e48e2d2ab26e37e2d0b8302d60b711c66b5e6107450e65d9376b2",
+      "previous_full_audit_sha256": "052ec4d9f43e48e2d2ab26e37e2d0b8302d60b711c66b5e6107450e65d9376b2",
+      "after_sha256": "aabb40a827cb58b73d7d16783837ba3b47eb16f9913a7136daf4bc49bb207ff0"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MA/framingham.json",
+      "before_sha256": "63435a16676230996111cd119945834f8ce554c802b20889b7ce711e990dccbd",
+      "previous_refinement_sha256": "63435a16676230996111cd119945834f8ce554c802b20889b7ce711e990dccbd",
+      "after_sha256": "d509d8677070f61749452a6ec460b88fd971520e8aae980c0e49f16ca3df1dcc",
+      "previous_full_audit_sha256": "d509d8677070f61749452a6ec460b88fd971520e8aae980c0e49f16ca3df1dcc"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MA/lawrence.json",
+      "before_sha256": "f0b64a12eeb0b1ff3b5274343f130d11cf22332064e851121aad46238bd3974d",
+      "previous_refinement_sha256": "f0b64a12eeb0b1ff3b5274343f130d11cf22332064e851121aad46238bd3974d",
+      "after_sha256": "20b5ac7ac92440b76e98bbd1042676707616d7be4a81b3620e5143ac9bb41a0b",
+      "previous_full_audit_sha256": "20b5ac7ac92440b76e98bbd1042676707616d7be4a81b3620e5143ac9bb41a0b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MD/baltimore.json",
+      "before_sha256": "f7363f66486fed6b602d6e6ac07107ddba3e8aae7b9f203989d13e162d66e844",
+      "previous_refinement_sha256": "f7363f66486fed6b602d6e6ac07107ddba3e8aae7b9f203989d13e162d66e844",
+      "after_sha256": "a6ef19c0a37bd4419832ff49126df2eb519e19980de716c91cbc0d97d6412240",
+      "previous_full_audit_sha256": "a6ef19c0a37bd4419832ff49126df2eb519e19980de716c91cbc0d97d6412240"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MD/bowie.json",
+      "before_sha256": "ef929c2f54e9235a8bd5dcfce7d9c75ba6de99ed62c1111e431982ffc41dff2f",
+      "previous_refinement_sha256": "ef929c2f54e9235a8bd5dcfce7d9c75ba6de99ed62c1111e431982ffc41dff2f",
+      "previous_full_audit_sha256": "ef929c2f54e9235a8bd5dcfce7d9c75ba6de99ed62c1111e431982ffc41dff2f",
+      "after_sha256": "8cc705001dd92f52b911b74970d301a342edc5dd11144242ef7ce6d28fb8ca8b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MD/cockeysville.json",
+      "before_sha256": "72b7adf02504436d7e88b6fd03e0ba1de497c895ecb12e83ac2f6956daa71a4d",
+      "previous_refinement_sha256": "72b7adf02504436d7e88b6fd03e0ba1de497c895ecb12e83ac2f6956daa71a4d",
+      "previous_full_audit_sha256": "72b7adf02504436d7e88b6fd03e0ba1de497c895ecb12e83ac2f6956daa71a4d",
+      "after_sha256": "d8555c3eca4a63164f3154587471fd8a69dbbc0768b8fc2dc88adba2c97ed2a8"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/ME/portland.json",
+      "before_sha256": "4e52f4ee03c77ef36feea9cb74b59a4f376fae7ecf460307158ee01a12050a70",
+      "previous_refinement_sha256": "4e52f4ee03c77ef36feea9cb74b59a4f376fae7ecf460307158ee01a12050a70",
+      "previous_full_audit_sha256": "4e52f4ee03c77ef36feea9cb74b59a4f376fae7ecf460307158ee01a12050a70",
+      "after_sha256": "a4bcfc0cf5e41b030896425fb71ec644fa1268df3ad12b16396dcfb03e1e5295"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MI/detroit.json",
+      "before_sha256": "c65cf553456f37018a3e94fa0715d008a43bdb58eacc6eff510c0d7f694ddfe4",
+      "previous_refinement_sha256": "c65cf553456f37018a3e94fa0715d008a43bdb58eacc6eff510c0d7f694ddfe4",
+      "after_sha256": "f6aec14ad80ce79459586a52b08be3630d8bbf27ee55b9a00e456a21256be714",
+      "previous_full_audit_sha256": "f6aec14ad80ce79459586a52b08be3630d8bbf27ee55b9a00e456a21256be714"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MI/westland.json",
+      "before_sha256": "d68e37eef10b8bdcba5f189a6bdfad84e2db1c9c557e4f65074db3d3428aa294",
+      "previous_refinement_sha256": "d68e37eef10b8bdcba5f189a6bdfad84e2db1c9c557e4f65074db3d3428aa294",
+      "previous_full_audit_sha256": "d68e37eef10b8bdcba5f189a6bdfad84e2db1c9c557e4f65074db3d3428aa294",
+      "after_sha256": "7c840a96af4657329d6c2b6f4f8af15ed41cf43d57c023b3fd71af563ecdd9cf"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MN/minneapolis.json",
+      "before_sha256": "4b5c503cb371e46ae8a9bb6db14e21d1074c754787707a51e4f551bcbe338f6a",
+      "previous_refinement_sha256": "4b5c503cb371e46ae8a9bb6db14e21d1074c754787707a51e4f551bcbe338f6a",
+      "previous_full_audit_sha256": "4b5c503cb371e46ae8a9bb6db14e21d1074c754787707a51e4f551bcbe338f6a",
+      "after_sha256": "31038aa0b0bbd06c5a849151c735678f2036a2008b0e007d73166c9944233b75"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MN/minnetonka.json",
+      "before_sha256": "c53be7ac6b6145975db3a9db8d56f1391e998c733219735f940b9bf8c08023f1",
+      "previous_refinement_sha256": "c53be7ac6b6145975db3a9db8d56f1391e998c733219735f940b9bf8c08023f1",
+      "previous_full_audit_sha256": "c53be7ac6b6145975db3a9db8d56f1391e998c733219735f940b9bf8c08023f1",
+      "after_sha256": "be315fd25ac14bfc036a897396269acd33d3fc3d14161827f9b6af2313346163"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MN/red-wing.json",
+      "before_sha256": "f52ac9ebd3ff683e854b7784830029cad11d32933dc26aa1034946aaa401e4fb",
+      "previous_refinement_sha256": "f52ac9ebd3ff683e854b7784830029cad11d32933dc26aa1034946aaa401e4fb",
+      "previous_full_audit_sha256": "f52ac9ebd3ff683e854b7784830029cad11d32933dc26aa1034946aaa401e4fb",
+      "after_sha256": "a9ef3045020955f4a13e804bcc5fdcb6e72f38d7789b418e214449a7ad718feb"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MO/springfield.json",
+      "before_sha256": "78d98f53bb28b4f1e70afb3563f2b94df31595492cc5311750fc98637c291855",
+      "previous_refinement_sha256": "78d98f53bb28b4f1e70afb3563f2b94df31595492cc5311750fc98637c291855",
+      "after_sha256": "57cb80a84529b889c07aab923610b38746761102b2b754f9690f401e8034c055",
+      "previous_full_audit_sha256": "57cb80a84529b889c07aab923610b38746761102b2b754f9690f401e8034c055"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MS/flowood.json",
+      "before_sha256": "028a92366398c9e01ae0aab3757e4519ed88facc3dd0a115fd301d2c377c69a1",
+      "previous_refinement_sha256": "028a92366398c9e01ae0aab3757e4519ed88facc3dd0a115fd301d2c377c69a1",
+      "previous_full_audit_sha256": "028a92366398c9e01ae0aab3757e4519ed88facc3dd0a115fd301d2c377c69a1",
+      "after_sha256": "b21ad66aaf75b51a7da9c9999ef1108443c94e205dd23b1064dbc96e8e1da99b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MS/jackson.json",
+      "before_sha256": "89007895230c924acf3e6df86ba7baa4cc21dea41f47ad69fa6033f10c3358b6",
+      "previous_refinement_sha256": "89007895230c924acf3e6df86ba7baa4cc21dea41f47ad69fa6033f10c3358b6",
+      "after_sha256": "d79c212535be4036939338f08391ef32d3bdd19f531a77ea6f2203fe56ce19f3",
+      "previous_full_audit_sha256": "d79c212535be4036939338f08391ef32d3bdd19f531a77ea6f2203fe56ce19f3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MS/pascagoula.json",
+      "before_sha256": "781ddaffa9f386b53255b46f1e44b884c9ff5f09d76d6c0a83b5a1acb83a6513",
+      "previous_refinement_sha256": "781ddaffa9f386b53255b46f1e44b884c9ff5f09d76d6c0a83b5a1acb83a6513",
+      "previous_full_audit_sha256": "781ddaffa9f386b53255b46f1e44b884c9ff5f09d76d6c0a83b5a1acb83a6513",
+      "after_sha256": "de384f38beaf488c71cdd6fed11b5f4c17db9393e92d7f01f614f23e27c97051"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/MS/vicksburg.json",
+      "before_sha256": "a0f108b32ce412d913ac45e1a93b7ea9320795e527f1fa472201d790fe6adf32",
+      "previous_refinement_sha256": "a0f108b32ce412d913ac45e1a93b7ea9320795e527f1fa472201d790fe6adf32",
+      "previous_full_audit_sha256": "a0f108b32ce412d913ac45e1a93b7ea9320795e527f1fa472201d790fe6adf32",
+      "after_sha256": "10c3906f7c2aa2ed8bf70f0fc78c64c7190688e78dcb78c7c0b47f9d2c5c7161"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/apex.json",
+      "before_sha256": "8787f48eb40fa6485d68bea98c56660828ceb9a29578b125d7987fe8b0aee551",
+      "previous_refinement_sha256": "8787f48eb40fa6485d68bea98c56660828ceb9a29578b125d7987fe8b0aee551",
+      "previous_full_audit_sha256": "8787f48eb40fa6485d68bea98c56660828ceb9a29578b125d7987fe8b0aee551",
+      "after_sha256": "a78fc458940d79b5b45f087ec3e9055b8c8870d89e04f49515459979224ab338"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/asheville.json",
+      "before_sha256": "5c4573e70c162e5937ee8924fd8e0ac7cb8e51276826298d61d51a7f8726798d",
+      "previous_refinement_sha256": "5c4573e70c162e5937ee8924fd8e0ac7cb8e51276826298d61d51a7f8726798d",
+      "previous_full_audit_sha256": "5c4573e70c162e5937ee8924fd8e0ac7cb8e51276826298d61d51a7f8726798d",
+      "after_sha256": "cd7ab11af13bbc8c3f66530e6efe690885ce69ad566c3d15cb43523daaad9786"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/brevard.json",
+      "before_sha256": "6824927c9240856474b1a47ccadf02d8ab450398b8b2b175f97c5606798cdcda",
+      "previous_refinement_sha256": "6824927c9240856474b1a47ccadf02d8ab450398b8b2b175f97c5606798cdcda",
+      "previous_full_audit_sha256": "6824927c9240856474b1a47ccadf02d8ab450398b8b2b175f97c5606798cdcda",
+      "after_sha256": "81ab1e518a479dde256c7fee057a23d27ad1ad4793262ece6781daefffb72cbf"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/charlotte.json",
+      "before_sha256": "3cdd1bdf69b119d857e9854dfac880c36e8d99522e3a4feb60c6626f7bb438ef",
+      "previous_refinement_sha256": "3cdd1bdf69b119d857e9854dfac880c36e8d99522e3a4feb60c6626f7bb438ef",
+      "after_sha256": "b8e4a259b1c5ac493bb91dc366d986433be3cd3a97fb243a91eae26fbb141933",
+      "previous_full_audit_sha256": "b8e4a259b1c5ac493bb91dc366d986433be3cd3a97fb243a91eae26fbb141933"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/greenville.json",
+      "before_sha256": "11c4af86721c6a61434e1c72a8629da1295793cf6eece909797b5dfd6cca4fde",
+      "previous_refinement_sha256": "11c4af86721c6a61434e1c72a8629da1295793cf6eece909797b5dfd6cca4fde",
+      "previous_full_audit_sha256": "11c4af86721c6a61434e1c72a8629da1295793cf6eece909797b5dfd6cca4fde",
+      "after_sha256": "a8a4a597d9f7c7f10771301d7fba96144f98ba9f512f44659811c006c05f6aac"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/jacksonville.json",
+      "before_sha256": "6cb8a7c0c32f4f2f90e6ca65c56f598887f463e43483273ead528dc3e4c0a59f",
+      "previous_refinement_sha256": "6cb8a7c0c32f4f2f90e6ca65c56f598887f463e43483273ead528dc3e4c0a59f",
+      "after_sha256": "76e1c7b58015cdeb572317121a9a1ff370e615ed6307da4dcd0f8f1258da005d",
+      "previous_full_audit_sha256": "76e1c7b58015cdeb572317121a9a1ff370e615ed6307da4dcd0f8f1258da005d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/pineville.json",
+      "before_sha256": "c0e1b5369a21458e19c018bcd79f55a3d774acc96bf66dbd3ab104f616ed4f71",
+      "previous_refinement_sha256": "c0e1b5369a21458e19c018bcd79f55a3d774acc96bf66dbd3ab104f616ed4f71",
+      "previous_full_audit_sha256": "c0e1b5369a21458e19c018bcd79f55a3d774acc96bf66dbd3ab104f616ed4f71",
+      "after_sha256": "5a922281286c5697ffe1d0b1c67ed7dfe601ea18bbc9b3866ce25dec4028c682"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/raleigh.json",
+      "before_sha256": "79f41e53ceb18fd41c4e2bd567cbfdb5746b6be416bfd87b71d2bb887df48b0c",
+      "previous_refinement_sha256": "79f41e53ceb18fd41c4e2bd567cbfdb5746b6be416bfd87b71d2bb887df48b0c",
+      "after_sha256": "47687fd99995b66a6b3d8f490dbcc41df346d1dffeb64e45284660291de3ca43",
+      "previous_full_audit_sha256": "47687fd99995b66a6b3d8f490dbcc41df346d1dffeb64e45284660291de3ca43"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/randleman.json",
+      "before_sha256": "1591575f4d0c0220d638ce544915102b0867598889cfdd918cd5068ef6030cd0",
+      "previous_refinement_sha256": "1591575f4d0c0220d638ce544915102b0867598889cfdd918cd5068ef6030cd0",
+      "previous_full_audit_sha256": "1591575f4d0c0220d638ce544915102b0867598889cfdd918cd5068ef6030cd0",
+      "after_sha256": "db433335f625242013e572c986ce2e942d21ae98520960d4ade79f0f2b6f25b3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/roxboro.json",
+      "before_sha256": "34a81981fdda41c4074e69d4113dd2678294d3b8c6108fb8fbe789ef86bca983",
+      "previous_refinement_sha256": "34a81981fdda41c4074e69d4113dd2678294d3b8c6108fb8fbe789ef86bca983",
+      "previous_full_audit_sha256": "34a81981fdda41c4074e69d4113dd2678294d3b8c6108fb8fbe789ef86bca983",
+      "after_sha256": "df6e86370efe9d2ad2771b82c7c96180a0f7af2218f58f86c227aacb991f6aa8"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/shelby.json",
+      "before_sha256": "01c22359b6b9b1ed86ccc0e270b3ff4581e4aaf3b6111dfb00b47313164e09f6",
+      "previous_refinement_sha256": "01c22359b6b9b1ed86ccc0e270b3ff4581e4aaf3b6111dfb00b47313164e09f6",
+      "previous_full_audit_sha256": "01c22359b6b9b1ed86ccc0e270b3ff4581e4aaf3b6111dfb00b47313164e09f6",
+      "after_sha256": "b638845536db51ae1a6d295aeb53580266afe4102e6f8867d058c1275938d005"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NC/statesville.json",
+      "before_sha256": "115b9d978689ae6e99ed58f4dec9b933535d5ffd774840f78c73ebacd8ffef4d",
+      "previous_refinement_sha256": "115b9d978689ae6e99ed58f4dec9b933535d5ffd774840f78c73ebacd8ffef4d",
+      "previous_full_audit_sha256": "115b9d978689ae6e99ed58f4dec9b933535d5ffd774840f78c73ebacd8ffef4d",
+      "after_sha256": "9875ec46fbb0def5192b94826079544e00cb2d456c9785135e78be1a05a4daf7"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/ND/grand-forks-afb.json",
+      "before_sha256": "261bfe6bb0b90edfb61085d47ab5f4b81aa14db67669209efaa0c62e9352b1b2",
+      "previous_refinement_sha256": "261bfe6bb0b90edfb61085d47ab5f4b81aa14db67669209efaa0c62e9352b1b2",
+      "previous_full_audit_sha256": "261bfe6bb0b90edfb61085d47ab5f4b81aa14db67669209efaa0c62e9352b1b2",
+      "after_sha256": "4dd3e45b4da8ea0fe77409c303dc484c7060a135eaf9a24858213d7afa321f03"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NE/lincoln.json",
+      "before_sha256": "91c6de0420c67eb35836d3ae5f2fef2f7a74404462adee5117359e56ec3fd68e",
+      "previous_refinement_sha256": "91c6de0420c67eb35836d3ae5f2fef2f7a74404462adee5117359e56ec3fd68e",
+      "after_sha256": "737196e48c26b6e9b7d2485978c5ec768bb8bcbace8afcb57b6a3a6fe3eb88da",
+      "previous_full_audit_sha256": "737196e48c26b6e9b7d2485978c5ec768bb8bcbace8afcb57b6a3a6fe3eb88da"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NE/omaha.json",
+      "before_sha256": "458bb520d9e86eb43a0ecacbb51188c7db263d8fbdf70fd151490d2e52d9b5e9",
+      "previous_refinement_sha256": "458bb520d9e86eb43a0ecacbb51188c7db263d8fbdf70fd151490d2e52d9b5e9",
+      "after_sha256": "2ad23161963eca49e47fc12c111700dd262729210910e5833198f40103ab7b62",
+      "previous_full_audit_sha256": "2ad23161963eca49e47fc12c111700dd262729210910e5833198f40103ab7b62"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NH/lebanon.json",
+      "before_sha256": "1d858b02ffd49a01e2c0b1c01c38b97468bd96f78a7dcf1f9cc13816a694ae9f",
+      "previous_refinement_sha256": "1d858b02ffd49a01e2c0b1c01c38b97468bd96f78a7dcf1f9cc13816a694ae9f",
+      "previous_full_audit_sha256": "1d858b02ffd49a01e2c0b1c01c38b97468bd96f78a7dcf1f9cc13816a694ae9f",
+      "after_sha256": "eedda4ab2cd2a084ceb4049608ade429b25f367aeb7fdfe75980cd81b18e9f56"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NV/carson-city.json",
+      "before_sha256": "29fcc7799696e22a0de1417f9504fdfc65a1decb18b4cecce6d20a04497dd59f",
+      "previous_refinement_sha256": "29fcc7799696e22a0de1417f9504fdfc65a1decb18b4cecce6d20a04497dd59f",
+      "previous_full_audit_sha256": "29fcc7799696e22a0de1417f9504fdfc65a1decb18b4cecce6d20a04497dd59f",
+      "after_sha256": "c29f2b314954e5a3dfe54c8b720df91fd7e65a205bf3870ce417609e91ae5078"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NV/henderson.json",
+      "before_sha256": "5774928bae71b11f9951850b2d28fe11952b43276730045356d92cb52454b276",
+      "previous_refinement_sha256": "5774928bae71b11f9951850b2d28fe11952b43276730045356d92cb52454b276",
+      "previous_full_audit_sha256": "5774928bae71b11f9951850b2d28fe11952b43276730045356d92cb52454b276",
+      "after_sha256": "a1ce16d48c32b5f9e536bbf62dde2a1761a007a34741bb3fb8aba7f80357f7e9"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NV/reno.json",
+      "before_sha256": "6008d6fa56ca4d2f3ed2d4104b71cc4c74ffbc6638edd020d5d40ce49c9f71ed",
+      "previous_refinement_sha256": "6008d6fa56ca4d2f3ed2d4104b71cc4c74ffbc6638edd020d5d40ce49c9f71ed",
+      "previous_full_audit_sha256": "6008d6fa56ca4d2f3ed2d4104b71cc4c74ffbc6638edd020d5d40ce49c9f71ed",
+      "after_sha256": "6cdd6e1027d5fe84b812947ee94630ad45344cd954208560fb9c96601e9891d9"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NV/spring-valley.json",
+      "before_sha256": "9a8c8faa0dae789bcd360b8bca6de5ac66437b55b1c6847155f75eb5cea69832",
+      "previous_refinement_sha256": "9a8c8faa0dae789bcd360b8bca6de5ac66437b55b1c6847155f75eb5cea69832",
+      "previous_full_audit_sha256": "9a8c8faa0dae789bcd360b8bca6de5ac66437b55b1c6847155f75eb5cea69832",
+      "after_sha256": "deeff0af1a8a7507237ef8c7873da0943a7f42fed78cecf795066485ec0da4ec"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NY/new-rochelle.json",
+      "before_sha256": "bc819440b7e9d35e085bb60b1e314ccdb159d28b28da47b3da94adc6a3223d4a",
+      "previous_refinement_sha256": "bc819440b7e9d35e085bb60b1e314ccdb159d28b28da47b3da94adc6a3223d4a",
+      "previous_full_audit_sha256": "bc819440b7e9d35e085bb60b1e314ccdb159d28b28da47b3da94adc6a3223d4a",
+      "after_sha256": "aa13e229bb26785e5d8cbe2359b6e6bba297b51d0be2f9fd2d52195002483005"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NY/new-york.json",
+      "before_sha256": "7fca8b865a3da163e05e1ecf60952b2aff2484f02016dc8390006ca9b3ee6240",
+      "previous_refinement_sha256": "7fca8b865a3da163e05e1ecf60952b2aff2484f02016dc8390006ca9b3ee6240",
+      "after_sha256": "2dee157a3df0caffb10de5ceacdbfa37980a5546c05610e142c19125f3a0ea20",
+      "previous_full_audit_sha256": "2dee157a3df0caffb10de5ceacdbfa37980a5546c05610e142c19125f3a0ea20"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NY/rochester.json",
+      "before_sha256": "e80e1d18e78d95be43a6329074c60710fb4c9a0de241a7bdd4b5ac0affc57bcc",
+      "previous_refinement_sha256": "e80e1d18e78d95be43a6329074c60710fb4c9a0de241a7bdd4b5ac0affc57bcc",
+      "after_sha256": "9326b72b53e721f0b1be8226412191341c4860d68f507d55ab610eb4123dbd8d",
+      "previous_full_audit_sha256": "9326b72b53e721f0b1be8226412191341c4860d68f507d55ab610eb4123dbd8d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/NY/westmere.json",
+      "before_sha256": "ff2332f15fc9b36fae316822f611cce403d594002a9d3faad9218128a9c9b898",
+      "previous_refinement_sha256": "ff2332f15fc9b36fae316822f611cce403d594002a9d3faad9218128a9c9b898",
+      "previous_full_audit_sha256": "ff2332f15fc9b36fae316822f611cce403d594002a9d3faad9218128a9c9b898",
+      "after_sha256": "d5f08f2b4c7ed8650903826f531257acc5e2fa54e8017c38da99249ae4480d8e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/akron.json",
+      "before_sha256": "ab7ac6e45eea8b86481c982fe6f4f5865e50b6d2c61e7d2654f33a8932e174d0",
+      "previous_refinement_sha256": "ab7ac6e45eea8b86481c982fe6f4f5865e50b6d2c61e7d2654f33a8932e174d0",
+      "after_sha256": "bec854f89c0afb42fb37fe15a50e4dd984f581d4b8f1740d07788fc45c8713bc",
+      "previous_full_audit_sha256": "bec854f89c0afb42fb37fe15a50e4dd984f581d4b8f1740d07788fc45c8713bc"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/austintown.json",
+      "before_sha256": "cb59181f0807f754dee7bf6ccf43adf5ff38de00670c96a49c8c703b84b4a0b7",
+      "previous_refinement_sha256": "cb59181f0807f754dee7bf6ccf43adf5ff38de00670c96a49c8c703b84b4a0b7",
+      "previous_full_audit_sha256": "cb59181f0807f754dee7bf6ccf43adf5ff38de00670c96a49c8c703b84b4a0b7",
+      "after_sha256": "b96b97391466d0cac549b934db0115d4d0e7c1258f7d9e4aebf2d5a8a5116d4d"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/bowling-green.json",
+      "before_sha256": "6b575ea9e6fc0ff7762c501c3e4b35cd032d097246046f2089a4aefdbdc39474",
+      "previous_refinement_sha256": "6b575ea9e6fc0ff7762c501c3e4b35cd032d097246046f2089a4aefdbdc39474",
+      "previous_full_audit_sha256": "6b575ea9e6fc0ff7762c501c3e4b35cd032d097246046f2089a4aefdbdc39474",
+      "after_sha256": "4f5037be151fd743a2f0b138bafb34d7e60bcc8096c6891977f90f2afdfea249"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/hamilton.json",
+      "before_sha256": "2668c746020ac312123a3ceb004120aeb1d168fd0bd126d75a0fd83fce7f1dde",
+      "previous_refinement_sha256": "2668c746020ac312123a3ceb004120aeb1d168fd0bd126d75a0fd83fce7f1dde",
+      "previous_full_audit_sha256": "2668c746020ac312123a3ceb004120aeb1d168fd0bd126d75a0fd83fce7f1dde",
+      "after_sha256": "3486bb2956a8da3300b25197332e55287fd3159dba8d6280e2d18b6d95701fd3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/kent.json",
+      "before_sha256": "9d688508ebe9feff045280d4ad7207496aa2096a102c0c60c7169a950f74bb36",
+      "previous_refinement_sha256": "9d688508ebe9feff045280d4ad7207496aa2096a102c0c60c7169a950f74bb36",
+      "previous_full_audit_sha256": "9d688508ebe9feff045280d4ad7207496aa2096a102c0c60c7169a950f74bb36",
+      "after_sha256": "725bcbe26d89b763985141759470308bec075dbaf6a579ea0ea04fa1d0fb3f04"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/massillon.json",
+      "before_sha256": "a1c2ccbb0c7110c39756dd69a24c5147fd400c3b209ddf5709a05451cfdfe1c7",
+      "previous_refinement_sha256": "a1c2ccbb0c7110c39756dd69a24c5147fd400c3b209ddf5709a05451cfdfe1c7",
+      "previous_full_audit_sha256": "a1c2ccbb0c7110c39756dd69a24c5147fd400c3b209ddf5709a05451cfdfe1c7",
+      "after_sha256": "260fd3e65665d643731150c6973a772e3077068a0c5aec64017cce40a43575e8"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/steubenville.json",
+      "before_sha256": "acccf981df4d7b408c1f214fc9be2dd4f01296ced0d5cdf52a3fbd9e51ef2490",
+      "previous_refinement_sha256": "acccf981df4d7b408c1f214fc9be2dd4f01296ced0d5cdf52a3fbd9e51ef2490",
+      "previous_full_audit_sha256": "acccf981df4d7b408c1f214fc9be2dd4f01296ced0d5cdf52a3fbd9e51ef2490",
+      "after_sha256": "3de9108f70cfe3e861d9f045fba4aba7e299df99b2dc0a59bee9e9bd37acc83f"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/strongsville.json",
+      "before_sha256": "eae23b87187ba0cff90b385d75b69aed9a2ba470fba2c02fa120dd38155ea41e",
+      "previous_refinement_sha256": "eae23b87187ba0cff90b385d75b69aed9a2ba470fba2c02fa120dd38155ea41e",
+      "previous_full_audit_sha256": "eae23b87187ba0cff90b385d75b69aed9a2ba470fba2c02fa120dd38155ea41e",
+      "after_sha256": "d5e1355c112d25f4a5378489b623d37c87f1f1859aae3aabb9f1bf873734609b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OH/youngstown.json",
+      "before_sha256": "5fc6313e1d648ca7ff11638ae45bd273932fbc83b94bdce697fa14ff703186eb",
+      "previous_refinement_sha256": "5fc6313e1d648ca7ff11638ae45bd273932fbc83b94bdce697fa14ff703186eb",
+      "after_sha256": "6b94315c927ea4d8ac5312e60acccac2dc4d47ea1ebc3131274ddb099712611f",
+      "previous_full_audit_sha256": "6b94315c927ea4d8ac5312e60acccac2dc4d47ea1ebc3131274ddb099712611f"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OR/grants-pass.json",
+      "before_sha256": "c51bf1ffdeb0a9a06b2435e90e6b993d1bb162413ed74250588a276b2f289f81",
+      "previous_refinement_sha256": "c51bf1ffdeb0a9a06b2435e90e6b993d1bb162413ed74250588a276b2f289f81",
+      "previous_full_audit_sha256": "c51bf1ffdeb0a9a06b2435e90e6b993d1bb162413ed74250588a276b2f289f81",
+      "after_sha256": "5c99f0854047bb6eb458b736943ae0aec1235c806b34c40275596b1d6875d335"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OR/newport.json",
+      "before_sha256": "45f9017d1640dac9b89e0d0bb6f27f80d32240df7318e4ab1c01394af30b080a",
+      "previous_refinement_sha256": "45f9017d1640dac9b89e0d0bb6f27f80d32240df7318e4ab1c01394af30b080a",
+      "previous_full_audit_sha256": "45f9017d1640dac9b89e0d0bb6f27f80d32240df7318e4ab1c01394af30b080a",
+      "after_sha256": "d97880b39b73ec4b7889c050bb274b23bb16c081d2d487fe38e49d74a7d0bd83"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/OR/portland.json",
+      "before_sha256": "31cb89e32e4affc557cb2c40938ac8675d8a28b9bc2fbc93a5000afdd7917d55",
+      "previous_refinement_sha256": "31cb89e32e4affc557cb2c40938ac8675d8a28b9bc2fbc93a5000afdd7917d55",
+      "after_sha256": "000b18919edd39069910e89b0266ffa0f5a8758205e0171a8546afcecf0b4de4",
+      "previous_full_audit_sha256": "000b18919edd39069910e89b0266ffa0f5a8758205e0171a8546afcecf0b4de4"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/PA/cherryville.json",
+      "before_sha256": "5df592e1e32a3a0326b37c26689d202dd46f0addda80047d645300c2abd9d157",
+      "previous_refinement_sha256": "5df592e1e32a3a0326b37c26689d202dd46f0addda80047d645300c2abd9d157",
+      "after_sha256": "c85e467bc12d1d374551accd96bad2f03283730e901f280af19f32d3d9695276",
+      "previous_full_audit_sha256": "c85e467bc12d1d374551accd96bad2f03283730e901f280af19f32d3d9695276"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/PA/scranton.json",
+      "before_sha256": "271d4f3ff59f347edab8621d66109fc1bff03d9f4b1416e5ac7e20087dcdec41",
+      "previous_refinement_sha256": "271d4f3ff59f347edab8621d66109fc1bff03d9f4b1416e5ac7e20087dcdec41",
+      "previous_full_audit_sha256": "271d4f3ff59f347edab8621d66109fc1bff03d9f4b1416e5ac7e20087dcdec41",
+      "after_sha256": "22a0abddf980600169d88d481b323f270cdde6fb51fb93662cf11586abe51145"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/SC/fort-mill.json",
+      "before_sha256": "0035ba9aa70cc02cad363cd02a1d7bf379571354b5b49cf9182aa57e9853c377",
+      "previous_refinement_sha256": "0035ba9aa70cc02cad363cd02a1d7bf379571354b5b49cf9182aa57e9853c377",
+      "previous_full_audit_sha256": "0035ba9aa70cc02cad363cd02a1d7bf379571354b5b49cf9182aa57e9853c377",
+      "after_sha256": "b9c8cb8970f05488a62845003a00487d813f2079f422217af0d87e88584ceffb"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/SC/goose-creek.json",
+      "before_sha256": "8b37e8c41a697d278200640b5c27175a4ddff87b631db373b4647f6fbd0edf93",
+      "previous_refinement_sha256": "8b37e8c41a697d278200640b5c27175a4ddff87b631db373b4647f6fbd0edf93",
+      "previous_full_audit_sha256": "8b37e8c41a697d278200640b5c27175a4ddff87b631db373b4647f6fbd0edf93",
+      "after_sha256": "54359c62a927b7e9c949ca207c9b7bd04f71c07fcfb1991fb5ad73659c430b94"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/SC/greenville.json",
+      "before_sha256": "8eb421e18d8a106041625a735e3b6d6d3357a7038dab316b6e41ecbce03cd94a",
+      "previous_refinement_sha256": "8eb421e18d8a106041625a735e3b6d6d3357a7038dab316b6e41ecbce03cd94a",
+      "after_sha256": "e61d9ae49a551d30f87a4f103bb44a59cd8a1ff2b8e660a6a1d41d9060a4231e",
+      "previous_full_audit_sha256": "e61d9ae49a551d30f87a4f103bb44a59cd8a1ff2b8e660a6a1d41d9060a4231e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/SC/homeland-park.json",
+      "before_sha256": "91dd9d64da61fc4583e9970db9c708e81186989d604a4f935210e715ae574d4d",
+      "previous_refinement_sha256": "91dd9d64da61fc4583e9970db9c708e81186989d604a4f935210e715ae574d4d",
+      "previous_full_audit_sha256": "91dd9d64da61fc4583e9970db9c708e81186989d604a4f935210e715ae574d4d",
+      "after_sha256": "9c3ae36980c41e87f4af3b7400f905e81273bfcc61b58fea2367eb073bdd423a"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/SC/north-augusta.json",
+      "before_sha256": "c27a0416821b8b4b6d98dc092e3c48f4f0ce23dd36301a1e372c1e12b6a2512f",
+      "previous_refinement_sha256": "c27a0416821b8b4b6d98dc092e3c48f4f0ce23dd36301a1e372c1e12b6a2512f",
+      "previous_full_audit_sha256": "c27a0416821b8b4b6d98dc092e3c48f4f0ce23dd36301a1e372c1e12b6a2512f",
+      "after_sha256": "0a25bd95641fcda70613e426e18caaa3037b14c8367df1749e2d9b86c4781989"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/SC/north-myrtle-beach.json",
+      "before_sha256": "bf4ad3328055fb116cd969f0f2c5f39401e6e0c25933b47e7be6c5856126d529",
+      "previous_refinement_sha256": "bf4ad3328055fb116cd969f0f2c5f39401e6e0c25933b47e7be6c5856126d529",
+      "previous_full_audit_sha256": "bf4ad3328055fb116cd969f0f2c5f39401e6e0c25933b47e7be6c5856126d529",
+      "after_sha256": "cfb0295bbe0b39b2ef81cbceaab5d11d0d5adc4f4e87d3696233805c62632d21"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/bristol.json",
+      "before_sha256": "5f9f61e58da32c5698aa08fe670ce715e0d30f17d1505370db36ae018f347ca8",
+      "previous_refinement_sha256": "5f9f61e58da32c5698aa08fe670ce715e0d30f17d1505370db36ae018f347ca8",
+      "previous_full_audit_sha256": "5f9f61e58da32c5698aa08fe670ce715e0d30f17d1505370db36ae018f347ca8",
+      "after_sha256": "7b1e82139be7f257fe85860d725a7de0eb2f57a677a7df017d0401e5fe85af2b"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/cleveland.json",
+      "before_sha256": "80d60a8a70d2f0da349fb1e5c73dc51609f93d4ee3e335b215ac9912a5aa94c8",
+      "previous_refinement_sha256": "80d60a8a70d2f0da349fb1e5c73dc51609f93d4ee3e335b215ac9912a5aa94c8",
+      "previous_full_audit_sha256": "80d60a8a70d2f0da349fb1e5c73dc51609f93d4ee3e335b215ac9912a5aa94c8",
+      "after_sha256": "c6e55cc4d09a9a4cfe4736720289f4cb7635120f4d6ada0dca10a67c0aa226a4"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/crossville.json",
+      "before_sha256": "5f46788d0eae86b4978d76d5f4990990071ad2e6a23c3075ee3ad668dd1564c3",
+      "previous_refinement_sha256": "5f46788d0eae86b4978d76d5f4990990071ad2e6a23c3075ee3ad668dd1564c3",
+      "previous_full_audit_sha256": "5f46788d0eae86b4978d76d5f4990990071ad2e6a23c3075ee3ad668dd1564c3",
+      "after_sha256": "28e2a870521254ed83b3cf77932498bb6db0d7c655e55aa83c74704510379c0e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/jackson.json",
+      "before_sha256": "307f4f392318029fbe6fe68d26eb01feb5ede12cf7b086504b5d74085182d2ba",
+      "previous_refinement_sha256": "307f4f392318029fbe6fe68d26eb01feb5ede12cf7b086504b5d74085182d2ba",
+      "previous_full_audit_sha256": "307f4f392318029fbe6fe68d26eb01feb5ede12cf7b086504b5d74085182d2ba",
+      "after_sha256": "6a044bb4052154de0118ba75527b6630f135fd41f91692518d6d376a7fcc1329"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/knoxville.json",
+      "before_sha256": "fb4db25586f2cf3ba22bd5de10df6c4ca55778956cfb74ba164899deda82b2fa",
+      "previous_refinement_sha256": "fb4db25586f2cf3ba22bd5de10df6c4ca55778956cfb74ba164899deda82b2fa",
+      "previous_full_audit_sha256": "fb4db25586f2cf3ba22bd5de10df6c4ca55778956cfb74ba164899deda82b2fa",
+      "after_sha256": "b0b561d1435c715e18a9f607c85eb3e73c2b6af70c020ba6aa031ae500cec0db"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/maryville.json",
+      "before_sha256": "505f13321a6176bb0a9e7efdf9cdb3c9c085e5d5abdb602a9efaaa8988ee1a79",
+      "previous_refinement_sha256": "505f13321a6176bb0a9e7efdf9cdb3c9c085e5d5abdb602a9efaaa8988ee1a79",
+      "previous_full_audit_sha256": "505f13321a6176bb0a9e7efdf9cdb3c9c085e5d5abdb602a9efaaa8988ee1a79",
+      "after_sha256": "5079fb24221b24856a6c1f5027d712798b3de394002a84e28e488ff027a96845"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/nashville-davidson-metropolitan-government-balance.json",
+      "before_sha256": "0003298a600f487d5ec768776ccab87807845e565a4a0b70c4904b45e9ecad44",
+      "previous_refinement_sha256": "0003298a600f487d5ec768776ccab87807845e565a4a0b70c4904b45e9ecad44",
+      "after_sha256": "5474acb22766dcbf2823317f06be04bf355ead5023440106e059ae84b16b5cc8",
+      "previous_full_audit_sha256": "5474acb22766dcbf2823317f06be04bf355ead5023440106e059ae84b16b5cc8"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TN/smyrna.json",
+      "before_sha256": "8f6021cb4ed21767461d899b508e2d16d538f7877c7041bd048abfc22d8fd829",
+      "previous_refinement_sha256": "8f6021cb4ed21767461d899b508e2d16d538f7877c7041bd048abfc22d8fd829",
+      "previous_full_audit_sha256": "8f6021cb4ed21767461d899b508e2d16d538f7877c7041bd048abfc22d8fd829",
+      "after_sha256": "c217f64e11d9085f24379e1474b1facae1297fc06e8e754a638ca6afb5e0d8bd"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TX/college-station.json",
+      "before_sha256": "c2561d97612207047f9edd2515c20c7512e7f1d386342081ba5865df6f1ad49e",
+      "previous_refinement_sha256": "c2561d97612207047f9edd2515c20c7512e7f1d386342081ba5865df6f1ad49e",
+      "previous_full_audit_sha256": "c2561d97612207047f9edd2515c20c7512e7f1d386342081ba5865df6f1ad49e",
+      "after_sha256": "5cc4b57aeb022857d5b8a97a064f5cc8b804d320ed5d99cc0808c5612649ad1c"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TX/dallas.json",
+      "before_sha256": "fbf45402bb09107375fe7bab440aa6df71b14030fa0dc8eb7d6037cf4486d103",
+      "previous_refinement_sha256": "fbf45402bb09107375fe7bab440aa6df71b14030fa0dc8eb7d6037cf4486d103",
+      "after_sha256": "fe3152d78e1860b77d13b152dc5c1b7b277e643b593cd2200a901dbbc78483eb",
+      "previous_full_audit_sha256": "fe3152d78e1860b77d13b152dc5c1b7b277e643b593cd2200a901dbbc78483eb"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/TX/houston.json",
+      "before_sha256": "d07dbcdc6ef5e991e8fa47b77c3a14258dd9b5ca837699b1eee0bfe1f2e3e46f",
+      "previous_refinement_sha256": "d07dbcdc6ef5e991e8fa47b77c3a14258dd9b5ca837699b1eee0bfe1f2e3e46f",
+      "after_sha256": "23a2860c8627a928f9b2a3abb52014edfd949ea8a6a82dfa3bbeffefd4a49a3e",
+      "previous_full_audit_sha256": "23a2860c8627a928f9b2a3abb52014edfd949ea8a6a82dfa3bbeffefd4a49a3e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/UT/west-valley-city.json",
+      "before_sha256": "617830bea96587dd994355d88a69e28558f8b3945d07772c7f1ca28af11a46f7",
+      "previous_refinement_sha256": "617830bea96587dd994355d88a69e28558f8b3945d07772c7f1ca28af11a46f7",
+      "after_sha256": "7a1f36298635bc67590c769a96da119e42555ec223060a7fa544ad073154ee68",
+      "previous_full_audit_sha256": "7a1f36298635bc67590c769a96da119e42555ec223060a7fa544ad073154ee68"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/VA/altavista.json",
+      "before_sha256": "c8ac2175748477e54bf22ab8284c91ada6302f5b5768013c025671eefbfabbff",
+      "previous_refinement_sha256": "c8ac2175748477e54bf22ab8284c91ada6302f5b5768013c025671eefbfabbff",
+      "previous_full_audit_sha256": "c8ac2175748477e54bf22ab8284c91ada6302f5b5768013c025671eefbfabbff",
+      "after_sha256": "65ca346198a9f48bd52c6551ad955dd988fe2a9e00b4f6def254f3958eac04fd"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/VA/arlington.json",
+      "before_sha256": "9996701446ae43a43b21d070d64cbf1fed5f28c3de9fbca23320f0a574c2b2c0",
+      "previous_refinement_sha256": "9996701446ae43a43b21d070d64cbf1fed5f28c3de9fbca23320f0a574c2b2c0",
+      "after_sha256": "5ff64b238830f6e02143682fbd03cdfdbd013cc8e1a49eac3164f54588e76064",
+      "previous_full_audit_sha256": "5ff64b238830f6e02143682fbd03cdfdbd013cc8e1a49eac3164f54588e76064"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/VA/harrisonburg.json",
+      "before_sha256": "611b78d9d10b19b7589288f5bafd7784f34bbacaa2e9a47449ebe4ae236570f9",
+      "previous_refinement_sha256": "611b78d9d10b19b7589288f5bafd7784f34bbacaa2e9a47449ebe4ae236570f9",
+      "previous_full_audit_sha256": "611b78d9d10b19b7589288f5bafd7784f34bbacaa2e9a47449ebe4ae236570f9",
+      "after_sha256": "5ae7ecb2f9445b15fa7c43bc851544d5a219ca84dd942aa55e9496b326471c4e"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/VA/radford.json",
+      "before_sha256": "2157a3cee0189ae513736da7ba9eb9e89432acbc9c3d1691322a423a82a7ed0f",
+      "previous_refinement_sha256": "2157a3cee0189ae513736da7ba9eb9e89432acbc9c3d1691322a423a82a7ed0f",
+      "after_sha256": "74238e0ea1b2e75f0063beda60c913d85f587d8251d65becbabe9217bf823bee",
+      "previous_full_audit_sha256": "74238e0ea1b2e75f0063beda60c913d85f587d8251d65becbabe9217bf823bee"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/VA/richmond.json",
+      "before_sha256": "a08a5a1b8b1c3d6b713e8a01d6b9155958bb24f07f7cea15c3f7f2d3d1e97e18",
+      "previous_refinement_sha256": "a08a5a1b8b1c3d6b713e8a01d6b9155958bb24f07f7cea15c3f7f2d3d1e97e18",
+      "after_sha256": "d1467f07d9281e716055663144313bd48289f0f849b1f240261d568a5372ccd2",
+      "previous_full_audit_sha256": "d1467f07d9281e716055663144313bd48289f0f849b1f240261d568a5372ccd2"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/edmonds.json",
+      "before_sha256": "33a59f319f00e594ff23d3f78851246790710fac2f2f7c64a04c8320c539ae0b",
+      "previous_refinement_sha256": "33a59f319f00e594ff23d3f78851246790710fac2f2f7c64a04c8320c539ae0b",
+      "previous_full_audit_sha256": "33a59f319f00e594ff23d3f78851246790710fac2f2f7c64a04c8320c539ae0b",
+      "after_sha256": "b9d8911d49750e5956c317bd347e844d1672e847835100d20d946871751d0bf5"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/federal-way.json",
+      "before_sha256": "c23e12d4783476608ad462cd10cced3887db49f6bea2508c6cef5aa5a386a655",
+      "previous_refinement_sha256": "c23e12d4783476608ad462cd10cced3887db49f6bea2508c6cef5aa5a386a655",
+      "previous_full_audit_sha256": "c23e12d4783476608ad462cd10cced3887db49f6bea2508c6cef5aa5a386a655",
+      "after_sha256": "41b354c14bbc46bc57adf88169a085d1862536d45c57293b4f1b777f6e149a29"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/kent.json",
+      "before_sha256": "8279f2a11b2823b136fd6458d04fbd526f367301a53888322e1493a84a526b99",
+      "previous_refinement_sha256": "8279f2a11b2823b136fd6458d04fbd526f367301a53888322e1493a84a526b99",
+      "previous_full_audit_sha256": "8279f2a11b2823b136fd6458d04fbd526f367301a53888322e1493a84a526b99",
+      "after_sha256": "847689289c536d6a0afaf49dacd6c158df6b89f050d3853d00628c4ebe721151"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/kirkland.json",
+      "before_sha256": "3cf5b2166a40edacac24359eb9e78758eb8cfdd0cb17bd381d9b3325673cd89e",
+      "previous_refinement_sha256": "3cf5b2166a40edacac24359eb9e78758eb8cfdd0cb17bd381d9b3325673cd89e",
+      "previous_full_audit_sha256": "3cf5b2166a40edacac24359eb9e78758eb8cfdd0cb17bd381d9b3325673cd89e",
+      "after_sha256": "70c7166ef5cdeff6e2aad82afb5a744ccfa7ba82b1978f5bfd630f4d735daccc"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/sammamish.json",
+      "before_sha256": "70dc594923d667df025324e26955ced3866da95afeecde2acfc276bc509dc417",
+      "previous_refinement_sha256": "70dc594923d667df025324e26955ced3866da95afeecde2acfc276bc509dc417",
+      "previous_full_audit_sha256": "70dc594923d667df025324e26955ced3866da95afeecde2acfc276bc509dc417",
+      "after_sha256": "6c64e9078ec73b59359410bcdd5667285404869f28d3bc36ebf9379913dfdf95"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/seattle.json",
+      "before_sha256": "29e1d147e438fe15ee2543e1eb7b83ca9ea3f8f2be83ff44cad9af75e51bec2e",
+      "previous_refinement_sha256": "29e1d147e438fe15ee2543e1eb7b83ca9ea3f8f2be83ff44cad9af75e51bec2e",
+      "after_sha256": "4ed4bff4b370a1d1fedcff23ca13e181ab05495cb983d6c1b2e5756efb70634f",
+      "previous_full_audit_sha256": "4ed4bff4b370a1d1fedcff23ca13e181ab05495cb983d6c1b2e5756efb70634f"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/spokane.json",
+      "before_sha256": "0e7a6e77c4c74313c15a9ffa89004c6d754588aae471aecbede1c24916fb20df",
+      "previous_refinement_sha256": "0e7a6e77c4c74313c15a9ffa89004c6d754588aae471aecbede1c24916fb20df",
+      "after_sha256": "1c3ba04111a881db456d20690409df80b400eb762b0a2105c4d11e6d4bdfdaf3",
+      "previous_full_audit_sha256": "1c3ba04111a881db456d20690409df80b400eb762b0a2105c4d11e6d4bdfdaf3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WA/vancouver.json",
+      "before_sha256": "9b67b78a7e56d65445f063af5e26107ad1769d766e5f05a51198faaf924a71ba",
+      "previous_refinement_sha256": "9b67b78a7e56d65445f063af5e26107ad1769d766e5f05a51198faaf924a71ba",
+      "after_sha256": "5effcc7f03dde892a2a57d65df130b88cae73a8c224ff3d2f0ee4672b81bc9d6",
+      "previous_full_audit_sha256": "5effcc7f03dde892a2a57d65df130b88cae73a8c224ff3d2f0ee4672b81bc9d6"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WI/eau-claire.json",
+      "before_sha256": "da50b98127f7f2e461b3dfea90e9e73558ce0795f89bfc5807d434c2479925ed",
+      "previous_refinement_sha256": "da50b98127f7f2e461b3dfea90e9e73558ce0795f89bfc5807d434c2479925ed",
+      "previous_full_audit_sha256": "da50b98127f7f2e461b3dfea90e9e73558ce0795f89bfc5807d434c2479925ed",
+      "after_sha256": "b9461ecc9e21857876527b2e73837a45b5a64f273b13e4f1c79c8757d56d08c3"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WI/milwaukee.json",
+      "before_sha256": "e81f71eb3c14a06dc6af7abb8875077be70584b65b81c5d1a1287e0ed670cf81",
+      "previous_refinement_sha256": "e81f71eb3c14a06dc6af7abb8875077be70584b65b81c5d1a1287e0ed670cf81",
+      "after_sha256": "79885188fe38fae0b2d11c1ecf10fea0dad7bcd40ded37b9ff938d382e8bf3fb",
+      "previous_full_audit_sha256": "79885188fe38fae0b2d11c1ecf10fea0dad7bcd40ded37b9ff938d382e8bf3fb"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WI/west-bend.json",
+      "before_sha256": "9a8f72d2d37cb654c3002d32f583181f53d8ceadfe0d23cbfc4e3238ca66c681",
+      "previous_refinement_sha256": "9a8f72d2d37cb654c3002d32f583181f53d8ceadfe0d23cbfc4e3238ca66c681",
+      "previous_full_audit_sha256": "9a8f72d2d37cb654c3002d32f583181f53d8ceadfe0d23cbfc4e3238ca66c681",
+      "after_sha256": "e54eb6962db4b8c140bd989227177a7ee13be43a14f25de3a10521863454f8c7"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WV/martinsburg.json",
+      "before_sha256": "10b5e48a3acd5918330525de8ad410b933ac23a5c96fa076a69c5768056b5f28",
+      "previous_refinement_sha256": "10b5e48a3acd5918330525de8ad410b933ac23a5c96fa076a69c5768056b5f28",
+      "previous_full_audit_sha256": "10b5e48a3acd5918330525de8ad410b933ac23a5c96fa076a69c5768056b5f28",
+      "after_sha256": "f2fd05c12855bc7b93441d05fb164d71feed3224380ea35215a8d1e66200d92f"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WV/parkersburg.json",
+      "before_sha256": "d5253dd6becd1415b0ee2ba4b96974221c0acf4c12264a4cf09a49b8eacf3090",
+      "previous_refinement_sha256": "d5253dd6becd1415b0ee2ba4b96974221c0acf4c12264a4cf09a49b8eacf3090",
+      "previous_full_audit_sha256": "d5253dd6becd1415b0ee2ba4b96974221c0acf4c12264a4cf09a49b8eacf3090",
+      "after_sha256": "4466e91a6a08b270e5584dc4443969246776576a41349b50033bd0cb3d8a4244"
+    },
+    {
+      "path": "frontend/public/data/phase3-neighborhoods/by-city/WV/summersville.json",
+      "before_sha256": "887f30fbf6dfb6aac7aed9b05cfc5774faa49b0062b59ae1d95e5094d9cdd211",
+      "previous_refinement_sha256": "887f30fbf6dfb6aac7aed9b05cfc5774faa49b0062b59ae1d95e5094d9cdd211",
+      "previous_full_audit_sha256": "887f30fbf6dfb6aac7aed9b05cfc5774faa49b0062b59ae1d95e5094d9cdd211",
+      "after_sha256": "9aa96dfbf3073753927eaaa3ea8e36e67f1b4a6cb35c9c76434d4c8e3a8fd4d7"
+    },
+    {
+      "path": "frontend/public/zip-map/map-widget.html",
+      "before_sha256": "ab76b3c547dd846a723bdb4ca542f491f00dbad622d675bd33b69f3003818e7a",
+      "previous_refinement_sha256": "ec68ac85f994da98be660ea4c10109fefe00b2b44feafd85b9c3ea4b11266cab",
+      "previous_hero_sha256": "ab76b3c547dd846a723bdb4ca542f491f00dbad622d675bd33b69f3003818e7a",
+      "after_sha256": "ec68ac85f994da98be660ea4c10109fefe00b2b44feafd85b9c3ea4b11266cab",
+      "previous_full_audit_sha256": "ec68ac85f994da98be660ea4c10109fefe00b2b44feafd85b9c3ea4b11266cab"
+    },
+    {
+      "path": "frontend/release-evidence/reconstruction-2026-11-25/CURRENT_LOCALITY_CONTEXT_RECOVERY_QA.json",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "1c3a66095e2c06e3a3d3a7184fd4da603864f2812adddcedf70eb2d1f74b0a1b"
+    },
+    {
+      "path": "frontend/release-evidence/reconstruction-2026-11-25/CURRENT_SOURCE_RECONCILIATION_QA.json",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "577a070f9e8c09edce0a4b6ce2f18b676a5bea3ed1985434d769ef4727bfab0e"
+    },
+    {
+      "path": "frontend/scripts/audit-national-loaders.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "after_sha256": "723a09fcdf499596720fef6fc8b901dcab702cb4d5e236db31580cae9d783984",
+      "previous_full_audit_sha256": "723a09fcdf499596720fef6fc8b901dcab702cb4d5e236db31580cae9d783984"
+    },
+    {
+      "path": "frontend/scripts/audit-national-source-graph.py",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "after_sha256": "5bed21df975a89b90bdaace2ef5c21056f47a7a091bcfaec37a780ff2d487a72",
+      "previous_full_audit_sha256": "5bed21df975a89b90bdaace2ef5c21056f47a7a091bcfaec37a780ff2d487a72"
+    },
+    {
+      "path": "frontend/scripts/audit-repair-derived-research.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "after_sha256": "5421ea50dbcf75a91f38c4954b2e9359156a8234fc66a719770be2a3c55d19f2",
+      "previous_full_audit_sha256": "5421ea50dbcf75a91f38c4954b2e9359156a8234fc66a719770be2a3c55d19f2"
+    },
+    {
+      "path": "frontend/scripts/audit-repair-local-evidence.py",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "after_sha256": "a86c331b73f97dc35b175bdb7324d8ce9e33fbb92294f3d02bb7412d5b0fe297",
+      "previous_full_audit_sha256": "a86c331b73f97dc35b175bdb7324d8ce9e33fbb92294f3d02bb7412d5b0fe297"
+    },
+    {
+      "path": "frontend/scripts/audit-source-imports.cjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "after_sha256": "68ddae2d0d0c26b464e6ecce22606a1b9d8c8d2e9912cd5cb893751935c22a49",
+      "previous_full_audit_sha256": "68ddae2d0d0c26b464e6ecce22606a1b9d8c8d2e9912cd5cb893751935c22a49"
+    },
+    {
+      "path": "frontend/scripts/prepare-public-r2-release.py",
+      "before_sha256": "e9a59efeceb067d0db3c0ec5ec27de9f2cf297322266ddad94e6e18df76517a8",
+      "previous_refinement_sha256": "e9a59efeceb067d0db3c0ec5ec27de9f2cf297322266ddad94e6e18df76517a8",
+      "after_sha256": "a17f9243ba7f00c5121c637eb6079bedfc52b4080c09cd5adfaa223a28b6b503",
+      "previous_full_audit_sha256": "a17f9243ba7f00c5121c637eb6079bedfc52b4080c09cd5adfaa223a28b6b503"
+    },
+    {
+      "path": "frontend/scripts/reconcile-current-source-2026-11-25.py",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "48ea21c78dc1e3e47155a7729d5bcf46f207e01cf48ce28c1c82f29e6691569d"
+    },
+    {
+      "path": "frontend/scripts/recover-verified-locality-context-2026-11-25.py",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "3ab06f39198c743cd091c7c26ab1e1fddc9ed02f0d695a0f011559ac93f8eb34"
+    },
+    {
+      "path": "frontend/scripts/ssr-function-entry.mjs",
+      "before_sha256": "fb87bf78036a09dc5f4261e8d5e67bcfa6a571d7e7731b823be7a2c781e7718f",
+      "previous_refinement_sha256": "57e2f1e889f2b5923913872e8377abc43a21256b3e510fc69b4f7e198fc52c90",
+      "previous_hero_sha256": "fb87bf78036a09dc5f4261e8d5e67bcfa6a571d7e7731b823be7a2c781e7718f",
+      "after_sha256": "a46f4e762d753097104e9cc363bdff08a0632f52d698da1f933a11f8d11097a5",
+      "previous_full_audit_sha256": "a46f4e762d753097104e9cc363bdff08a0632f52d698da1f933a11f8d11097a5"
+    },
+    {
+      "path": "frontend/src/components/map/RegionalMap.jsx",
+      "before_sha256": "2e9586e5ce8ac86756eac69ac74256c13e2bacd85bb762f7e1f00022c07c5e9d",
+      "previous_refinement_sha256": "9691eda5511987b54df5eedde8fc67240a584d7ad212702527be8a04db28f6e8",
+      "previous_hero_sha256": "2e9586e5ce8ac86756eac69ac74256c13e2bacd85bb762f7e1f00022c07c5e9d",
+      "after_sha256": "9691eda5511987b54df5eedde8fc67240a584d7ad212702527be8a04db28f6e8",
+      "previous_full_audit_sha256": "9691eda5511987b54df5eedde8fc67240a584d7ad212702527be8a04db28f6e8"
+    },
+    {
+      "path": "frontend/src/components/providers/CityPartnerOffers.jsx",
+      "before_sha256": "a0d17965d45128a06a5d615d5f5015b70353ececc98c3b2d711465d23736e373",
+      "previous_refinement_sha256": "aeb22d98584da1c0039f17a12952e3a72cc248bb0424d477198bb3d989f79a28",
+      "previous_hero_sha256": "a0d17965d45128a06a5d615d5f5015b70353ececc98c3b2d711465d23736e373",
+      "after_sha256": "aeb22d98584da1c0039f17a12952e3a72cc248bb0424d477198bb3d989f79a28",
+      "previous_full_audit_sha256": "aeb22d98584da1c0039f17a12952e3a72cc248bb0424d477198bb3d989f79a28"
+    },
+    {
+      "path": "frontend/src/components/providers/CommercialCandidatesPanel.jsx",
+      "before_sha256": "4cf758e129ca08f2a56c8160879765789e5d14875debdef81c50924b8d205e01",
+      "previous_refinement_sha256": "7784e14e706ea47ff8f04624e1f1692c5fe05e04ce87ff5a6bc4ef04474cfd47",
+      "previous_hero_sha256": "4cf758e129ca08f2a56c8160879765789e5d14875debdef81c50924b8d205e01",
+      "after_sha256": "7784e14e706ea47ff8f04624e1f1692c5fe05e04ce87ff5a6bc4ef04474cfd47",
+      "previous_full_audit_sha256": "7784e14e706ea47ff8f04624e1f1692c5fe05e04ce87ff5a6bc4ef04474cfd47"
+    },
+    {
+      "path": "frontend/src/components/providers/LocalOfferCards.jsx",
+      "before_sha256": "01230c0d1074f7d9b5861dc0669aaa1eb556c17acab2bd01369efb1336a04dd0",
+      "previous_refinement_sha256": "7ae9b90e75f322d96b013413532450bf211d69f627509132c15bd01125f3a927",
+      "previous_hero_sha256": "01230c0d1074f7d9b5861dc0669aaa1eb556c17acab2bd01369efb1336a04dd0",
+      "after_sha256": "7ae9b90e75f322d96b013413532450bf211d69f627509132c15bd01125f3a927",
+      "previous_full_audit_sha256": "7ae9b90e75f322d96b013413532450bf211d69f627509132c15bd01125f3a927"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderCard.jsx",
+      "before_sha256": "61778d85456db8c6593545c3b56d796ca58a5f4446087e420e290e9d909beb08",
+      "previous_refinement_sha256": "eac9fd9406bb9f6525577d84f1995c733b87f7cec2de938a82cb57922c49b0b4",
+      "previous_hero_sha256": "61778d85456db8c6593545c3b56d796ca58a5f4446087e420e290e9d909beb08",
+      "after_sha256": "eac9fd9406bb9f6525577d84f1995c733b87f7cec2de938a82cb57922c49b0b4",
+      "previous_full_audit_sha256": "eac9fd9406bb9f6525577d84f1995c733b87f7cec2de938a82cb57922c49b0b4"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderList.jsx",
+      "before_sha256": "f375450ed9fa19d275d830f94cf2360f15b33c9a30a20b18eb66b4c154513827",
+      "previous_refinement_sha256": "c5fe2c11f635ebadefe9db5886e93d4e69cbaab055d00684eba46e6c308faa00",
+      "previous_hero_sha256": "f375450ed9fa19d275d830f94cf2360f15b33c9a30a20b18eb66b4c154513827",
+      "after_sha256": "c5fe2c11f635ebadefe9db5886e93d4e69cbaab055d00684eba46e6c308faa00",
+      "previous_full_audit_sha256": "c5fe2c11f635ebadefe9db5886e93d4e69cbaab055d00684eba46e6c308faa00"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderShoppingSections.jsx",
+      "before_sha256": "3c814d6a32c480e74e8ca9e32fcb5d7faac17478b34aef9626c0bc9a42c5c08b",
+      "previous_refinement_sha256": "58ba04ba5ccc2965194e32940d0c3126cfdb8e80ecfcd3af0829885036f7401c",
+      "previous_hero_sha256": "3c814d6a32c480e74e8ca9e32fcb5d7faac17478b34aef9626c0bc9a42c5c08b",
+      "after_sha256": "58ba04ba5ccc2965194e32940d0c3126cfdb8e80ecfcd3af0829885036f7401c",
+      "previous_full_audit_sha256": "58ba04ba5ccc2965194e32940d0c3126cfdb8e80ecfcd3af0829885036f7401c"
+    },
+    {
+      "path": "frontend/src/components/search/LocationSearch.jsx",
+      "before_sha256": "e4249d420cb08c755cf4ebbba2d8ec1a1d9fc7eb5bf3b4230b50153dd74d3cd3",
+      "previous_refinement_sha256": "e4249d420cb08c755cf4ebbba2d8ec1a1d9fc7eb5bf3b4230b50153dd74d3cd3",
+      "after_sha256": "e24f7a1239135572091c99fba6b713346501c26dd05657f66fc37b9ae55650f0",
+      "previous_full_audit_sha256": "e24f7a1239135572091c99fba6b713346501c26dd05657f66fc37b9ae55650f0"
+    },
+    {
+      "path": "frontend/src/components/search/MapHeroLocationSearch.jsx",
+      "before_sha256": null,
+      "previous_refinement_sha256": "23ca88c825840ebef176f0bea91088d1ea2e3917c531b7325087ef633d937312",
+      "previous_hero_sha256": "23ca88c825840ebef176f0bea91088d1ea2e3917c531b7325087ef633d937312",
+      "after_sha256": "23ca88c825840ebef176f0bea91088d1ea2e3917c531b7325087ef633d937312",
+      "previous_full_audit_sha256": "23ca88c825840ebef176f0bea91088d1ea2e3917c531b7325087ef633d937312"
+    },
+    {
+      "path": "frontend/src/content/censusGuideAliases.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "9c2a24d9df030bd55dd907e1b9547b21a2002b8e00d6c2682f368979404a734e"
+    },
+    {
+      "path": "frontend/src/content/featuredOfferPresentation.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": "f312732d5a320e241df3c85a0fb87e0b7452c74a84fe1732c9fbc0ed3b6988f5",
+      "previous_hero_sha256": null,
+      "after_sha256": "f312732d5a320e241df3c85a0fb87e0b7452c74a84fe1732c9fbc0ed3b6988f5",
+      "previous_full_audit_sha256": "f312732d5a320e241df3c85a0fb87e0b7452c74a84fe1732c9fbc0ed3b6988f5"
+    },
+    {
+      "path": "frontend/src/data/adapters/lookupAdapter.ts",
+      "before_sha256": "f6ec23940bde2080ececdc3bd3119f9519420ca16e9377128e9c346039ed6362",
+      "previous_refinement_sha256": "f6ec23940bde2080ececdc3bd3119f9519420ca16e9377128e9c346039ed6362",
+      "after_sha256": "01b1afe3edd52a6dbc958daadce807f0d1ea0d71ed72b64b95873c139cd23d7a",
+      "previous_full_audit_sha256": "01b1afe3edd52a6dbc958daadce807f0d1ea0d71ed72b64b95873c139cd23d7a"
+    },
+    {
+      "path": "frontend/src/data/adapters/marketAdapter.ts",
+      "before_sha256": "bcf45eb00c18c79e68039b9c70b788699dfe098ea9ee2b13dc14405f1ef93a5e",
+      "previous_refinement_sha256": "bcf45eb00c18c79e68039b9c70b788699dfe098ea9ee2b13dc14405f1ef93a5e",
+      "after_sha256": "a425e6ff8dd7c7924a7a78262ebae27803c6750e84102acb2214f91839da9733",
+      "previous_full_audit_sha256": "a425e6ff8dd7c7924a7a78262ebae27803c6750e84102acb2214f91839da9733"
+    },
+    {
+      "path": "frontend/src/data/adapters/namedLocalAreaAdapter.mjs",
+      "before_sha256": "9726409f5cba48dbf9159ac8404e386d1f64bc9968b359480c4bd925a109e9d5",
+      "previous_refinement_sha256": "9726409f5cba48dbf9159ac8404e386d1f64bc9968b359480c4bd925a109e9d5",
+      "previous_full_audit_sha256": "9726409f5cba48dbf9159ac8404e386d1f64bc9968b359480c4bd925a109e9d5",
+      "after_sha256": "33d0362919bc4b20d9bdf2b28690773c856ae37d7717669989f8cf09342379bf"
+    },
+    {
+      "path": "frontend/src/data/adapters/offerAdapter.ts",
+      "before_sha256": "37019788b49060d6d572e02c1be43060b7eeb7583a66262f718bb24a6ce72809",
+      "previous_refinement_sha256": "37019788b49060d6d572e02c1be43060b7eeb7583a66262f718bb24a6ce72809",
+      "after_sha256": "6b1bb22e1535fc68db7a43e6d03c34068d5916ffa95710faf6c438dae8f78d96",
+      "previous_full_audit_sha256": "6b1bb22e1535fc68db7a43e6d03c34068d5916ffa95710faf6c438dae8f78d96"
+    },
+    {
+      "path": "frontend/src/data/adapters/phase2CensusCityAdapter.mjs",
+      "before_sha256": "653431cabf03b109a75ea6a1655b2c4cf35ce7f6aaa7205ab247f4da780b4184",
+      "previous_refinement_sha256": "653431cabf03b109a75ea6a1655b2c4cf35ce7f6aaa7205ab247f4da780b4184",
+      "previous_full_audit_sha256": "653431cabf03b109a75ea6a1655b2c4cf35ce7f6aaa7205ab247f4da780b4184",
+      "after_sha256": "59c2cbfdc654d6fa0c8308043a44c47b5b88c77682b0279799ecd80c02ad8e42"
+    },
+    {
+      "path": "frontend/src/data/client/http.ts",
+      "before_sha256": "adeabdcc1eabd93890b4be1a69b2fdd07bdbaf26560ae108766c613ec8e6a7b8",
+      "previous_refinement_sha256": "adeabdcc1eabd93890b4be1a69b2fdd07bdbaf26560ae108766c613ec8e6a7b8",
+      "after_sha256": "16d8f92f62a507d418366c084a0f4a91af68f829d8e43e208aad9fd2e4063361",
+      "previous_full_audit_sha256": "16d8f92f62a507d418366c084a0f4a91af68f829d8e43e208aad9fd2e4063361"
+    },
+    {
+      "path": "frontend/src/data/client/resourceCache.ts",
+      "before_sha256": "0485d3e02b6c1160101c3eb85b8668b37ee6dcb4f11add731ea5777b5b6fec2d",
+      "previous_refinement_sha256": "0485d3e02b6c1160101c3eb85b8668b37ee6dcb4f11add731ea5777b5b6fec2d",
+      "after_sha256": "e56594dc0cb3f8b587c5de1ba2332ba604bda1f74874753023cdc5537eb54713",
+      "previous_full_audit_sha256": "e56594dc0cb3f8b587c5de1ba2332ba604bda1f74874753023cdc5537eb54713"
+    },
+    {
+      "path": "frontend/src/data/routeLoaders.js",
+      "before_sha256": "4b417cbafd0f9d4547e475972d82a74c035af475820054e32b8aa4c7ad061c3c",
+      "previous_refinement_sha256": "4b417cbafd0f9d4547e475972d82a74c035af475820054e32b8aa4c7ad061c3c",
+      "after_sha256": "7a5b75300e2f1cf7d3c0ed0c897ffdb438c821ca5a1a50fa732fb058bd6f7880",
+      "previous_full_audit_sha256": "7a5b75300e2f1cf7d3c0ed0c897ffdb438c821ca5a1a50fa732fb058bd6f7880"
+    },
+    {
+      "path": "frontend/src/hooks/useResource.js",
+      "before_sha256": "a2c7b40c995ac9be3bf1766937b1291d6f570a8846ddf85c436562005e1a6e5a",
+      "previous_refinement_sha256": "a2c7b40c995ac9be3bf1766937b1291d6f570a8846ddf85c436562005e1a6e5a",
+      "after_sha256": "8c3f82795046c91703b9e44deb88508d432f274206abfdcbac9f2ff5465aaf1e",
+      "previous_full_audit_sha256": "8c3f82795046c91703b9e44deb88508d432f274206abfdcbac9f2ff5465aaf1e"
+    },
+    {
+      "path": "frontend/src/pages/Area/AreaPages.jsx",
+      "before_sha256": "dd4a43c6205160fd07e6cb5cda47b47be49a9e1a3f274f92d67c6f69b57af3bc",
+      "previous_refinement_sha256": "95e6aedead55cdcb2897cfddaaaceebef773e0611d81367cfa187427c811200a",
+      "previous_hero_sha256": "4d86ff69cdcf007bcffd6b87a73ae74b229bc6dd624cbe6016e451e7eea9868c",
+      "after_sha256": "95e6aedead55cdcb2897cfddaaaceebef773e0611d81367cfa187427c811200a",
+      "previous_full_audit_sha256": "95e6aedead55cdcb2897cfddaaaceebef773e0611d81367cfa187427c811200a"
+    },
+    {
+      "path": "frontend/src/pages/Area/NamedLocalAreaPage.jsx",
+      "before_sha256": "94151d64805da3e811aecc0989fda909cde9e9a9aa1ff9077edd87005b3bb6fa",
+      "previous_refinement_sha256": "f642a7d4008a16156cacc5bb42803d2795dd79d3ddc54ee720f752f8903a3d5f",
+      "previous_hero_sha256": "f642a7d4008a16156cacc5bb42803d2795dd79d3ddc54ee720f752f8903a3d5f",
+      "after_sha256": "f642a7d4008a16156cacc5bb42803d2795dd79d3ddc54ee720f752f8903a3d5f",
+      "previous_full_audit_sha256": "f642a7d4008a16156cacc5bb42803d2795dd79d3ddc54ee720f752f8903a3d5f"
+    },
+    {
+      "path": "frontend/src/pages/Explore/ExplorePage.jsx",
+      "before_sha256": "6b56cc690fb204fbb097aa0b94f49abf4cba08ebd1cbac96ed6c3c83cd600d89",
+      "previous_refinement_sha256": "94df57a651f92ecb099fa4c2c51d20d71f8414df9efcdc004465c5edac57cf45",
+      "previous_hero_sha256": "94df57a651f92ecb099fa4c2c51d20d71f8414df9efcdc004465c5edac57cf45",
+      "after_sha256": "94df57a651f92ecb099fa4c2c51d20d71f8414df9efcdc004465c5edac57cf45",
+      "previous_full_audit_sha256": "94df57a651f92ecb099fa4c2c51d20d71f8414df9efcdc004465c5edac57cf45"
+    },
+    {
+      "path": "frontend/src/pages/ProviderCity/ProviderCityPage.jsx",
+      "before_sha256": "d765a17c4b95cd85d087c3bda138ebe3ba83661bfe208f126ff658d31e51749a",
+      "previous_refinement_sha256": "71270ded61cff18103a9dc69ed818fc0d85f36b2b4b0f4e2964e081ead1c1d39",
+      "previous_hero_sha256": "71270ded61cff18103a9dc69ed818fc0d85f36b2b4b0f4e2964e081ead1c1d39",
+      "after_sha256": "71270ded61cff18103a9dc69ed818fc0d85f36b2b4b0f4e2964e081ead1c1d39",
+      "previous_full_audit_sha256": "71270ded61cff18103a9dc69ed818fc0d85f36b2b4b0f4e2964e081ead1c1d39"
+    },
+    {
+      "path": "frontend/src/pages/ProviderState/ProviderStatePage.jsx",
+      "before_sha256": "b0c073e2bd9d8e4b5f6ddc3e07fe7fad5271cf2b81a7107387696d454f9bb49b",
+      "previous_refinement_sha256": "44dda443664da37d5e5c5a85cdd151588aa54af5e921bc0d5cb742130a15b110",
+      "previous_hero_sha256": "44dda443664da37d5e5c5a85cdd151588aa54af5e921bc0d5cb742130a15b110",
+      "after_sha256": "44dda443664da37d5e5c5a85cdd151588aa54af5e921bc0d5cb742130a15b110",
+      "previous_full_audit_sha256": "44dda443664da37d5e5c5a85cdd151588aa54af5e921bc0d5cb742130a15b110"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipHero.jsx",
+      "before_sha256": "4d8ca35899499982ed3ff2b47b0858d3ceb797a092f3247f05d3e17c267af3b9",
+      "previous_refinement_sha256": "f37181260ef8f5a98505cb40cf14d98acb6dc62eae9a42b3b090c52960f55410",
+      "previous_hero_sha256": "f37181260ef8f5a98505cb40cf14d98acb6dc62eae9a42b3b090c52960f55410",
+      "after_sha256": "f37181260ef8f5a98505cb40cf14d98acb6dc62eae9a42b3b090c52960f55410",
+      "previous_full_audit_sha256": "f37181260ef8f5a98505cb40cf14d98acb6dc62eae9a42b3b090c52960f55410"
+    },
+    {
+      "path": "frontend/src/seo/Seo.jsx",
+      "before_sha256": "a20dbfc68867a9687b488757155e32a36a82db76921566452cbf2ce9cb298a95",
+      "previous_refinement_sha256": "a20dbfc68867a9687b488757155e32a36a82db76921566452cbf2ce9cb298a95",
+      "after_sha256": "150da5fcb2120475d988f6edb543c0ee11d1a6da43bc6ebd7c5899a8f42ac779",
+      "previous_full_audit_sha256": "150da5fcb2120475d988f6edb543c0ee11d1a6da43bc6ebd7c5899a8f42ac779"
+    },
+    {
+      "path": "frontend/src/seo/zipMigrationPolicy.mjs",
+      "before_sha256": "030bce0a988be935b5ccc2ca63834ea38efcf80866422671f7b5775e3974bf56",
+      "previous_refinement_sha256": "7bf46f7b128ade543cab761e90e72e3edf9a3e2bafbf35f62e6fc5cd6ba672d6",
+      "previous_hero_sha256": "030bce0a988be935b5ccc2ca63834ea38efcf80866422671f7b5775e3974bf56",
+      "after_sha256": "7bf46f7b128ade543cab761e90e72e3edf9a3e2bafbf35f62e6fc5cd6ba672d6",
+      "previous_full_audit_sha256": "7bf46f7b128ade543cab761e90e72e3edf9a3e2bafbf35f62e6fc5cd6ba672d6"
+    },
+    {
+      "path": "frontend/src/ssr/entry-server.jsx",
+      "before_sha256": "5a1a2f40576f04ddf236da0510e6893e69ca24c857866952de8700e7523798cb",
+      "previous_refinement_sha256": "1cbc4d2c58f69d75b90adcc532972de1e2114947253393b69ca660e8766fbae1",
+      "previous_hero_sha256": "5a1a2f40576f04ddf236da0510e6893e69ca24c857866952de8700e7523798cb",
+      "after_sha256": "629af0663fd142df4d9219cf5c64fdedf3d7cfd60f30a6a4a33f806bfdf6a945",
+      "previous_full_audit_sha256": "629af0663fd142df4d9219cf5c64fdedf3d7cfd60f30a6a4a33f806bfdf6a945"
+    },
+    {
+      "path": "frontend/src/styles/provider-showcase.css",
+      "before_sha256": "b0a07710718aec5eba422a5b7e2d2ca3bff3ea15fe64973413ec0b232e74da53",
+      "previous_refinement_sha256": "0f009fea0318ed031e849da67bb66c619ec649f82de1222cd92106624d1d581a",
+      "previous_hero_sha256": "751fa7a08612a4c9311c8886fe5c99943663771ba4ef010661fd02a2811c03d5",
+      "after_sha256": "0f009fea0318ed031e849da67bb66c619ec649f82de1222cd92106624d1d581a",
+      "previous_full_audit_sha256": "0f009fea0318ed031e849da67bb66c619ec649f82de1222cd92106624d1d581a"
+    },
+    {
+      "path": "frontend/tests/city-conversion-search-2026-11-23.test.mjs",
+      "before_sha256": "b548e2c7cb06226e3ba7d2ecc15f00e9bf3b7833525586767d0834208b65e46a",
+      "previous_refinement_sha256": "1131ad104a9d04d9840ed983678c7441555b3df49c1b4587d3dccba24f8f59b1",
+      "previous_hero_sha256": "06333f59a9d04015ebebc430ce755e19b259a9836221552090ea50e88289bb19",
+      "after_sha256": "1131ad104a9d04d9840ed983678c7441555b3df49c1b4587d3dccba24f8f59b1",
+      "previous_full_audit_sha256": "1131ad104a9d04d9840ed983678c7441555b3df49c1b4587d3dccba24f8f59b1"
+    },
+    {
+      "path": "frontend/tests/city-no-scroll-conversion-2026-11-23.test.mjs",
+      "before_sha256": "811ab1e281386181e7c94da7d78cda6a092282b6585d049268e1ec6a6fe4250a",
+      "previous_refinement_sha256": "8708c3044b1cb49da11d976a81e48383ae2f0dc8f1e565dbf984872b9556e394",
+      "previous_hero_sha256": "294d672ef5c41982fd38edb775f6115b34c3689d5598939cdd592df53d7caee8",
+      "after_sha256": "8708c3044b1cb49da11d976a81e48383ae2f0dc8f1e565dbf984872b9556e394",
+      "previous_full_audit_sha256": "8708c3044b1cb49da11d976a81e48383ae2f0dc8f1e565dbf984872b9556e394"
+    },
+    {
+      "path": "frontend/tests/city-premium-brand-cards-2026-11-23.test.mjs",
+      "before_sha256": "c0bc7cec2c428e17da69805c2e20dbfeb552ce6de17f267e82454d9d315b6a5c",
+      "previous_refinement_sha256": "566409d2c7bb843abe268ec42c9c7b82d2a1a581f47ac1d663518981df23c5d2",
+      "previous_hero_sha256": "1b90b20103c9b478b44737dfca4170c79c5c042f8078418ba8edfb7ae8fd5ebc",
+      "after_sha256": "566409d2c7bb843abe268ec42c9c7b82d2a1a581f47ac1d663518981df23c5d2",
+      "previous_full_audit_sha256": "566409d2c7bb843abe268ec42c9c7b82d2a1a581f47ac1d663518981df23c5d2"
+    },
+    {
+      "path": "frontend/tests/current-source-reconciliation.test.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "previous_full_audit_sha256": null,
+      "after_sha256": "7b467973d188aae9fbc871fa039ab6361cb4912eaec2d3331f56766b3d719008"
+    },
+    {
+      "path": "frontend/tests/customer-pricing-journey.test.mjs",
+      "before_sha256": "ce2e52b0873f94b5eba35506c649b0f0f197747f14be6dc65f10820837d7e863",
+      "previous_refinement_sha256": "ce2e52b0873f94b5eba35506c649b0f0f197747f14be6dc65f10820837d7e863",
+      "after_sha256": "cd7ca24d3c9a5f0b2b9e4a0f65e29471a2d9bdc4df7e16f2e7bb2f8b3c809a25",
+      "previous_full_audit_sha256": "cd7ca24d3c9a5f0b2b9e4a0f65e29471a2d9bdc4df7e16f2e7bb2f8b3c809a25"
+    },
+    {
+      "path": "frontend/tests/fin-audit-quality.test.mjs",
+      "before_sha256": "06f6149bd134fe25c5a9657e152f021077e8746e4734accaf27b460c910acf3a",
+      "previous_refinement_sha256": "06f6149bd134fe25c5a9657e152f021077e8746e4734accaf27b460c910acf3a",
+      "after_sha256": "8604611b08281f987664d6e3af51462d1462733ce4b6f7e72e9405320026378d",
+      "previous_full_audit_sha256": "8604611b08281f987664d6e3af51462d1462733ce4b6f7e72e9405320026378d"
+    },
+    {
+      "path": "frontend/tests/fin-premium-card-and-publication.test.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": "4e3ff0047675be2ce753e36e1b99dbe02a93161db773d7d32b1a9b53149eee18",
+      "previous_hero_sha256": null,
+      "after_sha256": "4e3ff0047675be2ce753e36e1b99dbe02a93161db773d7d32b1a9b53149eee18",
+      "previous_full_audit_sha256": "4e3ff0047675be2ce753e36e1b99dbe02a93161db773d7d32b1a9b53149eee18"
+    },
+    {
+      "path": "frontend/tests/fin-unified-master-recovery.test.mjs",
+      "before_sha256": "bdd737992359c00a308e22d81936862d6a3f302cafcb6000750337469165ea5a",
+      "previous_refinement_sha256": "5f30efc866326860fa33f30b27b1b19ecdf141d98f257e13ccd60c2073f99143",
+      "previous_hero_sha256": "5f30efc866326860fa33f30b27b1b19ecdf141d98f257e13ccd60c2073f99143",
+      "after_sha256": "5f30efc866326860fa33f30b27b1b19ecdf141d98f257e13ccd60c2073f99143",
+      "previous_full_audit_sha256": "5f30efc866326860fa33f30b27b1b19ecdf141d98f257e13ccd60c2073f99143"
+    },
+    {
+      "path": "frontend/tests/full-code-audit-2026-11-25.test.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": null,
+      "after_sha256": "2d3e5aa5b51a80232d155d869711a4f076cd9f9fbe8c158e33f058afd7249ae3",
+      "previous_full_audit_sha256": "2d3e5aa5b51a80232d155d869711a4f076cd9f9fbe8c158e33f058afd7249ae3"
+    },
+    {
+      "path": "frontend/tests/full-national-release-contract.test.mjs",
+      "before_sha256": "acd5a5e6feb22364ce7795cfdb458287dddbfed1727dcf27ad5a851b3e9d3964",
+      "previous_refinement_sha256": "acd5a5e6feb22364ce7795cfdb458287dddbfed1727dcf27ad5a851b3e9d3964",
+      "after_sha256": "049f58f531c63247d931d9ce44c3a399bc3d6b6e51023c1ba8efc51aa924a405",
+      "previous_full_audit_sha256": "049f58f531c63247d931d9ce44c3a399bc3d6b6e51023c1ba8efc51aa924a405"
+    },
+    {
+      "path": "frontend/tests/partner-current-pricing-conversion.test.mjs",
+      "before_sha256": "0af8f8f2188ac136b0769514bb7d322b2b9d10bf86b6c6bdcf4b25dd6e3bef4a",
+      "previous_refinement_sha256": "0af8f8f2188ac136b0769514bb7d322b2b9d10bf86b6c6bdcf4b25dd6e3bef4a",
+      "after_sha256": "fd8b3b6577d08590cc94e4c5fe1a1bb99c378ffd5cdc6d1a590228ca764e516f",
+      "previous_full_audit_sha256": "fd8b3b6577d08590cc94e4c5fe1a1bb99c378ffd5cdc6d1a590228ca764e516f"
+    },
+    {
+      "path": "frontend/tests/partner-published-pricing-national-2026-11-23.test.mjs",
+      "before_sha256": "00f93fe517e0facac37a82ccd5cfe574f600c2b18cabbed21dea9104c4c9de9c",
+      "previous_refinement_sha256": "00f93fe517e0facac37a82ccd5cfe574f600c2b18cabbed21dea9104c4c9de9c",
+      "after_sha256": "8d6873ce4bb24686a016844ee053b56b078bf1e50c2b98938ef9761dac623b84",
+      "previous_full_audit_sha256": "8d6873ce4bb24686a016844ee053b56b078bf1e50c2b98938ef9761dac623b84"
+    },
+    {
+      "path": "frontend/tests/phase6-locked-shopping-presentation.test.mjs",
+      "before_sha256": "5fdd135705ba39ba8893363ddabe42aa98c17287641eb63f0647e16f50b3471d",
+      "previous_refinement_sha256": "5fdd135705ba39ba8893363ddabe42aa98c17287641eb63f0647e16f50b3471d",
+      "after_sha256": "aeb3f9cf5edb639e8fcdeaa5e119214fd25c46fd9846b3d3fa1c60b26032c1a0",
+      "previous_full_audit_sha256": "aeb3f9cf5edb639e8fcdeaa5e119214fd25c46fd9846b3d3fa1c60b26032c1a0"
+    },
+    {
+      "path": "frontend/tests/phase7-locked-publication.test.mjs",
+      "before_sha256": "8fcdfdc66c38feed89a109d6313997e9b33f605eaa620783e438fb7df6c527c2",
+      "previous_refinement_sha256": "7845dd1f80c471440d0ca9c83949cd4de51db19e06b8dc889c8b694549bdcd6c",
+      "previous_hero_sha256": "8fcdfdc66c38feed89a109d6313997e9b33f605eaa620783e438fb7df6c527c2",
+      "after_sha256": "7845dd1f80c471440d0ca9c83949cd4de51db19e06b8dc889c8b694549bdcd6c",
+      "previous_full_audit_sha256": "7845dd1f80c471440d0ca9c83949cd4de51db19e06b8dc889c8b694549bdcd6c"
+    },
+    {
+      "path": "frontend/tests/provider-profile-completion.test.mjs",
+      "before_sha256": "049a0210f977dec90879c23104b4b828badfe20122ea77979f9bc56c84936696",
+      "previous_refinement_sha256": "049a0210f977dec90879c23104b4b828badfe20122ea77979f9bc56c84936696",
+      "after_sha256": "ba079d6e323d1da9275758bae988e2a7fca69a28c6a024c87015ea35cf7fd086",
+      "previous_full_audit_sha256": "ba079d6e323d1da9275758bae988e2a7fca69a28c6a024c87015ea35cf7fd086"
+    },
+    {
+      "path": "frontend/tests/unified-map-hero.test.mjs",
+      "before_sha256": null,
+      "previous_refinement_sha256": "5380042fbd4432e0eb3e84fc29f1cf65722cad83da56dcb0439a16b1a082b32a",
+      "previous_hero_sha256": "5380042fbd4432e0eb3e84fc29f1cf65722cad83da56dcb0439a16b1a082b32a",
+      "after_sha256": "5380042fbd4432e0eb3e84fc29f1cf65722cad83da56dcb0439a16b1a082b32a",
+      "previous_full_audit_sha256": "5380042fbd4432e0eb3e84fc29f1cf65722cad83da56dcb0439a16b1a082b32a"
+    },
+    {
+      "path": "frontend/tests/zip-conversion-clarity.test.mjs",
+      "before_sha256": "d3f8d0ac3ff1c565e0fd776982f6b1d14d827cb5829f3e68ef78f7f78106d94b",
+      "previous_refinement_sha256": "fad0b971ce945ce94c989efcf3bcf60a71f0a78855e04c0b5a165e40dfb24202",
+      "previous_hero_sha256": "d3f8d0ac3ff1c565e0fd776982f6b1d14d827cb5829f3e68ef78f7f78106d94b",
+      "after_sha256": "fad0b971ce945ce94c989efcf3bcf60a71f0a78855e04c0b5a165e40dfb24202",
+      "previous_full_audit_sha256": "fad0b971ce945ce94c989efcf3bcf60a71f0a78855e04c0b5a165e40dfb24202"
+    },
+    {
+      "path": "frontend/workers/fin-site-data/index.js",
+      "before_sha256": "2e9568f019e73648acee932abc2f476bc7793099eea7845ecb99743100775b46",
+      "previous_refinement_sha256": "2e9568f019e73648acee932abc2f476bc7793099eea7845ecb99743100775b46",
+      "after_sha256": "ac5c2eb125b8bce3f1717bd11154bd906d008efc078a0a9d4545505f75e2181c",
+      "previous_full_audit_sha256": "ac5c2eb125b8bce3f1717bd11154bd906d008efc078a0a9d4545505f75e2181c"
+    },
+    {
+      "path": "netlify/functions/internet-inquiry.mjs",
+      "before_sha256": "eb4d5848de81b5321829749067cb2cd765cecd22e4f4214b2eba0c3d731b4d22",
+      "previous_refinement_sha256": "eb4d5848de81b5321829749067cb2cd765cecd22e4f4214b2eba0c3d731b4d22",
+      "after_sha256": "83d63843afa60cf6925b46a41caba6257b3bbd2d831234d55d66ca1a64ac07f2",
+      "previous_full_audit_sha256": "83d63843afa60cf6925b46a41caba6257b3bbd2d831234d55d66ca1a64ac07f2"
+    },
+    {
+      "path": "netlify/functions/internet4all-sheet.mjs",
+      "before_sha256": "76c4629a844ac7bf715cde8cd99b6771264e96207520cb8271d182c8bd828785",
+      "previous_refinement_sha256": "76c4629a844ac7bf715cde8cd99b6771264e96207520cb8271d182c8bd828785",
+      "after_sha256": "6fee11c060513867d2536d751a8a1c5e435ff00f0fa249af45640b30b741ba9d",
+      "previous_full_audit_sha256": "6fee11c060513867d2536d751a8a1c5e435ff00f0fa249af45640b30b741ba9d"
+    },
+    {
+      "path": "netlify/functions/location-resolve.mjs",
+      "before_sha256": "8d7ffdd68c000c428f212a9dd0e17684c3748a287cedbe6407995e725431a1d3",
+      "previous_refinement_sha256": "8d7ffdd68c000c428f212a9dd0e17684c3748a287cedbe6407995e725431a1d3",
+      "after_sha256": "49c964ba073d7922a6a4148b2ab98d8e3a34cab3f105e26c9f0108c8f34aec5e",
+      "previous_full_audit_sha256": "49c964ba073d7922a6a4148b2ab98d8e3a34cab3f105e26c9f0108c8f34aec5e"
+    },
+    {
+      "path": "netlify/functions/order-request.mjs",
+      "before_sha256": "53ff469bc59d8c244cbb6776649af574c93977dc68b92e01f23fc29cf18fa939",
+      "previous_refinement_sha256": "53ff469bc59d8c244cbb6776649af574c93977dc68b92e01f23fc29cf18fa939",
+      "after_sha256": "ce06103f1c1199c3674f1d90d15209e0e46c3255bc12d4460110566106ef7e01",
+      "previous_full_audit_sha256": "ce06103f1c1199c3674f1d90d15209e0e46c3255bc12d4460110566106ef7e01"
+    }
+  ],
+  "full_regression": {
+    "passed": 623,
+    "failed": 14,
+    "total": 637
+  },
+  "planned_paths_checked": 55781,
+  "route_loader_samples_passed": 929,
+  "publication_authorized": false,
+  "build_or_deployment_performed": false,
+  "new_current_checks_passed": 9,
+  "geometry_metadata_restored": 259,
+  "search_links_restored": 20,
+  "locality_contexts_restored": 383,
+  "current_link_references_checked": 132958
+}

@@ -1,0 +1,938 @@
+{
+  "source": "Current generated SEO route inventory; audit does not imply published pages",
+  "page_owner_rows": 42784,
+  "page_families": {
+    "zip": 32488,
+    "city": 2495,
+    "provider_city": 7707,
+    "provider": 14,
+    "static": 15,
+    "state": 55,
+    "research": 5,
+    "technology": 5
+  },
+  "publication_statuses": {
+    "EDITORIAL_CANDIDATE_NOT_PUBLISHED": 42784
+  },
+  "missing_primary_intent": 0,
+  "missing_evidence_or_purpose": 0,
+  "state_overviews": 55,
+  "state_hero_unapproved_links_before_fix": 77,
+  "states_affected": 33,
+  "state_network_totals": {
+    "state_network_records": 5090,
+    "numeric_fcc_operator_records": 4579
+  },
+  "affected_hero_links": [
+    {
+      "state": "AK",
+      "city": "Juneau",
+      "slug": "juneau",
+      "route": "/internet/ak/juneau"
+    },
+    {
+      "state": "AK",
+      "city": "Fairbanks",
+      "slug": "fairbanks",
+      "route": "/internet/ak/fairbanks"
+    },
+    {
+      "state": "AK",
+      "city": "Anderson",
+      "slug": "anderson",
+      "route": "/internet/ak/anderson"
+    },
+    {
+      "state": "AK",
+      "city": "Ketchikan",
+      "slug": "ketchikan",
+      "route": "/internet/ak/ketchikan"
+    },
+    {
+      "state": "AK",
+      "city": "Kodiak",
+      "slug": "kodiak",
+      "route": "/internet/ak/kodiak"
+    },
+    {
+      "state": "AK",
+      "city": "Ninilchik",
+      "slug": "ninilchik",
+      "route": "/internet/ak/ninilchik"
+    },
+    {
+      "state": "AL",
+      "city": "Bham",
+      "slug": "bham",
+      "route": "/internet/al/bham"
+    },
+    {
+      "state": "CO",
+      "city": "Littleton",
+      "slug": "littleton",
+      "route": "/internet/co/littleton"
+    },
+    {
+      "state": "DC",
+      "city": "Parcel Return Service",
+      "slug": "parcel-return-service",
+      "route": "/internet/dc/parcel-return-service"
+    },
+    {
+      "state": "DC",
+      "city": "Washington Navy Yard",
+      "slug": "washington-navy-yard",
+      "route": "/internet/dc/washington-navy-yard"
+    },
+    {
+      "state": "DE",
+      "city": "New Castle",
+      "slug": "new-castle",
+      "route": "/internet/de/new-castle"
+    },
+    {
+      "state": "DE",
+      "city": "Arden",
+      "slug": "arden",
+      "route": "/internet/de/arden"
+    },
+    {
+      "state": "DE",
+      "city": "Bear",
+      "slug": "bear",
+      "route": "/internet/de/bear"
+    },
+    {
+      "state": "GA",
+      "city": "Macon",
+      "slug": "macon",
+      "route": "/internet/ga/macon"
+    },
+    {
+      "state": "GA",
+      "city": "Augusta",
+      "slug": "augusta",
+      "route": "/internet/ga/augusta"
+    },
+    {
+      "state": "GU",
+      "city": "Anao",
+      "slug": "anao",
+      "route": "/internet/gu/anao"
+    },
+    {
+      "state": "GU",
+      "city": "Apra Harbor",
+      "slug": "apra-harbor",
+      "route": "/internet/gu/apra-harbor"
+    },
+    {
+      "state": "GU",
+      "city": "H\u00e5gat",
+      "slug": "h-gat",
+      "route": "/internet/gu/h-gat"
+    },
+    {
+      "state": "GU",
+      "city": "Malesso'",
+      "slug": "malesso",
+      "route": "/internet/gu/malesso"
+    },
+    {
+      "state": "GU",
+      "city": "Malojloj",
+      "slug": "malojloj",
+      "route": "/internet/gu/malojloj"
+    },
+    {
+      "state": "GU",
+      "city": "Ordot",
+      "slug": "ordot",
+      "route": "/internet/gu/ordot"
+    },
+    {
+      "state": "GU",
+      "city": "Pagat",
+      "slug": "pagat",
+      "route": "/internet/gu/pagat"
+    },
+    {
+      "state": "HI",
+      "city": "Honolulu",
+      "slug": "honolulu",
+      "route": "/internet/hi/honolulu"
+    },
+    {
+      "state": "HI",
+      "city": "Hilo",
+      "slug": "hilo",
+      "route": "/internet/hi/hilo"
+    },
+    {
+      "state": "HI",
+      "city": "Hon",
+      "slug": "hon",
+      "route": "/internet/hi/hon"
+    },
+    {
+      "state": "IA",
+      "city": "Clinton",
+      "slug": "clinton",
+      "route": "/internet/ia/clinton"
+    },
+    {
+      "state": "ID",
+      "city": "Boise",
+      "slug": "boise",
+      "route": "/internet/id/boise"
+    },
+    {
+      "state": "ID",
+      "city": "Caldwell",
+      "slug": "caldwell",
+      "route": "/internet/id/caldwell"
+    },
+    {
+      "state": "IL",
+      "city": "Carol Stream",
+      "slug": "carol-stream",
+      "route": "/internet/il/carol-stream"
+    },
+    {
+      "state": "IN",
+      "city": "Indianapolis",
+      "slug": "indianapolis",
+      "route": "/internet/in/indianapolis"
+    },
+    {
+      "state": "IN",
+      "city": "Jeffersonville",
+      "slug": "jeffersonville",
+      "route": "/internet/in/jeffersonville"
+    },
+    {
+      "state": "KY",
+      "city": "Lexington",
+      "slug": "lexington",
+      "route": "/internet/ky/lexington"
+    },
+    {
+      "state": "KY",
+      "city": "Frankfort",
+      "slug": "frankfort",
+      "route": "/internet/ky/frankfort"
+    },
+    {
+      "state": "MD",
+      "city": "Hagerstown",
+      "slug": "hagerstown",
+      "route": "/internet/md/hagerstown"
+    },
+    {
+      "state": "MD",
+      "city": "Cumberland",
+      "slug": "cumberland",
+      "route": "/internet/md/cumberland"
+    },
+    {
+      "state": "ME",
+      "city": "Freeport",
+      "slug": "freeport",
+      "route": "/internet/me/freeport"
+    },
+    {
+      "state": "ME",
+      "city": "Lewiston",
+      "slug": "lewiston",
+      "route": "/internet/me/lewiston"
+    },
+    {
+      "state": "MN",
+      "city": "Young America",
+      "slug": "young-america",
+      "route": "/internet/mn/young-america"
+    },
+    {
+      "state": "MN",
+      "city": "Monticello",
+      "slug": "monticello",
+      "route": "/internet/mn/monticello"
+    },
+    {
+      "state": "MN",
+      "city": "Saint Paul",
+      "slug": "saint-paul",
+      "route": "/internet/mn/saint-paul"
+    },
+    {
+      "state": "MN",
+      "city": "Maple Plain",
+      "slug": "maple-plain",
+      "route": "/internet/mn/maple-plain"
+    },
+    {
+      "state": "MN",
+      "city": "Saint Cloud",
+      "slug": "saint-cloud",
+      "route": "/internet/mn/saint-cloud"
+    },
+    {
+      "state": "MO",
+      "city": "Saint Louis",
+      "slug": "saint-louis",
+      "route": "/internet/mo/saint-louis"
+    },
+    {
+      "state": "MP",
+      "city": "Northern Tinian",
+      "slug": "northern-tinian",
+      "route": "/internet/mp/northern-tinian"
+    },
+    {
+      "state": "MP",
+      "city": "Sinapalo",
+      "slug": "sinapalo",
+      "route": "/internet/mp/sinapalo"
+    },
+    {
+      "state": "MP",
+      "city": "Talafofo",
+      "slug": "talafofo",
+      "route": "/internet/mp/talafofo"
+    },
+    {
+      "state": "MT",
+      "city": "Bozeman",
+      "slug": "bozeman",
+      "route": "/internet/mt/bozeman"
+    },
+    {
+      "state": "ND",
+      "city": "Cannon Ball",
+      "slug": "cannon-ball",
+      "route": "/internet/nd/cannon-ball"
+    },
+    {
+      "state": "ND",
+      "city": "Wahpeton",
+      "slug": "wahpeton",
+      "route": "/internet/nd/wahpeton"
+    },
+    {
+      "state": "ND",
+      "city": "Williston",
+      "slug": "williston",
+      "route": "/internet/nd/williston"
+    },
+    {
+      "state": "NE",
+      "city": "Blair",
+      "slug": "blair",
+      "route": "/internet/ne/blair"
+    },
+    {
+      "state": "NE",
+      "city": "Columbus",
+      "slug": "columbus",
+      "route": "/internet/ne/columbus"
+    },
+    {
+      "state": "NE",
+      "city": "Fremont",
+      "slug": "fremont",
+      "route": "/internet/ne/fremont"
+    },
+    {
+      "state": "NH",
+      "city": "Portsmouth",
+      "slug": "portsmouth",
+      "route": "/internet/nh/portsmouth"
+    },
+    {
+      "state": "NJ",
+      "city": "New Brunswick",
+      "slug": "new-brunswick",
+      "route": "/internet/nj/new-brunswick"
+    },
+    {
+      "state": "NM",
+      "city": "Hobbs",
+      "slug": "hobbs",
+      "route": "/internet/nm/hobbs"
+    },
+    {
+      "state": "NM",
+      "city": "Artesia",
+      "slug": "artesia",
+      "route": "/internet/nm/artesia"
+    },
+    {
+      "state": "NY",
+      "city": "Brooklyn",
+      "slug": "brooklyn",
+      "route": "/internet/ny/brooklyn"
+    },
+    {
+      "state": "NY",
+      "city": "Jamaica",
+      "slug": "jamaica",
+      "route": "/internet/ny/jamaica"
+    },
+    {
+      "state": "PR",
+      "city": "Ponce",
+      "slug": "ponce",
+      "route": "/internet/pr/ponce"
+    },
+    {
+      "state": "PR",
+      "city": "Boquer\u00f3n",
+      "slug": "boquer-n",
+      "route": "/internet/pr/boquer-n"
+    },
+    {
+      "state": "PR",
+      "city": "Caguas",
+      "slug": "caguas",
+      "route": "/internet/pr/caguas"
+    },
+    {
+      "state": "PR",
+      "city": "Fajardo",
+      "slug": "fajardo",
+      "route": "/internet/pr/fajardo"
+    },
+    {
+      "state": "SD",
+      "city": "Aberdeen",
+      "slug": "aberdeen",
+      "route": "/internet/sd/aberdeen"
+    },
+    {
+      "state": "SD",
+      "city": "Brandon",
+      "slug": "brandon",
+      "route": "/internet/sd/brandon"
+    },
+    {
+      "state": "TN",
+      "city": "Nashville",
+      "slug": "nashville",
+      "route": "/internet/tn/nashville"
+    },
+    {
+      "state": "UT",
+      "city": "Ogden",
+      "slug": "ogden",
+      "route": "/internet/ut/ogden"
+    },
+    {
+      "state": "VI",
+      "city": "Charlotte Amalie West",
+      "slug": "charlotte-amalie-west",
+      "route": "/internet/vi/charlotte-amalie-west"
+    },
+    {
+      "state": "VI",
+      "city": "Christiansted",
+      "slug": "christiansted",
+      "route": "/internet/vi/christiansted"
+    },
+    {
+      "state": "VI",
+      "city": "Cruz Bay",
+      "slug": "cruz-bay",
+      "route": "/internet/vi/cruz-bay"
+    },
+    {
+      "state": "VI",
+      "city": "Frederiksted Southeast",
+      "slug": "frederiksted-southeast",
+      "route": "/internet/vi/frederiksted-southeast"
+    },
+    {
+      "state": "VT",
+      "city": "Montpelier",
+      "slug": "montpelier",
+      "route": "/internet/vt/montpelier"
+    },
+    {
+      "state": "VT",
+      "city": "Brattleboro",
+      "slug": "brattleboro",
+      "route": "/internet/vt/brattleboro"
+    },
+    {
+      "state": "VT",
+      "city": "Albany",
+      "slug": "albany",
+      "route": "/internet/vt/albany"
+    },
+    {
+      "state": "WV",
+      "city": "Clarksburg",
+      "slug": "clarksburg",
+      "route": "/internet/wv/clarksburg"
+    },
+    {
+      "state": "WY",
+      "city": "Evanston",
+      "slug": "evanston",
+      "route": "/internet/wy/evanston"
+    },
+    {
+      "state": "WY",
+      "city": "Kelly",
+      "slug": "kelly",
+      "route": "/internet/wy/kelly"
+    }
+  ],
+  "per_state": [
+    {
+      "state": "AK",
+      "cities": 224,
+      "approved_city_slugs": 2,
+      "unapproved_hero_links": 6,
+      "network_operator_records": 36,
+      "numeric_operator_records": 30
+    },
+    {
+      "state": "AL",
+      "cities": 549,
+      "approved_city_slugs": 57,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 105,
+      "numeric_operator_records": 94
+    },
+    {
+      "state": "AR",
+      "cities": 541,
+      "approved_city_slugs": 45,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 118,
+      "numeric_operator_records": 107
+    },
+    {
+      "state": "AZ",
+      "cities": 267,
+      "approved_city_slugs": 43,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 97,
+      "numeric_operator_records": 86
+    },
+    {
+      "state": "CA",
+      "cities": 1234,
+      "approved_city_slugs": 203,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 177,
+      "numeric_operator_records": 167
+    },
+    {
+      "state": "CO",
+      "cities": 402,
+      "approved_city_slugs": 38,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 134,
+      "numeric_operator_records": 126
+    },
+    {
+      "state": "CT",
+      "cities": 234,
+      "approved_city_slugs": 43,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 24,
+      "numeric_operator_records": 14
+    },
+    {
+      "state": "DC",
+      "cities": 3,
+      "approved_city_slugs": 1,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 26,
+      "numeric_operator_records": 20
+    },
+    {
+      "state": "DE",
+      "cities": 60,
+      "approved_city_slugs": 5,
+      "unapproved_hero_links": 3,
+      "network_operator_records": 24,
+      "numeric_operator_records": 18
+    },
+    {
+      "state": "FL",
+      "cities": 675,
+      "approved_city_slugs": 151,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 102,
+      "numeric_operator_records": 90
+    },
+    {
+      "state": "GA",
+      "cities": 606,
+      "approved_city_slugs": 75,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 123,
+      "numeric_operator_records": 112
+    },
+    {
+      "state": "GU",
+      "cities": 7,
+      "approved_city_slugs": 0,
+      "unapproved_hero_links": 7,
+      "network_operator_records": 5,
+      "numeric_operator_records": 4
+    },
+    {
+      "state": "HI",
+      "cities": 91,
+      "approved_city_slugs": 7,
+      "unapproved_hero_links": 3,
+      "network_operator_records": 14,
+      "numeric_operator_records": 8
+    },
+    {
+      "state": "IA",
+      "cities": 912,
+      "approved_city_slugs": 16,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 278,
+      "numeric_operator_records": 267
+    },
+    {
+      "state": "ID",
+      "cities": 263,
+      "approved_city_slugs": 13,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 82,
+      "numeric_operator_records": 73
+    },
+    {
+      "state": "IL",
+      "cities": 1247,
+      "approved_city_slugs": 67,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 181,
+      "numeric_operator_records": 169
+    },
+    {
+      "state": "IN",
+      "cities": 657,
+      "approved_city_slugs": 40,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 135,
+      "numeric_operator_records": 123
+    },
+    {
+      "state": "KS",
+      "cities": 615,
+      "approved_city_slugs": 22,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 135,
+      "numeric_operator_records": 124
+    },
+    {
+      "state": "KY",
+      "cities": 739,
+      "approved_city_slugs": 51,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 98,
+      "numeric_operator_records": 85
+    },
+    {
+      "state": "LA",
+      "cities": 458,
+      "approved_city_slugs": 43,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 82,
+      "numeric_operator_records": 70
+    },
+    {
+      "state": "MA",
+      "cities": 403,
+      "approved_city_slugs": 75,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 48,
+      "numeric_operator_records": 40
+    },
+    {
+      "state": "MD",
+      "cities": 401,
+      "approved_city_slugs": 65,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 68,
+      "numeric_operator_records": 59
+    },
+    {
+      "state": "ME",
+      "cities": 433,
+      "approved_city_slugs": 23,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 38,
+      "numeric_operator_records": 31
+    },
+    {
+      "state": "MI",
+      "cities": 853,
+      "approved_city_slugs": 89,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 120,
+      "numeric_operator_records": 109
+    },
+    {
+      "state": "MN",
+      "cities": 788,
+      "approved_city_slugs": 55,
+      "unapproved_hero_links": 5,
+      "network_operator_records": 179,
+      "numeric_operator_records": 167
+    },
+    {
+      "state": "MO",
+      "cities": 941,
+      "approved_city_slugs": 34,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 169,
+      "numeric_operator_records": 156
+    },
+    {
+      "state": "MP",
+      "cities": 3,
+      "approved_city_slugs": 0,
+      "unapproved_hero_links": 3,
+      "network_operator_records": 4,
+      "numeric_operator_records": 3
+    },
+    {
+      "state": "MS",
+      "cities": 407,
+      "approved_city_slugs": 24,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 75,
+      "numeric_operator_records": 62
+    },
+    {
+      "state": "MT",
+      "cities": 348,
+      "approved_city_slugs": 13,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 68,
+      "numeric_operator_records": 61
+    },
+    {
+      "state": "NC",
+      "cities": 722,
+      "approved_city_slugs": 68,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 108,
+      "numeric_operator_records": 95
+    },
+    {
+      "state": "ND",
+      "cities": 365,
+      "approved_city_slugs": 10,
+      "unapproved_hero_links": 3,
+      "network_operator_records": 58,
+      "numeric_operator_records": 52
+    },
+    {
+      "state": "NE",
+      "cities": 519,
+      "approved_city_slugs": 8,
+      "unapproved_hero_links": 3,
+      "network_operator_records": 115,
+      "numeric_operator_records": 104
+    },
+    {
+      "state": "NH",
+      "cities": 230,
+      "approved_city_slugs": 21,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 36,
+      "numeric_operator_records": 29
+    },
+    {
+      "state": "NJ",
+      "cities": 534,
+      "approved_city_slugs": 61,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 41,
+      "numeric_operator_records": 31
+    },
+    {
+      "state": "NM",
+      "cities": 341,
+      "approved_city_slugs": 17,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 82,
+      "numeric_operator_records": 70
+    },
+    {
+      "state": "NV",
+      "cities": 107,
+      "approved_city_slugs": 18,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 62,
+      "numeric_operator_records": 52
+    },
+    {
+      "state": "NY",
+      "cities": 1496,
+      "approved_city_slugs": 127,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 117,
+      "numeric_operator_records": 106
+    },
+    {
+      "state": "OH",
+      "cities": 1064,
+      "approved_city_slugs": 72,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 154,
+      "numeric_operator_records": 140
+    },
+    {
+      "state": "OK",
+      "cities": 550,
+      "approved_city_slugs": 38,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 140,
+      "numeric_operator_records": 128
+    },
+    {
+      "state": "OR",
+      "cities": 376,
+      "approved_city_slugs": 27,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 101,
+      "numeric_operator_records": 94
+    },
+    {
+      "state": "PA",
+      "cities": 1645,
+      "approved_city_slugs": 153,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 134,
+      "numeric_operator_records": 122
+    },
+    {
+      "state": "PR",
+      "cities": 88,
+      "approved_city_slugs": 4,
+      "unapproved_hero_links": 4,
+      "network_operator_records": 51,
+      "numeric_operator_records": 49
+    },
+    {
+      "state": "RI",
+      "cities": 54,
+      "approved_city_slugs": 10,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 21,
+      "numeric_operator_records": 13
+    },
+    {
+      "state": "SC",
+      "cities": 372,
+      "approved_city_slugs": 41,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 70,
+      "numeric_operator_records": 59
+    },
+    {
+      "state": "SD",
+      "cities": 356,
+      "approved_city_slugs": 9,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 76,
+      "numeric_operator_records": 70
+    },
+    {
+      "state": "TN",
+      "cities": 500,
+      "approved_city_slugs": 60,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 129,
+      "numeric_operator_records": 118
+    },
+    {
+      "state": "TX",
+      "cities": 1445,
+      "approved_city_slugs": 134,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 265,
+      "numeric_operator_records": 252
+    },
+    {
+      "state": "UT",
+      "cities": 254,
+      "approved_city_slugs": 20,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 64,
+      "numeric_operator_records": 57
+    },
+    {
+      "state": "VA",
+      "cities": 832,
+      "approved_city_slugs": 94,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 105,
+      "numeric_operator_records": 93
+    },
+    {
+      "state": "VI",
+      "cities": 4,
+      "approved_city_slugs": 0,
+      "unapproved_hero_links": 4,
+      "network_operator_records": 6,
+      "numeric_operator_records": 4
+    },
+    {
+      "state": "VT",
+      "cities": 272,
+      "approved_city_slugs": 12,
+      "unapproved_hero_links": 3,
+      "network_operator_records": 44,
+      "numeric_operator_records": 37
+    },
+    {
+      "state": "WA",
+      "cities": 502,
+      "approved_city_slugs": 56,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 110,
+      "numeric_operator_records": 103
+    },
+    {
+      "state": "WI",
+      "cities": 714,
+      "approved_city_slugs": 54,
+      "unapproved_hero_links": 0,
+      "network_operator_records": 128,
+      "numeric_operator_records": 117
+    },
+    {
+      "state": "WV",
+      "cities": 654,
+      "approved_city_slugs": 73,
+      "unapproved_hero_links": 1,
+      "network_operator_records": 79,
+      "numeric_operator_records": 67
+    },
+    {
+      "state": "WY",
+      "cities": 170,
+      "approved_city_slugs": 8,
+      "unapproved_hero_links": 2,
+      "network_operator_records": 49,
+      "numeric_operator_records": 42
+    }
+  ],
+  "patch_changes": {
+    "state_hero_links": "Use existing approvedStateCities for the prominent state city links",
+    "state_city_operator_rows": "Keep FCC research rows but do not link unmapped operators as retail providers",
+    "zip_buyer_comparison": "Require mapped consumer brand before ranking wired shopping choices",
+    "comparison_table": "Route verified brands to brand profiles; do not label reporting-only operators shoppable"
+  }
+}

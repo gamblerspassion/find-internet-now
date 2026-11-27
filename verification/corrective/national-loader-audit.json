@@ -1,0 +1,105 @@
+{
+  "manifest": 55781,
+  "samples": 929,
+  "good": 929,
+  "stats": {
+    "state": 53,
+    "city": 51,
+    "compare": 19,
+    "namedArea": 48,
+    "provider": 14,
+    "providerCity": 51,
+    "providerState": 49,
+    "home": 1,
+    "static": 15,
+    "explore": 1,
+    "providers": 1,
+    "research": 1,
+    "article": 5,
+    "zip": 620
+  },
+  "errors": [],
+  "optionalMissingFiles": 1262,
+  "optionalMissingExamples": [
+    [
+      "/data/phase3-neighborhoods/state-city-index/NE.json",
+      1
+    ],
+    [
+      "/data/phase2-census-guides/DC.json",
+      1
+    ],
+    [
+      "/data/phase2-additional-guides/DC.json",
+      1
+    ],
+    [
+      "/data/phase3-neighborhoods/state-city-index/DC.json",
+      1
+    ],
+    [
+      "/data/phase2-city-supplements/MN.json",
+      1
+    ],
+    [
+      "/data/phase3-neighborhoods/state-city-index/IA.json",
+      1
+    ],
+    [
+      "/data/phase2-census-guides/MA.json",
+      1
+    ],
+    [
+      "/data/phase3-neighborhoods/state-city-index/SD.json",
+      1
+    ],
+    [
+      "/data/phase2-census-guides/NJ.json",
+      1
+    ],
+    [
+      "/data/phase2-census-guides/RI.json",
+      1
+    ],
+    [
+      "/data/phase2-additional-guides/RI.json",
+      1
+    ],
+    [
+      "/data/phase2-census-guides/CT.json",
+      1
+    ],
+    [
+      "/data/phase2-city-supplements/UT.json",
+      1
+    ],
+    [
+      "/data/phase3-neighborhoods/state-city-index/DE.json",
+      1
+    ],
+    [
+      "/data/phase2-additional-guides/ND.json",
+      1
+    ],
+    [
+      "/data/phase2-city-supplements/ND.json",
+      1
+    ],
+    [
+      "/data/phase2-census-guides/MT.json",
+      1
+    ],
+    [
+      "/data/phase2-city-supplements/MT.json",
+      1
+    ],
+    [
+      "/data/phase2-additional-guides/NH.json",
+      1
+    ],
+    [
+      "/data/phase2-city-supplements/WY.json",
+      1
+    ]
+  ]
+}

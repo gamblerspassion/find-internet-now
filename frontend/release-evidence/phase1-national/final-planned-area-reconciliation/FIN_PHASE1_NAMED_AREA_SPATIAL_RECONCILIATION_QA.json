@@ -1,0 +1,50 @@
+{
+  "phase": "PHASE1_PLANNED_NAMED_AREA_RECONCILIATION",
+  "original_planned_neighborhood_rows": 6287,
+  "original_historical_name_rows": 19251,
+  "original_zip_seo_rows": 32488,
+  "original_planned_rows_preserved": 6287,
+  "historical_name_rows_preserved": 19251,
+  "mapped_city_files": 121,
+  "mapped_cities_with_data": 121,
+  "mapped_neighborhoods": 10284,
+  "map_polygon_count": 10284,
+  "mapped_with_meaningful_zcta_polygon_intersection": 10282,
+  "mapped_with_site_residential_zcta_polygon_intersection": 10282,
+  "original_plan_geography_identity_counts": {
+    "MATCHED_HARVARD_CITY_DEFINED_NEIGHBORHOOD": 485,
+    "PLANNED_NAMED_AREA_SOURCE_ONLY": 5602,
+    "SEPARATE_CENSUS_PLACE_NOT_PARENT_CITY_NEIGHBORHOOD": 194,
+    "EXISTING_SEPARATE_CENSUS_PLACE_CITY_ROUTE": 5,
+    "HISTORICAL_CENSUS_PLACE_2025_OUTLINE_UNCONFIRMED": 1
+  },
+  "legacy_match_counts": {
+    "LEGACY_LOCATION_PRESERVED_NO_EXACT_POLYGON_LINK": 13747,
+    "CENSUS_PLACE_CLASS_NOT_A_NEIGHBORHOOD_AUTOMATICALLY": 4968,
+    "EXACT_CITY_AND_NAME_MATCH_WITH_HARVARD_POLYGON": 536
+  },
+  "historical_records_with_exact_parent_and_name": 6287,
+  "working_state_shards": 35,
+  "metadata_guarantees": {
+    "no_planned_neighborhoods_deleted": true,
+    "no_historical_places_deleted": true,
+    "no_zip_seo_records_deleted": true,
+    "no_provider_serviceability_claims_from_zip_overlap": true,
+    "no_unverified_boundary_substitution": true,
+    "no_automatic_301_redirects": true,
+    "no_publication_or_indexing_approval": true
+  },
+  "remaining_review": {
+    "historical_names_without_exact_parent_named_geometry": 13747,
+    "planned_names_without_exact_polygon": 5602,
+    "possible_city_place_reclassifications": 199,
+    "source_map_zips_not_address_serviceability": true
+  },
+  "source_files": [
+    "Harvard Dataverse city-defined shapefiles imported to site GeoJSON",
+    "site ZCTA PMTiles display vector tiles",
+    "original 6287 planned neighborhoods",
+    "original 19251 historical name records",
+    "original 32488 SEO ZIP migration decisions"
+  ]
+}

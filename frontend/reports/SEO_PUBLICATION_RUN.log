@@ -1,0 +1,31 @@
+{
+  "schema": "fin.seo-publication-audit.v1",
+  "sourceRelease": "fin-national-data-v5-20261115",
+  "publicationStatus": "candidate_inventory_not_editorially_published",
+  "totals": {
+    "sourceZips": 41730,
+    "selectedZips": 32848,
+    "selectedCities": 2585,
+    "selectedProviderCities": 7781,
+    "selectedProviderProfiles": 14,
+    "allSelectedPaths": 43308
+  },
+  "zipExclusions": {
+    "context_only": 8799,
+    "shopping_candidate_gate": 63,
+    "no_local_findings": 20
+  },
+  "providerCityExclusions": 2606,
+  "pathsByFamily": {
+    "static": 80,
+    "zip": 32848,
+    "city": 2585,
+    "provider_city": 7781,
+    "provider": 14
+  },
+  "warning": "Source-index eligibility is not proof of editorial acceptance, live offers, published pages, or indexing by Google."
+}
+(node:6882) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_manus_seo_brick9/find-internet-now/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/data/fin_manus_seo_brick9/find-internet-now/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

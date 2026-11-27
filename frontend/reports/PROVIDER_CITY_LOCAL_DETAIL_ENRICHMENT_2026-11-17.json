@@ -1,0 +1,886 @@
+{
+  "schema": "fin.provider-city-local-detail-enrichment.v1",
+  "reviewed": 41,
+  "with_two_or_more_real_zip_measurements": 41,
+  "still_without_two_zip_measures": 0,
+  "with_measured_zip_contrast": 0,
+  "changed_state_shards": [
+    "public/data/provider-cities/MA.json",
+    "public/data/provider-cities/CO.json",
+    "public/data/provider-cities/FL.json",
+    "public/data/provider-cities/PA.json",
+    "public/data/provider-cities/KY.json",
+    "public/data/provider-cities/HI.json",
+    "public/data/provider-cities/NY.json",
+    "public/data/provider-cities/MI.json",
+    "public/data/provider-cities/NH.json",
+    "public/data/provider-cities/GA.json",
+    "public/data/provider-cities/UT.json"
+  ],
+  "results": [
+    {
+      "page": "/internet/ma/nantucket/xfinity",
+      "examples": 2,
+      "new_contrast": false,
+      "highest": {
+        "zip": "02584",
+        "technology": "cable",
+        "reported_footprint_pct": 100.0,
+        "reported_locations": 84,
+        "reported_location_universe": 84,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "02554",
+        "technology": "cable",
+        "reported_footprint_pct": 98.77,
+        "reported_locations": 8718,
+        "reported_location_universe": 8827,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ma/wellesley/att",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "02482",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 62.86,
+        "reported_locations": 2165,
+        "reported_location_universe": 3444,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "02481",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 59.39,
+        "reported_locations": 2763,
+        "reported_location_universe": 4652,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ma/bridgewater-town/att",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "02338",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 50.64,
+        "reported_locations": 1429,
+        "reported_location_universe": 2822,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "02333",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 35.94,
+        "reported_locations": 1772,
+        "reported_location_universe": 4930,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ma/beverly/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "01944",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 90.38,
+        "reported_locations": 1813,
+        "reported_location_universe": 2006,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "01915",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 78.88,
+        "reported_locations": 8532,
+        "reported_location_universe": 10817,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ma/bridgewater-town/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "02324",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 90.25,
+        "reported_locations": 6719,
+        "reported_location_universe": 7445,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "02338",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 87.03,
+        "reported_locations": 2456,
+        "reported_location_universe": 2822,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ma/newburyport/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "01950",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 84.59,
+        "reported_locations": 4824,
+        "reported_location_universe": 5703,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "01985",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 76.81,
+        "reported_locations": 1421,
+        "reported_location_universe": 1850,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ma/north-attleborough-town/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "02763",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 95.02,
+        "reported_locations": 572,
+        "reported_location_universe": 602,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "02762",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 86.2,
+        "reported_locations": 2379,
+        "reported_location_universe": 2760,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/co/aspen/xfinity",
+      "examples": 2,
+      "new_contrast": false,
+      "highest": {
+        "zip": "81611",
+        "technology": "cable",
+        "reported_footprint_pct": 95.09,
+        "reported_locations": 4959,
+        "reported_location_universe": 5215,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "81612",
+        "technology": "fiber",
+        "reported_footprint_pct": 3.41,
+        "reported_locations": 3,
+        "reported_location_universe": 88,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/fl/pinellas-park/att",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "33781",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 79.81,
+        "reported_locations": 8434,
+        "reported_location_universe": 10567,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "33773",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 71.7,
+        "reported_locations": 5168,
+        "reported_location_universe": 7208,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/fl/riverview/att",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "33578",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 77.37,
+        "reported_locations": 14517,
+        "reported_location_universe": 18762,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "33579",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 70.93,
+        "reported_locations": 11770,
+        "reported_location_universe": 16593,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/pa/economy/att",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "15005",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 79.16,
+        "reported_locations": 3491,
+        "reported_location_universe": 4410,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "15042",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 72.83,
+        "reported_locations": 2721,
+        "reported_location_universe": 3736,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/pa/franklin-park/att",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "15143",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 71.36,
+        "reported_locations": 5649,
+        "reported_location_universe": 7916,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "15237",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 58.67,
+        "reported_locations": 9639,
+        "reported_location_universe": 16430,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ky/jeff/kinetic",
+      "examples": 2,
+      "new_contrast": false,
+      "highest": {
+        "zip": "41751",
+        "technology": "dsl",
+        "reported_footprint_pct": 66.91,
+        "reported_locations": 93,
+        "reported_location_universe": 139,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "41774",
+        "technology": "dsl",
+        "reported_footprint_pct": 64.22,
+        "reported_locations": 675,
+        "reported_location_universe": 1051,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ky/fairfield/att",
+      "examples": 2,
+      "new_contrast": false,
+      "highest": {
+        "zip": "40020",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 56.92,
+        "reported_locations": 37,
+        "reported_location_universe": 65,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "40013",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 50.25,
+        "reported_locations": 1298,
+        "reported_location_universe": 2583,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/hi/laupahoehoe/verizon",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "96773",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 21.86,
+        "reported_locations": 54,
+        "reported_location_universe": 247,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "96780",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 8.86,
+        "reported_locations": 14,
+        "reported_location_universe": 158,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/hi/kualapuu/verizon",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "96729",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 4.81,
+        "reported_locations": 20,
+        "reported_location_universe": 416,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "96757",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 1.67,
+        "reported_locations": 4,
+        "reported_location_universe": 240,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/ravena/verizon",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12158",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 16.32,
+        "reported_locations": 525,
+        "reported_location_universe": 3217,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12045",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 14.29,
+        "reported_locations": 44,
+        "reported_location_universe": 308,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/lyon-mountain/verizon",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "12935",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 19.5,
+        "reported_locations": 188,
+        "reported_location_universe": 964,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12955",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 5.46,
+        "reported_locations": 21,
+        "reported_location_universe": 385,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/copake-lake/verizon",
+      "examples": 4,
+      "new_contrast": true,
+      "highest": {
+        "zip": "12529",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 18.87,
+        "reported_locations": 371,
+        "reported_location_universe": 1966,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12516",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 5.35,
+        "reported_locations": 60,
+        "reported_location_universe": 1122,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/davenport-center/verizon",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "13750",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 7.48,
+        "reported_locations": 46,
+        "reported_location_universe": 615,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "13751",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 5.71,
+        "reported_locations": 4,
+        "reported_location_universe": 70,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/pine-hill/verizon",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12465",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 3.17,
+        "reported_locations": 6,
+        "reported_location_universe": 189,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12410",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 2.64,
+        "reported_locations": 12,
+        "reported_location_universe": 455,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/big-flats/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "14814",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 92.11,
+        "reported_locations": 735,
+        "reported_location_universe": 798,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "14845",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 86.27,
+        "reported_locations": 7154,
+        "reported_location_universe": 8293,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/cheektowaga/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "14225",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 94.21,
+        "reported_locations": 13892,
+        "reported_location_universe": 14746,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "14227",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 84.51,
+        "reported_locations": 6678,
+        "reported_location_universe": 7902,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/east-glenville/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12008",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 94.2,
+        "reported_locations": 211,
+        "reported_location_universe": 224,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12302",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 85.35,
+        "reported_locations": 8723,
+        "reported_location_universe": 10220,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/port-ewen/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12466",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 89.57,
+        "reported_locations": 876,
+        "reported_location_universe": 978,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12417",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 79.21,
+        "reported_locations": 80,
+        "reported_location_universe": 101,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/ravena/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12143",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 73.31,
+        "reported_locations": 1085,
+        "reported_location_universe": 1480,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12158",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 67.55,
+        "reported_locations": 2173,
+        "reported_location_universe": 3217,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/rome/tmobile",
+      "examples": 4,
+      "new_contrast": true,
+      "highest": {
+        "zip": "13440",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 72.95,
+        "reported_locations": 10981,
+        "reported_location_universe": 15053,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "13308",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 58.96,
+        "reported_locations": 961,
+        "reported_location_universe": 1630,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/schenectady/tmobile",
+      "examples": 4,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12308",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 97.46,
+        "reported_locations": 3070,
+        "reported_location_universe": 3150,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12304",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 94.12,
+        "reported_locations": 6229,
+        "reported_location_universe": 6618,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/albany/tmobile",
+      "examples": 6,
+      "new_contrast": false,
+      "highest": {
+        "zip": "12226",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 100.0,
+        "reported_locations": 106,
+        "reported_location_universe": 106,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "12054",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 88.39,
+        "reported_locations": 5429,
+        "reported_location_universe": 6142,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/niagara-falls/tmobile",
+      "examples": 4,
+      "new_contrast": false,
+      "highest": {
+        "zip": "14301",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 96.14,
+        "reported_locations": 4410,
+        "reported_location_universe": 4587,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "14304",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 94.37,
+        "reported_locations": 10705,
+        "reported_location_universe": 11344,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ny/university-at-buffalo/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "14260",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 100.0,
+        "reported_locations": 2,
+        "reported_location_universe": 2,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "14261",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 89.47,
+        "reported_locations": 102,
+        "reported_location_universe": 114,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/mi/ahmeek/att",
+      "examples": 2,
+      "new_contrast": false,
+      "highest": {
+        "zip": "49805",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 18.3,
+        "reported_locations": 43,
+        "reported_location_universe": 235,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "49901",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 13.87,
+        "reported_locations": 33,
+        "reported_location_universe": 238,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/nh/north-conway/att",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "03860",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 17.57,
+        "reported_locations": 421,
+        "reported_location_universe": 2396,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "03845",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 3.1,
+        "reported_locations": 25,
+        "reported_location_universe": 807,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/nh/melvin-village/att",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "03853",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 7.92,
+        "reported_locations": 95,
+        "reported_location_universe": 1199,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "03850",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 0.76,
+        "reported_locations": 2,
+        "reported_location_universe": 263,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ga/cartersville/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "30120",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 87.3,
+        "reported_locations": 14669,
+        "reported_location_universe": 16804,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "30184",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 78.63,
+        "reported_locations": 2432,
+        "reported_location_universe": 3093,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ga/conyers/tmobile",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "30012",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 93.11,
+        "reported_locations": 9401,
+        "reported_location_universe": 10097,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "30094",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 78.63,
+        "reported_locations": 9536,
+        "reported_location_universe": 12128,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ga/cumming/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "30040",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 82.47,
+        "reported_locations": 24166,
+        "reported_location_universe": 29304,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "30028",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 75.13,
+        "reported_locations": 9561,
+        "reported_location_universe": 12726,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ga/mableton/tmobile",
+      "examples": 3,
+      "new_contrast": false,
+      "highest": {
+        "zip": "30126",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 86.93,
+        "reported_locations": 12089,
+        "reported_location_universe": 13907,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "30168",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 78.39,
+        "reported_locations": 6040,
+        "reported_location_universe": 7705,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ga/sandy-springs/tmobile",
+      "examples": 3,
+      "new_contrast": true,
+      "highest": {
+        "zip": "30342",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 92.43,
+        "reported_locations": 5351,
+        "reported_location_universe": 5789,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "30350",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 80.3,
+        "reported_locations": 4944,
+        "reported_location_universe": 6157,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ut/provo/tmobile",
+      "examples": 4,
+      "new_contrast": false,
+      "highest": {
+        "zip": "84606",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 91.12,
+        "reported_locations": 5418,
+        "reported_location_universe": 5946,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "84601",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 81.92,
+        "reported_locations": 6901,
+        "reported_location_universe": 8424,
+        "source_period": "2025-12-31"
+      }
+    },
+    {
+      "page": "/internet/ut/sandy/tmobile",
+      "examples": 4,
+      "new_contrast": false,
+      "highest": {
+        "zip": "84094",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 99.3,
+        "reported_locations": 7769,
+        "reported_location_universe": 7824,
+        "source_period": "2025-12-31"
+      },
+      "lowest": {
+        "zip": "84092",
+        "technology": "fixed_wireless",
+        "reported_footprint_pct": 90.5,
+        "reported_locations": 8966,
+        "reported_location_universe": 9907,
+        "source_period": "2025-12-31"
+      }
+    }
+  ],
+  "source_note": "Only actual FCC ZIP-level provider/network report metrics, no address or retail eligibility inferred.",
+  "contrasts_below_existing_15_point_minimum_withheld": 9,
+  "within_city_measured_contrast_minimum": 15
+}

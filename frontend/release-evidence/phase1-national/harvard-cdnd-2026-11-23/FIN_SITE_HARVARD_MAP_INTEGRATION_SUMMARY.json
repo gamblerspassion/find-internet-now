@@ -1,0 +1,10 @@
+{
+  "source_archive": "Harvard City-Defined Neighborhood Boundaries in the United States, doi:10.7910/DVN/02NP1O",
+  "integrated_city_geojson_files": 121,
+  "verified_unique_named_outline_features": 10284,
+  "already_drafted_named_pages_with_matching_official_outline": 486,
+  "new_named_outline_candidates_not_already_drafted": 9798,
+  "city_parent_matches": 121,
+  "held_polygons_or_city_matches": 155,
+  "nonindexing_guarantee": "Only map data and indexes written; no changes to routable page count, sitemaps, redirect rules or ordering."
+}

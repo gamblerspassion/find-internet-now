@@ -1,0 +1,2235 @@
+TAP version 13
+# Subtest: all national candidate URLs are accepted by the deployed HTML SSR route gate
+ok 1 - all national candidate URLs are accepted by the deployed HTML SSR route gate
+  ---
+  duration_ms: 585.777641
+  type: 'test'
+  ...
+# Subtest: SSR rejects unknown family structures, unsafe URLs, malformed ZIPs and extra segments
+ok 2 - SSR rejects unknown family structures, unsafe URLs, malformed ZIPs and extra segments
+  ---
+  duration_ms: 0.179174
+  type: 'test'
+  ...
+# Subtest: ZIP prerender uses precisely the same editorial eligibility as publication and on-page SEO
+ok 3 - ZIP prerender uses precisely the same editorial eligibility as publication and on-page SEO
+  ---
+  duration_ms: 0.587333
+  type: 'test'
+  ...
+# (node:14563) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: approved local provider and non-indexed overview choice both remain visible
+ok 4 - approved local provider and non-indexed overview choice both remain visible
+  ---
+  duration_ms: 2.1101
+  type: 'test'
+  ...
+# Subtest: only approved brand gets local SEO destination
+ok 5 - only approved brand gets local SEO destination
+  ---
+  duration_ms: 0.311888
+  type: 'test'
+  ...
+# Subtest: unapproved two-ZIP source still has consumer shopping use
+ok 6 - unapproved two-ZIP source still has consumer shopping use
+  ---
+  duration_ms: 0.222216
+  type: 'test'
+  ...
+# Subtest: do not expose source-rejected brands or one-ZIP limited records on mixed city hubs
+ok 7 - do not expose source-rejected brands or one-ZIP limited records on mixed city hubs
+  ---
+  duration_ms: 0.266582
+  type: 'test'
+  ...
+# Subtest: raw FCC company IDs and satellite-only identities never enter the shopping list
+ok 8 - raw FCC company IDs and satellite-only identities never enter the shopping list
+  ---
+  duration_ms: 0.260272
+  type: 'test'
+  ...
+# Subtest: territory scope still excludes out-of-market Spectrum before selecting mixed brands
+ok 9 - territory scope still excludes out-of-market Spectrum before selecting mixed brands
+  ---
+  duration_ms: 0.362803
+  type: 'test'
+  ...
+# Subtest: original 2,481 city and 6,849 provider-city public SEO routes remain unchanged
+ok 10 - original 2,481 city and 6,849 provider-city public SEO routes remain unchanged
+  ---
+  duration_ms: 0.134938
+  type: 'test'
+  ...
+# Subtest: city page chooses the correct destination individually for every brand
+ok 11 - city page chooses the correct destination individually for every brand
+  ---
+  duration_ms: 0.699628
+  type: 'test'
+  ...
+# Subtest: national link inventory is accurate, source-backed and contains no duplicate brand destinations
+ok 12 - national link inventory is accurate, source-backed and contains no duplicate brand destinations
+  ---
+  duration_ms: 378.963893
+  type: 'test'
+  ...
+# Subtest: national audit output reconciles baseline with additional shopping links
+ok 13 - national audit output reconciles baseline with additional shopping links
+  ---
+  duration_ms: 0.842878
+  type: 'test'
+  ...
+# Subtest: ZIP maps, order code, FCC provider shards and SEO manifest are not altered by the UI selection
+ok 14 - ZIP maps, order code, FCC provider shards and SEO manifest are not altered by the UI selection
+  ---
+  duration_ms: 17.61567
+  type: 'test'
+  ...
+# (node:14564) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: no approved provider-city child still yields sourced provider overview choices
+ok 15 - no approved provider-city child still yields sourced provider overview choices
+  ---
+  duration_ms: 1.319248
+  type: 'test'
+  ...
+# Subtest: approved local provider routes coexist with source-backed provider overview choices
+ok 16 - approved local provider routes coexist with source-backed provider overview choices
+  ---
+  duration_ms: 6.832075
+  type: 'test'
+  ...
+# Subtest: no bare FCC identities, nonterrestrial records, or unapproved source candidates
+ok 17 - no bare FCC identities, nonterrestrial records, or unapproved source candidates
+  ---
+  duration_ms: 0.290347
+  type: 'test'
+  ...
+# Subtest: non-indexed local article can still supply a real city shopping option
+ok 18 - non-indexed local article can still supply a real city shopping option
+  ---
+  duration_ms: 0.24523
+  type: 'test'
+  ...
+# Subtest: non-indexed record with only one reported ZIP is not promoted into the city fallback
+ok 19 - non-indexed record with only one reported ZIP is not promoted into the city fallback
+  ---
+  duration_ms: 0.266792
+  type: 'test'
+  ...
+# Subtest: scoped carrier restrictions preserved before fallback selection
+ok 20 - scoped carrier restrictions preserved before fallback selection
+  ---
+  duration_ms: 0.304597
+  type: 'test'
+  ...
+# Subtest: national approved city/provider-city route and index guards are untouched
+ok 21 - national approved city/provider-city route and index guards are untouched
+  ---
+  duration_ms: 0.147647
+  type: 'test'
+  ...
+# Subtest: all fallback brands in childless city cohort are curated network brands and lead to existing overview routes
+ok 22 - all fallback brands in childless city cohort are curated network brands and lead to existing overview routes
+  ---
+  duration_ms: 183.284206
+  type: 'test'
+  ...
+# Subtest: city source links use audited approved vs overview route decision
+ok 23 - city source links use audited approved vs overview route decision
+  ---
+  duration_ms: 0.984726
+  type: 'test'
+  ...
+# (node:14570) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/content/providerCityContent.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pass 4 reviews the same 1,645 approved records without adding SEO routes
+ok 24 - pass 4 reviews the same 1,645 approved records without adding SEO routes
+  ---
+  duration_ms: 1.436761
+  type: 'test'
+  ...
+# Subtest: all reviewed pages contain a source-specific market interpretation
+ok 25 - all reviewed pages contain a source-specific market interpretation
+  ---
+  duration_ms: 20.856535
+  type: 'test'
+  ...
+# Subtest: exactly 242 pages flag sample ZIPs with fewer than 10 provider-reported locations
+ok 26 - exactly 242 pages flag sample ZIPs with fewer than 10 provider-reported locations
+  ---
+  duration_ms: 27.349021
+  type: 'test'
+  ...
+# Subtest: 74 all-small-source-count pages are never introduced as broad coverage comparisons
+ok 27 - 74 all-small-source-count pages are never introduced as broad coverage comparisons
+  ---
+  duration_ms: 18.057764
+  type: 'test'
+  ...
+# Subtest: source observations with mismatched technologies are never treated as like-for-like coverage differences
+ok 28 - source observations with mismatched technologies are never treated as like-for-like coverage differences
+  ---
+  duration_ms: 15.427797
+  type: 'test'
+  ...
+# Subtest: close selected same-technology ZIP reports are described as comparable not wide gaps
+ok 29 - close selected same-technology ZIP reports are described as comparable not wide gaps
+  ---
+  duration_ms: 6.551903
+  type: 'test'
+  ...
+# Subtest: a small denominator is labeled for caution without erasing original FCC measurements
+ok 30 - a small denominator is labeled for caution without erasing original FCC measurements
+  ---
+  duration_ms: 8.279562
+  type: 'test'
+  ...
+# Subtest: the existing 5,204 ZIP-difference records retain prior researched introductions and no pass-4 insight section
+ok 31 - the existing 5,204 ZIP-difference records retain prior researched introductions and no pass-4 insight section
+  ---
+  duration_ms: 15.776543
+  type: 'test'
+  ...
+# Subtest: all-uppercase city labels display naturally without changing source routes
+ok 32 - all-uppercase city labels display naturally without changing source routes
+  ---
+  duration_ms: 1.969543
+  type: 'test'
+  ...
+# Subtest: reviewed pages remain associated with valid ZIP source observations and complete metadata
+ok 33 - reviewed pages remain associated with valid ZIP source observations and complete metadata
+  ---
+  duration_ms: 22.665102
+  type: 'test'
+  ...
+# Subtest: React provider-city page uses contextual insights and preserves the original order and link path
+ok 34 - React provider-city page uses contextual insights and preserves the original order and link path
+  ---
+  duration_ms: 0.482529
+  type: 'test'
+  ...
+# (node:14606) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/content/providerCityContent.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: approved city and provider-city page counts remain exactly as V9
+ok 35 - approved city and provider-city page counts remain exactly as V9
+  ---
+  duration_ms: 8.194717
+  type: 'test'
+  ...
+# Subtest: every approved provider-city has at least two distinct actual ZIP evidence cards
+ok 36 - every approved provider-city has at least two distinct actual ZIP evidence cards
+  ---
+  duration_ms: 16.469691
+  type: 'test'
+  ...
+# Subtest: 17,142 added cards bring approved provider-city coverage examples to 20,680
+ok 37 - 17,142 added cards bring approved provider-city coverage examples to 20,680
+  ---
+  duration_ms: 0.15645
+  type: 'test'
+  ...
+# Subtest: supplemental evidence preserves previously vetted local opening answers on all 5,510 enriched pages
+ok 38 - supplemental evidence preserves previously vetted local opening answers on all 5,510 enriched pages
+  ---
+  duration_ms: 18.794046
+  type: 'test'
+  ...
+# Subtest: source percentages are accurate, finite and accompanied by denominators
+ok 39 - source percentages are accurate, finite and accompanied by denominators
+  ---
+  duration_ms: 22.524004
+  type: 'test'
+  ...
+# Subtest: selected examples trace back to matching FCC brand operators, technology and source period
+ok 40 - selected examples trace back to matching FCC brand operators, technology and source period
+  ---
+  duration_ms: 555.852499
+  type: 'test'
+  ...
+# Subtest: every approved route continues to render a specific, locally sourced opening answer
+ok 41 - every approved route continues to render a specific, locally sourced opening answer
+  ---
+  duration_ms: 45.965877
+  type: 'test'
+  ...
+# Subtest: all approved routes still produce self-contained SEO descriptions
+ok 42 - all approved routes still produce self-contained SEO descriptions
+  ---
+  duration_ms: 45.603865
+  type: 'test'
+  ...
+# Subtest: React coverage section labels representative evidence and source denominator correctly
+ok 43 - React coverage section labels representative evidence and source denominator correctly
+  ---
+  duration_ms: 0.458623
+  type: 'test'
+  ...
+# Subtest: no prices, address guarantees, or new page families are introduced by these evidence cards
+ok 44 - no prices, address guarantees, or new page families are introduced by these evidence cards
+  ---
+  duration_ms: 31.513979
+  type: 'test'
+  ...
+# (node:14612) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/content/providerCityContent.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Pass 6 keeps publication inventory and raw market page families intact
+ok 45 - Pass 6 keeps publication inventory and raw market page families intact
+  ---
+  duration_ms: 0.719286
+  type: 'test'
+  ...
+# Subtest: all numerical ZIP differences have both directly verified sample counts
+ok 46 - all numerical ZIP differences have both directly verified sample counts
+  ---
+  duration_ms: 5.305382
+  type: 'test'
+  ...
+# Subtest: 978 low-count or low-universe comparisons are explicitly labeled as small samples
+ok 47 - 978 low-count or low-universe comparisons are explicitly labeled as small samples
+  ---
+  duration_ms: 2.173212
+  type: 'test'
+  ...
+# Subtest: search snippets never lead with misleading percentages for sparse comparisons
+ok 48 - search snippets never lead with misleading percentages for sparse comparisons
+  ---
+  duration_ms: 16.165013
+  type: 'test'
+  ...
+# Subtest: 4,226 well-sampled difference pages retain numerical local openings
+ok 49 - 4,226 well-sampled difference pages retain numerical local openings
+  ---
+  duration_ms: 5.909831
+  type: 'test'
+  ...
+# Subtest: every approved provider-city metadata snippet is distinct, complete and grounded in its provider-city identity
+ok 50 - every approved provider-city metadata snippet is distinct, complete and grounded in its provider-city identity
+  ---
+  duration_ms: 54.314639
+  type: 'test'
+  ...
+# Subtest: all 1,645 non-difference pages preserve non-generic local answers
+ok 51 - all 1,645 non-difference pages preserve non-generic local answers
+  ---
+  duration_ms: 33.261285
+  type: 'test'
+  ...
+# Subtest: UI uses a separately rendered count-based comparison for sparse-source pages
+ok 52 - UI uses a separately rendered count-based comparison for sparse-source pages
+  ---
+  duration_ms: 0.489699
+  type: 'test'
+  ...
+# (node:14628) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/content/providerCityContent.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the audit target is the actual 2,481 cities and 6,849 provider-cities, not a demo inventory
+ok 53 - the audit target is the actual 2,481 cities and 6,849 provider-cities, not a demo inventory
+  ---
+  duration_ms: 4.587288
+  type: 'test'
+  ...
+# Subtest: every approved city has source-derived intro and complete meta, including all 1,234 network-comparison fallback markets
+ok 54 - every approved city has source-derived intro and complete meta, including all 1,234 network-comparison fallback markets
+  ---
+  duration_ms: 900.062661
+  type: 'test'
+  ...
+# Subtest: provider-city SEO descriptions end on a sentence and keep distinct market facts
+ok 55 - provider-city SEO descriptions end on a sentence and keep distinct market facts
+  ---
+  duration_ms: 182.611958
+  type: 'test'
+  ...
+# Subtest: unapproved provider-city alternatives resolve to approved local routes or the real brand overview
+ok 56 - unapproved provider-city alternatives resolve to approved local routes or the real brand overview
+  ---
+  duration_ms: 84.776775
+  type: 'test'
+  ...
+# Subtest: 1,076 newly-enriched pages contain two or more untouched, direct FCC ZIP-area observations
+ok 57 - 1,076 newly-enriched pages contain two or more untouched, direct FCC ZIP-area observations
+  ---
+  duration_ms: 3457.672019
+  type: 'test'
+  ...
+# Subtest: ZIP publication, original provider-city and new city inventories retain the same source gates
+ok 58 - ZIP publication, original provider-city and new city inventories retain the same source gates
+  ---
+  duration_ms: 31.06016
+  type: 'test'
+  ...
+# Subtest: old customer checkout, ZIP pages and mapping source files are not targeted by these edits
+ok 59 - old customer checkout, ZIP pages and mapping source files are not targeted by these edits
+  ---
+  duration_ms: 0.532734
+  type: 'test'
+  ...
+# Subtest: internet-only lead sends without any companion services
+ok 60 - internet-only lead sends without any companion services
+  ---
+  duration_ms: 8.552212
+  type: 'test'
+  ...
+# Subtest: either or both opt-in choices appear in the same lead message
+ok 61 - either or both opt-in choices appear in the same lead message
+  ---
+  duration_ms: 0.514205
+  type: 'test'
+  ...
+# Subtest: strict booleans only: unchecked and tampered entries do not create opt-in
+ok 62 - strict booleans only: unchecked and tampered entries do not create opt-in
+  ---
+  duration_ms: 0.226823
+  type: 'test'
+  ...
+# Subtest: exactly two checkboxes on existing confirmation step; no dropdowns or new step
+ok 63 - exactly two checkboxes on existing confirmation step; no dropdowns or new step
+  ---
+  duration_ms: 0.844491
+  type: 'test'
+  ...
+# Subtest: the original order endpoint writes both opt-ins to same Sheet message
+ok 64 - the original order endpoint writes both opt-ins to same Sheet message
+  ---
+  duration_ms: 3.305485
+  type: 'test'
+  ...
+# Subtest: order endpoint validates origin, required fields, consent and bot trap
+ok 65 - order endpoint validates origin, required fields, consent and bot trap
+  ---
+  duration_ms: 1.207223
+  type: 'test'
+  ...
+# Subtest: invalid webhook override returns unavailable without claiming Sheet delivery
+ok 66 - invalid webhook override returns unavailable without claiming Sheet delivery
+  ---
+  duration_ms: 0.858872
+  type: 'test'
+  ...
+# Subtest: rejects HTTPS webhooks that do not point to existing Google Apps Script endpoint
+ok 67 - rejects HTTPS webhooks that do not point to existing Google Apps Script endpoint
+  ---
+  duration_ms: 0.269136
+  type: 'test'
+  ...
+# Subtest: original Internet4All field names, receipt prefix and FindInternetNow source survive forwarding
+ok 68 - original Internet4All field names, receipt prefix and FindInternetNow source survive forwarding
+  ---
+  duration_ms: 0.810311
+  type: 'test'
+  ...
+# Subtest: a webhook error body or HTML response never produces false success
+ok 69 - a webhook error body or HTML response never produces false success
+  ---
+  duration_ms: 1.622533
+  type: 'test'
+  ...
+# Subtest: short inquiry forwards to same existing Apps Script with contact form type and source marker
+ok 70 - short inquiry forwards to same existing Apps Script with contact form type and source marker
+  ---
+  duration_ms: 0.412165
+  type: 'test'
+  ...
+# Subtest: same source marker and consistent field mapping for every submission
+ok 71 - same source marker and consistent field mapping for every submission
+  ---
+  duration_ms: 0.196678
+  type: 'test'
+  ...
+# Subtest: owner program sequence uses the 12 named priorities, not generic FCC ranking
+ok 72 - owner program sequence uses the 12 named priorities, not generic FCC ranking
+  ---
+  duration_ms: 1.271057
+  type: 'test'
+  ...
+# Subtest: historic price examples are explicitly not live or address-qualified
+ok 73 - historic price examples are explicitly not live or address-qualified
+  ---
+  duration_ms: 0.288935
+  type: 'test'
+  ...
+# Subtest: retail service variant is chosen by technology, not shared brand
+ok 74 - retail service variant is chosen by technology, not shared brand
+  ---
+  duration_ms: 0.12968
+  type: 'test'
+  ...
+# Subtest: real ZIP candidate drives priority only when reporter and technology correspond
+ok 75 - real ZIP candidate drives priority only when reporter and technology correspond
+  ---
+  duration_ms: 1.452083
+  type: 'test'
+  ...
+# Subtest: only owner supplied Starlink tracked link can start a direct external handoff
+ok 76 - only owner supplied Starlink tracked link can start a direct external handoff
+  ---
+  duration_ms: 0.546933
+  type: 'test'
+  ...
+# Subtest: customer app source does not embed private route/commission records
+ok 77 - customer app source does not embed private route/commission records
+  ---
+  duration_ms: 0.271269
+  type: 'test'
+  ...
+# Subtest: published price terms never leak internal partner distribution/channel notes
+ok 78 - published price terms never leak internal partner distribution/channel notes
+  ---
+  duration_ms: 4.416076
+  type: 'test'
+  ...
+# Subtest: every partner program has an explicit independently sourced pricing guide, with no fabricated quote status
+ok 79 - every partner program has an explicit independently sourced pricing guide, with no fabricated quote status
+  ---
+  duration_ms: 1.221264
+  type: 'test'
+  ...
+# Subtest: published plans visibly price the partner card even though a partner candidate is not carrier-checkout sellable
+ok 80 - published plans visibly price the partner card even though a partner candidate is not carrier-checkout sellable
+  ---
+  duration_ms: 0.480916
+  type: 'test'
+  ...
+# Subtest: regional published prices do not pretend to apply to all states
+ok 81 - regional published prices do not pretend to apply to all states
+  ---
+  duration_ms: 0.178872
+  type: 'test'
+  ...
+# Subtest: newer provider-published plan wins its tier in the existing order flow; other Internet4All tiers survive
+ok 82 - newer provider-published plan wins its tier in the existing order flow; other Internet4All tiers survive
+  ---
+  duration_ms: 2.041228
+  type: 'test'
+  ...
+# Subtest: order dialog preserves provider plan family and does not market archived prices as live
+ok 83 - order dialog preserves provider plan family and does not market archived prices as live
+  ---
+  duration_ms: 0.775319
+  type: 'test'
+  ...
+# Subtest: verizon-fios shows the sourced speed/price lineup in current shopping plans
+ok 84 - verizon-fios shows the sourced speed/price lineup in current shopping plans
+  ---
+  duration_ms: 1.83138
+  type: 'test'
+  ...
+# Subtest: spectrum shows the sourced speed/price lineup in current shopping plans
+ok 85 - spectrum shows the sourced speed/price lineup in current shopping plans
+  ---
+  duration_ms: 0.340951
+  type: 'test'
+  ...
+# Subtest: optimum shows the sourced speed/price lineup in current shopping plans
+ok 86 - optimum shows the sourced speed/price lineup in current shopping plans
+  ---
+  duration_ms: 0.270778
+  type: 'test'
+  ...
+# Subtest: frontier shows the sourced speed/price lineup in current shopping plans
+ok 87 - frontier shows the sourced speed/price lineup in current shopping plans
+  ---
+  duration_ms: 0.277217
+  type: 'test'
+  ...
+# Subtest: partner candidates rank first without being sold as plans or fake household coverage
+ok 88 - partner candidates rank first without being sold as plans or fake household coverage
+  ---
+  duration_ms: 103.249273
+  type: 'test'
+  ...
+# Subtest: local provider content uses actual recorded geographic evidence, not invented plan prices
+ok 89 - local provider content uses actual recorded geographic evidence, not invented plan prices
+  ---
+  duration_ms: 1.613661
+  type: 'test'
+  ...
+# Subtest: existing content engine remains connected to all national market and provider-city page families
+ok 90 - existing content engine remains connected to all national market and provider-city page families
+  ---
+  duration_ms: 2.246069
+  type: 'test'
+  ...
+# Subtest: local candidate ZIPs determine partner prominence; not all US markets get each partner
+ok 91 - local candidate ZIPs determine partner prominence; not all US markets get each partner
+  ---
+  duration_ms: 28.859561
+  type: 'test'
+  ...
+# Subtest: one local provider brand can have separate fiber and wireless candidates
+ok 92 - one local provider brand can have separate fiber and wireless candidates
+  ---
+  duration_ms: 66.247647
+  type: 'test'
+  ...
+# Subtest: partner-city evidence is limited to direct network market ZIPs
+ok 93 - partner-city evidence is limited to direct network market ZIPs
+  ---
+  duration_ms: 97.78494
+  type: 'test'
+  ...
+# Subtest: only one real tracked provider checkout is present; no internal commissions
+ok 94 - only one real tracked provider checkout is present; no internal commissions
+  ---
+  duration_ms: 0.98699
+  type: 'test'
+  ...
+# Subtest: analytics interface does not leak shopper addresses, email or names
+ok 95 - analytics interface does not leak shopper addresses, email or names
+  ---
+  duration_ms: 0.290406
+  type: 'test'
+  ...
+# Subtest: one shared retailer action is reachable from ZIP, city and national provider routes
+ok 96 - one shared retailer action is reachable from ZIP, city and national provider routes
+  ---
+  duration_ms: 1.451372
+  type: 'test'
+  ...
+# Subtest: all 13 commercial partner programs have provider-sourced current advertised pricing
+ok 97 - all 13 commercial partner programs have provider-sourced current advertised pricing
+  ---
+  duration_ms: 10.747977
+  type: 'test'
+  ...
+# Subtest: Kinetic state rate cards appear throughout its 18 provider-published service states
+ok 98 - Kinetic state rate cards appear throughout its 18 provider-published service states
+  ---
+  duration_ms: 0.340801
+  type: 'test'
+  ...
+# Subtest: fiber and satellite current tier pricing does not use October legacy snapshots
+ok 99 - fiber and satellite current tier pricing does not use October legacy snapshots
+  ---
+  duration_ms: 1.062
+  type: 'test'
+  ...
+# Subtest: order form prioritizes verified current partner price tiers over archived price samples
+ok 100 - order form prioritizes verified current partner price tiers over archived price samples
+  ---
+  duration_ms: 0.341722
+  type: 'test'
+  ...
+# Subtest: all 88 candidate maps are exact sourced city-boundary matches with no incorrect city, no SEO activation
+ok 101 - all 88 candidate maps are exact sourced city-boundary matches with no incorrect city, no SEO activation
+  ---
+  duration_ms: 0.672848
+  type: 'test'
+  ...
+# Subtest: municipal map assets and area-specific ZIP context match the original planned routes
+ok 102 - municipal map assets and area-specific ZIP context match the original planned routes
+  ---
+  duration_ms: 59.244822
+  type: 'test'
+  ...
+# Subtest: planning-area boundary descriptions are distinguished from legally definitive neighborhood borders
+ok 103 - planning-area boundary descriptions are distinguished from legally definitive neighborhood borders
+  ---
+  duration_ms: 0.532532
+  type: 'test'
+  ...
+# Subtest: SIGNAL cannot reuse one city overlay for two distinct neighborhoods or ZIP selections
+ok 104 - SIGNAL cannot reuse one city overlay for two distinct neighborhoods or ZIP selections
+  ---
+  duration_ms: 0.426597
+  type: 'test'
+  ...
+# Subtest: all 567 historical Census-place candidates preserve their original draft and research
+ok 105 - all 567 historical Census-place candidates preserve their original draft and research
+  ---
+  duration_ms: 112.255575
+  type: 'test'
+  ...
+# Subtest: source-verified Census places display official PLACE shapes, never old-city neighborhood labels
+ok 106 - source-verified Census places display official PLACE shapes, never old-city neighborhood labels
+  ---
+  duration_ms: 58.096615
+  type: 'test'
+  ...
+# Subtest: independent Census-place drafts do not use their former parent city to choose partner offers
+ok 107 - independent Census-place drafts do not use their former parent city to choose partner offers
+  ---
+  duration_ms: 0.242837
+  type: 'test'
+  ...
+# Subtest: all 567 Census-place candidates are consistently classified in city, name and ZIP indexes
+ok 108 - all 567 Census-place candidates are consistently classified in city, name and ZIP indexes
+  ---
+  duration_ms: 62.445612
+  type: 'test'
+  ...
+# Subtest: city directory distinguishes unproven ZIPs from actual Census-place overlap, and name search never applies unrelated shopping ZIP
+ok 109 - city directory distinguishes unproven ZIPs from actual Census-place overlap, and name search never applies unrelated shopping ZIP
+  ---
+  duration_ms: 0.414849
+  type: 'test'
+  ...
+# Subtest: all 622 new correct-city named-area routes actually load their own corrected draft
+ok 110 - all 622 new correct-city named-area routes actually load their own corrected draft
+  ---
+  duration_ms: 832.623974
+  type: 'test'
+  ...
+# Subtest: 622 true-city directory entries lead to real corrected routes, not historical aliases
+ok 111 - 622 true-city directory entries lead to real corrected routes, not historical aliases
+  ---
+  duration_ms: 20.940939
+  type: 'test'
+  ...
+# Subtest: all corrected location-point ZIP suggestions lead to actual corrected draft routes
+ok 112 - all corrected location-point ZIP suggestions lead to actual corrected draft routes
+  ---
+  duration_ms: 10.34129
+  type: 'test'
+  ...
+# Subtest: name-search autocomplete resolves every moved name to its real city draft
+ok 113 - name-search autocomplete resolves every moved name to its real city draft
+  ---
+  duration_ms: 21.406793
+  type: 'test'
+  ...
+# Subtest: named-area shopper uses verified source-point ZCTA, not original city ZIPs for offers
+ok 114 - named-area shopper uses verified source-point ZCTA, not original city ZIPs for offers
+  ---
+  duration_ms: 0.214224
+  type: 'test'
+  ...
+# Subtest: 1391 planned source-backed areas are in ZIP search by correct geographic evidence
+ok 115 - 1391 planned source-backed areas are in ZIP search by correct geographic evidence
+  ---
+  duration_ms: 48.674235
+  type: 'test'
+  ...
+# Subtest: 622 corrected city cards are listed in Census-matched city instead of postal city
+ok 116 - 622 corrected city cards are listed in Census-matched city instead of postal city
+  ---
+  duration_ms: 44.071023
+  type: 'test'
+  ...
+# Subtest: city directory exposes all 6854 entries at usable draft routes, with no duplicate slugs under a city
+ok 117 - city directory exposes all 6854 entries at usable draft routes, with no duplicate slugs under a city
+  ---
+  duration_ms: 22.06503
+  type: 'test'
+  ...
+# Subtest: local-area city directory text explicitly distinguishes association vs Census place and suppresses unverified parent-city offers
+ok 118 - local-area city directory text explicitly distinguishes association vs Census place and suppresses unverified parent-city offers
+  ---
+  duration_ms: 0.390173
+  type: 'test'
+  ...
+# Subtest: 110 old local-area drafts are verified independent Census places, and exact 2025 polygons exist
+ok 119 - 110 old local-area drafts are verified independent Census places, and exact 2025 polygons exist
+  ---
+  duration_ms: 182.910286
+  type: 'test'
+  ...
+# Subtest: 622 historically misparented local-area points link to verified different cities but retain original URLs
+ok 120 - 622 historically misparented local-area points link to verified different cities but retain original URLs
+  ---
+  duration_ms: 291.004079
+  type: 'test'
+  ...
+# Subtest: named-area page uses the correct city for context, but never offers programs from a misparented historic city
+ok 121 - named-area page uses the correct city for context, but never offers programs from a misparented historic city
+  ---
+  duration_ms: 0.577208
+  type: 'test'
+  ...
+# Subtest: 6854 original draft records remain accessible alongside 622 corrected-city draft routes
+ok 122 - 6854 original draft records remain accessible alongside 622 corrected-city draft routes
+  ---
+  duration_ms: 186.48044
+  type: 'test'
+  ...
+# Subtest: all Census-state camera jurisdictions have exact two-digit FIPS
+ok 123 - all Census-state camera jurisdictions have exact two-digit FIPS
+  ---
+  duration_ms: 2.906379
+  type: 'test'
+  ...
+# Subtest: all approved city pages have a source-derived outline, never a guessed city polygon
+ok 124 - all approved city pages have a source-derived outline, never a guessed city polygon
+  ---
+  duration_ms: 58.531503
+  type: 'test'
+  ...
+# Subtest: all 6,849 approved provider-city pages have a trustworthy Census place or a labeled ZIP-context outline
+ok 125 - all 6,849 approved provider-city pages have a trustworthy Census place or a labeled ZIP-context outline
+  ---
+  duration_ms: 11.758632
+  type: 'test'
+  ...
+# Subtest: all approved state pages can render an official matching state polygon
+ok 126 - all approved state pages can render an official matching state polygon
+  ---
+  duration_ms: 0.320901
+  type: 'test'
+  ...
+# Subtest: city fallback polygons are accurately labeled and use only associated ZCTAs
+ok 127 - city fallback polygons are accurately labeled and use only associated ZCTAs
+  ---
+  duration_ms: 372.071475
+  type: 'test'
+  ...
+# Subtest: official polygon vector tiles expose the geoid source-layer needed by the outline filter
+ok 128 - official polygon vector tiles expose the geoid source-layer needed by the outline filter
+  ---
+  duration_ms: 220.665663
+  type: 'test'
+  ...
+# Subtest: regional page families route the correct city slug to a single shared regional map
+ok 129 - regional page families route the correct city slug to a single shared regional map
+  ---
+  duration_ms: 0.803189
+  type: 'test'
+  ...
+# Subtest: resolution returns correct state/place/ZIP-context shapes and fails safe for unknown names
+ok 130 - resolution returns correct state/place/ZIP-context shapes and fails safe for unknown names
+  ---
+  duration_ms: 11.115878
+  type: 'test'
+  ...
+# Subtest: SIGNAL runtime renders real place/state filters, waits for place tiles, and clears stale outlines
+ok 131 - SIGNAL runtime renders real place/state filters, waits for place tiles, and clears stale outlines
+  ---
+  duration_ms: 16.592261
+  type: 'test'
+  ...
+# Subtest: all 85 mapped sources are original planned local areas, never invented neighborhood geometry
+ok 132 - all 85 mapped sources are original planned local areas, never invented neighborhood geometry
+  ---
+  duration_ms: 0.617707
+  type: 'test'
+  ...
+# Subtest: all 85 have matching source-attributed map feature and noindex draft with separate association ZIP scope
+ok 133 - all 85 have matching source-attributed map feature and noindex draft with separate association ZIP scope
+  ---
+  duration_ms: 521.299668
+  type: 'test'
+  ...
+# Subtest: association/HOA map shapes cannot be impersonated by unverified features or a wrong city
+ok 134 - association/HOA map shapes cannot be impersonated by unverified features or a wrong city
+  ---
+  duration_ms: 1.167154
+  type: 'test'
+  ...
+# Subtest: association-specific visible map copy distinguishes ZIP scope and map source attribution
+ok 135 - association-specific visible map copy distinguishes ZIP scope and map source attribution
+  ---
+  duration_ms: 0.185513
+  type: 'test'
+  ...
+# Subtest: production place pmtiles has 32,629 genuine 2025 Census place polygon IDs and zero tile decode failures
+ok 136 - production place pmtiles has 32,629 genuine 2025 Census place polygon IDs and zero tile decode failures
+  ---
+  duration_ms: 0.743131
+  type: 'test'
+  ...
+# Subtest: national page map audit reconciles every draft and all existing city cameras
+ok 137 - national page map audit reconciles every draft and all existing city cameras
+  ---
+  duration_ms: 0.200805
+  type: 'test'
+  ...
+# Subtest: actual additional Census town polygons are selectable and neighborhoods without source geometry are not
+ok 138 - actual additional Census town polygons are selectable and neighborhoods without source geometry are not
+  ---
+  duration_ms: 2.11044
+  type: 'test'
+  ...
+# Subtest: municipal neighborhood boundary must be a real polygon with matched authority, state, city and slug
+ok 139 - municipal neighborhood boundary must be a real polygon with matched authority, state, city and slug
+  ---
+  duration_ms: 0.171442
+  type: 'test'
+  ...
+# Subtest: named-area maps cannot render parent-city or ZIP outlines as if they were real neighborhood borders
+ok 140 - named-area maps cannot render parent-city or ZIP outlines as if they were real neighborhood borders
+  ---
+  duration_ms: 0.390173
+  type: 'test'
+  ...
+# Subtest: SIGNAL and MapLibre fallback use the same design tokens and satellite style
+ok 141 - SIGNAL and MapLibre fallback use the same design tokens and satellite style
+  ---
+  duration_ms: 0.553012
+  type: 'test'
+  ...
+# Subtest: phase 1 covers the original 32,488 source-approved SEO ZIPs and excludes postal-only pages
+ok 142 - phase 1 covers the original 32,488 source-approved SEO ZIPs and excludes postal-only pages
+  ---
+  duration_ms: 32.416085
+  type: 'test'
+  ...
+# Subtest: phase 1 Census identity covers all 26,702 existing city routes and 567 extra 2020 Census places
+ok 143 - phase 1 Census identity covers all 26,702 existing city routes and 567 extra 2020 Census places
+  ---
+  duration_ms: 0.253092
+  type: 'test'
+  ...
+# Subtest: 19,251 original neighborhood names are all classified, without declaring ZIP labels official boundaries
+ok 144 - 19,251 original neighborhood names are all classified, without declaring ZIP labels official boundaries
+  ---
+  duration_ms: 41.270149
+  type: 'test'
+  ...
+# Subtest: expanded phase 1 candidate universe holds every candidate and removes six true city duplicates
+ok 145 - expanded phase 1 candidate universe holds every candidate and removes six true city duplicates
+  ---
+  duration_ms: 49.995305
+  type: 'test'
+  ...
+# Subtest: no Phase 1 geography audit grants index approval or issues a ZIP redirect
+ok 146 - no Phase 1 geography audit grants index approval or issues a ZIP redirect
+  ---
+  duration_ms: 45.979467
+  type: 'test'
+  ...
+# Subtest: all 6,287 original neighborhood drafts and 19,251 historical place names were preserved
+ok 147 - all 6,287 original neighborhood drafts and 19,251 historical place names were preserved
+  ---
+  duration_ms: 0.813785
+  type: 'test'
+  ...
+# Subtest: all verified Harvard neighborhoods receive ZIP geometry crosswalks, not address service claims
+ok 148 - all verified Harvard neighborhoods receive ZIP geometry crosswalks, not address service claims
+  ---
+  duration_ms: 0.109511
+  type: 'test'
+  ...
+# Subtest: old over-broad Cincinnati ZIP associations corrected without deleting legacy research
+ok 149 - old over-broad Cincinnati ZIP associations corrected without deleting legacy research
+  ---
+  duration_ms: 0.665508
+  type: 'test'
+  ...
+# Subtest: Census towns are no longer mislabeled as Cincinnati neighborhoods
+ok 150 - Census towns are no longer mislabeled as Cincinnati neighborhoods
+  ---
+  duration_ms: 2.281551
+  type: 'test'
+  ...
+# Subtest: all national source area shards retain explicitly unapproved indexing and preserve aliases
+ok 151 - all national source area shards retain explicitly unapproved indexing and preserve aliases
+  ---
+  duration_ms: 122.240222
+  type: 'test'
+  ...
+# Subtest: all planned area names are sorted by parent-city geometry instead of postal city text
+ok 152 - all planned area names are sorted by parent-city geometry instead of postal city text
+  ---
+  duration_ms: 3.870515
+  type: 'test'
+  ...
+# Subtest: resolved full address is shown at the matching ZIP and prefills the request
+ok 153 - resolved full address is shown at the matching ZIP and prefills the request
+  ---
+  duration_ms: 1.62029
+  type: 'test'
+  ...
+# Subtest: common no-comma street addresses are recognized for results and order prefill
+ok 154 - common no-comma street addresses are recognized for results and order prefill
+  ---
+  duration_ms: 0.644587
+  type: 'test'
+  ...
+# Subtest: display address expires and successful request clears both saved values
+ok 155 - display address expires and successful request clears both saved values
+  ---
+  duration_ms: 0.12215
+  type: 'test'
+  ...
+# Subtest: incorrect supplied ZIP is not presented at another destination ZIP
+ok 156 - incorrect supplied ZIP is not presented at another destination ZIP
+  ---
+  duration_ms: 0.240704
+  type: 'test'
+  ...
+# Subtest: structured geocoder output is used without leaking details in route state
+ok 157 - structured geocoder output is used without leaking details in route state
+  ---
+  duration_ms: 0.513585
+  type: 'test'
+  ...
+# Subtest: customer-facing ZIP heading uses address only for a successful address search
+ok 158 - customer-facing ZIP heading uses address only for a successful address search
+  ---
+  duration_ms: 0.25216
+  type: 'test'
+  ...
+# Subtest: desktop ZIP shopping remains left and SIGNAL map remains right
+ok 159 - desktop ZIP shopping remains left and SIGNAL map remains right
+  ---
+  duration_ms: 0.418855
+  type: 'test'
+  ...
+# Subtest: Phase 2 provider directory remains sales-first and lists exactly 350 sourced names
+ok 160 - Phase 2 provider directory remains sales-first and lists exactly 350 sourced names
+  ---
+  duration_ms: 1.392596
+  type: 'test'
+  ...
+# Subtest: an address with an entered ZIP stays personalized when the geocoder is unavailable
+ok 161 - an address with an entered ZIP stays personalized when the geocoder is unavailable
+  ---
+  duration_ms: 0.312669
+  type: 'test'
+  ...
+# Subtest: explore map preserves an address lookup when moving to ZIP results
+ok 162 - explore map preserves an address lookup when moving to ZIP results
+  ---
+  duration_ms: 0.444353
+  type: 'test'
+  ...
+# Subtest: unstructured street search can appear in a matched results heading without speculative prefill
+ok 163 - unstructured street search can appear in a matched results heading without speculative prefill
+  ---
+  duration_ms: 0.15676
+  type: 'test'
+  ...
+# Subtest: each original Phase 2 outstanding city now has an source-based treatment wired to its page, not a new route
+ok 164 - each original Phase 2 outstanding city now has an source-based treatment wired to its page, not a new route
+  ---
+  duration_ms: 3105.929462
+  type: 'test'
+  ...
+# Subtest: intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+ok 165 - intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+  ---
+  duration_ms: 0.194226
+  type: 'test'
+  ...
+# Subtest: new decision content is wired into the actual route and existing city supplement, with research only scoping
+ok 166 - new decision content is wired into the actual route and existing city supplement, with research only scoping
+  ---
+  duration_ms: 0.48254
+  type: 'test'
+  ...
+# Subtest: directory is exactly 350 alphabetical rows with no duplicate display brands
+ok 167 - directory is exactly 350 alphabetical rows with no duplicate display brands
+  ---
+  duration_ms: 9.754788
+  type: 'test'
+  ...
+# Subtest: directory sources point to existing FCC identities or explicitly documented retail brand logo
+ok 168 - directory sources point to existing FCC identities or explicitly documented retail brand logo
+  ---
+  duration_ms: 0.50385
+  type: 'test'
+  ...
+# Subtest: exactly 14 directory names link to established full profiles, without generating thin pages
+ok 169 - exactly 14 directory names link to established full profiles, without generating thin pages
+  ---
+  duration_ms: 0.453496
+  type: 'test'
+  ...
+# Subtest: all locally referenced logos exist, known domains are syntactically safe
+ok 170 - all locally referenced logos exist, known domains are syntactically safe
+  ---
+  duration_ms: 1.185972
+  type: 'test'
+  ...
+# Subtest: directory logo engine reuses existing local images and known Logo.dev domains
+ok 171 - directory logo engine reuses existing local images and known Logo.dev domains
+  ---
+  duration_ms: 0.51092
+  type: 'test'
+  ...
+# Subtest: directory is a simple responsive two-column list, not a search/filter app
+ok 172 - directory is a simple responsive two-column list, not a search/filter app
+  ---
+  duration_ms: 0.300472
+  type: 'test'
+  ...
+# Subtest: directory uses small independent public JSON; other provider flows remain unchanged
+ok 173 - directory uses small independent public JSON; other provider flows remain unchanged
+  ---
+  duration_ms: 0.40192
+  type: 'test'
+  ...
+# Subtest: national page inventory unchanged and directory URL already approved
+ok 174 - national page inventory unchanged and directory URL already approved
+  ---
+  duration_ms: 83.860588
+  type: 'test'
+  ...
+# Subtest: featured section includes only configured shopping-program consumer brands
+ok 175 - featured section includes only configured shopping-program consumer brands
+  ---
+  duration_ms: 10.418563
+  type: 'test'
+  ...
+# Subtest: directory keeps one complete A–Z index even when featured providers are promoted
+ok 176 - directory keeps one complete A–Z index even when featured providers are promoted
+  ---
+  duration_ms: 0.56564
+  type: 'test'
+  ...
+# Subtest: the sales CTA is a real address search, not a directory filter
+ok 177 - the sales CTA is a real address search, not a directory filter
+  ---
+  duration_ms: 0.266591
+  type: 'test'
+  ...
+# Subtest: directory does not send shoppers to external provider websites
+ok 178 - directory does not send shoppers to external provider websites
+  ---
+  duration_ms: 0.202628
+  type: 'test'
+  ...
+# Subtest: all 566 verified independent place identities have one Phase 2 route
+not ok 179 - all 566 verified independent place identities have one Phase 2 route
+  ---
+  duration_ms: 2.262033
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase2-verified-census-guides.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    549 !== 547
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 547
+  actual: 549
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/fin_baseline/frontend/tests/phase2-verified-census-guides.test.mjs:12:166)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: every route retains exact verified geography and original named area
+ok 180 - every route retains exact verified geography and original named area
+  ---
+  duration_ms: 438.669674
+  type: 'test'
+  ...
+# Subtest: all 566 guides have direct FCC evidence scoped to actual historic Census intersections
+ok 181 - all 566 guides have direct FCC evidence scoped to actual historic Census intersections
+  ---
+  duration_ms: 2109.41327
+  type: 'test'
+  ...
+# Subtest: 547 new drafts have an actual city overview, 19 preserve existing city records
+ok 182 - 547 new drafts have an actual city overview, 19 preserve existing city records
+  ---
+  duration_ms: 813.441998
+  type: 'test'
+  ...
+# Subtest: state directories expose new draft routes separately without changing locked V1 inventory
+ok 183 - state directories expose new draft routes separately without changing locked V1 inventory
+  ---
+  duration_ms: 120.03086
+  type: 'test'
+  ...
+# Subtest: route loader uses real new guide data, commercial gating, and independent UI
+ok 184 - route loader uses real new guide data, commercial gating, and independent UI
+  ---
+  duration_ms: 0.560144
+  type: 'test'
+  ...
+# node:fs:442
+#     return binding.readFileUtf8(path, stringToFlags(options.flag));
+#                    ^
+# Error: ENOENT: no such file or directory, open '/mnt/data/fin_baseline/frontend/release-evidence/phase2-wave2/QA.json'
+#     at Object.readFileSync (node:fs:442:20)
+#     at j (file:///mnt/data/fin_baseline/frontend/tests/phase2-wave2-city-evidence.test.mjs:6:26)
+#     at file:///mnt/data/fin_baseline/frontend/tests/phase2-wave2-city-evidence.test.mjs:13:18
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+#   errno: -2,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: '/mnt/data/fin_baseline/frontend/release-evidence/phase2-wave2/QA.json'
+# }
+# Node.js v22.16.0
+# Subtest: tests/phase2-wave2-city-evidence.test.mjs
+not ok 30 - tests/phase2-wave2-city-evidence.test.mjs
+  ---
+  duration_ms: 390.429251
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase2-wave2-city-evidence.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: every geographic intersection has an actual mapped geometry and bounded area share, never serviceability
+not ok 186 - every geographic intersection has an actual mapped geometry and bounded area share, never serviceability
+  ---
+  duration_ms: 0.775801
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase3-geographic-context-phase4-discovery.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/mnt/data/fin_baseline/frontend/release-evidence/phase3-wave2/QA.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.readFileSync (node:fs:442:20)
+    j (file:///mnt/data/fin_baseline/frontend/tests/phase3-geographic-context-phase4-discovery.test.mjs:7:26)
+    TestContext.<anonymous> (file:///mnt/data/fin_baseline/frontend/tests/phase3-geographic-context-phase4-discovery.test.mjs:13:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: all 41,730 ZIPs and all new city draft search routes are preserved
+not ok 187 - all 41,730 ZIPs and all new city draft search routes are preserved
+  ---
+  duration_ms: 0.200956
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase3-geographic-context-phase4-discovery.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/mnt/data/fin_baseline/frontend/release-evidence/phase4-location-discovery/QA.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.readFileSync (node:fs:442:20)
+    j (file:///mnt/data/fin_baseline/frontend/tests/phase3-geographic-context-phase4-discovery.test.mjs:7:26)
+    TestContext.<anonymous> (file:///mnt/data/fin_baseline/frontend/tests/phase3-geographic-context-phase4-discovery.test.mjs:19:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: all ZIP mapped links resolve to an actual positive intersection and do not redirect
+ok 188 - all ZIP mapped links resolve to an actual positive intersection and do not redirect
+  ---
+  duration_ms: 62.402415
+  type: 'test'
+  ...
+# Subtest: search distinguishes exact names, ZIPs, and ambiguous same-name towns
+ok 189 - search distinguishes exact names, ZIPs, and ambiguous same-name towns
+  ---
+  duration_ms: 0.693009
+  type: 'test'
+  ...
+# Subtest: UI includes geographic context, draft search, explicit ZIP intent and no automatic migration
+ok 190 - UI includes geographic context, draft search, explicit ZIP intent and no automatic migration
+  ---
+  duration_ms: 0.551321
+  type: 'test'
+  ...
+# Subtest: all 1,384 locked neighborhood cases have additive source comparisons; inventory, city counts and existing review eligibility remain intact
+ok 191 - all 1,384 locked neighborhood cases have additive source comparisons; inventory, city counts and existing review eligibility remain intact
+  ---
+  duration_ms: 1685.438399
+  type: 'test'
+  ...
+# Subtest: only corroborated mapped ZIP or locality evidence qualifies; historical and nearby reports do not, and territory remains intact
+ok 192 - only corroborated mapped ZIP or locality evidence qualifies; historical and nearby reports do not, and territory remains intact
+  ---
+  duration_ms: 0.336004
+  type: 'test'
+  ...
+# Subtest: new component follows established shopping cards and preserves all existing research sections, map and checkout
+ok 193 - new component follows established shopping cards and preserves all existing research sections, map and checkout
+  ---
+  duration_ms: 0.641764
+  type: 'test'
+  ...
+# Subtest: research-to-shopping actions reuse the existing ZIP focus and do not broaden provider eligibility
+ok 194 - research-to-shopping actions reuse the existing ZIP focus and do not broaden provider eligibility
+  ---
+  duration_ms: 0.288484
+  type: 'test'
+  ...
+# node:fs:442
+#     return binding.readFileUtf8(path, stringToFlags(options.flag));
+#                    ^
+# Error: ENOENT: no such file or directory, open '/mnt/data/fin_baseline/frontend/release-evidence/phase3-national/QA.json'
+#     at Object.readFileSync (node:fs:442:20)
+#     at j (file:///mnt/data/fin_baseline/frontend/tests/phase3-neighborhood-guides.test.mjs:7:26)
+#     at file:///mnt/data/fin_baseline/frontend/tests/phase3-neighborhood-guides.test.mjs:14:10
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+#   errno: -2,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: '/mnt/data/fin_baseline/frontend/release-evidence/phase3-national/QA.json'
+# }
+# Node.js v22.16.0
+# Subtest: tests/phase3-neighborhood-guides.test.mjs
+not ok 33 - tests/phase3-neighborhood-guides.test.mjs
+  ---
+  duration_ms: 1149.636215
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase3-neighborhood-guides.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: all lookup ZIPs receive an explicit locked-plan content decision; replacement research destinations are bidirectionally reconciled
+ok 196 - all lookup ZIPs receive an explicit locked-plan content decision; replacement research destinations are bidirectionally reconciled
+  ---
+  duration_ms: 868.890138
+  type: 'test'
+  ...
+# Subtest: research transfers are additive, ZIP-scoped, and do not invent a geographic or shopping target
+ok 197 - research transfers are additive, ZIP-scoped, and do not invent a geographic or shopping target
+  ---
+  duration_ms: 4.770865
+  type: 'test'
+  ...
+# Subtest: actual city and neighborhood loaders render transferred research, ZIP results keep the existing shopping hero, and redirects are deferred
+ok 198 - actual city and neighborhood loaders render transferred research, ZIP results keep the existing shopping hero, and redirects are deferred
+  ---
+  duration_ms: 0.417084
+  type: 'test'
+  ...
+# Subtest: matchup route uses two real provider panels with a dramatic VS and existing logos
+ok 199 - matchup route uses two real provider panels with a dramatic VS and existing logos
+  ---
+  duration_ms: 0.996055
+  type: 'test'
+  ...
+# Subtest: visuals honor brand accents without treating branding as ranking evidence
+ok 200 - visuals honor brand accents without treating branding as ranking evidence
+  ---
+  duration_ms: 0.382953
+  type: 'test'
+  ...
+# Subtest: all editorial pair brand identifiers have nonempty theme values
+ok 201 - all editorial pair brand identifiers have nonempty theme values
+  ---
+  duration_ms: 0.20424
+  type: 'test'
+  ...
+# Subtest: source-backed plan highlights select cheapest and fastest without inventing a plan
+ok 202 - source-backed plan highlights select cheapest and fastest without inventing a plan
+  ---
+  duration_ms: 0.667872
+  type: 'test'
+  ...
+# Subtest: matchup includes both address entry and unchanged order request form
+ok 203 - matchup includes both address entry and unchanged order request form
+  ---
+  duration_ms: 0.129149
+  type: 'test'
+  ...
+# Subtest: all previously developed substantive comparison sections remain rendered
+ok 204 - all previously developed substantive comparison sections remain rendered
+  ---
+  duration_ms: 0.148058
+  type: 'test'
+  ...
+# Subtest: existing comparison canonicals and index eligibility remain connected
+ok 205 - existing comparison canonicals and index eligibility remain connected
+  ---
+  duration_ms: 0.100368
+  type: 'test'
+  ...
+# Subtest: on-page navigation links to sections instead of sending visitors away
+ok 206 - on-page navigation links to sections instead of sending visitors away
+  ---
+  duration_ms: 0.150341
+  type: 'test'
+  ...
+# Subtest: CSS is comparison-scoped and responsive without ZIP or map overrides
+ok 207 - CSS is comparison-scoped and responsive without ZIP or map overrides
+  ---
+  duration_ms: 0.298949
+  type: 'test'
+  ...
+# Subtest: existing provider picker still supports changing both brands
+ok 208 - existing provider picker still supports changing both brands
+  ---
+  duration_ms: 0.311859
+  type: 'test'
+  ...
+# Subtest: no fake winner badge or guarantee is inserted
+ok 209 - no fake winner badge or guarantee is inserted
+  ---
+  duration_ms: 0.264549
+  type: 'test'
+  ...
+# Subtest: verified corrected parent-city points can support comparisons without treating ambiguous locations as neighborhoods
+ok 210 - verified corrected parent-city points can support comparisons without treating ambiguous locations as neighborhoods
+  ---
+  duration_ms: 1.219003
+  type: 'test'
+  ...
+# Subtest: mapped area comparison uses separate geometry and network percentages, respects Spectrum territory and preserves ZIP selection
+ok 211 - mapped area comparison uses separate geometry and network percentages, respects Spectrum territory and preserves ZIP selection
+  ---
+  duration_ms: 0.490731
+  type: 'test'
+  ...
+# Subtest: raw GIS IDs remain in the locked inventory but cannot be promoted as neighborhood names
+ok 212 - raw GIS IDs remain in the locked inventory but cannot be promoted as neighborhood names
+  ---
+  duration_ms: 1607.705809
+  type: 'test'
+  ...
+# Subtest: all mapped network display rows passed the original FCC audit; controls reuse existing plan selector
+ok 213 - all mapped network display rows passed the original FCC audit; controls reuse existing plan selector
+  ---
+  duration_ms: 33.586331
+  type: 'test'
+  ...
+# Subtest: conditional overlap uses exact count bounds, not summed coverage, and keeps separate operators
+ok 214 - conditional overlap uses exact count bounds, not summed coverage, and keeps separate operators
+  ---
+  duration_ms: 1.018438
+  type: 'test'
+  ...
+# Subtest: speed denominator belongs to one original row; anomalous, tiny and inconsistent data rejected
+ok 215 - speed denominator belongs to one original row; anomalous, tiny and inconsistent data rejected
+  ---
+  duration_ms: 0.28589
+  type: 'test'
+  ...
+# Subtest: mapped-area intersections prioritize local examples, never create new ZIP relationships
+ok 216 - mapped-area intersections prioritize local examples, never create new ZIP relationships
+  ---
+  duration_ms: 0.752326
+  type: 'test'
+  ...
+# Subtest: all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope
+not ok 217 - all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope
+  ---
+  duration_ms: 4921.378057
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase5-local-decision-evidence.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    31312 !== 31828
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 31828
+  actual: 31312
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/fin_baseline/frontend/tests/phase5-local-decision-evidence.test.mjs:8:1186)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: new UI source parses and connects only to research surfaces, retaining address and historical scope caveats
+ok 218 - new UI source parses and connects only to research surfaces, retaining address and historical scope caveats
+  ---
+  duration_ms: 418.343795
+  type: 'test'
+  ...
+# Subtest: exact same reporting identity, technology, period and basis; contrast uses independent ZIP denominators
+ok 219 - exact same reporting identity, technology, period and basis; contrast uses independent ZIP denominators
+  ---
+  duration_ms: 1.155328
+  type: 'test'
+  ...
+# Subtest: missing, conflicting, tiny and invalid reports cannot become contrast evidence
+ok 220 - missing, conflicting, tiny and invalid reports cannot become contrast evidence
+  ---
+  duration_ms: 0.240794
+  type: 'test'
+  ...
+# Subtest: national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records
+not ok 221 - national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records
+  ---
+  duration_ms: 5017.947987
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase5-local-network-contrast.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    31312 !== 31828
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 31828
+  actual: 31312
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/fin_baseline/frontend/tests/phase5-local-network-contrast.test.mjs:7:1225)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UI integrates contrast and safe ZIP focus with preserved address eligibility
+ok 222 - UI integrates contrast and safe ZIP focus with preserved address eligibility
+  ---
+  duration_ms: 481.598191
+  type: 'test'
+  ...
+# Subtest: named area comparisons require measured geometry or corroborated point, never historical postal association
+ok 223 - named area comparisons require measured geometry or corroborated point, never historical postal association
+  ---
+  duration_ms: 1.608465
+  type: 'test'
+  ...
+# Subtest: upload comparison uses distinct technologies from same reporting period and filters territory
+ok 224 - upload comparison uses distinct technologies from same reporting period and filters territory
+  ---
+  duration_ms: 0.588045
+  type: 'test'
+  ...
+# Subtest: every saved named peer comparison matches original source and locked city geography
+not ok 225 - every saved named peer comparison matches original source and locked city geography
+  ---
+  duration_ms: 2602.093813
+  type: 'test'
+  location: '/mnt/data/fin_baseline/frontend/tests/phase5-locked-quality.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    13479 !== 13534
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 13534
+  actual: 13479
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/fin_baseline/frontend/tests/phase5-locked-quality.test.mjs:29:73)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: new content stays after shopping hero and offers a return to current plan selector
+ok 226 - new content stays after shopping hero and offers a return to current plan selector
+  ---
+  duration_ms: 0.697264
+  type: 'test'
+  ...
+# Subtest: all 18 approved comparison pages are represented by editorial provider pairs
+ok 227 - all 18 approved comparison pages are represented by editorial provider pairs
+  ---
+  duration_ms: 1.095479
+  type: 'test'
+  ...
+# Subtest: the comparison directory displays two real brand marks, not just text labels
+ok 228 - the comparison directory displays two real brand marks, not just text labels
+  ---
+  duration_ms: 0.247984
+  type: 'test'
+  ...
+# Subtest: the index uses the existing provider logo pipeline for all approved matchups
+ok 229 - the index uses the existing provider logo pipeline for all approved matchups
+  ---
+  duration_ms: 0.942134
+  type: 'test'
+  ...
+# Subtest: each discovery card has two different brand color bindings and a VS label
+ok 230 - each discovery card has two different brand color bindings and a VS label
+  ---
+  duration_ms: 0.18401
+  type: 'test'
+  ...
+# Subtest: discovery navigation stays within canonical website comparison routes
+ok 231 - discovery navigation stays within canonical website comparison routes
+  ---
+  duration_ms: 0.252491
+  type: 'test'
+  ...
+# Subtest: discovery cards retain the existing source-backed overlap measurement
+ok 232 - discovery cards retain the existing source-backed overlap measurement
+  ---
+  duration_ms: 0.09514
+  type: 'test'
+  ...
+# Subtest: matchup pages preserve plan details, ZIP comparisons, and FAQs
+ok 233 - matchup pages preserve plan details, ZIP comparisons, and FAQs
+  ---
+  duration_ms: 0.113356
+  type: 'test'
+  ...
+# Subtest: the provider order buttons still reach the established request dialog
+ok 234 - the provider order buttons still reach the established request dialog
+  ---
+  duration_ms: 0.089862
+  type: 'test'
+  ...
+# Subtest: discovery design is scoped, keyboard-focused, and small-screen responsive
+ok 235 - discovery design is scoped, keyboard-focused, and small-screen responsive
+  ---
+  duration_ms: 0.310135
+  type: 'test'
+  ...
+# Subtest: discovery effects respect reduced-motion users
+ok 236 - discovery effects respect reduced-motion users
+  ---
+  duration_ms: 0.326971
+  type: 'test'
+  ...
+# Subtest: ZIP results remain shopping-left and map-right at desktop
+ok 237 - ZIP results remain shopping-left and map-right at desktop
+  ---
+  duration_ms: 0.313581
+  type: 'test'
+  ...
+# Subtest: address search and provider logos are shared, not duplicated in comparison components
+ok 238 - address search and provider logos are shared, not duplicated in comparison components
+  ---
+  duration_ms: 0.172684
+  type: 'test'
+  ...
+# Subtest: offer rail exposes additional cards and reaches the final card without reordering
+ok 239 - offer rail exposes additional cards and reaches the final card without reordering
+  ---
+  duration_ms: 1.613391
+  type: 'test'
+  ...
+# Subtest: city checkout preserves only validated ZIP context, not arbitrary URL inputs or state-level ZIPs
+ok 240 - city checkout preserves only validated ZIP context, not arbitrary URL inputs or state-level ZIPs
+  ---
+  duration_ms: 0.500906
+  type: 'test'
+  ...
+# Subtest: named-area research has stable shopping jump targets and a clear selected ZIP control
+ok 241 - named-area research has stable shopping jump targets and a clear selected ZIP control
+  ---
+  duration_ms: 0.376773
+  type: 'test'
+  ...
+# Subtest: existing plan price and terms remain visible in order review and local cards
+ok 242 - existing plan price and terms remain visible in order review and local cards
+  ---
+  duration_ms: 0.830089
+  type: 'test'
+  ...
+# Subtest: all locked destinations and historical ZIPs have reconciled publication decisions without authorizing publication
+ok 243 - all locked destinations and historical ZIPs have reconciled publication decisions without authorizing publication
+  ---
+  duration_ms: 192.981383
+  type: 'test'
+  ...
+# Subtest: future explicit single-ZIP redirect preserves ZIP selection, never touches shopping query or ambiguous/retained report
+ok 244 - future explicit single-ZIP redirect preserves ZIP selection, never touches shopping query or ambiguous/retained report
+  ---
+  duration_ms: 10.895076
+  type: 'test'
+  ...
+# Subtest: eight offline family sitemaps equal the source-reviewed set; approved release emits exactly its approved subset
+ok 245 - eight offline family sitemaps equal the source-reviewed set; approved release emits exactly its approved subset
+  ---
+  duration_ms: 2199.584127
+  type: 'test'
+  ...
+# Subtest: named-area parent graph uses the existing planned residential city for the four Ventura children
+ok 246 - named-area parent graph uses the existing planned residential city for the four Ventura children
+  ---
+  duration_ms: 15.729984
+  type: 'test'
+  ...
+# Subtest: all historical provider price examples preserve a dated snapshot status, qualifiers and no checkout assertions
+ok 247 - all historical provider price examples preserve a dated snapshot status, qualifiers and no checkout assertions
+  ---
+  duration_ms: 1.886902
+  type: 'test'
+  ...
+# Subtest: the shopping UI shows dated terms, market restrictions and all tiers on demand, without fabricated current offers
+ok 248 - the shopping UI shows dated terms, market restrictions and all tiers on demand, without fabricated current offers
+  ---
+  duration_ms: 0.468779
+  type: 'test'
+  ...
+# Subtest: explicit consumer brand mapping has valid, non-duplicated original operator IDs
+ok 249 - explicit consumer brand mapping has valid, non-duplicated original operator IDs
+  ---
+  duration_ms: 0.665858
+  type: 'test'
+  ...
+# Subtest: nationwide provider-city routes match documented source ZIP lists
+ok 250 - nationwide provider-city routes match documented source ZIP lists
+  ---
+  duration_ms: 584.875627
+  type: 'test'
+  ...
+# Subtest: national examples resolve to source-backed and correctly identified brands
+ok 251 - national examples resolve to source-backed and correctly identified brands
+  ---
+  duration_ms: 17.115494
+  type: 'test'
+  ...
+# Subtest: provider-state, provider-city and provider-profile searches keep brand through ZIP routing
+ok 252 - provider-state, provider-city and provider-profile searches keep brand through ZIP routing
+  ---
+  duration_ms: 1.509488
+  type: 'test'
+  ...
+# Subtest: Spectrum context stays within Cincinnati/Dayton region without affecting others
+ok 253 - Spectrum context stays within Cincinnati/Dayton region without affecting others
+  ---
+  duration_ms: 0.330755
+  type: 'test'
+  ...
+# Subtest: comparison table activates the clicked provider immediately rather than just updating URL
+ok 254 - comparison table activates the clicked provider immediately rather than just updating URL
+  ---
+  duration_ms: 0.259542
+  type: 'test'
+  ...
+# Subtest: changing provider query on the same ZIP reselects the requested provider
+ok 255 - changing provider query on the same ZIP reselects the requested provider
+  ---
+  duration_ms: 0.915676
+  type: 'test'
+  ...
+# Subtest: unmatched requested brands retain a visible next action without replacing them with another network
+ok 256 - unmatched requested brands retain a visible next action without replacing them with another network
+  ---
+  duration_ms: 0.208446
+  type: 'test'
+  ...
+# Subtest: provider-state bottom CTA opens branded form instead of abandoning state/provider on /find
+ok 257 - provider-state bottom CTA opens branded form instead of abandoning state/provider on /find
+  ---
+  duration_ms: 0.337636
+  type: 'test'
+  ...
+# Subtest: compact sticky section CTA uses existing provider action only after a provider is engaged
+ok 258 - compact sticky section CTA uses existing provider action only after a provider is engaged
+  ---
+  duration_ms: 0.201065
+  type: 'test'
+  ...
+# Subtest: every one of the 14 retail-brand profiles has individual editorial content
+ok 259 - every one of the 14 retail-brand profiles has individual editorial content
+  ---
+  duration_ms: 1.73569
+  type: 'test'
+  ...
+# Subtest: all 14 consumer profiles have real researched plan prices, preserving marketing prices first
+ok 260 - all 14 consumer profiles have real researched plan prices, preserving marketing prices first
+  ---
+  duration_ms: 10.123272
+  type: 'test'
+  ...
+# Subtest: fallback plans match the original public Internet4All catalog without internal payout data
+ok 261 - fallback plans match the original public Internet4All catalog without internal payout data
+  ---
+  duration_ms: 2.15092
+  type: 'test'
+  ...
+# Subtest: provider page has visible price cards, FAQs, consumer comparisons and order handoff
+ok 262 - provider page has visible price cards, FAQs, consumer comparisons and order handoff
+  ---
+  duration_ms: 0.789049
+  type: 'test'
+  ...
+# (node:15068) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 330 source combinations are resolved into exactly 256 approved and 74 noindex routes
+ok 263 - 330 source combinations are resolved into exactly 256 approved and 74 noindex routes
+  ---
+  duration_ms: 1.705796
+  type: 'test'
+  ...
+# Subtest: 22 new provider-state publications have distinct multisource evidence, not merely a brand/state name
+ok 264 - 22 new provider-state publications have distinct multisource evidence, not merely a brand/state name
+  ---
+  duration_ms: 3.484859
+  type: 'test'
+  ...
+# Subtest: regional ZIP comparisons are real, sampled source observations with at least 100 locations
+ok 265 - regional ZIP comparisons are real, sampled source observations with at least 100 locations
+  ---
+  duration_ms: 128.872135
+  type: 'test'
+  ...
+# Subtest: unreliable small sample percentages are not displayed as primary provider-state comparisons
+ok 266 - unreliable small sample percentages are not displayed as primary provider-state comparisons
+  ---
+  duration_ms: 1.357054
+  type: 'test'
+  ...
+# Subtest: approved page metadata remains unique, short and source-specific after wider release
+ok 267 - approved page metadata remains unique, short and source-specific after wider release
+  ---
+  duration_ms: 256.173469
+  type: 'test'
+  ...
+# Subtest: provider-state source inventory is national and limited to source-backed brand identities
+ok 268 - provider-state source inventory is national and limited to source-backed brand identities
+  ---
+  duration_ms: 1.006561
+  type: 'test'
+  ...
+# Subtest: every provider-state summary is reproducible from actual provider-city data
+ok 269 - every provider-state summary is reproducible from actual provider-city data
+  ---
+  duration_ms: 98.204479
+  type: 'test'
+  ...
+# Subtest: provider-state research is routed for both client navigation and SSR
+ok 270 - provider-state research is routed for both client navigation and SSR
+  ---
+  duration_ms: 0.612362
+  type: 'test'
+  ...
+# Subtest: national SEO publisher and keyword inventory own the same provider-state paths
+ok 271 - national SEO publisher and keyword inventory own the same provider-state paths
+  ---
+  duration_ms: 0.241515
+  type: 'test'
+  ...
+# Subtest: public R2 release compiler and Worker both include provider-state data safely
+ok 272 - public R2 release compiler and Worker both include provider-state data safely
+  ---
+  duration_ms: 0.184632
+  type: 'test'
+  ...
+# Subtest: state shopping cards link to evidence-qualified provider-state guides, not only generic profiles
+ok 273 - state shopping cards link to evidence-qualified provider-state guides, not only generic profiles
+  ---
+  duration_ms: 0.286932
+  type: 'test'
+  ...
+# Subtest: map uses validated centers, not unrelated points
+ok 274 - map uses validated centers, not unrelated points
+  ---
+  duration_ms: 1.126548
+  type: 'test'
+  ...
+# Subtest: production mode cannot authorize unapproved routes
+ok 275 - production mode cannot authorize unapproved routes
+  ---
+  duration_ms: 0.50299
+  type: 'test'
+  ...
+# Subtest: publication allowlist requires explicit QA gates and origin
+ok 276 - publication allowlist requires explicit QA gates and origin
+  ---
+  duration_ms: 0.354702
+  type: 'test'
+  ...
+# Subtest: checkout refuses stale cross-market order authority
+ok 277 - checkout refuses stale cross-market order authority
+  ---
+  duration_ms: 0.31246
+  type: 'test'
+  ...
+# Subtest: request submission requires final step, contact and consent
+ok 278 - request submission requires final step, contact and consent
+  ---
+  duration_ms: 0.20351
+  type: 'test'
+  ...
+# Subtest: price formatting never implies missing or zero rate is free service
+ok 279 - price formatting never implies missing or zero rate is free service
+  ---
+  duration_ms: 0.149591
+  type: 'test'
+  ...
+# Subtest: every locked city and neighborhood route resolves to its underlying source record
+ok 280 - every locked city and neighborhood route resolves to its underlying source record
+  ---
+  duration_ms: 2003.412033
+  type: 'test'
+  ...
+# Subtest: all 1,058 reconstructed route records have original same-state FCC source observations
+ok 281 - all 1,058 reconstructed route records have original same-state FCC source observations
+  ---
+  duration_ms: 974.944898
+  type: 'test'
+  ...
+# Subtest: recovered polygons use the original published ZIP overlap associations; no address qualification
+ok 282 - recovered polygons use the original published ZIP overlap associations; no address qualification
+  ---
+  duration_ms: 1.711015
+  type: 'test'
+  ...
+# Subtest: historical city holds and renamed CDP preserve publication and program boundaries
+ok 283 - historical city holds and renamed CDP preserve publication and program boundaries
+  ---
+  duration_ms: 0.628574
+  type: 'test'
+  ...
+# Subtest: results cards use the same speeds-up-to and starting-at labels
+ok 284 - results cards use the same speeds-up-to and starting-at labels
+  ---
+  duration_ms: 1.075013
+  type: 'test'
+  ...
+# Subtest: all partner programs have a published starting-price reference and speed is never invented
+ok 285 - all partner programs have a published starting-price reference and speed is never invented
+  ---
+  duration_ms: 0.502931
+  type: 'test'
+  ...
+# Subtest: dated Internet4All snapshots never become headline prices; current partner offers can
+ok 286 - dated Internet4All snapshots never become headline prices; current partner offers can
+  ---
+  duration_ms: 0.768982
+  type: 'test'
+  ...
+# Subtest: partner-only public starting prices never leak into FCC-only network cards
+ok 287 - partner-only public starting prices never leak into FCC-only network cards
+  ---
+  duration_ms: 0.480187
+  type: 'test'
+  ...
+# Subtest: approved mobile shopping hierarchy, with current prices only on the offer card
+ok 288 - approved mobile shopping hierarchy, with current prices only on the offer card
+  ---
+  duration_ms: 0.511713
+  type: 'test'
+  ...
+# Subtest: real SIGNAL satellite engine and national tile archives remain the results map
+ok 289 - real SIGNAL satellite engine and national tile archives remain the results map
+  ---
+  duration_ms: 0.268595
+  type: 'test'
+  ...
+# (node:15134) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only supported direct local pages may be indexed
+ok 290 - only supported direct local pages may be indexed
+  ---
+  duration_ms: 0.65865
+  type: 'test'
+  ...
+# (node:15145) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15145) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_baseline/frontend/src/data/schemas/guards.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_baseline/frontend/package.json.
+# Subtest: actual national v1.2 shard is accepted
+ok 291 - actual national v1.2 shard is accepted
+  ---
+  duration_ms: 5.637839
+  type: 'test'
+  ...
+# Subtest: legacy fixture schema still works
+ok 292 - legacy fixture schema still works
+  ---
+  duration_ms: 0.186745
+  type: 'test'
+  ...
+# Subtest: unrecognized format rejected
+ok 293 - unrecognized format rejected
+  ---
+  duration_ms: 0.302926
+  type: 'test'
+  ...
+# Subtest: missing format rejected
+ok 294 - missing format rejected
+  ---
+  duration_ms: 0.116561
+  type: 'test'
+  ...
+# Subtest: wrong prefix and mismatched record rejected
+ok 295 - wrong prefix and mismatched record rejected
+  ---
+  duration_ms: 0.228136
+  type: 'test'
+  ...
+# Subtest: five-digit postal strings keep leading zeros
+ok 296 - five-digit postal strings keep leading zeros
+  ---
+  duration_ms: 0.103913
+  type: 'test'
+  ...
+# Subtest: ZIP provider results favor recognizable wired services, but preserve map identity and honest offer states
+ok 297 - ZIP provider results favor recognizable wired services, but preserve map identity and honest offer states
+  ---
+  duration_ms: 99.683586
+  type: 'test'
+  ...
+# Subtest: different connection products retain distinct source identities and current offers are always first
+ok 298 - different connection products retain distinct source identities and current offers are always first
+  ---
+  duration_ms: 43.704223
+  type: 'test'
+  ...
+# Subtest: city shopping uses actual provider-city data, not raw company IDs, and offers full navigation
+ok 299 - city shopping uses actual provider-city data, not raw company IDs, and offers full navigation
+  ---
+  duration_ms: 0.515799
+  type: 'test'
+  ...
+# Subtest: all publicly reachable informational routes have SSR loaders and static assets retain priority
+ok 300 - all publicly reachable informational routes have SSR loaders and static assets retain priority
+  ---
+  duration_ms: 0.343265
+  type: 'test'
+  ...
+# Subtest: online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices
+ok 301 - online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices
+  ---
+  duration_ms: 0.44143
+  type: 'test'
+  ...
+# Subtest: the shipped app provides native provider-city, city, ZIP, comparison and online request routes
+ok 302 - the shipped app provides native provider-city, city, ZIP, comparison and online request routes
+  ---
+  duration_ms: 0.303557
+  type: 'test'
+  ...
+# Subtest: original city camera remains the first source for a well-known city
+ok 303 - original city camera remains the first source for a well-known city
+  ---
+  duration_ms: 47.52002
+  type: 'test'
+  ...
+# Subtest: new source-backed city fallback focuses the actual city rather than national map
+ok 304 - new source-backed city fallback focuses the actual city rather than national map
+  ---
+  duration_ms: 60.466768
+  type: 'test'
+  ...
+# Subtest: city without source position falls back to real state overview without navigating away
+ok 305 - city without source position falls back to real state overview without navigating away
+  ---
+  duration_ms: 29.137081
+  type: 'test'
+  ...
+# Subtest: ZIP geography is still shown if the map market packet is missing
+ok 306 - ZIP geography is still shown if the map market packet is missing
+  ---
+  duration_ms: 2.473251
+  type: 'test'
+  ...
+# Subtest: missing city and invalid ZIP cannot fabricate coordinates
+ok 307 - missing city and invalid ZIP cannot fabricate coordinates
+  ---
+  duration_ms: 32.420854
+  type: 'test'
+  ...
+# Subtest: multi-technology Spectrum correctly yields cable and fiber map options
+ok 308 - multi-technology Spectrum correctly yields cable and fiber map options
+  ---
+  duration_ms: 11.049525
+  type: 'test'
+  ...
+# Subtest: a different reporter ID cannot be merged just because the brand label matches
+ok 309 - a different reporter ID cannot be merged just because the brand label matches
+  ---
+  duration_ms: 0.715353
+  type: 'test'
+  ...
+# Subtest: actual ZIP boundary and city-scale camera are passed to SIGNAL for 90210, 10001 and 45240
+ok 310 - actual ZIP boundary and city-scale camera are passed to SIGNAL for 90210, 10001 and 45240
+  ---
+  duration_ms: 30.210511
+  type: 'test'
+  ...
+# Subtest: postal-only ZIP 30301 uses true city-context camera but never invents polygon
+ok 311 - postal-only ZIP 30301 uses true city-context camera but never invents polygon
+  ---
+  duration_ms: 4.399356
+  type: 'test'
+  ...
+# Subtest: SIGNAL focus failures propagate instead of claiming a successful ZIP zoom
+ok 312 - SIGNAL focus failures propagate instead of claiming a successful ZIP zoom
+  ---
+  duration_ms: 2.56101
+  type: 'test'
+  ...
+# Subtest: SIGNAL controller awaits acceptance of focus command before reporting success
+ok 313 - SIGNAL controller awaits acceptance of focus command before reporting success
+  ---
+  duration_ms: 31.000483
+  type: 'test'
+  ...
+# Subtest: MapCanvas focus cannot run before mount resolves and does not silently swallow failures
+ok 314 - MapCanvas focus cannot run before mount resolves and does not silently swallow failures
+  ---
+  duration_ms: 0.484183
+  type: 'test'
+  ...
+# Subtest: results hierarchy uses real SIGNAL before provider cards on mobile; 51/49 desktop
+ok 315 - results hierarchy uses real SIGNAL before provider cards on mobile; 51/49 desktop
+  ---
+  duration_ms: 0.322044
+  type: 'test'
+  ...
+# Subtest: offer cards keep branded ORDER CTA, hide historic price from headline, retain tracked Starlink path
+ok 316 - offer cards keep branded ORDER CTA, hide historic price from headline, retain tracked Starlink path
+  ---
+  duration_ms: 0.378407
+  type: 'test'
+  ...
+# Subtest: Area/AreaPages: shared heading, actual map, shopping and expandable search
+ok 317 - Area/AreaPages: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 3.998706
+  type: 'test'
+  ...
+# Subtest: Area/NamedLocalAreaPage: shared heading, actual map, shopping and expandable search
+ok 318 - Area/NamedLocalAreaPage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.307202
+  type: 'test'
+  ...
+# Subtest: Zip/ZipHero: shared heading, actual map, shopping and expandable search
+ok 319 - Zip/ZipHero: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.135519
+  type: 'test'
+  ...
+# Subtest: ProviderCity/ProviderCityPage: shared heading, actual map, shopping and expandable search
+ok 320 - ProviderCity/ProviderCityPage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.148168
+  type: 'test'
+  ...
+# Subtest: ProviderState/ProviderStatePage: shared heading, actual map, shopping and expandable search
+ok 321 - ProviderState/ProviderStatePage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.242567
+  type: 'test'
+  ...
+# Subtest: neighborhood retains original map identity, scope, cards, checkout, research and anchor
+ok 322 - neighborhood retains original map identity, scope, cards, checkout, research and anchor
+  ---
+  duration_ms: 0.360451
+  type: 'test'
+  ...
+# Subtest: one desktop map geometry and one mobile source order; search is not hidden at desktop
+ok 323 - one desktop map geometry and one mobile source order; search is not hidden at desktop
+  ---
+  duration_ms: 0.424465
+  type: 'test'
+  ...
+# Subtest: home keeps static hero, explorer keeps real full-screen map with compact search
+ok 324 - home keeps static hero, explorer keeps real full-screen map with compact search
+  ---
+  duration_ms: 0.301364
+  type: 'test'
+  ...
+# Subtest: ZIP first viewport uses the approved 51/49 split, real SIGNAL and map-first mobile
+ok 325 - ZIP first viewport uses the approved 51/49 split, real SIGNAL and map-first mobile
+  ---
+  duration_ms: 2.237023
+  type: 'test'
+  ...
+# Subtest: one compact source-backed offer row, without card research; all networks reachable
+ok 326 - one compact source-backed offer row, without card research; all networks reachable
+  ---
+  duration_ms: 0.290918
+  type: 'test'
+  ...
+# Subtest: City, state and provider-city pages use compact real brand panels and the shared SIGNAL map
+ok 327 - City, state and provider-city pages use compact real brand panels and the shared SIGNAL map
+  ---
+  duration_ms: 0.403244
+  type: 'test'
+  ...
+# Subtest: Original SIGNAL engine stays the default and satellite remains selected
+ok 328 - Original SIGNAL engine stays the default and satellite remains selected
+  ---
+  duration_ms: 0.406028
+  type: 'test'
+  ...
+# Subtest: Verizon Fios and 5G service labels are distinct and grounded in real operator records
+ok 329 - Verizon Fios and 5G service labels are distinct and grounded in real operator records
+  ---
+  duration_ms: 10.062011
+  type: 'test'
+  ...
+# Subtest: ZIP source-backed research and local provider insights were preserved
+ok 330 - ZIP source-backed research and local provider insights were preserved
+  ---
+  duration_ms: 0.280222
+  type: 'test'
+  ...
+# Subtest: AT&T Internet Air and Starlink lead with benefits instead of technical peak speeds
+ok 331 - AT&T Internet Air and Starlink lead with benefits instead of technical peak speeds
+  ---
+  duration_ms: 0.8833
+  type: 'test'
+  ...
+# Subtest: T-Mobile Home Internet and AT&T Internet Air precede Starlink
+ok 332 - T-Mobile Home Internet and AT&T Internet Air precede Starlink
+  ---
+  duration_ms: 0.170642
+  type: 'test'
+  ...
+# Subtest: starting prices reflect public main pages, without requiring a CT-only Air offer
+ok 333 - starting prices reflect public main pages, without requiring a CT-only Air offer
+  ---
+  duration_ms: 0.335944
+  type: 'test'
+  ...
+# Subtest: both main and extra partner card systems use value-first merch, price, and Order CTA
+ok 334 - both main and extra partner card systems use value-first merch, price, and Order CTA
+  ---
+  duration_ms: 0.418686
+  type: 'test'
+  ...
+# Subtest: partner paths become primary for sparse ZIPs and never duplicate shown partner rows
+ok 335 - partner paths become primary for sparse ZIPs and never duplicate shown partner rows
+  ---
+  duration_ms: 1.395263
+  type: 'test'
+  ...
+# Subtest: moving, lower-bill and disconnected ZIP intents still carry into the order request
+ok 336 - moving, lower-bill and disconnected ZIP intents still carry into the order request
+  ---
+  duration_ms: 0.406759
+  type: 'test'
+  ...
+# Subtest: mobile primary actions consistently say Order [provider] for eligible providers
+ok 337 - mobile primary actions consistently say Order [provider] for eligible providers
+  ---
+  duration_ms: 0.273543
+  type: 'test'
+  ...
+# Subtest: ZIP partner candidates use named order request or the existing tracked Starlink handoff
+ok 338 - ZIP partner candidates use named order request or the existing tracked Starlink handoff
+  ---
+  duration_ms: 0.22407
+  type: 'test'
+  ...
+# Subtest: confirmed order request attribution keeps map/card route, ZIP and device without PII
+ok 339 - confirmed order request attribution keeps map/card route, ZIP and device without PII
+  ---
+  duration_ms: 1.379521
+  type: 'test'
+  ...
+# Subtest: existing Internet4All lead payload stores safe conversion context without Apps Script changes
+ok 340 - existing Internet4All lead payload stores safe conversion context without Apps Script changes
+  ---
+  duration_ms: 0.439697
+  type: 'test'
+  ...
+1..340
+# tests 340
+# suites 0
+# pass 332
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14891.560314

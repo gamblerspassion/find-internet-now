@@ -1,0 +1,296 @@
+TAP version 13
+# Subtest: shared HTML renderer emits one authoritative metadata set, literal pricing text, real content and safe preload
+ok 1 - shared HTML renderer emits one authoritative metadata set, literal pricing text, real content and safe preload
+  ---
+  duration_ms: 5.48636
+  type: 'test'
+  ...
+# Subtest: staging HTML cannot inherit index metadata; missing page data or broken root fails closed
+ok 2 - staging HTML cannot inherit index metadata; missing page data or broken root fails closed
+  ---
+  duration_ms: 0.896844
+  type: 'test'
+  ...
+# Subtest: prerender and SSR share the identical HTML function
+ok 3 - prerender and SSR share the identical HTML function
+  ---
+  duration_ms: 0.647611
+  type: 'test'
+  ...
+# Subtest: route loaders coalesce concurrent work and permit retry on failure
+ok 4 - route loaders coalesce concurrent work and permit retry on failure
+  ---
+  duration_ms: 1.25463
+  type: 'test'
+  ...
+# Subtest: closed order forms are not eagerly imported by any page or search component
+ok 5 - closed order forms are not eagerly imported by any page or search component
+  ---
+  duration_ms: 2.831362
+  type: 'test'
+  ...
+# Subtest: all locked route families resolve to the correct initial browser chunk
+ok 6 - all locked route families resolve to the correct initial browser chunk
+  ---
+  duration_ms: 209.699422
+  type: 'test'
+  ...
+# Subtest: browser only imports page modules on demand; server retains synchronous rendering with the same routes
+ok 7 - browser only imports page modules on demand; server retains synchronous rendering with the same routes
+  ---
+  duration_ms: 0.574135
+  type: 'test'
+  ...
+# Subtest: ZIP and regional map page families mount the noninteractive renderer; explorer mounts its engine
+ok 8 - ZIP and regional map page families mount the noninteractive renderer; explorer mounts its engine
+  ---
+  duration_ms: 4.222046
+  type: 'test'
+  ...
+# Subtest: homepage and initial explorer do not fetch the full national ZIP search registry
+ok 9 - homepage and initial explorer do not fetch the full national ZIP search registry
+  ---
+  duration_ms: 0.632097
+  type: 'test'
+  ...
+# Subtest: regional timeout keeps late-load recovery possible and hides failed imagery
+ok 10 - regional timeout keeps late-load recovery possible and hides failed imagery
+  ---
+  duration_ms: 0.382513
+  type: 'test'
+  ...
+# Subtest: address explorer keeps ZIP identity when national ZIP list is not preloaded
+ok 11 - address explorer keeps ZIP identity when national ZIP list is not preloaded
+  ---
+  duration_ms: 0.32088
+  type: 'test'
+  ...
+# Subtest: asynchronous selection cannot navigate after another selection or edit
+ok 12 - asynchronous selection cannot navigate after another selection or edit
+  ---
+  duration_ms: 0.785026
+  type: 'test'
+  ...
+# Subtest: national hero uses optimized static artwork while preserving the real location search
+ok 13 - national hero uses optimized static artwork while preserving the real location search
+  ---
+  duration_ms: 2.046566
+  type: 'test'
+  ...
+# Subtest: desktop image is north-aligned and mobile uses a centered dedicated crop
+ok 14 - desktop image is north-aligned and mobile uses a centered dedicated crop
+  ---
+  duration_ms: 1.306528
+  type: 'test'
+  ...
+# Subtest: the real interactive map is retained on the dedicated coverage page
+ok 15 - the real interactive map is retained on the dedicated coverage page
+  ---
+  duration_ms: 0.590495
+  type: 'test'
+  ...
+# Subtest: SIGNAL national H3 night coverage is visible at initial zoom 3.6
+ok 16 - SIGNAL national H3 night coverage is visible at initial zoom 3.6
+  ---
+  duration_ms: 0.630355
+  type: 'test'
+  ...
+# Subtest: browser entry has no eager interactive engine import; override remains synchronous
+ok 17 - browser entry has no eager interactive engine import; override remains synchronous
+  ---
+  duration_ms: 1.978204
+  type: 'test'
+  ...
+# Subtest: shopping source import graph never reaches explorer, radar, or interactive libraries
+ok 18 - shopping source import graph never reaches explorer, radar, or interactive libraries
+  ---
+  duration_ms: 39.43656
+  type: 'test'
+  ...
+# Subtest: satellite defaults to combined lens and separates radar from individual technology filters
+ok 19 - satellite defaults to combined lens and separates radar from individual technology filters
+  ---
+  duration_ms: 0.468978
+  type: 'test'
+  ...
+# Subtest: national ZIP evidence is independently reconciled against direct market reporting and real outlines
+ok 20 - national ZIP evidence is independently reconciled against direct market reporting and real outlines
+  ---
+  duration_ms: 2601.398608
+  type: 'test'
+  ...
+# Subtest: real vector layer uses geoid matching, selected technology palette, hides on off, and retries
+ok 21 - real vector layer uses geoid matching, selected technology palette, hides on off, and retries
+  ---
+  duration_ms: 39.306315
+  type: 'test'
+  ...
+# Subtest: slow obsolete lens request cannot overwrite current lens
+ok 22 - slow obsolete lens request cannot overwrite current lens
+  ---
+  duration_ms: 19.637229
+  type: 'test'
+  ...
+# Subtest: destroyed explorer cannot install late coverage, invalid data rejected
+ok 23 - destroyed explorer cannot install late coverage, invalid data rejected
+  ---
+  duration_ms: 10.588816
+  type: 'test'
+  ...
+# Subtest: explorer keeps direct shopping navigation and accessible technology choices
+ok 24 - explorer keeps direct shopping navigation and accessible technology choices
+  ---
+  duration_ms: 0.652566
+  type: 'test'
+  ...
+# Subtest: national search index preserves original ZIP and city results, order, counts and first center
+ok 25 - national search index preserves original ZIP and city results, order, counts and first center
+  ---
+  duration_ms: 234.798115
+  type: 'test'
+  ...
+# Subtest: cache coalesces requests, expires, evicts by weight and does not retain failures
+ok 26 - cache coalesces requests, expires, evicts by weight and does not retain failures
+  ---
+  duration_ms: 0.878228
+  type: 'test'
+  ...
+# Subtest: real renderer shares style and decoded tile requests across independent render instances
+ok 27 - real renderer shares style and decoded tile requests across independent render instances
+  ---
+  duration_ms: 20.596392
+  type: 'test'
+  ...
+# Subtest: rendered page hints only request relevant resources and preserve HTML and noindex
+ok 28 - rendered page hints only request relevant resources and preserve HTML and noindex
+  ---
+  duration_ms: 1.740721
+  type: 'test'
+  ...
+# Subtest: all responsive image candidates exist and are smaller than the original, which remains available
+ok 29 - all responsive image candidates exist and are smaller than the original, which remains available
+  ---
+  duration_ms: 0.427637
+  type: 'test'
+  ...
+# (node:1078) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_phase6_work/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_phase6_work/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: expanded content is counted in initial DOM, including real collapsed links and prices
+ok 30 - expanded content is counted in initial DOM, including real collapsed links and prices
+  ---
+  duration_ms: 2.885976
+  type: 'test'
+  ...
+# Subtest: preload JSON and scripts cannot substitute for provider results or links
+ok 31 - preload JSON and scripts cannot substitute for provider results or links
+  ---
+  duration_ms: 0.879429
+  type: 'test'
+  ...
+# Subtest: a missing provider price or local link fails the body audit
+ok 32 - a missing provider price or local link fails the body audit
+  ---
+  duration_ms: 0.250824
+  type: 'test'
+  ...
+# Subtest: bare SPA shell is fail-closed and server output has exactly one robots directive
+ok 33 - bare SPA shell is fail-closed and server output has exactly one robots directive
+  ---
+  duration_ms: 2.355747
+  type: 'test'
+  ...
+# Subtest: current source reevaluation keeps held candidates in the inventory without publishing them
+ok 34 - current source reevaluation keeps held candidates in the inventory without publishing them
+  ---
+  duration_ms: 0.619392
+  type: 'test'
+  ...
+# Subtest: all modified disclosure families render the full initial list, with accessible customer disclosure
+ok 35 - all modified disclosure families render the full initial list, with accessible customer disclosure
+  ---
+  duration_ms: 1.392102
+  type: 'test'
+  ...
+# Subtest: actual shopping templates mount one static renderer, not legacy map engines or controls
+ok 36 - actual shopping templates mount one static renderer, not legacy map engines or controls
+  ---
+  duration_ms: 3.862731
+  type: 'test'
+  ...
+# Subtest: explorer is still separate; homepage artwork remains static
+ok 37 - explorer is still separate; homepage artwork remains static
+  ---
+  duration_ms: 0.714834
+  type: 'test'
+  ...
+# Subtest: location identity rejects malformed keys, uses route slugs and prioritizes a chosen ZIP
+ok 38 - location identity rejects malformed keys, uses route slugs and prioritizes a chosen ZIP
+  ---
+  duration_ms: 1.413795
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames zip:70130
+ok 39 - real compressed runtime geometry frames zip:70130
+  ---
+  duration_ms: 54.875503
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames zip:97208
+ok 40 - real compressed runtime geometry frames zip:97208
+  ---
+  duration_ms: 11.417353
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames state:ME
+ok 41 - real compressed runtime geometry frames state:ME
+  ---
+  duration_ms: 17.034848
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames city:ME:portland
+ok 42 - real compressed runtime geometry frames city:ME:portland
+  ---
+  duration_ms: 3.871831
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames area:CO:denver/auraria
+ok 43 - real compressed runtime geometry frames area:CO:denver/auraria
+  ---
+  duration_ms: 8.233745
+  type: 'test'
+  ...
+# Subtest: real compressed runtime geometry frames zip:99501
+ok 44 - real compressed runtime geometry frames zip:99501
+  ---
+  duration_ms: 20.015366
+  type: 'test'
+  ...
+# Subtest: accepted address retains outline and only changes pin for valid same ZIP
+ok 45 - accepted address retains outline and only changes pin for valid same ZIP
+  ---
+  duration_ms: 1.193024
+  type: 'test'
+  ...
+# Subtest: failed catalog reads can be retried without caching an invalid outline
+ok 46 - failed catalog reads can be retried without caching an invalid outline
+  ---
+  duration_ms: 7.031367
+  type: 'test'
+  ...
+# Subtest: shipping geographic inventory and offline framing evidence reconcile exactly
+ok 47 - shipping geographic inventory and offline framing evidence reconcile exactly
+  ---
+  duration_ms: 0.681309
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2900.990812

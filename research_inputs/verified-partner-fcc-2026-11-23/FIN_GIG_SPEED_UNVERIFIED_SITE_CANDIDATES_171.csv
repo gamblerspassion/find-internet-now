@@ -1,0 +1,172 @@
+program,provider,state,zip,locality,fcc_1g_reported_locations,fcc_2g_reported_locations,fcc_1g_reported_pct,fcc_max_down_mbps,recommended_evidence_action,current_site_candidate_unchanged,rank_unchanged,sales_territory_unchanged
+t-mobile-fiber,T-Mobile Fiber,FL,32725,Deltona,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,32738,Deltona,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33319,Tamarac,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33323,Sunrise,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33351,Sunrise,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33409,West Palm Beach,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33410,Palm Beach Gardens,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33463,Greenacres,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33604,Tampa,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33701,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33702,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33703,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33704,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33705,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33709,West Lealman,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33710,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33713,St. Petersburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33714,Lealman,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33781,Pinellas Park,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33801,Lakeland,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33803,Lakeland,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33805,Lakeland,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33815,Lakeland,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33907,Villas,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,33919,McGregor,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34116,Golden Gate,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34203,West Samoset,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34207,Bayshore Gardens,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34210,Cortez,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34286,North Port,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34287,North Port,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34288,North Port,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34291,North Port,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34606,Spring Hill,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34608,Spring Hill,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34609,Spring Hill,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34613,North Weeki Wachee,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34741,Kissimmee,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34743,Buenaventura Lakes,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34746,Kissimmee,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34758,Poinciana,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34952,Port St. Lucie,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,FL,34984,Port St. Lucie,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55128,Oakdale,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55305,Minnetonka,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55343,Minnetonka,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55345,Minnetonka,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55347,Eden Prairie,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55420,Bloomington,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55425,Bloomington,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55431,Bloomington,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55436,Edina,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55437,Bloomington,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,55441,Plymouth,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56301,St. Cloud,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56303,St. Cloud,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56320,Rockville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56362,Paynesville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56374,St. Joseph,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56377,Sartell,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MN,56387,Waite Park,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60014,Crystal Lake,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60047,Long Grove,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60048,Libertyville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60050,McHenry,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60060,Mundelein,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60061,Vernon Hills,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60084,Wauconda,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60098,Woodstock,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60102,Algonquin,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60142,Huntley,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60152,Marengo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,60156,Lake in the Hills,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61112,Cherry Valley,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61114,Rockford,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61401,Galesburg,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61523,Chillicothe,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61525,Dunlap,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61528,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61535,Morton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61550,Morton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61552,Mossville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61554,Pekin,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61562,Rome,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61568,Tremont,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61571,Washington,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61602,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61603,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61604,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61605,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61606,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61607,Bartonville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61610,Creve Coeur,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61611,East Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61614,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61615,Peoria,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61616,Peoria Heights,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61801,Urbana,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61802,Urbana,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61820,Champaign,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61821,Champaign,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61822,Champaign,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,61874,Savoy,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62002,Alton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62025,Edwardsville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62034,Glen Carbon,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62062,Maryville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62208,Fairview Heights,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62220,Belleville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62221,Shiloh,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62226,Swansea,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62232,Caseyville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62234,Collinsville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62269,O'Fallon,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62294,Troy,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62629,Chatham,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62650,Jacksonville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62656,Lincoln,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62702,Springfield,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62704,Springfield,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,IL,62711,Springfield,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63011,Ballwin,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63017,Chesterfield,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63021,Ballwin,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63043,Maryland Heights,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63044,Bridgeton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63074,St. Ann,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63114,Overland,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63123,Affton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63126,Crestwood,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63127,Sunset Hills,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63128,Concord,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63132,Olivette,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63146,Maryland Heights,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63301,St. Charles,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63303,St. Charles,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63304,Weldon Spring,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63366,O'Fallon,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63367,Lake St. Louis,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63368,O'Fallon,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,MO,63376,St. Peters,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80020,Broomfield,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80026,Lafayette,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80027,Louisville,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80031,Westminster,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80111,Greenwood Village,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80120,Littleton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80121,Centennial,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80233,Thornton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80234,Westminster,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80241,Thornton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80260,Thornton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80302,Lazy Acres,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80303,Boulder,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80504,Firestone,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80514,Dacono,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80530,Frederick,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80542,Mead,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80543,Milliken,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80550,Windsor,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80615,Eaton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80621,Fort Lupton,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80623,Gilcrest,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80644,Kersey,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,80650,Severance,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,81001,Pueblo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,81003,Pueblo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,81004,Pueblo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,81005,Pueblo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,81006,Pueblo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES
+t-mobile-fiber,T-Mobile Fiber,CO,81008,Pueblo,,,,,DO_NOT_CLAIM_STRICT_1G_WITHOUT_MATCH,YES,YES,YES

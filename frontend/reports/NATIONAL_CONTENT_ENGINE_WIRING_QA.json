@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "totals": {
+    "zip_total": 41730,
+    "blueprint_linked": 41730,
+    "zip_context_only": 8799,
+    "buyer_guidance_present": 41634,
+    "zip_direct": 32931,
+    "with_findings": 32911,
+    "speed_summary_present": 21010,
+    "questions_present": 32911,
+    "with_lead": 32911,
+    "lead_matches_market_finding": 32911,
+    "with_supporting_findings": 32767,
+    "provider_city_pages": 10387,
+    "provider_city_local_difference_leads": 5626,
+    "provider_city_multi_service_leads": 1546
+  },
+  "market_finding_records": 111165,
+  "lead_category_counts": {
+    "V11_DOWNLOAD_COMPARISON": 9228,
+    "WIRED_CONCENTRATION": 7961,
+    "FIBER_CABLE_ASYMMETRY": 6162,
+    "CURRENT_NEIGHBOR_CABLE_GAP": 2978,
+    "WITHIN_MARKET_TECH_PATCHWORK": 2303,
+    "CURRENT_NEIGHBOR_FIBER_GAP": 1831,
+    "MULTI_FIBER_BRANDS": 1647,
+    "DUAL_WIRED": 555,
+    "FEWER_WIRED_CHOICES": 212,
+    "ADJACENT_FIBER_CONTRAST": 21,
+    "V11_UPLOAD_COMPARISON": 9,
+    "MULTI_TECH_NETWORK": 3,
+    "CURRENT_NEIGHBOR_CHOICE_GAP": 1
+  },
+  "consumer_question_families": {
+    "network_competition": 16328,
+    "speed_comparison": 9237,
+    "geographic_comparison": 7134,
+    "technology_alternatives": 212
+  },
+  "distinct_lead_measurement_fingerprints": 29735,
+  "lead_mismatch_count": 0,
+  "lead_mismatch_examples": [],
+  "content_usage": [
+    "ZIP pages read source-backed market findings and their selected lead from page-blueprints.",
+    "City pages read entire city ZIP rollups and local findings.",
+    "Provider-city introductions now interpret verified local footprint variation and connection type differences.",
+    "The historical keyword mapping only targets real route IDs; it does not auto-publish pages."
+  ],
+  "limitations": [
+    "This is source/data integration QA, NOT full human editorial review or guarantee of Google indexing.",
+    "The historic Research60 observation period is not combined mathematically with current FCC reporting.",
+    "Only verified offer feeds may supply retail prices."
+  ]
+}

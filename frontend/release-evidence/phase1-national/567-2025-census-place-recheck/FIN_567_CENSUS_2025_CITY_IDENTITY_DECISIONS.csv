@@ -1,0 +1,568 @@
+source_url,state,old_parent_city_slug,name,result,official_2025_place_geoid,official_2025_place_name,source_point_offset_m,official_map_verified,historical_route_retained,historical_zip_research_retained,indexing_approved,redirect_approved,recommended_city_route,standalone_city_route_created
+/internet/al/anniston/areas/west-end-cobb-town,AL,anniston,West End-Cobb Town,POINT_INSIDE_2025_CENSUS_PLACE,0181084,West End-Cobb Town,0.0,YES,YES,YES,NO,NO,/internet/al/west-end-cobb-town,NO
+/internet/al/birmingham/areas/center-point,AL,birmingham,Center Point,POINT_INSIDE_2025_CENSUS_PLACE,0113264,Center Point,0.0,YES,YES,YES,NO,NO,/internet/al/center-point,NO
+/internet/al/birmingham/areas/forestdale,AL,birmingham,Forestdale,POINT_INSIDE_2025_CENSUS_PLACE,0127088,Forestdale,0.0,YES,YES,YES,NO,NO,/internet/al/forestdale,NO
+/internet/al/birmingham/areas/grayson-valley,AL,birmingham,Grayson Valley,POINT_INSIDE_2025_CENSUS_PLACE,0131348,Grayson Valley,0.0,YES,YES,YES,NO,NO,/internet/al/grayson-valley,NO
+/internet/al/birmingham/areas/minor,AL,birmingham,Minor,POINT_INSIDE_2025_CENSUS_PLACE,0149072,Minor,0.0,YES,YES,YES,NO,NO,/internet/al/minor,NO
+/internet/al/dothan/areas/kinsey,AL,dothan,Kinsey,POINT_INSIDE_2025_CENSUS_PLACE,0140072,Kinsey,0.0,YES,YES,YES,NO,NO,/internet/al/kinsey,NO
+/internet/al/dothan/areas/taylor,AL,dothan,Taylor,POINT_INSIDE_2025_CENSUS_PLACE,0175096,Taylor,0.0,YES,YES,YES,NO,NO,/internet/al/taylor,NO
+/internet/al/phenix-city/areas/ladonia,AL,phenix-city,Ladonia,POINT_INSIDE_2025_CENSUS_PLACE,0140648,Ladonia,0.0,YES,YES,YES,NO,NO,/internet/al/ladonia,NO
+/internet/al/sylacauga/areas/mignon,AL,sylacauga,Mignon,POINT_INSIDE_2025_CENSUS_PLACE,0148616,Mignon,0.0,YES,YES,YES,NO,NO,/internet/al/mignon,NO
+/internet/ar/benton/areas/haskell,AR,benton,Haskell,POINT_INSIDE_2025_CENSUS_PLACE,0530640,Haskell,0.0,YES,YES,YES,NO,NO,/internet/ar/haskell,NO
+/internet/ar/bryant/areas/alexander,AR,bryant,Alexander,POINT_INSIDE_2025_CENSUS_PLACE,0500580,Alexander,0.0,YES,YES,YES,NO,NO,/internet/ar/alexander,NO
+/internet/ar/north-little-rock/areas/mcalmont,AR,north-little-rock,McAlmont,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,0542350,McAlmont,1.0,YES,YES,YES,NO,NO,/internet/ar/mcalmont,NO
+/internet/ar/rogers/areas/little-flock,AR,rogers,Little Flock,POINT_INSIDE_2025_CENSUS_PLACE,0540120,Little Flock,0.0,YES,YES,YES,NO,NO,/internet/ar/little-flock,NO
+/internet/ar/rogers/areas/prairie-creek,AR,rogers,Prairie Creek,POINT_INSIDE_2025_CENSUS_PLACE,0557125,Prairie Creek,0.0,YES,YES,YES,NO,NO,/internet/ar/prairie-creek,NO
+/internet/ar/springdale/areas/bethel-heights,AR,springdale,Bethel Heights,FORMER_BETHEL_HEIGHTS_CONSOLIDATED_INTO_SPRINGDALE_2020,,,,NO,YES,YES,NO,NO,,NO
+/internet/ar/springdale/areas/elm-springs,AR,springdale,Elm Springs,POINT_INSIDE_2025_CENSUS_PLACE,0521430,Elm Springs,0.0,YES,YES,YES,NO,NO,/internet/ar/elm-springs,NO
+/internet/ar/springdale/areas/johnson,AR,springdale,Johnson,POINT_INSIDE_2025_CENSUS_PLACE,0535500,Johnson,0.0,YES,YES,YES,NO,NO,/internet/ar/johnson,NO
+/internet/az/chandler/areas/sun-lakes,AZ,chandler,Sun Lakes,POINT_INSIDE_2025_CENSUS_PLACE,0470530,Sun Lakes,0.0,YES,YES,YES,NO,NO,/internet/az/sun-lakes,NO
+/internet/az/lake-havasu-city/areas/desert-hills,AZ,lake-havasu-city,Desert Hills,POINT_INSIDE_2025_CENSUS_PLACE,0418740,Desert Hills,0.0,YES,YES,YES,NO,NO,/internet/az/desert-hills,NO
+/internet/az/marana/areas/avra-valley,AZ,marana,Avra Valley,POINT_INSIDE_2025_CENSUS_PLACE,0404880,Avra Valley,0.0,YES,YES,YES,NO,NO,/internet/az/avra-valley,NO
+/internet/az/phoenix/areas/anthem,AZ,phoenix,Anthem,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,0402430,Anthem,113.2,YES,YES,YES,NO,NO,/internet/az/anthem,NO
+/internet/az/tempe/areas/guadalupe,AZ,tempe,Guadalupe,POINT_INSIDE_2025_CENSUS_PLACE,0430270,Guadalupe,0.0,YES,YES,YES,NO,NO,/internet/az/guadalupe,NO
+/internet/az/tucson/areas/flowing-wells,AZ,tucson,Flowing Wells,POINT_INSIDE_2025_CENSUS_PLACE,0423960,Flowing Wells,0.0,YES,YES,YES,NO,NO,/internet/az/flowing-wells,NO
+/internet/az/tucson/areas/summit,AZ,tucson,Summit,POINT_INSIDE_2025_CENSUS_PLACE,0470240,Summit,0.0,YES,YES,YES,NO,NO,/internet/az/summit,NO
+/internet/az/yuma/areas/avenue-b-and-c,AZ,yuma,Avenue B and C,POINT_INSIDE_2025_CENSUS_PLACE,0404710,Avenue B and C,0.0,YES,YES,YES,NO,NO,/internet/az/avenue-b-and-c,NO
+/internet/az/yuma/areas/donovan-estates,AZ,yuma,Donovan Estates,POINT_INSIDE_2025_CENSUS_PLACE,0419790,Donovan Estates,0.0,YES,YES,YES,NO,NO,/internet/az/donovan-estates,NO
+/internet/ca/arcadia/areas/east-pasadena,CA,arcadia,East Pasadena,POINT_INSIDE_2025_CENSUS_PLACE,0620984,East Pasadena,0.0,YES,YES,YES,NO,NO,/internet/ca/east-pasadena,NO
+/internet/ca/arcadia/areas/mayflower-village,CA,arcadia,Mayflower Village,POINT_INSIDE_2025_CENSUS_PLACE,0646436,Mayflower Village,0.0,YES,YES,YES,NO,NO,/internet/ca/mayflower-village,NO
+/internet/ca/arcadia/areas/north-el-monte,CA,arcadia,North El Monte,POINT_INSIDE_2025_CENSUS_PLACE,0651820,North El Monte,0.0,YES,YES,YES,NO,NO,/internet/ca/north-el-monte,NO
+/internet/ca/bakersfield/areas/greenacres,CA,bakersfield,Greenacres,POINT_INSIDE_2025_CENSUS_PLACE,0630938,Greenacres,0.0,YES,YES,YES,NO,NO,/internet/ca/greenacres,NO
+/internet/ca/barstow/areas/lenwood,CA,barstow,Lenwood,POINT_INSIDE_2025_CENSUS_PLACE,0641194,Lenwood,0.0,YES,YES,YES,NO,NO,/internet/ca/lenwood,NO
+/internet/ca/berkeley/areas/kensington,CA,berkeley,Kensington,POINT_INSIDE_2025_CENSUS_PLACE,0638086,Kensington,0.0,YES,YES,YES,NO,NO,/internet/ca/kensington,NO
+/internet/ca/compton/areas/east-rancho-dominguez,CA,compton,East Rancho Dominguez,POINT_INSIDE_2025_CENSUS_PLACE,0621034,East Rancho Dominguez,0.0,YES,YES,YES,NO,NO,/internet/ca/east-rancho-dominguez,NO
+/internet/ca/compton/areas/willowbrook,CA,compton,Willowbrook,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,0685614,Willowbrook,761.5,YES,YES,YES,NO,NO,/internet/ca/willowbrook,NO
+/internet/ca/concord/areas/pacheco,CA,concord,Pacheco,POINT_INSIDE_2025_CENSUS_PLACE,0654764,Pacheco,0.0,YES,YES,YES,NO,NO,/internet/ca/pacheco,NO
+/internet/ca/concord/areas/vine-hill,CA,concord,Vine Hill,POINT_INSIDE_2025_CENSUS_PLACE,0682842,Vine Hill,0.0,YES,YES,YES,NO,NO,/internet/ca/vine-hill,NO
+/internet/ca/corona/areas/home-gardens,CA,corona,Home Gardens,POINT_INSIDE_2025_CENSUS_PLACE,0634302,Home Gardens,0.0,YES,YES,YES,NO,NO,/internet/ca/home-gardens,NO
+/internet/ca/covina/areas/charter-oak,CA,covina,Charter Oak,POINT_INSIDE_2025_CENSUS_PLACE,0612734,Charter Oak,0.0,YES,YES,YES,NO,NO,/internet/ca/charter-oak,NO
+/internet/ca/covina/areas/citrus,CA,covina,Citrus,POINT_INSIDE_2025_CENSUS_PLACE,0613560,Citrus,0.0,YES,YES,YES,NO,NO,/internet/ca/citrus,NO
+/internet/ca/daly-city/areas/broadmoor,CA,daly-city,Broadmoor,POINT_INSIDE_2025_CENSUS_PLACE,0608338,Broadmoor,0.0,YES,YES,YES,NO,NO,/internet/ca/broadmoor,NO
+/internet/ca/daly-city/areas/colma,CA,daly-city,Colma,POINT_INSIDE_2025_CENSUS_PLACE,0614736,Colma,0.0,YES,YES,YES,NO,NO,/internet/ca/colma,NO
+/internet/ca/fairfield/areas/green-valley,CA,fairfield,Green Valley,POINT_INSIDE_2025_CENSUS_PLACE,0631099,Green Valley,0.0,YES,YES,YES,NO,NO,/internet/ca/green-valley,NO
+/internet/ca/fresno/areas/easton,CA,fresno,Easton,POINT_INSIDE_2025_CENSUS_PLACE,0620928,Easton,0.0,YES,YES,YES,NO,NO,/internet/ca/easton,NO
+/internet/ca/fresno/areas/old-fig-garden,CA,fresno,Old Fig Garden,POINT_INSIDE_2025_CENSUS_PLACE,0653505,Old Fig Garden,0.0,YES,YES,YES,NO,NO,/internet/ca/old-fig-garden,NO
+/internet/ca/fresno/areas/sunnyside,CA,fresno,Sunnyside,POINT_INSIDE_2025_CENSUS_PLACE,0675994,Sunnyside,0.0,YES,YES,YES,NO,NO,/internet/ca/sunnyside,NO
+/internet/ca/fresno/areas/tarpey-village,CA,fresno,Tarpey Village,POINT_INSIDE_2025_CENSUS_PLACE,0677960,Tarpey Village,0.0,YES,YES,YES,NO,NO,/internet/ca/tarpey-village,NO
+/internet/ca/hayward/areas/cherryland,CA,hayward,Cherryland,POINT_INSIDE_2025_CENSUS_PLACE,0612902,Cherryland,0.0,YES,YES,YES,NO,NO,/internet/ca/cherryland,NO
+/internet/ca/hayward/areas/fairview,CA,hayward,Fairview,POINT_INSIDE_2025_CENSUS_PLACE,0623350,Fairview,0.0,YES,YES,YES,NO,NO,/internet/ca/fairview,NO
+/internet/ca/hemet/areas/green-acres,CA,hemet,Green Acres,POINT_INSIDE_2025_CENSUS_PLACE,0630944,Green Acres,0.0,YES,YES,YES,NO,NO,/internet/ca/green-acres,NO
+/internet/ca/indio/areas/bermuda-dunes,CA,indio,Bermuda Dunes,POINT_INSIDE_2025_CENSUS_PLACE,0606028,Bermuda Dunes,0.0,YES,YES,YES,NO,NO,/internet/ca/bermuda-dunes,NO
+/internet/ca/lake-elsinore/areas/lakeland-village,CA,lake-elsinore,Lakeland Village,POINT_INSIDE_2025_CENSUS_PLACE,0639598,Lakeland Village,0.0,YES,YES,YES,NO,NO,/internet/ca/lakeland-village,NO
+/internet/ca/los-angeles/areas/west-hollywood,CA,los-angeles,West Hollywood,POINT_INSIDE_2025_CENSUS_PLACE,0684410,West Hollywood,0.0,YES,YES,YES,NO,NO,/internet/ca/west-hollywood,NO
+/internet/ca/los-gatos/areas/monte-sereno,CA,los-gatos,Monte Sereno,POINT_INSIDE_2025_CENSUS_PLACE,0648956,Monte Sereno,0.0,YES,YES,YES,NO,NO,/internet/ca/monte-sereno,NO
+/internet/ca/modesto/areas/bret-harte,CA,modesto,Bret Harte,POINT_INSIDE_2025_CENSUS_PLACE,0608172,Bret Harte,0.0,YES,YES,YES,NO,NO,/internet/ca/bret-harte,NO
+/internet/ca/modesto/areas/bystrom,CA,modesto,Bystrom,POINT_INSIDE_2025_CENSUS_PLACE,0609353,Bystrom,0.0,YES,YES,YES,NO,NO,/internet/ca/bystrom,NO
+/internet/ca/modesto/areas/riverdale-park,CA,modesto,Riverdale Park,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,0661106,Riverdale Park,110.9,YES,YES,YES,NO,NO,/internet/ca/riverdale-park,NO
+/internet/ca/monterey/areas/del-rey-oaks,CA,monterey,Del Rey Oaks,POINT_INSIDE_2025_CENSUS_PLACE,0618688,Del Rey Oaks,0.0,YES,YES,YES,NO,NO,/internet/ca/del-rey-oaks,NO
+/internet/ca/novato/areas/black-point-green-point,CA,novato,Black Point-Green Point,POINT_INSIDE_2025_CENSUS_PLACE,0606982,Black Point-Green Point,0.0,YES,YES,YES,NO,NO,/internet/ca/black-point-green-point,NO
+/internet/ca/oakland/areas/piedmont,CA,oakland,Piedmont,POINT_INSIDE_2025_CENSUS_PLACE,0656938,Piedmont,0.0,YES,YES,YES,NO,NO,/internet/ca/piedmont,NO
+/internet/ca/oxnard/areas/channel-islands-beach,CA,oxnard,Channel Islands Beach,POINT_INSIDE_2025_CENSUS_PLACE,0612669,Channel Islands Beach,0.0,YES,YES,YES,NO,NO,/internet/ca/channel-islands-beach,NO
+/internet/ca/oxnard/areas/el-rio,CA,oxnard,El Rio,POINT_INSIDE_2025_CENSUS_PLACE,0622370,El Rio,0.0,YES,YES,YES,NO,NO,/internet/ca/el-rio,NO
+/internet/ca/palmdale/areas/lake-los-angeles,CA,palmdale,Lake Los Angeles,POINT_INSIDE_2025_CENSUS_PLACE,0639612,Lake Los Angeles,0.0,YES,YES,YES,NO,NO,/internet/ca/lake-los-angeles,NO
+/internet/ca/palmdale/areas/leona-valley,CA,palmdale,Leona Valley,POINT_INSIDE_2025_CENSUS_PLACE,0641208,Leona Valley,0.0,YES,YES,YES,NO,NO,/internet/ca/leona-valley,NO
+/internet/ca/rancho-cordova/areas/gold-river,CA,rancho-cordova,Gold River,POINT_INSIDE_2025_CENSUS_PLACE,0630345,Gold River,0.0,YES,YES,YES,NO,NO,/internet/ca/gold-river,NO
+/internet/ca/redwood-city/areas/north-fair-oaks,CA,redwood-city,North Fair Oaks,POINT_INSIDE_2025_CENSUS_PLACE,0651840,North Fair Oaks,0.0,YES,YES,YES,NO,NO,/internet/ca/north-fair-oaks,NO
+/internet/ca/richmond/areas/rollingwood,CA,richmond,Rollingwood,POINT_INSIDE_2025_CENSUS_PLACE,0662700,Rollingwood,0.0,YES,YES,YES,NO,NO,/internet/ca/rollingwood,NO
+/internet/ca/richmond/areas/san-pablo,CA,richmond,San Pablo,POINT_INSIDE_2025_CENSUS_PLACE,0668294,San Pablo,0.0,YES,YES,YES,NO,NO,/internet/ca/san-pablo,NO
+/internet/ca/riverside/areas/highgrove,CA,riverside,Highgrove,POINT_INSIDE_2025_CENSUS_PLACE,0633574,Highgrove,0.0,YES,YES,YES,NO,NO,/internet/ca/highgrove,NO
+/internet/ca/riverside/areas/woodcrest,CA,riverside,Woodcrest,POINT_INSIDE_2025_CENSUS_PLACE,0686244,Woodcrest,0.0,YES,YES,YES,NO,NO,/internet/ca/woodcrest,NO
+/internet/ca/sacramento/areas/fruitridge-pocket,CA,sacramento,Fruitridge Pocket,POINT_INSIDE_2025_CENSUS_PLACE,0627130,Fruitridge Pocket,0.0,YES,YES,YES,NO,NO,/internet/ca/fruitridge-pocket,NO
+/internet/ca/sacramento/areas/la-riviera,CA,sacramento,La Riviera,POINT_INSIDE_2025_CENSUS_PLACE,0640410,La Riviera,0.0,YES,YES,YES,NO,NO,/internet/ca/la-riviera,NO
+/internet/ca/sacramento/areas/parkway,CA,sacramento,Parkway,POINT_INSIDE_2025_CENSUS_PLACE,0655800,Parkway,0.0,YES,YES,YES,NO,NO,/internet/ca/parkway,NO
+/internet/ca/sacramento/areas/rosemont,CA,sacramento,Rosemont,POINT_INSIDE_2025_CENSUS_PLACE,0662910,Rosemont,0.0,YES,YES,YES,NO,NO,/internet/ca/rosemont,NO
+/internet/ca/san-jose/areas/alum-rock,CA,san-jose,Alum Rock,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,0601458,Alum Rock,59.4,YES,YES,YES,NO,NO,/internet/ca/alum-rock,NO
+/internet/ca/san-jose/areas/cambrian-park,CA,san-jose,Cambrian Park,POINT_INSIDE_2025_CENSUS_PLACE,0610088,Cambrian Park,0.0,YES,YES,YES,NO,NO,/internet/ca/cambrian-park,NO
+/internet/ca/san-jose/areas/east-foothills,CA,san-jose,East Foothills,POINT_INSIDE_2025_CENSUS_PLACE,0620598,East Foothills,0.0,YES,YES,YES,NO,NO,/internet/ca/east-foothills,NO
+/internet/ca/san-leandro/areas/ashland,CA,san-leandro,Ashland,POINT_INSIDE_2025_CENSUS_PLACE,0602980,Ashland,0.0,YES,YES,YES,NO,NO,/internet/ca/ashland,NO
+/internet/ca/san-rafael/areas/lucas-valley-marinwood,CA,san-rafael,Lucas Valley-Marinwood,POINT_INSIDE_2025_CENSUS_PLACE,0644399,Lucas Valley-Marinwood,0.0,YES,YES,YES,NO,NO,/internet/ca/lucas-valley-marinwood,NO
+/internet/ca/san-rafael/areas/santa-venetia,CA,san-rafael,Santa Venetia,POINT_INSIDE_2025_CENSUS_PLACE,0670154,Santa Venetia,0.0,YES,YES,YES,NO,NO,/internet/ca/santa-venetia,NO
+/internet/ca/santa-barbara/areas/mission-canyon,CA,santa-barbara,Mission Canyon,POINT_INSIDE_2025_CENSUS_PLACE,0648147,Mission Canyon,0.0,YES,YES,YES,NO,NO,/internet/ca/mission-canyon,NO
+/internet/ca/santa-rosa/areas/larkfield-wikiup,CA,santa-rosa,Larkfield-Wikiup,POINT_INSIDE_2025_CENSUS_PLACE,0640426,Larkfield-Wikiup,0.0,YES,YES,YES,NO,NO,/internet/ca/larkfield-wikiup,NO
+/internet/ca/simi-valley/areas/santa-susana,CA,simi-valley,Santa Susana,POINT_INSIDE_2025_CENSUS_PLACE,0670140,Santa Susana,0.0,YES,YES,YES,NO,NO,/internet/ca/santa-susana,NO
+/internet/ca/stockton/areas/august,CA,stockton,August,POINT_INSIDE_2025_CENSUS_PLACE,0603209,August,0.0,YES,YES,YES,NO,NO,/internet/ca/august,NO
+/internet/ca/stockton/areas/country-club,CA,stockton,Country Club,POINT_INSIDE_2025_CENSUS_PLACE,0616651,Country Club,0.0,YES,YES,YES,NO,NO,/internet/ca/country-club,NO
+/internet/ca/stockton/areas/kennedy,CA,stockton,Kennedy,POINT_INSIDE_2025_CENSUS_PLACE,0638065,Kennedy,0.0,YES,YES,YES,NO,NO,/internet/ca/kennedy,NO
+/internet/ca/stockton/areas/lincoln-village,CA,stockton,Lincoln Village,POINT_INSIDE_2025_CENSUS_PLACE,0641558,Lincoln Village,0.0,YES,YES,YES,NO,NO,/internet/ca/lincoln-village,NO
+/internet/ca/stockton/areas/morada,CA,stockton,Morada,POINT_INSIDE_2025_CENSUS_PLACE,0649180,Morada,0.0,YES,YES,YES,NO,NO,/internet/ca/morada,NO
+/internet/ca/stockton/areas/taft-mosswood,CA,stockton,Taft Mosswood,POINT_INSIDE_2025_CENSUS_PLACE,0677595,Taft Mosswood,0.0,YES,YES,YES,NO,NO,/internet/ca/taft-mosswood,NO
+/internet/ca/thousand-oaks/areas/westlake-village,CA,thousand-oaks,Westlake Village,POINT_INSIDE_2025_CENSUS_PLACE,0684438,Westlake Village,0.0,YES,YES,YES,NO,NO,/internet/ca/westlake-village,NO
+/internet/ca/upland/areas/san-antonio-heights,CA,upland,San Antonio Heights,POINT_INSIDE_2025_CENSUS_PLACE,0664462,San Antonio Heights,0.0,YES,YES,YES,NO,NO,/internet/ca/san-antonio-heights,NO
+/internet/ca/vacaville/areas/hartley,CA,vacaville,Hartley,POINT_INSIDE_2025_CENSUS_PLACE,0632340,Hartley,0.0,YES,YES,YES,NO,NO,/internet/ca/hartley,NO
+/internet/ca/victorville/areas/mountain-view-acres,CA,victorville,Mountain View Acres,POINT_INSIDE_2025_CENSUS_PLACE,0649684,Mountain View Acres,0.0,YES,YES,YES,NO,NO,/internet/ca/mountain-view-acres,NO
+/internet/ca/visalia/areas/patterson-tract,CA,visalia,Patterson Tract,POINT_INSIDE_2025_CENSUS_PLACE,0656120,Patterson Tract,0.0,YES,YES,YES,NO,NO,/internet/ca/patterson-tract,NO
+/internet/ca/walnut-creek/areas/acalanes-ridge,CA,walnut-creek,Acalanes Ridge,POINT_INSIDE_2025_CENSUS_PLACE,0600135,Acalanes Ridge,0.0,YES,YES,YES,NO,NO,/internet/ca/acalanes-ridge,NO
+/internet/ca/walnut-creek/areas/saranap,CA,walnut-creek,Saranap,POINT_INSIDE_2025_CENSUS_PLACE,0670266,Saranap,0.0,YES,YES,YES,NO,NO,/internet/ca/saranap,NO
+/internet/ca/woodland/areas/monument-hills,CA,woodland,Monument Hills,POINT_INSIDE_2025_CENSUS_PLACE,0649045,Monument Hills,0.0,YES,YES,YES,NO,NO,/internet/ca/monument-hills,NO
+/internet/co/boulder/areas/gunbarrel,CO,boulder,Gunbarrel,POINT_INSIDE_2025_CENSUS_PLACE,0833502,Gunbarrel,0.0,YES,YES,YES,NO,NO,/internet/co/gunbarrel,NO
+/internet/co/colorado-springs/areas/gleneagle,CO,colorado-springs,Gleneagle,POINT_INSIDE_2025_CENSUS_PLACE,0830420,Gleneagle,0.0,YES,YES,YES,NO,NO,/internet/co/gleneagle,NO
+/internet/co/colorado-springs/areas/stratmoor,CO,colorado-springs,Stratmoor,POINT_INSIDE_2025_CENSUS_PLACE,0874430,Stratmoor,0.0,YES,YES,YES,NO,NO,/internet/co/stratmoor,NO
+/internet/co/commerce-city/areas/derby,CO,commerce-city,Derby,POINT_INSIDE_2025_CENSUS_PLACE,0820275,Derby,0.0,YES,YES,YES,NO,NO,/internet/co/derby,NO
+/internet/co/denver/areas/holly-hills,CO,denver,Holly Hills,POINT_INSIDE_2025_CENSUS_PLACE,0837220,Holly Hills,0.0,YES,YES,YES,NO,NO,/internet/co/holly-hills,NO
+/internet/co/golden/areas/applewood,CO,golden,Applewood,POINT_INSIDE_2025_CENSUS_PLACE,0802575,Applewood,0.0,YES,YES,YES,NO,NO,/internet/co/applewood,NO
+/internet/co/golden/areas/west-pleasant-view,CO,golden,West Pleasant View,POINT_INSIDE_2025_CENSUS_PLACE,0884042,West Pleasant View,0.0,YES,YES,YES,NO,NO,/internet/co/west-pleasant-view,NO
+/internet/co/grand-junction/areas/fruitvale,CO,grand-junction,Fruitvale,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,0828800,Fruitvale,34.0,YES,YES,YES,NO,NO,/internet/co/fruitvale,NO
+/internet/co/parker/areas/stonegate,CO,parker,Stonegate,POINT_INSIDE_2025_CENSUS_PLACE,0874080,Stonegate,0.0,YES,YES,YES,NO,NO,/internet/co/stonegate,NO
+/internet/co/westminster/areas/shaw-heights,CO,westminster,Shaw Heights,POINT_INSIDE_2025_CENSUS_PLACE,0869480,Shaw Heights,0.0,YES,YES,YES,NO,NO,/internet/co/shaw-heights,NO
+/internet/de/dover/areas/highland-acres,DE,dover,Highland Acres,POINT_INSIDE_2025_CENSUS_PLACE,1034810,Highland Acres,0.0,YES,YES,YES,NO,NO,/internet/de/highland-acres,NO
+/internet/de/dover/areas/kent-acres,DE,dover,Kent Acres,POINT_INSIDE_2025_CENSUS_PLACE,1038710,Kent Acres,0.0,YES,YES,YES,NO,NO,/internet/de/kent-acres,NO
+/internet/de/dover/areas/rodney-village,DE,dover,Rodney Village,POINT_INSIDE_2025_CENSUS_PLACE,1061720,Rodney Village,0.0,YES,YES,YES,NO,NO,/internet/de/rodney-village,NO
+/internet/de/dover/areas/wyoming,DE,dover,Wyoming,POINT_INSIDE_2025_CENSUS_PLACE,1081350,Wyoming,0.0,YES,YES,YES,NO,NO,/internet/de/wyoming,NO
+/internet/de/hockessin/areas/north-star,DE,hockessin,North Star,POINT_INSIDE_2025_CENSUS_PLACE,1052490,North Star,0.0,YES,YES,YES,NO,NO,/internet/de/north-star,NO
+/internet/de/wilmington/areas/edgemoor,DE,wilmington,Edgemoor,POINT_INSIDE_2025_CENSUS_PLACE,1023240,Edgemoor,0.0,YES,YES,YES,NO,NO,/internet/de/edgemoor,NO
+/internet/de/wilmington/areas/elsmere,DE,wilmington,Elsmere,POINT_INSIDE_2025_CENSUS_PLACE,1024540,Elsmere,0.0,YES,YES,YES,NO,NO,/internet/de/elsmere,NO
+/internet/fl/apopka/areas/clarcona,FL,apopka,Clarcona,POINT_INSIDE_2025_CENSUS_PLACE,1212675,Clarcona,0.0,YES,YES,YES,NO,NO,/internet/fl/clarcona,NO
+/internet/fl/apopka/areas/forest-city,FL,apopka,Forest City,POINT_INSIDE_2025_CENSUS_PLACE,1223375,Forest City,0.0,YES,YES,YES,NO,NO,/internet/fl/forest-city,NO
+/internet/fl/apopka/areas/paradise-heights,FL,apopka,Paradise Heights,POINT_INSIDE_2025_CENSUS_PLACE,1254912,Paradise Heights,0.0,YES,YES,YES,NO,NO,/internet/fl/paradise-heights,NO
+/internet/fl/boca-raton/areas/highland-beach,FL,boca-raton,Highland Beach,POINT_INSIDE_2025_CENSUS_PLACE,1230200,Highland Beach,0.0,YES,YES,YES,NO,NO,/internet/fl/highland-beach,NO
+/internet/fl/boynton-beach/areas/ocean-ridge,FL,boynton-beach,Ocean Ridge,POINT_INSIDE_2025_CENSUS_PLACE,1250950,Ocean Ridge,0.0,YES,YES,YES,NO,NO,/internet/fl/ocean-ridge,NO
+/internet/fl/bradenton/areas/samoset,FL,bradenton,Samoset,POINT_INSIDE_2025_CENSUS_PLACE,1263225,Samoset,0.0,YES,YES,YES,NO,NO,/internet/fl/samoset,NO
+/internet/fl/clearwater/areas/greenbriar,FL,clearwater,Greenbriar,POINT_INSIDE_2025_CENSUS_PLACE,1227360,Greenbriar,0.0,YES,YES,YES,NO,NO,/internet/fl/greenbriar,NO
+/internet/fl/daytona-beach/areas/holly-hill,FL,daytona-beach,Holly Hill,POINT_INSIDE_2025_CENSUS_PLACE,1231350,Holly Hill,0.0,YES,YES,YES,NO,NO,/internet/fl/holly-hill,NO
+/internet/fl/englewood/areas/grove-city,FL,englewood,Grove City,POINT_INSIDE_2025_CENSUS_PLACE,1227775,Grove City,0.0,YES,YES,YES,NO,NO,/internet/fl/grove-city,NO
+/internet/fl/englewood/areas/manasota-key,FL,englewood,Manasota Key,POINT_INSIDE_2025_CENSUS_PLACE,1242750,Manasota Key,0.0,YES,YES,YES,NO,NO,/internet/fl/manasota-key,NO
+/internet/fl/fort-lauderdale/areas/boulevard-gardens,FL,fort-lauderdale,Boulevard Gardens,POINT_INSIDE_2025_CENSUS_PLACE,1207687,Boulevard Gardens,0.0,YES,YES,YES,NO,NO,/internet/fl/boulevard-gardens,NO
+/internet/fl/fort-lauderdale/areas/lauderdale-lakes,FL,fort-lauderdale,Lauderdale Lakes,POINT_INSIDE_2025_CENSUS_PLACE,1239525,Lauderdale Lakes,0.0,YES,YES,YES,NO,NO,/internet/fl/lauderdale-lakes,NO
+/internet/fl/fort-lauderdale/areas/roosevelt-gardens,FL,fort-lauderdale,Roosevelt Gardens,POINT_INSIDE_2025_CENSUS_PLACE,1261807,Roosevelt Gardens,0.0,YES,YES,YES,NO,NO,/internet/fl/roosevelt-gardens,NO
+/internet/fl/fort-lauderdale/areas/washington-park,FL,fort-lauderdale,Washington Park,POINT_INSIDE_2025_CENSUS_PLACE,1275225,Washington Park,0.0,YES,YES,YES,NO,NO,/internet/fl/washington-park,NO
+/internet/fl/fort-lauderdale/areas/wilton-manors,FL,fort-lauderdale,Wilton Manors,POINT_INSIDE_2025_CENSUS_PLACE,1278000,Wilton Manors,0.0,YES,YES,YES,NO,NO,/internet/fl/wilton-manors,NO
+/internet/fl/fort-pierce/areas/indian-river-estates,FL,fort-pierce,Indian River Estates,POINT_INSIDE_2025_CENSUS_PLACE,1233585,Indian River Estates,0.0,YES,YES,YES,NO,NO,/internet/fl/indian-river-estates,NO
+/internet/fl/fort-pierce/areas/white-city,FL,fort-pierce,White City,POINT_INSIDE_2025_CENSUS_PLACE,1277275,White City,0.0,YES,YES,YES,NO,NO,/internet/fl/white-city,NO
+/internet/fl/holiday/areas/beacon-square,FL,holiday,Beacon Square,POINT_INSIDE_2025_CENSUS_PLACE,1204650,Beacon Square,0.0,YES,YES,YES,NO,NO,/internet/fl/beacon-square,NO
+/internet/fl/holiday/areas/key-vista,FL,holiday,Key Vista,POINT_INSIDE_2025_CENSUS_PLACE,1236535,Key Vista,0.0,YES,YES,YES,NO,NO,/internet/fl/key-vista,NO
+/internet/fl/hollywood/areas/pembroke-park,FL,hollywood,Pembroke Park,POINT_INSIDE_2025_CENSUS_PLACE,1255750,Pembroke Park,0.0,YES,YES,YES,NO,NO,/internet/fl/pembroke-park,NO
+/internet/fl/hollywood/areas/west-park,FL,hollywood,West Park,POINT_INSIDE_2025_CENSUS_PLACE,1276658,West Park,0.0,YES,YES,YES,NO,NO,/internet/fl/west-park,NO
+/internet/fl/homestead/areas/leisure-city,FL,homestead,Leisure City,POINT_INSIDE_2025_CENSUS_PLACE,1239950,Leisure City,0.0,YES,YES,YES,NO,NO,/internet/fl/leisure-city,NO
+/internet/fl/jacksonville/areas/baldwin,FL,jacksonville,Baldwin,POINT_INSIDE_2025_CENSUS_PLACE,1203250,Baldwin,0.0,YES,YES,YES,NO,NO,/internet/fl/baldwin,NO
+/internet/fl/jupiter/areas/limestone-creek,FL,jupiter,Limestone Creek,POINT_INSIDE_2025_CENSUS_PLACE,1240562,Limestone Creek,0.0,YES,YES,YES,NO,NO,/internet/fl/limestone-creek,NO
+/internet/fl/kissimmee/areas/campbell,FL,kissimmee,Campbell,POINT_INSIDE_2025_CENSUS_PLACE,1209875,Campbell,0.0,YES,YES,YES,NO,NO,/internet/fl/campbell,NO
+/internet/fl/lake-city/areas/watertown,FL,lake-city,Watertown,POINT_INSIDE_2025_CENSUS_PLACE,1275300,Watertown,0.0,YES,YES,YES,NO,NO,/internet/fl/watertown,NO
+/internet/fl/lakeland/areas/combee-settlement,FL,lakeland,Combee Settlement,POINT_INSIDE_2025_CENSUS_PLACE,1213775,Combee Settlement,0.0,YES,YES,YES,NO,NO,/internet/fl/combee-settlement,NO
+/internet/fl/lakeland/areas/crystal-lake,FL,lakeland,Crystal Lake,POINT_INSIDE_2025_CENSUS_PLACE,1215725,Crystal Lake,0.0,YES,YES,YES,NO,NO,/internet/fl/crystal-lake,NO
+/internet/fl/lakeland/areas/medulla,FL,lakeland,Medulla,POINT_INSIDE_2025_CENSUS_PLACE,1243925,Medulla,0.0,YES,YES,YES,NO,NO,/internet/fl/medulla,NO
+/internet/fl/largo/areas/belleair-bluffs,FL,largo,Belleair Bluffs,POINT_INSIDE_2025_CENSUS_PLACE,1205125,Belleair Bluffs,0.0,YES,YES,YES,NO,NO,/internet/fl/belleair-bluffs,NO
+/internet/fl/largo/areas/harbor-bluffs,FL,largo,Harbor Bluffs,POINT_INSIDE_2025_CENSUS_PLACE,1228650,Harbor Bluffs,0.0,YES,YES,YES,NO,NO,/internet/fl/harbor-bluffs,NO
+/internet/fl/largo/areas/ridgecrest,FL,largo,Ridgecrest,POINT_INSIDE_2025_CENSUS_PLACE,1260275,Ridgecrest,0.0,YES,YES,YES,NO,NO,/internet/fl/ridgecrest,NO
+/internet/fl/leesburg/areas/silver-lake,FL,leesburg,Silver Lake,POINT_INSIDE_2025_CENSUS_PLACE,1266062,Silver Lake,0.0,YES,YES,YES,NO,NO,/internet/fl/silver-lake,NO
+/internet/fl/miami/areas/brownsville,FL,miami,Brownsville,POINT_INSIDE_2025_CENSUS_PLACE,1209000,Brownsville,0.0,YES,YES,YES,NO,NO,/internet/fl/brownsville,NO
+/internet/fl/miami/areas/el-portal,FL,miami,El Portal,POINT_INSIDE_2025_CENSUS_PLACE,1220650,El Portal,0.0,YES,YES,YES,NO,NO,/internet/fl/el-portal,NO
+/internet/fl/miami/areas/fountainebleau,FL,miami,Fountainebleau,POINT_INSIDE_2025_CENSUS_PLACE,1224562,Fountainebleau,0.0,YES,YES,YES,NO,NO,/internet/fl/fountainebleau,NO
+/internet/fl/miami/areas/gladeview,FL,miami,Gladeview,POINT_INSIDE_2025_CENSUS_PLACE,1225987,Gladeview,0.0,YES,YES,YES,NO,NO,/internet/fl/gladeview,NO
+/internet/fl/miami/areas/pinewood,FL,miami,Pinewood,POINT_INSIDE_2025_CENSUS_PLACE,1257250,Pinewood,0.0,YES,YES,YES,NO,NO,/internet/fl/pinewood,NO
+/internet/fl/new-smyrna-beach/areas/glencoe,FL,new-smyrna-beach,Glencoe,POINT_INSIDE_2025_CENSUS_PLACE,1226000,Glencoe,0.0,YES,YES,YES,NO,NO,/internet/fl/glencoe,NO
+/internet/fl/north-fort-myers/areas/palmona-park,FL,north-fort-myers,Palmona Park,POINT_INSIDE_2025_CENSUS_PLACE,1254357,Palmona Park,0.0,YES,YES,YES,NO,NO,/internet/fl/palmona-park,NO
+/internet/fl/north-fort-myers/areas/suncoast-estates,FL,north-fort-myers,Suncoast Estates,POINT_INSIDE_2025_CENSUS_PLACE,1269275,Suncoast Estates,0.0,YES,YES,YES,NO,NO,/internet/fl/suncoast-estates,NO
+/internet/fl/north-port/areas/warm-mineral-springs,FL,north-port,Warm Mineral Springs,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,1275175,Warm Mineral Springs,158.2,YES,YES,YES,NO,NO,/internet/fl/warm-mineral-springs,NO
+/internet/fl/orlando/areas/azalea-park,FL,orlando,Azalea Park,POINT_INSIDE_2025_CENSUS_PLACE,1202850,Azalea Park,0.0,YES,YES,YES,NO,NO,/internet/fl/azalea-park,NO
+/internet/fl/orlando/areas/bay-hill,FL,orlando,Bay Hill,POINT_INSIDE_2025_CENSUS_PLACE,1204070,Bay Hill,0.0,YES,YES,YES,NO,NO,/internet/fl/bay-hill,NO
+/internet/fl/orlando/areas/conway,FL,orlando,Conway,POINT_INSIDE_2025_CENSUS_PLACE,1214050,Conway,0.0,YES,YES,YES,NO,NO,/internet/fl/conway,NO
+/internet/fl/orlando/areas/edgewood,FL,orlando,Edgewood,POINT_INSIDE_2025_CENSUS_PLACE,1219900,Edgewood,0.0,YES,YES,YES,NO,NO,/internet/fl/edgewood,NO
+/internet/fl/orlando/areas/fairview-shores,FL,orlando,Fairview Shores,POINT_INSIDE_2025_CENSUS_PLACE,1221750,Fairview Shores,0.0,YES,YES,YES,NO,NO,/internet/fl/fairview-shores,NO
+/internet/fl/orlando/areas/holden-heights,FL,orlando,Holden Heights,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,1231025,Holden Heights,1840.2,YES,YES,YES,NO,NO,/internet/fl/holden-heights,NO
+/internet/fl/orlando/areas/oak-ridge,FL,orlando,Oak Ridge,POINT_INSIDE_2025_CENSUS_PLACE,1250638,Oak Ridge,0.0,YES,YES,YES,NO,NO,/internet/fl/oak-ridge,NO
+/internet/fl/orlando/areas/orlovista,FL,orlando,Orlovista,POINT_INSIDE_2025_CENSUS_PLACE,1253100,Orlovista,0.0,YES,YES,YES,NO,NO,/internet/fl/orlovista,NO
+/internet/fl/orlando/areas/pine-castle,FL,orlando,Pine Castle,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,1256500,Pine Castle,96.9,YES,YES,YES,NO,NO,/internet/fl/pine-castle,NO
+/internet/fl/orlando/areas/tangelo-park,FL,orlando,Tangelo Park,POINT_INSIDE_2025_CENSUS_PLACE,1271075,Tangelo Park,0.0,YES,YES,YES,NO,NO,/internet/fl/tangelo-park,NO
+/internet/fl/ormond-beach/areas/ormond-by-the-sea,FL,ormond-beach,Ormond-by-the-Sea,POINT_INSIDE_2025_CENSUS_PLACE,1253200,Ormond-by-the-Sea,0.0,YES,YES,YES,NO,NO,/internet/fl/ormond-by-the-sea,NO
+/internet/fl/panama-city/areas/callaway,FL,panama-city,Callaway,POINT_INSIDE_2025_CENSUS_PLACE,1209725,Callaway,0.0,YES,YES,YES,NO,NO,/internet/fl/callaway,NO
+/internet/fl/panama-city/areas/cedar-grove,FL,panama-city,Cedar Grove,POINT_INSIDE_2025_CENSUS_PLACE,1211150,Cedar Grove,0.0,YES,YES,YES,NO,NO,/internet/fl/cedar-grove,NO
+/internet/fl/panama-city/areas/parker,FL,panama-city,Parker,POINT_INSIDE_2025_CENSUS_PLACE,1255075,Parker,0.0,YES,YES,YES,NO,NO,/internet/fl/parker,NO
+/internet/fl/panama-city/areas/pretty-bayou,FL,panama-city,Pretty Bayou,POINT_INSIDE_2025_CENSUS_PLACE,1258962,Pretty Bayou,0.0,YES,YES,YES,NO,NO,/internet/fl/pretty-bayou,NO
+/internet/fl/panama-city/areas/springfield,FL,panama-city,Springfield,POINT_INSIDE_2025_CENSUS_PLACE,1268275,Springfield,0.0,YES,YES,YES,NO,NO,/internet/fl/springfield,NO
+/internet/fl/pensacola/areas/goulding,FL,pensacola,Goulding,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,1226925,Goulding,31.0,YES,YES,YES,NO,NO,/internet/fl/goulding,NO
+/internet/fl/pompano-beach/areas/lauderdale-by-the-sea,FL,pompano-beach,Lauderdale-by-the-Sea,POINT_INSIDE_2025_CENSUS_PLACE,1239475,Lauderdale-by-the-Sea,0.0,YES,YES,YES,NO,NO,/internet/fl/lauderdale-by-the-sea,NO
+/internet/fl/pompano-beach/areas/lighthouse-point,FL,pompano-beach,Lighthouse Point,POINT_INSIDE_2025_CENSUS_PLACE,1240450,Lighthouse Point,0.0,YES,YES,YES,NO,NO,/internet/fl/lighthouse-point,NO
+/internet/fl/punta-gorda/areas/charlotte-park,FL,punta-gorda,Charlotte Park,POINT_INSIDE_2025_CENSUS_PLACE,1211650,Charlotte Park,0.0,YES,YES,YES,NO,NO,/internet/fl/charlotte-park,NO
+/internet/fl/riverview/areas/progress-village,FL,riverview,Progress Village,POINT_INSIDE_2025_CENSUS_PLACE,1259050,Progress Village,0.0,YES,YES,YES,NO,NO,/internet/fl/progress-village,NO
+/internet/fl/sarasota/areas/desoto-lakes,FL,sarasota,Desoto Lakes,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,1217300,Desoto Lakes,308.6,YES,YES,YES,NO,NO,/internet/fl/desoto-lakes,NO
+/internet/fl/sarasota/areas/ridge-wood-heights,FL,sarasota,Ridge Wood Heights,POINT_INSIDE_2025_CENSUS_PLACE,1260475,Ridge Wood Heights,0.0,YES,YES,YES,NO,NO,/internet/fl/ridge-wood-heights,NO
+/internet/fl/sarasota/areas/southgate,FL,sarasota,Southgate,POINT_INSIDE_2025_CENSUS_PLACE,1267425,Southgate,0.0,YES,YES,YES,NO,NO,/internet/fl/southgate,NO
+/internet/fl/spring-hill/areas/timber-pines,FL,spring-hill,Timber Pines,POINT_INSIDE_2025_CENSUS_PLACE,1271867,Timber Pines,0.0,YES,YES,YES,NO,NO,/internet/fl/timber-pines,NO
+/internet/fl/tallahassee/areas/woodville,FL,tallahassee,Woodville,POINT_INSIDE_2025_CENSUS_PLACE,1278700,Woodville,0.0,YES,YES,YES,NO,NO,/internet/fl/woodville,NO
+/internet/fl/tampa/areas/pebble-creek,FL,tampa,Pebble Creek,POINT_INSIDE_2025_CENSUS_PLACE,1255540,Pebble Creek,0.0,YES,YES,YES,NO,NO,/internet/fl/pebble-creek,NO
+/internet/fl/valrico/areas/bloomingdale,FL,valrico,Bloomingdale,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,1206875,Bloomingdale,263.6,YES,YES,YES,NO,NO,/internet/fl/bloomingdale,NO
+/internet/fl/west-palm-beach/areas/haverhill,FL,west-palm-beach,Haverhill,POINT_INSIDE_2025_CENSUS_PLACE,1229200,Haverhill,0.0,YES,YES,YES,NO,NO,/internet/fl/haverhill,NO
+/internet/fl/west-palm-beach/areas/mangonia-park,FL,west-palm-beach,Mangonia Park,POINT_INSIDE_2025_CENSUS_PLACE,1242900,Mangonia Park,0.0,YES,YES,YES,NO,NO,/internet/fl/mangonia-park,NO
+/internet/fl/west-palm-beach/areas/plantation-mobile-home-park,FL,west-palm-beach,Plantation Mobile Home Park,POINT_INSIDE_2025_CENSUS_PLACE,1257518,Plantation Mobile Home Park,0.0,YES,YES,YES,NO,NO,/internet/fl/plantation-mobile-home-park,NO
+/internet/fl/west-palm-beach/areas/schall-circle,FL,west-palm-beach,Schall Circle,POINT_INSIDE_2025_CENSUS_PLACE,1264547,Schall Circle,0.0,YES,YES,YES,NO,NO,/internet/fl/schall-circle,NO
+/internet/fl/winter-haven/areas/cypress-gardens,FL,winter-haven,Cypress Gardens,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,1216050,Cypress Gardens,357.9,YES,YES,YES,NO,NO,/internet/fl/cypress-gardens,NO
+/internet/fl/winter-haven/areas/inwood,FL,winter-haven,Inwood,POINT_INSIDE_2025_CENSUS_PLACE,1234000,Inwood,0.0,YES,YES,YES,NO,NO,/internet/fl/inwood,NO
+/internet/fl/winter-haven/areas/jan-phyl-village,FL,winter-haven,Jan-Phyl Village,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,1235300,Jan Phyl Village,26.5,YES,YES,YES,NO,NO,/internet/fl/jan-phyl-village,NO
+/internet/fl/winter-haven/areas/wahneta,FL,winter-haven,Wahneta,POINT_INSIDE_2025_CENSUS_PLACE,1274775,Wahneta,0.0,YES,YES,YES,NO,NO,/internet/fl/wahneta,NO
+/internet/ga/atlanta/areas/druid-hills,GA,atlanta,Druid Hills,POINT_INSIDE_2025_CENSUS_PLACE,1324264,Druid Hills,0.0,YES,YES,YES,NO,NO,/internet/ga/druid-hills,NO
+/internet/ga/atlanta/areas/hapeville,GA,atlanta,Hapeville,POINT_INSIDE_2025_CENSUS_PLACE,1336472,Hapeville,0.0,YES,YES,YES,NO,NO,/internet/ga/hapeville,NO
+/internet/ga/conyers/areas/lakeview-estates,GA,conyers,Lakeview Estates,POINT_INSIDE_2025_CENSUS_PLACE,1344956,Lakeview Estates,0.0,YES,YES,YES,NO,NO,/internet/ga/lakeview-estates,NO
+/internet/ga/griffin/areas/experiment,GA,griffin,Experiment,POINT_INSIDE_2025_CENSUS_PLACE,1328296,Experiment,0.0,YES,YES,YES,NO,NO,/internet/ga/experiment,NO
+/internet/ga/marietta/areas/fair-oaks,GA,marietta,Fair Oaks,POINT_INSIDE_2025_CENSUS_PLACE,1328520,Fair Oaks,0.0,YES,YES,YES,NO,NO,/internet/ga/fair-oaks,NO
+/internet/ga/savannah/areas/georgetown,GA,savannah,Georgetown,POINT_INSIDE_2025_CENSUS_PLACE,1332482,Georgetown,0.0,YES,YES,YES,NO,NO,/internet/ga/georgetown,NO
+/internet/ga/savannah/areas/henderson,GA,savannah,Henderson,POINT_INSIDE_2025_CENSUS_PLACE,1337910,Henderson,0.0,YES,YES,YES,NO,NO,/internet/ga/henderson,NO
+/internet/ga/savannah/areas/isle-of-hope,GA,savannah,Isle of Hope,POINT_INSIDE_2025_CENSUS_PLACE,1341484,Isle of Hope,0.0,YES,YES,YES,NO,NO,/internet/ga/isle-of-hope,NO
+/internet/ga/savannah/areas/thunderbolt,GA,savannah,Thunderbolt,POINT_INSIDE_2025_CENSUS_PLACE,1376364,Thunderbolt,0.0,YES,YES,YES,NO,NO,/internet/ga/thunderbolt,NO
+/internet/ga/valdosta/areas/remerton,GA,valdosta,Remerton,POINT_INSIDE_2025_CENSUS_PLACE,1364596,Remerton,0.0,YES,YES,YES,NO,NO,/internet/ga/remerton,NO
+/internet/ga/waycross/areas/deenwood,GA,waycross,Deenwood,POINT_INSIDE_2025_CENSUS_PLACE,1322080,Deenwood,0.0,YES,YES,YES,NO,NO,/internet/ga/deenwood,NO
+/internet/ga/waycross/areas/sunnyside,GA,waycross,Sunnyside,POINT_INSIDE_2025_CENSUS_PLACE,1374628,Sunnyside,0.0,YES,YES,YES,NO,NO,/internet/ga/sunnyside,NO
+/internet/ia/des-moines/areas/saylorville,IA,des-moines,Saylorville,POINT_INSIDE_2025_CENSUS_PLACE,1970995,Saylorville,0.0,YES,YES,YES,NO,NO,/internet/ia/saylorville,NO
+/internet/ia/dubuque/areas/asbury,IA,dubuque,Asbury,POINT_INSIDE_2025_CENSUS_PLACE,1903160,Asbury,0.0,YES,YES,YES,NO,NO,/internet/ia/asbury,NO
+/internet/ia/fairfield/areas/maharishi-vedic-city,IA,fairfield,Maharishi Vedic City,POINT_INSIDE_2025_CENSUS_PLACE,1948500,Maharishi Vedic City,0.0,YES,YES,YES,NO,NO,/internet/ia/maharishi-vedic-city,NO
+/internet/ia/iowa-city/areas/university-heights,IA,iowa-city,University Heights,POINT_INSIDE_2025_CENSUS_PLACE,1979770,University Heights,0.0,YES,YES,YES,NO,NO,/internet/ia/university-heights,NO
+/internet/id/coeur-d-alene/areas/coeur-dalene,ID,coeur-d-alene,Coeur d'Alene,POINT_INSIDE_2025_CENSUS_PLACE,1616750,Coeur d'Alene,0.0,YES,YES,YES,NO,NO,/internet/id/coeur-dalene,NO
+/internet/id/coeur-d-alene/areas/dalton-gardens,ID,coeur-d-alene,Dalton Gardens,POINT_INSIDE_2025_CENSUS_PLACE,1620350,Dalton Gardens,0.0,YES,YES,YES,NO,NO,/internet/id/dalton-gardens,NO
+/internet/il/bloomington/areas/twin-grove,IL,bloomington,Twin Grove,POINT_INSIDE_2025_CENSUS_PLACE,1776511,Twin Grove,0.0,YES,YES,YES,NO,NO,/internet/il/twin-grove,NO
+/internet/il/crystal-lake/areas/prairie-grove,IL,crystal-lake,Prairie Grove,POINT_INSIDE_2025_CENSUS_PLACE,1761678,Prairie Grove,0.0,YES,YES,YES,NO,NO,/internet/il/prairie-grove,NO
+/internet/il/hoffman-estates/areas/south-barrington,IL,hoffman-estates,South Barrington,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,1770564,South Barrington,18.0,YES,YES,YES,NO,NO,/internet/il/south-barrington,NO
+/internet/il/joliet/areas/fairmont,IL,joliet,Fairmont,POINT_INSIDE_2025_CENSUS_PLACE,1724920,Fairmont,0.0,YES,YES,YES,NO,NO,/internet/il/fairmont,NO
+/internet/il/joliet/areas/ingalls-park,IL,joliet,Ingalls Park,POINT_INSIDE_2025_CENSUS_PLACE,1737465,Ingalls Park,0.0,YES,YES,YES,NO,NO,/internet/il/ingalls-park,NO
+/internet/il/joliet/areas/preston-heights,IL,joliet,Preston Heights,POINT_INSIDE_2025_CENSUS_PLACE,1761860,Preston Heights,0.0,YES,YES,YES,NO,NO,/internet/il/preston-heights,NO
+/internet/il/joliet/areas/rockdale,IL,joliet,Rockdale,POINT_INSIDE_2025_CENSUS_PLACE,1764902,Rockdale,0.0,YES,YES,YES,NO,NO,/internet/il/rockdale,NO
+/internet/il/mahomet/areas/lake-of-the-woods,IL,mahomet,Lake of the Woods,POINT_INSIDE_2025_CENSUS_PLACE,1741346,Lake of the Woods,0.0,YES,YES,YES,NO,NO,/internet/il/lake-of-the-woods,NO
+/internet/il/orland-park/areas/orland-hills,IL,orland-park,Orland Hills,POINT_INSIDE_2025_CENSUS_PLACE,1756627,Orland Hills,0.0,YES,YES,YES,NO,NO,/internet/il/orland-hills,NO
+/internet/il/palatine/areas/kildeer,IL,palatine,Kildeer,POINT_INSIDE_2025_CENSUS_PLACE,1739883,Kildeer,0.0,YES,YES,YES,NO,NO,/internet/il/kildeer,NO
+/internet/il/peoria/areas/bellevue,IL,peoria,Bellevue,POINT_INSIDE_2025_CENSUS_PLACE,1704871,Bellevue,0.0,YES,YES,YES,NO,NO,/internet/il/bellevue,NO
+/internet/il/springfield/areas/grandview,IL,springfield,Grandview,POINT_INSIDE_2025_CENSUS_PLACE,1730835,Grandview,0.0,YES,YES,YES,NO,NO,/internet/il/grandview,NO
+/internet/il/springfield/areas/jerome,IL,springfield,Jerome,POINT_INSIDE_2025_CENSUS_PLACE,1738375,Jerome,0.0,YES,YES,YES,NO,NO,/internet/il/jerome,NO
+/internet/il/springfield/areas/leland-grove,IL,springfield,Leland Grove,POINT_INSIDE_2025_CENSUS_PLACE,1742769,Leland Grove,0.0,YES,YES,YES,NO,NO,/internet/il/leland-grove,NO
+/internet/il/springfield/areas/southern-view,IL,springfield,Southern View,POINT_INSIDE_2025_CENSUS_PLACE,1770759,Southern View,0.0,YES,YES,YES,NO,NO,/internet/il/southern-view,NO
+/internet/il/waukegan/areas/park-city,IL,waukegan,Park City,POINT_INSIDE_2025_CENSUS_PLACE,1757654,Park City,0.0,YES,YES,YES,NO,NO,/internet/il/park-city,NO
+/internet/il/wilmington/areas/lakewood-shores,IL,wilmington,Lakewood Shores,POINT_INSIDE_2025_CENSUS_PLACE,1741716,Lakewood Shores,0.0,YES,YES,YES,NO,NO,/internet/il/lakewood-shores,NO
+/internet/in/anderson/areas/edgewood,IN,anderson,Edgewood,POINT_INSIDE_2025_CENSUS_PLACE,1820332,Edgewood,0.0,YES,YES,YES,NO,NO,/internet/in/edgewood,NO
+/internet/in/elkhart/areas/dunlap,IN,elkhart,Dunlap,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,1819072,Dunlap,7.9,YES,YES,YES,NO,NO,/internet/in/dunlap,NO
+/internet/in/elkhart/areas/simonton-lake,IN,elkhart,Simonton Lake,POINT_INSIDE_2025_CENSUS_PLACE,1869840,Simonton Lake,0.0,YES,YES,YES,NO,NO,/internet/in/simonton-lake,NO
+/internet/in/evansville/areas/melody-hill,IN,evansville,Melody Hill,POINT_INSIDE_2025_CENSUS_PLACE,1848330,Melody Hill,0.0,YES,YES,YES,NO,NO,/internet/in/melody-hill,NO
+/internet/in/valparaiso/areas/aberdeen,IN,valparaiso,Aberdeen,POINT_INSIDE_2025_CENSUS_PLACE,1800140,Aberdeen,0.0,YES,YES,YES,NO,NO,/internet/in/aberdeen,NO
+/internet/in/valparaiso/areas/shorewood-forest,IN,valparaiso,Shorewood Forest,POINT_INSIDE_2025_CENSUS_PLACE,1869642,Shorewood Forest,0.0,YES,YES,YES,NO,NO,/internet/in/shorewood-forest,NO
+/internet/ks/kansas-city/areas/edwardsville,KS,kansas-city,Edwardsville,POINT_INSIDE_2025_CENSUS_PLACE,2020000,Edwardsville,0.0,YES,YES,YES,NO,NO,/internet/ks/edwardsville,NO
+/internet/ks/shawnee/areas/merriam,KS,shawnee,Merriam,POINT_INSIDE_2025_CENSUS_PLACE,2046000,Merriam,0.0,YES,YES,YES,NO,NO,/internet/ks/merriam,NO
+/internet/ks/wichita/areas/park-city,KS,wichita,Park City,POINT_INSIDE_2025_CENSUS_PLACE,2054450,Park City,0.0,YES,YES,YES,NO,NO,/internet/ks/park-city,NO
+/internet/ky/ashland/areas/westwood,KY,ashland,Westwood,POINT_INSIDE_2025_CENSUS_PLACE,2182146,Westwood,0.0,YES,YES,YES,NO,NO,/internet/ky/westwood,NO
+/internet/ky/covington/areas/fort-mitchell,KY,covington,Fort Mitchell,POINT_INSIDE_2025_CENSUS_PLACE,2128558,Fort Mitchell,0.0,YES,YES,YES,NO,NO,/internet/ky/fort-mitchell,NO
+/internet/ky/covington/areas/fort-wright,KY,covington,Fort Wright,POINT_INSIDE_2025_CENSUS_PLACE,2128612,Fort Wright,0.0,YES,YES,YES,NO,NO,/internet/ky/fort-wright,NO
+/internet/ky/covington/areas/park-hills,KY,covington,Park Hills,POINT_INSIDE_2025_CENSUS_PLACE,2159255,Park Hills,0.0,YES,YES,YES,NO,NO,/internet/ky/park-hills,NO
+/internet/ky/louisville/areas/audubon-park,KY,louisville,Audubon Park,POINT_INSIDE_2025_CENSUS_PLACE,2102656,Audubon Park,0.0,YES,YES,YES,NO,NO,/internet/ky/audubon-park,NO
+/internet/ky/louisville/areas/shively,KY,louisville,Shively,POINT_INSIDE_2025_CENSUS_PLACE,2170284,Shively,0.0,YES,YES,YES,NO,NO,/internet/ky/shively,NO
+/internet/ky/louisville/areas/watterson-park,KY,louisville,Watterson Park,POINT_INSIDE_2025_CENSUS_PLACE,2180913,Watterson Park,0.0,YES,YES,YES,NO,NO,/internet/ky/watterson-park,NO
+/internet/ky/paducah/areas/farley,KY,paducah,Farley,POINT_INSIDE_2025_CENSUS_PLACE,2126528,Farley,0.0,YES,YES,YES,NO,NO,/internet/ky/farley,NO
+/internet/ky/paducah/areas/hendron,KY,paducah,Hendron,POINT_INSIDE_2025_CENSUS_PLACE,2135902,Hendron,0.0,YES,YES,YES,NO,NO,/internet/ky/hendron,NO
+/internet/ky/paducah/areas/massac,KY,paducah,Massac,POINT_INSIDE_2025_CENSUS_PLACE,2150556,Massac,0.0,YES,YES,YES,NO,NO,/internet/ky/massac,NO
+/internet/ky/paducah/areas/reidland,KY,paducah,Reidland,POINT_INSIDE_2025_CENSUS_PLACE,2164632,Reidland,0.0,YES,YES,YES,NO,NO,/internet/ky/reidland,NO
+/internet/la/baton-rouge/areas/baker,LA,baton-rouge,Baker,POINT_INSIDE_2025_CENSUS_PLACE,2203985,Baker,0.0,YES,YES,YES,NO,NO,/internet/la/baker,NO
+/internet/la/houma/areas/bayou-cane,LA,houma,Bayou Cane,POINT_INSIDE_2025_CENSUS_PLACE,2205210,Bayou Cane,0.0,YES,YES,YES,NO,NO,/internet/la/bayou-cane,NO
+/internet/la/lake-charles/areas/prien,LA,lake-charles,Prien,POINT_INSIDE_2025_CENSUS_PLACE,2262647,Prien,0.0,YES,YES,YES,NO,NO,/internet/la/prien,NO
+/internet/la/metairie/areas/elmwood,LA,metairie,Elmwood,POINT_INSIDE_2025_CENSUS_PLACE,2223567,Elmwood,0.0,YES,YES,YES,NO,NO,/internet/la/elmwood,NO
+/internet/la/monroe/areas/lakeshore,LA,monroe,Lakeshore,POINT_INSIDE_2025_CENSUS_PLACE,2241470,Lakeshore,0.0,YES,YES,YES,NO,NO,/internet/la/lakeshore,NO
+/internet/la/monroe/areas/swartz,LA,monroe,Swartz,POINT_INSIDE_2025_CENSUS_PLACE,2274340,Swartz,0.0,YES,YES,YES,NO,NO,/internet/la/swartz,NO
+/internet/la/natchitoches/areas/vienna-bend,LA,natchitoches,Vienna Bend,POINT_INSIDE_2025_CENSUS_PLACE,2278545,Vienna Bend,0.0,YES,YES,YES,NO,NO,/internet/la/vienna-bend,NO
+/internet/md/bethesda/areas/somerset,MD,bethesda,Somerset,POINT_INSIDE_2025_CENSUS_PLACE,2473350,Somerset,0.0,YES,YES,YES,NO,NO,/internet/md/somerset,NO
+/internet/md/crownsville/areas/arden-on-the-severn,MD,crownsville,Arden on the Severn,POINT_INSIDE_2025_CENSUS_PLACE,2402025,Arden on the Severn,0.0,YES,YES,YES,NO,NO,/internet/md/arden-on-the-severn,NO
+/internet/md/crownsville/areas/herald-harbor,MD,crownsville,Herald Harbor,POINT_INSIDE_2025_CENSUS_PLACE,2438025,Herald Harbor,0.0,YES,YES,YES,NO,NO,/internet/md/herald-harbor,NO
+/internet/md/ellicott-city/areas/ilchester,MD,ellicott-city,Ilchester,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,2441475,Ilchester,174.8,YES,YES,YES,NO,NO,/internet/md/ilchester,NO
+/internet/md/frederick/areas/spring-ridge,MD,frederick,Spring Ridge,POINT_INSIDE_2025_CENSUS_PLACE,2474560,Spring Ridge,0.0,YES,YES,YES,NO,NO,/internet/md/spring-ridge,NO
+/internet/md/gaithersburg/areas/north-potomac,MD,gaithersburg,North Potomac,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,2456875,North Potomac,49.4,YES,YES,YES,NO,NO,/internet/md/north-potomac,NO
+/internet/md/glen-burnie/areas/ferndale,MD,glen-burnie,Ferndale,POINT_INSIDE_2025_CENSUS_PLACE,2428075,Ferndale,0.0,YES,YES,YES,NO,NO,/internet/md/ferndale,NO
+/internet/md/glen-burnie/areas/pasadena,MD,glen-burnie,Pasadena,POINT_INSIDE_2025_CENSUS_PLACE,2460475,Pasadena,0.0,YES,YES,YES,NO,NO,/internet/md/pasadena,NO
+/internet/md/glen-burnie/areas/riviera-beach,MD,glen-burnie,Riviera Beach,POINT_INSIDE_2025_CENSUS_PLACE,2466850,Riviera Beach,0.0,YES,YES,YES,NO,NO,/internet/md/riviera-beach,NO
+/internet/md/greenbelt/areas/berwyn-heights,MD,greenbelt,Berwyn Heights,POINT_INSIDE_2025_CENSUS_PLACE,2406925,Berwyn Heights,0.0,YES,YES,YES,NO,NO,/internet/md/berwyn-heights,NO
+/internet/md/greenbelt/areas/seabrook,MD,greenbelt,Seabrook,POINT_INSIDE_2025_CENSUS_PLACE,2470775,Seabrook,0.0,YES,YES,YES,NO,NO,/internet/md/seabrook,NO
+/internet/md/silver-spring/areas/forest-glen,MD,silver-spring,Forest Glen,POINT_INSIDE_2025_CENSUS_PLACE,2428640,Forest Glen,0.0,YES,YES,YES,NO,NO,/internet/md/forest-glen,NO
+/internet/md/silver-spring/areas/four-corners,MD,silver-spring,Four Corners,POINT_INSIDE_2025_CENSUS_PLACE,2429790,Four Corners,0.0,YES,YES,YES,NO,NO,/internet/md/four-corners,NO
+/internet/md/silver-spring/areas/kemp-mill,MD,silver-spring,Kemp Mill,POINT_INSIDE_2025_CENSUS_PLACE,2443200,Kemp Mill,0.0,YES,YES,YES,NO,NO,/internet/md/kemp-mill,NO
+/internet/md/silver-spring/areas/white-oak,MD,silver-spring,White Oak,POINT_INSIDE_2025_CENSUS_PLACE,2484375,White Oak,0.0,YES,YES,YES,NO,NO,/internet/md/white-oak,NO
+/internet/mi/battle-creek/areas/brownlee-park,MI,battle-creek,Brownlee Park,POINT_INSIDE_2025_CENSUS_PLACE,2611200,Brownlee Park,0.0,YES,YES,YES,NO,NO,/internet/mi/brownlee-park,NO
+/internet/mi/battle-creek/areas/springfield,MI,battle-creek,Springfield,POINT_INSIDE_2025_CENSUS_PLACE,2675700,Springfield,0.0,YES,YES,YES,NO,NO,/internet/mi/springfield,NO
+/internet/mi/detroit/areas/hamtramck,MI,detroit,Hamtramck,POINT_INSIDE_2025_CENSUS_PLACE,2636280,Hamtramck,0.0,YES,YES,YES,NO,NO,/internet/mi/hamtramck,NO
+/internet/mi/jackson/areas/vandercook-lake,MI,jackson,Vandercook Lake,POINT_INSIDE_2025_CENSUS_PLACE,2681740,Vandercook Lake,0.0,YES,YES,YES,NO,NO,/internet/mi/vandercook-lake,NO
+/internet/mi/kalamazoo/areas/parchment,MI,kalamazoo,Parchment,POINT_INSIDE_2025_CENSUS_PLACE,2662340,Parchment,0.0,YES,YES,YES,NO,NO,/internet/mi/parchment,NO
+/internet/mi/kalamazoo/areas/westwood,MI,kalamazoo,Westwood,POINT_INSIDE_2025_CENSUS_PLACE,2686380,Westwood,0.0,YES,YES,YES,NO,NO,/internet/mi/westwood,NO
+/internet/mi/saginaw/areas/buena-vista,MI,saginaw,Buena Vista,POINT_INSIDE_2025_CENSUS_PLACE,2611555,Buena Vista,0.0,YES,YES,YES,NO,NO,/internet/mi/buena-vista,NO
+/internet/mi/southfield/areas/bingham-farms,MI,southfield,Bingham Farms,POINT_INSIDE_2025_CENSUS_PLACE,2608460,Bingham Farms,0.0,YES,YES,YES,NO,NO,/internet/mi/bingham-farms,NO
+/internet/mi/southfield/areas/lathrup-village,MI,southfield,Lathrup Village,POINT_INSIDE_2025_CENSUS_PLACE,2646320,Lathrup Village,0.0,YES,YES,YES,NO,NO,/internet/mi/lathrup-village,NO
+/internet/mn/duluth/areas/proctor,MN,duluth,Proctor,POINT_INSIDE_2025_CENSUS_PLACE,2752630,Proctor,0.0,YES,YES,YES,NO,NO,/internet/mn/proctor,NO
+/internet/mo/ballwin/areas/ellisville,MO,ballwin,Ellisville,POINT_INSIDE_2025_CENSUS_PLACE,2921898,Ellisville,0.0,YES,YES,YES,NO,NO,/internet/mo/ellisville,NO
+/internet/mo/ballwin/areas/manchester,MO,ballwin,Manchester,POINT_INSIDE_2025_CENSUS_PLACE,2945668,Manchester,0.0,YES,YES,YES,NO,NO,/internet/mo/manchester,NO
+/internet/mo/ballwin/areas/winchester,MO,ballwin,Winchester,POINT_INSIDE_2025_CENSUS_PLACE,2980314,Winchester,0.0,YES,YES,YES,NO,NO,/internet/mo/winchester,NO
+/internet/mo/florissant/areas/black-jack,MO,florissant,Black Jack,POINT_INSIDE_2025_CENSUS_PLACE,2906004,Black Jack,0.0,YES,YES,YES,NO,NO,/internet/mo/black-jack,NO
+/internet/mo/joplin/areas/duquesne,MO,joplin,Duquesne,POINT_INSIDE_2025_CENSUS_PLACE,2920512,Duquesne,0.0,YES,YES,YES,NO,NO,/internet/mo/duquesne,NO
+/internet/mo/kansas-city/areas/claycomo,MO,kansas-city,Claycomo,POINT_INSIDE_2025_CENSUS_PLACE,2914554,Claycomo,0.0,YES,YES,YES,NO,NO,/internet/mo/claycomo,NO
+/internet/mo/kansas-city/areas/gladstone,MO,kansas-city,Gladstone,POINT_INSIDE_2025_CENSUS_PLACE,2927190,Gladstone,0.0,YES,YES,YES,NO,NO,/internet/mo/gladstone,NO
+/internet/mo/kansas-city/areas/pleasant-valley,MO,kansas-city,Pleasant Valley,POINT_INSIDE_2025_CENSUS_PLACE,2958520,Pleasant Valley,0.0,YES,YES,YES,NO,NO,/internet/mo/pleasant-valley,NO
+/internet/mo/kansas-city/areas/raytown,MO,kansas-city,Raytown,POINT_INSIDE_2025_CENSUS_PLACE,2960788,Raytown,0.0,YES,YES,YES,NO,NO,/internet/mo/raytown,NO
+/internet/mo/o-fallon/areas/dardenne-prairie,MO,o-fallon,Dardenne Prairie,POINT_INSIDE_2025_CENSUS_PLACE,2918253,Dardenne Prairie,0.0,YES,YES,YES,NO,NO,/internet/mo/dardenne-prairie,NO
+/internet/mo/o-fallon/areas/ofallon,MO,o-fallon,O'Fallon,POINT_INSIDE_2025_CENSUS_PLACE,2954074,O'Fallon,0.0,YES,YES,YES,NO,NO,/internet/mo/ofallon,NO
+/internet/ms/gulfport/areas/lyman,MS,gulfport,Lyman,POINT_INSIDE_2025_CENSUS_PLACE,2842800,Lyman,0.0,YES,YES,YES,NO,NO,/internet/ms/lyman,NO
+/internet/ms/meridian/areas/nellieburg,MS,meridian,Nellieburg,POINT_INSIDE_2025_CENSUS_PLACE,2850720,Nellieburg,0.0,YES,YES,YES,NO,NO,/internet/ms/nellieburg,NO
+/internet/ms/vicksburg/areas/beechwood,MS,vicksburg,Beechwood,POINT_INSIDE_2025_CENSUS_PLACE,2804705,Beechwood,0.0,YES,YES,YES,NO,NO,/internet/ms/beechwood,NO
+/internet/nc/asheville/areas/biltmore-forest,NC,asheville,Biltmore Forest,POINT_INSIDE_2025_CENSUS_PLACE,3705880,Biltmore Forest,0.0,YES,YES,YES,NO,NO,/internet/nc/biltmore-forest,NO
+/internet/nc/durham/areas/gorman,NC,durham,Gorman,POINT_INSIDE_2025_CENSUS_PLACE,3727120,Gorman,0.0,YES,YES,YES,NO,NO,/internet/nc/gorman,NO
+/internet/nc/gastonia/areas/ranlo,NC,gastonia,Ranlo,POINT_INSIDE_2025_CENSUS_PLACE,3755260,Ranlo,0.0,YES,YES,YES,NO,NO,/internet/nc/ranlo,NO
+/internet/nc/goldsboro/areas/elroy,NC,goldsboro,Elroy,POINT_INSIDE_2025_CENSUS_PLACE,3721130,Elroy,0.0,YES,YES,YES,NO,NO,/internet/nc/elroy,NO
+/internet/nc/goldsboro/areas/mar-mac,NC,goldsboro,Mar-Mac,POINT_INSIDE_2025_CENSUS_PLACE,3741540,Mar-Mac,0.0,YES,YES,YES,NO,NO,/internet/nc/mar-mac,NO
+/internet/nc/hickory/areas/mountain-view,NC,hickory,Mountain View,POINT_INSIDE_2025_CENSUS_PLACE,3744770,Mountain View,0.0,YES,YES,YES,NO,NO,/internet/nc/mountain-view,NO
+/internet/nc/hickory/areas/northlakes,NC,hickory,Northlakes,POINT_INSIDE_2025_CENSUS_PLACE,3747695,Northlakes,0.0,YES,YES,YES,NO,NO,/internet/nc/northlakes,NO
+/internet/nc/jacksonville/areas/pumpkin-center,NC,jacksonville,Pumpkin Center,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,3754160,Pumpkin Center,6.3,YES,YES,YES,NO,NO,/internet/nc/pumpkin-center,NO
+/internet/nc/kannapolis/areas/enochville,NC,kannapolis,Enochville,POINT_INSIDE_2025_CENSUS_PLACE,3721500,Enochville,0.0,YES,YES,YES,NO,NO,/internet/nc/enochville,NO
+/internet/nc/leland/areas/navassa,NC,leland,Navassa,POINT_INSIDE_2025_CENSUS_PLACE,3746060,Navassa,0.0,YES,YES,YES,NO,NO,/internet/nc/navassa,NO
+/internet/nc/new-bern/areas/brices-creek,NC,new-bern,Brices Creek,POINT_INSIDE_2025_CENSUS_PLACE,3707765,Brices Creek,0.0,YES,YES,YES,NO,NO,/internet/nc/brices-creek,NO
+/internet/nc/new-bern/areas/fairfield-harbour,NC,new-bern,Fairfield Harbour,POINT_INSIDE_2025_CENSUS_PLACE,3722305,Fairfield Harbour,0.0,YES,YES,YES,NO,NO,/internet/nc/fairfield-harbour,NO
+/internet/nc/new-bern/areas/james-city,NC,new-bern,James City,POINT_INSIDE_2025_CENSUS_PLACE,3734260,James City,0.0,YES,YES,YES,NO,NO,/internet/nc/james-city,NO
+/internet/nc/new-bern/areas/river-bend,NC,new-bern,River Bend,POINT_INSIDE_2025_CENSUS_PLACE,3756710,River Bend,0.0,YES,YES,YES,NO,NO,/internet/nc/river-bend,NO
+/internet/nc/new-bern/areas/trent-woods,NC,new-bern,Trent Woods,POINT_INSIDE_2025_CENSUS_PLACE,3768340,Trent Woods,0.0,YES,YES,YES,NO,NO,/internet/nc/trent-woods,NO
+/internet/nc/wilmington/areas/kings-grant,NC,wilmington,Kings Grant,POINT_INSIDE_2025_CENSUS_PLACE,3735870,Kings Grant,0.0,YES,YES,YES,NO,NO,/internet/nc/kings-grant,NO
+/internet/nc/wilmington/areas/myrtle-grove,NC,wilmington,Myrtle Grove,POINT_INSIDE_2025_CENSUS_PLACE,3745840,Myrtle Grove,0.0,YES,YES,YES,NO,NO,/internet/nc/myrtle-grove,NO
+/internet/nc/wilmington/areas/ogden,NC,wilmington,Ogden,POINT_INSIDE_2025_CENSUS_PLACE,3748790,Ogden,0.0,YES,YES,YES,NO,NO,/internet/nc/ogden,NO
+/internet/nc/wilmington/areas/silver-lake,NC,wilmington,Silver Lake,POINT_INSIDE_2025_CENSUS_PLACE,3761950,Silver Lake,0.0,YES,YES,YES,NO,NO,/internet/nc/silver-lake,NO
+/internet/nc/winston-salem/areas/wallburg,NC,winston-salem,Wallburg,POINT_INSIDE_2025_CENSUS_PLACE,3770740,Wallburg,0.0,YES,YES,YES,NO,NO,/internet/nc/wallburg,NO
+/internet/nd/bismarck/areas/lincoln,ND,bismarck,Lincoln,POINT_INSIDE_2025_CENSUS_PLACE,3846640,Lincoln,0.0,YES,YES,YES,NO,NO,/internet/nd/lincoln,NO
+/internet/ne/omaha/areas/ralston,NE,omaha,Ralston,POINT_INSIDE_2025_CENSUS_PLACE,3140605,Ralston,0.0,YES,YES,YES,NO,NO,/internet/ne/ralston,NO
+/internet/nh/manchester/areas/pinardville,NH,manchester,Pinardville,POINT_INSIDE_2025_CENSUS_PLACE,3361220,Pinardville,0.0,YES,YES,YES,NO,NO,/internet/nh/pinardville,NO
+/internet/nm/albuquerque/areas/carnuel,NM,albuquerque,Carnuel,POINT_INSIDE_2025_CENSUS_PLACE,3512430,Carnuel,0.0,YES,YES,YES,NO,NO,/internet/nm/carnuel,NO
+/internet/nm/albuquerque/areas/north-valley,NM,albuquerque,North Valley,POINT_INSIDE_2025_CENSUS_PLACE,3552750,North Valley,0.0,YES,YES,YES,NO,NO,/internet/nm/north-valley,NO
+/internet/nm/albuquerque/areas/paradise-hills,NM,albuquerque,Paradise Hills,POINT_INSIDE_2025_CENSUS_PLACE,3555270,Paradise Hills,0.0,YES,YES,YES,NO,NO,/internet/nm/paradise-hills,NO
+/internet/nm/las-cruces/areas/san-ysidro,NM,las-cruces,San Ysidro,POINT_INSIDE_2025_CENSUS_PLACE,3571015,San Ysidro,0.0,YES,YES,YES,NO,NO,/internet/nm/san-ysidro,NO
+/internet/nm/santa-fe/areas/agua-fria,NM,santa-fe,Agua Fria,POINT_INSIDE_2025_CENSUS_PLACE,3501220,Agua Fria,0.0,YES,YES,YES,NO,NO,/internet/nm/agua-fria,NO
+/internet/nv/las-vegas/areas/winchester,NV,las-vegas,Winchester,POINT_INSIDE_2025_CENSUS_PLACE,3284600,Winchester,0.0,YES,YES,YES,NO,NO,/internet/nv/winchester,NO
+/internet/nv/reno/areas/cold-springs,NV,reno,Cold Springs,POINT_INSIDE_2025_CENSUS_PLACE,3214090,Cold Springs,0.0,YES,YES,YES,NO,NO,/internet/nv/cold-springs,NO
+/internet/nv/reno/areas/lemmon-valley,NV,reno,Lemmon Valley,POINT_INSIDE_2025_CENSUS_PLACE,3241800,Lemmon Valley,0.0,YES,YES,YES,NO,NO,/internet/nv/lemmon-valley,NO
+/internet/nv/reno/areas/mogul,NV,reno,Mogul,POINT_INSIDE_2025_CENSUS_PLACE,3248000,Mogul,0.0,YES,YES,YES,NO,NO,/internet/nv/mogul,NO
+/internet/ny/auburn/areas/melrose-park,NY,auburn,Melrose Park,POINT_INSIDE_2025_CENSUS_PLACE,3646503,Melrose Park,0.0,YES,YES,YES,NO,NO,/internet/ny/melrose-park,NO
+/internet/ny/buffalo/areas/sloan,NY,buffalo,Sloan,POINT_INSIDE_2025_CENSUS_PLACE,3667686,Sloan,0.0,YES,YES,YES,NO,NO,/internet/ny/sloan,NO
+/internet/ny/mount-vernon/areas/pelham,NY,mount-vernon,Pelham,POINT_INSIDE_2025_CENSUS_PLACE,3657001,Pelham,0.0,YES,YES,YES,NO,NO,/internet/ny/pelham,NO
+/internet/ny/plattsburgh/areas/cumberland-head,NY,plattsburgh,Cumberland Head,POINT_INSIDE_2025_CENSUS_PLACE,3619408,Cumberland Head,0.0,YES,YES,YES,NO,NO,/internet/ny/cumberland-head,NO
+/internet/ny/rochester/areas/north-gates,NY,rochester,North Gates,POINT_INSIDE_2025_CENSUS_PLACE,3652040,North Gates,0.0,YES,YES,YES,NO,NO,/internet/ny/north-gates,NO
+/internet/ny/syracuse/areas/lyncourt,NY,syracuse,Lyncourt,POINT_INSIDE_2025_CENSUS_PLACE,3643885,Lyncourt,0.0,YES,YES,YES,NO,NO,/internet/ny/lyncourt,NO
+/internet/ny/yonkers/areas/tuckahoe,NY,yonkers,Tuckahoe,POINT_INSIDE_2025_CENSUS_PLACE,3675583,Tuckahoe,0.0,YES,YES,YES,NO,NO,/internet/ny/tuckahoe,NO
+/internet/oh/akron/areas/fairlawn,OH,akron,Fairlawn,POINT_INSIDE_2025_CENSUS_PLACE,3926166,Fairlawn,0.0,YES,YES,YES,NO,NO,/internet/oh/fairlawn,NO
+/internet/oh/cincinnati/areas/amberley,OH,cincinnati,Amberley,POINT_INSIDE_2025_CENSUS_PLACE,3901672,Amberley,0.0,YES,YES,YES,NO,NO,/internet/oh/amberley,NO
+/internet/oh/cincinnati/areas/bridgetown,OH,cincinnati,Bridgetown,POINT_INSIDE_2025_CENSUS_PLACE,3908602,Bridgetown,0.0,YES,YES,YES,NO,NO,/internet/oh/bridgetown,NO
+/internet/oh/cincinnati/areas/cheviot,OH,cincinnati,Cheviot,POINT_INSIDE_2025_CENSUS_PLACE,3914128,Cheviot,0.0,YES,YES,YES,NO,NO,/internet/oh/cheviot,NO
+/internet/oh/cincinnati/areas/covedale,OH,cincinnati,Covedale,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,3919008,Covedale,85.8,YES,YES,YES,NO,NO,/internet/oh/covedale,NO
+/internet/oh/cincinnati/areas/delhi-hills,OH,cincinnati,Delhi Hills,POINT_INSIDE_2025_CENSUS_PLACE,3921518,Delhi Hills,0.0,YES,YES,YES,NO,NO,/internet/oh/delhi-hills,NO
+/internet/oh/cincinnati/areas/elmwood-place,OH,cincinnati,Elmwood Place,POINT_INSIDE_2025_CENSUS_PLACE,3925186,Elmwood Place,0.0,YES,YES,YES,NO,NO,/internet/oh/elmwood-place,NO
+/internet/oh/cincinnati/areas/fairfax,OH,cincinnati,Fairfax,POINT_INSIDE_2025_CENSUS_PLACE,3925942,Fairfax,0.0,YES,YES,YES,NO,NO,/internet/oh/fairfax,NO
+/internet/oh/cincinnati/areas/finneytown,OH,cincinnati,Finneytown,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,3927104,Finneytown,100.1,YES,YES,YES,NO,NO,/internet/oh/finneytown,NO
+/internet/oh/cincinnati/areas/fruit-hill,OH,cincinnati,Fruit Hill,POINT_INSIDE_2025_CENSUS_PLACE,3928966,Fruit Hill,0.0,YES,YES,YES,NO,NO,/internet/oh/fruit-hill,NO
+/internet/oh/cincinnati/areas/golf-manor,OH,cincinnati,Golf Manor,POINT_INSIDE_2025_CENSUS_PLACE,3930786,Golf Manor,0.0,YES,YES,YES,NO,NO,/internet/oh/golf-manor,NO
+/internet/oh/cincinnati/areas/madeira,OH,cincinnati,Madeira,POINT_INSIDE_2025_CENSUS_PLACE,3946312,Madeira,0.0,YES,YES,YES,NO,NO,/internet/oh/madeira,NO
+/internet/oh/cincinnati/areas/mariemont,OH,cincinnati,Mariemont,POINT_INSIDE_2025_CENSUS_PLACE,3947600,Mariemont,0.0,YES,YES,YES,NO,NO,/internet/oh/mariemont,NO
+/internet/oh/cincinnati/areas/monfort-heights,OH,cincinnati,Monfort Heights,POINT_INSIDE_2025_CENSUS_PLACE,3951212,Monfort Heights,0.0,YES,YES,YES,NO,NO,/internet/oh/monfort-heights,NO
+/internet/oh/cincinnati/areas/north-college-hill,OH,cincinnati,North College Hill,POINT_INSIDE_2025_CENSUS_PLACE,3956322,North College Hill,0.0,YES,YES,YES,NO,NO,/internet/oh/north-college-hill,NO
+/internet/oh/cincinnati/areas/reading,OH,cincinnati,Reading,POINT_INSIDE_2025_CENSUS_PLACE,3965732,Reading,0.0,YES,YES,YES,NO,NO,/internet/oh/reading,NO
+/internet/oh/cincinnati/areas/salem-heights,OH,cincinnati,Salem Heights,POINT_INSIDE_2025_CENSUS_PLACE,3970050,Salem Heights,0.0,YES,YES,YES,NO,NO,/internet/oh/salem-heights,NO
+/internet/oh/cincinnati/areas/silverton,OH,cincinnati,Silverton,POINT_INSIDE_2025_CENSUS_PLACE,3972522,Silverton,0.0,YES,YES,YES,NO,NO,/internet/oh/silverton,NO
+/internet/oh/cincinnati/areas/turpin-hills,OH,cincinnati,Turpin Hills,POINT_INSIDE_2025_CENSUS_PLACE,3977840,Turpin Hills,0.0,YES,YES,YES,NO,NO,/internet/oh/turpin-hills,NO
+/internet/oh/clayton/areas/englewood,OH,clayton,Englewood,POINT_INSIDE_2025_CENSUS_PLACE,3925396,Englewood,0.0,YES,YES,YES,NO,NO,/internet/oh/englewood,NO
+/internet/oh/clayton/areas/union,OH,clayton,Union,POINT_INSIDE_2025_CENSUS_PLACE,3978470,Union,0.0,YES,YES,YES,NO,NO,/internet/oh/union,NO
+/internet/oh/cleveland/areas/bratenahl,OH,cleveland,Bratenahl,POINT_INSIDE_2025_CENSUS_PLACE,3908336,Bratenahl,0.0,YES,YES,YES,NO,NO,/internet/oh/bratenahl,NO
+/internet/oh/cleveland/areas/brooklyn-heights,OH,cleveland,Brooklyn Heights,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,3909274,Brooklyn Heights,692.4,YES,YES,YES,NO,NO,/internet/oh/brooklyn-heights,NO
+/internet/oh/cleveland/areas/newburgh-heights,OH,cleveland,Newburgh Heights,POINT_INSIDE_2025_CENSUS_PLACE,3954250,Newburgh Heights,0.0,YES,YES,YES,NO,NO,/internet/oh/newburgh-heights,NO
+/internet/oh/columbus/areas/bexley,OH,columbus,Bexley,POINT_INSIDE_2025_CENSUS_PLACE,3906278,Bexley,0.0,YES,YES,YES,NO,NO,/internet/oh/bexley,NO
+/internet/oh/columbus/areas/grandview-heights,OH,columbus,Grandview Heights,POINT_INSIDE_2025_CENSUS_PLACE,3931304,Grandview Heights,0.0,YES,YES,YES,NO,NO,/internet/oh/grandview-heights,NO
+/internet/oh/columbus/areas/lincoln-village,OH,columbus,Lincoln Village,POINT_INSIDE_2025_CENSUS_PLACE,3943792,Lincoln Village,0.0,YES,YES,YES,NO,NO,/internet/oh/lincoln-village,NO
+/internet/oh/columbus/areas/minerva-park,OH,columbus,Minerva Park,POINT_INSIDE_2025_CENSUS_PLACE,3950862,Minerva Park,0.0,YES,YES,YES,NO,NO,/internet/oh/minerva-park,NO
+/internet/oh/columbus/areas/whitehall,OH,columbus,Whitehall,POINT_INSIDE_2025_CENSUS_PLACE,3984742,Whitehall,0.0,YES,YES,YES,NO,NO,/internet/oh/whitehall,NO
+/internet/oh/dayton/areas/drexel,OH,dayton,Drexel,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,3922624,Drexel,1.8,YES,YES,YES,NO,NO,/internet/oh/drexel,NO
+/internet/oh/dayton/areas/fort-mckinley,OH,dayton,Fort McKinley,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,3927846,Fort McKinley,36.2,YES,YES,YES,NO,NO,/internet/oh/fort-mckinley,NO
+/internet/oh/dayton/areas/riverside,OH,dayton,Riverside,POINT_INSIDE_2025_CENSUS_PLACE,3967468,Riverside,0.0,YES,YES,YES,NO,NO,/internet/oh/riverside,NO
+/internet/oh/hamilton/areas/new-miami,OH,hamilton,New Miami,POINT_INSIDE_2025_CENSUS_PLACE,3955104,New Miami,0.0,YES,YES,YES,NO,NO,/internet/oh/new-miami,NO
+/internet/oh/mansfield/areas/lincoln-heights,OH,mansfield,Lincoln Heights,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,3943764,Lincoln Heights,9.4,YES,YES,YES,NO,NO,/internet/oh/lincoln-heights,NO
+/internet/oh/mansfield/areas/ontario,OH,mansfield,Ontario,POINT_INSIDE_2025_CENSUS_PLACE,3958520,Ontario,0.0,YES,YES,YES,NO,NO,/internet/oh/ontario,NO
+/internet/oh/massillon/areas/perry-heights,OH,massillon,Perry Heights,POINT_INSIDE_2025_CENSUS_PLACE,3962134,Perry Heights,0.0,YES,YES,YES,NO,NO,/internet/oh/perry-heights,NO
+/internet/oh/steubenville/areas/wintersville,OH,steubenville,Wintersville,POINT_INSIDE_2025_CENSUS_PLACE,3986184,Wintersville,0.0,YES,YES,YES,NO,NO,/internet/oh/wintersville,NO
+/internet/oh/toledo/areas/ottawa-hills,OH,toledo,Ottawa Hills,POINT_INSIDE_2025_CENSUS_PLACE,3959010,Ottawa Hills,0.0,YES,YES,YES,NO,NO,/internet/oh/ottawa-hills,NO
+/internet/oh/warren/areas/champion-heights,OH,warren,Champion Heights,POINT_INSIDE_2025_CENSUS_PLACE,3913484,Champion Heights,0.0,YES,YES,YES,NO,NO,/internet/oh/champion-heights,NO
+/internet/oh/warren/areas/morgandale,OH,warren,Morgandale,POINT_INSIDE_2025_CENSUS_PLACE,3952178,Morgandale,0.0,YES,YES,YES,NO,NO,/internet/oh/morgandale,NO
+/internet/ok/oklahoma-city/areas/forest-park,OK,oklahoma-city,Forest Park,POINT_INSIDE_2025_CENSUS_PLACE,4026850,Forest Park,0.0,YES,YES,YES,NO,NO,/internet/ok/forest-park,NO
+/internet/ok/oklahoma-city/areas/nichols-hills,OK,oklahoma-city,Nichols Hills,POINT_INSIDE_2025_CENSUS_PLACE,4051800,Nichols Hills,0.0,YES,YES,YES,NO,NO,/internet/ok/nichols-hills,NO
+/internet/ok/oklahoma-city/areas/spencer,OK,oklahoma-city,Spencer,POINT_INSIDE_2025_CENSUS_PLACE,4069200,Spencer,0.0,YES,YES,YES,NO,NO,/internet/ok/spencer,NO
+/internet/ok/oklahoma-city/areas/the-village,OK,oklahoma-city,The Village,POINT_INSIDE_2025_CENSUS_PLACE,4073250,The Village,0.0,YES,YES,YES,NO,NO,/internet/ok/the-village,NO
+/internet/ok/ponca-city/areas/mccord,OK,ponca-city,McCord,POINT_INSIDE_2025_CENSUS_PLACE,4044925,McCord,0.0,YES,YES,YES,NO,NO,/internet/ok/mccord,NO
+/internet/ok/tulsa/areas/catoosa,OK,tulsa,Catoosa,POINT_INSIDE_2025_CENSUS_PLACE,4012900,Catoosa,0.0,YES,YES,YES,NO,NO,/internet/ok/catoosa,NO
+/internet/or/beaverton/areas/cedar-hills,OR,beaverton,Cedar Hills,POINT_INSIDE_2025_CENSUS_PLACE,4112050,Cedar Hills,0.0,YES,YES,YES,NO,NO,/internet/or/cedar-hills,NO
+/internet/or/beaverton/areas/garden-home-whitford,OR,beaverton,Garden Home-Whitford,POINT_INSIDE_2025_CENSUS_PLACE,4127825,Garden Home-Whitford,0.0,YES,YES,YES,NO,NO,/internet/or/garden-home-whitford,NO
+/internet/or/beaverton/areas/oak-hills,OR,beaverton,Oak Hills,POINT_INSIDE_2025_CENSUS_PLACE,4153988,Oak Hills,0.0,YES,YES,YES,NO,NO,/internet/or/oak-hills,NO
+/internet/or/beaverton/areas/raleigh-hills,OR,beaverton,Raleigh Hills,POINT_INSIDE_2025_CENSUS_PLACE,4160900,Raleigh Hills,0.0,YES,YES,YES,NO,NO,/internet/or/raleigh-hills,NO
+/internet/or/beaverton/areas/west-haven-sylvan,OR,beaverton,West Haven-Sylvan,POINT_INSIDE_2025_CENSUS_PLACE,4180025,West Haven-Sylvan,0.0,YES,YES,YES,NO,NO,/internet/or/west-haven-sylvan,NO
+/internet/or/beaverton/areas/west-slope,OR,beaverton,West Slope,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,4180900,West Slope,54.6,YES,YES,YES,NO,NO,/internet/or/west-slope,NO
+/internet/or/bend/areas/deschutes-river-woods,OR,bend,Deschutes River Woods,POINT_INSIDE_2025_CENSUS_PLACE,4119020,Deschutes River Woods,0.0,YES,YES,YES,NO,NO,/internet/or/deschutes-river-woods,NO
+/internet/or/eugene/areas/coburg,OR,eugene,Coburg,POINT_INSIDE_2025_CENSUS_PLACE,4114400,Coburg,0.0,YES,YES,YES,NO,NO,/internet/or/coburg,NO
+/internet/or/grants-pass/areas/new-hope,OR,grants-pass,New Hope,POINT_INSIDE_2025_CENSUS_PLACE,4152275,New Hope,0.0,YES,YES,YES,NO,NO,/internet/or/new-hope,NO
+/internet/or/grants-pass/areas/redwood,OR,grants-pass,Redwood,POINT_INSIDE_2025_CENSUS_PLACE,4161250,Redwood,0.0,YES,YES,YES,NO,NO,/internet/or/redwood,NO
+/internet/or/lake-oswego/areas/stafford,OR,lake-oswego,Stafford,POINT_INSIDE_2025_CENSUS_PLACE,4169800,Stafford,0.0,YES,YES,YES,NO,NO,/internet/or/stafford,NO
+/internet/or/salem/areas/four-corners,OR,salem,Four Corners,POINT_INSIDE_2025_CENSUS_PLACE,4126750,Four Corners,0.0,YES,YES,YES,NO,NO,/internet/or/four-corners,NO
+/internet/or/salem/areas/hayesville,OR,salem,Hayesville,POINT_INSIDE_2025_CENSUS_PLACE,4132850,Hayesville,0.0,YES,YES,YES,NO,NO,/internet/or/hayesville,NO
+/internet/pa/allentown/areas/cetronia,PA,allentown,Cetronia,POINT_INSIDE_2025_CENSUS_PLACE,4212424,Cetronia,0.0,YES,YES,YES,NO,NO,/internet/pa/cetronia,NO
+/internet/pa/altoona/areas/greenwood,PA,altoona,Greenwood,POINT_INSIDE_2025_CENSUS_PLACE,4231368,Greenwood,0.0,YES,YES,YES,NO,NO,/internet/pa/greenwood,NO
+/internet/pa/altoona/areas/lakemont,PA,altoona,Lakemont,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,4240992,Lakemont,29.1,YES,YES,YES,NO,NO,/internet/pa/lakemont,NO
+/internet/pa/bethlehem/areas/fountain-hill,PA,bethlehem,Fountain Hill,POINT_INSIDE_2025_CENSUS_PLACE,4227008,Fountain Hill,0.0,YES,YES,YES,NO,NO,/internet/pa/fountain-hill,NO
+/internet/pa/bethlehem/areas/freemansburg,PA,bethlehem,Freemansburg,POINT_INSIDE_2025_CENSUS_PLACE,4227760,Freemansburg,0.0,YES,YES,YES,NO,NO,/internet/pa/freemansburg,NO
+/internet/pa/carlisle/areas/schlusser,PA,carlisle,Schlusser,POINT_INSIDE_2025_CENSUS_PLACE,4268188,Schlusser,0.0,YES,YES,YES,NO,NO,/internet/pa/schlusser,NO
+/internet/pa/erie/areas/wesleyville,PA,erie,Wesleyville,POINT_INSIDE_2025_CENSUS_PLACE,4282344,Wesleyville,0.0,YES,YES,YES,NO,NO,/internet/pa/wesleyville,NO
+/internet/pa/harrisburg/areas/penbrook,PA,harrisburg,Penbrook,POINT_INSIDE_2025_CENSUS_PLACE,4258712,Penbrook,0.0,YES,YES,YES,NO,NO,/internet/pa/penbrook,NO
+/internet/pa/harrisburg/areas/progress,PA,harrisburg,Progress,POINT_INSIDE_2025_CENSUS_PLACE,4262736,Progress,0.0,YES,YES,YES,NO,NO,/internet/pa/progress,NO
+/internet/pa/indiana/areas/chevy-chase-heights,PA,indiana,Chevy Chase Heights,POINT_INSIDE_2025_CENSUS_PLACE,4213400,Chevy Chase Heights,0.0,YES,YES,YES,NO,NO,/internet/pa/chevy-chase-heights,NO
+/internet/pa/johnstown/areas/dale,PA,johnstown,Dale,POINT_INSIDE_2025_CENSUS_PLACE,4218000,Dale,0.0,YES,YES,YES,NO,NO,/internet/pa/dale,NO
+/internet/pa/johnstown/areas/oakland,PA,johnstown,Oakland,POINT_INSIDE_2025_CENSUS_PLACE,4255996,Oakland,0.0,YES,YES,YES,NO,NO,/internet/pa/oakland,NO
+/internet/pa/lancaster/areas/lampeter,PA,lancaster,Lampeter,POINT_INSIDE_2025_CENSUS_PLACE,4241192,Lampeter,0.0,YES,YES,YES,NO,NO,/internet/pa/lampeter,NO
+/internet/pa/levittown/areas/tullytown,PA,levittown,Tullytown,POINT_INSIDE_2025_CENSUS_PLACE,4277744,Tullytown,0.0,YES,YES,YES,NO,NO,/internet/pa/tullytown,NO
+/internet/pa/new-castle/areas/oakwood,PA,new-castle,Oakwood,POINT_INSIDE_2025_CENSUS_PLACE,4256232,Oakwood,0.0,YES,YES,YES,NO,NO,/internet/pa/oakwood,NO
+/internet/pa/pittsburgh/areas/crafton,PA,pittsburgh,Crafton,POINT_INSIDE_2025_CENSUS_PLACE,4216848,Crafton,0.0,YES,YES,YES,NO,NO,/internet/pa/crafton,NO
+/internet/pa/pittsburgh/areas/dormont,PA,pittsburgh,Dormont,POINT_INSIDE_2025_CENSUS_PLACE,4219576,Dormont,0.0,YES,YES,YES,NO,NO,/internet/pa/dormont,NO
+/internet/pa/pittsburgh/areas/green-tree,PA,pittsburgh,Green Tree,POINT_INSIDE_2025_CENSUS_PLACE,4231256,Green Tree,0.0,YES,YES,YES,NO,NO,/internet/pa/green-tree,NO
+/internet/pa/pittsburgh/areas/ingram,PA,pittsburgh,Ingram,POINT_INSIDE_2025_CENSUS_PLACE,4237000,Ingram,0.0,YES,YES,YES,NO,NO,/internet/pa/ingram,NO
+/internet/pa/pittsburgh/areas/mount-oliver,PA,pittsburgh,Mount Oliver,POINT_INSIDE_2025_CENSUS_PLACE,4251744,Mount Oliver,0.0,YES,YES,YES,NO,NO,/internet/pa/mount-oliver,NO
+/internet/pa/reading/areas/greenfields,PA,reading,Greenfields,POINT_INSIDE_2025_CENSUS_PLACE,4231038,Greenfields,0.0,YES,YES,YES,NO,NO,/internet/pa/greenfields,NO
+/internet/pa/state-college/areas/houserville,PA,state-college,Houserville,POINT_INSIDE_2025_CENSUS_PLACE,4235888,Houserville,0.0,YES,YES,YES,NO,NO,/internet/pa/houserville,NO
+/internet/pa/wilkes-barre/areas/hudson,PA,wilkes-barre,Hudson,POINT_INSIDE_2025_CENSUS_PLACE,4236096,Hudson,0.0,YES,YES,YES,NO,NO,/internet/pa/hudson,NO
+/internet/pa/wilkes-barre/areas/plains,PA,wilkes-barre,Plains,POINT_INSIDE_2025_CENSUS_PLACE,4261112,Plains,0.0,YES,YES,YES,NO,NO,/internet/pa/plains,NO
+/internet/sc/charleston/areas/james-island,SC,charleston,James Island,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,4536430,James Island,69.3,YES,YES,YES,NO,NO,/internet/sc/james-island,NO
+/internet/sc/columbia/areas/capitol-view,SC,columbia,Capitol View,POINT_INSIDE_2025_CENSUS_PLACE,4511620,Capitol View,0.0,YES,YES,YES,NO,NO,/internet/sc/capitol-view,NO
+/internet/sc/columbia/areas/seven-oaks,SC,columbia,Seven Oaks,POINT_INSIDE_2025_CENSUS_PLACE,4565207,Seven Oaks,0.0,YES,YES,YES,NO,NO,/internet/sc/seven-oaks,NO
+/internet/sc/greenville/areas/judson,SC,greenville,Judson,POINT_INSIDE_2025_CENSUS_PLACE,4537465,Judson,0.0,YES,YES,YES,NO,NO,/internet/sc/judson,NO
+/internet/sc/greenville/areas/sans-souci,SC,greenville,Sans Souci,POINT_INSIDE_2025_CENSUS_PLACE,4563700,Sans Souci,0.0,YES,YES,YES,NO,NO,/internet/sc/sans-souci,NO
+/internet/sc/north-augusta/areas/belvedere,SC,north-augusta,Belvedere,POINT_INSIDE_2025_CENSUS_PLACE,4505410,Belvedere,0.0,YES,YES,YES,NO,NO,/internet/sc/belvedere,NO
+/internet/sc/north-augusta/areas/murphys-estates,SC,north-augusta,Murphys Estates,POINT_INSIDE_2025_CENSUS_PLACE,4548900,Murphys Estates,0.0,YES,YES,YES,NO,NO,/internet/sc/murphys-estates,NO
+/internet/sc/seneca/areas/utica,SC,seneca,Utica,POINT_INSIDE_2025_CENSUS_PLACE,4573330,Utica,0.0,YES,YES,YES,NO,NO,/internet/sc/utica,NO
+/internet/sd/rapid-city/areas/colonial-pine-hills,SD,rapid-city,Colonial Pine Hills,POINT_INSIDE_2025_CENSUS_PLACE,4613355,Colonial Pine Hills,0.0,YES,YES,YES,NO,NO,/internet/sd/colonial-pine-hills,NO
+/internet/sd/rapid-city/areas/rapid-valley,SD,rapid-city,Rapid Valley,POINT_INSIDE_2025_CENSUS_PLACE,4653007,Rapid Valley,0.0,YES,YES,YES,NO,NO,/internet/sd/rapid-valley,NO
+/internet/tn/cookeville/areas/algood,TN,cookeville,Algood,POINT_INSIDE_2025_CENSUS_PLACE,4700640,Algood,0.0,YES,YES,YES,NO,NO,/internet/tn/algood,NO
+/internet/tn/johnson-city/areas/gray,TN,johnson-city,Gray,POINT_INSIDE_2025_CENSUS_PLACE,4730700,Gray,0.0,YES,YES,YES,NO,NO,/internet/tn/gray,NO
+/internet/tn/johnson-city/areas/oak-grove,TN,johnson-city,Oak Grove,POINT_INSIDE_2025_CENSUS_PLACE,4754700,Oak Grove,0.0,YES,YES,YES,NO,NO,/internet/tn/oak-grove,NO
+/internet/tn/johnson-city/areas/spurgeon,TN,johnson-city,Spurgeon,POINT_INSIDE_2025_CENSUS_PLACE,4770680,Spurgeon,0.0,YES,YES,YES,NO,NO,/internet/tn/spurgeon,NO
+/internet/tn/kingsport/areas/colonial-heights,TN,kingsport,Colonial Heights,POINT_INSIDE_2025_CENSUS_PLACE,4716500,Colonial Heights,0.0,YES,YES,YES,NO,NO,/internet/tn/colonial-heights,NO
+/internet/tn/maryville/areas/eagleton-village,TN,maryville,Eagleton Village,POINT_INSIDE_2025_CENSUS_PLACE,4722340,Eagleton Village,0.0,YES,YES,YES,NO,NO,/internet/tn/eagleton-village,NO
+/internet/tn/maryville/areas/wildwood,TN,maryville,Wildwood,POINT_INSIDE_2025_CENSUS_PLACE,4780740,Wildwood,0.0,YES,YES,YES,NO,NO,/internet/tn/wildwood,NO
+/internet/tx/arlington/areas/dalworthington-gardens,TX,arlington,Dalworthington Gardens,POINT_INSIDE_2025_CENSUS_PLACE,4819084,Dalworthington Gardens,0.0,YES,YES,YES,NO,NO,/internet/tx/dalworthington-gardens,NO
+/internet/tx/arlington/areas/pantego,TX,arlington,Pantego,POINT_INSIDE_2025_CENSUS_PLACE,4855020,Pantego,0.0,YES,YES,YES,NO,NO,/internet/tx/pantego,NO
+/internet/tx/austin/areas/barton-creek,TX,austin,Barton Creek,POINT_INSIDE_2025_CENSUS_PLACE,4805750,Barton Creek,0.0,YES,YES,YES,NO,NO,/internet/tx/barton-creek,NO
+/internet/tx/austin/areas/lost-creek,TX,austin,Lost Creek,POINT_INSIDE_2025_CENSUS_PLACE,4844162,Lost Creek,0.0,YES,YES,YES,NO,NO,/internet/tx/lost-creek,NO
+/internet/tx/austin/areas/manchaca,TX,austin,Manchaca,POINT_INSIDE_2025_CENSUS_PLACE,4846308,Manchaca,0.0,YES,YES,YES,NO,NO,/internet/tx/manchaca,NO
+/internet/tx/austin/areas/rollingwood,TX,austin,Rollingwood,POINT_INSIDE_2025_CENSUS_PLACE,4863008,Rollingwood,0.0,YES,YES,YES,NO,NO,/internet/tx/rollingwood,NO
+/internet/tx/austin/areas/shady-hollow,TX,austin,Shady Hollow,POINT_INSIDE_2025_CENSUS_PLACE,4867082,Shady Hollow,0.0,YES,YES,YES,NO,NO,/internet/tx/shady-hollow,NO
+/internet/tx/austin/areas/sunset-valley,TX,austin,Sunset Valley,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,4871324,Sunset Valley,33.6,YES,YES,YES,NO,NO,/internet/tx/sunset-valley,NO
+/internet/tx/austin/areas/wells-branch,TX,austin,Wells Branch,POINT_INSIDE_2025_CENSUS_PLACE,4877196,Wells Branch,0.0,YES,YES,YES,NO,NO,/internet/tx/wells-branch,NO
+/internet/tx/austin/areas/west-lake-hills,TX,austin,West Lake Hills,POINT_INSIDE_2025_CENSUS_PLACE,4877632,West Lake Hills,0.0,YES,YES,YES,NO,NO,/internet/tx/west-lake-hills,NO
+/internet/tx/brownsville/areas/cameron-park,TX,brownsville,Cameron Park,POINT_INSIDE_2025_CENSUS_PLACE,4812045,Cameron Park,0.0,YES,YES,YES,NO,NO,/internet/tx/cameron-park,NO
+/internet/tx/conroe/areas/cut-and-shoot,TX,conroe,Cut and Shoot,POINT_INSIDE_2025_CENSUS_PLACE,4818260,Cut and Shoot,0.0,YES,YES,YES,NO,NO,/internet/tx/cut-and-shoot,NO
+/internet/tx/dallas/areas/cockrell-hill,TX,dallas,Cockrell Hill,POINT_INSIDE_2025_CENSUS_PLACE,4815796,Cockrell Hill,0.0,YES,YES,YES,NO,NO,/internet/tx/cockrell-hill,NO
+/internet/tx/dallas/areas/university-park,TX,dallas,University Park,POINT_INSIDE_2025_CENSUS_PLACE,4874492,University Park,0.0,YES,YES,YES,NO,NO,/internet/tx/university-park,NO
+/internet/tx/denton/areas/corinth,TX,denton,Corinth,POINT_INSIDE_2025_CENSUS_PLACE,4816696,Corinth,0.0,YES,YES,YES,NO,NO,/internet/tx/corinth,NO
+/internet/tx/denton/areas/shady-shores,TX,denton,Shady Shores,POINT_INSIDE_2025_CENSUS_PLACE,4867100,Shady Shores,0.0,YES,YES,YES,NO,NO,/internet/tx/shady-shores,NO
+/internet/tx/flower-mound/areas/bartonville,TX,flower-mound,Bartonville,POINT_INSIDE_2025_CENSUS_PLACE,4805768,Bartonville,0.0,YES,YES,YES,NO,NO,/internet/tx/bartonville,NO
+/internet/tx/flower-mound/areas/double-oak,TX,flower-mound,Double Oak,POINT_INSIDE_2025_CENSUS_PLACE,4821028,Double Oak,0.0,YES,YES,YES,NO,NO,/internet/tx/double-oak,NO
+/internet/tx/fort-worth/areas/benbrook,TX,fort-worth,Benbrook,POINT_INSIDE_2025_CENSUS_PLACE,4807552,Benbrook,0.0,YES,YES,YES,NO,NO,/internet/tx/benbrook,NO
+/internet/tx/fort-worth/areas/blue-mound,TX,fort-worth,Blue Mound,POINT_INSIDE_2025_CENSUS_PLACE,4808860,Blue Mound,0.0,YES,YES,YES,NO,NO,/internet/tx/blue-mound,NO
+/internet/tx/fort-worth/areas/edgecliff-village,TX,fort-worth,Edgecliff Village,POINT_INSIDE_2025_CENSUS_PLACE,4822588,Edgecliff Village,0.0,YES,YES,YES,NO,NO,/internet/tx/edgecliff-village,NO
+/internet/tx/fort-worth/areas/everman,TX,fort-worth,Everman,POINT_INSIDE_2025_CENSUS_PLACE,4824912,Everman,0.0,YES,YES,YES,NO,NO,/internet/tx/everman,NO
+/internet/tx/fort-worth/areas/forest-hill,TX,fort-worth,Forest Hill,POINT_INSIDE_2025_CENSUS_PLACE,4826544,Forest Hill,0.0,YES,YES,YES,NO,NO,/internet/tx/forest-hill,NO
+/internet/tx/fort-worth/areas/haslet,TX,fort-worth,Haslet,POINT_INSIDE_2025_CENSUS_PLACE,4832720,Haslet,0.0,YES,YES,YES,NO,NO,/internet/tx/haslet,NO
+/internet/tx/fort-worth/areas/lake-worth,TX,fort-worth,Lake Worth,POINT_INSIDE_2025_CENSUS_PLACE,4841056,Lake Worth,0.0,YES,YES,YES,NO,NO,/internet/tx/lake-worth,NO
+/internet/tx/fort-worth/areas/lakeside,TX,fort-worth,Lakeside,POINT_INSIDE_2025_CENSUS_PLACE,4840744,Lakeside,0.0,YES,YES,YES,NO,NO,/internet/tx/lakeside,NO
+/internet/tx/fort-worth/areas/rendon,TX,fort-worth,Rendon,POINT_INSIDE_2025_CENSUS_PLACE,4861568,Rendon,0.0,YES,YES,YES,NO,NO,/internet/tx/rendon,NO
+/internet/tx/fort-worth/areas/richland-hills,TX,fort-worth,Richland Hills,POINT_INSIDE_2025_CENSUS_PLACE,4861844,Richland Hills,0.0,YES,YES,YES,NO,NO,/internet/tx/richland-hills,NO
+/internet/tx/fort-worth/areas/river-oaks,TX,fort-worth,River Oaks,POINT_INSIDE_2025_CENSUS_PLACE,4862384,River Oaks,0.0,YES,YES,YES,NO,NO,/internet/tx/river-oaks,NO
+/internet/tx/fort-worth/areas/saginaw,TX,fort-worth,Saginaw,POINT_INSIDE_2025_CENSUS_PLACE,4864112,Saginaw,0.0,YES,YES,YES,NO,NO,/internet/tx/saginaw,NO
+/internet/tx/fort-worth/areas/sansom-park,TX,fort-worth,Sansom Park,POINT_INSIDE_2025_CENSUS_PLACE,4865660,Sansom Park,0.0,YES,YES,YES,NO,NO,/internet/tx/sansom-park,NO
+/internet/tx/fort-worth/areas/white-settlement,TX,fort-worth,White Settlement,POINT_INSIDE_2025_CENSUS_PLACE,4878544,White Settlement,0.0,YES,YES,YES,NO,NO,/internet/tx/white-settlement,NO
+/internet/tx/galveston/areas/jamaica-beach,TX,galveston,Jamaica Beach,POINT_INSIDE_2025_CENSUS_PLACE,4837252,Jamaica Beach,0.0,YES,YES,YES,NO,NO,/internet/tx/jamaica-beach,NO
+/internet/tx/georgetown/areas/serenada,TX,georgetown,Serenada,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,4866806,Serenada,55.0,YES,YES,YES,NO,NO,/internet/tx/serenada,NO
+/internet/tx/harlingen/areas/las-palmas-ii,TX,harlingen,Las Palmas II,POINT_INSIDE_2025_CENSUS_PLACE,4841580,Las Palmas II,0.0,YES,YES,YES,NO,NO,/internet/tx/las-palmas-ii,NO
+/internet/tx/harlingen/areas/palm-valley,TX,harlingen,Palm Valley,POINT_INSIDE_2025_CENSUS_PLACE,4854798,Palm Valley,0.0,YES,YES,YES,NO,NO,/internet/tx/palm-valley,NO
+/internet/tx/harlingen/areas/primera,TX,harlingen,Primera,POINT_INSIDE_2025_CENSUS_PLACE,4859540,Primera,0.0,YES,YES,YES,NO,NO,/internet/tx/primera,NO
+/internet/tx/houston/areas/bunker-hill-village,TX,houston,Bunker Hill Village,POINT_INSIDE_2025_CENSUS_PLACE,4811300,Bunker Hill Village,0.0,YES,YES,YES,NO,NO,/internet/tx/bunker-hill-village,NO
+/internet/tx/houston/areas/cloverleaf,TX,houston,Cloverleaf,POINT_INSIDE_2025_CENSUS_PLACE,4815628,Cloverleaf,0.0,YES,YES,YES,NO,NO,/internet/tx/cloverleaf,NO
+/internet/tx/houston/areas/hedwig-village,TX,houston,Hedwig Village,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,4833068,Hedwig Village,14.3,YES,YES,YES,NO,NO,/internet/tx/hedwig-village,NO
+/internet/tx/houston/areas/hilshire-village,TX,houston,Hilshire Village,POINT_INSIDE_2025_CENSUS_PLACE,4834148,Hilshire Village,0.0,YES,YES,YES,NO,NO,/internet/tx/hilshire-village,NO
+/internet/tx/houston/areas/hunters-creek-village,TX,houston,Hunters Creek Village,POINT_INSIDE_2025_CENSUS_PLACE,4835480,Hunters Creek Village,0.0,YES,YES,YES,NO,NO,/internet/tx/hunters-creek-village,NO
+/internet/tx/houston/areas/jacinto-city,TX,houston,Jacinto City,POINT_INSIDE_2025_CENSUS_PLACE,4837156,Jacinto City,0.0,YES,YES,YES,NO,NO,/internet/tx/jacinto-city,NO
+/internet/tx/houston/areas/jersey-village,TX,houston,Jersey Village,POINT_INSIDE_2025_CENSUS_PLACE,4837612,Jersey Village,0.0,YES,YES,YES,NO,NO,/internet/tx/jersey-village,NO
+/internet/tx/houston/areas/piney-point-village,TX,houston,Piney Point Village,POINT_INSIDE_2025_CENSUS_PLACE,4857800,Piney Point Village,0.0,YES,YES,YES,NO,NO,/internet/tx/piney-point-village,NO
+/internet/tx/houston/areas/southside-place,TX,houston,Southside Place,POINT_INSIDE_2025_CENSUS_PLACE,4869272,Southside Place,0.0,YES,YES,YES,NO,NO,/internet/tx/southside-place,NO
+/internet/tx/laredo/areas/el-cenizo,TX,laredo,El Cenizo,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,4822905,El Cenizo,1803.2,YES,YES,YES,NO,NO,/internet/tx/el-cenizo,NO
+/internet/tx/laredo/areas/rio-bravo,TX,laredo,Rio Bravo,POINT_INSIDE_2025_CENSUS_PLACE,4862138,Rio Bravo,0.0,YES,YES,YES,NO,NO,/internet/tx/rio-bravo,NO
+/internet/tx/lindale/areas/hideaway,TX,lindale,Hideaway,POINT_INSIDE_2025_CENSUS_PLACE,4833578,Hideaway,0.0,YES,YES,YES,NO,NO,/internet/tx/hideaway,NO
+/internet/tx/lufkin/areas/hudson,TX,lufkin,Hudson,POINT_INSIDE_2025_CENSUS_PLACE,4835228,Hudson,0.0,YES,YES,YES,NO,NO,/internet/tx/hudson,NO
+/internet/tx/mckinney/areas/fairview,TX,mckinney,Fairview,POINT_INSIDE_2025_CENSUS_PLACE,4825224,Fairview,0.0,YES,YES,YES,NO,NO,/internet/tx/fairview,NO
+/internet/tx/orange/areas/mauriceville,TX,orange,Mauriceville,POINT_INSIDE_2025_CENSUS_PLACE,4847100,Mauriceville,0.0,YES,YES,YES,NO,NO,/internet/tx/mauriceville,NO
+/internet/tx/paris/areas/reno,TX,paris,Reno,POINT_INSIDE_2025_CENSUS_PLACE,4861592,Reno,0.0,YES,YES,YES,NO,NO,/internet/tx/reno,NO
+/internet/tx/pearland/areas/brookside-village,TX,pearland,Brookside Village,POINT_INSIDE_2025_CENSUS_PLACE,4810648,Brookside Village,0.0,YES,YES,YES,NO,NO,/internet/tx/brookside-village,NO
+/internet/tx/plainview/areas/seth-ward,TX,plainview,Seth Ward,POINT_INSIDE_2025_CENSUS_PLACE,4866848,Seth Ward,0.0,YES,YES,YES,NO,NO,/internet/tx/seth-ward,NO
+/internet/tx/plano/areas/parker,TX,plano,Parker,POINT_INSIDE_2025_CENSUS_PLACE,4855152,Parker,0.0,YES,YES,YES,NO,NO,/internet/tx/parker,NO
+/internet/tx/round-rock/areas/brushy-creek,TX,round-rock,Brushy Creek,POINT_INSIDE_2025_CENSUS_PLACE,4810897,Brushy Creek,0.0,YES,YES,YES,NO,NO,/internet/tx/brushy-creek,NO
+/internet/tx/san-antonio/areas/alamo-heights,TX,san-antonio,Alamo Heights,POINT_INSIDE_2025_CENSUS_PLACE,4801600,Alamo Heights,0.0,YES,YES,YES,NO,NO,/internet/tx/alamo-heights,NO
+/internet/tx/san-antonio/areas/balcones-heights,TX,san-antonio,Balcones Heights,POINT_INSIDE_2025_CENSUS_PLACE,4805384,Balcones Heights,0.0,YES,YES,YES,NO,NO,/internet/tx/balcones-heights,NO
+/internet/tx/san-antonio/areas/castle-hills,TX,san-antonio,Castle Hills,POINT_INSIDE_2025_CENSUS_PLACE,4813276,Castle Hills,0.0,YES,YES,YES,NO,NO,/internet/tx/castle-hills,NO
+/internet/tx/san-antonio/areas/helotes,TX,san-antonio,Helotes,POINT_INSIDE_2025_CENSUS_PLACE,4833146,Helotes,0.0,YES,YES,YES,NO,NO,/internet/tx/helotes,NO
+/internet/tx/san-antonio/areas/hill-country-village,TX,san-antonio,Hill Country Village,POINT_INSIDE_2025_CENSUS_PLACE,4833968,Hill Country Village,0.0,YES,YES,YES,NO,NO,/internet/tx/hill-country-village,NO
+/internet/tx/san-antonio/areas/hollywood-park,TX,san-antonio,Hollywood Park,POINT_INSIDE_2025_CENSUS_PLACE,4834628,Hollywood Park,0.0,YES,YES,YES,NO,NO,/internet/tx/hollywood-park,NO
+/internet/tx/san-antonio/areas/kirby,TX,san-antonio,Kirby,POINT_INSIDE_2025_CENSUS_PLACE,4839448,Kirby,0.0,YES,YES,YES,NO,NO,/internet/tx/kirby,NO
+/internet/tx/san-antonio/areas/leon-valley,TX,san-antonio,Leon Valley,POINT_INSIDE_2025_CENSUS_PLACE,4842388,Leon Valley,0.0,YES,YES,YES,NO,NO,/internet/tx/leon-valley,NO
+/internet/tx/san-antonio/areas/live-oak,TX,san-antonio,Live Oak,POINT_INSIDE_2025_CENSUS_PLACE,4843096,Live Oak,0.0,YES,YES,YES,NO,NO,/internet/tx/live-oak,NO
+/internet/tx/san-antonio/areas/olmos-park,TX,san-antonio,Olmos Park,POINT_INSIDE_2025_CENSUS_PLACE,4853988,Olmos Park,0.0,YES,YES,YES,NO,NO,/internet/tx/olmos-park,NO
+/internet/tx/san-antonio/areas/terrell-hills,TX,san-antonio,Terrell Hills,POINT_INSIDE_2025_CENSUS_PLACE,4872296,Terrell Hills,0.0,YES,YES,YES,NO,NO,/internet/tx/terrell-hills,NO
+/internet/tx/sugar-land/areas/four-corners,TX,sugar-land,Four Corners,POINT_INSIDE_2025_CENSUS_PLACE,4827102,Four Corners,0.0,YES,YES,YES,NO,NO,/internet/tx/four-corners,NO
+/internet/tx/victoria/areas/quail-creek,TX,victoria,Quail Creek,POINT_INSIDE_2025_CENSUS_PLACE,4860026,Quail Creek,0.0,YES,YES,YES,NO,NO,/internet/tx/quail-creek,NO
+/internet/tx/waco/areas/bellmead,TX,waco,Bellmead,POINT_INSIDE_2025_CENSUS_PLACE,4807408,Bellmead,0.0,YES,YES,YES,NO,NO,/internet/tx/bellmead,NO
+/internet/tx/waco/areas/beverly-hills,TX,waco,Beverly Hills,POINT_INSIDE_2025_CENSUS_PLACE,4808104,Beverly Hills,0.0,YES,YES,YES,NO,NO,/internet/tx/beverly-hills,NO
+/internet/tx/waco/areas/lacy-lakeview,TX,waco,Lacy-Lakeview,POINT_INSIDE_2025_CENSUS_PLACE,4840168,Lacy-Lakeview,0.0,YES,YES,YES,NO,NO,/internet/tx/lacy-lakeview,NO
+/internet/tx/weatherford/areas/hudson-oaks,TX,weatherford,Hudson Oaks,POINT_INSIDE_2025_CENSUS_PLACE,4835254,Hudson Oaks,0.0,YES,YES,YES,NO,NO,/internet/tx/hudson-oaks,NO
+/internet/tx/weatherford/areas/willow-park,TX,weatherford,Willow Park,POINT_INSIDE_2025_CENSUS_PLACE,4879492,Willow Park,0.0,YES,YES,YES,NO,NO,/internet/tx/willow-park,NO
+/internet/tx/weslaco/areas/llano-grande,TX,weslaco,Llano Grande,POINT_INSIDE_2025_CENSUS_PLACE,4843150,Llano Grande,0.0,YES,YES,YES,NO,NO,/internet/tx/llano-grande,NO
+/internet/tx/weslaco/areas/midway-north,TX,weslaco,Midway North,POINT_INSIDE_2025_CENSUS_PLACE,4848272,Midway North,0.0,YES,YES,YES,NO,NO,/internet/tx/midway-north,NO
+/internet/tx/weslaco/areas/midway-south,TX,weslaco,Midway South,POINT_INSIDE_2025_CENSUS_PLACE,4848280,Midway South,0.0,YES,YES,YES,NO,NO,/internet/tx/midway-south,NO
+/internet/ut/logan/areas/river-heights,UT,logan,River Heights,POINT_INSIDE_2025_CENSUS_PLACE,4964120,River Heights,0.0,YES,YES,YES,NO,NO,/internet/ut/river-heights,NO
+/internet/va/arlington/areas/seven-corners,VA,arlington,Seven Corners,POINT_INSIDE_2025_CENSUS_PLACE,5171216,Seven Corners,0.0,YES,YES,YES,NO,NO,/internet/va/seven-corners,NO
+/internet/va/gainesville/areas/haymarket,VA,gainesville,Haymarket,POINT_INSIDE_2025_CENSUS_PLACE,5135976,Haymarket,0.0,YES,YES,YES,NO,NO,/internet/va/haymarket,NO
+/internet/va/glen-allen/areas/wyndham,VA,glen-allen,Wyndham,POINT_INSIDE_2025_CENSUS_PLACE,5187960,Wyndham,0.0,YES,YES,YES,NO,NO,/internet/va/wyndham,NO
+/internet/va/harrisonburg/areas/belmont-estates,VA,harrisonburg,Belmont Estates,POINT_INSIDE_2025_CENSUS_PLACE,5106336,Belmont Estates,0.0,YES,YES,YES,NO,NO,/internet/va/belmont-estates,NO
+/internet/va/petersburg/areas/ettrick,VA,petersburg,Ettrick,POINT_INSIDE_2025_CENSUS_PLACE,5126128,Ettrick,0.0,YES,YES,YES,NO,NO,/internet/va/ettrick,NO
+/internet/va/petersburg/areas/matoaca,VA,petersburg,Matoaca,POINT_INSIDE_2025_CENSUS_PLACE,5150136,Matoaca,0.0,YES,YES,YES,NO,NO,/internet/va/matoaca,NO
+/internet/va/richmond/areas/dumbarton,VA,richmond,Dumbarton,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,5123744,Dumbarton,55.8,YES,YES,YES,NO,NO,/internet/va/dumbarton,NO
+/internet/va/richmond/areas/lakeside,VA,richmond,Lakeside,POINT_INSIDE_2025_CENSUS_PLACE,5143464,Lakeside,0.0,YES,YES,YES,NO,NO,/internet/va/lakeside,NO
+/internet/va/richmond/areas/meadowbrook,VA,richmond,Meadowbrook,POINT_INSIDE_2025_CENSUS_PLACE,5150568,Meadowbrook,0.0,YES,YES,YES,NO,NO,/internet/va/meadowbrook,NO
+/internet/wa/auburn/areas/algona,WA,auburn,Algona,POINT_INSIDE_2025_CENSUS_PLACE,5301290,Algona,0.0,YES,YES,YES,NO,NO,/internet/wa/algona,NO
+/internet/wa/auburn/areas/lakeland-north,WA,auburn,Lakeland North,POINT_INSIDE_2025_CENSUS_PLACE,5337420,Lakeland North,0.0,YES,YES,YES,NO,NO,/internet/wa/lakeland-north,NO
+/internet/wa/auburn/areas/lakeland-south,WA,auburn,Lakeland South,POINT_INSIDE_2025_CENSUS_PLACE,5337430,Lakeland South,0.0,YES,YES,YES,NO,NO,/internet/wa/lakeland-south,NO
+/internet/wa/bellevue/areas/clyde-hill,WA,bellevue,Clyde Hill,POINT_INSIDE_2025_CENSUS_PLACE,5313365,Clyde Hill,0.0,YES,YES,YES,NO,NO,/internet/wa/clyde-hill,NO
+/internet/wa/bellevue/areas/yarrow-point,WA,bellevue,Yarrow Point,POINT_INSIDE_2025_CENSUS_PLACE,5380150,Yarrow Point,0.0,YES,YES,YES,NO,NO,/internet/wa/yarrow-point,NO
+/internet/wa/bellingham/areas/geneva,WA,bellingham,Geneva,POINT_INSIDE_2025_CENSUS_PLACE,5326420,Geneva,0.0,YES,YES,YES,NO,NO,/internet/wa/geneva,NO
+/internet/wa/bellingham/areas/sudden-valley,WA,bellingham,Sudden Valley,POINT_INSIDE_2025_CENSUS_PLACE,5368200,Sudden Valley,0.0,YES,YES,YES,NO,NO,/internet/wa/sudden-valley,NO
+/internet/wa/bothell/areas/woodinville,WA,bothell,Woodinville,POINT_INSIDE_2025_CENSUS_PLACE,5379590,Woodinville,0.0,YES,YES,YES,NO,NO,/internet/wa/woodinville,NO
+/internet/wa/bremerton/areas/chico,WA,bremerton,Chico,POINT_INSIDE_2025_CENSUS_PLACE,5312175,Chico,0.0,YES,YES,YES,NO,NO,/internet/wa/chico,NO
+/internet/wa/bremerton/areas/enetai,WA,bremerton,Enetai,POINT_INSIDE_2025_CENSUS_PLACE,5321800,Enetai,0.0,YES,YES,YES,NO,NO,/internet/wa/enetai,NO
+/internet/wa/bremerton/areas/navy-yard-city,WA,bremerton,Navy Yard City,POINT_INSIDE_2025_CENSUS_PLACE,5348225,Navy Yard City,0.0,YES,YES,YES,NO,NO,/internet/wa/navy-yard-city,NO
+/internet/wa/bremerton/areas/rocky-point,WA,bremerton,Rocky Point,POINT_INSIDE_2025_CENSUS_PLACE,5359390,Rocky Point,0.0,YES,YES,YES,NO,NO,/internet/wa/rocky-point,NO
+/internet/wa/edmonds/areas/esperance,WA,edmonds,Esperance,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,5322255,Esperance,9.4,YES,YES,YES,NO,NO,/internet/wa/esperance,NO
+/internet/wa/edmonds/areas/woodway,WA,edmonds,Woodway,POINT_INSIDE_2025_CENSUS_PLACE,5379835,Woodway,0.0,YES,YES,YES,NO,NO,/internet/wa/woodway,NO
+/internet/wa/everett/areas/eastmont,WA,everett,Eastmont,POINT_INSIDE_2025_CENSUS_PLACE,5319630,Eastmont,0.0,YES,YES,YES,NO,NO,/internet/wa/eastmont,NO
+/internet/wa/everett/areas/lake-stickney,WA,everett,Lake Stickney,POINT_INSIDE_2025_CENSUS_PLACE,5337917,Lake Stickney,0.0,YES,YES,YES,NO,NO,/internet/wa/lake-stickney,NO
+/internet/wa/everett/areas/martha-lake,WA,everett,Martha Lake,POINT_INSIDE_2025_CENSUS_PLACE,5343815,Martha Lake,0.0,YES,YES,YES,NO,NO,/internet/wa/martha-lake,NO
+/internet/wa/lacey/areas/tanglewilde,WA,lacey,Tanglewilde,POINT_INSIDE_2025_CENSUS_PLACE,5370280,Tanglewilde,0.0,YES,YES,YES,NO,NO,/internet/wa/tanglewilde,NO
+/internet/wa/lakewood/areas/north-fort-lewis,WA,lakewood,North Fort Lewis,POINT_INSIDE_2025_CENSUS_PLACE,5349765,North Fort Lewis,0.0,YES,YES,YES,NO,NO,/internet/wa/north-fort-lewis,NO
+/internet/wa/lynnwood/areas/alderwood-manor,WA,lynnwood,Alderwood Manor,POINT_INSIDE_2025_CENSUS_PLACE,5301185,Alderwood Manor,0.0,YES,YES,YES,NO,NO,/internet/wa/alderwood-manor,NO
+/internet/wa/lynnwood/areas/bothell-west,WA,lynnwood,Bothell West,POINT_INSIDE_2025_CENSUS_PLACE,5307395,Bothell West,0.0,YES,YES,YES,NO,NO,/internet/wa/bothell-west,NO
+/internet/wa/lynnwood/areas/larch-way,WA,lynnwood,Larch Way,POINT_INSIDE_2025_CENSUS_PLACE,5338420,Larch Way,0.0,YES,YES,YES,NO,NO,/internet/wa/larch-way,NO
+/internet/wa/lynnwood/areas/meadowdale,WA,lynnwood,Meadowdale,POINT_INSIDE_2025_CENSUS_PLACE,5344585,Meadowdale,0.0,YES,YES,YES,NO,NO,/internet/wa/meadowdale,NO
+/internet/wa/port-orchard/areas/bethel,WA,port-orchard,Bethel,POINT_INSIDE_2025_CENSUS_PLACE,5305735,Bethel,0.0,YES,YES,YES,NO,NO,/internet/wa/bethel,NO
+/internet/wa/renton/areas/newcastle,WA,renton,Newcastle,POINT_INSIDE_2025_CENSUS_PLACE,5348645,Newcastle,0.0,YES,YES,YES,NO,NO,/internet/wa/newcastle,NO
+/internet/wa/seattle/areas/white-center,WA,seattle,White Center,POINT_INSIDE_2025_CENSUS_PLACE,5378225,White Center,0.0,YES,YES,YES,NO,NO,/internet/wa/white-center,NO
+/internet/wa/spokane/areas/town-and-country,WA,spokane,Town and Country,POINT_INSIDE_2025_CENSUS_PLACE,5372170,Town and Country,0.0,YES,YES,YES,NO,NO,/internet/wa/town-and-country,NO
+/internet/wa/tacoma/areas/browns-point,WA,tacoma,Browns Point,POINT_INSIDE_2025_CENSUS_PLACE,5308325,Browns Point,0.0,YES,YES,YES,NO,NO,/internet/wa/browns-point,NO
+/internet/wa/tacoma/areas/fife-heights,WA,tacoma,Fife Heights,POINT_INSIDE_2025_CENSUS_PLACE,5323830,Fife Heights,0.0,YES,YES,YES,NO,NO,/internet/wa/fife-heights,NO
+/internet/wa/tacoma/areas/midland,WA,tacoma,Midland,POINT_INSIDE_2025_CENSUS_PLACE,5345495,Midland,0.0,YES,YES,YES,NO,NO,/internet/wa/midland,NO
+/internet/wa/vancouver/areas/minnehaha,WA,vancouver,Minnehaha,POINT_INSIDE_2025_CENSUS_PLACE,5346125,Minnehaha,0.0,YES,YES,YES,NO,NO,/internet/wa/minnehaha,NO
+/internet/wa/vancouver/areas/orchards,WA,vancouver,Orchards,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,5351795,Orchards,660.2,YES,YES,YES,NO,NO,/internet/wa/orchards,NO
+/internet/wi/green-bay/areas/bellevue,WI,green-bay,Bellevue,POINT_INSIDE_2025_CENSUS_PLACE,5506350,Bellevue,0.0,YES,YES,YES,NO,NO,/internet/wi/bellevue,NO
+/internet/wi/green-bay/areas/howard,WI,green-bay,Howard,POINT_INSIDE_2025_CENSUS_PLACE,5535950,Howard,0.0,YES,YES,YES,NO,NO,/internet/wi/howard,NO
+/internet/wi/la-crosse/areas/french-island,WI,la-crosse,French Island,POINT_INSIDE_2025_CENSUS_PLACE,5527875,French Island,0.0,YES,YES,YES,NO,NO,/internet/wi/french-island,NO
+/internet/wi/madison/areas/maple-bluff,WI,madison,Maple Bluff,POINT_INSIDE_2025_CENSUS_PLACE,5548750,Maple Bluff,0.0,YES,YES,YES,NO,NO,/internet/wi/maple-bluff,NO
+/internet/wi/madison/areas/monona,WI,madison,Monona,POINT_INSIDE_2025_CENSUS_PLACE,5553675,Monona,0.0,YES,YES,YES,NO,NO,/internet/wi/monona,NO
+/internet/wi/madison/areas/shorewood-hills,WI,madison,Shorewood Hills,POINT_INSIDE_2025_CENSUS_PLACE,5573750,Shorewood Hills,0.0,YES,YES,YES,NO,NO,/internet/wi/shorewood-hills,NO
+/internet/wi/milwaukee/areas/brown-deer,WI,milwaukee,Brown Deer,POINT_INSIDE_2025_CENSUS_PLACE,5510375,Brown Deer,0.0,YES,YES,YES,NO,NO,/internet/wi/brown-deer,NO
+/internet/wi/milwaukee/areas/glendale,WI,milwaukee,Glendale,POINT_INSIDE_2025_CENSUS_PLACE,5529400,Glendale,0.0,YES,YES,YES,NO,NO,/internet/wi/glendale,NO
+/internet/wi/milwaukee/areas/shorewood,WI,milwaukee,Shorewood,POINT_INSIDE_2025_CENSUS_PLACE,5573725,Shorewood,0.0,YES,YES,YES,NO,NO,/internet/wi/shorewood,NO
+/internet/wi/milwaukee/areas/whitefish-bay,WI,milwaukee,Whitefish Bay,POINT_INSIDE_2025_CENSUS_PLACE,5586700,Whitefish Bay,0.0,YES,YES,YES,NO,NO,/internet/wi/whitefish-bay,NO
+/internet/wi/sheboygan/areas/howards-grove,WI,sheboygan,Howards Grove,POINT_INSIDE_2025_CENSUS_PLACE,5536025,Howards Grove,0.0,YES,YES,YES,NO,NO,/internet/wi/howards-grove,NO
+/internet/wi/stevens-point/areas/whiting,WI,stevens-point,Whiting,POINT_INSIDE_2025_CENSUS_PLACE,5586975,Whiting,0.0,YES,YES,YES,NO,NO,/internet/wi/whiting,NO
+/internet/wi/wisconsin-rapids/areas/lake-wazeecha,WI,wisconsin-rapids,Lake Wazeecha,POINT_INSIDE_2025_CENSUS_PLACE,5541975,Lake Wazeecha,0.0,YES,YES,YES,NO,NO,/internet/wi/lake-wazeecha,NO
+/internet/wv/huntington/areas/pea-ridge,WV,huntington,Pea Ridge,POINT_INSIDE_2025_CENSUS_PLACE,5462488,Pea Ridge,0.0,YES,YES,YES,NO,NO,/internet/wv/pea-ridge,NO
+/internet/wy/cheyenne/areas/fox-farm-college,WY,cheyenne,Fox Farm-College,POINT_INSIDE_2025_CENSUS_PLACE,5629300,Fox Farm-College,0.0,YES,YES,YES,NO,NO,/internet/wy/fox-farm-college,NO
+/internet/wy/cheyenne/areas/south-greeley,WY,cheyenne,South Greeley,POINT_INSIDE_2025_CENSUS_PLACE,5671800,South Greeley,0.0,YES,YES,YES,NO,NO,/internet/wy/south-greeley,NO

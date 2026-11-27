@@ -1,0 +1,31 @@
+---
+interface Props { kind: 'national'|'state'|'city'|'zip'|'neighborhood'; state?:string; city?:string; zip?:string; name?:string; }
+const {kind,state='',city='',zip='',name=''}=Astro.props;
+---
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="/signal/signal-embedded.css" />
+<div class="signal-embed" id="signal-embed" data-initial-kind={kind} data-initial-state={state} data-initial-city={city} data-initial-zip={zip} data-initial-name={name}>
+<section class="signal-hero" aria-label="Explore internet availability">
+ <div class="map-wrap" id="map-wrap"><div id="satellite-preview" class="satellite-preview signal-preview-visible"><div class="preview-backdrop"></div></div><div id="signal-map" class="signal-map" aria-label="Interactive satellite broadband map"></div><div class="map-top"><div class="map-brand"><span class="pulse"></span> <b>SIGNAL / LIVE ATLAS</b><span>U.S. NETWORK EXPLORER</span></div><button class="map-home" id="map-home" type="button" aria-label="Return to United States view">⌖ <span>USA</span></button></div><div class="map-left"><div class="section-label">GEOGRAPHIC LENS</div><div class="lens-list" role="group" aria-label="Map layer"><button type="button" data-lens="night" class="lens active">Night coverage</button><button type="button" data-lens="fiber" class="lens">Fiber</button><button type="button" data-lens="cable" class="lens">Cable</button><button type="button" data-lens="broadband" class="lens">Broadband</button><button type="button" data-lens="off" class="lens">Satellite only</button></div></div><div id="provider-legend" class="provider-legend" role="status" aria-live="polite" hidden></div><div class="map-bottom"><div class="map-loc-icon">◎</div><div><div class="map-location-kicker">CURRENT VIEW</div><div id="map-location" class="map-location">United States</div></div><div class="map-compass">N ↑</div></div><span class="map-attribution">Satellite imagery © Esri · Coverage: FCC · Boundaries: U.S. Census</span></div>
+ <aside class="shop" aria-label="Internet shopping"><div class="shop-head"><div class="shop-eyebrow">YOUR INTERNET, MAPPED</div>{kind === 'national' ? (
+ <h1 id="shop-title">The best internet starts <span>right here.</span></h1>
+) : (
+ <h2 id="shop-title">Explore internet coverage <span>{name || (kind === 'zip' ? `in ZIP ${zip}` : city ? `in ${city}` : 'in your area')}.</span></h2>
+)}<p id="shop-intro">Search any U.S. ZIP code to see local networks, compare the technology in your area, and find plans at your address.</p></div>
+ <div class="shop-body"><form id="zip-form" class="zip-form"><label for="zip-input">FIND YOUR LOCATION</label><div class="zip-flex"><input id="zip-input" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="Enter your ZIP code" aria-label="Five-digit ZIP code" required><button id="zip-submit" type="submit">Explore <b>→</b></button></div></form>
+ <div class="location-pill"><span>◉</span> <strong id="market-location">Explore the United States</strong><button id="clear-zip" type="button">Reset</button></div>
+ <div id="market-kpis" class="kpi"><div><span class="kpi-key">NATIONAL COVERAGE</span><strong id="number-one">41,721</strong><small id="metric-one">ZIP identifiers</small></div><div><span class="kpi-key">PROVIDER NETWORKS</span><strong id="number-two">424K</strong><small id="metric-two">technology records</small></div></div>
+ <div id="hero-offer" class="feature-box"><span class="feature-eyebrow"><span class="feature-star">✦</span> SIGNAL LOCAL GUIDE</span><h2 id="offer-heading">See what's connected near you.</h2><p id="offer-explain">Your area's available plans are determined at your street address. Start with your ZIP.</p><div id="offer-tiers" class="offer-tiers" hidden aria-label="Explore plan tiers"></div><a id="address-cta" class="address-cta" href="https://internet-4-all.com/check-availability">Find plans at my address <b>↗</b></a></div>
+ <div id="other-offers" class="other-offers" hidden></div>
+ <div class="other-head"><span>LOCAL NETWORK RESEARCH</span><small id="networks-count">Find a ZIP to explore</small></div><div id="network-list" class="network-list" aria-live="polite"><div class="empty-networks">Networks and technology details will appear here when you enter a ZIP code.</div></div>
+ </div><div class="shop-foot">Coverage information from FCC Broadband Data Collection. Confirm service and plan eligibility at your address.</div></aside>
+</section>
+ <div class="signal-public-note">Reported network coverage and archived advertised plans are not proof of service at a specific address. Confirm availability before ordering.</div>
+ <div id="signal-engine-fallback" role="status" hidden>Interactive satellite imagery is currently unavailable. You can still search ZIP codes and check plans.</div>
+ <button id="reset" type="button" hidden>Reset map</button>
+ <a id="logo" href="/" hidden>Internet 4 ALL</a>
+</div>
+<script is:inline src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js" defer></script>
+<script is:inline src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js" defer></script>
+<script is:inline src="/signal/config.js" defer></script>
+<script is:inline type="module" src="/signal/src/app.mjs"></script>

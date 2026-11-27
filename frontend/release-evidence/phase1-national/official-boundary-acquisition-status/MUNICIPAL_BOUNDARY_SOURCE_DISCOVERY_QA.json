@@ -1,0 +1,9 @@
+{
+  "schema": "fin-cdnd-city-defined-municipal-shape-discovery",
+  "cdnd_zip_archives_found": 0,
+  "municipal_city_sources_auto_mapped": 0,
+  "municipal_archive_count_held": 0,
+  "municipal_polygon_rows_in_mapped_archives": 0,
+  "not_google_index_authorized": true,
+  "condition": "Verified polygons then require ZCTA intersections, local content distinctness and map QA."
+}

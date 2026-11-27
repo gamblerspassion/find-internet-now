@@ -1,0 +1,13 @@
+{
+  "state": "NM",
+  "source_rows_scanned": 511590,
+  "source_rows_joined": 510185,
+  "source_rows_unmapped": 1405,
+  "mapped_zctas": 378,
+  "provider_technology_zip_records": 3826,
+  "compressed_objects": 17,
+  "compressed_bytes": 40853,
+  "low_speed_records_below_100mbps": 1624,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

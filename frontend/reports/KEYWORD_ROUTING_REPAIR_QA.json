@@ -1,0 +1,63 @@
+{
+  "changed_historical_routes": 1893,
+  "old_local_routes_corrected": 739,
+  "old_false_local_examples": [
+    [
+      "/internet/me",
+      296
+    ],
+    [
+      "/internet/al/mobile/tmobile",
+      241
+    ],
+    [
+      "/internet/nc/speed",
+      61
+    ],
+    [
+      "/internet/tx/cost",
+      53
+    ],
+    [
+      "/internet/va/check",
+      49
+    ],
+    [
+      "/internet/nj/deal",
+      12
+    ],
+    [
+      "/internet/tn/only",
+      7
+    ],
+    [
+      "/internet/al/mobile",
+      6
+    ],
+    [
+      "/internet/nm/house",
+      5
+    ],
+    [
+      "/internet/la/cablevision",
+      3
+    ],
+    [
+      "/internet/al/mobile/att",
+      2
+    ],
+    [
+      "/internet/tx/earth",
+      2
+    ],
+    [
+      "/internet/al/mobile/verizon",
+      1
+    ],
+    [
+      "/internet/ok/carrier",
+      1
+    ]
+  ],
+  "source_type": "historical keyword routing QA, not search rankings"
+}

@@ -1,0 +1,152 @@
+TAP version 13
+# Subtest: inquiry preserves original form validation and uses acknowledged Google Sheets delivery
+ok 1 - inquiry preserves original form validation and uses acknowledged Google Sheets delivery
+  ---
+  duration_ms: 4.101179
+  type: 'test'
+  ...
+# Subtest: invalid HTTP, origin and incomplete address are rejected
+ok 2 - invalid HTTP, origin and incomplete address are rejected
+  ---
+  duration_ms: 4.334791
+  type: 'test'
+  ...
+# Subtest: Census geocoder returns ZIP, state, Census block and approximate coordinate without street details
+ok 3 - Census geocoder returns ZIP, state, Census block and approximate coordinate without street details
+  ---
+  duration_ms: 1.780124
+  type: 'test'
+  ...
+# Subtest: original indexed-address API is preferred when configured, and returns safe provider evidence
+ok 4 - original indexed-address API is preferred when configured, and returns safe provider evidence
+  ---
+  duration_ms: 0.917258
+  type: 'test'
+  ...
+# Subtest: V7-style ZIP fallback remains useful if geocoder is down; unknown geography asks for location
+ok 5 - V7-style ZIP fallback remains useful if geocoder is down; unknown geography asks for location
+  ---
+  duration_ms: 0.916497
+  type: 'test'
+  ...
+# Subtest: React search connects V9 evidence, ZIP fallback and multi-step online request dialog
+ok 6 - React search connects V9 evidence, ZIP fallback and multi-step online request dialog
+  ---
+  duration_ms: 1.173923
+  type: 'test'
+  ...
+# Subtest: indexed service must provide its own ZIP; typed ZIP cannot upgrade precision
+ok 7 - indexed service must provide its own ZIP; typed ZIP cannot upgrade precision
+  ---
+  duration_ms: 0.582094
+  type: 'test'
+  ...
+# (node:12535) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_full/frontend/workers/fin-site-data/index.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_full/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: worker supports every published national JSON and CSV data path
+ok 8 - worker supports every published national JSON and CSV data path
+  ---
+  duration_ms: 476.104286
+  type: 'test'
+  ...
+# Subtest: worker rejects private paths, path traversal, missing bucket, writes
+ok 9 - worker rejects private paths, path traversal, missing bucket, writes
+  ---
+  duration_ms: 1.29793
+  type: 'test'
+  ...
+# Subtest: worker caches public immutable data so repeated page views avoid R2 reads
+ok 10 - worker caches public immutable data so repeated page views avoid R2 reads
+  ---
+  duration_ms: 2.934758
+  type: 'test'
+  ...
+# Subtest: internet-only lead sends without any companion services
+ok 11 - internet-only lead sends without any companion services
+  ---
+  duration_ms: 2.282197
+  type: 'test'
+  ...
+# Subtest: either or both opt-in choices appear in the same lead message
+ok 12 - either or both opt-in choices appear in the same lead message
+  ---
+  duration_ms: 0.530317
+  type: 'test'
+  ...
+# Subtest: strict booleans only: unchecked and tampered entries do not create opt-in
+ok 13 - strict booleans only: unchecked and tampered entries do not create opt-in
+  ---
+  duration_ms: 0.261824
+  type: 'test'
+  ...
+# Subtest: exactly two checkboxes on existing confirmation step; no dropdowns or new step
+ok 14 - exactly two checkboxes on existing confirmation step; no dropdowns or new step
+  ---
+  duration_ms: 0.568163
+  type: 'test'
+  ...
+# Subtest: the original order endpoint writes both opt-ins to same Sheet message
+ok 15 - the original order endpoint writes both opt-ins to same Sheet message
+  ---
+  duration_ms: 3.731024
+  type: 'test'
+  ...
+# Subtest: order endpoint validates origin, required fields, consent and bot trap
+ok 16 - order endpoint validates origin, required fields, consent and bot trap
+  ---
+  duration_ms: 2.181967
+  type: 'test'
+  ...
+# Subtest: invalid webhook override returns unavailable without claiming Sheet delivery
+ok 17 - invalid webhook override returns unavailable without claiming Sheet delivery
+  ---
+  duration_ms: 1.290799
+  type: 'test'
+  ...
+# Subtest: rejects HTTPS webhooks that do not point to existing Google Apps Script endpoint
+ok 18 - rejects HTTPS webhooks that do not point to existing Google Apps Script endpoint
+  ---
+  duration_ms: 0.47917
+  type: 'test'
+  ...
+# Subtest: original Internet4All field names, receipt prefix and FindInternetNow source survive forwarding
+ok 19 - original Internet4All field names, receipt prefix and FindInternetNow source survive forwarding
+  ---
+  duration_ms: 1.203919
+  type: 'test'
+  ...
+# Subtest: a webhook error body or HTML response never produces false success
+ok 20 - a webhook error body or HTML response never produces false success
+  ---
+  duration_ms: 2.230049
+  type: 'test'
+  ...
+# Subtest: short inquiry forwards to same existing Apps Script with contact form type and source marker
+ok 21 - short inquiry forwards to same existing Apps Script with contact form type and source marker
+  ---
+  duration_ms: 0.468303
+  type: 'test'
+  ...
+# Subtest: same source marker and consistent field mapping for every submission
+ok 22 - same source marker and consistent field mapping for every submission
+  ---
+  duration_ms: 0.264878
+  type: 'test'
+  ...
+# Subtest: malformed ZIP or state cannot become a valid order; empty acknowledgement never succeeds
+ok 23 - malformed ZIP or state cannot become a valid order; empty acknowledgement never succeeds
+  ---
+  duration_ms: 0.68561
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 566.883486

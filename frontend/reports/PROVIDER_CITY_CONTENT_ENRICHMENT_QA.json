@@ -1,0 +1,72 @@
+{
+  "schema": "fin.provider-city-contrast-enrichment.v1",
+  "original_candidates": 7781,
+  "summary": {
+    "requires_editorial_hold": 74,
+    "existing_specific_answer": 7142,
+    "new_measured_local_contrast": 565
+  },
+  "example_comparisons": [
+    {
+      "page": "/internet/al/crossville/att",
+      "with": "Spectrum",
+      "shared_zips": 2
+    },
+    {
+      "page": "/internet/al/dothan/tmobile",
+      "with": "Xfinity",
+      "shared_zips": 4
+    },
+    {
+      "page": "/internet/al/hissop/att",
+      "with": "Spectrum",
+      "shared_zips": 2
+    },
+    {
+      "page": "/internet/al/hoover/tmobile",
+      "with": "Spectrum",
+      "shared_zips": 3
+    },
+    {
+      "page": "/internet/al/mobile/brightspeed",
+      "with": "Xfinity",
+      "shared_zips": 6
+    },
+    {
+      "page": "/internet/al/northport/tmobile",
+      "with": "Xfinity",
+      "shared_zips": 3
+    },
+    {
+      "page": "/internet/al/pell-city/att",
+      "with": "Brightspeed",
+      "shared_zips": 3
+    },
+    {
+      "page": "/internet/al/pell-city/verizon",
+      "with": "Brightspeed",
+      "shared_zips": 3
+    },
+    {
+      "page": "/internet/al/pell-city/tmobile",
+      "with": "Brightspeed",
+      "shared_zips": 3
+    },
+    {
+      "page": "/internet/al/prichard/xfinity",
+      "with": "AT&T",
+      "shared_zips": 4
+    },
+    {
+      "page": "/internet/al/scottsboro/att",
+      "with": "Spectrum",
+      "shared_zips": 2
+    },
+    {
+      "page": "/internet/al/valley-grande/att",
+      "with": "Spectrum",
+      "shared_zips": 2
+    }
+  ],
+  "source_note": "ZIP co-reporting, not a shared-address promise; no added price claims"
+}

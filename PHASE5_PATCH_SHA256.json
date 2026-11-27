@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.js": "b2421ad309013c7efdca6460843f75cd9b899fa044bec5a68885da2948da7184",
+  "frontend/src/pages/Explore/ExplorePage.jsx": "02abd5502947b9c85c323310475358b9d6f4d36b1cb06a60476726087db231db",
+  "frontend/src/pages/Home/HomeHero.jsx": "7eac54687dd56202a813445e5c8c1f9dc2ffde4cf53d8fd253e4d03bf9107045",
+  "frontend/src/components/map/SignalLensPanel.jsx": "b6f66124886c2f2cb25cb0bd93e1918a6eb9d2acc5c79dcb20f857f0ec103990",
+  "frontend/src/components/map/MapCanvas.jsx": "69baa95028b03a260ede8a0cd4158f7a65df41e6e0447c1f96f5c8b6c9d54b5f",
+  "frontend/src/components/map/engine/signalEngine.js": "0894cea4060d059c8ffb96f1fda6da0365642ea7ae6ef5da676c1ff53ff31a2f",
+  "frontend/src/components/map/engine/registry.js": "84459b9d569c2754740ae7e6b1b02bedc570a0b3461833c41904108d3160af7b",
+  "frontend/src/components/map/engine/override.mjs": "1e99737c7e6e5d0cdf0f992ab82ebcf50104dd10cae19bd444612d6485d8116a",
+  "frontend/src/components/map/engine/nationalRadarBridge.js": "3dc4d57ea0aa42cce8befe88148ae78e4c0a65ad65a13693bfdad2202254f499",
+  "frontend/src/components/map/engine/explorerCoverage.mjs": "08e5c9599f410d626c53c5edaf3e08ad889e3493f35b3f2f6cac053417cc3353",
+  "frontend/src/vendor/signal-engine/src/SignalG2Map.mjs": "2000012617f03624a0ce236449f54db0f6c404b8389f4a4e5560dccb3c5a6173",
+  "frontend/public/signal/radar/radarV9NationalRuntime.js": "a342f19e1efcd574863e4c78f3068318416b6eb8268636e9c3ef4a88f13e4c68",
+  "frontend/scripts/build-signal-explorer-evidence.py": "7ef0784256afba5f8e45cc7e6977a13cac1d0249b76074eda544d85ac466f3ec",
+  "frontend/tests/phase5-signal-explorer.test.mjs": "7daf41ddad0c2c3ca00e285a77ff26f38bebade453c4c62f774e895b87d552cf",
+  "frontend/tests/phase1-geographic-outlines.test.mjs": "00d676ee8da39f59d7859ddc7beee4a722616fc7536e02ad98e9366e915fc19e",
+  "frontend/public/signal/assets/explorer/fixed_wireless.json": "f90327f1dbd915403de0f1df60fb9e0cf9f3989697b0c3928dffa27cfa63b464",
+  "frontend/public/signal/assets/explorer/satellite.json": "6426a4ac3e2f1ab4f9c8194a4229c8b2ff0f1120bd823261562a264988f965e2",
+  "frontend/public/signal/assets/explorer/dsl.json": "9d4dc70192ca894c2a41e317446b2c9ff71c303a829bcded9967cb37959db931",
+  "frontend/release-evidence/phase5-signal-explorer/README.md": "70e8b9c7af95a3842ac646d365529c38880993f8bfbf93f0b9c92cffc5d819cf",
+  "frontend/release-evidence/phase5-signal-explorer/targeted-tests.log": "ac8f5d4894ca058e2449e40e6c09a066a4ec42845ae5f39ebd46cc6e99d1e422"
+}

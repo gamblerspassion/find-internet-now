@@ -1,0 +1,42 @@
+[
+  {
+    "file": "national-network-hero-mobile-480.webp",
+    "width": 480,
+    "height": 320,
+    "bytes": 66342,
+    "ssim_against_resized_original": 0.95406,
+    "original_bytes": 282102
+  },
+  {
+    "file": "national-network-hero-mobile-768.webp",
+    "width": 768,
+    "height": 512,
+    "bytes": 155318,
+    "ssim_against_resized_original": 0.97169,
+    "original_bytes": 282102
+  },
+  {
+    "file": "national-network-hero-mobile-960.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 226944,
+    "ssim_against_resized_original": 0.97774,
+    "original_bytes": 282102
+  },
+  {
+    "file": "national-network-hero-1120.webp",
+    "width": 1120,
+    "height": 630,
+    "bytes": 182554,
+    "ssim_against_resized_original": 0.98016,
+    "original_bytes": 315558
+  },
+  {
+    "file": "national-network-hero-1440.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 274088,
+    "ssim_against_resized_original": 0.98414,
+    "original_bytes": 315558
+  }
+]

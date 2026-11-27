@@ -1,0 +1,6 @@
+state,visitor_city_url,current_source_place_url,visitor_current_zip_count,formal_source_zip_count,formal_source_research_zips,next_action
+TN,/internet/tn/nashville,/internet/tn/nashville-davidson-metropolitan-government-balance,2,26,26,Compare actual Census place geometry and ZIP relationships; replace or redirect duplicate route only after content ownership established.
+IN,/internet/in/indianapolis,/internet/in/indianapolis-city-balance,1,35,35,Compare actual Census place geometry and ZIP relationships; replace or redirect duplicate route only after content ownership established.
+ID,/internet/id/boise,/internet/id/boise-city,2,8,8,Compare actual Census place geometry and ZIP relationships; replace or redirect duplicate route only after content ownership established.
+GA,/internet/ga/macon,/internet/ga/macon-bibb-county,2,10,10,Compare actual Census place geometry and ZIP relationships; replace or redirect duplicate route only after content ownership established.
+HI,/internet/hi/honolulu,/internet/hi/urban-honolulu,2,9,9,Compare actual Census place geometry and ZIP relationships; replace or redirect duplicate route only after content ownership established.

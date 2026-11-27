@@ -1,0 +1,13 @@
+{
+  "state": "NJ",
+  "source_rows_scanned": 867310,
+  "source_rows_joined": 867296,
+  "source_rows_unmapped": 14,
+  "mapped_zctas": 598,
+  "provider_technology_zip_records": 5560,
+  "compressed_objects": 20,
+  "compressed_bytes": 61035,
+  "low_speed_records_below_100mbps": 689,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

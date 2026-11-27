@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: DSL price and checkout plans are independent of fiber plans
+ok 1 - DSL price and checkout plans are independent of fiber plans
+  ---
+  duration_ms: 1.395057
+  type: 'test'
+  ...
+# Subtest: compensation priority is preserved across DSL and satellite
+ok 2 - compensation priority is preserved across DSL and satellite
+  ---
+  duration_ms: 0.594073
+  type: 'test'
+  ...
+# Subtest: ZIP overlay preserves fiber-first decision, removes restricted Xfinity and retains tracked handoff
+ok 3 - ZIP overlay preserves fiber-first decision, removes restricted Xfinity and retains tracked handoff
+  ---
+  duration_ms: 1.424922
+  type: 'test'
+  ...
+# Subtest: city candidate technology resolves mixed market to fiber, not duplicate DSL cards
+ok 4 - city candidate technology resolves mixed market to fiber, not duplicate DSL cards
+  ---
+  duration_ms: 0.511789
+  type: 'test'
+  ...
+# Subtest: all generated ZIP overlays use only paid program names, valid scope, and non-qualified requests
+ok 5 - all generated ZIP overlays use only paid program names, valid scope, and non-qualified requests
+  ---
+  duration_ms: 51.767874
+  type: 'test'
+  ...
+# Subtest: research references use exact operator IDs, never name matching
+ok 6 - research references use exact operator IDs, never name matching
+  ---
+  duration_ms: 0.727624
+  type: 'test'
+  ...
+# Subtest: partner order and price paths are isolated
+ok 7 - partner order and price paths are isolated
+  ---
+  duration_ms: 0.200943
+  type: 'test'
+  ...
+# Subtest: retail siblings and region-specific identities remain distinct
+ok 8 - retail siblings and region-specific identities remain distinct
+  ---
+  duration_ms: 0.117757
+  type: 'test'
+  ...
+# Subtest: fiber rate does not leak into copper-only market
+ok 9 - fiber rate does not leak into copper-only market
+  ---
+  duration_ms: 0.148063
+  type: 'test'
+  ...
+# Subtest: reference values are valid and sourced and cannot create checkout metadata
+ok 10 - reference values are valid and sourced and cannot create checkout metadata
+  ---
+  duration_ms: 0.356006
+  type: 'test'
+  ...
+# Subtest: existing cards only show informational references in research mode and maintain research action
+ok 11 - existing cards only show informational references in research mode and maintain research action
+  ---
+  duration_ms: 0.420122
+  type: 'test'
+  ...
+# Subtest: an archived fiber record cannot replace an expressly selected DSL request
+ok 12 - an archived fiber record cannot replace an expressly selected DSL request
+  ---
+  duration_ms: 2.052507
+  type: 'test'
+  ...
+# Subtest: all speed city replacement data is explicit and contains no address-qualified offers
+ok 13 - all speed city replacement data is explicit and contains no address-qualified offers
+  ---
+  duration_ms: 160.576223
+  type: 'test'
+  ...
+# Subtest: malformed downstream response fails closed instead of claiming inquiry success
+ok 14 - malformed downstream response fails closed instead of claiming inquiry success
+  ---
+  duration_ms: 1.334017
+  type: 'test'
+  ...
+# Subtest: ZIP provider results favor recognizable wired services, but preserve map identity and honest offer states
+ok 15 - ZIP provider results favor recognizable wired services, but preserve map identity and honest offer states
+  ---
+  duration_ms: 85.022516
+  type: 'test'
+  ...
+# Subtest: different connection products retain distinct source identities and current offers are always first
+ok 16 - different connection products retain distinct source identities and current offers are always first
+  ---
+  duration_ms: 21.164991
+  type: 'test'
+  ...
+# Subtest: city shopping uses actual provider-city data, not raw company IDs, and offers full navigation
+ok 17 - city shopping uses actual provider-city data, not raw company IDs, and offers full navigation
+  ---
+  duration_ms: 0.867825
+  type: 'test'
+  ...
+# Subtest: all publicly reachable informational routes have SSR loaders and static assets retain priority
+ok 18 - all publicly reachable informational routes have SSR loaders and static assets retain priority
+  ---
+  duration_ms: 0.462756
+  type: 'test'
+  ...
+# Subtest: online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices
+ok 19 - online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices
+  ---
+  duration_ms: 0.689216
+  type: 'test'
+  ...
+# Subtest: the shipped app provides native provider-city, city, ZIP, comparison and online request routes
+ok 20 - the shipped app provides native provider-city, city, ZIP, comparison and online request routes
+  ---
+  duration_ms: 0.590468
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 425.885034

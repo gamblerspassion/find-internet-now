@@ -1,0 +1,31 @@
+provider,plan,speed_mbps,archived_baseline_price,approved_oct_26_price,action
+frontier,Fiber 1 Gig,1000,49.99,64.99,USE_APPROVED_OCT_26
+frontier,Fiber 2 Gig,2000,64.99,79.99,USE_APPROVED_OCT_26
+frontier,Fiber 200,200,,29.99,USE_APPROVED_OCT_26
+frontier,Fiber 5 Gig,5000,89.99,104.99,USE_APPROVED_OCT_26
+frontier,Fiber 7 Gig,7000,109.99,124.99,USE_APPROVED_OCT_26
+kinetic,100M,100,,19.99,USE_APPROVED_OCT_26
+kinetic,1G,1000,,39.99,USE_APPROVED_OCT_26
+kinetic,2G,2000,,59.99,USE_APPROVED_OCT_26
+kinetic,300M,300,,29.99,USE_APPROVED_OCT_26
+kinetic,Fiber 1 Gig,1000,64.99,,USE_APPROVED_OCT_26
+kinetic,Fiber 100,100,24.99,,USE_APPROVED_OCT_26
+kinetic,Fiber 2 Gig,2000,69.99,,USE_APPROVED_OCT_26
+kinetic,Fiber 500,500,39.99,,USE_APPROVED_OCT_26
+kinetic,Fiber Max/Max up to 2G,2000,,79.99,USE_APPROVED_OCT_26
+optimum,Fiber 1 Gig,1000,45.0,55,USE_APPROVED_OCT_26
+optimum,Fiber 2 Gig,2000,80.0,65,USE_APPROVED_OCT_26
+optimum,Fiber 300,300,25.0,35,USE_APPROVED_OCT_26
+optimum,Fiber 5 Gig,5000,120.0,,USE_APPROVED_OCT_26
+optimum,Fiber 8 Gig,8000,150.0,,USE_APPROVED_OCT_26
+earthlink,Fiber 1 Gig,1000,39.95,74.95,USE_APPROVED_OCT_26
+earthlink,Fiber 100,100,49.95,39.95,USE_APPROVED_OCT_26
+earthlink,Fiber 2 Gig,2000,119.95,109.95,USE_APPROVED_OCT_26
+earthlink,Fiber 300,300,54.95,49.95,USE_APPROVED_OCT_26
+earthlink,Fiber 5 Gig,5000,189.95,149.95,USE_APPROVED_OCT_26
+earthlink,Fiber 500,500,,54.95,USE_APPROVED_OCT_26
+earthlink,Wireless Home Internet,200,55.0,,USE_APPROVED_OCT_26
+brightspeed,Fiber 1 Gig,1000,49.99,79.99,USE_APPROVED_OCT_26
+brightspeed,Fiber 2 Gig,2000,69.99,89.99,USE_APPROVED_OCT_26
+brightspeed,Fiber 500,500,39.99,59.99,USE_APPROVED_OCT_26
+brightspeed,Fiber 8 Gig,8000,89.99,,USE_APPROVED_OCT_26

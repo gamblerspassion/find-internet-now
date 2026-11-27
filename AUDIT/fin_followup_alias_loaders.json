@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "route": "/internet/mo/o-fallon",
+      "geoid": "2954074",
+      "overview": true,
+      "researchSourceSlug": "ofallon",
+      "commercialOverviewRetained": true
+    },
+    {
+      "route": "/internet/id/coeur-d-alene",
+      "geoid": "1616750",
+      "overview": true,
+      "researchSourceSlug": "coeur-dalene",
+      "commercialOverviewRetained": true
+    }
+  ]
+}

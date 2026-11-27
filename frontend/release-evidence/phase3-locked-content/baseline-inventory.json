@@ -1,0 +1,23 @@
+{
+  "candidateSha256": "e370498acda1f4a255427618a6761a58f8ee251a64136c9a5ab6df256a5f2f92",
+  "familyCounts": {
+    "city": 28589,
+    "comparison": 18,
+    "neighborhood": 16332,
+    "provider": 14,
+    "provider_city": 6849,
+    "provider_state": 256,
+    "static": 78,
+    "zip": 3645
+  },
+  "sourceReviewCounts": {
+    "city": 28568,
+    "comparison": 18,
+    "neighborhood": 14948,
+    "provider": 14,
+    "provider_city": 6849,
+    "provider_state": 256,
+    "static": 78,
+    "zip": 3645
+  }
+}

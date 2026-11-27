@@ -1,0 +1,151 @@
+{
+  "schema": "fin.city-comparisons-from-fcc-v1",
+  "reviewed": 149,
+  "enriched": 137,
+  "newly_enriched_in_this_run": 2,
+  "already_enriched": 135,
+  "held_previous_nonlocal_comparison": 9,
+  "held_no_distinct_numeric_contrast": 12,
+  "changed_state_files": 6,
+  "changed_files": [
+    "public/data/overviews/cities_by_state/CO.json",
+    "public/data/overviews/cities_by_state/WA.json",
+    "public/data/overviews/cities_by_state/PA.json",
+    "public/data/overviews/cities_by_state/ND.json",
+    "public/data/overviews/cities_by_state/VA.json",
+    "public/data/overviews/cities_by_state/AR.json"
+  ],
+  "held_cities": [
+    {
+      "state": "AR",
+      "city": "Midway",
+      "slug": "midway",
+      "zips": [
+        "71941",
+        "72651"
+      ]
+    },
+    {
+      "state": "CA",
+      "city": "Robbins",
+      "slug": "robbins",
+      "zips": [
+        "95645",
+        "95676"
+      ]
+    },
+    {
+      "state": "CO",
+      "city": "Coal Creek",
+      "slug": "coal-creek",
+      "zips": [
+        "80403",
+        "81221"
+      ]
+    },
+    {
+      "state": "ID",
+      "city": "Pocatello",
+      "slug": "pocatello",
+      "zips": [
+        "83201",
+        "83205",
+        "83206",
+        "83209"
+      ]
+    },
+    {
+      "state": "ND",
+      "city": "Fort Totten",
+      "slug": "fort-totten",
+      "zips": [
+        "58335",
+        "58370"
+      ]
+    },
+    {
+      "state": "PA",
+      "city": "Coaldale",
+      "slug": "coaldale",
+      "zips": [
+        "16679",
+        "18218"
+      ]
+    },
+    {
+      "state": "PA",
+      "city": "Pleasantville",
+      "slug": "pleasantville",
+      "zips": [
+        "15521",
+        "16341"
+      ]
+    },
+    {
+      "state": "VA",
+      "city": "Belle Haven",
+      "slug": "belle-haven",
+      "zips": [
+        "22307",
+        "23306"
+      ]
+    },
+    {
+      "state": "VA",
+      "city": "Claremont",
+      "slug": "claremont",
+      "zips": [
+        "23881",
+        "23899"
+      ]
+    },
+    {
+      "state": "VA",
+      "city": "Rose Hill",
+      "slug": "rose-hill",
+      "zips": [
+        "22310",
+        "24281"
+      ]
+    },
+    {
+      "state": "WA",
+      "city": "Clear Lake",
+      "slug": "clear-lake",
+      "zips": [
+        "98235",
+        "98328"
+      ]
+    },
+    {
+      "state": "WA",
+      "city": "Port Hadlock-Irondale",
+      "slug": "port-hadlock-irondale",
+      "zips": [
+        "98325",
+        "98339"
+      ]
+    }
+  ],
+  "sample_enriched": [
+    {
+      "state": "ND",
+      "city": "Jamestown",
+      "slug": "jamestown",
+      "metric": "cable",
+      "lower_zip": "58401",
+      "higher_zip": "58405",
+      "difference": 21.6
+    },
+    {
+      "state": "VA",
+      "city": "Radford",
+      "slug": "radford",
+      "metric": "fiber",
+      "lower_zip": "24141",
+      "higher_zip": "24142",
+      "difference": 14.92
+    }
+  ],
+  "source_note": "Direct local FCC ZIP network evidence only. Full residential eligibility is not claimed. Distinct measured comparisons generated only when meaningful difference exists."
+}

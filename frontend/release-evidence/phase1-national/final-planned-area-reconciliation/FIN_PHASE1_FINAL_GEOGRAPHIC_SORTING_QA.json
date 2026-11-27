@@ -1,0 +1,18 @@
+{
+  "planned_rows_preserved": 6287,
+  "counts": {
+    "CITY_DEFINED_NEIGHBORHOOD_WITH_VERIFIED_POLYGON": 485,
+    "NAMED_AREA_SOURCE_POINT_INSIDE_PARENT_CITY": 4224,
+    "NAMED_AREA_OUTSIDE_CITY_UNINCORPORATED_OR_UNRESOLVED": 498,
+    "NAMED_AREA_POINT_IN_SEPARATE_CENSUS_PLACE": 257,
+    "SEPARATE_CENSUS_PLACE_NOT_NEIGHBORHOOD": 199,
+    "NAMED_AREA_POINT_IN_ANOTHER_EXISTING_CITY": 622,
+    "PARENT_CITY_GEOGRAPHY_UNVERIFIED": 1,
+    "HISTORICAL_PLACE_ID_REQUIRES_CURRENT_IDENTITY_CHECK": 1
+  },
+  "classifications_are_based_on_source_point_not_full_neighborhood_boundaries": true,
+  "no_original_area_routes_deleted": true,
+  "no_new_indexing_approved": true,
+  "no_automated_redirects": true,
+  "known_alternate_city_routes_count": 622
+}

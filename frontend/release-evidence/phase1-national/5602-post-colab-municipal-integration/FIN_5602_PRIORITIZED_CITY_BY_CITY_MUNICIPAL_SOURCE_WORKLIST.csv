@@ -1,0 +1,657 @@
+parent_city_url,state,planned_records,new_city_sourced_polygons_integrated,needs_targeted_local_boundary_source,overture_license_or_identity_review,municipal_name_variants_held,examples_unmapped
+/internet/tx/houston,TX,294,0,280,14,0,Airline Estates | Airline Terrace | Aldine Meadows | Allen Farms | Almeda Genoa | Almeda Manor | Antoine Forest Estates | Arbor Oaks | Armstrong Place | Ashford Forest | Ashford Park | Ashford Village | Bammel | Barclay Place | Barker | Barkley Circle | Barkley Square South | Bay Glen | Bay Knoll | Bay Point | Bayou Estates | Bear Creek Village | Bell Meads | Bellaire Junction | Bellaire West | Bentwood West | Blue Bell Place | Blueridge | Bradford Colony | Braeburn Glen | Brays Village East | Briar Vista | Briargrove | Briarvilla | Brook Smith | Brookhaven | Brookhollow | Brookline | Buckner 
+/internet/il/chicago,IL,219,34,180,5,0,Aldine Square | Andersonville | Arcade Row | Archer Limits | Armour Patch | Auburn Park | Avalon Highlands | Back of the Yards | Becks Park | Belgravia Terrace | Belmont Park | Berkeley Cottages | Beverly Hills | Bohemian California | Bowmanville | Boystown | Brainerd | Bricktown | Brookdale | Brookline | Bucktown | Buena Park | Burnham Place | Cabrini Addition | California Park | Calumet | Canal Trustees | Canalport | Canaryville | Carl Sandburg Village | Carpenters Addition | Carville | Cedar Lawn | Central Park | Central Station | Chatham Fields | Cheltenham | Chester Highlands | Chinatown 
+/internet/az/phoenix,AZ,169,0,169,0,0,A and F Trailer Park | A-1 Trailer Park | Adobe | Adobe Mountain Trailer Park | Aristocrat Trailer Park | Basking Ridge | Bell Acres Mobile Home Park | Bell Casas Mobile Home Estates | Biltmore Villas | Blue Palm Mobile Home Park | Boulder Ridge Mobile Home Park | Brandywine | Broadway Trailer Court | Bronze Boot | Cactus | Cactus Cove Trailer Park | Camelback Trailer Ranch | Canyon Trails Mobile Home Park | Canyon Village | Cartwright | Casa de Francisco Mobile Home Park | Catalina Village | Cataline Village Mobile Home Park | Centura West | Chapparal Mobile Village | Chris-Town Travel Traile
+/internet/nc/charlotte,NC,128,0,112,16,0,Allen Hills | Amarillo Park | Arlington | Ashley Park | Autumnwood | Beverly Woods | Beverly Woods East | Biddleville | Bishops Ridge | Brandon | Brookfield | Carmel Commons | Carmel Park | Carmel Woods | Castleton Gardens | Chantilly | Chateau Woods | Cherry | College Downs | Colonial Heights | Colony Acres | Cotswold | Country Roads | Coventry Woods | Crater Park | Darby Acres | Deerwood | Derita Woods | Devonshire | Dilworth | Druid Hills | Easthaven | Elizabeth | Elliot Acres | Enderly Park | Evergreen Park | Fairfax Woods | Falcon Bridge | Firestone | Forest Rawtucket | Four Seasons | Fou
+/internet/la/baton-rouge,LA,92,0,92,0,0,Acadiana | Afton Oaks | Ardenwood | Bakerfield | Brandon Hollow | Brightside Park | Buffwood | Camelot | Capital Heights | Capitol View | Clearmont | College Park | Country Manor | Crestworth | Dayton | Dent Terrace | Donwood | East Dayton | Essen Plaza | Executive Park | Fairmont | Fairwoods | Florida Plaza | Floyd Place | Forest Oaks | Harwich | Heatherstone | Highland Farms | Howell Park Terrace | Hyacinth Terrace | Inniswold Estates | Jefferson Terrace | Jordan Terrace | Kleinert | Lake Forest Park | Longwood | Magnolia Ridge | Magnolia Terrace | Marwede | Mayfair Park North | McGehee Plac
+/internet/wa/seattle,WA,91,0,84,7,0,Adams | Alki | Atlantic | Ballard | Beacon Hill | Belltown | Blue Ridge | Briarcliff | Broadway | Capitol Hill | Carlton Park | Cascade | Cedar Park | Central Area | Central Business District | Chelsea | Chinatown-International District | Crown Hill | Delridge | Dunlap | East Queen Anne | Eastlake | Fairmount Park | Fauntleroy | First Hill | Fremont | Gatewood | Genesee | Georgetown | Green Lake | Greenwood | Hawthorne Hills | High Point | Highland Park | Holly Park | International District | Kenwood | Lake City | Laurelhurst | Lawton | Lawton Park | Leschi | Lower Queen Anne | Loyal Heights |
+/internet/pa/philadelphia,PA,133,50,75,4,4,Abbotsford Homes | Alden Park Manor | Allegheny West | Allen Lane | Angora | Ashton Wooden Bridge | Bartram Village | Bell Road (historical) | Bella Vista | Blue Grass | Carpenter | Cedar Grove | Cedar Park | Center City | Chestnut Wood Village | Chopersville | Crescentville | Crestmont Farms | Delaire Landing | East Mount Airy | Eastwick | Elmwood | Fishers | Fitler | Franklinville | Girard Estate | Glen Willow | Hartranft | Hawthorne | High Rue | Holme Circle | Ivy Hill | Kensington | Lagrange | Lawn Crest | Lexington Park | Lower Moyamensing | Manayunk | Mantua | Modena Park | Mount Airy | 
+/internet/al/montgomery,AL,74,0,74,0,0,Arrowhead | Bellehurst | Bellwood Plantation | Brickdale Estates | Brookview Manor | Capitol Heights | Carol Villa | Cleveland Meadows | Clisby Park | Cloverland | College Grove | Dalraida | Druid Hills | Eastern Meadows | Eastmont | Eastwood Farms | Edgemont Heights | Elsmeade | Garden Square | Gay Meadows | Gibbs Village | Gladlane Estates | Greater Washington Park | Gunter Grove | Halcyon | Highland Gardens | Highland Village | Highpoint Estates | Hillwood West | Johnstown | Johnstown East | King Hill | Landmarks | Lynwood Terrace | Maxwell Heights | Mayfair | McGehee Estates | Memorial Hei
+/internet/ny/new-york,NY,79,4,73,1,1,Alphabet City | Amalgamated Dwellings | Bowery | Carnegie Hill | Civic Center | Colonial Park Houses | Delano Village | Diamond District | Dumbo | Dyckman Houses | East River Houses | Esplanade Gardens | Flatiron District | Fort George | Franklin Houses | Fulton Ferry | Gashouse District | Governor Alfred E Smith Houses | Gracie Square | Greenwich Village | Hamilton Heights | Hamilton Houses | Harlem River Houses | Harsenville (historical) | Hester - Allen Turnkey Housing | Highbridge Houses | Hillman Housing | Hudson Square | James Weldon Johnson Houses | Kips Bay | Knickerbocker Village | Ko
+/internet/ca/san-francisco,CA,71,0,67,4,0,Alamo Square | Amanico Ergina Village | Anza Vista | Balboa Terrace | Bayview District | Castro | Central Sunset | Central Waterfront | China Basin | Civic Center | Clarendon Heights | Cole Valley | Cow Hollow | Crocker Amazon | Diamond Heights Village | Doelger City | Dogpatch | Downtown | Duboce Triangle | Eldton | Embarcadero | Fisherman's Warf | Fishermans Wharf | Forest Hill | Fort Mason | Fort Winfield Scott | Friendship Village | Glenridge | Gold Mine Hill | Golden Gate Heights | Hunters Point | Jordan Park | Laguna Heights | Lake District | Laurel Heights | Little Italy | Little Osaka 
+/internet/ut/salt-lake-city,UT,66,0,66,0,0,Albert Place | Arlington Hills | Arlington Park | Bamberger Addition | Bonneville on the Hill | Burlington Addition East | Burlington Addition West | Byers and Tolles Addition | Canon Road | Catherine Circle | Clark Learning Office Center | Clover Crest Number 2 | Clover Crest Number 3 | Cloverwood | Coates and Corums South Gale | Cookes | Deskys | Dunfords | Edwards | Federal-Heights | Fraternity Park | Geneva Addition | Germania Gardens | Glendale Addition | Glenn | Grand View | Hunters | Jefferson Street | Kabis and Myers | Majestic Village | Mandalay Terrace | Mar Vian | Mead Circle | Nobh
+/internet/ca/los-angeles,CA,64,0,61,3,0,Aliso Village | Alla | Alsace | Angelino Heights | Avalon Gardens | Baird Park | Baldwin Hills | Baldwin Hills/Crenshaw | Boston Heights | Brooklyn Heights | Butte Street Junction | Carthay Circle | Carthay Square | Cienega | City Terrace | Country Club Park | Culver Garden | Cypress Grove | Dayton Avenue | Glendale Junction | Graham | Hacienda Village | Hacienda Village (subdivision) | Historic Filipinotown | Hollywood Heights | Home Junction | Jefferson | Jordan Downs | La Brea | Lafayette Square | Little Ethiopia | Little Tokyo | Miracle Mile | Mission Junction | Nadeau | Naud Junction | Ne
+/internet/nc/fayetteville,NC,57,0,57,0,0,Arran Hills | Arran Lakes | Arran Lakes North | Ascot II | Breezewood Acres | Bridle Creek | Broad Acres | Broadell | Cade Hill | Country Club North | Crystal Park | Decker Heights | Eccles Park | Edenroc | Fairview Park | Glenbrook | Glenhaven | Hermitage | Highland Acres | Highland Village | Hillendale | Hollywood | Hollywood Heights | Howard Acres | Lake Shores | Lake Valley | Loch Lommond | Lockwood | Mayfair | Myrtle Hill | North Point Village | Oakland | Pinewood Lakers | Pleasant Acres | Quail Ridge | Queensdale | Rollingwood | Sadie Heights | Savoy Heights | Seabrook Hills | Shadowlawn
+/internet/nc/raleigh,NC,80,0,55,25,0,All Star Mobile Home Park | Anderson Heights | Biltmore Hills | Birchwood Hills Estates | Boylan Heights | Brentwood Village | Budleigh | Cameron Park | Candero | Cedar Hills Estates | Chippenhaven Square | Coley Forest | Country Club Houses | Country Club View | Country Life Estates | Deblyn Park | Drewry Hills | Eden Forest | Fairfax Hills | Fairview Hills | Farrior Hills | Georgetown | Glen Eden | Glen Forest | Green Springs Mobile Park | Hayes Barton | Hearthstone | Heather Hills | Hickory Hollow | Hinton | Hopedale | Hunters Creek West | Kenmore | Kent Garden | Lake Anne | Lakemont | Lamb
+/internet/al/huntsville,AL,51,0,51,0,0,Ardmore Estates | Bel Air Estates | Bellemeade | Bluewood Estates | Byrd Springs | Cherry Creek | Country Club Gardens | Country Club Park | Davis Hills Estates | Eastridge | English Terrace | Fagen Springs Estates | Gentily Forest | Glen Park | Grove Park | Grove View Acres | Hillmont | Hillview Acres | Kildere Estates | Lily Flagg | Lynwood Gardens | Madison Highlands | Madison Point | Meadow Lane Estates | Meadow Trace | Mountain Gap Estates | Mountain Heights | Oak Leaf | Oakwood | Parkwood Estates | Pearsall Gardens | Regent Forest | Rocky Top Estates | Rolling Meadows | Russell Hill | Ry
+/internet/nc/greensboro,NC,46,0,46,0,0,Battle Forest | Beechcroft | Bluford Heights | Brookwood Gardens | Carriage Hills | Clinton Hills | Country Park Acres | Cumberland | Dellwood Park | Dudley Heights | Englewood Forest | Forest Valley | Friendly Acres | Friendly Homes | Friendswood | Garden Homes | Green Valley | Greenfield | Greenhaven | Guilford Hills | Hamilton Forest | Hamilton Hills | Hillsdale Park | Hunter Hills | Jefferson Gardens | Lawndale Homes | Lincoln Heights | Madison Woods | Meadowood Homes | North Hills | O Henry Oaks | Oaks West | Pennydale | Quaker Acres | Random Woods | Rolling Roads | Shannon Woods | Smith 
+/internet/al/mobile,AL,44,0,44,0,0,Acropolis Heights | Alderbrook | Belle Chene | Belvedere | Bridlewood | Burma Hills | Cambridge Estates | Canebrake | Canterbury Heights | Carriage Hills | Chesterfield Estates | Cottage Hill Estates | Country Squire Estates | Crestview | Dawes Point | Deerwood | Eau Claire Estates | El Monte | Forest Highlands | Glen Acres | Gulf Dale | Hillsdale Heights | Huntleigh Woods | Lansdowne | Lebaron Woods | Lourdes | Michele Estates | Norwood | Oakwood Estates | Overlook Estates | Park Forest | Parkview Estates | Pine Run | Plateau | Princeton Woods | Regency | Sherwood | Skyland Park Estates | Smi
+/internet/ga/columbus,GA,41,0,41,0,0,Andrew Woods | Averett Woods | Avondale Heights | Beallwoods | Booker Washington Heights | Boxwood Estates | Brookridge | Brookstone | Candlestick | Carriage Estates | Carver Heights | Cheshire Valley | City View Heights | Crescent Ridge | Cusseta Heights | Dimon Head | East Lakes | Esquiline Heights | Floyd Grove | Forestdale | Franklin Acres | Hillbrook Estates | Holly Hills | Holly Woods | Hunters Court | Innsbrook | Kingston | Lake Oliver Estates | Levy | Maridale Estates | Merrywood | North Kingston | North Oaks | Pembrook | Spring Lake | Sunshine Acres | Valley Hills | Wesley Heights | W
+/internet/tn/chattanooga,TN,41,0,41,0,0,Alpine Heights | Austin Farm | Battery Heights | Belvoir Terrace | Brainerd Park | Brookfield | Capital Heights | Claremont | Colonial Village | Concord Heights | Creekwood Terrace | East Brainerd | Easton Terrace | Eastwood Acres | Ela Wada Terrace | Engleton Heights | Fairhills | Foxwood Heights | Glenmar Hills | Hampton Heights | Hillsboro Heights | Holiday Hills | Logan Heights | Mana Estates | Milbro Heights | Mountain Ridge | Mountainwood | Norcross Hills | North Brainerd | North Tower Forest | Pineoak Heights | Poindexter Heights | Regency Place | Royal Oaks | Shawnee Park | South Brain
+/internet/al/tuscaloosa,AL,40,0,40,0,0,Alpine Hills | Banks Villa East | Berkley Hills | Camile Terrace | Carolwood | Carolwood Estates | Dearing Place | East End | Eastover | Georgena Terrace | Graceland Acres | Hillswood | Huntington Place | Ingleside Village | Jerusalem Heights | Lake Front Village | Laurel Hills | Loganwood | Meadow Lawn | Monterey Drive | North Valley Acres | Northcliff | Northcrest | Parkside | Parkview | Ridgeland | Rosedale | Rosedale Courts | Running Brook | Sartains Ridgecrest Subdivision | Skyland Park | Sutton Place | Telmar Subdivision | The Staffords | The Vineyards | Timberlane | West Haven | Whisper
+/internet/tx/san-antonio,TX,40,0,39,1,0,Arsenal | Beckmann | Bel Meade | Bergs Mill | Boldtville | Columbia Heights | Dominion | Eastwood Village | Fort Sam Houston | Fratt | Government Hill | Harvard Place / Eastlawn | Heafer | Hilltop | Historic Gardens | Kelland Heights | Kentwood Manor | King William | Lackland Air Force Base | Lackland City | Lackland Heights | Lackland Terrace | Leon Springs | Longhorn | North Loop | Oakland Estates | Palo Alto Heights | Palo Alto Park | Phoenix | Robards | Salado Junction | San Jose | Shorts Corner | Skyline Park | Terrell Wells | Valley Hi | West Fort | Westwood Village | Wetmore | Withers
+/internet/la/shreveport,LA,38,0,38,0,0,Bellaire | Broadmoor Terrace | Broadview | Century Park | Chasewood | Coleman Park | Cross Lake Hills South | Deep Woods | Dorian Terrace | Elkins | Fairway Forest | Five Oaks | Forest Oak | Forest Villa | Glendale | Hickory Place | Holly Hill | King Forest | Lakeside Acres | Pine Forest | Pineland Place | Ridgewood | Rosewood Estates | Silver Pine Village | South Towne Heights | Southdowns | Southport Country | Steeple Chase | The Cedars | The Meadows | Twilight Meadows | University Park | West Gate Terrace | Western Hills Estates | Western Hills Village | Westwood Park | Wildwood South | Wil
+/internet/sc/columbia,SC,38,0,37,1,0,Allen Benedict Court | Barhamville Estates | Barony | Booker Washington Heights | Brandywine | Brickyard Village | Charlestowne | Deaswood | Eastmont | Elmwood | Fairfield Arms | Five Points | Foxhall | Galaxy | Hazelwood Acres | Heathwood | Jaggers Terrace | Kilbourne Park | Latimer Manor | Melrose Heights | North Trenholm | North Twenty One Terrace | Old Forest | Old Sandon | Pennington Acres | Ravinwood | Riverview Terrace | Rockbridge | Saint Marks Wood | Sandwood | Saxton Homes | Shandon | Strathaven Forest | University Hill | Village Bond | Wales Garden | Waverly | Yorkshire
+/internet/ar/little-rock,AR,34,0,34,0,0,American Manor | Applegate | Arbor Cove | Azalea Place | Beverly Terrace | Breckenridge | Brownwood Terrace | Colony West | Hickory Hills | Kensington Place | Longlea | McClellan Place | Mesa View | Overlook Park | Parkway Place | Pebble Beach Park | Pecan Lake | Pleasant Forest | Pleasant Valley | Pleasant Valley Estates | Pleasant View | Ponderosa | Rainwood | River Ridge Manor | Rock Creek | Rusty Pines | Saint Charles | Saint Thomas | Sheraton Park | Timber Ridge | Turtle Creek | Westbrook | Windamere | Woodland Hills
+/internet/co/arvada,CO,34,0,34,0,0,Alkire Estates | Alta Vista | Bridle Dale | Cameo Estates | Churchhill Downs | Club Crest | Crestmont Heights | Eldorado Estates | Green Valley | Hackberry Hills | Happy Valley Gardens | Koldeway | Lakeview Meadows | Lamar Heights | Lamplighter | Leyden | Leyden Junction | Lyndale Park | Maplewood Acres | Meadow Lake | Meadow Wood Farms | North Green Valley | Northwood Acres | Oak Park | Oberon Acres | Paradise Acres | Park Slope | Parkway Estates | Sierra Estates | Sierra Vista | Skyline Estates | Sunland | Village of Five Parks | Wood Run
+/internet/ca/san-diego,CA,33,0,33,0,0,Bayside Village | Campland on the Bay Trailer Park | Carmel Mountain Ranch | Clairemont | Clairemont Mesa | County Center | De Anza Trailer Harbor | Del Mar Mesa | Fiesta Shores | Five Points | Fleetridge | Greater Golden Hill | Highlands Mobile Home Park | La Jolla Shores | Los Penasquitos Canyon | Mid-City:City Heights | Mid-City:Eastern Area | Mid-City:Kensington-Talmadge | Midway-Pacific Highway | Military Facilities | Mission Valley | Mount Hope | Overlook | Peninsula | Pleasant Valley Mobile Home Park | Riviera Shores | Riviera Villas | Scripps Miramar Ranch | South Crest | South Encanta
+/internet/dc/washington,DC,56,0,32,24,0,Adams Morgan | Anacostia | Barracks Row | Barry Farms | Bellevue | Benning | Benning Road | Bloomingdale | Brentwood Village | Brightwood | Brookland | Capitol Gateway | Capitol Hill | Capitol Riverfront | Central 14th Street / Spring Road | Central 14th Street / WMATA Northern Bus Barn | Chevy Chase | Chinatown | Cleveland Park | Colorado Triangle | Columbia Heights | Congress Heights | Deanwood | Downtown DC | Dupont Circle | Foggy Bottom | Fort Lincoln | Georgetown | Georgia Avenue / Walter Reed | Glover Park | Golden Triangle | H Street NE | Hillcrest | Ivy City | Kenilworth | Kennedy Stre
+/internet/co/denver,CO,33,0,32,1,0,Alamo Placita | Aurora Heights | Aurora Hills | Bear Valley Heights | Boston Heights | Carmody Estates | Cherry Ridge | Colfax Village | Del Mar | Eastridge | Fountain Side | Friendly Village | Gateway Park | Green Gables | Havana Village | Highland Gardens | Highland Park | Kirkgaard Acres | Lakeview | Magnolia | Mine | Nantucket | Norfolk Glen | Old Towne | Olinger Gardens | Platt Park Neighborhood | Queensborough | Sable | Spivak | Sunnyvale | Vine Street Houses | Westgate | Westside Neighborhood
+/internet/ut/sandy,UT,32,0,31,1,0,Alta Cove at Willow Creek | American Villa | Bell Oaks | Cameo Park | David Street | Del Ruby | Edgemont | Euah Acres | Garth Warner | Glacio Park | Goldcrest | Golden Wood Estates | Green Willows | Heritage Villa | Little Cottonwood | Little Cottonwood East | Mountain Valley | Probe | Quail Valley | Reich Ranches | Ridges of Summer Meadows | Sandia Acres | Sleepy Hollow Lane | Summer Crest | Summer Meadows | The Oakwoods | Villas La Montagne | Washington Square | Willow Cereek Road Terrace | Willow Creek Terrace | Willow Glen | Wright
+/internet/sc/greenville,SC,28,0,28,0,0,Alta Vista | Barksdale | Boyce Lawn | Buxton | Carver Park | Cavalier Heights | Collins Creek | Cope Heights | East Highland Estates | Elleston Acres | Glenwood Acres | Gower Estates | Hillandale | Isaqueena Park | Isbell Heights | Kendall Green | Lake Forest Heights | Laurel Heights | Merchant Estates | Mountain View Homes | New Furman Heights | North Gardens | North Hills | Parkstone | Roosevelt Heights | University Heights | University Ridge Homes | White Oak
+/internet/ca/oakland,CA,27,0,27,0,0,Acorn | Adams Point | Campbell Village | Cleveland Heights | Crocker Highlands | Dimond District | Eastmont | Elmhurst | Fruitvale | Grand Lake | Havenscourt | Leona Heights | Lockwood Gardens | Maxwell Park | Melrose | Merritt | Millsmont | Oak Center | Peralta - Laney | Peralta Villa | Produce and Water Front | Redwood Heights | Rockridge | Seminary Park | Sharfter | Trestle Glen | Uptown
+/internet/il/rockford,IL,27,0,27,0,0,Brewster Heights | Cheyenne Heights | Cleveland Subdivision | Coreys Bluff | Coventry Hills | Coventry Hills East | Factory Addition | Fritchens Subdivision | Gottfred Subdivision | Green View Heights | Greendale | Harrison Avenue Gardens | Hickory Creek | Indian Village | Kishwaukee Subdivision | Lindberg Park | Linview | Lloyd Whale Subdivision | Maywood Manor | Mutimer Subdivision | Normandy Heights | Nottingham Manor | Panorama Valley | Pine Manor | Ravinia Park | Silver Hills | Victory Homes
+/internet/ms/jackson,MS,27,0,27,0,0,Bates Park | Briarcliff | Brookwood Pines | Carriage Hills | Choctaw Village | Dixon Acres | East Manor Estates | Eastover | Forest Green | Forest Park Estates | Garden Park | Highland Meadows | Hope Springs | Leavell woods | Lost Lake | Magnolia Terrace | Melvin Heights | Northwest Hills | Pine Park | Queens Lane | Sherwood Forest | Sunkist | Westchester Hills | Windsor Forest | Wingfield Place | Woodland Hills | Woodville Heights
+/internet/sc/charleston,SC,27,0,27,0,0,Anson Borough Homes | Ashley Hall Manor | Byrnes Downs | Castlewood | Country Club Estates | Dogwood Park | Faber Place | Fetteressa | Forest Acres West | Gadsden Green Homes | Garden Hill | Green Acres | Hibernian Heights | Laurel Park | Marlborough | Murry Hill | Oak Forest | Orleans Estates | Orleans Woods | Plantation Estates | Rosemont | Saint Andrews Heights | Sherwood Forest | The Crescent | Wappo Heights | Wespanee | Wragg Borough Homes
+/internet/co/aurora,CO,27,0,26,1,0,Altura | Apache Mesa | Brookvale | Chadsford | Chapparal | Gun Club Estates | Hallcrafts Village East | Hillcrest | Hillcrest Village | Hoffman Heights (subdivision) | Hutchinson Heights | La Vista | Park East | Park View | Parkborough | Peoria Park | Piney Creek | Piney Creek Ranches | Sableridge | Settlers Village | Somerset Village | Spring Creek Meadows | Stone Ridge Park | Thunderbird Estates | Tollgate | Village Green | Woodrim
+/internet/oh/youngstown,OH,28,0,25,3,0,Boardman | Buckeye Plat | Chaney Circle | Cottage Grove | East High | Erie | Hazelton | Hillcrest | Idora | Kirkhaven | Kirkmere | Lake Newport | Lansingville | Lower Gibson | Mahoning Commons | Mahoning Heights | Mannings Addition | Millcreek Heights | North Heights | Owen White Plat | Park Harbour | Powers Subdivision | Riverbend | Salt Springs Riverbed | Schenley | Stambaugh Heights | Steelton | Walnut Hill
+/internet/de/wilmington,DE,25,0,25,0,0,Bellefonte | Bellevue Hills | Colonial Woods | Cragmere | Cragmere Woods | Delwynn | East Side | Elliots Addition | Fairfax Farms | Fredericks Addition | Glenside Farms | Heatherbrooke | Kings Ridge | KynLyn Apartments | Lynford | Middleboro Crest | Northhurst | Parkridge at Bellevue | Scarborough Park | Seton | Seton Villa | Wembly | Wood Wards Addition | Woodland Park | Wycliff
+/internet/az/glendale,AZ,25,0,24,1,0,Amberwood North | Autumn Ridge | Cactus Gale V | Canyon View | Cheyenne Village | Country Greens at Villa de Paz | Desert Pines | Dunhill Meadows | Dunhill Place | Indian Springs | Liberty Village | Litchfield Park | Long Haven West Mobile Home Park | Longhaven West | Maryvale | Maryvale Terrace | Overland Trail | Palmaritas | Parkview North | Phoenix West Mobile Home Park | Sahara Mobile Home Park | San Gabriel | Verde Real | Villa de Paz | Westcliff Park
+/internet/oh/canton,OH,24,0,24,0,0,Belvidere | Clear View Heights | East Orchard | Edmeyer Park | Fulton Heights | Grove Mill | Harter Heights | Indianola Estates | Industrial Heights | Lake View Heights | Lakeside Heights | Lakeview Heights | Lynn Center Park | Monterey Heights | Mount Marie Heights | Orchard Acres | Orchard Heights | Parkridge | Ridgedale | Sweetbriar | The Knolls | West Manor | Whittier Park | Willow Brook Heights
+/internet/ca/san-jose,CA,25,0,23,2,0,Alamitos | Berryessa | Buena Vista | Buena Vista  (historical) | Casa de Lago Mobile Home Estates | College Park | Communications Hill | Coyote | Edenvale | Evergreen | Fairgrounds | Garden City Trailer Court | Golden Wheeler Mobile Home Park | Johnsville Mobile Home Park | Parkmoor | Riverbend Family Mobile Home Park | Robertsville | Santa Clara Trailer Village | Seven Trees | Sunol-Midtown | Trailer Tel Mobile Home Park | Travelodge Mobile Home Park | Wayne | Willow Glen | Winchester Ranch Mobile Home Park
+/internet/ca/irvine,CA,24,0,23,1,0,Como | Cypress Village | El Camino Real | Foothill Ranch | Foothill Ranch  (historical) | Frances | Kathryn | Newport Coast | Newport Coast  (historical) | Northwood | Oak Creek | Paularino | Quail Hill | San Joaquin Hills | San Joaquin Hills  (historical) | Stonegate | The Meadows | Turtle Rock | Tustin Legacy | University Park | University Research Park | University Town Center | Walnut Village | Westpark
+/internet/ca/anaheim,CA,23,0,23,0,0,Brookhurst | Casa Hermosa Mobile Home Park | Cerro Villa Heights | Del Cerro Mobile Home Estates | Del Ray Mobile Home Estates | Eldorado Mobile Home Estates | Goldcrest Mobile Home Club | Golden Skies Mobile Home Park | Katella Mobile Home Estates | Micaflores | Neff | Nutwood | Orange Mobile Home Park | Orange Park Acres | Orangetree | Palm Lodge Mobile Home Estates | Peralta Hills | Plantation Mobile Home Estates | Rancho Fullerton Mobile Home Estates | Rio Vista Mobile Home Estates | Sunkist Gardens | Tree Mobile Home Park | Yorba
+/internet/ca/escondido,CA,23,0,23,0,0,Bellview Park Mobile Home Park | Canyon Crest Mobile Home Park | Carefree Ranch Mobile Home Park | Casa de Amigos Mobile Home Park | Casa Grande Estates Mobile Home Park | Foothills of San Marcos Mobile Home Park | Friendly Hills Manor Mobile Home Park | Green Tree Estates Mobile Home Park | Greencrest Park Mobile Home Park | Hidden Vale Mobile Home Park | Lake Bernardo Estates Mobile Home Park | Mobile Haven Mobile Home Park | Mobile Park West Mobile Home Park | Moonglow Mobile Home Park | Palomar Park Mobile Home Park | Ponderosa Club Mobile Home Park | Sundance Mobile Home Park | Sunset Ter
+/internet/ca/santa-ana,CA,23,0,23,0,0,Berrydale Trailer Park | California Mobile Home Park | Coach Royal Trailer Park | Emerald Isle Mobile Home Park | Fairview Mobile Home Estates | Gardners Trailer Park | Hyde Park Mobile Home Estates | Kona Kai Mobile Home Park | Liberty Mobile Home Court | Montesilla Mobile Home Club | Park Royale | Parque Santiago Mobile Home Park | Plaza Mobile Home Estates | Ponderosa Mobile Home Estates | Quiet Village Mobile Home Park | Saddleback Mobile Lodge | Standard Avenue Mobile Home Park | Stoneridge Mobile Home Park | Taggin Wagon Mobile Home Park | Tustin Village Mobile Home Club | Villa Grande M
+/internet/la/slidell,LA,23,0,23,0,0,Abney Country Air | Bayou Liberty Estates | Bayou Liberty Gardens | Bel Air | Belvedere Estates | Broadmoor | Brugier | Cadillac Park | Carolyn Park | Doubloon Bayou Estates | Eastridge | Forest Pines | Fountainbleau | French Branch Estates | Holiday Acres | Huntwyck Village | Lakewood | Park Place | Pine Shadows | Quail Ridge | Robert Park | West Hall Park | Willow Wood
+/internet/oh/springfield,OH,23,0,23,0,0,Belmont Meadows | Eastview Heights | Edgewood Farms | Forest Hills | Glencoe Estates | Green Hedges | Greenlawn Village | Home Orchards | Kenwood Heights | Layne | Limecrest | Miracle Mile | North Hill | Oakcrest | Olympic Hills | Possum Woods | Ridgewood | Sherwood Park | Snyder Terrace | Southgate | Southridge | Sun Valley | Warder Park
+/internet/tx/austin,TX,23,0,23,0,0,Abercrombie | Anderson Mill  (historical) | Coxville | Decker | Deep Eddy | Eubank Acres | Ford Oaks | Great Hills | Greenshores | Iglehart | Kincheonville | Kings Village | Oak Hill | Pershing | River Hills | Smoot | St. John | Tanglewood Forest | University of Texas | Villa Siesta Retirement Village | Vinson | Walnut Forest | Waters Park
+/internet/or/portland,OR,26,0,22,4,0,Albina | Ardenwald | Arleta | Brooklyn | Errol Heights | Gilbert | Glencullen | Goose Hollow Northwest Hills | Green Hills | Harmony Point | Irvington | Kellogg Park | Kings Heights | Marquam Hill | Old Town Chinatown | Powellhurst | Riverdale | Rockwood | Russellville | Saint Johns | Sellwood | Sylvan | Vermont Hills | Westmoreland | Whitwood Court | Willamette Heights
+/internet/ga/atlanta,GA,22,0,22,0,0,Brooklyn | Browns Mill | Brownwood | Capitol Homes | Copen Hill | Cumberland Bridge | East Conway Hill | Forrest Park | Gilbert Gardens | Golden Acres | Greenwood Trailer Park | Joel Chandler Harris Homes | Lenox Park | Linwood | Millbrook | Normandy Forest | Pine Grove Trailer Park | Rivermeade | Starlight Hills | Tara Heights | Virginia Highlands | West End Park
+/internet/sc/rock-hill,SC,22,0,22,0,0,Beaty Estates | Botany Woods | Clinton Park | English Gardens | Fairlawn | Flint Hill | Greenfield Acres | Laney Terrace | Lincoln Estates | Matthews Estates | Musical Heights | Old Farm | Pineview | Poplar Acres | Ragin Estates | Shadowbrook | Southland Park | Stoneybrook Estates | Sunset Acres | Swan Meadows | Winthrop Heights | Wooded Valley
+/internet/al/birmingham,AL,21,0,21,0,0,Brownville | Chalkville | Cherokee Bend | Cullom Place | Eastbrook Manor | Eastpointe | Fultondale Estates | Graysons Addition | Highland Residence Park | Magnolia Heights | Richmond Place | Shady Brook Mobile Home Park | Shadyside | Stonehedge | Stoneridge | Sunrise East | Tarrant Garden Estates | Tuxedo Heights | Von Dale | Westchester Estates | Woodward Estates
+/internet/tx/dallas,TX,21,0,21,0,0,Arcadia Park | Audelia | Bouchard | Buckingham | Cole | Eagle Ford | Fruitdale | Gifford | Inwood | Kenwood | Kleberg | Ledbetter Hills | Meaders | Oak Cliff | Oldham | Rawlins | Reinhardt | Renner | Rylie | Sargent | Westwood Park
+/internet/tn/johnson-city,TN,20,0,20,0,0,Arbor Heights | Bel Air Two | Boone Trail | Carmol | Clark Manor | East Park | Glen Ridge | Gomp Addition | Hillrise | Millercrest | N C Love Addition | Oak Park | Oakland Gardens | Ramblewood | Roundtree | Sequoyah Heights | Stoney Brook | Tamassee | Westover Hills | Y Section
+/internet/va/richmond,VA,20,0,20,0,0,Broad Rock | Brookbury | Cedar Farms | Cherokee Hills | Chesterfield Court | Chippenham Village | Dorchester | Fairway Acres | Forest Hill Farms | Pinehurts | Piney Knolls | South Garden | Southhampton Hills | Warwick Acres | Warwick Mobile Home Park | Washington Park | Westlake Hills | Westover Gardens | Willow Oaks | Worthington Farms
+/internet/ut/west-jordan,UT,21,0,19,2,0,Country Willows | Crystal Hills | Diamondville | Edenbrooke | Gai Land Estates | Glenmoor Country Estates | Grand-Dale Estates | Jordan View Estates | Laurel Ridge | Magnolia West | Mountain View Estates | New Castle | Oquirrh | Park Meadow Estates | Purple Hills | The Wood | Valley West | Wasatch View Acres | Wescall | Westwood Ranchettes | Willow Glen South
+/internet/al/auburn,AL,19,0,19,0,0,Cary Woods | Cloverleaf | Conner Estates | Country Hills | Duggar Farms | Kuderna Acres | Oak Hollow | Ridgewood Village | Sand Hill | Shelton Woods | Stonegate | Tanglewood | Twin Creeks | Whipporwill Estates | Willow Creek Farms | Windsor Forest | Windway | Woodfield | Woodland Hills
+/internet/ca/redding,CA,19,0,19,0,0,Churn Creek Mobile Home Park | Country Aire Mobile Home Park | Country Club Mobile Estates | Enterprise | Enterprise Mobile Park | Keswick Dam Trailer Park | Los Robles Estates | Marina Travel Park | Moose-horn Mobile Home Park | Mountain Shadows Mobile Home Estates | Northgate Trailer Park | Paradise View Mobile Estates | Redwoods Mobile Home Community | Riverside Mobile Park | Safari Mobile Home Park | Shady Acres Trailer Park | Shady Oaks Mobile Park | Starlite Mobile Estates | Twin View Terrace Mobile Home Park
+/internet/ga/savannah,GA,19,0,19,0,0,Barian Terrace | Brookview | Camellia Terrace | Cloverdale | DeRenne Terrace | Grove Park | Habersham Woods | Leedsgate | Montgomery | Oak Forest | Oakland Park | Pine Gardens | Robert M Hitch Village / Fred Wessels Homes | Spring Hill | Tranquilla Woods | Welwood | Williamsburg Manor | Wilshire | Windsor on the Marsh
+/internet/nc/goldsboro,NC,19,0,19,0,0,Anderwood Estates | Bearcreek | Berkeley Village | Carver Heights | Hillcrest Farm | Hillsdale | Mar-Mac Village | McArthur Manor | Oak Forest | Peele Acres | Pinemont | Quaker Neck Estates | Scott Hills | Seymour Johnson Homes | Sheridan Forest | Summit | Teakwood | Tiffany Gardens | Westover II
+/internet/nc/wilmington,NC,19,0,19,0,0,Alandale | Arrowhead | Barclay Hills | Belville | College Acres | Delgado | Devon Park | Echo Farms | Fairlawn | Glen Meade | Long Leaf Acres | Love Grove | Marquis Hills | Millbrook | Oakcrest | Pine Valley Estates | Princess Place | South Oleander | Sunset Park
+/internet/ca/sacramento,CA,18,0,18,0,0,Brighton | Broderick | Bryte | Bryte Mobile Home Park | Casa Mobile Home Park | Cordova | Del Paso | El Rancho Mobile Park | Elvas | Lovdal | Mikon | Peethill | Perkins | Polk | Pollock | Riverview | Swanston | Westwind Estates
+/internet/ca/san-bernardino,CA,18,0,18,0,0,Arrowhead | Arrowhead Farms | Arrowhead Springs | Bethune | Bunker Hill | Cottage Gardens | Del Rosa | Garden Park | Muscoy | North Loma Linda | North Norton | Patton | Rana | Serrano Village | University Heights | Valley Gardens | Warm Springs | West Highlands
+/internet/sc/orangeburg,SC,18,0,18,0,0,Berry Woods | College Terrace | Forest Lake Estates | Gerwil Acres | Greenfield | Hallmark Hills | Heatherwood | Hillview | Hyde Park | Kensington | Moss Heights | New Brookland | Pecanway Terrace | Pine Tops | Quicktown | Wilkinson Heights | Woodland | Woodridge
+/internet/pa/pittsburgh,PA,36,0,17,19,0,Allegheny Center | Arlington | Bon Air | Brighton Heights | California Kirkbride | Chartiers | City View | Downtown | East Allegheny | Fairywood | Fineview | Frick Park | Friendship | Garfield | Glen Hazel | Homestead | Homestead Park | Lincoln-Lemington | Marshall Shadeland | Mount Olive | New Homestead | North Shore | North Side | Northview Heights | Perry Hilltop | Perry North | Polish Hill | Regent Square | South Side Flats | Southside Slopes | Summer Hill | Swisshelm Park | Uptown | West Homestead | Windgap | Woods Run
+/internet/nc/cary,NC,24,0,17,7,0,Blackhawk | Brookstone | Burtrose | Churchill Downs | Dutchess Village | Edgehill Farms | Farmington Woods | Kildaire Farms | Lochaven | MacDonald Woods | MacGregor Downs | Northwoods | Parkway | Pirates Cove | Plantation Estates | Preston | Rainbow Estates | Russell Hills | Summerwinds | Waverly Place | Wellington Park | Westpark Place | Willoughby Place | Wimbledon
+/internet/ca/huntington-beach,CA,17,0,17,0,0,Beachview Mobile Home Park | Boulevard Gardens | Brookfield Manor Mobile Home Park | Fountain Valley Mobile Home Estates | Huntington Mobile Home Estates | Huntington Shorecliffs Mobile Home Park | La Bolsa | Liberty Park | Ocean View | Ocean View Estates | Pacific Trailer Park | Rancho Huntington Mobile Home Park | Rancho La Siesta Mobile Home Park | Sea Aria East Mobile Home Estates | Sea Aria West Mobile Home Estates | Villa Huntington Mobile Home Park | Wintersburg
+/internet/nc/jacksonville,NC,17,0,17,0,0,Acorn Forest | Berkeley Manor Area | Brookview Estates | Forest Grove | Foxhorn Village | Houston Heights | Knox Area | Knox Trailer Park | Long Acres | New River | Northwoods Park | Oak Grove | Oakwood | Onslow Gardens | Pine Hill | Tarawa Terrace I | Tarawa Terrace II
+/internet/tn/murfreesboro,TN,17,0,17,0,0,Battleground Estates | Deerfield | Georgetown | Glaze | Greenbriar | Haynes Haven | Indian Springs | McFarlin | Northpointe Hall | Ravenwood | Reidhurst | River Shores | Riverbend | Riverdale | Scotland Acres | Tulip Hill Estates | Yearwood Addition
+/internet/oh/akron,OH,17,0,16,1,0,Annabelle Estates | Barberton | Bloomfield | Canyon Park | Hickory | King Park | Lakewood Heights | Lane-Wooster | North Hill Estates | Perkins Hill | Perkins Park Heights | Rolling Acres | Stonecreek | Summit Town | Sunset View | Thornton Heights | West View Heights
+/internet/ga/albany,GA,16,0,16,0,0,Audubon | Avondale | Avondale Acres | Cedar Heights | Coachman Park | Dixieland | Gloriana | Hillside | Hollywood | Lake Park | Merry Acres | Ragsdale | Walters | West Town | Westover | Westwood
+/internet/md/salisbury,MD,16,0,16,0,0,Druid Hill Park | Eastview Park | Fairfield | Foggy Bottom | Green Acres | Hunting Park | Lakeside Manor | Livingston Heights | Park Manor | Philmore Park | Poets Colony | Riverside Homes | Riverside Pines | Sunayr | Sunset Heights | Westwood
+/internet/ms/columbus,MS,16,0,16,0,0,Baker Subdivision | Bent Tree Plantation | Cedar View | Chism Subdivision | Cresent Estates | Dean Acres | Downs Subdivision | Fox Run Colony | Holly Hills | New Hope Park | Northaven Woods | Propst Highlands | Remunda Estates | Sleepy Hollow | Sweedenburg Estates | Woodland Heights
+/internet/ms/tupelo,MS,16,0,16,0,0,Boggan Grove | Briarwood | Clark Place | Confederate Park | Eastwood Place | Forest Hills | Harrisburg Heights | Highland Circle | Linwood Subdivision | Livingston Subdivision | Oakcliff Villas | Post Estates | Rebecca Heights | Shady Acres | Terrace Park | Wright Subdivision
+/internet/nc/burlington,NC,16,0,16,0,0,Beverly Hills | British Acres | Dogwood Acres | Green Acres | Hunting Hills | Jackson Park | Kellam Place | Lakeside | Longview Acres | Mark View | Northwood | Pickwood Hills | Piedmont Heights | Pinewood Acres | The Country | Westview Terrace
+/internet/oh/toledo,OH,16,0,16,0,0,Arbor Hills | Bieber | East Lane Mobile Manor | Elden Heights | Ferndale | Frances Gardens | Grassy Creek | Hayes Place | Island View | Mayfair Park | Mellwood | Moundview Park | Northcrest | Northwood Estates Mobile Home Park | Ranch Gardens | Shore Acres
+/internet/sc/gaffney,SC,16,0,16,0,0,Belmont Acres | Buford Heights | Canterbury | Carter Heights | College Park | Dogwood Springs Park | Huntington | Pleasant Meadows | Quail Hollow | Rutledge Acres | Rutledge Estates | Tanglewood | Wellington Manor | Westerly Park | Wood Haven Park | York Hills
+/internet/sc/myrtle-beach,SC,16,0,16,0,0,Blynn Acres | Cane Patch | Dogwood | Dunes Cove | Forest Dunes | Hurl Rocks | Lake Shore | Long Bay | Myrtle Heights | Oakland Heights | Ramsey Acres | Scott Acres | Seaview Place | The Dunes | Withers Heights | Yaupon Circle
+/internet/tn/memphis,TN,16,0,16,0,0,Annesdale Park | Annesdale-Snowden | Chickasaw Gardens | Dixie Homes | Ellendale | Foote Homes | Greenlaw | Hedgemoor | Hunt Village | Lauderdale Courts | Morningside Park | River Oaks | Rosemary Lane | Shadowlawn | Stonewall Place | The Village
+/internet/ut/layton,UT,16,0,16,0,0,Clair Black | Colonies of East Pointe | Country Oaks | Heather Hills | Kens | King | Meadowbrook Hollow | Oak Forest One | Parkdale | Pleasant Hills | Rachels Place | Ridgeview Park | Robins Park | Robins Park One and Two | Rolling Oaks | Summerfield
+/internet/tn/clarksville,TN,24,0,15,9,0,Belle Forest | Boxcroft | Buckner Pine Subdivision | Cardinal Acres | Cumberland Hills | Eastern Hills | Glenstone | Grasslands | Hermitage Estates | Hillview Estates | Hillwood | Kingsbury | Knollwood | Meadowbrook | Medallion Acres | Millswood Estates | North Haven | North Park | Ringgold Acres | Rotary Hills | Rushton | West Fork Hills | Willow Bend | Woodridge Estates
+/internet/ms/hattiesburg,MS,15,0,15,0,0,Bedford Woods | Bedford Woods West | Berkshire Hills | East Lakewood | Forrest Park | Heatherwood Estates | Kensington Woods | Kirkwood Park | Lakewood | Regency Estates | Richburg Heights | Tall Pines | Villa del Rey | West Lake Manor | Woodlawn Court
+/internet/nc/wilson,NC,15,0,15,0,0,Belle Meade | Brookside Manor | Cavalier Terrace | Country Club Colony | Dew Field | Farmington Heights | Forrest Road Homes | Hominy Heights | Merrimont | Newton Park | Pineview Acres | Seven Hills | Thorpshire Farm | Whitfield Homes | Windemere Mobile Homes
+/internet/tn/cookeville,TN,15,0,15,0,0,Ashcroft Subdivision | Bilbrey Park | Briargate | College Heights | Darwin Park | Deberry Heights | Harley Subdivision | Laurel Park | Melrose | Park Village | Petite Subdivision | Ridgecrest | Shepherd Hills | Sherwood Estates | Village Green
+/internet/tn/franklin,TN,15,0,15,0,0,Boyd Mill Estates | Breckenridge South | Carriage Hills | Country Wood Estates | Crockett Springs | Highgate | Idlewood | Liberty Hills | Magnolia Place | Monticello | Orleans Estates | Rebel Meadows | Rolling Rivers | Spencer Creek Place | Westfield Estates
+/internet/ut/south-jordan,UT,15,0,15,0,0,Beckstead Park | Bonanza Acres | Bonanza Acres Number 3 | Burkhart Estates | Chattel Number 5 | Cherry Hill Estates | Country Roads | County Cove | Featherwood Village | Heritage Heights | Lampton Farms | Ridgecrest | Ridgecrest Estates | River Crest | Y-Worry Estates
+/internet/va/danville,VA,15,0,15,0,0,Chatham Hills | Country Club West | Donna Estates | Edgewood | Forest Hills | Major Court | Newton | Pine Crest | Rutledge Creek Park | Sandy Shores | Starmount Forest | Temple Terrace | Wedgewood | Windsor Heights | Woodbury Hills
+/internet/va/portsmouth,VA,15,0,15,0,0,Brandon Square | Edgewood Park | Hatton Point | Lamper Place | Long Point | Mayflower Park | Norport Homes | Oregon Gardens | Pride Homes | Siesta Gardens | Sweetbrier | West Park Homes | West Park Manor | Westwood | Wetsmoreland
+/internet/oh/cleveland,OH,19,0,14,5,0,Beulah Park | Broadview Gardens | Brooklyn Acres | Clark-Fulton | Collinwood | Detroit-Shoreway | Garden Valley | Glenville | Hough | Kamms Corner | Lakeview Terrace | Little Arabia | Little Italy | New Chinatown | Old Chinatown | Tremont | University Circle | Westpark | Woodhill Homes
+/internet/va/blacksburg,VA,16,0,14,2,0,Carriage Hill | Crestwood Gardens | Cumberland Forest | Hunters Ridge | Longview Estates | Mountain Top Estates | Northside Park | Old Farm Village | Pheasant Run | Piedmont | Raintree Village | Shelor Acres | Stonegate | Sundance Ridge | Sundance Village | University Terrace
+/internet/co/broomfield,CO,14,0,14,0,0,Aspen Creek | Brandywine | Broadlands | Broadlands West | Country Estates | Crofton Park | McKay Landing | Mountain View Estates | Northmoor | Pony Estates | Quail Hill | Sheridan Green | Sunnyslope Estates | The Broadlands
+/internet/sc/anderson,SC,14,0,14,0,0,Allen Hills | Carolina Springs | Cherokee Farms | Colony Hill | Fairfield Acres | Holly Creek | Kingsley Hills | Lyonswood | Melbourne Heights | Nevitt Forest | Nevitt Pines | Williamsburg Manor | Windsor Place | Woodbridge
+/internet/tn/morristown,TN,14,0,14,0,0,Beechnut Subdivision | Campbell Acres | Casablanca | Corpening HIlls | Crockett Ridge | Dalton Heights | Edgewood | Greenwood Acres | Kilgore Subdivision | Liberty Heights | North Brook | Southern Heights | The Colonies | Vantage View
+/internet/pa/harrisburg,PA,15,0,13,2,0,Bellevue Park | Catalina | Coventry Close | Estherton | Fort Couch | Fox Ridge | Hassler Meadows | Lucknow | Montrose Park | Mountaindale | Paxtang | Spring Valley | West Creek Hills | Windsor Farms | Woodridge Estates
+/internet/nc/durham,NC,14,0,13,1,0,Greymoss | Havenhill | Hope Valley West | Huntington Place | Marydell | Marywood | Meadow Estates | New Hope Valley | Suntree | Surry Green | The American Village | West Hills East | Willow Ridge | Woodberry
+/internet/al/northport,AL,13,0,13,0,0,Brookmeade | Chestnut Hill | Crestdale | Crestmont | Crestwood | Northwood Forest | Northwood Lake | Oliver Heights | Pinedale | Twin Manor | West Circle | Westridge | Wood Estates
+/internet/al/troy,AL,13,0,13,0,0,College Park | Dozier Estates | Dozier Trailer Park | Forest Acres Mobile Home Park | Green Oaks | Meadow Grove | Mountainbrook | Northdale | Oaks Heights | Pine Ridge Estates | Pinewood Estates | Town and Country Estates | Westview
+/internet/ca/fremont,CA,13,0,13,0,0,Albrae | Centerville District | Eberly | Irvington District | Jarvis Landing | Mattos | Mission San Jose District | Niles District | Niles Junction | Pabrico | Shinn | Snoboy | Warm Springs District
+/internet/ca/fresno,CA,13,0,13,0,0,Biola Junction | Cameo | Cincotta | Figarden | Goldleaf | Hammond | Herndon | Highway City | Las Palmas | Muscatel | Pinedale | Sierra Sky Park | West Park
+/internet/ca/garden-grove,CA,13,0,13,0,0,Americana Mobile Home Park | Bahia Trailer Villa | Barber City | Beach West Mobile Home Estates | Meadowlark Mobile Home Estates | Ocean Breeze Trailer Park | Parque Pacifico Mobile Home Park | Rancho Thirty-nine Mobile Home Park | Sahara Mobile Home Park | South Grove Mobile Home Estates | The Gables | Town and Country Villa | Villa Capri Mobile Home Park
+/internet/la/new-orleans,LA,13,0,13,0,0,Aurora Gardens | Barrington Park | Faubourg Marigny | Ferncrest | Idlewood | Kingswood | Lake Carmel | Lake Forest | Lakeshore East | Metairie Terrace | Pine Village | Tamaron | West Lake
+/internet/nc/salisbury,NC,13,0,13,0,0,Eaman Park | Fulton Heights | Jefferson Heights | Lockeland | Ludwick Acres | Meadowbrook | Milford Hills | Milford Knoll | Milford Terrace | Overbrook Acres | Red Acres | Ridgewood | Sunrise Park
+/internet/wv/huntington,WV,13,0,13,0,0,Altizer | Anita Heights | Beverly Hills | Chancellor Hills | Enslow Park Place | Freeman Estates | Marcum Terrace | Northcott Court | Park Hills | Ridgewood | Stamford Park | Washington Square | Whitaker Terrace
+/internet/ca/palo-alto,CA,15,0,12,3,0,Adobe Meadow | Belle Haven | Charleston Gardens | Crescent Park | Duveneck | Embarcadero Oaks | Evergreen Park | Greenmeadow | Leland Manor | Professorville | Saint Claire Gardens | Saint Francis | Southgate | The Willows | Vintage Oaks
+/internet/ca/newport-beach,CA,12,0,12,0,0,Balboa | Balboa Island | Bay Shores | Cannery Village Mobile Home Park | Corona del Mar | Harbor Mobile Home Park | Lido Isle | Newport Heights | Newport Marina Mobile Home Park | Newport Terrace Mobile Home Park | Seacliffe Mobile Home Park | UC Irvine
+/internet/ga/douglasville,GA,12,0,12,0,0,Alta Vista | Anneewakee Heights | Connally | Dorris | Heritage Valley | Malone Park | Springwood Village | The Willows | Western Pines | Westwood Heights | Windwood Village | Young Park
+/internet/nc/rocky-mount,NC,12,0,12,0,0,Ashburk | Bel-Air | Berkeley | Brook Valley Trailer Park | Farmington | Green Hills Trailer Park | Meadow Brook | Mobile City Trailer Park | North Green | Swelton Heights | Woodcrest Park | Woodridge
+/internet/nc/chapel-hill,NC,16,0,11,5,0,Barrington Hills | Chicopee Hills | Coker Hills | Devonshire Manor | Eastwood Park | Estates Hills | Falconbridge | Five Oaks | Greenwood | Hidden Hills | Ironwoods | Lake Forest Estates | Mount Bolus | Rangewood | Ridgefield | Ridgefield Park
+/internet/al/athens,AL,11,0,11,0,0,Belmont | Byram Heights | Ezell Place | Glenn Valley | Hickory Hills | Holland Place | Lake Ida Heights | Mayflower | Sommers South | Southview Manor | Yorkshire
+/internet/co/westminster,CO,11,0,11,0,0,College Hills | Cotton Creek | Far Horizon | Harris Park | Hidden Creek Park | Lakeview Estates | Semper | Skyline Vista | Sunset Ridge | Tennyson Park | Wood Creek
+/internet/md/westminster,MD,11,0,11,0,0,Avondale Run | Belle Grove Square | Carroll Lutheran Village | Carroll Meadows | Furnace Hills | Marbeth Hill | Middle Brooke | Parrs Ridge | The Fairways at Wakefield | Washington Heights | Whispering Meadows
+/internet/nc/kinston,NC,11,0,11,0,0,Brooks | Club Pines | Clubview | Greenmead | Hardee Heights | Howard Hights | Jackson Hights | Lawarence Hights | Lenoir Pines | Mary Beth Park | Perry Park
+/internet/va/radford,VA,11,0,11,0,0,Belle Heth | Cedar Valley | College Park | Grandview Heights | Hickory Hills | Mill Village | Monroe Terrace | Ridgefield | Simpkins Village | Sunset Village | Willow Woods
+/internet/ma/boston,MA,13,0,10,3,0,Back of the Hill | Cambridgeport | Dock Square | Dorchester North | East Cambridge | Fenway/Kenmore | Jeffries Point | Kendall Square | Orient Heights | Quincy Market | Roxbury Crossing | South Bay | West Fens
+/internet/sc/spartanburg,SC,13,0,10,3,0,Branyon Heights | Carlton Court | Fernwood Farms | Hartwell Courts | Hidden Hills | Hub City Courts | Kenwood | Montgomery Acres | Phyllis Goins Court | Sheffield | Southport Estates | Summerhill | Vanderbilt Hills
+/internet/ca/riverside,CA,11,0,10,1,0,Arlington Station | Bannockburn Village | Belvedere Heights | Canyon Crest Heights | La Sierra Heights | Lemona | Magnolia Avenue | May | Pachappa | Prenda | Rubidoux
+/internet/co/fort-collins,CO,10,0,10,0,0,Andersonville | Black Hollow Junction | Buckingham | Drakes | Eastside Park | Giddings | Harmony | McClellands | Omega | Trilby Corner
+/internet/ga/cartersville,GA,10,0,10,0,0,Belaire | Burnt Hickory Hills | County Manor | Greenbriar | Harvest Estates | Interchange Village | Mission Hills | North Highland | Roving Hills Estates | Shallwood
+/internet/ga/rome,GA,10,0,10,0,0,Chapel Hill | Cherokee Acres | DeSoto Homes | Garden Lakes | Hidden Valley | John Graham Homes | Maplewood Park | Maplewood Square | Summerville Park | Sunset Acres
+/internet/la/hammond,LA,10,0,10,0,0,Avalon Terrace | Bellewood | Cypress Cove | Genessee | Hollyridge | Southwood Ridge | Westdale | Whitmar Acres | Woodbridge | Woodland Park
+/internet/nc/gastonia,NC,10,0,10,0,0,Blackwood Park | Cramer Mountain | Forest Brook | Gardner Wood | Lake Wood | Love Park | Monticello Woods | Oakland Park | Wesley Park | Yorkwood
+/internet/nc/sanford,NC,10,0,10,0,0,Berkley Place | Brookhaven | Brookwood | Clearwater Forest | Colonial Acres | Courtland Acres | Kendall Acres | McCracken Heights | Saint Andrews | San-Lee Park
+/internet/sc/aiken,SC,10,0,10,0,0,Cardinal Park | Conger Woods | Dunbarton Oaks | Forest Heights | Gatewood | Millbrook Estates | Pinecrest | Robinwood Estates | Virginia Acres | Westwood
+/internet/sc/florence,SC,10,0,10,0,0,Fairlane Estates | Huntington Place | Kirkwood | Lakeside | Landmark Woods | Lazar Place | McElveen | Parkwood | Siesta Village | Tarleton Estates
+/internet/tn/kingsport,TN,10,0,10,0,0,Bays Cove | Beechcliff Estates | Brairwood Acres | Cherokee Village | Darlington Heights | Huntington Hills | Larkspur | Preston Forest | Sevier Terrace | Skyview Estates
+/internet/ut/clearfield,UT,10,0,10,0,0,Country Village | Glade Nielsen | Jill | Mitchell Estates | Parks | Smith Village | Steed | Terrace View | The Parsons Place | William R Patterson
+/internet/az/tempe,AZ,10,0,9,1,0,Ahwatukee Foothills | Burgundy Hill | Cambridge Heights | Cimarron | Desert Villas | Greenhaven Mobile Park | Minnesota Court | Parkview Village Mobile Home and Recreational Vehicle Park | The Pointe at South Mountain | Tovrea
+/internet/ca/carlsbad,CA,10,0,9,1,0,Farr | Green Valley Mobile Estates | La Costa | Lake San Marcos | Lanaki Lane Mobile Home Park | Leucadia | Riviera Mobile Home Park | Sea Aire Mobile Home Park | South Oceanside | Talich
+/internet/ca/glendale,CA,10,0,9,1,0,Adams Square | Atwater Village | Burbank Junction | Eagle Rock | Glassell Park | Griffith Park | Los Feliz | Sepulveda | Silver Lake Heights | Sparr Heights
+/internet/fl/miami,FL,10,0,9,1,0,Allapattah | Biscayne Bay View | Coconut Grove | Cocoplum | Isle of Normandy | Little Havana | Overtown | Tahiti | Townsquare | University Park
+/internet/al/opelika,AL,9,0,9,0,0,Collingwood | Crooked Creek | Edgewood Forest | Five Points | Gwen Mill | Hallway | India Lakes | Rocky Brook | Westside
+/internet/al/prattville,AL,9,0,9,0,0,Country Club Estates | Hunting Ridge | Live Oaks | Melmar | Overlook | Prattmont | Upper Kingston | Willowbrook | Woodland Heights
+/internet/ca/chula-vista,CA,9,0,9,0,0,Boal | Cockatoo Grove | Eastlake | Fruitdale | Harbor Side | Otay | Otay Mesa | Paradise Hills | Sunny Vista
+/internet/ca/mountain-view,CA,9,0,9,0,0,Blossom Valley | Cuesta Park | Gemello | Jackson Park | Monta Loma | Rex Manor | Saint Francis Acres | Sylvan Park | The Greenhouse
+/internet/ca/orange,CA,9,0,9,0,0,Carriage Mobile Home Estates | Creekside Mobile Home Estates | El Modena | Goforth Mobile Home Village | Hewes Park | La Paloma | Marlboro | McPherson | Olive
+/internet/ca/santa-monica,CA,9,0,9,0,0,Brentwood Heights | Brentwood Park | Mar Vista Houses | Pacific Palisades | Riviera | Sawtelle | Venice | Venice Beach | Westgate
+/internet/ca/temecula,CA,9,0,9,0,0,Colina Vista | Country Manor Estates | Heritage Mobile Home Park | Lake Village | Linda Rose | Los Ranchitos | Murrieta Hot Springs  (historical) | Rainbow Canyon Village | Windsor Crest
+/internet/de/newark,DE,9,0,9,0,0,Elmwood | Henderson Heights | Kimberton | Newkirk Estates | Peikin Park | Red Mills Farms | Scottfield | The Elms | The Village of Drummond Hill
+/internet/ga/alpharetta,GA,9,0,9,0,0,Alpha Park | Andover North | Country Place | Jamestowne | Lake Union Hill | Preston Ridge | Sterling Heights | Surrey Place | Wedgewood Forest
+/internet/ga/statesboro,GA,9,0,9,0,0,Belair Estates | Edgewood Acres | Greenwood | Inglewood | Kingswood | Olde Towne | Pine Cove | Ramblewood East | Woodlawn Terrace
+/internet/ga/valdosta,GA,9,0,9,0,0,Charter Oaks | Dellwood | Eager | Forrest Place | Hallmark Heights | Joree Springs | Lakeland Forest | Mederer Acres | Provident
+/internet/ga/warner-robins,GA,9,0,9,0,0,Ashlund Ridge | Danes Meadow | Fox Meadow Estates | Honey Ridge Plantation | Hunters Ridge | Mason Subdivision | Robins Air Force Base | Sedgefield | Shirley Hills Estates
+/internet/ma/waltham,MA,9,0,9,0,0,Auburndale | Bemis | Lincoln | Newton Corner | Newtonville | Nonantum | Watertown Square | West Newton | Weston
+/internet/md/gaithersburg,MD,9,0,9,0,0,Coventry | Diamond Farms | Dorsey Estates | Fernshire Farms | Observatory Heights | Orchard Place | Orchard Pond | Pleasant Run | West Riding
+/internet/ms/clinton,MS,9,0,9,0,0,Byrd Heights | Green Acres | Huntcliff | Kentwood | Lakeside | Meadow Oaks | Meadowhill | The Briars | Woodmoor
+/internet/nc/shelby,NC,9,0,9,0,0,Brittain Village | Eastway Heights | Fairway Heights | Old Farm | Olsen Homes | Rocky Brook | Valleyhall | Washington Heights | Westwood Heights
+/internet/tn/crossville,TN,9,0,9,0,0,Camelot | Cumberland Heights | Hillcrest | Lake Genesis Country | Mitchel Heights | Port Haven | Sparta Heights | Sunset Terrace | Woodstock Estates
+/internet/wa/spokane,WA,9,0,9,0,0,Balboa | Browne's Addition | Latah Valley | Manito | Moran Prarie | Nevada/Lingerwood | Pasadena Park | Trentwood | Yardley
+/internet/sc/sumter,SC,10,0,8,2,0,Carolina Gardens | Edgewater | Flowers Heights | Folsom Park | Gatewood Park | Iris Heights | Kingman Heights | Marigold Heights | Midfield | Pinedale
+/internet/al/florence,AL,8,0,8,0,0,Beckman | Beechwood | Buckingham | Creekwood | Edgemont | Morningdale | Windcrest | Windsor Heights
+/internet/al/guntersville,AL,8,0,8,0,0,Big Spring Creek Subdivision | Buck Island Subdivision | Lindsay Lane | Meadow Wood | Morrow Acres | Sandy Point Subdivision | Signal Point Subdivision | Sunrise Shores
+/internet/ca/bakersfield,CA,8,0,8,0,0,Gosford | Kayandee | Kern | Kern City | Landco | Quailwood | Venola | Wible Orchard
+/internet/ca/daly-city,CA,8,0,8,0,0,Edgemar | Franciscan Mobile Home Park | Ingleside Heights | Oceanview | Outer Mission | Pacific Manor | Red Arrow Mobile Home Park | Westlake
+/internet/ca/san-marcos,CA,8,0,8,0,0,Casitas del Sol Mobile Home Park | LaMoree Mobile Estates | Madrid Manor Mobile Home Park | Palomar East Mobile Home Park | Palomar West Mobile Home Park | Rancho Escondido Mobile Home Park | Richland | Twin Oaks
+/internet/ca/santa-clarita,CA,8,0,8,0,0,Bouquet Junction | Canyon Country | Elayon | Honby | Newhall | Pardee | Saugus | Waltz
+/internet/ca/santa-cruz,CA,8,0,8,0,0,Allegro Heights | Bell Harbor Mobile Home Park | Ocean Breeze Mobile Home Park | Pasatiempo | Snug Harbor Mobile Home Park | Tony Ziro Mobile Living Mobile Home Park | Trailer Haven | Twin Lakes
+/internet/fl/plant-city,FL,8,0,8,0,0,Cherry Park | East Side | Gibson Terrace | Mimosa Park | North Gibson Terrace | Palm Heights | Pineview | Terry Park
+/internet/ga/acworth,GA,8,0,8,0,0,Allatoona Quarters | Emerald Willows | Logan Meadow | Logan Trace | McGuire Heights | Mitchell Hill | Modern Living Mobile Home Park | Summer Trace
+/internet/ga/marietta,GA,8,0,8,0,0,Ansley Forest | Boulder Creek | Fort Hill Homes | Northwest Park | Oakton | Rose Garden Hills | Whitlock | Wood Glen
+/internet/mo/kansas-city,MO,8,0,8,0,0,Crossroads Arts District | Evanston | Linden | Maple Garden | Milton | Moscow | Ravena Gardens | Thomas Heights
+/internet/nc/brevard,NC,8,0,8,0,0,Deerwoods Estates | Franklin Park | Illahee Hills | Laurel Falls | Loehencove Ridge | McCrary Acres | Millbrook Estates | Morgan Heights
+/internet/nv/las-vegas,NV,8,0,8,0,0,Berkley Square | Bonanza Village | Chinatown | Eastland Heights | Highland Square | Koreatown | The Lakes | Vegas Heights
+/internet/oh/dayton,OH,8,0,8,0,0,Berkley Heights | Beverly Gardens | Far Hills | Greenmont | Northridge | Ohmer Park | Oregon Historic District | Southern Hills
+/internet/oh/kent,OH,8,0,8,0,0,Allerton | College Hill | Dartmouth Place | Fraternity Circle | Holly Park Apartments | Summit Gardens | University Woods | Willow Ridge Estates
+/internet/sc/goose-creek,SC,8,0,8,0,0,Beverly Hills | Boulder Bluff | Colonial Heights | Foxborough | Holly Court | Hound Run | Stratford Forest | Woodland Heights
+/internet/tn/bristol,TN,8,0,8,0,0,Belle Brook Estates | Briardale | Cedar Valley | Driftwood | Fair Acres | Hunter Hills | Ridgedale | West Ridge
+/internet/tn/greeneville,TN,8,0,8,0,0,Craddock Subdivision | Dobson Subdivision | Highland Hills | Meadowlark | Stowe Acres | Sunset Acres | Westgate | Windy Hills
+/internet/ut/ogden,UT,8,0,8,0,0,Burch Creek | Burton Park Addition | College Heights | Country Hills Addition | Golden View | Halverson | Merlin Heights Addition | Naisbitt
+/internet/va/bristol,VA,8,0,8,0,0,Belle Meadows | Briarwood | Horizon Hills | Johnson Court | Meadow Crest | Springdale | Walnut Grove | Westfield
+/internet/wi/madison,WI,9,0,7,2,0,Bowens Addition | College Hills | Ethelwyn Park | Mendota | Pilgrim Village | Preglers Addition | Tonyawatha | Warrens Addition | Wingra Park
+/internet/nc/greenville,NC,8,0,7,1,0,Azalea Gardens Mobile Home Park | Baytree | Camelot | Heritage Village | Highland Mobile Home Park | Oakmont | Sheraton Place | Tuckahoe
+/internet/pa/bethlehem,PA,8,0,7,1,0,Bayard Park | East Hills | Kaywin | Macada | Notre Dame Hills | Rosemont Terrace | Shimersville | South Terrace
+/internet/al/anniston,AL,7,0,7,0,0,Hillcrest | Lakeview | Lenlock | Mechanicsville | Parkwood | Wayside | Woodland Park
+/internet/ar/bryant,AR,7,0,7,0,0,Careywood | Edgewood | Evergreen | Raintree Acres | Richardson Place | Sherwood Estates | Twin Oaks
+/internet/ar/north-little-rock,AR,7,0,7,0,0,Arrowhead Manor | Foxboro | Melanie Park | North Oaks | Silver Creek | Tanglewood | Timber Creek
+/internet/ca/burbank,CA,7,0,7,0,0,La Paco | Magnolia Park | McNeil | North Glendale | Universal City | Vega | West Glendale
+/internet/ca/costa-mesa,CA,7,0,7,0,0,Cliff Haven | Ebbtide Mobile Home Park | Hoosier Trailer Court | Ponderosa Mobile Home Park | Santa Ana Heights | Thurin | Tradewinds Trailer Village
+/internet/ca/hayward,CA,7,0,7,0,0,Baumberg | Carpenter | Continental Mobile Home Park | Halvern | Mount Eden | Sorenson | Spanish Ranch Mobile Home Park
+/internet/ca/inglewood,CA,7,0,7,0,0,Dorset Village | Gramercy Park | Hyde Park | Manchester Square | Van Ness | Westchester | Windsor Hills
+/internet/ca/redlands,CA,7,0,7,0,0,Crown Jewel | Lugonia Homes | Plymouth Village | Smiley Heights | Sunkist | University Village | Warner
+/internet/ca/stockton,CA,7,0,7,0,0,Akers | El Pinal | Monada | Mormon | Ortega | The Homestead | Tomspur
+/internet/ca/torrance,CA,7,0,7,0,0,Dolanco Junction | Dudmore | Hollywood Riviera | Ironsides | Roosevelt | Southwest Village | Walteria
+/internet/ca/victorville,CA,7,0,7,0,0,Desert Knolls | Frost | Golden Mesa | Greentree East | Leon | The Village | Valley High North
+/internet/ca/vista,CA,7,0,7,0,0,Gold Star Mobile Home | Mountain View Mobile Estates | Rancho Calevero Mobile Home Park | Rancho Carlsbad Trailer Park | Sycamore Creek Mobile Home Park | The Palms Trailer Park | Tiki Mobile Village
+/internet/ca/west-sacramento,CA,7,0,7,0,0,Capitol City Recreational Vehicle and Mobile Home Park | Capri Mobile Home Park | Garden Acres Mobile Home Park | Riverside Mobile Home Park | Skylark Mobile Home Park | Trails End Mobile Home Park | Walnut Trailer Villa
+/internet/ca/yuba-city,CA,7,0,7,0,0,Alemandra | Marysville | Olivehurst | South Yuba | The Garden Mobile Home Park | Tierra Buena | Tierra Buena  (historical)
+/internet/co/colorado-springs,CO,7,0,7,0,0,Broadmoor | Elsmere | Glen Eyrie | Kelker | Papeton | Pikeview | Shirley
+/internet/ga/woodstock,GA,7,0,7,0,0,Arnold Mill | Breeze Hill Estates | Cardinal Woods | Dobbs Estates | Joshua Landing | Nowlin Hall | Pine Hill
+/internet/ma/quincy,MA,7,0,7,0,0,Braintree | Dorchester Center | Dorchester South | Milton Center | Milton Village | North Braintree | Weymouth
+/internet/oh/warren,OH,7,0,7,0,0,Crestwood | Mahoning Crest | Parkwood | Red Fox Hollow | Starlite Estates | Trumbull Homes | Whispering Meadows
+/internet/sc/conway,SC,7,0,7,0,0,Buckwood | Chicora | Darden Terrace | Greenbriar | Huckabee Heights | Park Hill | Whittemore Park
+/internet/sc/north-augusta,SC,7,0,7,0,0,Brierfield | Crestland | Edgefield Heights | Martintowne | Pine and Oak Woods | Pinehurst | Rose Hill
+/internet/tn/smyrna,TN,7,0,7,0,0,Belle Mead | Davis Meadows | Oak Valley | Rosewood Park | Tarrytown Estates | Valley Green Acres | Young Subdivision
+/internet/va/chesapeake,VA,7,0,7,0,0,Elizabeth Acres | Elizabeth Manor | Green Lakes | Manor View | Pine Acres | Portsmouth Acres | Stewart Manor
+/internet/wa/bremerton,WA,7,0,7,0,0,Country Lane | Erlands Point-Kitsap Lake | Jackson Park | Kariotis | Madrona Point | Manette | Parkwood East
+/internet/wv/morgantown,WV,7,0,7,0,0,Hopecrest | Jerome Park | Seneca | South Park | Sunnyside | Wiles Hill | Woodburn
+/internet/wv/parkersburg,WV,7,0,7,0,0,Crestview Park | Fairview Heights | Fairway Acres | Forest Hills | South Hills Estates | Southmoor Heights | Woodland Heights
+/internet/nc/apex,NC,8,0,6,2,0,Clairmont | Claybourne | Damont Hills | Irongate | Justice Heights | MacGregor Park | Scotts Mill | Shangri-La Mobile Home Park
+/internet/oh/bowling-green,OH,8,0,6,2,0,Asbury Hills | Maple Hill Mobile Home Park | Meadowvale | Northridge Estates | Park View Mobile Home Village | Quail Hollow | The Village | Westgate Homes
+/internet/il/oak-park,IL,7,0,6,1,0,Austin | Clyde | Edmund F Burton Row Houses | Galewood | Hanson Park | Mandell | Ridgeland
+/internet/ma/cambridge,MA,7,0,6,1,0,Allston | Avon Hill | Inner Belt | Larchwood | Lower Allston | Prospect Hill | Union Square
+/internet/md/hagerstown,MD,7,0,6,1,0,Carroll Heights | Doub Meadow | Frederick Manor | Hamilton Park | Hyde Park | Woodcrest Village | Woodlands
+/internet/sc/north-myrtle-beach,SC,7,0,6,1,0,Belle Park | Forest Lake | Heritage Shores | Pinewood Acres | Robbers Roost Villas | The Grove | Tilghman Estates
+/internet/al/pike-road,AL,6,0,6,0,0,Eastwood Villa | Foxchase | Foxwood | Foxwood Trace | Freeport | Ranchette Estates
+/internet/ca/elk-grove,CA,6,0,6,0,0,Camden | Laguna | Laguna  (historical) | Laguna West | Laguna West-Lakeside  (historical) | Sheldon
+/internet/ca/indio,CA,6,0,6,0,0,Arabian Gardens Mobile Home Park | Bermuda Palms Mobile Park | Coronado Gardens Mobile Home Park | Pueblo del Sol Mobile Park | Rancho Casitas Mobile Home Park | Sunnyside Estates
+/internet/ca/long-beach,CA,6,0,6,0,0,Cambodia Town | Royal Oak Mobile Home Park | Seal Beach Trailer Park | Vista del Mar | Willowville | Wrigley
+/internet/ca/moreno-valley,CA,6,0,6,0,0,Box Springs | Edgemont | March Air Force Base | Rancho Belago | Serrano Heights | Sunnymead
+/internet/ca/pasadena,CA,6,0,6,0,0,Chapman | Garvanza | Lamanda Park | Linda Vista | Oak Knoll | Sierra Vista
+/internet/ca/san-mateo,CA,6,0,6,0,0,Burlingame | Hayward Park | Highlands-Baywood Park | Hillsdale | Laurel | Redwood Shores
+/internet/ca/whittier,CA,6,0,6,0,0,Bartolo | Colima | East La Mirada | Friendly Hills | La Habra Heights | Leffingwell
+/internet/ct/hartford,CT,6,0,6,0,0,Behind the Rocks | Bloomfield | Northeast | Parkville | Sheldon-Charter Oak | Upper Albany
+/internet/fl/brandon,FL,6,0,6,0,0,Buckhorn Creek | Oak Drive | Providence Lakes | Random Oaks | Sheffield Woods | South Ridge of Tampa
+/internet/ga/brunswick,GA,6,0,6,0,0,Demere Hammock | Glynnvilla | Gordon Oaks Homes | Magnolia Park | McIntyre Court | Suburban Estates
+/internet/ga/fayetteville,GA,6,0,6,0,0,Deep Forest | Fenwyck | Greenlea | Medford Manor | Mitchell Estates | Sharon Heights
+/internet/ga/fort-stewart,GA,6,0,6,0,0,Bowen | Bradwell Estates | Harrison Heights | Hidden Pines | Lancaster Estates | Olmstead
+/internet/ga/kingsland,GA,6,0,6,0,0,Creekwood | Forest Ridge | The Lakes | The Meadows | Wolfbay | Woodhaven
+/internet/ga/thomasville,GA,6,0,6,0,0,Booker Heights | Dewey City | Homestead Park | McLoughlin Heights | Pebble Hill | Theodore Heights
+/internet/ma/brookline,MA,6,0,6,0,0,Aberdeen | Allston/Brighton | Beaconsfield | Chestnut Hill | Coolidge Corner | Reservoir
+/internet/me/portland,ME,6,0,6,0,0,Ferry Village | Garrison Hills Estates | Loveitts Field | Meeting House Hill | Rosemont | Willard Square
+/internet/nc/east-flat-rock,NC,6,0,6,0,0,Barker Heights | Butt Mountain | Cinnimon Woods | Crooked Creek | Kingswood | Pebble Creek
+/internet/nc/roxboro,NC,6,0,6,0,0,Fairfield Park | Greenwood Acres | Lake View | Longhurst | Madison Park | Montwood
+/internet/nj/newark,NJ,6,0,6,0,0,Belleville | Christopher Columbus Homes | Elm Park Village | Hillside | Irvington | Maplewood
+/internet/oh/columbus,OH,6,0,6,0,0,Idlewood Manor | Lewis Center | Northwoods | Olentangy High Bluffs | Rose Hill Heights | Worthington Hills
+/internet/sc/north-charleston,SC,6,0,6,0,0,Charleston Navy Yard | Daniel Jenkins Homes | George S Legare Homes | John C Calhoun Homes | Ladson | Tillman Homes
+/internet/sc/seneca,SC,6,0,6,0,0,Cove Inlet | Loran Point | Southern Meadows | Walnut Grove | Woodburn | Woodfarm Acres
+/internet/tx/pasadena,TX,6,0,6,0,0,Allendale | Arlington Heights | Edgebrook Area | Meadow Creek Village | Meadowbrook / Allendale | Parkland Village
+/internet/va/charlottesville,VA,10,0,5,5,0,Alderman Road Houses | Greenbrier | Locust Grove | McCormick Road Houses | North Downtown | Pantops | The Meadows | Vinegar Hill | West View Terrace | Woolen Mills
+/internet/md/frederick,MD,9,0,5,4,0,Clover Hill | Colony Village | Deerfield | Fountain Rock Manor | Glade Manor | Glade Town | Old Farm | Warfield | Whittier
+/internet/il/quincy,IL,8,0,5,3,0,Cherry Lane Estates | Glendale | Grandview Acres | Hillside Manor | Holiday Hills | Meadowbrook | Melrose | Woodlawn Court
+/internet/ca/fontana,CA,7,0,5,2,0,Declez | Declezville | Sierra Heights | Southridge Village | Sunnyslope | Walnut Ridge | West End
+/internet/md/glen-burnie,MD,6,0,5,1,0,Arundel Village | Curtis Bay Industrial Area | Green Haven | Hawkins Point | Pumphrey | South Gate
+/internet/wa/bellingham,WA,6,0,5,1,0,Alabama Hill | Birchwood | Fairhaven | Forest Ridge | Lakeway | Parkview
+/internet/al/adamsville,AL,5,0,5,0,0,Grays Gardens | Graysville Heights | Longview Estates | Longview Mobile Home Park | Sherwood Hills
+/internet/al/bessemer,AL,5,0,5,0,0,Circle Heights | Cloverdale | Longbrook Estates | New Village | Red Hill Heights
+/internet/al/scottsboro,AL,5,0,5,0,0,Bradford Subdivision | Chisenhall Subdivision | Lake Shore Drive Subdivision | Lakeview Shores | Roseberry
+/internet/az/scottsdale,AZ,5,0,5,0,0,Desert Sage Mobile Manor | Desert Wind | Papago Peaks Village | Sunset Ridge I | Trovia
+/internet/ca/berkeley,CA,5,0,5,0,0,Bushrod | El Toyonal | Normandy Village | Rochedale Village | Santa Fe
+/internet/ca/buena-park,CA,5,0,5,0,0,Anaheim Mobile Home Estates | Cherokee Mobile Gardens | Fuller Park | Hansen | La Belle Fontane Estates
+/internet/ca/carson,CA,5,0,5,0,0,Bangle | Del Amo | Dolores | Elftman | Keystone
+/internet/ca/concord,CA,5,0,5,0,0,Cowell | Four Corners | Meinert | Sunny Acres Trailer Park | Waldon
+/internet/ca/diamond-springs,CA,5,0,5,0,0,El Dorado | Kingsville | Perks Corner | Placerville | Tiger Lily
+/internet/ca/fairfield,CA,5,0,5,0,0,Cordelia Junction | Subeet | Suisun | Thomasson | Tolenas
+/internet/ca/gardena,CA,5,0,5,0,0,Bridgedale | Harbor Gateway | Hermosillo | Moneta | Strawberry Park
+/internet/ca/mission-viejo,CA,5,0,5,0,0,El Toro Mobile Home Estates | Kimberly Gardens Mobile Home Park | Ladera Ranch | Prothero Mobile Home Park | Serrano Place
+/internet/ca/oceanside,CA,5,0,5,0,0,Dixie Village | East Side Capistrano | El Camino 76 Trailer Park | Escondido Junction | Vista Manor Trailer Park
+/internet/ca/ontario,CA,5,0,5,0,0,Ballou | Champagne | Creekside | Guasti | Racimo
+/internet/ca/redwood-city,CA,5,0,5,0,0,Farm Hills | Felton Gables | Henderson | Park Forest | Sequoia Mobile Home Park
+/internet/ca/richmond,CA,5,0,5,0,0,Atchison Village | Easter Hill Village | Nystrom Village | Stege | Triangle Court
+/internet/ca/santa-maria,CA,5,0,5,0,0,Casa Grande Mobile Home Park | Del Cielo Mobile Estates | El Capitan Village Mobile Home Park | La Maria Mobile Home Park | Saint Marie Mobile Home Park
+/internet/ca/south-lake-tahoe,CA,5,0,5,0,0,Al Tahoe | Bijou | Bijou Park | Tahoe Keys | Tallac Village
+/internet/ca/sunnyvale,CA,5,0,5,0,0,Aloha Mobile Village | Cuernavaca | Ranchero Thunderbird Mobile Home Court | Rancho la Mesa Mobile Home Court | Waverly Park
+/internet/ca/vallejo,CA,5,0,5,0,0,Chabot Terrace | Flosden Acres | Glencove | Guadalcanal Village | Harry Floyd Terrace
+/internet/fl/fort-lauderdale,FL,5,0,5,0,0,Broward Estates | Melrose Park | North Andrews Gardens | Rock Island | Twin Lakes
+/internet/fl/sarasota,FL,5,0,5,0,0,Avondale | Bay Island | Bird Key | Harbor Acres | Hudson Bayou
+/internet/ga/kennesaw,GA,5,0,5,0,0,Acworth Meadows | Deerfield | Giles Crossing | Lakeview Heights | North Bridge Trace
+/internet/il/cherry-valley,IL,5,0,5,0,0,Beiler Subdivision | Coventry Creek | Mulford Highlands | Valley View | Valley View Farm
+/internet/ky/louisville,KY,5,0,5,0,0,Buechel | Indian Hills Cherokee Section | Newburg | Okolona | Saint Dennis
+/internet/la/bossier-city,LA,5,0,5,0,0,Cloverdale | Green Acres | Meadowview Park | Parkland Village | Southern Terrace
+/internet/la/monroe,LA,5,0,5,0,0,Dopson | Milhaven Estates | Orleans Place | Parkwood | Sunshine Heights
+/internet/ms/vicksburg,MS,5,0,5,0,0,Bellemeade | Great Lake Estates | Lake Forest | Openwood Plantation | Southall
+/internet/nc/asheville,NC,5,0,5,0,0,Biltmore South | Biltmore Village | East View Association | Great Smokies | Oakley
+/internet/nc/winston-salem,NC,5,0,5,0,0,Briarcliff Manor | Fox Hall | Pine Dale Manor | Salem Woods | Wilshire
+/internet/nj/jersey-city,NJ,5,0,5,0,0,Bergen | Communipaw | Croxton | Marion | Weehawken
+/internet/oh/hamilton,OH,5,0,5,0,0,Columbia Heights | Fordson Heights | Grand View | River View | Warwickshire
+/internet/oh/steubenville,OH,5,0,5,0,0,Becker Highlands | Beverly Hills | Buena Vista Heights | Glendwell | Spahns Addition
+/internet/sc/greenwood,SC,5,0,5,0,0,Avondale | Pine Grove Hills | Rock Creek | Stalnaker Heights | Wisewood
+/internet/md/baltimore,MD,9,0,4,5,0,Burleith-Leighton | Fairmont | Glenham-Belhar | Gwynns Falls/Leakin Park | Lower Edmondson Village | Mount Pleasant Park | Port Covington | Ridgely's Delight | Stadium Area
+/internet/il/palatine,IL,7,0,4,3,0,Creekside | Fairfax Village | Heatherlea | Long Grove Valley | Pepper Tree | Plum Grove Village | Winthrop Village
+/internet/ca/rancho-cucamonga,CA,6,0,4,2,0,Alta Loma | Etiwanda | Grapeland | North Cucamonga | North Fontana | Rochester
+/internet/ca/camarillo,CA,5,0,4,1,0,Casa del Norte Mobile Home Community | Lamplighter Mobile Home Park | Leisure Village | Rancho Adolfo Mobile Home Estates | Spanish Hills
+/internet/al/alabaster,AL,4,0,4,0,0,Glen Forest | Mission Hills | Scottsdale | Willow Glen
+/internet/al/decatur,AL,4,0,4,0,0,Albany | Flint City | Sherwood Estates | Simpson
+/internet/al/oxford,AL,4,0,4,0,0,Blue Pond | Cheaha Acres | Forest Hills | Jo Dell
+/internet/al/sylacauga,AL,4,0,4,0,0,Sunrise | The Moon | Thomas Hill | Walco
+/internet/ca/alameda,CA,4,0,4,0,0,Fernside | Old Oakland | South Shore | Woodstock
+/internet/ca/apple-valley,CA,4,0,4,0,0,Cotners Corner | Desert Knolls Manor | Lone Wolf Colony | Sunset Hills
+/internet/ca/beverly-hills,CA,4,0,4,0,0,Beverly Center | Beverly Grove | Pico-Robertson | West LA
+/internet/ca/compton,CA,4,0,4,0,0,Cota | Dominguez | Imperial Courts | North Long Beach
+/internet/ca/crestline,CA,4,0,4,0,0,Arrowhead Highlands | Cedarpines Park | Rimforest | Twin Peaks
+/internet/ca/culver-city,CA,4,0,4,0,0,Culver Junction | Mar Vista | Palms | Sentous
+/internet/ca/fullerton,CA,4,0,4,0,0,Anaheim Royal Mobile Home Park | Anaheim Shores | Rancho La Paz | West Anaheim
+/internet/ca/lodi,CA,4,0,4,0,0,East Side | Guild | Pearson | Pope
+/internet/ca/loma-linda,CA,4,0,4,0,0,East Colton Heights | Marigold | Nevada | Victoria
+/internet/ca/modesto,CA,4,0,4,0,0,Aurora | Claus | Shackelford | Standiford
+/internet/ca/napa,CA,4,0,4,0,0,Imola | Shipyard Acres | Stanley | Union
+/internet/ca/novato,CA,4,0,4,0,0,Dewitt | Ignacio | Old Town | Rafael Village
+/internet/ca/oxnard,CA,4,0,4,0,0,Arts Trailer Court | Owl Mobile Manor | Royal Palms Mobile Home Park | The Colony Mobile Home Park
+/internet/ca/san-rafael,CA,4,0,4,0,0,Cerro | Gallinas | Las Gallinas | Terra Linda
+/internet/ca/santa-rosa,CA,4,0,4,0,0,Los Guilicos | Melita | Monroe | Roseland
+/internet/ca/simi-valley,CA,4,0,4,0,0,Community Center | Corriganville | Friendly Village Mobile Home Park | Strathearn
+/internet/ca/thousand-oaks,CA,4,0,4,0,0,Greenwich Village | Newbury Park | North Ranch | Triunfo Corner
+/internet/ca/woodland,CA,4,0,4,0,0,Browns Corner | Idle Wheel Mobile Estates | Leisureville Mobile Home Park | Royal Palms Mobile Estates
+/internet/ct/bridgeport,CT,4,0,4,0,0,Fairfield | Stratford | Trumbull | West End - West Side
+/internet/ct/new-britain,CT,4,0,4,0,0,Corbin Heights Housing | Mount Pleasant Housing | Pinnacle Heights Housing | Plainville
+/internet/fl/pensacola,FL,4,0,4,0,0,East Hill | Guillemard Square | North Highlands | Westpoint Heritage
+/internet/fl/pompano-beach,FL,4,0,4,0,0,Kendall Green | Palm Aire | Tedder | Terra Mar
+/internet/fl/spring-hill,FL,4,0,4,0,0,Heritage Pines | Regency Oaks | River Country Estates | Weeki Wachee Hills
+/internet/fl/tallahassee,FL,4,0,4,0,0,College Park | College Town | Millers Landing | Villa Mitchell
+/internet/ga/carrollton,GA,4,0,4,0,0,Briarwood Estates | Holly Heights | Lamplighter Square | Riverbend
+/internet/hi/pearl-city,HI,4,0,4,0,0,'Ewa - Scofield Junction | Manana Housing | Pacific Palisades | Pearl Highlands
+/internet/ma/needham,MA,4,0,4,0,0,Newton Highlands | Newton Lower Falls | Newton Upper Falls | Oak Hill Park
+/internet/ma/springfield,MA,4,0,4,0,0,Agawam | East Longmeadow | Ludlow | North Chicopee
+/internet/md/bowie,MD,4,0,4,0,0,Essington | Heather Hills | Overbrook | Pin Oak Village
+/internet/mo/columbia,MO,4,0,4,0,0,Douglas Park | Moores Switch | North Village | Quarry Heights
+/internet/nc/etowah,NC,4,0,4,0,0,Bass Lake | Laurel Lake Estates | Still Meadows | Turkey Pen Gap
+/internet/oh/clay-center,OH,4,0,4,0,0,Crane Creek Place | Hille Farms | Lindbergh Heights | Updyke Addition
+/internet/oh/euclid,OH,4,0,4,0,0,Camelot | White Hill | Wickliffe Heights | Wolf Farms
+/internet/pa/reading,PA,4,0,4,0,0,Berkshire Heights | Grill | Kenhorst | Wyomissing Hills
+/internet/tx/missouri-city,TX,4,0,4,0,0,Chasewood | Fort Bend Houston | Hobby | Quail Glen
+/internet/wa/bellevue,WA,4,0,4,0,0,Ashwood | Belridge | City of Sammamish | East Seattle
+/internet/wa/kirkland,WA,4,0,4,0,0,Juanita | Matthews Beach | Sand Point | Windermere
+/internet/va/altavista,VA,8,0,3,5,0,Beverly Heights | Forest Hill | Holly Hills South | Lakewood | Moseley Heights | Pine Ridge | Seminole Ridge | Valley View Heights
+/internet/il/bloomington,IL,7,0,3,4,0,Eagle Ridge | Hawthorne Hills | Hilltop Trailer Park | Mobil-Land Trailer Park | North Pointe | Oasis Trailer Park | Southgate Estates Trailer Park
+/internet/pa/allentown,PA,7,0,3,4,0,Griesemersville | Hanover Acres | Midway Manor | Mountainville | Ritterville | Waldheim Park | Wilbur
+/internet/il/evanston,IL,5,0,3,2,0,Birchwood | Dolands Addition | Howard District | Rogers Park | West Ridge
+/internet/tn/knoxville,TN,4,0,3,1,0,Audubon Hills | Deep Creek | Kingsgate | Woodland Trace
+/internet/al/cullman,AL,3,0,3,0,0,Carrol Acres | Northwood | Terrace Heights
+/internet/al/gadsden,AL,3,0,3,0,0,Agricola | Hooks Lake Subdivision | Stowers Hill
+/internet/al/phenix-city,AL,3,0,3,0,0,Carriage Hill | Greenbrier | Lakewood Heights
+/internet/az/yuma,AZ,3,0,3,0,0,Adobe Ridge | Castle View | Loma Vista
+/internet/ca/alhambra,CA,3,0,3,0,0,Ramona Park | Shorb | Wilmar
+/internet/ca/folsom,CA,3,0,3,0,0,La Cresta Village | Lakeridge Oaks | Ridgeview Village
+/internet/ca/monterey-park,CA,3,0,3,0,0,Aurant | Belvedere Gardens | Maravilla Housing Project
+/internet/ca/murrieta,CA,3,0,3,0,0,Antelope Hills | Mission Hills Mobile Home Park | Warm Springs Mobile Home Park
+/internet/ca/santa-clara,CA,3,0,3,0,0,Alviso | Garden Court Mobile Home Village | Roundup Trailer Lodge
+/internet/ca/seal-beach,CA,3,0,3,0,0,Huntington Harbor Mobile Home Park | Huntington Harbour | Surfside
+/internet/ca/tustin,CA,3,0,3,0,0,Myford | Rail-A-Way Trailer Park | Villa Valencia
+/internet/ca/twentynine-palms,CA,3,0,3,0,0,Harmony Acres | Smoke Tree | The Plaza
+/internet/ct/waterbury,CT,3,0,3,0,0,Middlebury | Prospect | Wolcott
+/internet/fl/boca-raton,FL,3,0,3,0,0,Boca Del Mar | Boca Pointe | Sandalfoot Cove
+/internet/fl/hollywood,FL,3,0,3,0,0,Carver Ranches | Estates of Fort Lauderdale  (historical) | Lake Forest
+/internet/fl/naples,FL,3,0,3,0,0,Aquatic Shores | Lely | Redevelopment Area
+/internet/ga/dallas,GA,3,0,3,0,0,Hart Circle | Mount Tabor Trace | Mountain Trace
+/internet/ga/lawrenceville,GA,3,0,3,0,0,Hanarry Estates | Regal Estates | Village Gate
+/internet/in/carmel,IN,3,0,3,0,0,Prairie View (subdivision) | Spring Creek (subdivision) | Woodfield (subdivision)
+/internet/ks/topeka,KS,3,0,3,0,0,Central Park | Monroe | Old-Town
+/internet/ma/arlington,MA,3,0,3,0,0,Huron Village | Tufts University | West Somerville/Davis Square
+/internet/ma/fall-river,MA,3,0,3,0,0,Flint Village | South Somerset | Swansea
+/internet/ma/lowell,MA,3,0,3,0,0,Chelmsford | Dracut | Middlesex Village
+/internet/md/bethesda,MD,3,0,3,0,0,Chevy Chase Village | Friendship Village | Kensington
+/internet/md/waldorf,MD,3,0,3,0,0,Bennsville | Saint Charles | St. Charles
+/internet/mi/detroit,MI,3,0,3,0,0,Grosse Pointe | Grosse Pointe Farms | Highland Park
+/internet/mn/minneapolis,MN,3,0,3,0,0,Glenwood Junction | Longfellow Community | Phillips
+/internet/nc/henderson,NC,3,0,3,0,0,Seaman Way | Westwood Hills | Willow Oaks
+/internet/nc/statesville,NC,3,0,3,0,0,Cloverdale | Oakland Heights | Valley Stream
+/internet/nj/camden,NJ,3,0,3,0,0,Cherry Hill | Pennsauken | Wood-Lynne
+/internet/nj/clifton,NJ,3,0,3,0,0,Little Falls | Lyndhurst | Nutley
+/internet/ny/yonkers,NY,3,0,3,0,0,Bronxville | Riverdale | Woodlawn
+/internet/pa/cherryville,PA,3,0,3,0,0,Walnut Acres | Walnutport | Walnutport Acres
+/internet/sc/fort-mill,SC,3,0,3,0,0,Kanawha Hills | Old Orchid | Whiteville Park
+/internet/tn/maryville,TN,3,0,3,0,0,Belmont Addition | Bittle Heights | Westfields
+/internet/tn/russellville,TN,3,0,3,0,0,Belair | Fuller Estates | Lampkin Acres
+/internet/tx/el-paso,TX,3,0,3,0,0,Chamizal | Coronado Hills | Virginia
+/internet/va/arlington,VA,3,0,3,0,0,Baileys Crossroads | Rosslyn | Virginia Square
+/internet/va/midlothian,VA,3,0,3,0,0,Hobby Hill Farms | Pittaway Farms | Twin Valley Farms
+/internet/va/norfolk,VA,3,0,3,0,0,Dale Homes | Hewitt Farm | Swanson Homes
+/internet/wa/bothell,WA,3,0,3,0,0,Inglewood-Finn Hill | Kingsgate | North Creek
+/internet/wv/summersville,WV,3,0,3,0,0,Bright Mountain Estates | Pine Trailer Park | Tara Estates
+/internet/ma/milton,MA,4,0,2,2,0,Clarendon Hills | Dorchester | Fairmount | Hyde Park
+/internet/sc/greer,SC,4,0,2,2,0,King Acres | Mount Vernon Estates | Victor Heights | Woodland Forest
+/internet/il/skokie,IL,3,0,2,1,0,Edgebrook | Forest Glen | Sauganash
+/internet/ma/somerville,MA,3,0,2,1,0,Mid-Cambridge | Sommerville | Spring Hill
+/internet/ny/niagara-falls,NY,3,0,2,1,0,Black Creek Village | Grand Island | Love Canal
+/internet/ca/covina,CA,2,0,2,0,0,Charter Oak Mobile Estates | Lone Hill Manor Mobile Home Park
+/internet/ca/pomona,CA,2,0,2,0,0,Spadra | Walnut Hills Mobile Home Park
+/internet/ca/san-clemente,CA,2,0,2,0,0,Capistrano Terrace Mobile Home Park | Villa San Juan Mobile Home Park
+/internet/ca/san-leandro,CA,2,0,2,0,0,Brookfield Village | Russell City
+/internet/ca/south-san-francisco,CA,2,0,2,0,0,Andry Mobile Home Park | Bayshore
+/internet/ca/yorba-linda,CA,2,0,2,0,0,Anaheim Hills | Friendly Village of Anaheim
+/internet/co/commerce-city,CO,2,0,2,0,0,Adams City | Irondale
+/internet/co/loveland,CO,2,0,2,0,0,Campion | High Plains Village
+/internet/ct/ansonia,CT,2,0,2,0,0,Seymour | Woodbridge
+/internet/ct/broad-brook,CT,2,0,2,0,0,East Windsor | Ellington
+/internet/ct/new-london,CT,2,0,2,0,0,Groton | Morningside Park
+/internet/ct/norwalk,CT,2,0,2,0,0,Darien | Westport
+/internet/fl/deerfield-beach,FL,2,0,2,0,0,Hillsboro Beach | Pompano Beach Highlands
+/internet/fl/delray-beach,FL,2,0,2,0,0,Kings Point | Villages of Oriole
+/internet/fl/lakeland,FL,2,0,2,0,0,Gibsonia | Winston
+/internet/fl/melbourne,FL,2,0,2,0,0,Eau Gallie | Indialantic
+/internet/fl/panama-city,FL,2,0,2,0,0,Hiland Park | Pine Hill
+/internet/fl/tampa,FL,2,0,2,0,0,Sweetwater Oaks | Vieux Carre
+/internet/ga/americus,GA,2,0,2,0,0,Northside Homes | Sumter Homes
+/internet/ga/lagrange,GA,2,0,2,0,0,Brookstone Estates | Greenwich Woods Estates
+/internet/ga/lindale,GA,2,0,2,0,0,Rosemont Park | Saddle Mountain
+/internet/ga/norcross,GA,2,0,2,0,0,Arrowind | Peachtree North
+/internet/ga/snellville,GA,2,0,2,0,0,Abington Park | Hickory Hills
+/internet/il/elgin,IL,2,0,2,0,0,Illinois Park | Pingree Grove
+/internet/il/schaumburg,IL,2,0,2,0,0,Inverness | Medinah
+/internet/il/waukegan,IL,2,0,2,0,0,Chittenden | Five Points
+/internet/in/gary,IN,2,0,2,0,0,Duneland Village | Tolleston
+/internet/la/lafayette,LA,2,0,2,0,0,Arbolada Addition | Bendel Gardens
+/internet/la/metairie,LA,2,0,2,0,0,Lakeshore West | Pontchartrain Gardens
+/internet/ma/lexington,MA,2,0,2,0,0,Bedford | North Waltham
+/internet/ma/maynard,MA,2,0,2,0,0,Musketamquid Village | Sudbury
+/internet/ma/new-bedford,MA,2,0,2,0,0,Acushnet | Fairhaven
+/internet/ma/worcester,MA,2,0,2,0,0,Auburn | Cambridge Street
+/internet/md/greenbelt,MD,2,0,2,0,0,Goddard | Lanham-Seabrook
+/internet/md/riva,MD,2,0,2,0,0,Davidsonville | Heritage
+/internet/mi/livonia,MI,2,0,2,0,0,Farmington | Redford
+/internet/ms/flowood,MS,2,0,2,0,0,Dogwood Place | Summerwood
+/internet/ms/pascagoula,MS,2,0,2,0,0,East Side | Sawmill Pointe
+/internet/nc/mountain-home,NC,2,0,2,0,0,Foxwood | Sycamore
+/internet/nc/oak-island,NC,2,0,2,0,0,Long Beach | Saint James
+/internet/nh/franklin,NH,2,0,2,0,0,Northfield | Tilton
+/internet/nh/lebanon,NH,2,0,2,0,0,Meadow Brook Village | Pinewood Village
+/internet/nj/elizabeth,NJ,2,0,2,0,0,Mravlag Manor | Pioneer Homes
+/internet/nj/hackensack,NJ,2,0,2,0,0,Saddle Brook | Teaneck
+/internet/nj/paterson,NJ,2,0,2,0,0,Haledon | Riverside Terrace
+/internet/nj/trenton,NJ,2,0,2,0,0,Ewing | Mercerville-Hamilton Square
+/internet/nj/westfield,NJ,2,0,2,0,0,Clark | Winfield
+/internet/nv/north-las-vegas,NV,2,0,2,0,0,Las Vegas DownTown | West Las Vegas (historical)
+/internet/nv/reno,NV,2,0,2,0,0,Mayberry-Highland Park | North Valley
+/internet/ny/albany,NY,2,0,2,0,0,Delmar | McKownville
+/internet/ny/buffalo,NY,2,0,2,0,0,Amherst | Cheektowasa
+/internet/ny/mount-vernon,NY,2,0,2,0,0,Co-Op City | Wakefield
+/internet/ny/rochester,NY,2,0,2,0,0,Cobbs Hill | Gates-North Gates
+/internet/ny/valley-stream,NY,2,0,2,0,0,Meadowmere | Rosedale
+/internet/ny/west-point,NY,2,0,2,0,0,Cold Spring | Highland Falls
+/internet/ny/white-plains,NY,2,0,2,0,0,Greenburgh | Purchase
+/internet/oh/cincinnati,OH,2,0,2,0,0,Laurel Homes | Lincoln Court
+/internet/oh/massillon,OH,2,0,2,0,0,Charity Rotch | Kendall Heights
+/internet/or/gresham,OR,2,0,2,0,0,Powell Valley | Twelvemile Corner
+/internet/or/lake-oswego,OR,2,0,2,0,0,Carson Heights | Englewood
+/internet/pa/johnstown,PA,2,0,2,0,0,Conemaugh | East Conemaugh
+/internet/pa/northern-cambria,PA,2,0,2,0,0,Barnesboro | Spangler
+/internet/pa/york,PA,2,0,2,0,0,Park Village | Willis Park
+/internet/ri/greenville,RI,2,0,2,0,0,North Scituate | Smithfield
+/internet/sc/gloverville,SC,2,0,2,0,0,Deerwood | Warrenville
+/internet/tn/cleveland,TN,2,0,2,0,0,Rolling Hills | South Rolling Hills
+/internet/tn/collegedale,TN,2,0,2,0,0,Cambridge Estates | Holy Hills
+/internet/tx/edinburg,TX,2,0,2,0,0,Cesar Chavez | Nurillo
+/internet/tx/fort-worth,TX,2,0,2,0,0,Eagle Mountain | Westworth
+/internet/tx/frisco,TX,2,0,2,0,0,Paloma Creek | Savannah
+/internet/tx/irving,TX,2,0,2,0,0,Gribble | Highland
+/internet/tx/sugar-land,TX,2,0,2,0,0,Kings Landing | New Territory
+/internet/tx/texarkana,TX,2,0,2,0,0,Red Lick | Wake Village
+/internet/tx/waco,TX,2,0,2,0,0,Beverly | Woodway
+/internet/va/harrisonburg,VA,2,0,2,0,0,Ashby Heights | Preston Heights
+/internet/va/suffolk,VA,2,0,2,0,0,Churchland West | Peachtree
+/internet/wa/kennewick,WA,2,0,2,0,0,Tri-Cities | West Pasco
+/internet/wa/lakewood,WA,2,0,2,0,0,Joint Base Lewis McChord | McChord Air Force Base
+/internet/wa/vancouver,WA,2,0,2,0,0,Mill Plain | Walnut Grove
+/internet/wv/martinsburg,WV,2,0,2,0,0,Adam Stephen Homes | Boydville
+/internet/md/towson,MD,4,0,1,3,0,Bellona-Gittings | Idlewood | Lake Walker | Lutherville
+/internet/nj/toms-river,NJ,3,0,1,2,0,Leisure Knoll | Leisure Village East | Leisure Village West-Pine Lake Park
+/internet/ca/menifee,CA,2,0,1,1,0,Sun City | Sun City  (historical)
+/internet/il/champaign,IL,2,0,1,1,0,Campustown | Midtown
+/internet/wi/milwaukee,WI,2,0,1,1,0,Brady Street | Saint Francis
+/internet/ak/unalaska,AK,1,0,1,0,0,Dutch Harbor
+/internet/al/gardendale,AL,1,0,1,0,0,Country Haven
+/internet/al/pell-city,AL,1,0,1,0,0,Woodmont
+/internet/ar/russellville,AR,1,0,1,0,0,Norristown
+/internet/az/flagstaff,AZ,1,0,1,0,0,Sunnyside
+/internet/az/sierra-vista,AZ,1,0,1,0,0,Fry
+/internet/ca/claremont,CA,1,0,1,0,0,North Pomona
+/internet/ca/coronado,CA,1,0,1,0,0,"Inspiration Point North, San Diego"
+/internet/ca/downey,CA,1,0,1,0,0,McCampbell
+/internet/ca/lake-arrowhead,CA,1,0,1,0,0,Cedar Glen
+/internet/ca/lake-elsinore,CA,1,0,1,0,0,Sedco Hills
+/internet/ca/lakewood,CA,1,0,1,0,0,Douglas Junction
+/internet/ca/palm-desert,CA,1,0,1,0,0,Silver Spur Mobile Manor
+/internet/ca/palmdale,CA,1,0,1,0,0,Quartz Hill
+/internet/ca/pleasanton,CA,1,0,1,0,0,Hacienda Mobile Home Park
+/internet/ca/port-hueneme,CA,1,0,1,0,0,Oxnard Shores
+/internet/ca/rialto,CA,1,0,1,0,0,La Cuesta Fontana
+/internet/ca/salinas,CA,1,0,1,0,0,Alisal
+/internet/ca/san-jacinto,CA,1,0,1,0,0,East Hemet
+/internet/ca/tracy,CA,1,0,1,0,0,Wainwright Village
+/internet/ca/vacaville,CA,1,0,1,0,0,Ulatis Park
+/internet/co/golden,CO,1,0,1,0,0,Applewood Village
+/internet/co/greeley,CO,1,0,1,0,0,La Salle
+/internet/co/parker,CO,1,0,1,0,0,The Pinery
+/internet/ct/danbury,CT,1,0,1,0,0,New Fairfield
+/internet/ct/mashantucket,CT,1,0,1,0,0,Preston City
+/internet/ct/middletown,CT,1,0,1,0,0,Long HIll Estates
+/internet/ct/new-haven,CT,1,0,1,0,0,Branford
+/internet/ct/stamford,CT,1,0,1,0,0,Glenbrook
+/internet/ct/weatogue,CT,1,0,1,0,0,Avon
+/internet/ct/west-hartford,CT,1,0,1,0,0,Downtown Hartford
+/internet/ct/wethersfield,CT,1,0,1,0,0,Glastonbury
+/internet/fl/bradenton,FL,1,0,1,0,0,North Sarasota
+/internet/fl/clearwater,FL,1,0,1,0,0,Pierce 100
+/internet/fl/cortez,FL,1,0,1,0,0,Bradenton Beach
+/internet/fl/deland,FL,1,0,1,0,0,De Land Southwest
+/internet/fl/lake-city,FL,1,0,1,0,0,Five Points
+/internet/fl/live-oak,FL,1,0,1,0,0,Boys Ranch
+/internet/fl/miami-beach,FL,1,0,1,0,0,Downtown Miami
+/internet/fl/palm-harbor,FL,1,0,1,0,0,Saint George
+/internet/fl/riverview,FL,1,0,1,0,0,Boyette
+/internet/fl/titusville,FL,1,0,1,0,0,Windover Farms
+/internet/fl/valrico,FL,1,0,1,0,0,Seffner
+/internet/fl/wellington,FL,1,0,1,0,0,Loxahatchee Groves
+/internet/fl/west-palm-beach,FL,1,0,1,0,0,West Gate
+/internet/fl/winter-haven,FL,1,0,1,0,0,Eloise
+/internet/ga/conyers,GA,1,0,1,0,0,Eastdale Mobile Home Park
+/internet/ga/dalton,GA,1,0,1,0,0,Cannon Heights
+/internet/ga/darien,GA,1,0,1,0,0,Bel-Air
+/internet/ga/hagan,GA,1,0,1,0,0,Claxton
+/internet/ga/roswell,GA,1,0,1,0,0,North Point
+/internet/ga/smyrna,GA,1,0,1,0,0,Farmstead
+/internet/id/idaho-falls,ID,1,0,1,0,0,Lincoln
+/internet/id/pocatello,ID,1,0,1,0,0,Alameda
+/internet/il/arlington-heights,IL,1,0,1,0,0,Williamsburg
+/internet/il/aurora,IL,1,0,1,0,0,Randall Hills
+/internet/il/danville,IL,1,0,1,0,0,Beeler Terrace
+/internet/il/decatur,IL,1,0,1,0,0,Longview Place
+/internet/il/hillsboro,IL,1,0,1,0,0,Fairmont Place
+/internet/il/madison,IL,1,0,1,0,0,East Saint Louis
+/internet/il/orland-park,IL,1,0,1,0,0,Goodings Grove
+/internet/il/urbana,IL,1,0,1,0,0,Downtown Champaign
+/internet/in/greenwood,IN,1,0,1,0,0,New Whiteland
+/internet/in/hammond,IN,1,0,1,0,0,Columbia Center
+/internet/in/kokomo,IN,1,0,1,0,0,Indian Heights
+/internet/in/south-bend,IN,1,0,1,0,0,Gulivoire Park
+/internet/ks/gardner,KS,1,0,1,0,0,New Century
+/internet/ks/kansas-city,KS,1,0,1,0,0,Shawnee Mission
+/internet/ks/wichita,KS,1,0,1,0,0,Bellaire
+/internet/ky/ashland,KY,1,0,1,0,0,Meads
+/internet/ky/bowling-green,KY,1,0,1,0,0,Plano
+/internet/la/covington,LA,1,0,1,0,0,Claiborne Hill
+/internet/la/kenner,LA,1,0,1,0,0,Rex Trailer Court
+/internet/la/ruston,LA,1,0,1,0,0,La Mesa
+/internet/ma/andover,MA,1,0,1,0,0,South Lawrence
+/internet/ma/baldwinville,MA,1,0,1,0,0,Templeton
+/internet/ma/brockton,MA,1,0,1,0,0,Avon
+/internet/ma/framingham,MA,1,0,1,0,0,Ashland
+/internet/ma/greenfield,MA,1,0,1,0,0,Shelburne
+/internet/ma/haverhill,MA,1,0,1,0,0,Groveland
+/internet/ma/lawrence,MA,1,0,1,0,0,North Andover
+/internet/ma/lynn,MA,1,0,1,0,0,South Peabody
+/internet/ma/lynnfield,MA,1,0,1,0,0,North Reading
+/internet/ma/northampton,MA,1,0,1,0,0,Hadley
+/internet/ma/somerset,MA,1,0,1,0,0,North Fall River
+/internet/ma/taunton,MA,1,0,1,0,0,Raynham
+/internet/ma/wellesley,MA,1,0,1,0,0,Natick
+/internet/md/burtonsville,MD,1,0,1,0,0,Laurel Oaks
+/internet/md/cockeysville,MD,1,0,1,0,0,Hunt Valley
+/internet/md/olney,MD,1,0,1,0,0,Rossmoor
+/internet/me/bath,ME,1,0,1,0,0,Woolwich
+/internet/me/camden,ME,1,0,1,0,0,Rockport
+/internet/me/kennebunk,ME,1,0,1,0,0,Arundel
+/internet/me/old-orchard-beach,ME,1,0,1,0,0,West Scarborough
+/internet/me/orono,ME,1,0,1,0,0,Veazie
+/internet/me/rockland,ME,1,0,1,0,0,Owls Head
+/internet/mi/ann-arbor,MI,1,0,1,0,0,Logan
+/internet/mi/battle-creek,MI,1,0,1,0,0,Sunrise Heights
+/internet/mi/ferrysburg,MI,1,0,1,0,0,Spring Lake
+/internet/mi/flint,MI,1,0,1,0,0,Mount Morris
+/internet/mi/lansing,MI,1,0,1,0,0,Bretton Woods
+/internet/mi/saginaw,MI,1,0,1,0,0,Carrollton
+/internet/mi/southfield,MI,1,0,1,0,0,Franklin
+/internet/mi/westland,MI,1,0,1,0,0,Norwayne
+/internet/mn/minnetonka,MN,1,0,1,0,0,Hopkins
+/internet/mn/norwood-young-america,MN,1,0,1,0,0,Young America (historical)
+/internet/mn/red-wing,MN,1,0,1,0,0,Pepin Woods Mobile Home Park
+/internet/ms/biloxi,MS,1,0,1,0,0,Saint Martin
+/internet/mt/great-falls,MT,1,0,1,0,0,Malmstrom Air Force Base
+/internet/nc/asheboro,NC,1,0,1,0,0,Hedrick Mountain
+/internet/nc/hickory,NC,1,0,1,0,0,Longview
+/internet/nc/high-point,NC,1,0,1,0,0,Jamestown
+/internet/nc/randleman,NC,1,0,1,0,0,Dayspring
+/internet/nc/shallotte,NC,1,0,1,0,0,Shell Point Acres
+/internet/nd/grand-forks-afb,ND,1,0,1,0,0,Grand Forks Air Force Base
+/internet/nd/minot-afb,ND,1,0,1,0,0,Minot Air Force Base
+/internet/ne/bellevue,NE,1,0,1,0,0,Offutt Air Force Base
+/internet/ne/omaha,NE,1,0,1,0,0,Hillsborough
+/internet/nh/concord,NH,1,0,1,0,0,Boscawen
+/internet/nh/dover,NH,1,0,1,0,0,Madbury
+/internet/nh/greenville,NH,1,0,1,0,0,Mason
+/internet/nh/hampton,NH,1,0,1,0,0,Seabrook
+/internet/nh/laconia,NH,1,0,1,0,0,Gilford
+/internet/nh/manchester,NH,1,0,1,0,0,Bedford
+/internet/nj/east-orange,NJ,1,0,1,0,0,Bloomfield
+/internet/nj/hopatcong,NJ,1,0,1,0,0,Glasser
+/internet/nj/mantoloking,NJ,1,0,1,0,0,Lavallette
+/internet/nj/plainfield,NJ,1,0,1,0,0,Scotch Plains
+/internet/nj/princeton,NJ,1,0,1,0,0,Plainsboro Center
+/internet/nj/sayreville,NJ,1,0,1,0,0,South Old Bridge
+/internet/nj/teterboro,NJ,1,0,1,0,0,South Hackensack
+/internet/nm/albuquerque,NM,1,0,1,0,0,Lee Acres
+/internet/nv/carson-city,NV,1,0,1,0,0,Pinyon Hills
+/internet/nv/henderson,NV,1,0,1,0,0,Victory Village
+/internet/ny/beacon,NY,1,0,1,0,0,Fishkill
+/internet/ny/binghamton,NY,1,0,1,0,0,Bible School Park
+/internet/ny/brocton,NY,1,0,1,0,0,Portland
+/internet/ny/clark-mills,NY,1,0,1,0,0,Clinton
+/internet/ny/clayville,NY,1,0,1,0,0,Cassville
+/internet/ny/jacksonville,NY,1,0,1,0,0,Trumansburg
+/internet/ny/new-rochelle,NY,1,0,1,0,0,Wykagyl
+/internet/ny/smithville-flats,NY,1,0,1,0,0,Lakeview
+/internet/ny/utica,NY,1,0,1,0,0,New Hartford
+/internet/oh/lorain,OH,1,0,1,0,0,Sheffield Lake
+/internet/ok/norman,OK,1,0,1,0,0,Hall Park
+/internet/ok/oklahoma-city,OK,1,0,1,0,0,Mustang
+/internet/or/albany,OR,1,0,1,0,0,Millersburg
+/internet/or/beaverton,OR,1,0,1,0,0,West Haven
+/internet/or/grants-pass,OR,1,0,1,0,0,Fruitdale
+/internet/or/medford,OR,1,0,1,0,0,Jacksonville
+/internet/or/newport,OR,1,0,1,0,0,Agate Beach
+/internet/pa/clark,PA,1,0,1,0,0,Sharpsville
+/internet/pa/cornwall,PA,1,0,1,0,0,Lebanon South
+/internet/pa/dewart,PA,1,0,1,0,0,Watsontown
+/internet/pa/drexel-hill,PA,1,0,1,0,0,East Lansdowne
+/internet/pa/dublin,PA,1,0,1,0,0,Bedminster
+/internet/pa/gap,PA,1,0,1,0,0,Christiana
+/internet/pa/gilberton,PA,1,0,1,0,0,Frackville
+/internet/pa/gratz,PA,1,0,1,0,0,Lykens
+/internet/pa/hershey,PA,1,0,1,0,0,Hummelstown
+/internet/pa/montgomeryville,PA,1,0,1,0,0,North Wales
+/internet/pa/scranton,PA,1,0,1,0,0,Morgan Manor
+/internet/pa/somerset,PA,1,0,1,0,0,Milford
+/internet/ri/greene,RI,1,0,1,0,0,Coventry
+/internet/ri/providence,RI,1,0,1,0,0,Johnston
+/internet/ri/warwick,RI,1,0,1,0,0,East Greenwich
+/internet/sc/mount-pleasant,SC,1,0,1,0,0,Harborgate
+/internet/tn/jackson,TN,1,0,1,0,0,Allenton Heights
+/internet/tx/brownsville,TX,1,0,1,0,0,Cameron Park Colonia
+/internet/tx/college-station,TX,1,0,1,0,0,Spear
+/internet/tx/del-rio,TX,1,0,1,0,0,Cienegas Terrace
+/internet/tx/gainesville,TX,1,0,1,0,0,Lake Kiowa
+/internet/tx/garland,TX,1,0,1,0,0,Zacha Junction
+/internet/tx/la-blanca,TX,1,0,1,0,0,San Carlos
+/internet/tx/mcallen,TX,1,0,1,0,0,Stonegate Colonia Number 2
+/internet/tx/mont-belvieu,TX,1,0,1,0,0,Old River-Winfree
+/internet/tx/new-london,TX,1,0,1,0,0,Overton
+/internet/tx/round-rock,TX,1,0,1,0,0,Windemere
+/internet/tx/stowell,TX,1,0,1,0,0,Winnie
+/internet/tx/weatherford,TX,1,0,1,0,0,Annetta
+/internet/va/belle-haven,VA,1,0,1,0,0,Bacon Hill
+/internet/va/chester-gap,VA,1,0,1,0,0,Heritage
+/internet/va/emory,VA,1,0,1,0,0,Glade Spring
+/internet/vt/burlington,VT,1,0,1,0,0,Williston
+/internet/vt/white-river-junction,VT,1,0,1,0,0,Hartford
+/internet/vt/winooski,VT,1,0,1,0,0,Colchester
+/internet/wa/auburn,WA,1,0,1,0,0,Lea Hill
+/internet/wa/edmonds,WA,1,0,1,0,0,Firdale
+/internet/wa/everett,WA,1,0,1,0,0,Picnic Point-North Lynnwood
+/internet/wa/federal-way,WA,1,0,1,0,0,Mirror Lake
+/internet/wa/issaquah,WA,1,0,1,0,0,Klahanie
+/internet/wa/kent,WA,1,0,1,0,0,East Hill-Meridian
+/internet/wa/lacey,WA,1,0,1,0,0,Tanglewilde-Thompson Place
+/internet/wa/port-orchard,WA,1,0,1,0,0,Conifer Park
+/internet/wa/yakima,WA,1,0,1,0,0,West Valley
+/internet/wi/mequon,WI,1,0,1,0,0,Thiensville
+/internet/wi/racine,WI,1,0,1,0,0,Sturtevant
+/internet/wi/rochester,WI,1,0,1,0,0,Waterford
+/internet/wi/west-bend,WI,1,0,1,0,0,Barton
+/internet/ca/encinitas,CA,2,0,0,2,0,Cardiff-by-the-Sea | Olivenhain
+/internet/oh/strongsville,OH,2,0,0,2,0,Waterford Crossing | Westwood Farms
+/internet/fl/boynton-beach,FL,1,0,0,1,0,Aberdeen
+/internet/fl/jacksonville,FL,1,0,0,1,0,Atlantic Beach
+/internet/fl/lehigh-acres,FL,1,0,0,1,0,Gateway
+/internet/me/sanford,ME,1,0,0,1,0,Springvale
+/internet/ne/lincoln,NE,1,0,0,1,0,Havelock
+/internet/wa/renton,WA,1,0,0,1,0,Rainier Beach
+/internet/wi/eau-claire,WI,1,0,0,1,0,Putnam Heights

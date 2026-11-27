@@ -1,0 +1,1259 @@
+route,name,geoid,2020_official_name,2020_name_match,2025_map_id_match,current_name_freshly_verified,decision
+/internet/ak/knik-fairview,Knik-Fairview,0240645,Knik-Fairview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ak/lazy-mountain,Lazy Mountain,0243260,Lazy Mountain CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ak/ridgeway,Ridgeway,0265345,Ridgeway CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/brighton,Brighton,0109400,Brighton city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/carlisle-rockledge,Carlisle-Rockledge,0112070,Carlisle-Rockledge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/concord,Concord,0116936,Concord CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/highland-lakes,Highland Lakes,0134490,Highland Lakes CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/hokes-bluff,Hokes Bluff,0135392,Hokes Bluff city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/indian-springs-village,Indian Springs Village,0137465,Indian Springs Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/lake-view,Lake View,0140928,Lake View town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/level-plains,Level Plains,0142472,Level Plains town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/lipscomb,Lipscomb,0143336,Lipscomb city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/meadowbrook,Meadowbrook,0147740,Meadowbrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/moores-mill,Moores Mill,0151216,Moores Mill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/rock-creek,Rock Creek,0165412,Rock Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/sardis-city,Sardis City,0168280,Sardis City town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/selmont-west-selmont,Selmont-West Selmont,0169180,Selmont-West Selmont CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/al/smoke-rise,Smoke Rise,0171201,Smoke Rise CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ar/gibson,Gibson,0526710,Gibson CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ar/shannon-hills,Shannon Hills,0563470,Shannon Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/beaver-dam,Beaver Dam,0405490,Beaver Dam CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/canyon-day,Canyon Day,0410040,Canyon Day CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/centennial-park,Centennial Park,0411500,Centennial Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/central-heights-midland-city,Central Heights-Midland City,0411720,Central Heights-Midland City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/citrus-park,Citrus Park,0413820,Citrus Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/lake-of-the-woods,Lake of the Woods,0439790,Lake of the Woods CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/six-shooter-canyon,Six Shooter Canyon,0467295,Six Shooter Canyon CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/spring-valley,Spring Valley,0469060,Spring Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/verde-village,Verde Village,0479830,Verde Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/willow-valley,Willow Valley,0483570,Willow Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/az/window-rock,Window Rock,0483720,Window Rock CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/avocado-heights,Avocado Heights,0603344,Avocado Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/baldwin-park,Baldwin Park,0603666,Baldwin Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/bay-point,Bay Point,0604415,Bay Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/bayview,Bayview,0604478,Bayview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/bell-gardens,Bell Gardens,0604996,Bell Gardens city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/boronda,Boronda,0607578,Boronda CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/bostonia,Bostonia,0607624,Bostonia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/camp-pendleton-south,Camp Pendleton South,0610561,Camp Pendleton South CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/casa-conejo,Casa Conejo,0611656,Casa Conejo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/cherry-valley,Cherry Valley,0612916,Cherry Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/collierville,Collierville,0614708,Collierville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/contra-costa-centre,Contra Costa Centre,0616090,Contra Costa Centre CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/crest,Crest,0617106,Crest CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/cudahy,Cudahy,0617498,Cudahy city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/del-aire,Del Aire,0618352,Del Aire CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/del-rio,Del Rio,0618695,Del Rio CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/dollar-point,Dollar Point,0619455,Dollar Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/eldridge,Eldridge,0621894,Eldridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/emerald-lake-hills,Emerald Lake Hills,0622587,Emerald Lake Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/eucalyptus-hills,Eucalyptus Hills,0623000,Eucalyptus Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/fairbanks-ranch,Fairbanks Ranch,0623150,Fairbanks Ranch CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/fetters-hot-springs-agua-caliente,Fetters Hot Springs-Agua Caliente,0623973,Fetters Hot Springs-Agua Caliente CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/ford-city,Ford City,0624764,Ford City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/forest-meadows,Forest Meadows,0624897,Forest Meadows CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/freedom,Freedom,0625576,Freedom CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/garden-acres,Garden Acres,0628182,Garden Acres CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/garnet,Garnet,0629112,Garnet CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/golden-hills,Golden Hills,0630282,Golden Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/good-hope,Good Hope,0630410,Good Hope CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/granite-hills,Granite Hills,0630703,Granite Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/herald,Herald,0633294,Herald CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/hidden-hills,Hidden Hills,0633518,Hidden Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/home-garden,Home Garden,0634281,Home Garden CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/humboldt-hill,Humboldt Hill,0634928,Humboldt Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/isla-vista,Isla Vista,0636868,Isla Vista CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/ladera,Ladera,0639094,Ladera CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/lakeview,Lakeview,0639836,Lakeview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/linda,Linda,0641572,Linda CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/lompico,Lompico,0642510,Lompico CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/loyola,Loyola,0644378,Loyola CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/marin-city,Marin City,0645820,Marin City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/matheny,Matheny,0646223,Matheny CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/meadowbrook,Meadowbrook,0646520,Meadowbrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/meiners-oaks,Meiners Oaks,0646702,Meiners Oaks CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/mono-vista,Mono Vista,0648641,Mono Vista CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/myrtletown,Myrtletown,0650188,Myrtletown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/north-richmond,North Richmond,0652162,North Richmond CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/pajaro,Pajaro,0655044,Pajaro CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/parkwood,Parkwood,0655842,Parkwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/pioneer,Pioneer,0657330,Pioneer CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/red-corral,Red Corral,0659896,Red Corral CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/ridgemark,Ridgemark,0660706,Ridgemark CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/rio-del-mar,Rio Del Mar,0660928,Rio del Mar CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/rolling-hills,Rolling Hills,0662602,Rolling Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/rolling-hills-estates,Rolling Hills Estates,0662644,Rolling Hills Estates city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/romoland,Romoland,0662756,Romoland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/rossmoor,Rossmoor,0663050,Rossmoor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/saticoy,Saticoy,0670322,Saticoy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/seacliff,Seacliff,0670644,Seacliff CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/south-san-gabriel,South San Gabriel,0673276,South San Gabriel CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/south-san-jose-hills,South San Jose Hills,0673290,South San Jose Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/spring-valley-lake,Spring Valley Lake,0673700,Spring Valley Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/tamalpais-homestead-valley,Tamalpais-Homestead Valley,0677805,Tamalpais-Homestead Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/tara-hills,Tara Hills,0677924,Tara Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/temelec,Temelec,0678126,Temelec CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/teviston,Teviston,0678336,Teviston CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/val-verde,Val Verde,0681967,Val Verde CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/valinda,Valinda,0681638,Valinda CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/valle-vista,Valle Vista,0681708,Valle Vista CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/vandenberg-village,Vandenberg Village,0682086,Vandenberg Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/view-park-windsor-hills,View Park-Windsor Hills,0682667,View Park-Windsor Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/walnut-park,Walnut Park,0683402,Walnut Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/west-athens,West Athens,0684116,West Athens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/west-menlo-park,West Menlo Park,0684536,West Menlo Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/west-puente-valley,West Puente Valley,0684774,West Puente Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/westmont,Westmont,0684592,Westmont CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ca/winter-gardens,Winter Gardens,0685992,Winter Gardens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/acres-green,Acres Green,0800320,Acres Green CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/aristocrat-ranchettes,Aristocrat Ranchettes,0803015,Aristocrat Ranchettes CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/cherry-creek,Cherry Creek,0813590,Cherry Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/columbine-valley,Columbine Valley,0816385,Columbine Valley town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/edgewater,Edgewater,0823135,Edgewater city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/federal-heights,Federal Heights,0826270,Federal Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/inverness,Inverness,0838910,Inverness CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/ken-caryl,Ken Caryl,0840377,Ken Caryl CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/keystone,Keystone,0840550,Keystone CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/lincoln-park,Lincoln Park,0845145,Lincoln Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/meridian,Meridian,0850012,Meridian CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/northglenn,Northglenn,0854330,Northglenn city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/sheridan,Sheridan,0869645,Sheridan city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/sherrelwood,Sherrelwood,0869810,Sherrelwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/superior,Superior,0875640,Superior town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/todd-creek,Todd Creek,0877757,Todd Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/welby,Welby,0883120,Welby CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/co/woodmoor,Woodmoor,0886117,Woodmoor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/byram,Byram,0910660,Byram CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/glenville,Glenville,0931520,Glenville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/long-hill,Long Hill,0943790,Long Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/noank,Noank,0953260,Noank CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/north-grosvenor-dale,North Grosvenor Dale,0954730,North Grosvenor Dale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/pemberwick,Pemberwick,0959210,Pemberwick CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/poquonock-bridge,Poquonock Bridge,0961730,Poquonock Bridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/saybrook-manor,Saybrook Manor,0967050,Saybrook Manor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/sherwood-manor,Sherwood Manor,0968450,Sherwood Manor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/southwood-acres,Southwood Acres,0971460,Southwood Acres CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/thompsonville,Thompsonville,0975940,Thompsonville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ct/woodmont,Woodmont,0988050,Woodmont borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/de/blades,Blades,1006730,Blades town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/de/pike-creek-valley,Pike Creek Valley,1056500,Pike Creek Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/de/woodside-east,Woodside East,1080895,Woodside East CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/atlantis,Atlantis,1202500,Atlantis city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/bayonet-point,Bayonet Point,1204162,Bayonet Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/bellair-meadowbrook-terrace,Bellair-Meadowbrook Terrace,1205025,Bellair-Meadowbrook Terrace CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/belleair,Belleair,1205075,Belleair town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/biscayne-park,Biscayne Park,1206600,Biscayne Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/black-diamond,Black Diamond,1206667,Black Diamond CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/broadview-park,Broadview Park,1208650,Broadview Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/brookridge,Brookridge,1208762,Brookridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/butler-beach,Butler Beach,1209630,Butler Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/celebration,Celebration,1211285,Celebration CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/chuluota,Chuluota,1212275,Chuluota CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/citrus-hills,Citrus Hills,1212412,Citrus Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/cooper-city,Cooper City,1214125,Cooper City city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/country-walk,Country Walk,1215055,Country Walk CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/cypress-lake,Cypress Lake,1216062,Cypress Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/cypress-quarters,Cypress Quarters,1216100,Cypress Quarters CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/daytona-beach-shores,Daytona Beach Shores,1216550,Daytona Beach Shores city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/eatonville,Eatonville,1219650,Eatonville town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/fuller-heights,Fuller Heights,1225025,Fuller Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/fussels-corner,Fussels Corner,1225125,Fussels Corner CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/gifford,Gifford,1225925,Gifford CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/harlem,Harlem,1228925,Harlem CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/harlem-heights,Harlem Heights,1228937,Harlem Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/heathrow,Heathrow,1229320,Heathrow CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/hialeah-gardens,Hialeah Gardens,1230025,Hialeah Gardens city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/high-point,High Point,1230494,High Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/hill-n-dale,Hill 'n Dale,1230800,Hill 'n Dale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/holley,Holley,1231275,Holley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/howey-in-the-hills,Howey-in-the-Hills,1232775,Howey-in-the-Hills town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/hypoluxo,Hypoluxo,1233150,Hypoluxo town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/indian-harbour-beach,Indian Harbour Beach,1233450,Indian Harbour Beach city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/indian-shores,Indian Shores,1233675,Indian Shores town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/island-walk,Island Walk,1234185,Island Walk CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/june-park,June Park,1235800,June Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/juno-beach,Juno Beach,1235850,Juno Beach town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/kenneth-city,Kenneth City,1236175,Kenneth City town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/kensington-park,Kensington Park,1236200,Kensington Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/lake-belvedere-estates,Lake Belvedere Estates,1237542,Lake Belvedere Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/lake-clarke-shores,Lake Clarke Shores,1237800,Lake Clarke Shores town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/lakeside,Lakeside,1238813,Lakeside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/lochmoor-waterway-estates,Lochmoor Waterway Estates,1240985,Lochmoor Waterway Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/lower-grand-lagoon,Lower Grand Lagoon,1241562,Lower Grand Lagoon CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/masaryktown,Masaryktown,1243400,Masaryktown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/meadow-oaks,Meadow Oaks,1243785,Meadow Oaks CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/memphis,Memphis,1244175,Memphis CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/miami-shores,Miami Shores,1245175,Miami Shores village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/naranja,Naranja,1247700,Naranja CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/north-bay-village,North Bay Village,1249225,North Bay Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/north-redington-beach,North Redington Beach,1249725,North Redington Beach town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/north-river-shores,North River Shores,1249750,North River Shores CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/northdale,Northdale,1249260,Northdale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/ocean-city,Ocean City,1250925,Ocean City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/ojus,Ojus,1251125,Ojus CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/olympia-heights,Olympia Heights,1251475,Olympia Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/palm-beach-shores,Palm Beach Shores,1254150,Palm Beach Shores town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/palm-springs-north,Palm Springs North,1254500,Palm Springs North CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/palmetto-estates,Palmetto Estates,1254300,Palmetto Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/pine-island-center,Pine Island Center,1256850,Pine Island Center CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/pine-manor,Pine Manor,1257025,Pine Manor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/point-baker,Point Baker,1257908,Point Baker CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/redington-beach,Redington Beach,1259725,Redington Beach town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/redington-shores,Redington Shores,1259750,Redington Shores town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/richmond-heights,Richmond Heights,1260225,Richmond Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/river-park,River Park,1260785,River Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/royal-palm-estates,Royal Palm Estates,1262118,Royal Palm Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/san-antonio,San Antonio,1263375,San Antonio city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/seminole-manor,Seminole Manor,1265100,Seminole Manor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/sky-lake,Sky Lake,1266425,Sky Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/south-gate-ridge,South Gate Ridge,1267450,South Gate Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/south-highpoint,South Highpoint,1267462,South Highpoint CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/south-pasadena,South Pasadena,1267675,South Pasadena city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/south-patrick-shores,South Patrick Shores,1267725,South Patrick Shores CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/southchase,Southchase,1267270,Southchase CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/stock-island,Stock Island,1268800,Stock Island CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/sunny-isles-beach,Sunny Isles Beach,1269555,Sunny Isles Beach city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/sweetwater,Sweetwater,1270345,Sweetwater city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/taft,Taft,1270525,Taft CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/the-crossings,The Crossings,1271567,The Crossings CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/three-oaks,Three Oaks,1271758,Three Oaks CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/tice,Tice,1271800,Tice CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/tiger-point,Tiger Point,1271842,Tiger Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/treasure-island,Treasure Island,1272325,Treasure Island city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/union-park,Union Park,1273075,Union Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/vamo,Vamo,1273725,Vamo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/viera-east,Viera East,1274368,Viera East CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/virginia-gardens,Virginia Gardens,1274575,Virginia Gardens village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/wallace,Wallace,1274975,Wallace CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/weeki-wachee-gardens,Weeki Wachee Gardens,1275641,Weeki Wachee Gardens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/west-perrine,West Perrine,1276700,West Perrine CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/west-vero-corridor,West Vero Corridor,1276937,West Vero Corridor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/whiskey-creek,Whiskey Creek,1277137,Whiskey Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/willow-oak,Willow Oak,1277862,Willow Oak CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/fl/woodlawn-beach,Woodlawn Beach,1278500,Woodlawn Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/arcade,Arcade,1302648,Arcade city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/belvedere-park,Belvedere Park,1306884,Belvedere Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/berkeley-lake,Berkeley Lake,1307248,Berkeley Lake city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/bonanza,Bonanza,1309272,Bonanza CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/fairburn,Fairburn,1328380,Fairburn city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/gresham-park,Gresham Park,1335240,Gresham Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/hannahs-mill,Hannahs Mill,1336416,Hannahs Mill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/lake-city,Lake City,1344508,Lake City city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/lakeview,Lakeview,1344900,Lakeview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/mountain-park,Mountain Park,1353186,Mountain Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/russell,Russell,1367676,Russell CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/sterling,Sterling,1373452,Sterling CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/sugar-hill,Sugar Hill,1374180,Sugar Hill city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/unionville,Unionville,1378464,Unionville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ga/whitemarsh-island,Whitemarsh Island,1382636,Whitemarsh Island CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/ahuimanu,'Ahuimanu,1500400,Ahuimanu CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/captain-cook,Captain Cook,1503850,Captain Cook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/ewa-gentry,'Ewa Gentry,1507470,Ewa Gentry CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/ewa-villages,'Ewa Villages,1507485,Ewa Villages CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/fern-acres,Fern Acres,1507542,Fern Acres CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/halawa,Halawa,1510000,Halawa CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/haliimaile,Haliimaile,1510900,Haliimaile CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/helemano,Helemano,1513970,Helemano CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/iroquois-point,Iroquois Point,1519100,Iroquois Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/kahaluu-keauhou,Kahaluu-Keauhou,1521230,Kahaluu-Keauhou CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/keokea,Keokea,1536050,Keokea CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/ko-olina,Ko Olina,1539400,Ko Olina CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/leilani-estates,Leilani Estates,1544562,Leilani Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/makaha,Makaha,1547450,Makaha CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/makaha-valley,Makaha Valley,1547560,Makaha Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/makakilo,Makakilo,1547600,Makakilo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/nanakuli,Nanakuli,1553900,Nanakuli CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/nanawale-estates,Nanawale Estates,1553975,Nanawale Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/ocean-pointe,Ocean Pointe,1556685,Ocean Pointe CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/orchidlands-estates,Orchidlands Estates,1558775,Orchidlands Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/puhi,Puhi,1565750,Puhi CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/waihee-waiehu,Waihee-Waiehu,1575510,Waihee-Waiehu CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/wailea,Wailea,1576925,Wailea CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/wailua,Wailua,1577000,Wailua CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/wailua-homesteads,Wailua Homesteads,1577225,Wailua Homesteads CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/wailuku,Wailuku,1577450,Wailuku CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/waimalu,Waimalu,1577750,Waimalu CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/wainaku,Wainaku,1578950,Wainaku CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/waipio,Waipio,1579860,Waipio CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/hi/whitmore-village,Whitmore Village,1580900,Whitmore Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ia/elk-run-heights,Elk Run Heights,1924870,Elk Run Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ia/park-view,Park View,1961725,Park View CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/id/chubbuck,Chubbuck,1614680,Chubbuck city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/id/garden-city,Garden City,1629620,Garden City city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/id/tyhee,Tyhee,1683170,Tyhee CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/albers,Albers,1700555,Albers village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/bannockburn,Bannockburn,1703610,Bannockburn village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/beach-park,Beach Park,1704303,Beach Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/boulder-hill,Boulder Hill,1707419,Boulder Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/bull-valley,Bull Valley,1709531,Bull Valley village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/burnham,Burnham,1709798,Burnham village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/calumet-park,Calumet Park,1710513,Calumet Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/channel-lake,Channel Lake,1712489,Channel Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/crainville,Crainville,1717185,Crainville village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/crystal-lawns,Crystal Lawns,1717939,Crystal Lawns CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/diamond,Diamond,1719837,Diamond village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/dixmoor,Dixmoor,1720149,Dixmoor village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/east-dundee,East Dundee,1721696,East Dundee village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/east-hazel-crest,East Hazel Crest,1721904,East Hazel Crest village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/ford-heights,Ford Heights,1726710,Ford Heights village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/gages-lake,Gages Lake,1728248,Gages Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/germantown-hills,Germantown Hills,1729080,Germantown Hills village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/grandwood-park,Grandwood Park,1730900,Grandwood Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/green-oaks,Green Oaks,1731446,Green Oaks village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/hainesville,Hainesville,1732200,Hainesville village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/hartford,Hartford,1733279,Hartford village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/hillcrest,Hillcrest,1734982,Hillcrest village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/hodgkins,Hodgkins,1735385,Hodgkins village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/indian-head-park,Indian Head Park,1737257,Indian Head Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/knollwood,Knollwood,1740364,Knollwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/la-grange,La Grange,1740767,La Grange village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/lake-barrington,Lake Barrington,1740884,Lake Barrington village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/lake-catherine,Lake Catherine,1740988,Lake Catherine CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/lake-holiday,Lake Holiday,1741157,Lake Holiday CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/lakemoor,Lakemoor,1741326,Lakemoor village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/lindenhurst,Lindenhurst,1743770,Lindenhurst village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/long-creek,Long Creek,1744498,Long Creek village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/lynwood,Lynwood,1745421,Lynwood village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/marquette-heights,Marquette Heights,1747111,Marquette Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/mccullom-lake,McCullom Lake,1745616,McCullom Lake village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/merrionette-park,Merrionette Park,1748554,Merrionette Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/mitchell,Mitchell,1749698,Mitchell CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/northfield,Northfield,1753663,Northfield village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/oakbrook-terrace,Oakbrook Terrace,1754560,Oakbrook Terrace city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/oakwood-hills,Oakwood Hills,1755041,Oakwood Hills village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/phoenix,Phoenix,1759572,Phoenix village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/pistakee-highlands,Pistakee Highlands,1760144,Pistakee Highlands CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/pontoon-beach,Pontoon Beach,1761067,Pontoon Beach village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/prestbury,Prestbury,1761821,Prestbury CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/riverwoods,Riverwoods,1764538,Riverwoods village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/rosemont,Rosemont,1765819,Rosemont village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/rosewood-heights,Rosewood Heights,1765884,Rosewood Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/round-lake-beach,Round Lake Beach,1766040,Round Lake Beach village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/round-lake-park,Round Lake Park,1766066,Round Lake Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/sauk-village,Sauk Village,1767769,Sauk Village village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/sleepy-hollow,Sleepy Hollow,1770161,Sleepy Hollow village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/south-chicago-heights,South Chicago Heights,1770629,South Chicago Heights village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/stickney,Stickney,1772676,Stickney village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/third-lake,Third Lake,1775081,Third Lake village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/venetian-village,Venetian Village,1777460,Venetian Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/volo,Volo,1778227,Volo village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/wamac,Wamac,1778721,Wamac city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/il/willowbrook,Willowbrook,1781919,Willowbrook village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/clermont,Clermont,1813492,Clermont town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/cumberland,Cumberland,1816336,Cumberland town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/fairview-park,Fairview Park,1822576,Fairview Park town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/galena,Galena,1826206,Galena CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/greendale,Greendale,1829448,Greendale city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/hidden-valley,Hidden Valley,1833392,Hidden Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/lake-dalecarlia,Lake Dalecarlia,1841058,Lake Dalecarlia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/long-beach,Long Beach,1844784,Long Beach town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/meridian-hills,Meridian Hills,1848456,Meridian Hills town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/new-chicago,New Chicago,1852776,New Chicago town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/ogden-dunes,Ogden Dunes,1856088,Ogden Dunes town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/porter,Porter,1861164,Porter town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/southport,Southport,1871486,Southport city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/speedway,Speedway,1871828,Speedway town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/trail-creek,Trail Creek,1876328,Trail Creek town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/in/warren-park,Warren Park,1880234,Warren Park town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ks/fairway,Fairway,2022700,Fairway city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ks/grandview-plaza,Grandview Plaza,2027425,Grandview Plaza city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ks/mission-hills,Mission Hills,2047350,Mission Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ks/westwood,Westwood,2077500,Westwood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/anchorage,Anchorage,2101504,Anchorage city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/barbourmeade,Barbourmeade,2103556,Barbourmeade city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/beechwood-village,Beechwood Village,2105068,Beechwood Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/coal-run-village,Coal Run Village,2116110,Coal Run Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/coldstream,Coldstream,2116395,Coldstream city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/crescent-springs,Crescent Springs,2118352,Crescent Springs city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/crestview-hills,Crestview Hills,2118442,Crestview Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/douglass-hills,Douglass Hills,2122204,Douglass Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/edgewood,Edgewood,2123932,Edgewood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/elsmere,Elsmere,2124778,Elsmere city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/graymoor-devondale,Graymoor-Devondale,2132523,Graymoor-Devondale city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/hebron-estates,Hebron Estates,2135545,Hebron Estates city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/highland-heights,Highland Heights,2136604,Highland Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/hurstbourne-acres,Hurstbourne Acres,2138818,Hurstbourne Acres city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/indian-hills,Indian Hills,2139304,Indian Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/jeffersontown,Jeffersontown,2140222,Jeffersontown city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/lakeside-park,Lakeside Park,2143606,Lakeside Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/northfield,Northfield,2156730,Northfield city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/oakbrook,Oakbrook,2157030,Oakbrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/orchard-grass-hills,Orchard Grass Hills,2158200,Orchard Grass Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/pioneer-village,Pioneer Village,2161356,Pioneer Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/prospect,Prospect,2163264,Prospect city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/raceland,Raceland,2163858,Raceland city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/saint-regis-park,Saint Regis Park,2167998,St. Regis Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/southgate,Southgate,2171976,Southgate city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/west-buechel,West Buechel,2181624,West Buechel city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/wilder,Wilder,2183172,Wilder city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/windy-hills,Windy Hills,2183784,Windy Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/worthington-hills,Worthington Hills,2184891,Worthington Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ky/wurtland,Wurtland,2185008,Wurtland city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/avondale,Avondale,2203810,Avondale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/bayou-vista,Bayou Vista,2205525,Bayou Vista CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/bridge-city,Bridge City,2209480,Bridge City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/brownsville,Brownsville,2210225,Brownsville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/estelle,Estelle,2224390,Estelle CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/grand-point,Grand Point,2230900,Grand Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/harahan,Harahan,2232930,Harahan city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/henderson,Henderson,2233875,Henderson town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/midway,Midway,2250395,Midway CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/ossun,Ossun,2258360,Ossun CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/presquille,Presquille,2262510,Presquille CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/timberlane,Timberlane,2275740,Timberlane CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/la/woodmere,Woodmere,2283002,Woodmere CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ma/ayer,Ayer,2503040,Ayer CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ma/bourne,Bourne,2507140,Bourne CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ma/harwich-center,Harwich Center,2529055,Harwich Center CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ma/teaticket,Teaticket,2569205,Teaticket CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ma/weweantic,Weweantic,2578850,Weweantic CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/algonquin,Algonquin,2400712,Algonquin CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/bartonsville,Bartonsville,2404650,Bartonsville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/bowleys-quarters,Bowleys Quarters,2408800,Bowleys Quarters CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/bowling-green,Bowling Green,2408850,Bowling Green CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/brentwood,Brentwood,2409500,Brentwood town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/calverton,Calverton,2412350,Calverton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/cheverly,Cheverly,2416550,Cheverly town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/coral-hills,Coral Hills,2419825,Coral Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/cottage-city,Cottage City,2420050,Cottage City town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/cresaptown,Cresaptown,2420525,Cresaptown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/derwood,Derwood,2422775,Derwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/drum-point,Drum Point,2423700,Drum Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/east-riverdale,East Riverdale,2424650,East Riverdale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/edmonston,Edmonston,2425425,Edmonston town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/fairland,Fairland,2427250,Fairland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/fairmount-heights,Fairmount Heights,2427400,Fairmount Heights town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/forest-heights,Forest Heights,2428725,Forest Heights town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/friendly,Friendly,2430575,Friendly CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/gambrills,Gambrills,2431350,Gambrills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/garrison,Garrison,2431625,Garrison CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/glenarden,Glenarden,2432500,Glenarden city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/glenmont,Glenmont,2433250,Glenmont CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/hillcrest-heights,Hillcrest Heights,2438975,Hillcrest Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/kettering,Kettering,2443900,Kettering CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/kingstown,Kingstown,2444325,Kingstown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/lake-arbor,Lake Arbor,2444817,Lake Arbor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/landover,Landover,2445325,Landover CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/landover-hills,Landover Hills,2445400,Landover Hills town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/langley-park,Langley Park,2445525,Langley Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/lansdowne,Lansdowne,2445650,Lansdowne CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/largo,Largo,2445825,Largo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/layhill,Layhill,2446150,Layhill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/leisure-world,Leisure World,2446375,Leisure World CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/long-beach,Long Beach,2448025,Long Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/marlboro-village,Marlboro Village,2450685,Marlboro Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/marlow-heights,Marlow Heights,2450750,Marlow Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/mays-chapel,Mays Chapel,2451587,Mays Chapel CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/mitchellville,Mitchellville,2452975,Mitchellville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/morningside,Morningside,2453625,Morningside town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/national-harbor,National Harbor,2455018,National Harbor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/new-market,New Market,2455650,New Market town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/north-kensington,North Kensington,2456712,North Kensington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/overlea,Overlea,2459325,Overlea CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/paramount-long-meadow,Paramount-Long Meadow,2459787,Paramount-Long Meadow CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/parkville,Parkville,2460275,Parkville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/peppermill-village,Peppermill Village,2460950,Peppermill Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/potomac-park,Potomac Park,2463425,Potomac Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/robinwood,Robinwood,2467000,Robinwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/rossville,Rossville,2468700,Rossville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/scaggsville,Scaggsville,2470525,Scaggsville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/seat-pleasant,Seat Pleasant,2470850,Seat Pleasant city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/silver-hill,Silver Hill,2472350,Silver Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/spencerville,Spencerville,2474050,Spencerville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/springdale,Springdale,2474282,Springdale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/university-park,University Park,2479675,University Park town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/westphalia,Westphalia,2483290,Westphalia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/white-marsh,White Marsh,2484350,White Marsh CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/md/woodlawn,Woodlawn,2486475,Woodlawn CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/me/winslow,Winslow,2386480,Winslow CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/benton-heights,Benton Heights,2607540,Benton Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/cutlerville,Cutlerville,2619500,Cutlerville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/eastwood,Eastwood,2624500,Eastwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/edgemont-park,Edgemont Park,2624880,Edgemont Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/lake-michigan-beach,Lake Michigan Beach,2644820,Lake Michigan Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/lanse,L'Anse,2645540,L'Anse village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/laurium,Laurium,2646360,Laurium village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/level-park-oak-park,Level Park-Oak Park,2647230,Level Park-Oak Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/roosevelt-park,Roosevelt Park,2669520,Roosevelt Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/trowbridge-park,Trowbridge Park,2680660,Trowbridge Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/wolverine-lake,Wolverine Lake,2688260,Wolverine Lake village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mi/woodhaven,Woodhaven,2688380,Woodhaven city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/breezy-point,Breezy Point,2707516,Breezy Point city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/crystal,Crystal,2714158,Crystal city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/deephaven,Deephaven,2715148,Deephaven city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/dellwood,Dellwood,2715616,Dellwood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/falcon-heights,Falcon Heights,2720420,Falcon Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/goodview,Goodview,2724524,Goodview city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/lake-saint-croix-beach,Lake Saint Croix Beach,2734865,Lake St. Croix Beach city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/lake-shore,Lake Shore,2734928,Lake Shore city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/lauderdale,Lauderdale,2735738,Lauderdale city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/lexington,Lexington,2736836,Lexington city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/little-canada,Little Canada,2737502,Little Canada city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/long-lake,Long Lake,2738006,Long Lake city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/medina,Medina,2741480,Medina city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/mounds-view,Mounds View,2744530,Mounds View city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/new-brighton,New Brighton,2745430,New Brighton city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/new-hope,New Hope,2745628,New Hope city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/oak-grove,Oak Grove,2747690,Oak Grove city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/oak-park-heights,Oak Park Heights,2747914,Oak Park Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/otsego,Otsego,2749138,Otsego city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/red-lake,Red Lake,2753458,Red Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/robbinsdale,Robbinsdale,2754808,Robbinsdale city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/saint-anthony,Saint Anthony,2756680,St. Anthony city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/spring-lake-park,Spring Lake Park,2761996,Spring Lake Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/tonka-bay,Tonka Bay,2765164,Tonka Bay city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mn/vadnais-heights,Vadnais Heights,2766460,Vadnais Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/bel-nor,Bel-Nor,2904348,Bel-Nor village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/bel-ridge,Bel-Ridge,2904366,Bel-Ridge village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/breckenridge-hills,Breckenridge Hills,2908164,Breckenridge Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/byrnes-mill,Byrnes Mill,2910240,Byrnes Mill city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/calverton-park,Calverton Park,2910612,Calverton Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/charlack,Charlack,2913330,Charlack city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/clarkson-valley,Clarkson Valley,2914176,Clarkson Valley city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/cool-valley,Cool Valley,2916228,Cool Valley city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/country-club-hills,Country Club Hills,2916822,Country Club Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/dellwood,Dellwood,2919018,Dellwood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/des-peres,Des Peres,2919270,Des Peres city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/desloge,Desloge,2919216,Desloge city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/frontenac,Frontenac,2926110,Frontenac city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/glasgow-village,Glasgow Village,2927226,Glasgow Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/glendale,Glendale,2927334,Glendale city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/green-park,Green Park,2929324,Green Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/hanley-hills,Hanley Hills,2930196,Hanley Hills village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/hillsdale,Hillsdale,2932266,Hillsdale village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/lake-lotawana,Lake Lotawana,2939980,Lake Lotawana city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/lake-winnebago,Lake Winnebago,2940340,Lake Winnebago city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/lakeshire,Lakeshire,2940088,Lakeshire city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/marlborough,Marlborough,2946208,Marlborough village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/mehlville,Mehlville,2947180,Mehlville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/moline-acres,Moline Acres,2949088,Moline Acres city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/murphy,Murphy,2950834,Murphy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/northwoods,Northwoods,2953408,Northwoods city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/oakland,Oakland,2953750,Oakland city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/pine-lawn,Pine Lawn,2957800,Pine Lawn city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/rock-hill,Rock Hill,2962660,Rock Hill city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/saint-george,Saint George,2964370,St. George CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/saint-john,Saint John,2964478,St. John city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/saint-paul,Saint Paul,2965108,St. Paul city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/sappington,Sappington,2965954,Sappington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/shrewsbury,Shrewsbury,2967700,Shrewsbury city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/velda-village-hills,Velda Village Hills,2975814,Velda Village Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/vinita-park,Vinita Park,2976246,Vinita Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/warson-woods,Warson Woods,2977182,Warson Woods city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/weatherby-lake,Weatherby Lake,2978046,Weatherby Lake city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/wellston,Wellston,2978370,Wellston city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mo/woodson-terrace,Woodson Terrace,2980962,Woodson Terrace city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/cleary,Cleary,2814140,Cleary CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/derma,Derma,2818940,Derma town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/gulf-hills,Gulf Hills,2829620,Gulf Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/gulf-park-estates,Gulf Park Estates,2829660,Gulf Park Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/helena,Helena,2831460,Helena CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/kearney-park,Kearney Park,2837190,Kearney Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ms/morgantown,Morgantown,2848880,Morgantown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mt/evergreen,Evergreen,3025075,Evergreen CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/mt/helena-valley-southeast,Helena Valley Southeast,3035634,Helena Valley Southeast CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/avery-creek,Avery Creek,3702760,Avery Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/balfour,Balfour,3703220,Balfour CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/bayshore,Bayshore,3704015,Bayshore CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/bermuda-run,Bermuda Run,3705135,Bermuda Run town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/broad-creek,Broad Creek,3708040,Broad Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/brogden,Brogden,3708110,Brogden CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/calabash,Calabash,3709540,Calabash town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/cedar-point,Cedar Point,3711340,Cedar Point town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/cricket,Cricket,3715440,Cricket CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/fairplains,Fairplains,3722380,Fairplains CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/fletcher,Fletcher,3723760,Fletcher town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/fruitland,Fruitland,3725160,Fruitland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/hemby-bridge,Hemby Bridge,3730620,Hemby Bridge town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/indian-trail,Indian Trail,3733560,Indian Trail town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/lake-park,Lake Park,3736512,Lake Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/northchase,Northchase,3747485,Northchase CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/saint-stephens,Saint Stephens,3758730,St. Stephens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/salem,Salem,3758740,Salem CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/sawmills,Sawmills,3759540,Sawmills town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/south-rosemary,South Rosemary,3763470,South Rosemary CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/stallings,Stallings,3764420,Stallings town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/wesley-chapel,Wesley Chapel,3771940,Wesley Chapel village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/west-canton,West Canton,3772150,West Canton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/westport,Westport,3772755,Westport CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/whispering-pines,Whispering Pines,3773140,Whispering Pines village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nc/wrightsboro,Wrightsboro,3775780,Wrightsboro CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ne/terrytown,Terrytown,3148585,Terrytown city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/alpha,Alpha,3401030,Alpha borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/ashland,Ashland,3401990,Ashland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/audubon-park,Audubon Park,3402230,Audubon Park borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/beattystown,Beattystown,3404252,Beattystown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/bedminster,Bedminster,3404420,Bedminster CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/bradley-gardens,Bradley Gardens,3407000,Bradley Gardens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/brooklawn,Brooklawn,3408170,Brooklawn borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/brownville,Brownville,3408492,Brownville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/cliffwood-beach,Cliffwood Beach,3413630,Cliffwood Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/collingswood,Collingswood,3414260,Collingswood borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/concordia,Concordia,3414758,Concordia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/country-lake-estates,Country Lake Estates,3415250,Country Lake Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/east-franklin,East Franklin,3419130,East Franklin CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/east-newark,East Newark,3419360,East Newark borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/ellisburg,Ellisburg,3421120,Ellisburg CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/fairton,Fairton,3422530,Fairton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/finderne,Finderne,3423310,Finderne CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/franklin-center,Franklin Center,3424965,Franklin Center CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/golden-triangle,Golden Triangle,3426902,Golden Triangle CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/green-knoll,Green Knoll,3427840,Green Knoll CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/greentree,Greentree,3427995,Greentree CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/groveville,Groveville,3428620,Groveville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/guttenberg,Guttenberg,3428650,Guttenberg town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/heathcote,Heathcote,3430738,Heathcote CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/holiday-city-south,Holiday City South,3432418,Holiday City South CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/holiday-heights,Holiday Heights,3432424,Holiday Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/jamesburg,Jamesburg,3434890,Jamesburg borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/kingston-estates,Kingston Estates,3436960,Kingston Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/lake-como,Lake Como,3437560,Lake Como borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/lake-telemark,Lake Telemark,3438430,Lake Telemark CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/laurel-lake,Laurel Lake,3439120,Laurel Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/laurel-springs,Laurel Springs,3439210,Laurel Springs borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/leisure-village,Leisure Village,3439900,Leisure Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/madison-park,Madison Park,3442540,Madison Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/middlebush,Middlebush,3445870,Middlebush CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/oak-valley,Oak Valley,3454060,Oak Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/pine-hill,Pine Hill,3458770,Pine Hill borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/pine-lake-park,Pine Lake Park,3458830,Pine Lake Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/presidential-lakes-estates,Presidential Lakes Estates,3460840,Presidential Lakes Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/prospect-park,Prospect Park,3461170,Prospect Park borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/rossmoor,Rossmoor,3464865,Rossmoor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/sea-bright,Sea Bright,3466240,Sea Bright borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/shark-river-hills,Shark River Hills,3466840,Shark River Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/ship-bottom,Ship Bottom,3467110,Ship Bottom borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/silver-ridge,Silver Ridge,3467665,Silver Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/singac,Singac,3467770,Singac CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/strathmore,Strathmore,3471280,Strathmore CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/surf-city,Surf City,3471640,Surf City borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/ten-mile-run,Ten Mile Run,3472435,Ten Mile Run CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/turnersville,Turnersville,3474270,Turnersville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/upper-pohatcong,Upper Pohatcong,3475120,Upper Pohatcong CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/victory-gardens,Victory Gardens,3475890,Victory Gardens borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/victory-lakes,Victory Lakes,3475920,Victory Lakes CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/voorhees,Voorhees,3476250,Voorhees CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/wanamassa,Wanamassa,3476700,Wanamassa CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nj/whittingham,Whittingham,3481042,Whittingham CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/bernalillo,Bernalillo,3506970,Bernalillo town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/black-rock,Black Rock,3507670,Black Rock CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/el-cerro,El Cerro,3522580,El Cerro CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/el-valle-de-arroyo-seco,El Valle de Arroyo Seco,3524347,El Valle de Arroyo Seco CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/la-huerta,La Huerta,3537420,La Huerta CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/la-mesilla,La Mesilla,3538820,La Mesilla CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/la-puebla,La Puebla,3539170,La Puebla CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/las-maravillas,Las Maravillas,3539430,Las Maravillas CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/rio-communities,Rio Communities,3563145,Rio Communities city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/san-miguel,San Miguel,3569410,San Miguel CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/sandia-knolls,Sandia Knolls,3566890,Sandia Knolls CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/santa-clara-pueblo,Santa Clara Pueblo,3570390,Santa Clara Pueblo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/spencerville,Spencerville,3574660,Spencerville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nm/valencia,Valencia,3581800,Valencia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/nv/golden-valley,Golden Valley,3228860,Golden Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/arlington,Arlington,3602616,Arlington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/baiting-hollow,Baiting Hollow,3604055,Baiting Hollow CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/balmville,Balmville,3604286,Balmville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/bardonia,Bardonia,3604396,Bardonia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/baxter-estates,Baxter Estates,3604803,Baxter Estates village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/bay-park,Bay Park,3604891,Bay Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/bellerose,Bellerose,3605639,Bellerose village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/bellerose-terrace,Bellerose Terrace,3605661,Bellerose Terrace CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/bellport,Bellport,3605771,Bellport village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/cayuga-heights,Cayuga Heights,3613079,Cayuga Heights village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/colonie,Colonie,3617332,Colonie village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/crugers,Crugers,3619290,Crugers CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/east-hampton,East Hampton,3622183,East Hampton village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/east-massapequa,East Massapequa,3622480,East Massapequa CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/east-norwich,East Norwich,3622623,East Norwich CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/east-williston,East Williston,3623217,East Williston village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/elwood,Elwood,3624405,Elwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/flanders,Flanders,3626121,Flanders CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/flower-hill,Flower Hill,3626352,Flower Hill village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/garden-city-park,Garden City Park,3628189,Garden City Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/garden-city-south,Garden City South,3628200,Garden City South CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/gardnertown,Gardnertown,3628310,Gardnertown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/glen-head,Glen Head,3629245,Glen Head CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/gordon-heights,Gordon Heights,3629509,Gordon Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/halesite,Halesite,3631445,Halesite CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/hampton-manor,Hampton Manor,3631918,Hampton Manor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/harbor-isle,Harbor Isle,3632105,Harbor Isle CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/head-of-the-harbor,Head of the Harbor,3632963,Head of the Harbor village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/herricks,Herricks,3634198,Herricks CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/hewlett,Hewlett,3634286,Hewlett CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/hillcrest,Hillcrest,3634693,Hillcrest CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/huntington,Huntington,3636233,Huntington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/jefferson-heights,Jefferson Heights,3638451,Jefferson Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/kaser,Kaser,3638934,Kaser village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/kenmore,Kenmore,3639232,Kenmore village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/kiryas-joel,Kiryas Joel,3639853,Kiryas Joel village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/lake-ronkonkoma,Lake Ronkonkoma,3640838,Lake Ronkonkoma CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/lakeland,Lakeland,3640607,Lakeland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/lansing,Lansing,3641223,Lansing village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/laurel-hollow,Laurel Hollow,3641487,Laurel Hollow village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/lido-beach,Lido Beach,3642279,Lido Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/lincoln-park,Lincoln Park,3642488,Lincoln Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/lorenz-park,Lorenz Park,3643511,Lorenz Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/macedon,Macedon,3644149,Macedon CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/manhasset-hills,Manhasset Hills,3644908,Manhasset Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/manorhaven,Manorhaven,3645106,Manorhaven village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/merritt-park,Merritt Park,3646750,Merritt Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/monsey,Monsey,3648010,Monsey CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/mount-ivy,Mount Ivy,3648879,Mount Ivy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/munsey-park,Munsey Park,3649231,Munsey Park village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/munsons-corners,Munsons Corners,3649242,Munsons Corners CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/new-cassel,New Cassel,3650067,New Cassel CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/new-hempstead,New Hempstead,3650353,New Hempstead village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/new-square,New Square,3650705,New Square village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/nissequogue,Nissequogue,3651286,Nissequogue village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-amityville,North Amityville,3651396,North Amityville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-bay-shore,North Bay Shore,3651495,North Bay Shore CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-bellmore,North Bellmore,3651517,North Bellmore CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-hills,North Hills,3653022,North Hills village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-lindenhurst,North Lindenhurst,3653198,North Lindenhurst CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-massapequa,North Massapequa,3653253,North Massapequa CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-merrick,North Merrick,3653264,North Merrick CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-valley-stream,North Valley Stream,3653748,North Valley Stream CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/north-wantagh,North Wantagh,3653792,North Wantagh CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/oyster-bay,Oyster Bay,3655992,Oyster Bay CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/plainedge,Plainedge,3658409,Plainedge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/plandome,Plandome,3658475,Plandome village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/plandome-heights,Plandome Heights,3658486,Plandome Heights village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/port-chester,Port Chester,3659223,Port Chester village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/port-dickinson,Port Dickinson,3659245,Port Dickinson village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/port-jefferson-station,Port Jefferson Station,3659377,Port Jefferson Station CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/riverside,Riverside,3662066,Riverside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/roslyn-estates,Roslyn Estates,3663792,Roslyn Estates village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/roslyn-harbor,Roslyn Harbor,3663803,Roslyn Harbor village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/salisbury,Salisbury,3664842,Salisbury CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/sands-point,Sands Point,3665035,Sands Point village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/scotia,Scotia,3665893,Scotia village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/searingtown,Searingtown,3666102,Searingtown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/seneca-knolls,Seneca Knolls,3666366,Seneca Knolls CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/shinnecock-hills,Shinnecock Hills,3667048,Shinnecock Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/sleepy-hollow,Sleepy Hollow,3667638,Sleepy Hollow village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/south-hempstead,South Hempstead,3669188,South Hempstead CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/south-huntington,South Huntington,3669254,South Huntington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/spackenkill,Spackenkill,3670035,Spackenkill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/sparkill,Sparkill,3670068,Sparkill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/spring-valley,Spring Valley,3670420,Spring Valley village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/springs,Springs,3670387,Springs CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/stewart-manor,Stewart Manor,3671267,Stewart Manor village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/thomaston,Thomaston,3673605,Thomaston village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/university-gardens,University Gardens,3676287,University Gardens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/upper-brookville,Upper Brookville,3676331,Upper Brookville village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/village-green,Village Green,3677513,Village Green CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/village-of-the-branch,Village of the Branch,3677519,Village of the Branch village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/viola,Viola,3677574,Viola CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/walton-park,Walton Park,3678063,Walton Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/west-glens-falls,West Glens Falls,3680082,West Glens Falls CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/west-hills,West Hills,3680258,West Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/westhampton-beach,Westhampton Beach,3680181,Westhampton Beach village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/westvale,Westvale,3681127,Westvale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/wheatley-heights,Wheatley Heights,3681419,Wheatley Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/williamsville,Williamsville,3682084,Williamsville village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ny/zena,Zena,3684187,Zena CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/ballville,Ballville,3903716,Ballville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/bedford-heights,Bedford Heights,3904920,Bedford Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/beechwood-trails,Beechwood Trails,3905013,Beechwood Trails CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/bellaire,Bellaire,3905074,Bellaire village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/blacklick-estates,Blacklick Estates,3906670,Blacklick Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/boston-heights,Boston Heights,3907790,Boston Heights village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/burlington,Burlington,3910352,Burlington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/carlisle,Carlisle,3912168,Carlisle village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/cherry-grove,Cherry Grove,3913848,Cherry Grove CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/churchill,Churchill,3914324,Churchill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/clinton,Clinton,3916182,Clinton village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/coal-grove,Coal Grove,3916378,Coal Grove village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/craig-beach,Craig Beach,3919106,Craig Beach village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/cridersville,Cridersville,3919400,Cridersville village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/day-heights,Day Heights,3920366,Day Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/deer-park,Deer Park,3921266,Deer Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/dent,Dent,3921742,Dent CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/dry-ridge,Dry Ridge,3922660,Dry Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/eaton-estates,Eaton Estates,3924262,Eaton Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/edgewood,Edgewood,3924542,Edgewood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/elida,Elida,3924808,Elida village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/evendale,Evendale,3925802,Evendale village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/fairfield-beach,Fairfield Beach,3926110,Fairfield Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/five-points,Five Points,3927303,Five Points CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/glenmoor,Glenmoor,3930520,Glenmoor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/green-meadows,Green Meadows,3932207,Green Meadows CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/groesbeck,Groesbeck,3932536,Groesbeck CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/highpoint,Highpoint,3935322,Highpoint CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/huber-ridge,Huber Ridge,3936624,Huber Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/hunter,Hunter,3936806,Hunter CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/la-croft,La Croft,3941090,La Croft CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/lake-darby,Lake Darby,3941363,Lake Darby CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/lockland,Lockland,3944366,Lockland village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/logan-elm-village,Logan Elm Village,3944636,Logan Elm Village CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/loveland-park,Loveland Park,3945122,Loveland Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/lyndhurst,Lyndhurst,3945556,Lyndhurst city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mayfield,Mayfield,3948468,Mayfield village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mayfield-heights,Mayfield Heights,3948482,Mayfield Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mckinley-heights,McKinley Heights,3946144,McKinley Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/miami-heights,Miami Heights,3949420,Miami Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/moreland-hills,Moreland Hills,3952052,Moreland Hills village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mount-carmel,Mount Carmel,3952612,Mount Carmel CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mount-healthy,Mount Healthy,3952752,Mount Healthy city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mount-healthy-heights,Mount Healthy Heights,3952780,Mount Healthy Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mount-repose,Mount Repose,3953032,Mount Repose CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/mulberry,Mulberry,3953270,Mulberry CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/new-boston,New Boston,3954166,New Boston village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/newtown,Newtown,3955678,Newtown village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/north-randall,North Randall,3956924,North Randall village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/northbrook,Northbrook,3956280,Northbrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/obetz,Obetz,3957862,Obetz village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/orange,Orange,3958604,Orange village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/park-layne,Park Layne,3959920,Park Layne CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/parma-heights,Parma Heights,3961028,Parma Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/pleasant-grove,Pleasant Grove,3963478,Pleasant Grove CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/pleasant-run,Pleasant Run,3963604,Pleasant Run CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/pleasant-run-farm,Pleasant Run Farm,3963618,Pleasant Run Farm CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/poland,Poland,3963954,Poland village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/portage-lakes,Portage Lakes,3964136,Portage Lakes CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/reminderville,Reminderville,3966152,Reminderville village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/richmond-heights,Richmond Heights,3966894,Richmond Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/richville,Richville,3966922,Richville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/rosemount,Rosemount,3968546,Rosemount CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/rossmoyne,Rossmoyne,3968714,Rossmoyne CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/sawyerwood,Sawyerwood,3970618,Sawyerwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/seven-hills,Seven Hills,3971416,Seven Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/silver-lake,Silver Lake,3972494,Silver Lake village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/sixteen-mile-stand,Sixteen Mile Stand,3972620,Sixteen Mile Stand CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/skyline-acres,Skyline Acres,3972648,Skyline Acres CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/south-canal,South Canal,3973118,South Canal CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/south-russell,South Russell,3973684,South Russell village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/stony-prairie,Stony Prairie,3974832,Stony Prairie CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/summerside,Summerside,3975434,Summerside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/thornport,Thornport,3976666,Thornport CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/university-heights,University Heights,3978932,University Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/urbancrest,Urbancrest,3979100,Urbancrest village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/valley-view,Valley View,3979268,Valley View village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/west-hill,West Hill,3983541,West Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/wetherington,Wetherington,3984528,Wetherington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/willowick,Willowick,3985638,Willowick city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/wolfhurst,Wolfhurst,3986282,Wolfhurst CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/oh/woodlawn,Woodlawn,3986366,Woodlawn village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ok/oakland,Oakland,4053400,Oakland town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ok/tecumseh,Tecumseh,4072650,Tecumseh city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/cave-junction,Cave Junction,4111850,Cave Junction city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/cedar-mill,Cedar Mill,4112150,Cedar Mill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/chenoweth,Chenoweth,4112800,Chenoweth CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/durham,Durham,4121250,Durham city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/gearhart,Gearhart,4128450,Gearhart city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/harbor,Harbor,4132100,Harbor CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/island-city,Island City,4136750,Island City city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/jennings-lodge,Jennings Lodge,4137400,Jennings Lodge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/king-city,King City,4139150,King City city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/metzger,Metzger,4147800,Metzger CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/milton-freewater,Milton-Freewater,4148600,Milton-Freewater city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/oatfield,Oatfield,4154325,Oatfield CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/rockcreek,Rockcreek,4163010,Rockcreek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/or/wood-village,Wood Village,4183950,Wood Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/aldan,Aldan,4200676,Aldan borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/almedia,Almedia,4202088,Almedia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/ashley,Ashley,4203272,Ashley borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/aspinwall,Aspinwall,4203320,Aspinwall borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/avalon,Avalon,4203608,Avalon borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/avoca,Avoca,4203640,Avoca borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/avon,Avon,4203648,Avon CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/avonia,Avonia,4203676,Avonia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/belfast,Belfast,4205152,Belfast CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/bell-acres,Bell Acres,4205216,Bell Acres borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/ben-avon,Ben Avon,4205504,Ben Avon borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/blawnox,Blawnox,4207000,Blawnox borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/blue-ball,Blue Ball,4207208,Blue Ball CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/boothwyn,Boothwyn,4207616,Boothwyn CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/braddock-hills,Braddock Hills,4208008,Braddock Hills borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/brentwood,Brentwood,4208416,Brentwood borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/bressler,Bressler,4208432,Bressler CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/brickerville,Brickerville,4208504,Brickerville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/browntown,Browntown,4209496,Browntown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/caln,Caln,4210816,Caln CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/cementon,Cementon,4211976,Cementon CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/chesterbrook,Chesterbrook,4213216,Chesterbrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/churchill,Churchill,4213608,Churchill borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/clarks-green,Clarks Green,4213864,Clarks Green borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/clay,Clay,4213952,Clay CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/cleona,Cleona,4214160,Cleona borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/collinsburg,Collinsburg,4215248,Collinsburg CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/colony-park,Colony Park,4215368,Colony Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/colwyn,Colwyn,4215432,Colwyn borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/cornwells-heights,Cornwells Heights,4216272,Cornwells Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/darby,Darby,4218152,Darby borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/dorneyville,Dorneyville,4219584,Dorneyville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/dubois,DuBois,4220136,DuBois city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/duboistown,Duboistown,4220144,Duboistown borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/dunnstown,Dunnstown,4220416,Dunnstown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/eagleview,Eagleview,4220662,Eagleview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/east-mckeesport,East McKeesport,4221444,East McKeesport borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/east-uniontown,East Uniontown,4221960,East Uniontown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/eddington,Eddington,4222280,Eddington CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/edgewood,Edgewood,4222520,Edgewood borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/edgeworth,Edgeworth,4222576,Edgeworth borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/edwardsville,Edwardsville,4222672,Edwardsville borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/egypt,Egypt,4222696,Egypt CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/elim,Elim,4222976,Elim CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/ellport,Ellport,4223280,Ellport borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/emsworth,Emsworth,4223616,Emsworth borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/enhaut,Enhaut,4223704,Enhaut CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/enlow,Enlow,4223720,Enlow CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/espy,Espy,4224088,Espy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/evansburg,Evansburg,4224240,Evansburg CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/faxon,Faxon,4225424,Faxon CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/fivepointville,Fivepointville,4226232,Fivepointville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/flemington,Flemington,4226296,Flemington borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/forest-hills,Forest Hills,4226592,Forest Hills borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/forty-fort,Forty Fort,4226880,Forty Fort borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/foster-brook,Foster Brook,4226960,Foster Brook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/freedom,Freedom,4227712,Freedom borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/garden-view,Garden View,4228456,Garden View CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/geistown,Geistown,4228720,Geistown borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/glenside,Glenside,4229808,Glenside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/gold-key-lake,Gold Key Lake,4230013,Gold Key Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/halfway-house,Halfway House,4232024,Halfway House CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hallam,Hallam,4232056,Hallam borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hasson-heights,Hasson Heights,4233072,Hasson Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hebron,Hebron,4233504,Hebron CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/heidelberg,Heidelberg,4233592,Heidelberg borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/highland-park,Highland Park,4234592,Highland Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hilldale,Hilldale,4234776,Hilldale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hokendauqua,Hokendauqua,4235120,Hokendauqua CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hometown,Hometown,4235448,Hometown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/houston,Houston,4235896,Houston borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hughestown,Hughestown,4236152,Hughestown borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/hummels-wharf,Hummels Wharf,4236240,Hummels Wharf CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/indian-mountain-lake,Indian Mountain Lake,4236904,Indian Mountain Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/inkerman,Inkerman,4237008,Inkerman CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/ivyland,Ivyland,4237304,Ivyland borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/jacksonwald,Jacksonwald,4237584,Jacksonwald CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/kenmar,Kenmar,4239280,Kenmar CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/laflin,Laflin,4240848,Laflin borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/laureldale,Laureldale,4241768,Laureldale borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lawrence-park,Lawrence Park,4241992,Lawrence Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lawson-heights,Lawson Heights,4242032,Lawson Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lenape-heights,Lenape Heights,4242672,Lenape Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lincoln-park,Lincoln Park,4243496,Lincoln Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/linntown,Linntown,4243704,Linntown CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/linwood,Linwood,4243720,Linwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lock-haven,Lock Haven,4244128,Lock Haven city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lorane,Lorane,4244672,Lorane CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lower-allen,Lower Allen,4244824,Lower Allen CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/lynnwood-pricedale,Lynnwood-Pricedale,4245732,Lynnwood-Pricedale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/marietta,Marietta,4247424,Marietta borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/marshallton,Marshallton,4247736,Marshallton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/mcdonald,McDonald,4246072,McDonald borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/meadowood,Meadowood,4248336,Meadowood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/meridian,Meridian,4248728,Meridian CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/monongahela,Monongahela,4250408,Monongahela city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/mount-penn,Mount Penn,4251760,Mount Penn borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/muhlenberg-park,Muhlenberg Park,4252216,Muhlenberg Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/new-britain,New Britain,4253296,New Britain borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/old-orchard,Old Orchard,4256624,Old Orchard CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/palmdale,Palmdale,4257648,Palmdale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/palo-alto,Palo Alto,4257752,Palo Alto borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/paradise,Paradise,4257840,Paradise CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/parkside,Parkside,4258176,Parkside borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/parkville,Parkville,4258240,Parkville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/paxtonia,Paxtonia,4258528,Paxtonia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/penn-estates,Penn Estates,4258948,Penn Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/penndel,Penndel,4258936,Penndel borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pennside,Pennside,4259176,Pennside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pennville,Pennville,4259296,Pennville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pine-ridge,Pine Ridge,4260547,Pine Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pleasant-gap,Pleasant Gap,4261232,Pleasant Gap CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pleasant-hill,Pleasant Hill,4261312,Pleasant Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pleasant-hills,Pleasant Hills,4261328,Pleasant Hills borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/port-vue,Port Vue,4262320,Port Vue borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/pottsgrove,Pottsgrove,4262396,Pottsgrove CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/rankin,Rankin,4263408,Rankin borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/raubsville,Raubsville,4263488,Raubsville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/rennerdale,Rennerdale,4264184,Rennerdale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/rockledge,Rockledge,4265568,Rockledge borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/roseto,Roseto,4266168,Roseto borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/royalton,Royalton,4266560,Royalton borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/rutherford,Rutherford,4266864,Rutherford CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/saint-lawrence,Saint Lawrence,4267304,St. Lawrence borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/sanatoga,Sanatoga,4267712,Sanatoga CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/sand-hill,Sand Hill,4267744,Sand Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/sandy,Sandy,4267784,Sandy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/sharpsburg,Sharpsburg,4269776,Sharpsburg borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/shiremanstown,Shiremanstown,4270384,Shiremanstown borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/simpson,Simpson,4270840,Simpson CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/sinking-spring,Sinking Spring,4270880,Sinking Spring borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/south-waverly,South Waverly,4272592,South Waverly borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/southmont,Southmont,4272344,Southmont borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/speers,Speers,4272736,Speers borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/spring-ridge,Spring Ridge,4273318,Spring Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/spry,Spry,4273528,Spry CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/stiles,Stiles,4274160,Stiles CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/stony-creek-mills,Stony Creek Mills,4274448,Stony Creek Mills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/stonybrook,Stonybrook,4274416,Stonybrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/stowe,Stowe,4274660,Stowe CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/sun-valley,Sun Valley,4275432,Sun Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/swartzville,Swartzville,4275664,Swartzville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/swoyersville,Swoyersville,4275832,Swoyersville borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/thompsonville,Thompsonville,4276552,Thompsonville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/throop,Throop,4276648,Throop borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/tipton,Tipton,4276880,Tipton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/toftrees,Toftrees,4277016,Toftrees CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/trafford,Trafford,4277272,Trafford borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/trainer,Trainer,4277288,Trainer borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/trooper,Trooper,4277520,Trooper CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/trucksville,Trucksville,4277656,Trucksville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/upland,Upland,4278712,Upland borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/versailles,Versailles,4280040,Versailles borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/village-shires,Village Shires,4280229,Village Shires CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/wayne-heights,Wayne Heights,4281808,Wayne Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/weissport-east,Weissport East,4282088,Weissport East CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/west-fairview,West Fairview,4282920,West Fairview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/west-lawn,West Lawn,4283280,West Lawn CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/west-mayfield,West Mayfield,4283472,West Mayfield borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/whitaker,Whitaker,4284440,Whitaker borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/whitehall,Whitehall,4284512,Whitehall borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/whitfield,Whitfield,4284856,Whitfield CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/wickerham-manor-fisher,Wickerham Manor-Fisher,4284931,Wickerham Manor-Fisher CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/wilson,Wilson,4285592,Wilson borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/wolfdale,Wolfdale,4286000,Wolfdale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/woodland-heights,Woodland Heights,4286224,Woodland Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/woodside,Woodside,4286352,Woodside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/wormleysburg,Wormleysburg,4286528,Wormleysburg borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/yardley,Yardley,4286920,Yardley borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/pa/yoe,Yoe,4287040,Yoe borough,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/burton,Burton,4510360,Burton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/cane-savannah,Cane Savannah,4511350,Cane Savannah CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/city-view,City View,4514455,City View CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/eureka-mill,Eureka Mill,4524020,Eureka Mill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/forestbrook,Forestbrook,4526372,Forestbrook CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/garden-city,Garden City,4528455,Garden City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/golden-grove,Golden Grove,4529635,Golden Grove CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/lesslie,Lesslie,4541065,Lesslie CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/meggett,Meggett,4545790,Meggett town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/monarch-mill,Monarch Mill,4547200,Monarch Mill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/northlake,Northlake,4551180,Northlake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/oakland,Oakland,4551887,Oakland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/saint-andrews,Saint Andrews,4562395,St. Andrews CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/sangaree,Sangaree,4563665,Sangaree CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/south-congaree,South Congaree,4567705,South Congaree town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/springdale,Springdale,4568425,Springdale town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/valley-falls,Valley Falls,4573465,Valley Falls CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/watts-mills,Watts Mills,4575220,Watts Mills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/welcome,Welcome,4575535,Welcome CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sc/woodfield,Woodfield,4578820,Woodfield CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sd/dakota-dunes,Dakota Dunes,4615256,Dakota Dunes CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/sd/summerset,Summerset,4662155,Summerset city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/banner-hill,Banner Hill,4703120,Banner Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/belle-meade,Belle Meade,4704620,Belle Meade city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/fincastle,Fincastle,4726120,Fincastle CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/hunter,Hunter,4736500,Hunter CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/kimball,Kimball,4739400,Kimball town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/lakesite,Lakesite,4740540,Lakesite city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/millersville,Millersville,4748980,Millersville city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/mowbray-mountain,Mowbray Mountain,4751402,Mowbray Mountain CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/new-union,New Union,4753240,New Union CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/olivet,Olivet,4755820,Olivet CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/piperton,Piperton,4758840,Piperton city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/red-bank,Red Bank,4761960,Red Bank city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tn/walden,Walden,4777540,Walden town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/arcola,Arcola,4803708,Arcola city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/aurora,Aurora,4804672,Aurora city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/bayou-vista,Bayou Vista,4806060,Bayou Vista city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/berryville,Berryville,4807852,Berryville town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/briarcliff,Briarcliff,4810197,Briarcliff village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/central-gardens,Central Gardens,4813972,Central Gardens CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/cinco-ranch,Cinco Ranch,4814929,Cinco Ranch CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/citrus-city,Citrus City,4815028,Citrus City CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/clear-lake-shores,Clear Lake Shores,4815328,Clear Lake Shores city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/copper-canyon,Copper Canyon,4816636,Copper Canyon town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/cottonwood-shores,Cottonwood Shores,4817208,Cottonwood Shores city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/decordova,DeCordova,4819570,DeCordova city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/doffing,Doffing,4820734,Doffing CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/eidson-road,Eidson Road,4822810,Eidson Road CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/el-lago,El Lago,4823164,El Lago city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/escobares,Escobares,4824552,Escobares city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/fairchilds,Fairchilds,4825068,Fairchilds village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/falcon-lake-estates,Falcon Lake Estates,4825348,Falcon Lake Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/fifth-street,Fifth Street,4825795,Fifth Street CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/fort-clark-springs,Fort Clark Springs,4826680,Fort Clark Springs CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/garfield,Garfield,4828320,Garfield CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/glenn-heights,Glenn Heights,4829840,Glenn Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/heidelberg,Heidelberg,4833092,Heidelberg CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/hudson-bend,Hudson Bend,4835253,Hudson Bend CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/krugerville,Krugerville,4839916,Krugerville city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/laguna-vista,Laguna Vista,4840336,Laguna Vista town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/lake-dunlap,Lake Dunlap,4840522,Lake Dunlap CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/lantana,Lantana,4841404,Lantana CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/las-lomas,Las Lomas,4841566,Las Lomas CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/las-quintas-fronterizas,Las Quintas Fronterizas,4841583,Las Quintas Fronterizas CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/lopezville,Lopezville,4843972,Lopezville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/lowry-crossing,Lowry Crossing,4844308,Lowry Crossing city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/meadowlakes,Meadowlakes,4847330,Meadowlakes city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/meadows-place,Meadows Place,4847337,Meadows Place city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/nassau-bay,Nassau Bay,4850376,Nassau Bay city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/newark,Newark,4850772,Newark city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/north-alamo,North Alamo,4851900,North Alamo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/oak-leaf,Oak Leaf,4853115,Oak Leaf city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/oak-point,Oak Point,4853130,Oak Point city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/oak-ridge-north,Oak Ridge North,4853190,Oak Ridge North city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/oyster-creek,Oyster Creek,4854528,Oyster Creek city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/palmhurst,Palmhurst,4854780,Palmhurst city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/palmview,Palmview,4854804,Palmview city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/palmview-south,Palmview South,4854810,Palmview South CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/paloma-creek-south,Paloma Creek South,4854872,Paloma Creek South CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/patton-village,Patton Village,4856156,Patton Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/pelican-bay,Pelican Bay,4856640,Pelican Bay city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/rancho-alegre,Rancho Alegre,4860518,Rancho Alegre CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/rancho-viejo,Rancho Viejo,4860544,Rancho Viejo town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/ricardo,Ricardo,4861724,Ricardo CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/richmond,Richmond,4861892,Richmond city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/richwood,Richwood,4861904,Richwood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/saint-paul,Saint Paul,4864220,St. Paul town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/scenic-oaks,Scenic Oaks,4866089,Scenic Oaks CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/scissors,Scissors,4866248,Scissors CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/selma,Selma,4866704,Selma city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/shenandoah,Shenandoah,4867400,Shenandoah city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/shoreacres,Shoreacres,4867688,Shoreacres city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/siesta-acres,Siesta Acres,4867775,Siesta Acres CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/siesta-shores,Siesta Shores,4867778,Siesta Shores CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/taylor-lake-village,Taylor Lake Village,4871960,Taylor Lake Village city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/the-hills,The Hills,4872578,The Hills village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/travis-ranch,Travis Ranch,4873562,Travis Ranch CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/trophy-club,Trophy Club,4873710,Trophy Club town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/uhland,Uhland,4874216,Uhland city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/vinton,Vinton,4875668,Vinton village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/west-sharyland,West Sharyland,4877866,West Sharyland CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/westlake,Westlake,4877620,Westlake town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/weston-lakes,Weston Lakes,4877746,Weston Lakes city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/westway,Westway,4878016,Westway CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/woodbranch,Woodbranch,4880044,Woodbranch city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/woodcreek,Woodcreek,4880058,Woodcreek city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/tx/wyldwood,Wyldwood,4880350,Wyldwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/carbonville,Carbonville,4910440,Carbonville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/cedar-hills,Cedar Hills,4911440,Cedar Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/cottonwood-heights,Cottonwood Heights,4916270,Cottonwood Heights city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/daniel,Daniel,4918140,Daniel town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/elk-ridge,Elk Ridge,4922370,Elk Ridge city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/elwood,Elwood,4922760,Elwood town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/francis,Francis,4926940,Francis town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/garland,Garland,4928150,Garland city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/highland,Highland,4935190,Highland city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/maeser,Maeser,4947180,Maeser CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/nibley,Nibley,4954660,Nibley city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/perry,Perry,4959390,Perry city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/snyderville,Snyderville,4970190,Snyderville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/west-mountain,West Mountain,4983252,West Mountain CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/wolf-creek,Wolf Creek,4984950,Wolf Creek CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/ut/woodland-hills,Woodland Hills,4985050,Woodland Hills city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/belmont,Belmont,5106275,Belmont CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/bensley,Bensley,5106728,Bensley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/broadlands,Broadlands,5109952,Broadlands CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/bull-run-mountain-estates,Bull Run Mountain Estates,5111245,Bull Run Mountain Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/cedar-bluff,Cedar Bluff,5113784,Cedar Bluff town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/chatmoss,Chatmoss,5115048,Chatmoss CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/countryside,Countryside,5119560,Countryside CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/dooms,Dooms,5122976,Dooms CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/dranesville,Dranesville,5123392,Dranesville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/dumfries,Dumfries,5123760,Dumfries town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/floris,Floris,5128528,Floris CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/franconia,Franconia,5129552,Franconia CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/greenbriar,Greenbriar,5132592,Greenbriar CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/hayfield,Hayfield,5135912,Hayfield CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/henry-fork,Henry Fork,5136445,Henry Fork CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/hybla-valley,Hybla Valley,5139304,Hybla Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/independent-hill,Independent Hill,5139544,Independent Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/jolivue,Jolivue,5141144,Jolivue CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/kings-park,Kings Park,5142664,Kings Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/laurel-hill,Laurel Hill,5144430,Laurel Hill CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/loch-lomond,Loch Lomond,5146328,Loch Lomond CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/loudoun-valley-estates,Loudoun Valley Estates,5147136,Loudoun Valley Estates CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/lowes-island,Lowes Island,5147296,Lowes Island CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/motley,Motley,5153480,Motley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/oak-grove,Oak Grove,5158104,Oak Grove CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/pimmit-hills,Pimmit Hills,5162264,Pimmit Hills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/potomac-mills,Potomac Mills,5164152,Potomac Mills CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/ravensworth,Ravensworth,5165776,Ravensworth CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/sugarland-run,Sugarland Run,5176464,Sugarland Run CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/twin-lakes,Twin Lakes,5179768,Twin Lakes CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/tysons,Tysons,5179950,Tysons CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/university-center,University Center,5180120,University Center CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/woodburn,Woodburn,5187333,Woodburn CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/woodlake,Woodlake,5187380,Woodlake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/va/yorkshire,Yorkshire,5188176,Yorkshire CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/alderton,Alderton,5301150,Alderton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/ames-lake,Ames Lake,5301920,Ames Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/barberton,Barberton,5304195,Barberton CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/boulevard-park,Boulevard Park,5307397,Boulevard Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/brier,Brier,5307940,Brier city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/brush-prairie,Brush Prairie,5308465,Brush Prairie CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/canterwood,Canterwood,5309810,Canterwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/cascade-valley,Cascade Valley,5310455,Cascade Valley CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/cathcart,Cathcart,5310600,Cathcart CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/clearview,Clearview,5312875,Clearview CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/covington,Covington,5315290,Covington city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/elk-plain,Elk Plain,5321205,Elk Plain CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/felida,Felida,5323550,Felida CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/fern-prairie,Fern Prairie,5323690,Fern Prairie CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/fircrest,Fircrest,5323970,Fircrest city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/fords-prairie,Fords Prairie,5324565,Fords Prairie CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/frederickson,Frederickson,5325475,Frederickson CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/garrett,Garrett,5326245,Garrett CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/grand-mound,Grand Mound,5327890,Grand Mound CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/home,Home,5331985,Home CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/lake-shore,Lake Shore,5337830,Lake Shore CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/lewisville,Lewisville,5339212,Lewisville CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/lochsloy,Lochsloy,5339860,Lochsloy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/machias,Machias,5341470,Machias CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/maple-heights-lake-desire,Maple Heights-Lake Desire,5343062,Maple Heights-Lake Desire CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/maple-valley,Maple Valley,5343150,Maple Valley city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/mcmillin,McMillin,5341785,McMillin CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/meadow-glade,Meadow Glade,5344620,Meadow Glade CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/mill-creek-east,Mill Creek East,5345870,Mill Creek East CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/millwood,Millwood,5345985,Millwood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/mirrormont,Mirrormont,5346215,Mirrormont CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/normandy-park,Normandy Park,5349415,Normandy Park city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/north-puyallup,North Puyallup,5350115,North Puyallup CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/orting,Orting,5352005,Orting city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/parkwood,Parkwood,5353440,Parkwood CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/picnic-point,Picnic Point,5354213,Picnic Point CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/prairie-heights,Prairie Heights,5356150,Prairie Heights CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/prairie-ridge,Prairie Ridge,5356170,Prairie Ridge CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/purdy,Purdy,5356660,Purdy CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/riverbend,Riverbend,5358742,Riverbend CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/rosedale,Rosedale,5359880,Rosedale CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/silver-firs,Silver Firs,5364380,Silver Firs CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/summit,Summit,5368365,Summit CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/summit-view,Summit View,5368410,Summit View CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/sunnyslope,Sunnyslope,5368785,Sunnyslope CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/union-gap,Union Gap,5373290,Union Gap city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/warm-beach,Warm Beach,5376195,Warm Beach CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/wilderness-rim,Wilderness Rim,5378780,Wilderness Rim CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wa/wollochet,Wollochet,5379555,Wollochet CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/alto,Alto,5501500,Alto CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/bayside,Bayside,5505450,Bayside village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/bohners-lake,Bohners Lake,5508625,Bohners Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/browns-lake,Browns Lake,5510425,Browns Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/como,Como,5516575,Como CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/deforest,DeForest,5519350,DeForest village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/delavan-lake,Delavan Lake,5519500,Delavan Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/fox-point,Fox Point,5527075,Fox Point village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/genoa-city,Genoa City,5528675,Genoa City village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/paddock-lake,Paddock Lake,5560975,Paddock Lake village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/potter-lake,Potter Lake,5564700,Potter Lake CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wi/wind-point,Wind Point,5587700,Wind Point village,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/bluewell,Bluewell,5408764,Bluewell CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/bolivar,Bolivar,5408932,Bolivar town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/brookhaven,Brookhaven,5410420,Brookhaven CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/brush-fork,Brush Fork,5410948,Brush Fork CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/despard,Despard,5421316,Despard CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/follansbee,Follansbee,5428204,Follansbee city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/lubeck,Lubeck,5449156,Lubeck CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/monongah,Monongah,5455276,Monongah town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/nutter-fort,Nutter Fort,5459836,Nutter Fort town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/rand,Rand,5466892,Rand CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/star-city,Star City,5476516,Star City town,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/stonewood,Stonewood,5477188,Stonewood city,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wv/tornado,Tornado,5480764,Tornado CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wy/rafter-j-ranch,Rafter J Ranch,5663100,Rafter J Ranch CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE
+/internet/wy/south-park,South Park,5671947,South Park CDP,True,True,False,PRESERVE_EXISTING_NAME_AND_ROUTE

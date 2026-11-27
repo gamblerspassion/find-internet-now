@@ -1,0 +1,4 @@
+{
+  "normalization": "replaces place names and 5-digit ZIP identifiers to expose template-only repetitions; source-assembled text, not actual HTML",
+  "groups": []
+}

@@ -1,0 +1,13 @@
+{
+  "state": "GA",
+  "source_rows_scanned": 1341136,
+  "source_rows_joined": 1340825,
+  "source_rows_unmapped": 311,
+  "mapped_zctas": 743,
+  "provider_technology_zip_records": 8923,
+  "compressed_objects": 21,
+  "compressed_bytes": 95299,
+  "low_speed_records_below_100mbps": 1755,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

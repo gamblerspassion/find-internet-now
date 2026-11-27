@@ -1,0 +1,44 @@
+{
+  "schema": "signal-national-h3-radar-v1",
+  "release": "V9-NATIONAL-2026-11-19",
+  "source": "G2.12 provider H3 + R25 unmatched qualified; distinct FRNs by technology per H3",
+  "counts": {
+    "unique_h3": 3196187,
+    "fiber_cells": 2093478,
+    "cable_cells": 1068959,
+    "r4_files": 4485,
+    "r4_bytes": 83513515,
+    "r4_max_cells": 2396,
+    "wireless_cells": 2077180,
+    "r3_files": 773,
+    "r3_bytes": 1079253,
+    "unique_reporter_technology_memberships": 7519211,
+    "r5_aggregate_records": 25816,
+    "elapsed_seconds": 15.76
+  },
+  "zip_registry": {
+    "zip_lookup": 41730,
+    "official_zcta": 32931,
+    "postal_without_zcta": 8799,
+    "new_vs_R25": [
+      "32013",
+      "40063",
+      "46154",
+      "47361",
+      "47388",
+      "47924",
+      "47997",
+      "60536",
+      "71279"
+    ]
+  },
+  "tile_pattern_r4": "/signal/radar/r4/{parent}.json",
+  "tile_pattern_r3": "/signal/radar/r3/{parent}.json",
+  "index_method": "H3 bit-exact parent at resolution 4 or 3; no rasterizing hex geometry",
+  "texture": "Same V9 world-coordinate deterministic radar shader; styling within reported network channel masks",
+  "notes": [
+    "Official ZIP polygons and site camera JSON are existing site assets, not duplicated here.",
+    "ZIP 41,730 map search; not all have official 2020 ZCTA polygons.",
+    "Never treat geographic radar artwork as street-level availability."
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "state": "CT",
+    "city_slug": "brookfield-center",
+    "old_source_geoid": "0908910",
+    "action": "REMOVED_NONEXISTENT_2025_OUTLINE_FALLBACK_CAMERA_ONLY"
+  },
+  {
+    "state": "VT",
+    "city_slug": "perkinsville",
+    "old_source_geoid": "5054850",
+    "action": "REMOVED_NONEXISTENT_2025_OUTLINE_FALLBACK_CAMERA_ONLY"
+  },
+  {
+    "state": "IL",
+    "city_slug": "gulfport",
+    "old_source_geoid": "1731992",
+    "action": "REMOVED_NONEXISTENT_2025_OUTLINE_FALLBACK_CAMERA_ONLY"
+  }
+]

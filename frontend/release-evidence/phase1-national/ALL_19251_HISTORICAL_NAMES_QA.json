@@ -1,0 +1,19 @@
+{
+  "historical_total": 19251,
+  "statuses": {
+    "UNRESOLVED_PARENT_OR_ALIAS": 1774,
+    "NAME_ALREADY_HAS_MAIN_CITY_URL_AND_OVERLAPPING_ZIP": 1478,
+    "MULTI_ZIP_CITY_LOCAL_AREA_RESEARCH": 6601,
+    "SINGLE_ZIP_PARENT_CITY_SECTION": 2429,
+    "SAME_NAME_CITY_WITHOUT_SHARED_RESIDENTIAL_ZIPS": 2794,
+    "INDEPENDENT_CENSUS_PLACE_RESEARCH_CANDIDATE": 1887,
+    "NO_CENSUS_ZCTA_SOURCE": 671,
+    "OFFICIAL_CENSUS_PLACE_WITH_NAME_COLLISION_ON_EXISTING_CITY": 1617
+  },
+  "matched_prior_6854_drafts": 6854,
+  "legacy_names_with_original_approved_zips": 17848,
+  "legacy_names_with_residential_zctas": 18170,
+  "names_eligible_for_immediate_new_website_indexing": 0,
+  "missing_names_not_in_legacy_cannot_be_counted_without_official_dataset": true,
+  "source": "legacy 2026-03 neighborhood-pages.ts + 2020 Census ZIP-to-PLACE relationship"
+}

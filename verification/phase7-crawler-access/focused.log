@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: assembled public and staging documents have exact canonical and robots metadata
+ok 1 - assembled public and staging documents have exact canonical and robots metadata
+  ---
+  duration_ms: 7.047668
+  type: 'test'
+  ...
+# Subtest: crawler audit rejects duplicate or crawler-specific blocking metadata
+ok 2 - crawler audit rejects duplicate or crawler-specific blocking metadata
+  ---
+  duration_ms: 1.489607
+  type: 'test'
+  ...
+# Subtest: comments, inert templates, raw text and data attributes cannot impersonate provider cards or links
+ok 3 - comments, inert templates, raw text and data attributes cannot impersonate provider cards or links
+  ---
+  duration_ms: 2.025404
+  type: 'test'
+  ...
+# Subtest: public robots permits standard and AI crawlers and leaves render resources open, while staging is closed
+ok 4 - public robots permits standard and AI crawlers and leaves render resources open, while staging is closed
+  ---
+  duration_ms: 1.146035
+  type: 'test'
+  ...
+# Subtest: both build paths require exact rendered public cohort before sitemap emission
+ok 5 - both build paths require exact rendered public cohort before sitemap emission
+  ---
+  duration_ms: 0.300457
+  type: 'test'
+  ...
+# (node:5820) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_phase6_work/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_phase6_work/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: expanded content is counted in initial DOM, including real collapsed links and prices
+ok 6 - expanded content is counted in initial DOM, including real collapsed links and prices
+  ---
+  duration_ms: 2.163931
+  type: 'test'
+  ...
+# Subtest: preload JSON and scripts cannot substitute for provider results or links
+ok 7 - preload JSON and scripts cannot substitute for provider results or links
+  ---
+  duration_ms: 0.564971
+  type: 'test'
+  ...
+# Subtest: a missing provider price or local link fails the body audit
+ok 8 - a missing provider price or local link fails the body audit
+  ---
+  duration_ms: 0.294838
+  type: 'test'
+  ...
+# Subtest: bare SPA shell is fail-closed and server output has exactly one robots directive
+ok 9 - bare SPA shell is fail-closed and server output has exactly one robots directive
+  ---
+  duration_ms: 1.406684
+  type: 'test'
+  ...
+# Subtest: current source reevaluation keeps held candidates in the inventory without publishing them
+ok 10 - current source reevaluation keeps held candidates in the inventory without publishing them
+  ---
+  duration_ms: 0.481977
+  type: 'test'
+  ...
+# Subtest: all modified disclosure families render the full initial list, with accessible customer disclosure
+ok 11 - all modified disclosure families render the full initial list, with accessible customer disclosure
+  ---
+  duration_ms: 1.102341
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.170765

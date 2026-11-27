@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-16",
+  "scope": ["city", "state", "provider-city", "provider-state"],
+  "enhancements": ["visible local shopping plan cards", "dated provider plan evidence", "contextual provider selection in the existing order form", "localized buyer FAQs and structured data", "multiple conversion CTAs", "preserve prior market evidence and maps"],
+  "new_source_tests": 4,
+  "full_node_tests_passed": 115,
+  "full_node_tests_failed": 0,
+  "jsx_parser_errors": 0,
+  "apps_script_changed": false,
+  "sheet_handler_changed": false,
+  "live_deployment_tested": false,
+  "live_sheet_write_tested": false
+}

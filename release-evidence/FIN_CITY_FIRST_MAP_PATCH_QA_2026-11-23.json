@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-23",
+  "source": "Nov22 audited Find Internet Now source, overlay compatible with Nov23 FCC integrated version",
+  "v1_planned_city_pages": 26702,
+  "v1_planned_canonical_pages": 40480,
+  "source_city_outlines": 22177,
+  "existing_zip_context_polygons": 49,
+  "added_source_zcta_outline_city_routes": 4476,
+  "original_city_cameras": 15705,
+  "zcta_derived_city_cameras": 10997,
+  "zip_to_city_navigation_pending": 24057,
+  "zip_navigation_enabled": false,
+  "city_eligibility_min_zip": 1,
+  "city_eligibility_min_program": 1,
+  "two_provider_gate_city_shopping": false,
+  "full_source_regression": {
+    "total": 387,
+    "pass": 385,
+    "fail": 2,
+    "failures": [
+      "map-national-assets: missing provider-cells/by-prefix",
+      "signal-network-match: missing provider-cells/by-prefix"
+    ],
+    "same_failures_on_original_archive": true
+  },
+  "build_attempt": {
+    "passed": false,
+    "error": "craco: not found (dependencies absent)"
+  },
+  "no_production_deployment": true,
+  "no_server_redirects_deployed": true,
+  "modified_files": 11,
+  "added_files": 873,
+  "total_patch_files": 884,
+  "city_zcta_state_shards": 51,
+  "zip_navigation_prefix_shards": 812
+}

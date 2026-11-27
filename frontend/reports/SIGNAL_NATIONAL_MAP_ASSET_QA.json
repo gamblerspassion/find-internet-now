@@ -1,0 +1,63 @@
+{
+  "status": "PASS_WITH_SOURCE_LIMITATIONS",
+  "vector_tiles": [
+    {
+      "file": "state.pmtiles",
+      "bytes": 7666853,
+      "source_layers": [
+        "state"
+      ]
+    },
+    {
+      "file": "county.pmtiles",
+      "bytes": 27418284,
+      "source_layers": [
+        "county"
+      ]
+    },
+    {
+      "file": "place.pmtiles",
+      "bytes": 40010928,
+      "source_layers": [
+        "place"
+      ]
+    },
+    {
+      "file": "zcta.pmtiles",
+      "bytes": 113098128,
+      "source_layers": [
+        "zcta"
+      ]
+    },
+    {
+      "file": "h3_coverage_r4.pmtiles",
+      "bytes": 1552641,
+      "source_layers": [
+        "h3_r4"
+      ]
+    },
+    {
+      "file": "h3_coverage_r6.pmtiles",
+      "bytes": 43381732,
+      "source_layers": [
+        "h3_r6"
+      ]
+    }
+  ],
+  "zip_camera_records": 41721,
+  "original_city_camera_names": 19588,
+  "new_city_camera_fallbacks": 11106,
+  "provider_cell_shards": 893,
+  "provider_cell_markets": 32931,
+  "provider_cell_networks": 274947,
+  "provider_cell_ids": 11536927,
+  "source_cells_without_corresponding_archived_market_network": 27931,
+  "invalid_cell_records": 0,
+  "missing_market_records": 0,
+  "warnings": [
+    "27931 archived cell-to-network rows are not associated with a summarized archived market network and cannot be highlighted by the current selector."
+  ],
+  "errors": [],
+  "unavailable_original_asset": "h3_coverage_r8.pmtiles; selected provider H3 boundaries use inline H3 rendering when r8 tile unavailable",
+  "not_a_browser_test": "These are full national source checks, not evidence that Esri tiles, WebGL, CORS or H3 JavaScript loaded in a browser."
+}

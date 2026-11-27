@@ -1,0 +1,441 @@
+{
+  "before": {
+    "city": 37,
+    "area": 0,
+    "area_research": 0
+  },
+  "dispositions": {
+    "city:RECOVERED_CENSUS_ID_AND_FCC": 31,
+    "city:IDENTITY_REVIEW_REQUIRED": 6
+  },
+  "records": [
+    {
+      "route": "/internet/mn/crystal",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2714158",
+      "zips": [
+        "55429",
+        "55428",
+        "55427",
+        "55422"
+      ],
+      "networkRows": 67,
+      "speedRows": 50
+    },
+    {
+      "route": "/internet/mn/saint-anthony",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2756680",
+      "zips": [
+        "55418",
+        "55421",
+        "55112"
+      ],
+      "networkRows": 45,
+      "speedRows": 37
+    },
+    {
+      "route": "/internet/la/shenandoah",
+      "kind": "city",
+      "status": "IDENTITY_REVIEW_REQUIRED"
+    },
+    {
+      "route": "/internet/wa/picnic-point",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5354213",
+      "zips": [
+        "98026",
+        "98087",
+        "98275"
+      ],
+      "networkRows": 35,
+      "speedRows": 34
+    },
+    {
+      "route": "/internet/wa/mill-creek-east",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5345870",
+      "zips": [
+        "98012"
+      ],
+      "networkRows": 12,
+      "speedRows": 11
+    },
+    {
+      "route": "/internet/ms/gulf-hills",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2829620",
+      "zips": [
+        "39564"
+      ],
+      "networkRows": 14,
+      "speedRows": 13
+    },
+    {
+      "route": "/internet/wa/maple-valley",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5343150",
+      "zips": [
+        "98038",
+        "98010",
+        "98042"
+      ],
+      "networkRows": 38,
+      "speedRows": 39
+    },
+    {
+      "route": "/internet/mn/lauderdale",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2735738",
+      "zips": [
+        "55113",
+        "55108"
+      ],
+      "networkRows": 37,
+      "speedRows": 27
+    },
+    {
+      "route": "/internet/mo/saint-paul",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2965108",
+      "zips": [
+        "63366"
+      ],
+      "networkRows": 19,
+      "speedRows": 18
+    },
+    {
+      "route": "/internet/la/oak-hills-place",
+      "kind": "city",
+      "status": "IDENTITY_REVIEW_REQUIRED"
+    },
+    {
+      "route": "/internet/la/village-saint-george",
+      "kind": "city",
+      "status": "IDENTITY_REVIEW_REQUIRED"
+    },
+    {
+      "route": "/internet/ks/mission-hills",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2047350",
+      "zips": [
+        "66208",
+        "66205"
+      ],
+      "networkRows": 32,
+      "speedRows": 25
+    },
+    {
+      "route": "/internet/ar/bethel-heights",
+      "kind": "city",
+      "status": "IDENTITY_REVIEW_REQUIRED"
+    },
+    {
+      "route": "/internet/la/old-jefferson",
+      "kind": "city",
+      "status": "IDENTITY_REVIEW_REQUIRED"
+    },
+    {
+      "route": "/internet/wa/mirrormont",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5346215",
+      "zips": [
+        "98027",
+        "98038"
+      ],
+      "networkRows": 30,
+      "speedRows": 25
+    },
+    {
+      "route": "/internet/al/lipscomb",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "0143336",
+      "zips": [
+        "35020",
+        "35211",
+        "35228"
+      ],
+      "networkRows": 42,
+      "speedRows": 35
+    },
+    {
+      "route": "/internet/wa/lake-shore",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5337830",
+      "zips": [
+        "98665",
+        "98685"
+      ],
+      "networkRows": 26,
+      "speedRows": 22
+    },
+    {
+      "route": "/internet/mn/robbinsdale",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2754808",
+      "zips": [
+        "55422"
+      ],
+      "networkRows": 18,
+      "speedRows": 14
+    },
+    {
+      "route": "/internet/wa/covington",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5315290",
+      "zips": [
+        "98042"
+      ],
+      "networkRows": 13,
+      "speedRows": 13
+    },
+    {
+      "route": "/internet/la/harahan",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2232930",
+      "zips": [
+        "70123"
+      ],
+      "networkRows": 11,
+      "speedRows": 10
+    },
+    {
+      "route": "/internet/wa/barberton",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5304195",
+      "zips": [
+        "98686",
+        "98662"
+      ],
+      "networkRows": 26,
+      "speedRows": 22
+    },
+    {
+      "route": "/internet/wa/union-gap",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5373290",
+      "zips": [
+        "98903",
+        "98901"
+      ],
+      "networkRows": 48,
+      "speedRows": 44
+    },
+    {
+      "route": "/internet/mn/new-brighton",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2745430",
+      "zips": [
+        "55112"
+      ],
+      "networkRows": 17,
+      "speedRows": 12
+    },
+    {
+      "route": "/internet/wa/brier",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5307940",
+      "zips": [
+        "98036"
+      ],
+      "networkRows": 16,
+      "speedRows": 12
+    },
+    {
+      "route": "/internet/wv/star-city",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5476516",
+      "zips": [
+        "26505"
+      ],
+      "networkRows": 14,
+      "speedRows": 12
+    },
+    {
+      "route": "/internet/mo/calverton-park",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2910612",
+      "zips": [
+        "63135"
+      ],
+      "networkRows": 12,
+      "speedRows": 11
+    },
+    {
+      "route": "/internet/al/brighton",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "0109400",
+      "zips": [
+        "35020",
+        "35228"
+      ],
+      "networkRows": 25,
+      "speedRows": 22
+    },
+    {
+      "route": "/internet/wa/parkwood",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5353440",
+      "zips": [
+        "98366"
+      ],
+      "networkRows": 11,
+      "speedRows": 14
+    },
+    {
+      "route": "/internet/wa/fircrest",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5323970",
+      "zips": [
+        "98466"
+      ],
+      "networkRows": 14,
+      "speedRows": 12
+    },
+    {
+      "route": "/internet/la/bridge-city",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2209480",
+      "zips": [
+        "70094"
+      ],
+      "networkRows": 12,
+      "speedRows": 10
+    },
+    {
+      "route": "/internet/mo/weatherby-lake",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2978046",
+      "zips": [
+        "64152"
+      ],
+      "networkRows": 14,
+      "speedRows": 13
+    },
+    {
+      "route": "/internet/wv/rand",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5466892",
+      "zips": [
+        "25306"
+      ],
+      "networkRows": 9,
+      "speedRows": 9
+    },
+    {
+      "route": "/internet/la/fort-johnson-north",
+      "kind": "city",
+      "status": "IDENTITY_REVIEW_REQUIRED"
+    },
+    {
+      "route": "/internet/la/brownsville",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "2210225",
+      "zips": [
+        "71292"
+      ],
+      "networkRows": 14,
+      "speedRows": 12
+    },
+    {
+      "route": "/internet/wa/wollochet",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "5379555",
+      "zips": [
+        "98335"
+      ],
+      "networkRows": 12,
+      "speedRows": 12
+    },
+    {
+      "route": "/internet/hi/waipio",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "1579860",
+      "zips": [
+        "96797"
+      ],
+      "networkRows": 12,
+      "speedRows": 7
+    },
+    {
+      "route": "/internet/ut/garland",
+      "kind": "city",
+      "status": "RECOVERED_CENSUS_ID_AND_FCC",
+      "geoid": "4928150",
+      "zips": [
+        "84312",
+        "84337"
+      ],
+      "networkRows": 34,
+      "speedRows": 38
+    }
+  ],
+  "changed_files": [
+    "public/data/lookup/phase2-city-search/b.json",
+    "public/data/lookup/phase2-city-search/c.json",
+    "public/data/lookup/phase2-city-search/f.json",
+    "public/data/lookup/phase2-city-search/g.json",
+    "public/data/lookup/phase2-city-search/h.json",
+    "public/data/lookup/phase2-city-search/l.json",
+    "public/data/lookup/phase2-city-search/m.json",
+    "public/data/lookup/phase2-city-search/n.json",
+    "public/data/lookup/phase2-city-search/p.json",
+    "public/data/lookup/phase2-city-search/r.json",
+    "public/data/lookup/phase2-city-search/s.json",
+    "public/data/lookup/phase2-city-search/u.json",
+    "public/data/lookup/phase2-city-search/w.json",
+    "public/data/phase2-additional-guides/AL.json",
+    "public/data/phase2-additional-guides/HI.json",
+    "public/data/phase2-additional-guides/KS.json",
+    "public/data/phase2-additional-guides/LA.json",
+    "public/data/phase2-additional-guides/MN.json",
+    "public/data/phase2-additional-guides/MO.json",
+    "public/data/phase2-additional-guides/MS.json",
+    "public/data/phase2-additional-guides/UT.json",
+    "public/data/phase2-additional-guides/WA.json",
+    "public/data/phase2-additional-guides/WV.json",
+    "public/signal/assets/region-ids/cities/AL.json",
+    "public/signal/assets/region-ids/cities/HI.json",
+    "public/signal/assets/region-ids/cities/KS.json",
+    "public/signal/assets/region-ids/cities/LA.json",
+    "public/signal/assets/region-ids/cities/MN.json",
+    "public/signal/assets/region-ids/cities/MO.json",
+    "public/signal/assets/region-ids/cities/MS.json",
+    "public/signal/assets/region-ids/cities/UT.json",
+    "public/signal/assets/region-ids/cities/WA.json",
+    "public/signal/assets/region-ids/cities/WV.json"
+  ],
+  "publication_policy_modified": false,
+  "commercial_data_modified": false,
+  "source_network_rows_modified": false
+}

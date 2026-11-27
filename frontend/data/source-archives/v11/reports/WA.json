@@ -1,0 +1,13 @@
+{
+  "state": "WA",
+  "source_rows_scanned": 979165,
+  "source_rows_joined": 978791,
+  "source_rows_unmapped": 374,
+  "mapped_zctas": 604,
+  "provider_technology_zip_records": 7206,
+  "compressed_objects": 15,
+  "compressed_bytes": 76247,
+  "low_speed_records_below_100mbps": 2039,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

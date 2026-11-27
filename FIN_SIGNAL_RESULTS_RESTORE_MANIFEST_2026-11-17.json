@@ -1,0 +1,73 @@
+{
+  "release": "FIN_FULL_NATIONAL_SIGNAL_RESULTS_RESTORE_2026-11-17",
+  "base": "latest complete US-map-right-shift national source",
+  "scope": "real ZIP results code, original SIGNAL preserved",
+  "files_changed": {
+    "frontend/src/components/map/MapCanvas.jsx": {
+      "sha256": "66592570a2354ee3d8b0313e2acf78dbb175adf5ff9623045d16a8fb404ea40c",
+      "size": 7331
+    },
+    "frontend/src/components/map/engine/signalEngine.js": {
+      "sha256": "cf00111dabc2f8dfd846f10bb587f5a4f0890e0461e07507bc6148a6cfc2dea1",
+      "size": 7305
+    },
+    "frontend/src/vendor/signal-engine/src/SignalG2Controller.mjs": {
+      "sha256": "1d78d4fd2e3b53a091b40056093c74611f28f8d35239bb8a1084309a14737b5d",
+      "size": 5206
+    },
+    "frontend/src/components/map/MarketMap.jsx": {
+      "sha256": "1d5799ea5d0f5d87c837f55196a46e7938127dc9953987eeb696de396e325046",
+      "size": 6025
+    },
+    "frontend/src/pages/Zip/ZipHero.jsx": {
+      "sha256": "115d25f12b9089d3b2e865a0649af67701fb3241425b7692b8049abde013e286",
+      "size": 7909
+    },
+    "frontend/src/components/providers/ProviderCard.jsx": {
+      "sha256": "21a71bc9c17de8a12a7e3e14723db375d25c508fcba3df1aceede5c258d1f46f",
+      "size": 4260
+    },
+    "frontend/src/components/providers/ProviderList.jsx": {
+      "sha256": "8fe65dace76d403bc87b52493bf65112aff9a17fcac7ce5bca0a8ff859d211b0",
+      "size": 5324
+    },
+    "frontend/src/components/providers/CommercialCandidatesPanel.jsx": {
+      "sha256": "ccfd09f22377222d2dc6174843b1e28d583343e86ae950bf5c395d4a662aa86f",
+      "size": 4246
+    },
+    "frontend/tests/signal-zip-first-results.test.mjs": {
+      "sha256": "9d2f658c0c2b255f49f02518f77fd13a4f9fe0598ce3d53df48b97ec92734a91",
+      "size": 5040
+    },
+    "frontend/tests/map-conversion-and-partner-rank.test.mjs": {
+      "sha256": "2330e3a3c9066280b5fcfc255bb86ca2e286d6804161e0bb5a671b998bc2de55",
+      "size": 3941
+    },
+    "frontend/tests/mobile-shopping-layout.test.mjs": {
+      "sha256": "04388771140aa9b68ce74cd320cf498fd44baf7c8f6da68593cc5ce6c6a91552",
+      "size": 4167
+    },
+    "frontend/tests/visual-layout-source.test.mjs": {
+      "sha256": "4eaac996d50cb3ca8aa596974fbd131af917e786ed2f826cf3c1c67d7ca9ea2c",
+      "size": 3977
+    },
+    "frontend/tests/results-visual-conversion-contract.test.mjs": {
+      "sha256": "0c5e965e96def8a9ecb32ba6b6492be2b198986e53e764591b0f4b6607c7bed8",
+      "size": 2899
+    },
+    "frontend/tests/zip-conversion-clarity.test.mjs": {
+      "sha256": "96fe17534957d89861f1901a1a5d5b8f940554cfb3dec5e90fc3db1dfe1e3b1d",
+      "size": 5840
+    },
+    "frontend/tests/local-shortlist-and-sales-measurement.test.mjs": {
+      "sha256": "63c42cf20dc5c6675bbd211ce624f2bfa0a7e4a9eeba9894b49c2590fdea51d9",
+      "size": 5058
+    }
+  },
+  "focused_tests_passed": 56,
+  "focused_tests_failed": 0,
+  "full_suite_verified": false,
+  "react_bundle_verified": false,
+  "live_map_verified": false,
+  "full_data_preserved": true
+}

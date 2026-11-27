@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: each original Phase 2 outstanding city now has an source-based treatment wired to its page, not a new route
+ok 1 - each original Phase 2 outstanding city now has an source-based treatment wired to its page, not a new route
+  ---
+  duration_ms: 4026.513898
+  type: 'test'
+  ...
+# Subtest: intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+ok 2 - intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+  ---
+  duration_ms: 0.553793
+  type: 'test'
+  ...
+# Subtest: new decision content is wired into the actual route and existing city supplement, with research only scoping
+ok 3 - new decision content is wired into the actual route and existing city supplement, with research only scoping
+  ---
+  duration_ms: 0.820912
+  type: 'test'
+  ...
+# Subtest: all 1270 additional candidates are accounted for; 1258 distinct draft routes and 12 held records
+ok 4 - all 1270 additional candidates are accounted for; 1258 distinct draft routes and 12 held records
+  ---
+  duration_ms: 1053.754056
+  type: 'test'
+  ...
+# Subtest: every weak existing city has a separately scoped source record, no guessed network data
+ok 5 - every weak existing city has a separately scoped source record, no guessed network data
+  ---
+  duration_ms: 14.896132
+  type: 'test'
+  ...
+# Subtest: all network rows, advertised speed examples and decision evidence agree with original ZIP source shards
+ok 6 - all network rows, advertised speed examples and decision evidence agree with original ZIP source shards
+  ---
+  duration_ms: 3246.968094
+  type: 'test'
+  ...
+# Subtest: source comparisons use one technology and one reporting period, with correct percentage point arithmetic
+ok 7 - source comparisons use one technology and one reporting period, with correct percentage point arithmetic
+  ---
+  duration_ms: 7.915874
+  type: 'test'
+  ...
+# Subtest: state directories include every new guide without changing locked inventory or previous draft records
+ok 8 - state directories include every new guide without changing locked inventory or previous draft records
+  ---
+  duration_ms: 111.70949
+  type: 'test'
+  ...
+# Subtest: actual route and UI wiring retain explicit noindex and address-only gates and stable-ID outlines
+ok 9 - actual route and UI wiring retain explicit noindex and address-only gates and stable-ID outlines
+  ---
+  duration_ms: 12.868734
+  type: 'test'
+  ...
+# Subtest: conditional overlap uses exact count bounds, not summed coverage, and keeps separate operators
+ok 10 - conditional overlap uses exact count bounds, not summed coverage, and keeps separate operators
+  ---
+  duration_ms: 1.089463
+  type: 'test'
+  ...
+# Subtest: speed denominator belongs to one original row; anomalous, tiny and inconsistent data rejected
+ok 11 - speed denominator belongs to one original row; anomalous, tiny and inconsistent data rejected
+  ---
+  duration_ms: 0.386404
+  type: 'test'
+  ...
+# Subtest: mapped-area intersections prioritize local examples, never create new ZIP relationships
+ok 12 - mapped-area intersections prioritize local examples, never create new ZIP relationships
+  ---
+  duration_ms: 0.971725
+  type: 'test'
+  ...
+# Subtest: all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope
+ok 13 - all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope
+  ---
+  duration_ms: 5378.73026
+  type: 'test'
+  ...
+# Subtest: new UI source parses and connects only to research surfaces, retaining address and historical scope caveats
+ok 14 - new UI source parses and connects only to research surfaces, retaining address and historical scope caveats
+  ---
+  duration_ms: 428.80532
+  type: 'test'
+  ...
+# Subtest: exact same reporting identity, technology, period and basis; contrast uses independent ZIP denominators
+ok 15 - exact same reporting identity, technology, period and basis; contrast uses independent ZIP denominators
+  ---
+  duration_ms: 1.527291
+  type: 'test'
+  ...
+# Subtest: missing, conflicting, tiny and invalid reports cannot become contrast evidence
+ok 16 - missing, conflicting, tiny and invalid reports cannot become contrast evidence
+  ---
+  duration_ms: 0.22449
+  type: 'test'
+  ...
+# Subtest: national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records
+ok 17 - national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records
+  ---
+  duration_ms: 5361.578551
+  type: 'test'
+  ...
+# Subtest: UI integrates contrast and safe ZIP focus with preserved address eligibility
+ok 18 - UI integrates contrast and safe ZIP focus with preserved address eligibility
+  ---
+  duration_ms: 447.117944
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5942.086641

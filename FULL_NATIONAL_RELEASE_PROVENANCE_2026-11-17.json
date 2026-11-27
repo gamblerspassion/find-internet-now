@@ -1,0 +1,451 @@
+{
+  "release": "FIN_FULL_NATIONAL_INTEGRATED_SEO_SOURCE_2026-11-17",
+  "source_base": "FIN_COVERAGE_UNIQUENESS_SPECTRUM_FINAL_2026-11-17_FULL_SOURCE (11-part archive)",
+  "integrated_on_top": "FindInternetNow_LATEST_PROVIDER_BRAND_LOGOS_CORRECTED_SOURCE_2026-11-17.zip (source files overlaid WITHOUT deleting national data)",
+  "raw_market_shards": 918,
+  "raw_market_zip_rows_reconciled": 41730,
+  "shopping_shards": 918,
+  "editorial_shards": 918,
+  "searchable_zips": 41730,
+  "source_approved_routes": 42162,
+  "source_approved_by_family": {
+    "static": 78,
+    "zip": 32488,
+    "city": 2481,
+    "provider_city": 6849,
+    "provider": 14,
+    "provider_state": 234,
+    "comparison": 18
+  },
+  "source_decision_sha256": "9ae9fa127868e4c032e8d0f2e236d68d3f12462a8ff55d9fe6587a29b3464724",
+  "source_held_reasons": {
+    "zip:context_only": 8799,
+    "zip:editorial_review": 411,
+    "zip:shopping_quality_hold": 32,
+    "static:no_distinct_state_shopper_findings": 2,
+    "provider_state:no_material_provider_state_local_difference": 4
+  },
+  "test_command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs",
+  "test_result": {
+    "passed": 190,
+    "failed": 0
+  },
+  "production_build_verified": false,
+  "reason_build_unverified": "Original source has no dependency lockfile and npm registry was unreachable (EAI_AGAIN); React compile and rendered HTML must be checked in a dependency-enabled environment.",
+  "published": false,
+  "google_indexed": false,
+  "public_crawl_authorized": false,
+  "changed_vs_full_base_count": 82,
+  "changed_vs_full_base": [
+    {
+      "path": "find-internet-now/FIN_PROVIDER_JOURNEY_CONTEXT_FIX_2026-11-17_MANIFEST.json",
+      "kind": "added",
+      "bytes": 3230
+    },
+    {
+      "path": "find-internet-now/FIN_PROVIDER_JOURNEY_CONTEXT_FIX_2026-11-17_READ_FIRST.md",
+      "kind": "added",
+      "bytes": 2839
+    },
+    {
+      "path": "find-internet-now/FIN_ZIP_MOBILE_CONVERSION_AND_ORDER_ATTRIBUTION_2026-11-17_MANIFEST.json",
+      "kind": "added",
+      "bytes": 3133
+    },
+    {
+      "path": "find-internet-now/FIN_ZIP_MOBILE_CONVERSION_AND_ORDER_ATTRIBUTION_2026-11-17_QA.json",
+      "kind": "added",
+      "bytes": 1100
+    },
+    {
+      "path": "find-internet-now/FIN_ZIP_MOBILE_CONVERSION_AND_ORDER_ATTRIBUTION_2026-11-17_READ_FIRST.md",
+      "kind": "added",
+      "bytes": 2738
+    },
+    {
+      "path": "find-internet-now/FULL_NATIONAL_RELEASE_PROVENANCE_2026-11-17.json",
+      "kind": "added",
+      "bytes": 12981
+    },
+    {
+      "path": "find-internet-now/FULL_NATIONAL_SOURCE_READ_FIRST_2026-11-17.md",
+      "kind": "added",
+      "bytes": 4109
+    },
+    {
+      "path": "find-internet-now/LATEST_MOBILE_COMPARE_MANIFEST.json",
+      "kind": "added",
+      "bytes": 2905
+    },
+    {
+      "path": "find-internet-now/LATEST_MOBILE_COMPARE_READ_FIRST.md",
+      "kind": "added",
+      "bytes": 2104
+    },
+    {
+      "path": "find-internet-now/MAP_CONVERSION_AND_RANKING_MANIFEST_2026-11-17.json",
+      "kind": "added",
+      "bytes": 2298
+    },
+    {
+      "path": "find-internet-now/MAP_CONVERSION_AND_RANKING_READ_FIRST_2026-11-17.md",
+      "kind": "added",
+      "bytes": 1888
+    },
+    {
+      "path": "find-internet-now/PROVIDER_BRAND_LOGOS_CORRECTED_READ_FIRST.md",
+      "kind": "added",
+      "bytes": 3536
+    },
+    {
+      "path": "find-internet-now/frontend/.env.example",
+      "kind": "modified",
+      "bytes": 2941
+    },
+    {
+      "path": "find-internet-now/frontend/public/data/seo/release-manifest.json",
+      "kind": "added",
+      "bytes": 8235693
+    },
+    {
+      "path": "find-internet-now/frontend/reports/APPROVED_COMPARISON_PAGES.json",
+      "kind": "modified",
+      "bytes": 7068
+    },
+    {
+      "path": "find-internet-now/frontend/reports/PROVIDER_BRAND_LOGO_CORRECTIONS_2026-11-17.json",
+      "kind": "added",
+      "bytes": 33028
+    },
+    {
+      "path": "find-internet-now/frontend/reports/PROVIDER_LOGO_DEV_COVERAGE_AUDIT_2026-11-17.json",
+      "kind": "added",
+      "bytes": 88674
+    },
+    {
+      "path": "find-internet-now/frontend/reports/SEO_PUBLICATION_AUDIT.json",
+      "kind": "modified",
+      "bytes": 1165
+    },
+    {
+      "path": "find-internet-now/frontend/reports/logo-dev-domain-reconciliation.json",
+      "kind": "added",
+      "bytes": 21414
+    },
+    {
+      "path": "find-internet-now/frontend/scripts/audit-provider-logos.mjs",
+      "kind": "added",
+      "bytes": 2038
+    },
+    {
+      "path": "find-internet-now/frontend/scripts/build-seo-publication.mjs",
+      "kind": "modified",
+      "bytes": 11074
+    },
+    {
+      "path": "find-internet-now/frontend/scripts/prepare-public-r2-release.py",
+      "kind": "modified",
+      "bytes": 3718
+    },
+    {
+      "path": "find-internet-now/frontend/scripts/prerender.mjs",
+      "kind": "modified",
+      "bytes": 6229
+    },
+    {
+      "path": "find-internet-now/frontend/scripts/reconcile-logo-dev-domains.mjs",
+      "kind": "added",
+      "bytes": 3674
+    },
+    {
+      "path": "find-internet-now/frontend/src/analytics/shopEvents.mjs",
+      "kind": "modified",
+      "bytes": 6262
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/checkout/OnlineRequestDialog.jsx",
+      "kind": "modified",
+      "bytes": 15784
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/layout/SiteFooter.jsx",
+      "kind": "modified",
+      "bytes": 3112
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/map/MapOverlays.jsx",
+      "kind": "modified",
+      "bytes": 8705
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/map/MarketMap.jsx",
+      "kind": "modified",
+      "bytes": 6011
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/providers/CommercialCandidatesPanel.jsx",
+      "kind": "modified",
+      "bytes": 3813
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/providers/MobileCompareTray.jsx",
+      "kind": "added",
+      "bytes": 2490
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/providers/ProviderAction.jsx",
+      "kind": "added",
+      "bytes": 1569
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/providers/ProviderCard.jsx",
+      "kind": "modified",
+      "bytes": 5725
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/providers/ProviderList.jsx",
+      "kind": "modified",
+      "bytes": 3940
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/providers/ProviderMark.jsx",
+      "kind": "modified",
+      "bytes": 2132
+    },
+    {
+      "path": "find-internet-now/frontend/src/components/search/LocationSearch.jsx",
+      "kind": "modified",
+      "bytes": 10026
+    },
+    {
+      "path": "find-internet-now/frontend/src/content/comparisonSeo.mjs",
+      "kind": "modified",
+      "bytes": 4769
+    },
+    {
+      "path": "find-internet-now/frontend/src/content/providerLocalReason.mjs",
+      "kind": "added",
+      "bytes": 1293
+    },
+    {
+      "path": "find-internet-now/frontend/src/content/requestIntent.mjs",
+      "kind": "added",
+      "bytes": 229
+    },
+    {
+      "path": "find-internet-now/frontend/src/content/shoppingSearchDestination.mjs",
+      "kind": "added",
+      "bytes": 899
+    },
+    {
+      "path": "find-internet-now/frontend/src/content/stateBrandCoverage.mjs",
+      "kind": "added",
+      "bytes": 819
+    },
+    {
+      "path": "find-internet-now/frontend/src/content/zipShoppingChoices.mjs",
+      "kind": "added",
+      "bytes": 737
+    },
+    {
+      "path": "find-internet-now/frontend/src/data/adapters/shoppingAdapter.ts",
+      "kind": "modified",
+      "bytes": 5322
+    },
+    {
+      "path": "find-internet-now/frontend/src/data/client/addressDraft.mjs",
+      "kind": "modified",
+      "bytes": 2155
+    },
+    {
+      "path": "find-internet-now/frontend/src/data/providers/logoBrandCorrections.mjs",
+      "kind": "added",
+      "bytes": 3157
+    },
+    {
+      "path": "find-internet-now/frontend/src/data/providers/logoDev.mjs",
+      "kind": "added",
+      "bytes": 5981
+    },
+    {
+      "path": "find-internet-now/frontend/src/data/routeLoaders.js",
+      "kind": "modified",
+      "bytes": 14326
+    },
+    {
+      "path": "find-internet-now/frontend/src/hooks/useSelection.js",
+      "kind": "modified",
+      "bytes": 3087
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/Area/AreaPages.jsx",
+      "kind": "modified",
+      "bytes": 24441
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/Compare/ComparePage.jsx",
+      "kind": "modified",
+      "bytes": 19954
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/Provider/ProviderPages.jsx",
+      "kind": "modified",
+      "bytes": 14939
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/ProviderCity/ProviderCityPage.jsx",
+      "kind": "modified",
+      "bytes": 14416
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/ProviderState/ProviderStatePage.jsx",
+      "kind": "modified",
+      "bytes": 10377
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/Zip/ZipHero.jsx",
+      "kind": "modified",
+      "bytes": 7567
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/Zip/ZipPage.jsx",
+      "kind": "modified",
+      "bytes": 9699
+    },
+    {
+      "path": "find-internet-now/frontend/src/pages/Zip/ZipSections.jsx",
+      "kind": "modified",
+      "bytes": 17763
+    },
+    {
+      "path": "find-internet-now/frontend/src/seo/indexEligibility.js",
+      "kind": "modified",
+      "bytes": 7132
+    },
+    {
+      "path": "find-internet-now/frontend/src/seo/sitemap.ts",
+      "kind": "modified",
+      "bytes": 977
+    },
+    {
+      "path": "find-internet-now/frontend/src/ssr/entry-server.jsx",
+      "kind": "modified",
+      "bytes": 4093
+    },
+    {
+      "path": "find-internet-now/frontend/tests/brick11-research-source-integration.test.mjs",
+      "kind": "modified",
+      "bytes": 8105
+    },
+    {
+      "path": "find-internet-now/frontend/tests/code-syntax.test.mjs",
+      "kind": "modified",
+      "bytes": 2792
+    },
+    {
+      "path": "find-internet-now/frontend/tests/comparison-seo-completion.test.mjs",
+      "kind": "modified",
+      "bytes": 4431
+    },
+    {
+      "path": "find-internet-now/frontend/tests/coverage-uniqueness-and-spectrum.test.mjs",
+      "kind": "modified",
+      "bytes": 7435
+    },
+    {
+      "path": "find-internet-now/frontend/tests/customer-pricing-journey.test.mjs",
+      "kind": "modified",
+      "bytes": 3698
+    },
+    {
+      "path": "find-internet-now/frontend/tests/data-worker.test.mjs",
+      "kind": "modified",
+      "bytes": 3193
+    },
+    {
+      "path": "find-internet-now/frontend/tests/deep-journey-fixes.test.mjs",
+      "kind": "added",
+      "bytes": 6023
+    },
+    {
+      "path": "find-internet-now/frontend/tests/full-national-release-contract.test.mjs",
+      "kind": "added",
+      "bytes": 8365
+    },
+    {
+      "path": "find-internet-now/frontend/tests/integrated-content-engine.test.mjs",
+      "kind": "modified",
+      "bytes": 3830
+    },
+    {
+      "path": "find-internet-now/frontend/tests/local-page-shopping-completion.test.mjs",
+      "kind": "modified",
+      "bytes": 2808
+    },
+    {
+      "path": "find-internet-now/frontend/tests/local-shortlist-and-sales-measurement.test.mjs",
+      "kind": "added",
+      "bytes": 5024
+    },
+    {
+      "path": "find-internet-now/frontend/tests/logo-brand-corrections.test.mjs",
+      "kind": "added",
+      "bytes": 3023
+    },
+    {
+      "path": "find-internet-now/frontend/tests/logo-dev-provider-coverage.test.mjs",
+      "kind": "added",
+      "bytes": 3182
+    },
+    {
+      "path": "find-internet-now/frontend/tests/manus-local-discovery.test.mjs",
+      "kind": "modified",
+      "bytes": 5354
+    },
+    {
+      "path": "find-internet-now/frontend/tests/map-conversion-and-partner-rank.test.mjs",
+      "kind": "added",
+      "bytes": 3939
+    },
+    {
+      "path": "find-internet-now/frontend/tests/national-ssr-page-family-contract.test.mjs",
+      "kind": "modified",
+      "bytes": 2805
+    },
+    {
+      "path": "find-internet-now/frontend/tests/provider-journey-continuity.test.mjs",
+      "kind": "added",
+      "bytes": 5489
+    },
+    {
+      "path": "find-internet-now/frontend/tests/provider-state-guides.test.mjs",
+      "kind": "modified",
+      "bytes": 4796
+    },
+    {
+      "path": "find-internet-now/frontend/tests/seo-eligibility.test.mjs",
+      "kind": "modified",
+      "bytes": 833
+    },
+    {
+      "path": "find-internet-now/frontend/tests/visual-layout-source.test.mjs",
+      "kind": "modified",
+      "bytes": 3831
+    },
+    {
+      "path": "find-internet-now/frontend/tests/zip-conversion-clarity.test.mjs",
+      "kind": "added",
+      "bytes": 5783
+    },
+    {
+      "path": "find-internet-now/frontend/workers/fin-site-data/index.js",
+      "kind": "modified",
+      "bytes": 3347
+    },
+    {
+      "path": "find-internet-now/netlify/functions/internet4all-sheet.mjs",
+      "kind": "modified",
+      "bytes": 6822
+    }
+  ]
+}

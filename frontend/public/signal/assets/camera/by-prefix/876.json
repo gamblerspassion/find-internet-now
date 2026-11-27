@@ -1,0 +1,1 @@
+{"schema":"signal-location-camera-v1","prefix":"876","centers":{"87654":{"center":[-106.9697,32.9903],"method":"site_zip_to_city_center","map_zoom":10,"camera_scope":"city_context"}}}

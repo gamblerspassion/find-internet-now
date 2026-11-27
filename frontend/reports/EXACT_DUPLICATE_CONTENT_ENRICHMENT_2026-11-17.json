@@ -1,0 +1,366 @@
+{
+  "schema": "fin.exact-source-duplicate-enrichment.v1",
+  "original_duplicate_pages": 82,
+  "original_duplicate_groups": 23,
+  "enriched": 82,
+  "held_no_measured_comparison": 0,
+  "unresolved": [],
+  "changed_state_files": [
+    "public/data/provider-cities/AZ.json",
+    "public/data/provider-cities/MA.json",
+    "public/data/provider-cities/MD.json",
+    "public/data/provider-cities/PA.json",
+    "public/data/provider-cities/WA.json",
+    "public/data/provider-cities/CA.json",
+    "public/data/provider-cities/FL.json",
+    "public/data/provider-cities/GA.json",
+    "public/data/provider-cities/MI.json",
+    "public/data/provider-cities/TN.json",
+    "public/data/provider-cities/TX.json",
+    "public/data/provider-cities/WI.json",
+    "public/data/provider-cities/NJ.json",
+    "public/data/provider-cities/VA.json",
+    "public/data/provider-cities/AL.json",
+    "public/data/provider-cities/LA.json",
+    "public/data/provider-cities/IL.json",
+    "public/data/provider-cities/CO.json",
+    "public/data/provider-cities/SC.json",
+    "public/data/provider-cities/MN.json",
+    "public/data/provider-cities/UT.json",
+    "public/data/provider-cities/NC.json",
+    "public/data/provider-cities/NH.json",
+    "public/data/provider-cities/OH.json",
+    "public/data/overviews/cities_by_state/CT.json"
+  ],
+  "enriched_pages": [
+    {
+      "page": "/internet/az/casas-adobes/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ma/somerville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ma/taunton/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/ma/quincy/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ma/franklin-town/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/md/ashton-sandy-spring/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/md/fallston/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/pa/bethel-park/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/pa/chester-heights/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/pa/fort-indiantown-gap/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/pa/montgomeryville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/pa/sugarcreek/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/pa/levittown/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/wa/burien/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/arden-arcade/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/diamond-springs/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/clovis/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/rancho-cordova/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/san-mateo/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/tracy/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/merced/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/san-buenaventura-ventura/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/west-covina/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/compton/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/fontana/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/ontario/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/mountain-view/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ca/santa-clara/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/miami-gardens/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/tamiami/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/weston/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/pembroke-pines/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/kissimmee/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/palm-harbor/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/pinellas-park/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/riverview/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/greenacres/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/fl/sebring/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/fl/hollywood/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/fl/bradenton/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/fl/sarasota/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/fl/hialeah/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/fl/palm-bay/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/ga/dunwoody/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ga/stonecrest/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ga/tucker/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ga/carrollton/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ga/lawrenceville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/ga/gainesville/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/ga/south-fulton/tmobile",
+      "zipExamples": 5
+    },
+    {
+      "page": "/internet/mi/burton/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/mi/westland/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/mi/livonia/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/mi/sterling-heights/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/mi/st-clair-shores/tmobile",
+      "zipExamples": 5
+    },
+    {
+      "page": "/internet/tn/bartlett/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/tn/maryville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/tn/sevierville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/tn/clarksville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/tn/franklin/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/tx/bolivar-peninsula/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/wi/greenville/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/wi/richfield/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/wi/oshkosh/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/nj/vineland/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/va/harrisonburg/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/al/hoover/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/la/st-george/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/il/champaign/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/il/schaumburg/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/co/centennial/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/sc/spartanburg/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/mn/edina/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/ut/west-jordan/tmobile",
+      "zipExamples": 4
+    },
+    {
+      "page": "/internet/ut/orem/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/nc/gastonia/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/nh/derry/tmobile",
+      "zipExamples": 3
+    },
+    {
+      "page": "/internet/oh/mack/altafiber",
+      "zipExamples": 2
+    },
+    {
+      "page": "/internet/oh/the-village-of-indian-hill/altafiber",
+      "zipExamples": 2
+    },
+    {
+      "page": "/internet/ct/ansonia",
+      "zipExamples": 2
+    },
+    {
+      "page": "/internet/ct/milford-city-balance",
+      "zipExamples": 2
+    },
+    {
+      "page": "/internet/ct/orange",
+      "zipExamples": 2
+    }
+  ],
+  "note": "Real reported ZIP network percentages and location counts, not place-name word spinning. Must be reaudited and checked in actual rendered site."
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "fin.near-similar-city-zip-source-snapshots.v1",
+  "original_similarity_review_pages": 7,
+  "pages_with_two_distinct_zip_measurements": 7,
+  "changed_files": [
+    "public/data/overviews/cities_by_state/NJ.json",
+    "public/data/overviews/cities_by_state/WI.json",
+    "public/data/overviews/cities_by_state/RI.json"
+  ],
+  "pages": [
+    {
+      "path": "/internet/nj/upper-montclair",
+      "examples": [
+        {
+          "zip": "07043",
+          "provider": "Lightpath",
+          "network_type": "fiber",
+          "reported_pct": 100.0,
+          "reported_locations": 3842,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "07042",
+          "provider": "Xfinity",
+          "network_type": "cable",
+          "reported_pct": 99.98,
+          "reported_locations": 5754,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    },
+    {
+      "path": "/internet/nj/oceanport",
+      "examples": [
+        {
+          "zip": "07703",
+          "provider": "Lightpath",
+          "network_type": "fiber",
+          "reported_pct": 100.0,
+          "reported_locations": 314,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "07757",
+          "provider": "Lightpath",
+          "network_type": "fiber",
+          "reported_pct": 100.0,
+          "reported_locations": 1875,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    },
+    {
+      "path": "/internet/nj/vauxhall",
+      "examples": [
+        {
+          "zip": "07040",
+          "provider": "Lightpath",
+          "network_type": "fiber",
+          "reported_pct": 100.0,
+          "reported_locations": 7700,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "07088",
+          "provider": "Lightpath",
+          "network_type": "fiber",
+          "reported_pct": 100.0,
+          "reported_locations": 1206,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    },
+    {
+      "path": "/internet/wi/wauwatosa",
+      "examples": [
+        {
+          "zip": "53226",
+          "provider": "Verizon",
+          "network_type": "fixed_wireless",
+          "reported_pct": 97.37,
+          "reported_locations": 5436,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "53213",
+          "provider": "T-Mobile",
+          "network_type": "fixed_wireless",
+          "reported_pct": 93.53,
+          "reported_locations": 8315,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    },
+    {
+      "path": "/internet/wi/west-allis",
+      "examples": [
+        {
+          "zip": "53214",
+          "provider": "T-Mobile",
+          "network_type": "fixed_wireless",
+          "reported_pct": 85.37,
+          "reported_locations": 9932,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "53227",
+          "provider": "T-Mobile",
+          "network_type": "fixed_wireless",
+          "reported_pct": 68.19,
+          "reported_locations": 4945,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    },
+    {
+      "path": "/internet/ri/pawtucket",
+      "examples": [
+        {
+          "zip": "02860",
+          "provider": "Cox Communications",
+          "network_type": "cable",
+          "reported_pct": 98.86,
+          "reported_locations": 8911,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "02861",
+          "provider": "Verizon",
+          "network_type": "fiber",
+          "reported_pct": 96.16,
+          "reported_locations": 7730,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    },
+    {
+      "path": "/internet/ri/woonsocket",
+      "examples": [
+        {
+          "zip": "02895",
+          "provider": "Cox Communications",
+          "network_type": "cable",
+          "reported_pct": 96.92,
+          "reported_locations": 9205,
+          "source_period": "2025-12-31"
+        },
+        {
+          "zip": "02896",
+          "provider": "Cox Communications",
+          "network_type": "cable",
+          "reported_pct": 95.57,
+          "reported_locations": 3713,
+          "source_period": "2025-12-31"
+        }
+      ],
+      "has_distinct_measurements": true
+    }
+  ],
+  "note": "Adds real city-associated ZIP metrics as visible shopping content. Prior near-similarity scores must be retested against complete rendered pages; this source enrichment alone does not certify uniqueness."
+}

@@ -1,0 +1,126 @@
+TAP version 13
+# Subtest: all modified React/TypeScript source files parse as actual JSX/TS
+ok 1 - all modified React/TypeScript source files parse as actual JSX/TS
+  ---
+  duration_ms: 977.095901
+  type: 'test'
+  ...
+# Subtest: the provider-city React route and SSR loader are connected
+ok 2 - the provider-city React route and SSR loader are connected
+  ---
+  duration_ms: 0.349575
+  type: 'test'
+  ...
+# (node:4883) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_full/frontend/workers/fin-site-data/index.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_full/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: worker supports every published national JSON and CSV data path
+ok 3 - worker supports every published national JSON and CSV data path
+  ---
+  duration_ms: 820.421115
+  type: 'test'
+  ...
+# Subtest: worker rejects private paths, path traversal, missing bucket, writes
+ok 4 - worker rejects private paths, path traversal, missing bucket, writes
+  ---
+  duration_ms: 1.244348
+  type: 'test'
+  ...
+# Subtest: worker caches public immutable data so repeated page views avoid R2 reads
+ok 5 - worker caches public immutable data so repeated page views avoid R2 reads
+  ---
+  duration_ms: 2.590609
+  type: 'test'
+  ...
+# (node:4885) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/fin_full/frontend/src/seo/indexEligibility.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/fin_full/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every locked regional route resolves to its specific state-sharded geographic record, with explicitly classified omissions
+ok 6 - every locked regional route resolves to its specific state-sharded geographic record, with explicitly classified omissions
+  ---
+  duration_ms: 426.518098
+  type: 'test'
+  ...
+# Subtest: New York City has its actual five-borough place frame and a missing city cannot inherit statewide view
+ok 7 - New York City has its actual five-borough place frame and a missing city cannot inherit statewide view
+  ---
+  duration_ms: 5.157992
+  type: 'test'
+  ...
+# Subtest: Verizon retail families use unchanged plan inventory and explicitly expose fiber and wireless
+ok 8 - Verizon retail families use unchanged plan inventory and explicitly expose fiber and wireless
+  ---
+  duration_ms: 1.87203
+  type: 'test'
+  ...
+# Subtest: weak comparison routes retain lookup access but fail the publication guard without independent evidence
+ok 9 - weak comparison routes retain lookup access but fail the publication guard without independent evidence
+  ---
+  duration_ms: 386.472999
+  type: 'test'
+  ...
+# Subtest: offers precede maps in mobile DOM; source map links remain available; no pin label HTML injection
+ok 10 - offers precede maps in mobile DOM; source map links remain available; no pin label HTML injection
+  ---
+  duration_ms: 0.600802
+  type: 'test'
+  ...
+# Subtest: Area/AreaPages: shared heading, actual map, shopping and expandable search
+ok 11 - Area/AreaPages: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 2.691981
+  type: 'test'
+  ...
+# Subtest: Area/NamedLocalAreaPage: shared heading, actual map, shopping and expandable search
+ok 12 - Area/NamedLocalAreaPage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.249294
+  type: 'test'
+  ...
+# Subtest: Zip/ZipHero: shared heading, actual map, shopping and expandable search
+ok 13 - Zip/ZipHero: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.164137
+  type: 'test'
+  ...
+# Subtest: ProviderCity/ProviderCityPage: shared heading, actual map, shopping and expandable search
+ok 14 - ProviderCity/ProviderCityPage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.156304
+  type: 'test'
+  ...
+# Subtest: ProviderState/ProviderStatePage: shared heading, actual map, shopping and expandable search
+ok 15 - ProviderState/ProviderStatePage: shared heading, actual map, shopping and expandable search
+  ---
+  duration_ms: 0.236004
+  type: 'test'
+  ...
+# Subtest: neighborhood retains original map identity, scope, cards, checkout, research and anchor
+ok 16 - neighborhood retains original map identity, scope, cards, checkout, research and anchor
+  ---
+  duration_ms: 0.422284
+  type: 'test'
+  ...
+# Subtest: one desktop map geometry and one mobile source order; search is not hidden at desktop
+ok 17 - one desktop map geometry and one mobile source order; search is not hidden at desktop
+  ---
+  duration_ms: 0.463345
+  type: 'test'
+  ...
+# Subtest: home keeps static hero, explorer keeps real full-screen map with compact search
+ok 18 - home keeps static hero, explorer keeps real full-screen map with compact search
+  ---
+  duration_ms: 0.534633
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1368.455144

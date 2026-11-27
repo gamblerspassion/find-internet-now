@@ -1,0 +1,49 @@
+{
+  "schema": "fin.local-intro-national-qa.v1",
+  "release": "fin-content-uniqueness-2026-11-16",
+  "zip_records_inspected": 41730,
+  "quality_zips_audited": 32520,
+  "old_distinct_research_intros": 29335,
+  "old_duplicate_research_intro_pages": 4592,
+  "new_distinct_research_intros": 32520,
+  "new_duplicate_research_intro_pages": 0,
+  "missing_intro": 0,
+  "intros_over_420_chars": 0,
+  "quality_intros_without_numeric_fact": 0,
+  "eligible_city_count": 2585,
+  "city_distinct_intros": 2585,
+  "city_duplicate_intro_pages": 0,
+  "city_missing_intro": 0,
+  "examples": {
+    "10001": {
+      "intro": "Network reports for New York ZIP 10001 include Spectrum cable (84.1% reported ZIP footprint) and Verizon fiber (33.2%). Compare the local options and request a plan for your address.",
+      "meta": "Network reports for New York ZIP 10001 include Spectrum cable (84.1% reported ZIP footprint) and Verizon fiber (33.2%). Compare internet plans.",
+      "old": "FCC reports for the New York area include cable and fiber networks. Fixed wireless is another reported technology worth checking. Main research question: Are two or more fiber-reporting brands recorded with substantial local footprints? Advertised speed information from the V11 FCC dataset is included."
+    },
+    "43215": {
+      "intro": "The leading reported fiber network covers 49.4% of this ZIP-area source in Columbus ZIP 43215, compared with 18.8% in bordering ZIP 43222. Compare the local options and request a plan for your address.",
+      "meta": "The leading reported fiber network covers 49.4% of this ZIP-area source in Columbus ZIP 43215, compared with 18.8% in bordering ZIP 43222. Compare internet plans.",
+      "old": "FCC reports for the Columbus area include cable and dsl / copper and fiber networks. Fixed wireless is another reported technology worth checking. Main research question: Are the strongest wired networks similar in reported footprint, or is one more widespread?"
+    },
+    "45202": {
+      "intro": "The leading reported fiber network covers 72.2% of this ZIP-area source in Cincinnati ZIP 45202, compared with 94.2% in bordering ZIP 45208. Compare the local options and request a plan for your address.",
+      "meta": "The leading reported fiber network covers 72.2% of this ZIP-area source in Cincinnati ZIP 45202, compared with 94.2% in bordering ZIP 45208. Compare internet plans.",
+      "old": "FCC reports for the Cincinnati area include cable and dsl / copper and fiber networks. Fixed wireless is another reported technology worth checking. Main research question: How do reported download-speed capabilities differ among local wired networks? Advertised speed information from the V11 FCC dataset is included."
+    },
+    "45240": {
+      "intro": "The leading reported fiber network covers 97.1% of this ZIP-area source in Forest Park ZIP 45240, compared with 64.9% in bordering ZIP 45218. Compare the local options and request a plan for your address.",
+      "meta": "The leading reported fiber network covers 97.1% of this ZIP-area source in Forest Park ZIP 45240, compared with 64.9% in bordering ZIP 45218. Compare internet plans.",
+      "old": "FCC reports for the Forest Park area include cable and fiber networks. Fixed wireless is another reported technology worth checking. Main research question: How do reported download-speed capabilities differ among local wired networks? Advertised speed information from the V11 FCC dataset is included."
+    },
+    "60601": {
+      "intro": "In Chicago ZIP 60601, the strongest reported fiber footprint is 19.9%, compared with 86.3% for cable. Compare the local options and request a plan for your address.",
+      "meta": "In Chicago ZIP 60601, the strongest reported fiber footprint is 19.9%, compared with 86.3% for cable. Compare internet plans.",
+      "old": "FCC reports for the Chicago area include cable and dsl / copper and fiber networks. Fixed wireless is another reported technology worth checking. Main research question: How differently do the leading fiber and cable networks report coverage?"
+    },
+    "90210": {
+      "intro": "In Los Angeles ZIP 90210, the strongest reported fiber footprint is 30.8%, compared with 99.2% for cable. Compare the local options and request a plan for your address.",
+      "meta": "In Los Angeles ZIP 90210, the strongest reported fiber footprint is 30.8%, compared with 99.2% for cable. Compare internet plans.",
+      "old": "FCC reports for the Los Angeles area include cable and dsl / copper and fiber networks. Fixed wireless is another reported technology worth checking. Main research question: How differently do the leading fiber and cable networks report coverage?"
+    }
+  }
+}

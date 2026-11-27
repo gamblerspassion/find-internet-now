@@ -1,0 +1,294 @@
+{
+  "schema": "fin.editorial-comparisons.v2",
+  "status": "source_approved_pending_render_qa",
+  "pairs": [
+    {
+      "a": "att",
+      "b": "xfinity",
+      "nameA": "AT&T",
+      "nameB": "Xfinity",
+      "sharedCount": 9812,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 20,
+        "speedA": 5000,
+        "speedB": 10000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-10"
+      }
+    },
+    {
+      "a": "att",
+      "b": "spectrum",
+      "nameA": "AT&T",
+      "nameB": "Spectrum",
+      "sharedCount": 135,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 30,
+        "speedA": 5000,
+        "speedB": 2000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-11-17"
+      }
+    },
+    {
+      "a": "att",
+      "b": "frontier",
+      "nameA": "AT&T",
+      "nameB": "Frontier",
+      "sharedCount": 5432,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 29.99,
+        "speedA": 5000,
+        "speedB": 7000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-11-17"
+      }
+    },
+    {
+      "a": "frontier",
+      "b": "brightspeed",
+      "nameA": "Frontier",
+      "nameB": "Brightspeed",
+      "sharedCount": 653,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 29.99,
+        "priceB": 29.99,
+        "speedA": 7000,
+        "speedB": 2000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-10-24"
+      }
+    },
+    {
+      "a": "xfinity",
+      "b": "frontier",
+      "nameA": "Xfinity",
+      "nameB": "Frontier",
+      "sharedCount": 1974,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 20,
+        "priceB": 29.99,
+        "speedA": 10000,
+        "speedB": 7000,
+        "asOfA": "2026-10",
+        "asOfB": "2026-11-17"
+      }
+    },
+    {
+      "a": "xfinity",
+      "b": "brightspeed",
+      "nameA": "Xfinity",
+      "nameB": "Brightspeed",
+      "sharedCount": 984,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 20,
+        "priceB": 29.99,
+        "speedA": 10000,
+        "speedB": 2000,
+        "asOfA": "2026-10",
+        "asOfB": "2026-10-24"
+      }
+    },
+    {
+      "a": "att",
+      "b": "brightspeed",
+      "nameA": "AT&T",
+      "nameB": "Brightspeed",
+      "sharedCount": 4120,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 29.99,
+        "speedA": 5000,
+        "speedB": 2000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-10-24"
+      }
+    },
+    {
+      "a": "att",
+      "b": "optimum",
+      "nameA": "AT&T",
+      "nameB": "Optimum",
+      "sharedCount": 1836,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 35,
+        "speedA": 5000,
+        "speedB": 8000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-10-26"
+      }
+    },
+    {
+      "a": "frontier",
+      "b": "optimum",
+      "nameA": "Frontier",
+      "nameB": "Optimum",
+      "sharedCount": 704,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 29.99,
+        "priceB": 35,
+        "speedA": 7000,
+        "speedB": 8000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-10-26"
+      }
+    },
+    {
+      "a": "xfinity",
+      "b": "optimum",
+      "nameA": "Xfinity",
+      "nameB": "Optimum",
+      "sharedCount": 568,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 20,
+        "priceB": 35,
+        "speedA": 10000,
+        "speedB": 8000,
+        "asOfA": "2026-10",
+        "asOfB": "2026-10-26"
+      }
+    },
+    {
+      "a": "brightspeed",
+      "b": "kinetic",
+      "nameA": "Brightspeed",
+      "nameB": "Kinetic",
+      "sharedCount": 345,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 29.99,
+        "priceB": 19.99,
+        "speedA": 2000,
+        "speedB": 2000,
+        "asOfA": "2026-10-24",
+        "asOfB": "2026-10-26"
+      }
+    },
+    {
+      "a": "optimum",
+      "b": "kinetic",
+      "nameA": "Optimum",
+      "nameB": "Kinetic",
+      "sharedCount": 104,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 19.99,
+        "speedA": 8000,
+        "speedB": 2000,
+        "asOfA": "2026-10-26",
+        "asOfB": "2026-10-26"
+      }
+    },
+    {
+      "a": "att",
+      "b": "kinetic",
+      "nameA": "AT&T",
+      "nameB": "Kinetic",
+      "sharedCount": 2456,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 19.99,
+        "speedA": 5000,
+        "speedB": 2000,
+        "asOfA": "2026-11-17",
+        "asOfB": "2026-10-26"
+      }
+    },
+    {
+      "a": "metronet",
+      "b": "frontier",
+      "nameA": "Metronet / T-Mobile Fiber",
+      "nameB": "Frontier",
+      "sharedCount": 225,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 29.99,
+        "speedA": 2000,
+        "speedB": 7000,
+        "asOfA": "2026-10-24",
+        "asOfB": "2026-11-17"
+      }
+    },
+    {
+      "a": "metronet",
+      "b": "brightspeed",
+      "nameA": "Metronet / T-Mobile Fiber",
+      "nameB": "Brightspeed",
+      "sharedCount": 98,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 29.99,
+        "speedA": 2000,
+        "speedB": 2000,
+        "asOfA": "2026-10-24",
+        "asOfB": "2026-10-24"
+      }
+    },
+    {
+      "a": "metronet",
+      "b": "att",
+      "nameA": "Metronet / T-Mobile Fiber",
+      "nameB": "AT&T",
+      "sharedCount": 834,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 35,
+        "priceB": 35,
+        "speedA": 2000,
+        "speedB": 5000,
+        "asOfA": "2026-10-24",
+        "asOfB": "2026-11-17"
+      }
+    },
+    {
+      "a": "kinetic",
+      "b": "frontier",
+      "nameA": "Kinetic",
+      "nameB": "Frontier",
+      "sharedCount": 259,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 19.99,
+        "priceB": 29.99,
+        "speedA": 2000,
+        "speedB": 7000,
+        "asOfA": "2026-10-26",
+        "asOfB": "2026-11-17"
+      }
+    },
+    {
+      "a": "starlink",
+      "b": "tmobile",
+      "nameA": "Starlink",
+      "nameB": "T-Mobile Home Internet",
+      "sharedCount": 31498,
+      "evidenceReason": "distinct_sourced_plan_price_or_speed",
+      "evidence": {
+        "priceA": 39,
+        "priceB": 30,
+        "speedA": 500,
+        "speedB": 245,
+        "asOfA": "2026-10",
+        "asOfB": "2026-10"
+      }
+    }
+  ]
+}

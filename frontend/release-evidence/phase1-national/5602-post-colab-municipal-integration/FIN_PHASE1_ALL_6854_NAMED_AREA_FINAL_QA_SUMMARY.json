@@ -1,0 +1,22 @@
+{
+  "total_named_area_source_drafts": 6854,
+  "original_planned_area_count": 6287,
+  "additional_separate_town_candidate_drafts": 567,
+  "all_6854_original_source_routes_preserved": true,
+  "all_6854_city_directory_references_unique": true,
+  "seo_pages_auto_approved": 0,
+  "record_types": {
+    "REASSIGNED_TO_VERIFIED_CORRECT_PARENT_CITY": 622,
+    "UNVERIFIED_NAMED_AREA_WITH_CORRECT_CITY_CAMERA": 4250,
+    "SOURCE_VERIFIED_NEIGHBORHOOD_POLYGON": 574,
+    "NAME_LOCATION_OUTSIDE_ASSOCIATED_CITY_UNINCORPORATED": 498,
+    "INDEPENDENT_CENSUS_PLACE_CONFIRMED": 110,
+    "SEPARATE_CENSUS_PLACE_CANDIDATE_LEGACY_DRAFT": 567,
+    "HARVARD_NAMED_ASSOCIATION_FOOTPRINT": 85,
+    "POINT_IN_SEPARATE_CENSUS_PLACE_BUT_NAME_NOT_PROVEN_SAME": 147,
+    "PARENT_CITY_GEOGRAPHY_UNVERIFIED": 1
+  },
+  "locationally_corrected_zip_discovery_areas": 1391,
+  "boundary_vintage_notice": "2025 Census PLACE polygons and 2020 ZCTA polygons are map evidence, never address-level serviceability",
+  "source_status": "PHASE1_SOURCE_DATA_RECONCILED; EXACT_CUSTOMARY_BOUNDARIES_ABSENT_FOR_MANY_SMALL_NAMED_AREAS; PRODUCTION_BROWSER_QA_REQUIRED"
+}

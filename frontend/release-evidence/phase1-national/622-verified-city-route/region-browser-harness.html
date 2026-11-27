@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIN Phase 1: Browser Source Geometry QA</title><style>
+html,body{margin:0;background:#091816;color:#eefcf7;font-family:Arial,sans-serif}main{max-width:1100px;margin:18px auto;padding:18px}.tag{color:#9af1c5;font-weight:bold;letter-spacing:.13em}h1{font-size:30px}p{color:#c2dbd0;line-height:1.4}.grid{display:grid;grid-template-columns: 1fr 290px;gap:18px}.map{height:550px;border:1px solid #31695b;background:linear-gradient(120deg,#0e2928,#123331);border-radius:12px;position:relative;overflow:hidden}canvas{width:100%;height:100%}.maptag{position:absolute;bottom:10px;left:10px;background:#0a191cbd;padding:8px;border-radius:6px;font-size:11px}aside{background:#14322c;border:1px solid #3a6255;border-radius:12px;padding:18px;word-break:break-word}pre{white-space:pre-wrap;font-size:13px}#ready{color:#79f5b9;font-weight:bold}@media(max-width:850px){.grid{display:block}.map{height:330px}aside{margin-top:12px}} </style>
+<main><span class="tag">SOURCE ASSET BROWSER AUDIT · NOT THE PRODUCTION MAP</span><h1 id="heading">Checking area geometry</h1><p>Tests the site's real area-boundary resolver, source JSON and map identity switching. Drawn outline is a QA visualization; satellite basemap and production React styling are not represented here.</p><div class="grid"><div class="map"><canvas id="map"></canvas><span class="maptag">Verified source data · outline in mint · no invented geographic borders</span></div><aside><div id="ready">Loading source…</div><pre id="status"></pre></aside></div></main>
+<script>window.process={env:{REACT_APP_REGION_ASSETS_BASE:'/public/signal/assets/region-ids'}};</script>
+<script type="module">
+import {resolveLocalAreaOutline} from '/src/components/map/region/resolveLocalAreaOutline.mjs';
+import {regionOutlineKey} from '/src/components/map/region/regionOutlineKey.mjs';
+const params=new URLSearchParams(location.search);let st=(params.get('state')||'OH').toUpperCase(),city=params.get('city')||'cincinnati',area=params.get('area')||'east-price-hill';
+const data=await fetch(`/public/data/named-local-areas/by-city/${st}/${city}.json`).then(r=>r.json());
+const a=data.areas[area];if(!a)throw Error('AREA_NOT_FOUND '+st+city+area);
+const v=await resolveLocalAreaOutline(a);const key=regionOutlineKey(v);window.testResult={name:a.name,slug:a.slug,state:st,city,kind:v?.kind||'none',authority:v?.authority||null,regionKey:key,feature:v?.feature||null,loaded:true};
+document.getElementById('heading').textContent=`${a.name} · ${city}, ${st}`;
+document.getElementById('ready').textContent=v?'PASS · Real source outline resolved':'No individual area polygon (not invented)';
+document.getElementById('status').textContent=JSON.stringify({name:a.name,url:a.url,city,kind:v?.kind||'none',authority:v?.authority||'none',regionKey:key,featureType:v?.feature?.geometry?.type||'',sourceUrl:v?.source_url||'',originalResearchRetained:Boolean(a.associatedZips?.length),draft:a.publicationStatus},null,2);
+function allCoords(geom){if(!geom)return [];if(geom.type==='Polygon')return geom.coordinates.flat();if(geom.type==='MultiPolygon')return geom.coordinates.flat(2);return []}
+function rings(geom){if(geom.type==='Polygon')return geom.coordinates;if(geom.type==='MultiPolygon')return geom.coordinates.flat();return []}
+const c=document.getElementById('map');const context=c.getContext('2d');const ratio=window.devicePixelRatio||1;c.width=c.clientWidth*ratio;c.height=c.clientHeight*ratio;
+let points=allCoords(v?.feature?.geometry);if(!points.length){context.font=`${16*ratio}px Arial`;context.fillStyle='#c5fff0';context.fillText('No independently verified individual outline',30*ratio,50*ratio);window.testResult.renderedRings=0;}
+if(points.length){
+const minX=Math.min(...points.map(p=>p[0])),maxX=Math.max(...points.map(p=>p[0])),minY=Math.min(...points.map(p=>p[1])),maxY=Math.max(...points.map(p=>p[1]));
+const W=c.width,H=c.height,pad=35*ratio,spanX=Math.max(maxX-minX,0.000001),spanY=Math.max(maxY-minY,0.000001),scale=Math.min((W-2*pad)/spanX,(H-2*pad)/spanY);
+function XY([x,y]){return [(W-spanX*scale)/2+(x-minX)*scale,(H-spanY*scale)/2+(maxY-y)*scale]}
+let r=rings(v.feature.geometry);context.lineJoin='round';context.fillStyle='#25f4ac20';context.strokeStyle='#73ffbe';context.lineWidth=2.1*ratio;for(const ring of r){context.beginPath();ring.forEach((p,i)=>{const [x,y]=XY(p);i?context.lineTo(x,y):context.moveTo(x,y)});context.closePath();context.fill();context.stroke();}
+window.testResult.renderedRings=r.length;
+}
+</script></html>

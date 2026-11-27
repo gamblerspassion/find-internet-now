@@ -1,0 +1,11 @@
+{
+  "total_planned_area_records": 6287,
+  "camera_status_counts": {
+    "POINT_IN_ASSOCIATED_ZCTA": 4619,
+    "POINT_IN_OTHER_ZCTA_NOT_IN_OLD_RESEARCH": 1664,
+    "POINT_OUTSIDE_ALL_SITE_ZCTA_POLYGONS": 4
+  },
+  "verified_camera_source": "ORIGINAL_HISTORICAL_POINT_VERIFIED_AGAINST_SITE_ZCTA_TILES",
+  "unvalidated_points_use_parent_city_camera": true,
+  "no_polygons_invented_from_points": true
+}

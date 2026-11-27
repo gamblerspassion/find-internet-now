@@ -1,0 +1,13 @@
+{
+  "state": "WI",
+  "source_rows_scanned": 1217257,
+  "source_rows_joined": 1217201,
+  "source_rows_unmapped": 56,
+  "mapped_zctas": 781,
+  "provider_technology_zip_records": 10051,
+  "compressed_objects": 18,
+  "compressed_bytes": 100278,
+  "low_speed_records_below_100mbps": 2304,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

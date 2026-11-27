@@ -1,0 +1,910 @@
+{
+  "generatedAt": "2026-11-17T03:57:25.109Z",
+  "status": "dry_run",
+  "totalRegistryProviders": 2773,
+  "considered": 2699,
+  "checked": 150,
+  "apiCalls": 0,
+  "rows": [
+    {
+      "id": "0029595170",
+      "name": "Wisper ISP, LLC",
+      "coveredZipMarkets": 1199,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0006097711",
+      "name": "FirstLight Fiber",
+      "coveredZipMarkets": 1050,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0002930980",
+      "name": "W A T C H TV",
+      "coveredZipMarkets": 1004,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0035509769",
+      "name": "MN FWA Buyer",
+      "coveredZipMarkets": 890,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0034742437",
+      "name": "Uniti Fiber GulfCo LLC",
+      "coveredZipMarkets": 686,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0028957306",
+      "name": "Point Broadband Fiber Holding LLC",
+      "coveredZipMarkets": 660,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0014817357",
+      "name": "UPN",
+      "coveredZipMarkets": 645,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0015017189",
+      "name": "Bug Tussel Wireless",
+      "coveredZipMarkets": 593,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007566961",
+      "name": "TWN Communications",
+      "coveredZipMarkets": 568,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0001607225",
+      "name": "Viaero Wireless",
+      "coveredZipMarkets": 549,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0025151754",
+      "name": "Mercury Fiber",
+      "coveredZipMarkets": 522,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003783123",
+      "name": "Valor Telecommunications of Texas, LP",
+      "coveredZipMarkets": 496,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0029721511",
+      "name": "Conexon Connect LLC",
+      "coveredZipMarkets": 485,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0025511759",
+      "name": "Everstream",
+      "coveredZipMarkets": 456,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003806668",
+      "name": "Cspire",
+      "coveredZipMarkets": 434,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020434767",
+      "name": "CSpire Wireless",
+      "coveredZipMarkets": 433,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0011548526",
+      "name": "PenTeleData",
+      "coveredZipMarkets": 405,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0004965141",
+      "name": "Fusion",
+      "coveredZipMarkets": 398,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016873374",
+      "name": "BridgeMAXX Suncoast Broadband",
+      "coveredZipMarkets": 391,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020449831",
+      "name": "Ohio Transparent Telecom",
+      "coveredZipMarkets": 389,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003645843",
+      "name": "VTel Wireless Inc",
+      "coveredZipMarkets": 360,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003765617",
+      "name": "ArmstrongUtilitiesInc",
+      "coveredZipMarkets": 360,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0030753966",
+      "name": "unWired Broadband",
+      "coveredZipMarkets": 357,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0019964311",
+      "name": "KWIKOM Communications",
+      "coveredZipMarkets": 354,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0029237369",
+      "name": "Vyve Broadband",
+      "coveredZipMarkets": 343,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0027133545",
+      "name": "Zito Media",
+      "coveredZipMarkets": 328,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0027345693",
+      "name": "Everstream",
+      "coveredZipMarkets": 314,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007690258",
+      "name": "ClearWave",
+      "coveredZipMarkets": 314,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0015573256",
+      "name": "Bertram Communications",
+      "coveredZipMarkets": 310,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020855656",
+      "name": "Cal.net",
+      "coveredZipMarkets": 288,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0008538555",
+      "name": "ACD.net",
+      "coveredZipMarkets": 282,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0008590846",
+      "name": "123.NET Inc",
+      "coveredZipMarkets": 278,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016085920",
+      "name": "Atlink Services",
+      "coveredZipMarkets": 272,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018779009",
+      "name": "Vast Networks",
+      "coveredZipMarkets": 267,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0023716145",
+      "name": "Smart Way Communications",
+      "coveredZipMarkets": 262,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0024049215",
+      "name": "Surf Internet",
+      "coveredZipMarkets": 260,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0026369231",
+      "name": "Redzone Wireless LLC",
+      "coveredZipMarkets": 258,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0005044375",
+      "name": "Fusion Cloud Services, Inc.",
+      "coveredZipMarkets": 258,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0017535386",
+      "name": "VTX Communications, LLC",
+      "coveredZipMarkets": 257,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0019297043",
+      "name": "Webpass, Inc.",
+      "coveredZipMarkets": 247,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018092593",
+      "name": "Visionary Broadband",
+      "coveredZipMarkets": 213,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0009558909",
+      "name": "DigitalPath Inc",
+      "coveredZipMarkets": 208,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007427487",
+      "name": "Logix Communications LP",
+      "coveredZipMarkets": 207,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016096752",
+      "name": "MetaLINK Technologies Inc",
+      "coveredZipMarkets": 206,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0013358395",
+      "name": "Etheric Networks",
+      "coveredZipMarkets": 201,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0008064941",
+      "name": "AMA TechTel Communications",
+      "coveredZipMarkets": 197,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0008410102",
+      "name": "Summit Broadband Inc.",
+      "coveredZipMarkets": 195,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0023524705",
+      "name": "All Points Broadband",
+      "coveredZipMarkets": 194,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020655486",
+      "name": "Aureon Communications, L.L.C.",
+      "coveredZipMarkets": 193,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0024368151",
+      "name": "DQE Communications LLC",
+      "coveredZipMarkets": 192,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0024930141",
+      "name": "Mercury Fiber",
+      "coveredZipMarkets": 188,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018678110",
+      "name": "Wave Internet Technologies LLC",
+      "coveredZipMarkets": 186,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0015798648",
+      "name": "IdeaTek",
+      "coveredZipMarkets": 186,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0021833611",
+      "name": "PA.net",
+      "coveredZipMarkets": 185,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0033681230",
+      "name": "360 Broadband",
+      "coveredZipMarkets": 185,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0025942202",
+      "name": "Conxxus",
+      "coveredZipMarkets": 183,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007738446",
+      "name": "US Signal Company",
+      "coveredZipMarkets": 181,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0004381380",
+      "name": "Great Plains Communications LLC",
+      "coveredZipMarkets": 179,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003219227",
+      "name": "Blue Ridge Cable Technologies",
+      "coveredZipMarkets": 178,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003734183",
+      "name": "Xtel Communications",
+      "coveredZipMarkets": 174,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0006118814",
+      "name": "MVTV Wireless",
+      "coveredZipMarkets": 173,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0031743610",
+      "name": "Upward Broadband LLC",
+      "coveredZipMarkets": 172,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0015340417",
+      "name": "Great Plains Broadband LLC",
+      "coveredZipMarkets": 172,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0032830051",
+      "name": "Ezee Fiber",
+      "coveredZipMarkets": 171,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0000017640",
+      "name": "Blue Stream",
+      "coveredZipMarkets": 169,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018282137",
+      "name": "BAI Connect",
+      "coveredZipMarkets": 169,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0023973480",
+      "name": "Neubeam",
+      "coveredZipMarkets": 164,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0031654841",
+      "name": "Metro Wireless",
+      "coveredZipMarkets": 162,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0009572884",
+      "name": "Ethos Broadband",
+      "coveredZipMarkets": 162,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0035883883",
+      "name": "Tristate Wi-Fi by Wi-Fiber",
+      "coveredZipMarkets": 159,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0013769708",
+      "name": "Hunter Communications Inc",
+      "coveredZipMarkets": 159,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0027932664",
+      "name": "SkyPacket",
+      "coveredZipMarkets": 157,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0013869250",
+      "name": "Unwired Ltd",
+      "coveredZipMarkets": 157,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0014499438",
+      "name": "Rapid Systems",
+      "coveredZipMarkets": 154,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0017633405",
+      "name": "Total HighSpeed Internet Solutions",
+      "coveredZipMarkets": 153,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016079766",
+      "name": "Sonic Telecom, LLC",
+      "coveredZipMarkets": 152,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007472319",
+      "name": "Stratus Networks Inc",
+      "coveredZipMarkets": 150,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0001700863",
+      "name": "Pioneer Telephone Cooperative, Inc.",
+      "coveredZipMarkets": 149,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0023093818",
+      "name": "In The Stix Broadband| LLC",
+      "coveredZipMarkets": 146,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0002430684",
+      "name": "Golden West Telecommunications",
+      "coveredZipMarkets": 146,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0004325205",
+      "name": "Monmouth Telephone & Telegraph",
+      "coveredZipMarkets": 144,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016095432",
+      "name": "Believe Broadband",
+      "coveredZipMarkets": 143,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018706002",
+      "name": "Vistabeam",
+      "coveredZipMarkets": 143,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0011412129",
+      "name": "SLICFiber",
+      "coveredZipMarkets": 142,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018269993",
+      "name": "Swyft Connect",
+      "coveredZipMarkets": 134,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007877517",
+      "name": "Syringa Networks, LLC",
+      "coveredZipMarkets": 134,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0027535764",
+      "name": "Chisholm Broadband",
+      "coveredZipMarkets": 133,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0014061097",
+      "name": "Aeronet Wireless Broadband LLC",
+      "coveredZipMarkets": 132,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0001731470",
+      "name": "Claro",
+      "coveredZipMarkets": 131,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018137133",
+      "name": "Skyrunner Inc",
+      "coveredZipMarkets": 131,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0012841458",
+      "name": "Neptuno Media",
+      "coveredZipMarkets": 130,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0007864895",
+      "name": "Right Fiber",
+      "coveredZipMarkets": 130,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0034671891",
+      "name": "Aristotle",
+      "coveredZipMarkets": 130,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0024170359",
+      "name": "Vexus Fiber",
+      "coveredZipMarkets": 130,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003737673",
+      "name": "Service Electric Cablevision,Inc.",
+      "coveredZipMarkets": 129,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016230526",
+      "name": "Succeed.Net",
+      "coveredZipMarkets": 129,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0023758238",
+      "name": "Bluepeak",
+      "coveredZipMarkets": 128,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0001844554",
+      "name": "NCREN",
+      "coveredZipMarkets": 127,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0013778857",
+      "name": "Liberty",
+      "coveredZipMarkets": 126,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0001940022",
+      "name": "Carolina West Wireless",
+      "coveredZipMarkets": 126,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0037494820",
+      "name": "E-vergent",
+      "coveredZipMarkets": 126,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0001568880",
+      "name": "GCI Communication Corp.",
+      "coveredZipMarkets": 126,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0027756949",
+      "name": "Hudson Valley Wireless",
+      "coveredZipMarkets": 125,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0006796643",
+      "name": "Armstrong Telecommunications Inc",
+      "coveredZipMarkets": 125,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0023076508",
+      "name": "Midwest Energy & Communications",
+      "coveredZipMarkets": 125,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0024730574",
+      "name": "DM Wireless LLC",
+      "coveredZipMarkets": 124,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0021999305",
+      "name": "OSNET Wireless",
+      "coveredZipMarkets": 124,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020444741",
+      "name": "Choice Broadband",
+      "coveredZipMarkets": 123,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0028956738",
+      "name": "RiverStreet Networks",
+      "coveredZipMarkets": 121,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0025296351",
+      "name": "Wisp West, Celerity Internet",
+      "coveredZipMarkets": 121,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0011227055",
+      "name": "NoaNet",
+      "coveredZipMarkets": 121,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0014281588",
+      "name": "Citynet LLC",
+      "coveredZipMarkets": 119,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016179855",
+      "name": "Anthem Broadband",
+      "coveredZipMarkets": 119,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0030112031",
+      "name": "PCs for People",
+      "coveredZipMarkets": 118,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0026771139",
+      "name": "Xtratyme Technologies Incorporated",
+      "coveredZipMarkets": 117,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0030000723",
+      "name": "Netafy",
+      "coveredZipMarkets": 115,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0018207738",
+      "name": "Peninsula Fiber Network",
+      "coveredZipMarkets": 115,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020208500",
+      "name": "On-Ramp Indiana Inc",
+      "coveredZipMarkets": 114,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0026646661",
+      "name": "GoNetspeed",
+      "coveredZipMarkets": 113,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0030804611",
+      "name": "Greenlight Networks",
+      "coveredZipMarkets": 113,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016098931",
+      "name": "Amplex Wireless",
+      "coveredZipMarkets": 113,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003722410",
+      "name": "Northwest Communications, Inc.",
+      "coveredZipMarkets": 113,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0011119633",
+      "name": "Great Works Internet",
+      "coveredZipMarkets": 112,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0010480978",
+      "name": "Allo Communications LLC",
+      "coveredZipMarkets": 112,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0019496462",
+      "name": "Bloosurf LLC",
+      "coveredZipMarkets": 111,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0021977418",
+      "name": "Western Iowa Wireless",
+      "coveredZipMarkets": 110,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0014973705",
+      "name": "Lightspeed Networks",
+      "coveredZipMarkets": 110,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0013397740",
+      "name": "Empire Long Distance Corporation",
+      "coveredZipMarkets": 109,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016087876",
+      "name": "United Fiber",
+      "coveredZipMarkets": 109,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0029822541",
+      "name": "Centric Fiber",
+      "coveredZipMarkets": 108,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016368920",
+      "name": "Hillbilly Wireless",
+      "coveredZipMarkets": 108,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0024065591",
+      "name": "Wireless Partners, LLC",
+      "coveredZipMarkets": 106,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0032006249",
+      "name": "Ripple Fiber",
+      "coveredZipMarkets": 105,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0035811397",
+      "name": "Kwikbit",
+      "coveredZipMarkets": 105,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003764487",
+      "name": "First Communications",
+      "coveredZipMarkets": 105,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0026675546",
+      "name": "Ting",
+      "coveredZipMarkets": 104,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0002735751",
+      "name": "Board of Trustees, Northern Michigan University",
+      "coveredZipMarkets": 104,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0004349734",
+      "name": "Clear Rate",
+      "coveredZipMarkets": 102,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0002505519",
+      "name": "Grand River Mutual Telephone Corporation",
+      "coveredZipMarkets": 102,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0009118415",
+      "name": "Dobson Fiber",
+      "coveredZipMarkets": 101,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0004943221",
+      "name": "Peoples Communications",
+      "coveredZipMarkets": 101,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0016094708",
+      "name": "Air Advantage",
+      "coveredZipMarkets": 100,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0006791602",
+      "name": "WIN LLC",
+      "coveredZipMarkets": 100,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0009254095",
+      "name": "Brown Dog Networks",
+      "coveredZipMarkets": 100,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0003775244",
+      "name": "lumos",
+      "coveredZipMarkets": 99,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0005017298",
+      "name": "Troy Cablevision, Inc.",
+      "coveredZipMarkets": 99,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0020854725",
+      "name": "Air Link Rural Broadband LLC",
+      "coveredZipMarkets": 99,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0025360173",
+      "name": "Plains Internet LLC",
+      "coveredZipMarkets": 99,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0033699505",
+      "name": "Virginia Broadband LLC",
+      "coveredZipMarkets": 98,
+      "result": "needs_api_lookup"
+    },
+    {
+      "id": "0015457351",
+      "name": "Kellin Communications",
+      "coveredZipMarkets": 97,
+      "result": "needs_api_lookup"
+    }
+  ]
+}

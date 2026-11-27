@@ -1,0 +1,15 @@
+{
+  "original_named_local_area_drafts": 6854,
+  "additional_correct_city_alias_drafts": 622,
+  "total_physical_area_route_drafts": 7476,
+  "city_directory_links": 6854,
+  "name_search_links": 6854,
+  "zip_search_distinct_area_routes": 6854,
+  "all_historical_source_routes_retained": 6854,
+  "new_correct_city_routes_linked_from_all_search_entrypoints": 622,
+  "all_area_drafts_noindex": true,
+  "site_provider_order_paths_not_modified": true,
+  "integrity_errors": 0,
+  "sample_errors": [],
+  "scope": "data/route integration and static source QA, not deployed production UI QA"
+}

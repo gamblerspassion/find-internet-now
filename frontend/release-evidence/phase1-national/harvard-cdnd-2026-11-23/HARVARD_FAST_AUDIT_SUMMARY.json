@@ -1,0 +1,27 @@
+{
+  "archive_integrity": "PASS",
+  "source_city_catalog_size": 336,
+  "city_data_folders_with_boundary_dataset": 247,
+  "shapefile_zip_datasets_scanned": 269,
+  "dataset_failures": [],
+  "datasets_by_type": {
+    "ASSOCIATION": 82,
+    "CITY_DEFINED": 147,
+    "HOA": 40
+  },
+  "features_by_type": {
+    "CITY_DEFINED": 13480,
+    "ASSOCIATION": 11831,
+    "HOA": 59261
+  },
+  "city_defined_named_features": 11583,
+  "city_defined_coded_features": 1431,
+  "city_defined_empty_features": 466,
+  "name_match_status": {
+    "NO_EXACT_CITY_DEFINED_NAME_MATCH": 18272,
+    "EXACT_NAME_AND_STATE_MATCH_GEOMETRY_NOT_YET_CHECKED": 916,
+    "MULTIPLE_POLYGONS_SAME_NAME": 20,
+    "AMBIGUOUS_SAME_NAME_DIFFERENT_CITIES": 43
+  },
+  "publication_policy": "No automatic publishing, avoid NHA HOA being mislabelled city neighborhoods"
+}

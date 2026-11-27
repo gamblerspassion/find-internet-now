@@ -1,0 +1,18 @@
+{
+  "schema": "fin-2025-tile-geoid-identity-audit-v1",
+  "source_asset": "public/signal/assets/tiles/place.pmtiles",
+  "sha256": "07b9547b108faa59d7e95a82f420488b76347db10060222c749c5ad8a159e09c",
+  "distinct_2025_tile_place_geoids": 32629,
+  "tile_payloads_read": 86782,
+  "tile_payload_errors": 0,
+  "directory_leaf_pages": 22,
+  "city_match_summary": {
+    "with_source_2020_geoid": 22147,
+    "geoid_found_in_2025_place_tiles": 22144
+  },
+  "2020_city_geoid_missing_from_2025_tile_archive": 3,
+  "historical_separate_census_towns": 1887,
+  "historical_towns_with_any_2025_tile_match": 1875,
+  "run_seconds": 3.327,
+  "limitations": "This proves a 2025 map feature is present by GEOID; it does not provide full polygon-to-ZCTA intersection, local identity/editorial approval, or address eligibility."
+}

@@ -1,0 +1,18 @@
+{
+  "FIN_Phase9_Integrated_QA_Report_2026-11-26.md": "2e9a46dfd94b77614a233a45a1c55b1fecca7dc95d29b572031ce822ac113502",
+  "frontend/scripts/test-static-map-browser-modules.py": "01881596cd055051e9a8ba267126475baefa39a435cd98b0e96b82863295c85c",
+  "frontend/release-evidence/phase9/backend.log": "6a19ffe1307d81afb480b36656696ccf0989057bc05d22f148cae1d6ee237c9a",
+  "frontend/release-evidence/phase9/browser-module-checks.json": "91a17c3fb456ffd112c9b9496cb4648337d763bd581152fafde7e0a3ea013841",
+  "frontend/release-evidence/phase9/browser.log": "d9fdbe2f8ff555063446209154b6db13b7fab46cd84e35141ed621566e8458bc",
+  "frontend/release-evidence/phase9/browser_fixed.log": "176fa0ca59d77684e0dc91bc07fdb1b6604147fae0c2f5bfe61345da7f285a9e",
+  "frontend/release-evidence/phase9/crawl.json": "0d266be97c48427cf5942b5fcdd865676267d262b34f0452fbba0b1d56030e5d",
+  "frontend/release-evidence/phase9/full.log": "2abf646687383e86ef6246ecc0abb5648d0ca363848bdf53953732fe02c5d5ca",
+  "frontend/release-evidence/phase9/geo.json": "97c5d96e48e2856cb4c54904effb30b131ba092481fdf04b430ec1248c76aebb",
+  "frontend/release-evidence/phase9/imports.json": "fb9df5e26a4683e48840c0896c34a0046d3801de658c6fdfe9d5a68d3bb01b23",
+  "frontend/release-evidence/phase9/national.json": "6f286d71cf4246caf973ced0094b261d9a905b5113b39996e531f71943d548ce",
+  "frontend/release-evidence/phase9/npm.log": "2f5236137812c3e10a11bdb2350aeeec328e36fafc5c9c0e96f2d17c8fe03977",
+  "frontend/release-evidence/phase9/patch-parity.json": "0ea15726af09ec0fcc5f76a65f8177d7aadde94b605c4e3baefb7eb907c3bc7c",
+  "frontend/release-evidence/phase9/public-gate.log": "2c1828d77acc2a5cc299e218f5baecd194c004ddc927906131c3b3a0bbf682ab",
+  "frontend/release-evidence/phase9/responsive.json": "4df8106965aad3db41b573952965904a6ecf11e19e5e2252bb7a886df17c143f",
+  "frontend/release-evidence/phase9/ssr.log": "edb0079f94fe8b81175a2b0714af682a42399b92513d41455267e9410c9bac3a"
+}

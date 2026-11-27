@@ -1,0 +1,13 @@
+{
+  "state": "LA",
+  "source_rows_scanned": 748684,
+  "source_rows_joined": 748065,
+  "source_rows_unmapped": 619,
+  "mapped_zctas": 536,
+  "provider_technology_zip_records": 5742,
+  "compressed_objects": 14,
+  "compressed_bytes": 57919,
+  "low_speed_records_below_100mbps": 1466,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

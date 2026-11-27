@@ -1,0 +1,13 @@
+{
+  "state": "NY",
+  "source_rows_scanned": 1587678,
+  "source_rows_joined": 1587374,
+  "source_rows_unmapped": 304,
+  "mapped_zctas": 1823,
+  "provider_technology_zip_records": 16203,
+  "compressed_objects": 51,
+  "compressed_bytes": 165441,
+  "low_speed_records_below_100mbps": 1817,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

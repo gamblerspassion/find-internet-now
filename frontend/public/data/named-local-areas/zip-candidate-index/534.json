@@ -1,0 +1,1 @@
+{"schema":"fin-zip-to-named-area-candidates-v1","prefix":"534","zipCandidates":{"53405":[],"53404":[{"name":"Wind Point","url":"/internet/wi/racine/areas/wind-point","parentCityUrl":"/internet/wi/racine","parentCity":"Racine","confidence":"HISTORICAL_ZIP_ASSOCIATION_NEEDS_GEOMETRY"}]},"automaticRedirectsAllowed":false,"classification":"ZIP_ASSOCIATION_NOT_BOUNDARY"}

@@ -1,0 +1,1 @@
+{"schema":"fin-zip-to-named-area-candidates-v1","prefix":"033","zipCandidates":{"03303":[{"name":"Boscawen","url":"/internet/nh/concord/areas/boscawen","parentCityUrl":"/internet/nh/concord","parentCity":"Concord","confidence":"HISTORICAL_ZIP_ASSOCIATION_NEEDS_GEOMETRY"}]},"automaticRedirectsAllowed":false,"classification":"ZIP_ASSOCIATION_NOT_BOUNDARY"}

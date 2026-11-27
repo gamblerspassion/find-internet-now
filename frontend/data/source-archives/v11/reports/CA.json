@@ -1,0 +1,13 @@
+{
+  "state": "CA",
+  "source_rows_scanned": 3417328,
+  "source_rows_joined": 3413164,
+  "source_rows_unmapped": 4164,
+  "mapped_zctas": 1792,
+  "provider_technology_zip_records": 22455,
+  "compressed_objects": 60,
+  "compressed_bytes": 245301,
+  "low_speed_records_below_100mbps": 3839,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

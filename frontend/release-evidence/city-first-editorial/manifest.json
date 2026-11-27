@@ -1,0 +1,305 @@
+{
+  "schema": "fin-city-editorial-staging-v1",
+  "date": "2026-11-23",
+  "apply": true,
+  "counters": {
+    "total": 26702,
+    "withSourceResearch": 26365,
+    "withoutSourceResearch": 337,
+    "eligibleForRenderReview": 26364,
+    "missingCommercialCandidate": 320,
+    "invalidResearchEvidence": 0,
+    "alreadyApproved": 0,
+    "stagedInOverviews": 26364,
+    "newlyWritten": 0,
+    "candidateOnlyProgramRoutes": 320,
+    "states": 51,
+    "oneZipPending": 23724,
+    "multiZipPending": 2640
+  },
+  "publicationStatus": "UNPUBLISHED; PENDING_RENDER_QA does not satisfy cityEligibility.",
+  "source": "public/data/city-research and public/data/commercial/partner-city-by-state",
+  "directNetworkApprovalNote": "Candidate-only shopping options appear in a separate data field and never satisfy a source-backed editorial approval.",
+  "sample": [
+    {
+      "path": "/internet/ak/adak",
+      "sourceZips": [
+        "99546"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/akiachak",
+      "sourceZips": [
+        "99551"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/akiak",
+      "sourceZips": [
+        "99552"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/akutan",
+      "sourceZips": [
+        "99553"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/alakanuk",
+      "sourceZips": [
+        "99554"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/aleknagik",
+      "sourceZips": [
+        "99555"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/aleneva",
+      "sourceZips": [
+        "99615"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/ambler",
+      "sourceZips": [
+        "99786"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/anaktuvuk-pass",
+      "sourceZips": [
+        "99721"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/anchor-point",
+      "sourceZips": [
+        "99556"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/anchorage",
+      "sourceZips": [
+        "99501",
+        "99503",
+        "99507"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/anderson",
+      "sourceZips": [
+        "99744"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/angoon",
+      "sourceZips": [
+        "99820"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/anvik",
+      "sourceZips": [
+        "99558"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/arctic-village",
+      "sourceZips": [
+        "99722"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/atka",
+      "sourceZips": [
+        "99547"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/atqasuk",
+      "sourceZips": [
+        "99791"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/badger",
+      "sourceZips": [
+        "99705"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/bear-creek",
+      "sourceZips": [
+        "99664"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/beaver",
+      "sourceZips": [
+        "99724"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/beluga",
+      "sourceZips": [
+        "99682"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/bethel",
+      "sourceZips": [
+        "99559"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/big-lake",
+      "sourceZips": [
+        "99652"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/brevig-mission",
+      "sourceZips": [
+        "99785"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/buckland",
+      "sourceZips": [
+        "99727"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/cantwell",
+      "sourceZips": [
+        "99729"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/central",
+      "sourceZips": [
+        "99730"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/chalkyitsik",
+      "sourceZips": [
+        "99788"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/chase",
+      "sourceZips": [
+        "99676"
+      ],
+      "programs": [
+        "att-internet-air",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ak/chefornak",
+      "sourceZips": [
+        "99561"
+      ],
+      "programs": [
+        "starlink"
+      ]
+    }
+  ]
+}

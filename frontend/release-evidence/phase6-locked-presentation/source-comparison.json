@@ -1,0 +1,20 @@
+{
+  "originalFiles": 27052,
+  "unchanged": 27043,
+  "modified": [
+    "frontend/src/components/checkout/OnlineRequestDialog.jsx",
+    "frontend/src/components/providers/CityPartnerOffers.jsx",
+    "frontend/src/components/providers/LocalOfferCards.jsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/Area/AreaPages.jsx",
+    "frontend/src/pages/Area/NamedLocalAreaPage.jsx",
+    "frontend/src/styles/provider-showcase.css",
+    "frontend/tests/city-neighborhood-source-packets.test.mjs",
+    "frontend/tests/local-page-shopping-completion.test.mjs"
+  ],
+  "missing": [],
+  "new": [
+    "frontend/src/content/localShoppingPresentation.mjs",
+    "frontend/tests/phase6-locked-shopping-presentation.test.mjs"
+  ]
+}

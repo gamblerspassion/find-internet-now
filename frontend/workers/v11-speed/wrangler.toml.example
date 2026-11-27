@@ -1,0 +1,9 @@
+name = "find-internet-now-v11-speed"
+main = "index.js"
+compatibility_date = "2026-11-15"
+
+# Bind the EXISTING bucket that already contains the V11 R2 files.
+# Replace the placeholder with its actual name in your Cloudflare account.
+[[r2_buckets]]
+binding = "FIN_V11_R2"
+bucket_name = "EXISTING_R2_BUCKET_NAME"

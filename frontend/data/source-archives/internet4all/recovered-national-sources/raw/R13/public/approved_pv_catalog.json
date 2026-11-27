@@ -1,0 +1,400 @@
+{
+  "version": "R13-2026-10-30",
+  "authority": "Oct 26 PerfectVision-approved source in GitHub branch",
+  "source_path": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+  "source_blob_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8",
+  "providers": [
+    {
+      "provider_id": "frontier",
+      "public_name": "Frontier",
+      "source_priority": 1,
+      "source_basis": "PV_APPROVED_OCT_26_GITHUB",
+      "price_status": "approved_site_snapshot",
+      "publishable_from_this_release": true,
+      "advertised_starting_price_usd": 29.99,
+      "starting_price_label": "Plans from $29.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fiber-200",
+          "name": "Fiber 200",
+          "download_mbps": 200,
+          "monthly_price": 29.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 29.99,
+          "features": [
+            "12-month promotional guarantee; bank AutoPay and paperless billing qualification"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 44.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 44.99,
+          "features": [
+            "12-month promotional guarantee; bank AutoPay and paperless billing qualification"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 64.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 64.99,
+          "features": [
+            "12-month promotional guarantee; bank AutoPay and paperless billing qualification"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-2-gig",
+          "name": "Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 79.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 79.99,
+          "features": [
+            "12-month promotional guarantee; bank AutoPay and paperless billing qualification"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-5-gig",
+          "name": "Fiber 5 Gig",
+          "download_mbps": 5000,
+          "monthly_price": 104.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 104.99,
+          "features": [
+            "12-month promotional guarantee; bank AutoPay and paperless billing qualification"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-7-gig",
+          "name": "Fiber 7 Gig",
+          "download_mbps": 7000,
+          "monthly_price": 124.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 124.99,
+          "features": [
+            "12-month promotional guarantee; bank AutoPay and paperless billing qualification"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        }
+      ]
+    },
+    {
+      "provider_id": "kinetic",
+      "public_name": "Kinetic by Windstream",
+      "source_priority": 1,
+      "source_basis": "PV_APPROVED_OCT_26_GITHUB",
+      "price_status": "approved_site_snapshot",
+      "publishable_from_this_release": true,
+      "advertised_starting_price_usd": 19.99,
+      "starting_price_label": "Plans from $19.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "100m",
+          "name": "100M",
+          "download_mbps": 100,
+          "monthly_price": 19.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 19.99,
+          "features": [
+            "No contract; available plan may vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "300m",
+          "name": "300M",
+          "download_mbps": 300,
+          "monthly_price": 29.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 29.99,
+          "features": [
+            "No contract; available plan may vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "1g",
+          "name": "1G",
+          "download_mbps": 1000,
+          "monthly_price": 39.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 39.99,
+          "features": [
+            "No contract; available plan may vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "2g",
+          "name": "2G",
+          "download_mbps": 2000,
+          "monthly_price": 59.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 59.99,
+          "features": [
+            "No contract; available plan may vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-max-max-up-to-2g",
+          "name": "Fiber Max/Max up to 2G",
+          "download_mbps": 2000,
+          "monthly_price": 79.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 79.99,
+          "features": [
+            "No contract; available plan may vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        }
+      ]
+    },
+    {
+      "provider_id": "optimum",
+      "public_name": "Optimum",
+      "source_priority": 1,
+      "source_basis": "PV_APPROVED_OCT_26_GITHUB",
+      "price_status": "approved_site_snapshot",
+      "publishable_from_this_release": true,
+      "advertised_starting_price_usd": 35,
+      "starting_price_label": "Plans from $35.00/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fiber-300",
+          "name": "Fiber 300",
+          "download_mbps": 300,
+          "monthly_price": 35,
+          "price_kind": "approved_advertised",
+          "regular_price": 35,
+          "features": [
+            "1-year price lock",
+            "Includes $10/mo ACH AutoPay and paperless billing discount"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 45,
+          "price_kind": "approved_advertised",
+          "regular_price": 45,
+          "features": [
+            "1-year price lock",
+            "Includes $10/mo ACH AutoPay and paperless billing discount"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 55,
+          "price_kind": "approved_advertised",
+          "regular_price": 55,
+          "features": [
+            "1-year price lock",
+            "Includes $10/mo ACH AutoPay and paperless billing discount"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-2-gig",
+          "name": "Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 65,
+          "price_kind": "approved_advertised",
+          "regular_price": 65,
+          "features": [
+            "1-year price lock",
+            "Includes $10/mo ACH AutoPay and paperless billing discount"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        }
+      ]
+    },
+    {
+      "provider_id": "earthlink",
+      "public_name": "EarthLink",
+      "source_priority": 1,
+      "source_basis": "PV_APPROVED_OCT_26_GITHUB",
+      "price_status": "approved_site_snapshot",
+      "publishable_from_this_release": true,
+      "advertised_starting_price_usd": 39.95,
+      "starting_price_label": "Plans from $39.95/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fiber-100",
+          "name": "Fiber 100",
+          "download_mbps": 100,
+          "monthly_price": 39.95,
+          "price_kind": "approved_advertised",
+          "regular_price": 39.95,
+          "features": [
+            "Equipment lease fees may apply",
+            "Exact speed and product availability vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-300",
+          "name": "Fiber 300",
+          "download_mbps": 300,
+          "monthly_price": 49.95,
+          "price_kind": "approved_advertised",
+          "regular_price": 49.95,
+          "features": [
+            "Equipment lease fees may apply",
+            "Exact speed and product availability vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 54.95,
+          "price_kind": "approved_advertised",
+          "regular_price": 54.95,
+          "features": [
+            "Equipment lease fees may apply",
+            "Exact speed and product availability vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 74.95,
+          "price_kind": "approved_advertised",
+          "regular_price": 74.95,
+          "features": [
+            "Equipment lease fees may apply",
+            "Exact speed and product availability vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-2-gig",
+          "name": "Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 109.95,
+          "price_kind": "approved_advertised",
+          "regular_price": 109.95,
+          "features": [
+            "Equipment lease fees may apply",
+            "Exact speed and product availability vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-5-gig",
+          "name": "Fiber 5 Gig",
+          "download_mbps": 5000,
+          "monthly_price": 149.95,
+          "price_kind": "approved_advertised",
+          "regular_price": 149.95,
+          "features": [
+            "Equipment lease fees may apply",
+            "Exact speed and product availability vary by address"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        }
+      ]
+    },
+    {
+      "provider_id": "brightspeed",
+      "public_name": "Brightspeed",
+      "source_priority": 1,
+      "source_basis": "PV_APPROVED_OCT_26_GITHUB",
+      "price_status": "approved_site_snapshot",
+      "publishable_from_this_release": true,
+      "advertised_starting_price_usd": 59.99,
+      "starting_price_label": "Plans from $59.99/mo",
+      "market_specific_price_override_required": false,
+      "address_qualification_at_order": true,
+      "plans": [
+        {
+          "plan_id": "fiber-500",
+          "name": "Fiber 500",
+          "download_mbps": 500,
+          "monthly_price": 59.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 59.99,
+          "features": [
+            "$100 card on eligible 500M, $150 on 1G, $200 on 2G, subject to redemption requirements"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-1-gig",
+          "name": "Fiber 1 Gig",
+          "download_mbps": 1000,
+          "monthly_price": 79.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 79.99,
+          "features": [
+            "$100 card on eligible 500M, $150 on 1G, $200 on 2G, subject to redemption requirements"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        },
+        {
+          "plan_id": "fiber-2-gig",
+          "name": "Fiber 2 Gig",
+          "download_mbps": 2000,
+          "monthly_price": 89.99,
+          "price_kind": "approved_advertised",
+          "regular_price": 89.99,
+          "features": [
+            "$100 card on eligible 500M, $150 on 1G, $200 on 2G, subject to redemption requirements"
+          ],
+          "source": "https://github.com/independentsalesnmarketing/zipper/blob/internet4all-website/src/data/providers.json",
+          "source_file_sha": "c242bf33e8f497454153ca78ee8e0c38b329f0c8"
+        }
+      ]
+    }
+  ]
+}

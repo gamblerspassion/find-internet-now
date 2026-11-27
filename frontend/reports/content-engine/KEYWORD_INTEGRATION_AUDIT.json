@@ -1,0 +1,32 @@
+{
+  "original_audited_rows": 10856,
+  "brick9_assigned_rows": 10856,
+  "r9_keyword_rows_from_33_sources": 10926,
+  "r9_normalized_unique_terms": 10907,
+  "crossmatched_with_r9": 10854,
+  "by_keyword_cluster": {
+    "general_buyer": 6434,
+    "technology": 1436,
+    "plans_price": 1681,
+    "availability": 395,
+    "provider_brand": 177,
+    "local_providers": 581,
+    "comparison": 117,
+    "lower_bill": 34,
+    "moving": 1
+  },
+  "by_content_action": {
+    "EXCLUDE": 7192,
+    "IMPROVE_EXISTING_TARGET": 2050,
+    "CONTENT_GAP_CURRENT_OFFER_REQUIRED": 1120,
+    "MANUAL_REVIEW": 481,
+    "EXISTING_INTENT_PAGE_IMPROVE": 13
+  },
+  "manual_review_rows": 481,
+  "existing_distinct_target_routes": 124,
+  "new_unapproved_routes_created": 0,
+  "archived_unmatched_row_count": 72,
+  "archived_unmatched_unique_phrases": 72,
+  "current_volume_verified": false,
+  "why": "Original inventory and 33-source historical intent are joined, but current GSC/page-query data is not established."
+}

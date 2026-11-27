@@ -1,0 +1,21 @@
+{
+  "baselineFiles": 27059,
+  "unchangedExistingFiles": 27049,
+  "intentionalExistingChanges": 10,
+  "newFilesBeforePackagingMetadata": 26,
+  "missingFiles": [],
+  "protectedFiles": 11083,
+  "protectedChanged": 0,
+  "changedFiles": [
+    "./frontend/scripts/build-national.mjs",
+    "./frontend/scripts/check-phase7-publication.mjs",
+    "./frontend/scripts/prerender.mjs",
+    "./frontend/scripts/publication-release.mjs",
+    "./frontend/scripts/ssr-function-entry.mjs",
+    "./frontend/src/components/research/CityResearchSections.jsx",
+    "./frontend/src/components/search/LocationSearch.jsx",
+    "./frontend/src/data/adapters/namedLocalAreaAdapter.mjs",
+    "./frontend/src/pages/Area/NamedLocalAreaPage.jsx",
+    "./frontend/src/seo/publication-approval.json"
+  ]
+}

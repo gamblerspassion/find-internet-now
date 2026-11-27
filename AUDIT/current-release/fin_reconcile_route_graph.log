@@ -1,0 +1,30 @@
+{
+  "route_sources": 102796,
+  "counts": {
+    "market_rows": 41730,
+    "planned:city": 28698,
+    "planned:comparison": 18,
+    "planned:neighborhood": 16223,
+    "planned:provider": 14,
+    "planned:provider_city": 6849,
+    "planned:provider_state": 256,
+    "planned:static": 78,
+    "planned:zip": 3645
+  },
+  "links_checked": {
+    "state_directory": 28618,
+    "city_search": 1921,
+    "named-local-areas:city_index": 6854,
+    "named-local-areas:search": 6854,
+    "named-local-areas:zip_candidates": 14516,
+    "phase3-neighborhoods:city_index": 10233,
+    "phase3-neighborhoods:search": 16310,
+    "phase3-neighborhoods:zip_candidates": 14990,
+    "verified_zip_area_links": 14997,
+    "named_area_parents": 17709
+  },
+  "missing_counts": {},
+  "missing_distinct": {},
+  "missing": {},
+  "market_errors": []
+}

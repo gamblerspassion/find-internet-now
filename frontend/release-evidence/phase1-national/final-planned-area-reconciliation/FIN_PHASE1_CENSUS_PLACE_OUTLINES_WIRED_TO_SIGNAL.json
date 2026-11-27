@@ -1,0 +1,2197 @@
+{
+  "counts": {
+    "exact_census_place_geometry_center": 199,
+    "census_place_outlines_wired": 199
+  },
+  "rows": [
+    {
+      "url": "/internet/al/birmingham/areas/brighton",
+      "geoid": "0109400",
+      "map_center": [
+        -86.9442075,
+        33.4371894
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/al/birmingham/areas/lipscomb",
+      "geoid": "0143336",
+      "map_center": [
+        -86.9225793,
+        33.4294178
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/el-monte/areas/avocado-heights",
+      "geoid": "0603344",
+      "map_center": [
+        -117.9975742,
+        34.0404449
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/el-monte/areas/baldwin-park",
+      "geoid": "0603666",
+      "map_center": [
+        -117.96749,
+        34.0805399
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/downey/areas/bell-gardens",
+      "geoid": "0604996",
+      "map_center": [
+        -118.1534884,
+        33.9648876
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/salinas/areas/boronda",
+      "geoid": "0607578",
+      "map_center": [
+        -121.6750312,
+        36.6961671
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/oceanside/areas/camp-pendleton-south",
+      "geoid": "0610561",
+      "map_center": [
+        -117.3894522,
+        33.22423
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/concord/areas/contra-costa-centre",
+      "geoid": "0616090",
+      "map_center": [
+        -122.0543428,
+        37.9269268
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/downey/areas/cudahy",
+      "geoid": "0617498",
+      "map_center": [
+        -118.1818344,
+        33.9630457
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/carnelian-bay/areas/dollar-point",
+      "geoid": "0619455",
+      "map_center": [
+        -120.1088199,
+        39.1904059
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/redwood-city/areas/emerald-lake-hills",
+      "geoid": "0622587",
+      "map_center": [
+        -122.2652103,
+        37.4658746
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/stockton/areas/garden-acres",
+      "geoid": "0628182",
+      "map_center": [
+        -121.2289177,
+        37.9659133
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/lake-elsinore/areas/meadowbrook",
+      "geoid": "0646520",
+      "map_center": [
+        -117.2840736,
+        33.7191907
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/long-beach/areas/rossmoor",
+      "geoid": "0663050",
+      "map_center": [
+        -118.0799253,
+        33.7913993
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/san-rafael/areas/san-anselmo",
+      "geoid": "0664434",
+      "map_center": [
+        -122.5706289,
+        37.9824138
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/monterey-park/areas/south-san-gabriel",
+      "geoid": "0673276",
+      "map_center": [
+        -118.0960023,
+        34.0476725
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/apple-valley/areas/spring-valley-lake",
+      "geoid": "0673700",
+      "map_center": [
+        -117.2683429,
+        34.5056106
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/inglewood/areas/view-park-windsor-hills",
+      "geoid": "0682667",
+      "map_center": [
+        -118.3508427,
+        33.9947539
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ca/inglewood/areas/westmont",
+      "geoid": "0684592",
+      "map_center": [
+        -118.2962063,
+        33.9466798
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/co/denver/areas/edgewater",
+      "geoid": "0823135",
+      "map_center": [
+        -105.0637926,
+        39.7503328
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/co/commerce-city/areas/welby",
+      "geoid": "0883120",
+      "map_center": [
+        -104.9663681,
+        39.8383071
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/de/hockessin/areas/pike-creek-valley",
+      "geoid": "1056500",
+      "map_center": [
+        -75.6984213,
+        39.7288085
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/largo/areas/belleair",
+      "geoid": "1205075",
+      "map_center": [
+        -82.8114177,
+        27.9350336
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/miami/areas/biscayne-park",
+      "geoid": "1206600",
+      "map_center": [
+        -80.1816642,
+        25.8825659
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/fort-lauderdale/areas/broadview-park",
+      "geoid": "1208650",
+      "map_center": [
+        -80.20966,
+        26.0948482
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/port-orange/areas/daytona-beach-shores",
+      "geoid": "1216550",
+      "map_center": [
+        -80.9809332,
+        29.1711615
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/altamonte-springs/areas/eatonville",
+      "geoid": "1219650",
+      "map_center": [
+        -81.3856156,
+        28.6143824
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/boynton-beach/areas/hypoluxo",
+      "geoid": "1233150",
+      "map_center": [
+        -80.0531539,
+        26.5638194
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/seminole/areas/indian-shores",
+      "geoid": "1233675",
+      "map_center": [
+        -82.8432846,
+        27.8508869
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/melbourne/areas/june-park",
+      "geoid": "1235800",
+      "map_center": [
+        -80.6870722,
+        28.073476
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/sarasota/areas/kensington-park",
+      "geoid": "1236200",
+      "map_center": [
+        -82.4940733,
+        27.3561599
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/west-palm-beach/areas/lake-belvedere-estates",
+      "geoid": "1237542",
+      "map_center": [
+        -80.132636,
+        26.6886946
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/west-palm-beach/areas/lake-clarke-shores",
+      "geoid": "1237800",
+      "map_center": [
+        -80.0750274,
+        26.6447833
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/fort-myers/areas/lochmoor-waterway-estates",
+      "geoid": "1240985",
+      "map_center": [
+        -81.9134707,
+        26.6376772
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/bradenton/areas/memphis",
+      "geoid": "1244175",
+      "map_center": [
+        -82.5605809,
+        27.5470608
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/miami-beach/areas/miami-shores",
+      "geoid": "1245175",
+      "map_center": [
+        -80.1742342,
+        25.8657885
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/homestead/areas/naranja",
+      "geoid": "1247700",
+      "map_center": [
+        -80.4198348,
+        25.5204846
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/miami/areas/north-bay-village",
+      "geoid": "1249225",
+      "map_center": [
+        -80.1541085,
+        25.8509204
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/seminole/areas/north-redington-beach",
+      "geoid": "1249725",
+      "map_center": [
+        -82.8194911,
+        27.8180127
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/miami/areas/olympia-heights",
+      "geoid": "1251475",
+      "map_center": [
+        -80.3406296,
+        25.7190823
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/west-palm-beach/areas/palm-beach-shores",
+      "geoid": "1254150",
+      "map_center": [
+        -80.0364984,
+        26.7778267
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/hialeah/areas/palm-springs-north",
+      "geoid": "1254500",
+      "map_center": [
+        -80.3338781,
+        25.93519
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/fort-myers/areas/pine-manor",
+      "geoid": "1257025",
+      "map_center": [
+        -81.8781167,
+        26.5717169
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/seminole/areas/redington-beach",
+      "geoid": "1259725",
+      "map_center": [
+        -82.8099653,
+        27.8129075
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/seminole/areas/redington-shores",
+      "geoid": "1259750",
+      "map_center": [
+        -82.8261811,
+        27.8296834
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/west-palm-beach/areas/royal-palm-estates",
+      "geoid": "1262118",
+      "map_center": [
+        -80.1327759,
+        26.6815146
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/orlando/areas/sky-lake",
+      "geoid": "1266425",
+      "map_center": [
+        -81.3910134,
+        28.461193
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/sarasota/areas/south-gate-ridge",
+      "geoid": "1267450",
+      "map_center": [
+        -82.4975851,
+        27.2875775
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/orlando/areas/southchase",
+      "geoid": "1267270",
+      "map_center": [
+        -81.3896501,
+        28.3942035
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/orlando/areas/taft",
+      "geoid": "1270525",
+      "map_center": [
+        -81.3668074,
+        28.4280055
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/fort-myers/areas/three-oaks",
+      "geoid": "1271758",
+      "map_center": [
+        -81.7951652,
+        26.4745298
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/fort-myers/areas/tice",
+      "geoid": "1271800",
+      "map_center": [
+        -81.8164979,
+        26.6773732
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/orlando/areas/union-park",
+      "geoid": "1273075",
+      "map_center": [
+        -81.2343006,
+        28.5605705
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/orlando/areas/viera-east",
+      "geoid": "1274368",
+      "map_center": [
+        -80.7151273,
+        28.2621199
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/miami/areas/virginia-gardens",
+      "geoid": "1274575",
+      "map_center": [
+        -80.2971683,
+        25.8096371
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/fl/fort-myers/areas/whiskey-creek",
+      "geoid": "1277137",
+      "map_center": [
+        -81.8902482,
+        26.5724174
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ga/savannah/areas/whitemarsh-island",
+      "geoid": "1382636",
+      "map_center": [
+        -81.0111634,
+        32.0322819
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/hi/pearl-city/areas/waipio",
+      "geoid": "1579860",
+      "map_center": [
+        -157.9969149,
+        21.4143596
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/id/pocatello/areas/chubbuck",
+      "geoid": "1614680",
+      "map_center": [
+        -112.4730722,
+        42.9273706
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/il/aurora/areas/boulder-hill",
+      "geoid": "1707419",
+      "map_center": [
+        -88.3337952,
+        41.7115514
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/il/plainfield/areas/crystal-lawns",
+      "geoid": "1717939",
+      "map_center": [
+        -88.171309,
+        41.5672658
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/il/east-alton/areas/hartford",
+      "geoid": "1733279",
+      "map_center": [
+        -90.0836072,
+        38.8146079
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/il/glenview/areas/northfield",
+      "geoid": "1753663",
+      "map_center": [
+        -87.7823122,
+        42.1033967
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/il/aurora/areas/prestbury",
+      "geoid": "1761821",
+      "map_center": [
+        -88.42505,
+        41.7832571
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/in/gary/areas/new-chicago",
+      "geoid": "1852776",
+      "map_center": [
+        -87.2724285,
+        41.5587244
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ks/leawood/areas/mission-hills",
+      "geoid": "2047350",
+      "map_center": [
+        -94.6164469,
+        39.0164746
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/beechwood-village",
+      "geoid": "2105068",
+      "map_center": [
+        -85.6307214,
+        38.2538104
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/graymoor-devondale",
+      "geoid": "2132523",
+      "map_center": [
+        -85.6187174,
+        38.2732276
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/indian-hills",
+      "geoid": "2139304",
+      "map_center": [
+        -85.6694957,
+        38.2814226
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/northfield",
+      "geoid": "2156730",
+      "map_center": [
+        -85.6349659,
+        38.2852797
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/saint-matthews",
+      "geoid": "2167944",
+      "map_center": [
+        -85.6332459,
+        38.2491174
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/saint-regis-park",
+      "geoid": "2167998",
+      "map_center": [
+        -85.6156902,
+        38.2298286
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/covington/areas/southgate",
+      "geoid": "2171976",
+      "map_center": [
+        -84.4683125,
+        39.0637818
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/west-buechel",
+      "geoid": "2181624",
+      "map_center": [
+        -85.6672557,
+        38.1939423
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/covington/areas/wilder",
+      "geoid": "2183172",
+      "map_center": [
+        -84.4776008,
+        39.0405363
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ky/louisville/areas/windy-hills",
+      "geoid": "2183784",
+      "map_center": [
+        -85.6396526,
+        38.2712987
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/la/metairie/areas/bridge-city",
+      "geoid": "2209480",
+      "map_center": [
+        -90.1649409,
+        29.9305026
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/la/monroe/areas/brownsville",
+      "geoid": "2210225",
+      "map_center": [
+        -92.1648209,
+        32.4874475
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/la/metairie/areas/harahan",
+      "geoid": "2232930",
+      "map_center": [
+        -90.2032023,
+        29.9484367
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/la/new-orleans/areas/westwego",
+      "geoid": "2281165",
+      "map_center": [
+        -90.1429277,
+        29.9016841
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/md/rockville/areas/derwood",
+      "geoid": "2422775",
+      "map_center": [
+        -77.1495185,
+        39.1140126
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/md/college-park/areas/east-riverdale",
+      "geoid": "2424650",
+      "map_center": [
+        -76.9081894,
+        38.958124
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/md/silver-spring/areas/langley-park",
+      "geoid": "2445525",
+      "map_center": [
+        -76.9788969,
+        38.9902115
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/md/olney/areas/leisure-world",
+      "geoid": "2446375",
+      "map_center": [
+        -77.0667498,
+        39.1051548
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/md/rockville/areas/north-kensington",
+      "geoid": "2456712",
+      "map_center": [
+        -77.0715735,
+        39.0405613
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mi/kalamazoo/areas/eastwood",
+      "geoid": "2624500",
+      "map_center": [
+        -85.5472239,
+        42.3079191
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mi/lansing/areas/edgemont-park",
+      "geoid": "2624880",
+      "map_center": [
+        -84.5924078,
+        42.7440576
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mi/muskegon/areas/roosevelt-park",
+      "geoid": "2669520",
+      "map_center": [
+        -86.2732332,
+        43.2012264
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mn/minneapolis/areas/crystal",
+      "geoid": "2714158",
+      "map_center": [
+        -93.3613333,
+        45.0366784
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mn/minneapolis/areas/lauderdale",
+      "geoid": "2735738",
+      "map_center": [
+        -93.2024643,
+        44.9952984
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mn/minneapolis/areas/new-brighton",
+      "geoid": "2745430",
+      "map_center": [
+        -93.206864,
+        45.063329
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mn/minneapolis/areas/robbinsdale",
+      "geoid": "2754808",
+      "map_center": [
+        -93.3291887,
+        45.0237276
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mn/minneapolis/areas/saint-anthony",
+      "geoid": "2756680",
+      "map_center": [
+        -93.2174541,
+        45.0313104
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mn/minneapolis/areas/saint-louis-park",
+      "geoid": "2757220",
+      "map_center": [
+        -93.3694553,
+        44.9417392
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mo/florissant/areas/calverton-park",
+      "geoid": "2910612",
+      "map_center": [
+        -90.309954,
+        38.7649091
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mo/o-fallon/areas/lake-saint-louis",
+      "geoid": "2940043",
+      "map_center": [
+        -90.7913314,
+        38.7800072
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mo/o-fallon/areas/saint-paul",
+      "geoid": "2965108",
+      "map_center": [
+        -90.7368743,
+        38.8517319
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/mo/kansas-city/areas/weatherby-lake",
+      "geoid": "2978046",
+      "map_center": [
+        -94.6963981,
+        39.2344471
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ms/biloxi/areas/diberville",
+      "geoid": "2819180",
+      "map_center": [
+        -88.892109,
+        30.4691861
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ms/biloxi/areas/gulf-hills",
+      "geoid": "2829620",
+      "map_center": [
+        -88.8151084,
+        30.4392483
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nc/hickory/areas/saint-stephens",
+      "geoid": "3758730",
+      "map_center": [
+        -81.2652063,
+        35.7647439
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/camden/areas/audubon-park",
+      "geoid": "3402230",
+      "map_center": [
+        -75.088334,
+        39.8973413
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/camden/areas/brooklawn",
+      "geoid": "3408170",
+      "map_center": [
+        -75.1200833,
+        39.8782425
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/camden/areas/collingswood",
+      "geoid": "3414260",
+      "map_center": [
+        -75.0743191,
+        39.9155296
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/east-orange/areas/east-newark",
+      "geoid": "3419360",
+      "map_center": [
+        -74.1617029,
+        40.7504269
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/toms-river/areas/holiday-city-south",
+      "geoid": "3432418",
+      "map_center": [
+        -74.22926,
+        39.9523113
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/toms-river/areas/pine-lake-park",
+      "geoid": "3458830",
+      "map_center": [
+        -74.2551139,
+        40.0016816
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/paterson/areas/prospect-park",
+      "geoid": "3461170",
+      "map_center": [
+        -74.174779,
+        40.9378557
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/nj/toms-river/areas/silver-ridge",
+      "geoid": "3467665",
+      "map_center": [
+        -74.2372573,
+        39.9631092
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/albany/areas/colonie",
+      "geoid": "3617332",
+      "map_center": [
+        -73.832707,
+        42.7195957
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/albany/areas/hampton-manor",
+      "geoid": "3631918",
+      "map_center": [
+        -73.7251872,
+        42.6202705
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/valley-stream/areas/hewlett",
+      "geoid": "3634286",
+      "map_center": [
+        -73.6931467,
+        40.641833
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/buffalo/areas/kenmore",
+      "geoid": "3639232",
+      "map_center": [
+        -78.870469,
+        42.9665666
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/syracuse/areas/lakeland",
+      "geoid": "3640607",
+      "map_center": [
+        -76.2390217,
+        43.0867945
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/beacon/areas/newburgh",
+      "geoid": "3650034",
+      "map_center": [
+        -74.0229708,
+        41.5036681
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/hempstead/areas/north-merrick",
+      "geoid": "3653264",
+      "map_center": [
+        -73.5616126,
+        40.6867318
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/harrison/areas/port-chester",
+      "geoid": "3659223",
+      "map_center": [
+        -73.6684013,
+        41.0047026
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/binghamton/areas/port-dickinson",
+      "geoid": "3659245",
+      "map_center": [
+        -75.8962675,
+        42.1340516
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/schenectady/areas/scotia",
+      "geoid": "3665893",
+      "map_center": [
+        -73.9634291,
+        42.8369936
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/uniondale/areas/south-hempstead",
+      "geoid": "3669188",
+      "map_center": [
+        -73.6215989,
+        40.6818747
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ny/syracuse/areas/westvale",
+      "geoid": "3681127",
+      "map_center": [
+        -76.2154681,
+        43.0397949
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/cherry-grove",
+      "geoid": "3913848",
+      "map_center": [
+        -84.3216024,
+        39.0830473
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/deer-park",
+      "geoid": "3921266",
+      "map_center": [
+        -84.3988374,
+        39.2057379
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/dent",
+      "geoid": "3921742",
+      "map_center": [
+        -84.6602602,
+        39.1870049
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/groesbeck",
+      "geoid": "3932536",
+      "map_center": [
+        -84.5965159,
+        39.22853
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/columbus/areas/huber-ridge",
+      "geoid": "3936624",
+      "map_center": [
+        -82.916464,
+        40.0900396
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/lockland",
+      "geoid": "3944366",
+      "map_center": [
+        -84.455698,
+        39.2275493
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/mount-healthy",
+      "geoid": "3952752",
+      "map_center": [
+        -84.5469294,
+        39.2349124
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/newtown",
+      "geoid": "3955678",
+      "map_center": [
+        -84.3504861,
+        39.1233853
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/youngstown/areas/poland",
+      "geoid": "3963954",
+      "map_center": [
+        -80.6124056,
+        41.0203109
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/akron/areas/portage-lakes",
+      "geoid": "3964136",
+      "map_center": [
+        -81.5365578,
+        41.006249
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cleveland/areas/richmond-heights",
+      "geoid": "3966894",
+      "map_center": [
+        -81.500594,
+        41.5613415
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/rossmoyne",
+      "geoid": "3968714",
+      "map_center": [
+        -84.3868972,
+        39.2149653
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/saint-bernard",
+      "geoid": "3969470",
+      "map_center": [
+        -84.4943528,
+        39.1720099
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/akron/areas/sawyerwood",
+      "geoid": "3970618",
+      "map_center": [
+        -81.4417422,
+        41.0342889
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cuyahoga-falls/areas/silver-lake",
+      "geoid": "3972494",
+      "map_center": [
+        -81.4593965,
+        41.158471
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/cincinnati/areas/skyline-acres",
+      "geoid": "3972648",
+      "map_center": [
+        -84.5659142,
+        39.22853
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/columbus/areas/urbancrest",
+      "geoid": "3979100",
+      "map_center": [
+        -83.0873558,
+        39.9012921
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/oh/euclid/areas/willowick",
+      "geoid": "3985638",
+      "map_center": [
+        -81.4686664,
+        41.6355561
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/or/beaverton/areas/cedar-mill",
+      "geoid": "4112150",
+      "map_center": [
+        -122.8046423,
+        45.5351978
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/or/lake-oswego/areas/durham",
+      "geoid": "4121250",
+      "map_center": [
+        -122.7583382,
+        45.3921968
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/or/beaverton/areas/rockcreek",
+      "geoid": "4163010",
+      "map_center": [
+        -122.8849606,
+        45.5558985
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/or/gresham/areas/wood-village",
+      "geoid": "4183950",
+      "map_center": [
+        -122.4177651,
+        45.5383015
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/wilkes-barre/areas/ashley",
+      "geoid": "4203272",
+      "map_center": [
+        -75.8993289,
+        41.213933
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/pittsburgh/areas/aspinwall",
+      "geoid": "4203320",
+      "map_center": [
+        -79.904346,
+        40.4932577
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/pittsburgh/areas/brentwood",
+      "geoid": "4208416",
+      "map_center": [
+        -79.9746016,
+        40.3735961
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/colony-park",
+      "geoid": "4215368",
+      "map_center": [
+        -75.9773065,
+        40.3510004
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/philadelphia/areas/colwyn",
+      "geoid": "4215432",
+      "map_center": [
+        -75.2546954,
+        39.9118101
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/philadelphia/areas/darby",
+      "geoid": "4218152",
+      "map_center": [
+        -75.2638065,
+        39.9217504
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/pittsburgh/areas/edgewood",
+      "geoid": "4222520",
+      "map_center": [
+        -79.8832291,
+        40.4305911
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/wilkes-barre/areas/edwardsville",
+      "geoid": "4222672",
+      "map_center": [
+        -75.9080803,
+        41.261606
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/johnstown/areas/elim",
+      "geoid": "4222976",
+      "map_center": [
+        -78.9434695,
+        40.298905
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/pittsburgh/areas/enlow",
+      "geoid": "4223720",
+      "map_center": [
+        -80.228924,
+        40.4541398
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/wilkes-barre/areas/forty-fort",
+      "geoid": "4226880",
+      "map_center": [
+        -75.8765183,
+        41.2823457
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/johnstown/areas/geistown",
+      "geoid": "4228720",
+      "map_center": [
+        -78.8737026,
+        40.2943389
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/pittsburgh/areas/heidelberg",
+      "geoid": "4233592",
+      "map_center": [
+        -80.0922974,
+        40.3906523
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/laureldale",
+      "geoid": "4241768",
+      "map_center": [
+        -75.9161851,
+        40.3894919
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/erie/areas/lawrence-park",
+      "geoid": "4241992",
+      "map_center": [
+        -80.0218531,
+        42.1491349
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/lincoln-park",
+      "geoid": "4243496",
+      "map_center": [
+        -75.9896799,
+        40.3154402
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/mount-penn",
+      "geoid": "4251760",
+      "map_center": [
+        -75.8876065,
+        40.3303437
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/muhlenberg-park",
+      "geoid": "4252216",
+      "map_center": [
+        -75.9385755,
+        40.3868442
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/campbelltown/areas/palmdale",
+      "geoid": "4257648",
+      "map_center": [
+        -76.6228848,
+        40.2962702
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/pennside",
+      "geoid": "4259176",
+      "map_center": [
+        -75.876716,
+        40.3374181
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/saint-lawrence",
+      "geoid": "4267304",
+      "map_center": [
+        -75.8684787,
+        40.3264341
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/pittsburgh/areas/sharpsburg",
+      "geoid": "4269776",
+      "map_center": [
+        -79.9238744,
+        40.4942857
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/johnstown/areas/southmont",
+      "geoid": "4272344",
+      "map_center": [
+        -78.9323764,
+        40.3107198
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/york/areas/spry",
+      "geoid": "4273528",
+      "map_center": [
+        -76.686984,
+        39.9130856
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/reading/areas/stony-creek-mills",
+      "geoid": "4274448",
+      "map_center": [
+        -75.863864,
+        40.3498148
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/wilkes-barre/areas/swoyersville",
+      "geoid": "4275832",
+      "map_center": [
+        -75.8789937,
+        41.2982589
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/scranton/areas/throop",
+      "geoid": "4276648",
+      "map_center": [
+        -75.6054935,
+        41.4440695
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/state-college/areas/toftrees",
+      "geoid": "4277016",
+      "map_center": [
+        -77.8838861,
+        40.8272221
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/harrisburg/areas/west-fairview",
+      "geoid": "4282920",
+      "map_center": [
+        -76.9180558,
+        40.2779214
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/pa/harrisburg/areas/wormleysburg",
+      "geoid": "4286528",
+      "map_center": [
+        -76.9086209,
+        40.2604437
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/sc/beaufort/areas/burton",
+      "geoid": "4510360",
+      "map_center": [
+        -80.7325211,
+        32.4106085
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/sc/columbia/areas/saint-andrews",
+      "geoid": "4562395",
+      "map_center": [
+        -81.0883117,
+        34.0514594
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/tx/missouri-city/areas/fifth-street",
+      "geoid": "4825795",
+      "map_center": [
+        -95.5498605,
+        29.5996088
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/tx/sugar-land/areas/meadows-place",
+      "geoid": "4847337",
+      "map_center": [
+        -95.589812,
+        29.6535236
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/tx/wylie/areas/saint-paul",
+      "geoid": "4864220",
+      "map_center": [
+        -96.5562227,
+        33.0428727
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/tx/pasadena/areas/shoreacres",
+      "geoid": "4867688",
+      "map_center": [
+        -95.0199423,
+        29.6207081
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/tx/pasadena/areas/taylor-lake-village",
+      "geoid": "4871960",
+      "map_center": [
+        -95.0572866,
+        29.5771055
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/ut/riverside/areas/garland",
+      "geoid": "4928150",
+      "map_center": [
+        -112.1743692,
+        41.7353261
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/va/alexandria/areas/franconia",
+      "geoid": "5129552",
+      "map_center": [
+        -77.1539214,
+        38.7695769
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/vancouver/areas/barberton",
+      "geoid": "5304195",
+      "map_center": [
+        -122.6112484,
+        45.7136936
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/bothell/areas/brier",
+      "geoid": "5307940",
+      "map_center": [
+        -122.2704072,
+        47.7928037
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/kent/areas/covington",
+      "geoid": "5315290",
+      "map_center": [
+        -122.1022826,
+        47.3658912
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/tacoma/areas/fircrest",
+      "geoid": "5323970",
+      "map_center": [
+        -122.5157238,
+        47.2330108
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/vancouver/areas/lake-shore",
+      "geoid": "5337830",
+      "map_center": [
+        -122.6924251,
+        45.69123
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/hobart/areas/maple-valley",
+      "geoid": "5343150",
+      "map_center": [
+        -122.0393864,
+        47.3695026
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/bothell/areas/mill-creek-east",
+      "geoid": "5345870",
+      "map_center": [
+        -122.1915457,
+        47.8372999
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/hobart/areas/mirrormont",
+      "geoid": "5346215",
+      "map_center": [
+        -121.9953184,
+        47.4673903
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/bremerton/areas/parkwood",
+      "geoid": "5353440",
+      "map_center": [
+        -122.5934545,
+        47.5327771
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/lynnwood/areas/picnic-point",
+      "geoid": "5354213",
+      "map_center": [
+        -122.3155198,
+        47.8788006
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/yakima/areas/union-gap",
+      "geoid": "5373290",
+      "map_center": [
+        -120.5119912,
+        46.5551347
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wa/tacoma/areas/wollochet",
+      "geoid": "5379555",
+      "map_center": [
+        -122.5759244,
+        47.2869148
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wi/milwaukee/areas/fox-point",
+      "geoid": "5527075",
+      "map_center": [
+        -87.9009078,
+        43.1540486
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wi/racine/areas/wind-point",
+      "geoid": "5587700",
+      "map_center": [
+        -87.7704435,
+        42.7833228
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wv/bradley/areas/mount-hope",
+      "geoid": "5456404",
+      "map_center": [
+        -81.1872097,
+        37.9007974
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wv/charleston/areas/rand",
+      "geoid": "5466892",
+      "map_center": [
+        -81.5657535,
+        38.282669
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    },
+    {
+      "url": "/internet/wv/morgantown/areas/star-city",
+      "geoid": "5476516",
+      "map_center": [
+        -79.986383,
+        39.6586697
+      ],
+      "status": "VERIFIED_2025_CENSUS_PLACE_OUTLINE",
+      "old_source_zips_preserved": true,
+      "redirect_authorized": false
+    }
+  ]
+}

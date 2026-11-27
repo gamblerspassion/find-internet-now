@@ -1,0 +1,8 @@
+{
+  "name": "find-internet-now-functions",
+  "private": true,
+  "engines": {"node": ">=22.16.0 <23", "npm": ">=10.9.2 <11"},
+  "packageManager": "npm@10.9.2",
+  "scripts": {"test": "node --test tests/*.test.mjs", "install:frontend": "npm --prefix frontend ci"},
+  "dependencies": {"@netlify/blobs": "11.1.9"}
+}

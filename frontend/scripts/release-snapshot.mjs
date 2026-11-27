@@ -1,0 +1,6 @@
+/** Release-bound source/data identity. The approval itself is deliberately excluded. */
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const skip=new Set(['src/seo/publication-approval.json','scripts/generated-ssr-template.mjs','../netlify/functions/fin-render.js']);
+function* walk(p){const abs=path.join(root,p);if(!fs.existsSync(abs))return;const st=fs.statSync(abs);if(st.isFile()){if(!skip.has(p))yield p;return;}for(const e of fs.readdirSync(abs).sort())yield* walk(path.posix.join(p,e));}
+export function releaseSnapshot(){const hash=createHash('sha256');let files=0,bytes=0;for(const p of ['src','public','scripts','workers','plugins','package.json','package-lock.json','craco.config.js','tsconfig.json','tailwind.config.js','postcss.config.js','../netlify','../netlify.toml','../package.json','../package-lock.json'].flatMap(p=>[...walk(p)]).sort()){const b=fs.readFileSync(path.join(root,p));hash.update(p+'\0'+createHash('sha256').update(b).digest('hex')+'\n');files++;bytes+=b.length;}return {sha256:hash.digest('hex'),files,bytes};}

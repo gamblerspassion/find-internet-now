@@ -1,0 +1,17 @@
+{
+  "cities": 26702,
+  "exact_unique_lead_headlines": 19727,
+  "exact_unique_lead_details": 22278,
+  "distinct_full_city_finding_digest": 26357,
+  "median_finding_words": 148.0,
+  "min_finding_words": 0,
+  "max_finding_words": 341,
+  "content_action_counts": {
+    "EXPAND_UNIQUE_LOCAL_RESEARCH": 1672,
+    "SOURCE_DENSE_PENDING_RENDER_EDITORIAL_QA": 23769,
+    "RESEARCH_SOURCE_NEEDED": 337,
+    "MULTI_ZIP_EDITORIAL_SYNTHESIS_REVIEW": 580,
+    "IMPROVE_LEAD_WITH_DISTINCT_LOCAL_FINDING": 344
+  },
+  "note": "Exact source-detail uniqueness is not an independent editorial or plagiarism judgment; rendered QA and independent local evidence still matter."
+}

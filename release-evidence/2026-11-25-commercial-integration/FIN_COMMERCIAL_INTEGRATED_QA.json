@@ -1,0 +1,166 @@
+{
+  "status": "STAGING_ONLY_NOT_DEPLOYABLE",
+  "frontend_regression": {
+    "tests": 612,
+    "pass": 591,
+    "fail": 21,
+    "skipped": 0
+  },
+  "remaining_failed_test_titles": [
+    "106 - all 1,258 stable identity outlines and 14 added source routes have matching records",
+    "107 - nationwide new local shopping options reproduce original market counts and all locality points retain existing research",
+    "110 - all 291 research gap dispositions preserve original eligibility and recover only authentic V11 speed rows or real related research",
+    "121 - ZIP options can bridge to original brand plans and request intake even without a market match",
+    "123 - worker supports every published national JSON and CSV data path",
+    "136 - local plan requests and provider-city/state examples use their actual state",
+    "158 - all neighborhood research focus selections originate in existing source profiles and mapped geography",
+    "164 - restored lookup-only ZIP candidates reproduce the existing source-quality rule without changing migrations or providers",
+    "363 - order dialog preserves provider plan family and does not market archived prices as live",
+    "380 - order form prioritizes verified current partner price tiers over archived price samples",
+    "459 - all 566 verified independent place identities have one Phase 2 route",
+    "89 - tests/phase2-wave2-city-evidence.test.mjs",
+    "466 - every geographic intersection has an actual mapped geometry and bounded area share, never serviceability",
+    "467 - all 41,730 ZIPs and all new city draft search routes are preserved",
+    "468 - all ZIP mapped links resolve to an actual positive intersection and do not redirect",
+    "92 - tests/phase3-neighborhood-guides.test.mjs",
+    "497 - all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope",
+    "501 - national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records",
+    "505 - every saved named peer comparison matches original source and locked city geography",
+    "520 - city checkout preserves only validated ZIP context, not arbitrary URL inputs or state-level ZIPs",
+    "542 - provider page has visible price cards, FAQs, consumer comparisons and order handoff"
+  ],
+  "targeted_commercial_and_checkout_tests": {
+    "pass": 20,
+    "fail": 0
+  },
+  "backend_mock_inquiry_test": {
+    "pass": 1,
+    "fail": 0
+  },
+  "production_build": "blocked: craco missing",
+  "live_delivery": "not performed",
+  "locked_manifest_sha256": "dce54aa0dd719a02b9892dbc5df1a24a24ff2b8257acfe07e43db71db859893e",
+  "city_reach": {
+    "locked_city_count": 28698,
+    "processed": 28698,
+    "unique_routes": 28698,
+    "unique_associated_zips": 39318,
+    "candidate_wired_zip_count": 19175,
+    "city_candidates": 28698,
+    "wired_candidate_cities": 16279,
+    "non_satellite_candidate_cities": 27592,
+    "dsl_candidate_cities": 6863,
+    "featured_candidate_cities": 26780,
+    "featured_wired_cities": 14782,
+    "draft_request_only_count": 1918,
+    "draft_wired_candidate_count": 1498,
+    "no_zip_count": 0,
+    "missing_overview": [],
+    "territory_review_city_program_pairs": 14,
+    "source_publication_status": "STAGING_ONLY",
+    "public_authorized": false,
+    "qualification": "candidate screening across associated ZIPs only; current sales channel and household reach not verified; draft pages remain request-only",
+    "provider": [
+      {
+        "program": "starlink",
+        "provider": "Starlink",
+        "candidate_cities": 28698,
+        "wired_cities": 0,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 1918,
+        "unique_associated_zips": 39318
+      },
+      {
+        "program": "t-mobile-home-internet",
+        "provider": "T-Mobile Home Internet",
+        "candidate_cities": 27049,
+        "wired_cities": 0,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 1912,
+        "unique_associated_zips": 31376
+      },
+      {
+        "program": "att-internet-air",
+        "provider": "AT&T Internet Air",
+        "candidate_cities": 23300,
+        "wired_cities": 0,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 1799,
+        "unique_associated_zips": 27173
+      },
+      {
+        "program": "frontier",
+        "provider": "Frontier",
+        "candidate_cities": 6162,
+        "wired_cities": 6162,
+        "dsl_cities": 3368,
+        "draft_address_request_only_cities": 485,
+        "unique_associated_zips": 6571
+      },
+      {
+        "program": "brightspeed",
+        "provider": "Brightspeed",
+        "candidate_cities": 4284,
+        "wired_cities": 4284,
+        "dsl_cities": 2865,
+        "draft_address_request_only_cities": 257,
+        "unique_associated_zips": 4386
+      },
+      {
+        "program": "att-fiber",
+        "provider": "AT&T Fiber",
+        "candidate_cities": 4090,
+        "wired_cities": 4090,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 806,
+        "unique_associated_zips": 5940
+      },
+      {
+        "program": "kinetic",
+        "provider": "Kinetic",
+        "candidate_cities": 2891,
+        "wired_cities": 2891,
+        "dsl_cities": 1150,
+        "draft_address_request_only_cities": 128,
+        "unique_associated_zips": 3004
+      },
+      {
+        "program": "optimum",
+        "provider": "Optimum",
+        "candidate_cities": 1700,
+        "wired_cities": 1700,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 186,
+        "unique_associated_zips": 1896
+      },
+      {
+        "program": "verizon-fios",
+        "provider": "Verizon Fios",
+        "candidate_cities": 1414,
+        "wired_cities": 1414,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 290,
+        "unique_associated_zips": 1608
+      },
+      {
+        "program": "t-mobile-fiber",
+        "provider": "T-Mobile Fiber",
+        "candidate_cities": 967,
+        "wired_cities": 967,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 195,
+        "unique_associated_zips": 1201
+      },
+      {
+        "program": "xfinity",
+        "provider": "Xfinity",
+        "candidate_cities": 414,
+        "wired_cities": 414,
+        "dsl_cities": 0,
+        "draft_address_request_only_cities": 29,
+        "unique_associated_zips": 497
+      }
+    ]
+  },
+  "test_contract_updates": "Original tests copied under original-tests. Updated T-Mobile featured policy and ordering, CommonJS test-loader dependency resolution, scoped plan retention, and obsolete Resend test to acknowledged Sheets delivery. Remaining historical evidence, geography, and source-pattern regressions retained."
+}

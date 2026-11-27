@@ -1,0 +1,25 @@
+{
+  "total": 330,
+  "approved": 256,
+  "held": 74,
+  "territory_hold": 39,
+  "single_city": 27,
+  "limited_multicity_evidence": 8,
+  "source_candidates": 287,
+  "recovered_from_previous_release": 22,
+  "cross_city_source_pairs_verified": 255,
+  "small_sample_error": 0,
+  "wrong_link_approval": 0,
+  "metadata_too_long": 0,
+  "duplicate_meta": 0,
+  "flagged_limited_zip_variations": 491,
+  "unique_approved_descriptions": 256,
+  "approved_release_total": 42184,
+  "hold_reasons": {
+    "HOLD_DUPLICATES_SINGLE_CITY_PAGE": 27,
+    "HOLD_OUTSIDE_SPECTRUM_OH_PROGRAM": 39,
+    "HOLD_LACKS_DISTINCT_MULTI_CITY_EVIDENCE": 8
+  },
+  "provenance": "November 19 V9 source with content Passes 1–7, FCC 2025-12-31 source period",
+  "production_render_qa": false
+}

@@ -1,0 +1,13 @@
+{
+  "state": "VA",
+  "source_rows_scanned": 839498,
+  "source_rows_joined": 839469,
+  "source_rows_unmapped": 29,
+  "mapped_zctas": 902,
+  "provider_technology_zip_records": 8557,
+  "compressed_objects": 32,
+  "compressed_bytes": 91798,
+  "low_speed_records_below_100mbps": 1700,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

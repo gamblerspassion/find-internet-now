@@ -1,0 +1,10 @@
+{
+  "source_states": 55,
+  "source_brand_state_pairs": 330,
+  "index_candidates": 268,
+  "lookup_only": 62,
+  "comparisons_selected": 4657,
+  "no_statewide_household_aggregation": true,
+  "retail_offer_inference": false,
+  "source": "provider-cities current approved local evidence"
+}

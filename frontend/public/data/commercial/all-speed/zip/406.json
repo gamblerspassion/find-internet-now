@@ -1,0 +1,1 @@
+{"schema":"fin-all-speed-zip-overlay-v1","markets":{"40601":{"state":"KY","city":"Frankfort","upsert":[{"provider":"Kinetic","provider_id":"kinetic","technology":"dsl","rank":3,"address_qualified":false,"status":"area_candidate","order_href":null,"source_basis":"FCC direct positive network report; existing partner program; order request only"}],"exclude":[]}}}

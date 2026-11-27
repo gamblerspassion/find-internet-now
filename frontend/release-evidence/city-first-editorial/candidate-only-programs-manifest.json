@@ -1,0 +1,176 @@
+{
+  "schema": "fin-city-candidate-only-options-v1",
+  "date": "2026-11-23",
+  "stats": {
+    "rosterCities": 26702,
+    "rosterStates": 51,
+    "originalDirectCitiesBefore": 26382,
+    "originalDirectCitiesAfter": 26382,
+    "candidateOnlyCities": 320,
+    "candidateOnlyZipPrograms": 390,
+    "candidateOnlyMultiProgramCities": 62,
+    "candidateOnlyWiredCities": 61,
+    "candidateOnlySatelliteOnly": 258,
+    "unsupportedCandidateRows": 0,
+    "xfinityOutOfScopeSkipped": 2,
+    "spectrumOutOfScopeSkipped": 0,
+    "rewrittenStates": 0
+  },
+  "sample": [
+    {
+      "path": "/internet/al/bon-air",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/brookside",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/green-pond",
+      "programs": [
+        "att-fiber",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/kansas",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/loachapoka",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/mount-meigs",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/watson",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/al/westover",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ar/beirne",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ar/little-rock-air-force-base",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/az/higley",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/az/rillito",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/altaville",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/camp-meeker",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/edwards",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/finley",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/goshen",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/mount-hermon",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/sunset-beach",
+      "programs": [
+        "frontier",
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/verdugo-city",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/villa-grande",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ca/woodland-hills",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/co/dupont",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/co/lucerne",
+      "programs": [
+        "starlink"
+      ]
+    },
+    {
+      "path": "/internet/ct/canton-center",
+      "programs": [
+        "frontier",
+        "starlink"
+      ]
+    }
+  ],
+  "provenance": "Existing public/data/commercial-candidates ZIP entries, matched to locked V1 city ZIPs and owner partner catalog",
+  "safeguards": "Separate from direct-network cities. Never counted as original local editorial findings or city SEO approval; Xfinity scope OH/IN, Spectrum established sales market. No redirects/indexing changes."
+}

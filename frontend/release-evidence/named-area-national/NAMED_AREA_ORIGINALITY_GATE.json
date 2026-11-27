@@ -1,0 +1,11 @@
+{
+  "total_named_drafts": 6854,
+  "parent_city_plus_ZIP_context_groups": 3647,
+  "rows_in_duplicated_context_groups": 4511,
+  "excess_rows_beyond_one_per_shared_ZIP_context": 3207,
+  "duplicated_context_group_count": 1304,
+  "single_name_context_rows": 2343,
+  "verified_neighborhood_geographic_identities": 0,
+  "ready_for_indexing": 0,
+  "decision": "Do not auto-canonicalize unrelated real neighborhood names to one random group member. First verify geometry and independent facts, then retain distinct pages, consolidate, or city-anchor."
+}

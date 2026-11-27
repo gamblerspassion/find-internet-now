@@ -1,0 +1,18 @@
+{
+  "frontend/public/robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+  "frontend/scripts/html-crawl-contract.mjs": "216c10b566f4e0131bd95bdee1510c949f53ff8e2179de64374e475d09f46df0",
+  "frontend/scripts/audit-rendered-html.mjs": "4fe7466f911be1b3783864395b742630599b8aef87c490edbeee68e9836502b8",
+  "frontend/scripts/seo-render-audit-entry.jsx": "b166708ed419489b172b09c3ffc949994a521dff96aca64d43972b4d3f138754",
+  "frontend/scripts/build-national.mjs": "6cfd8eaf31c17f58030b482580c89a56d506b469efeb8496efaee4937a5e9f3b",
+  "frontend/scripts/prerender.mjs": "88adb83a230b32bd1d98b79ff65ff0fb9c6437113c3212d3657f86652a29eb00",
+  "frontend/scripts/publication-release.mjs": "bfe5a0c5c0c185e163e5e60733380811a7eb1be8174b863905cdd1dda7f144d4",
+  "frontend/tests/phase7-crawler-access.test.mjs": "3d5ddf408f3a00b0d6ce111365aef72589d5d15f20283fc4d2f974bbf1bec4f1",
+  "FIN_Phase7_Crawler_Access_Report_2026-11-26.md": "42f6ae0c9190837a986e3ad33f58c2aaa2e577966961645579e22018615ab2d0",
+  "verification/phase7-crawler-access/backend.log": "9239260ed4a63ffa189ecf8f3bc7b7f296ab28327c0c02573ea5783bafe1f1ab",
+  "verification/phase7-crawler-access/crawl-inventory.json": "0d266be97c48427cf5942b5fcdd865676267d262b34f0452fbba0b1d56030e5d",
+  "verification/phase7-crawler-access/focused.log": "5f68bf21f5939732ddf690754c641b8d164f203d7012448d9593f6be504e7fea",
+  "verification/phase7-crawler-access/national-data.json": "6f286d71cf4246caf973ced0094b261d9a905b5113b39996e531f71943d548ce",
+  "verification/phase7-crawler-access/public-gate-attempt.log": "1752c2cf6dde93a083739f4d18ef70d478fab1ce872be712942408f1a74fcf5c",
+  "verification/phase7-crawler-access/regression.log": "27f0cc44f956f1fe5462f9001a05853a73cb977dcd924b56921f791651504e8f",
+  "verification/phase7-crawler-access/rendered-html-attempt.log": "19bd3a8c239a1d2cc1eb193c109a12bf2fc95a95908a8b8ea2a142536b2a946a"
+}

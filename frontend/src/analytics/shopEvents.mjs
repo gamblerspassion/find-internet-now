@@ -1,0 +1,97 @@
+/** First-party event contract: ZIP, provider, and conversion path; never customer PII. */
+const ALLOWED = new Set(["location_search", "results_viewed", "provider_selected", "map_provider_selected", "price_examples_opened", "offer_selected", "provider_plan_selected", "comparison_request_opened", "provider_checkout_handoff", "city_offer_filter", "request_opened", "request_received", "request_failed"]);
+const SAFE_FIELDS = ["zip", "state", "providerId", "programId", "planId", "category", "page", "intent", "destination", "compareA", "compareB", "entryPoint", "mapAssisted", "device", "receipt"];
+const KEY = "fin_checkout_attribution_v1";
+const SESSION_KEY = "fin_shop_session_v1";
+
+function landingFamily(path = "") {
+  if (/^\/zip\/\d{5}\/?$/.test(path)) return "zip";
+  if (/^\/internet\/[a-z]{2}\/[^/]+\/[^/]+\/?$/i.test(path)) return "provider-city";
+  if (/^\/internet\/[a-z]{2}\/[^/]+\/?$/i.test(path)) return "city";
+  if (/^\/internet\/[a-z]{2}\/?$/i.test(path)) return "state";
+  if (/^\/providers\/[^/]+\/[^/]+\/?$/i.test(path)) return "provider-state";
+  if (/^\/providers\/[^/]+\/?$/i.test(path)) return "provider";
+  if (/^\/compare\//.test(path)) return "comparison";
+  if (["/moving", "/lower-bill", "/disconnected"].includes(path)) return "intent";
+  if (path === "/" || path === "") return "home";
+  return "other";
+}
+/** First-party, anonymous session category and landing page family; no address or referrer URL. */
+export function currentShopSession() {
+  if (typeof window === "undefined") return { sessionId:"", trafficSource:"unknown", landingFamily:"other" };
+  try {
+    const saved = JSON.parse(window.sessionStorage?.getItem(SESSION_KEY) || "null");
+    if (saved && /^[a-f0-9-]{16,36}$/i.test(saved.sessionId) &&
+      ["organic","paid","referral","direct","unknown"].includes(saved.trafficSource) &&
+      typeof saved.landingFamily === "string") return saved;
+  } catch {}
+  let medium = "", refHost = "";
+  try { medium = new URLSearchParams(window.location?.search || "").get("utm_medium")?.toLowerCase() || ""; } catch {}
+  try { refHost = new URL(window.document?.referrer || "").hostname.toLowerCase(); } catch {}
+  const organicHost = /(^|\.)(google\.[a-z.]+|bing\.com|yahoo\.com|duckduckgo\.com|brave\.com)$/.test(refHost);
+  let trafficSource = ["cpc","ppc","paid","paidsearch","paid_social","display"].includes(medium) ? "paid" :
+    medium === "organic" || organicHost ? "organic" :
+    refHost ? "referral" : "direct";
+  const generated = typeof window.crypto?.randomUUID === "function" ? window.crypto.randomUUID() : "";
+  const session = { sessionId: generated, trafficSource, landingFamily:landingFamily(window.location?.pathname || "") };
+  try { window.sessionStorage?.setItem(SESSION_KEY, JSON.stringify(session)); } catch {}
+  return session;
+}
+const read = () => { try { return JSON.parse(window.sessionStorage?.getItem(KEY) || "null") || {}; } catch { return {}; } };
+const write = obj => { try { window.sessionStorage?.setItem(KEY, JSON.stringify(obj)); } catch {} };
+function deviceType() {
+  try { return typeof window.matchMedia === "function" ? (window.matchMedia("(max-width: 639px)").matches ? "mobile" : "desktop") : "unknown"; } catch { return "unknown"; }
+}
+/** Safe attribution for the existing order request, without contact details. */
+export function currentShopAttribution(zip = "") {
+  if (typeof window === "undefined") return { entryPoint:"direct", mapAssisted:"no", device:"unknown" };
+  const context = read();
+  const sameZip = Boolean(zip && zip === context.zip);
+  const comparison = context.entryPoint === "comparison-page" && !context.zip && context.compareA && context.compareB;
+  return {
+    entryPoint: sameZip || comparison ? (context.entryPoint || "direct") : "direct",
+    mapAssisted: sameZip && context.mapAssisted === "yes" ? "yes" : "no",
+    device: deviceType(),
+    ...(comparison ? { compareA:context.compareA, compareB:context.compareB } : {}),
+  };
+}
+/** A submitted request can be attributed to the map, a card, or a ZIP candidate. */
+export function shopEvent(event, fields = {}) {
+  if (!ALLOWED.has(event)) return false;
+  const payload = { event: "fin_shop", step: event };
+  for (const key of SAFE_FIELDS) {
+    const v = fields[key];
+    if (typeof v === "string" && v.length < 110) payload[key] = v;
+  }
+  if (typeof window === "undefined") return payload;
+  const session = currentShopSession();
+  payload.sessionId = session.sessionId;
+  payload.trafficSource = session.trafficSource;
+  payload.landingFamily = session.landingFamily;
+  const previous = read();
+  const sameZip = Boolean(payload.zip && previous.zip === payload.zip);
+  const comparisonFunnel = previous.entryPoint === "comparison-page" && !previous.zip;
+  let context = sameZip || (comparisonFunnel && event === "request_received") ? previous : { zip: payload.zip || "", mapAssisted: "no", entryPoint: "" };
+  if (event === "comparison_request_opened") {
+    context = { zip:payload.zip||"", mapAssisted:"no", entryPoint:"comparison-page", compareA:payload.compareA||"", compareB:payload.compareB||"" };
+  }
+  if (event === "map_provider_selected") context = { ...context, mapAssisted: "yes" };
+  if (event === "request_opened" || event === "provider_checkout_handoff") {
+    context = { ...context, entryPoint: payload.page || "unknown", providerId: payload.providerId || "" };
+  }
+  if (event === "map_provider_selected" || event === "request_opened" || event === "provider_checkout_handoff" || event === "comparison_request_opened") write(context);
+  if (event === "request_received" || event === "request_failed") {
+    payload.entryPoint = context.entryPoint || "direct";
+    payload.mapAssisted = context.mapAssisted || "no";
+    payload.device = deviceType();
+    if (context.entryPoint === "comparison-page" && context.compareA && context.compareB) {
+      payload.compareA = context.compareA;
+      payload.compareB = context.compareB;
+    }
+    if (event === "request_received") write({ zip:payload.zip || "", mapAssisted:"no", entryPoint:"" });
+  }
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
+  try { window.dispatchEvent(new CustomEvent("fin:shop", {detail:payload})); } catch {}
+  // A tag manager or first-party collector must subscribe to receive these events.
+  return payload;
+}

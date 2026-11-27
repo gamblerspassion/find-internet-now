@@ -1,0 +1,162 @@
+{
+  "schema": "fin.city-meaningful-choice-quality.v1",
+  "national_statistics": {
+    "source_seo_city_candidates": 2585,
+    "city_quality_candidate": 2495,
+    "city_editorial_review": 90,
+    "source_supported_brand_comparisons": 2233
+  },
+  "samples_editorial_hold": [
+    {
+      "state": "AK",
+      "slug": "prudhoe-bay",
+      "city": "Prudhoe Bay",
+      "zips": 2
+    },
+    {
+      "state": "AK",
+      "slug": "ninilchik",
+      "city": "Ninilchik",
+      "zips": 2
+    },
+    {
+      "state": "AK",
+      "slug": "unalaska",
+      "city": "Unalaska",
+      "zips": 2
+    },
+    {
+      "state": "AK",
+      "slug": "fairbanks",
+      "city": "Fairbanks",
+      "zips": 5
+    },
+    {
+      "state": "AK",
+      "slug": "anderson",
+      "city": "Anderson",
+      "zips": 2
+    },
+    {
+      "state": "AK",
+      "slug": "juneau",
+      "city": "Juneau",
+      "zips": 6
+    },
+    {
+      "state": "AK",
+      "slug": "sitka",
+      "city": "Sitka",
+      "zips": 2
+    },
+    {
+      "state": "AK",
+      "slug": "wrangell",
+      "city": "Wrangell",
+      "zips": 2
+    },
+    {
+      "state": "AL",
+      "slug": "hollins",
+      "city": "Hollins",
+      "zips": 2
+    },
+    {
+      "state": "AR",
+      "slug": "pleasant-grove",
+      "city": "Pleasant Grove",
+      "zips": 2
+    },
+    {
+      "state": "AR",
+      "slug": "wayton",
+      "city": "Wayton",
+      "zips": 2
+    },
+    {
+      "state": "AR",
+      "slug": "mount-judea",
+      "city": "Mount Judea",
+      "zips": 2
+    },
+    {
+      "state": "AR",
+      "slug": "pindall",
+      "city": "Pindall",
+      "zips": 2
+    },
+    {
+      "state": "AR",
+      "slug": "morrow",
+      "city": "Morrow",
+      "zips": 2
+    },
+    {
+      "state": "AZ",
+      "slug": "red-rock",
+      "city": "Red Rock",
+      "zips": 3
+    },
+    {
+      "state": "AZ",
+      "slug": "sun-city",
+      "city": "Sun City",
+      "zips": 3
+    },
+    {
+      "state": "AZ",
+      "slug": "whitecone",
+      "city": "Whitecone",
+      "zips": 2
+    },
+    {
+      "state": "AZ",
+      "slug": "page",
+      "city": "Page",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "big-creek",
+      "city": "Big Creek",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "north-fork",
+      "city": "North Fork",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "lockwood",
+      "city": "Lockwood",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "ruth",
+      "city": "Ruth",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "junction-city",
+      "city": "Junction City",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "happy-camp",
+      "city": "Happy Camp",
+      "zips": 2
+    },
+    {
+      "state": "CA",
+      "slug": "chilcoot-vinton",
+      "city": "Chilcoot-Vinton",
+      "zips": 2
+    }
+  ],
+  "note": "Weak cities remain searchable as city lookups but are not automatically published to Google"
+}

@@ -1,0 +1,91 @@
+{
+  "release": "FIN_PROVIDER_JOURNEY_CONTEXT_FIX_2026-11-17",
+  "base": "FIN_COVERAGE_UNIQUENESS_SPECTRUM_FINAL_2026-11-17 full source + MAP_CONVERSION_RANKING_FIX + ZIP_MOBILE_CONVERSION_AND_ORDER_ATTRIBUTION",
+  "changed_files": [
+    {
+      "path": "frontend/src/content/shoppingSearchDestination.mjs",
+      "bytes": 899,
+      "sha256": "886c0fa5e111712746da42baa88ee999d429808da627ae888f4cb41cd3c10a9d"
+    },
+    {
+      "path": "frontend/src/components/search/LocationSearch.jsx",
+      "bytes": 9302,
+      "sha256": "9545f3af9f385a55494f7c1fd34d9141a6acdfbde1cd3725ba635d71ec3a95b3"
+    },
+    {
+      "path": "frontend/src/hooks/useSelection.js",
+      "bytes": 3087,
+      "sha256": "d3a9249e03877f939c1649a9ddacf9507f264b71512680c8e7724305bfcefeaf"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipSections.jsx",
+      "bytes": 17763,
+      "sha256": "d9a6a64f1f586deeb0bb7a78f8642de7d2b2bdd1577a4bed4587cd0c035f68ba"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipPage.jsx",
+      "bytes": 9325,
+      "sha256": "dc645181edbecf15d0ed63d78382b3cbe5f77da8783cf2d39ca3a876e90c4f39"
+    },
+    {
+      "path": "frontend/src/pages/Zip/ZipHero.jsx",
+      "bytes": 7227,
+      "sha256": "8c392aded2ccf6815014c1e69b438d7b376bdc11d50443b9d262c4c5caf634bf"
+    },
+    {
+      "path": "frontend/src/pages/ProviderState/ProviderStatePage.jsx",
+      "bytes": 9588,
+      "sha256": "be21ef2a392c3c1e5abbd80e7f31e64d7f9623b1de122729816c9f68e8c26051"
+    },
+    {
+      "path": "frontend/src/pages/ProviderCity/ProviderCityPage.jsx",
+      "bytes": 14416,
+      "sha256": "98f8b1fed6f8463f68019d003ecffc97425f6732e0beffa97b56a53f9cbab9eb"
+    },
+    {
+      "path": "frontend/src/pages/Provider/ProviderPages.jsx",
+      "bytes": 14939,
+      "sha256": "16e003c558d10a1735e4eabbdb35515df836f4504a460db35eac68478c9951f6"
+    },
+    {
+      "path": "frontend/src/components/providers/ProviderCard.jsx",
+      "bytes": 5472,
+      "sha256": "11ff6b624713151b1f2b52e6e1a346f7b1182b2f89d88d1f935c860d93b0e07f"
+    },
+    {
+      "path": "frontend/tests/provider-journey-continuity.test.mjs",
+      "bytes": 5489,
+      "sha256": "9f2d645c4903c146975b5eb2299cf37b93a93fd08775baaa3301f319d5f3f883"
+    },
+    {
+      "path": "frontend/tests/code-syntax.test.mjs",
+      "bytes": 2792,
+      "sha256": "dcdb1094b5ff457915559527a1849e1548024d733f7f3a8c59eba6f136728ae9"
+    },
+    {
+      "path": "frontend/tests/customer-pricing-journey.test.mjs",
+      "bytes": 3698,
+      "sha256": "92045801af05ed24b9498bfcd505926270bed32c488ff79c2c1ddb48b135c3a4"
+    },
+    {
+      "path": "frontend/tests/manus-local-discovery.test.mjs",
+      "bytes": 5353,
+      "sha256": "17e478ecf69fb95806fa69655ffd1bb19c665d968a7162f3c2c7b64cecdee9ee"
+    },
+    {
+      "path": "frontend/tests/map-conversion-and-partner-rank.test.mjs",
+      "bytes": 3939,
+      "sha256": "e038ef879daab8365fcd089462c8875a8907ced13e4f129a643c4c34bcf8ae2d"
+    }
+  ],
+  "verification": {
+    "regression_tests": 157,
+    "failures": 0,
+    "national_data_errors": 0,
+    "full_browser_build": "not run"
+  },
+  "notes": [
+    "Source only. No new network data, pricing, maps, or Apps Script.",
+    "ZIP product form and tracked Starlink link are reused."
+  ]
+}

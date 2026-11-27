@@ -1,0 +1,15 @@
+{
+  "mappedPages": 10409,
+  "mappedMultiZipPages": 3242,
+  "mappedPagesWithNetwork": 10409,
+  "mappedNetworkRows": 40882,
+  "visiblePeerPages": 13534,
+  "withoutPeerWithMappedNetwork": 511,
+  "sourceNetworkMismatches": 0,
+  "invalidLabels": 255,
+  "invalidInSourceReview": 0,
+  "sharedZipContextGroups": 2338,
+  "pagesSharingZipContext": 12733,
+  "total": 16332,
+  "inventory": 55781
+}

@@ -1,0 +1,107 @@
+{
+  "project_name": "Find Internet Now (FindInternetNow.com)",
+  "app_type": "hybrid content + map web app",
+  "tech_stack": {
+    "framework": "React (CRA, .js / .jsx files)",
+    "styling": "Tailwind CSS + Lucide Icons + Recharts",
+    "map_engine": "MapLibre GL JS 5.6.2 (light vector basemap)",
+    "ui_components": "Radix UI primitives / Shadcn UI (.js variant)"
+  },
+  "typography": {
+    "font_family_heading": "Plus Jakarta Sans, sans-serif",
+    "font_family_body": "Inter, sans-serif",
+    "font_family_mono": "JetBrains Mono, monospace",
+    "hierarchy": {
+      "h1_hero": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B1634] leading-[1.15]",
+      "h2_section": "text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1634]",
+      "h3_subsection": "text-lg sm:text-xl font-semibold text-[#0B1634]",
+      "body_regular": "text-sm sm:text-base font-normal text-[#334155] leading-relaxed",
+      "caption_meta": "text-xs font-medium text-[#64748B]",
+      "mono_data": "font-mono text-xs sm:text-sm font-semibold text-[#0B1634]"
+    }
+  },
+  "colors": {
+    "theme_mode": "Strictly Light Theme (Predominantly White & Off-White)",
+    "palette": {
+      "background_primary": "#FFFFFF",
+      "background_secondary": "#F6F8FC",
+      "background_card": "#FFFFFF",
+      "background_selected": "#EFF6FF",
+      "text_navy_ink": "#0B1634",
+      "text_slate_body": "#334155",
+      "text_muted": "#64748B",
+      "electric_blue_primary": "#2563EB",
+      "electric_blue_hover": "#1D4ED8",
+      "cyan_accent": "#06B6D4",
+      "cyan_subtle": "#ECFEFF",
+      "warm_orange_highlight": "#F97316",
+      "warm_orange_subtle": "#FFF7ED",
+      "border_default": "#D9E2EE",
+      "border_active": "#2563EB",
+      "status_success": "#2563EB",
+      "status_warning": "#F97316"
+    },
+    "forbidden_colors": [
+      "No green themes (#1B93A4 / #10B981 / green primary)",
+      "No full dark mode site backgrounds (#000000 or #0F172A full page)",
+      "No low contrast gray-on-gray body text"
+    ]
+  },
+  "layout_and_grids": {
+    "split_screen_desktop": {
+      "ratio": "65% Map / 35% Shopping Panel",
+      "map_container": "h-[calc(100vh-64px)] sticky top-[64px] rounded-2xl overflow-hidden border border-[#D9E2EE] shadow-sm",
+      "panel_container": "h-[calc(100vh-64px)] overflow-y-auto px-4 py-6 space-y-6"
+    },
+    "mobile_view": {
+      "pattern": "Map with bottom-sheet drawer & floating Map/List toggle button (fixed bottom-6 center, z-50)",
+      "bottom_sheet": "rounded-t-2xl border-t border-[#D9E2EE] bg-white shadow-2xl p-4"
+    },
+    "content_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "bento_market_grid": "grid grid-cols-1 md:grid-cols-3 gap-6"
+  },
+  "component_design": {
+    "header": {
+      "bg": "bg-white/90 backdrop-blur-md border-b border-[#D9E2EE] sticky top-0 z-40 h-16",
+      "elements": "Brand Logo w/ Cyan-Blue icon badge, Address/ZIP search input inline, Navigation links (Providers, Tech, Research, Compare), Check Availability CTA button"
+    },
+    "provider_cards": {
+      "featured_card": "relative border-2 border-[#2563EB] bg-[#EFF6FF]/60 rounded-xl p-6 shadow-sm hover:shadow-md transition-all",
+      "standard_card": "border border-[#D9E2EE] bg-white rounded-xl p-5 shadow-xs hover:border-[#2563EB] hover:shadow-md transition-all",
+      "wordmark_badge": "inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0B1634] text-white font-black text-sm tracking-wide shadow-xs",
+      "cta_button": "bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold rounded-lg px-4 py-2.5 transition-colors shadow-xs hover:shadow-sm"
+    },
+    "floating_map_controls": {
+      "container": "absolute top-4 right-4 z-20 flex flex-col gap-2 bg-white/95 backdrop-blur-sm border border-[#D9E2EE] rounded-xl p-1.5 shadow-md",
+      "map_legend": "absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-sm border border-[#D9E2EE] rounded-xl p-3 shadow-md text-xs"
+    },
+    "research_charts": {
+      "style": "Clean Recharts horizontal bar and speed comparison charts using #2563EB, #06B6D4, and #F97316 palette",
+      "wrapper": "bg-[#F6F8FC] border border-[#D9E2EE] rounded-xl p-6"
+    }
+  },
+  "key_features_to_build": [
+    "MapLibre GL JS 5.6.2 custom light vector basemap with coverage heatmaps, provider toggle overlays, and interactive pins",
+    "Live address / ZIP search with instant auto-suggestion drop panel and ZIP local market page routing",
+    "Compare Mode (A/B provider layer toggle on map and side-by-side spec comparison table)",
+    "Provider Cards with Featured Provider badge, verified speeds, price lock tags, and direct Check Availability action modal",
+    "Research Findings Hub with speed distribution charts, market concentration indices, price-per-Mbps benchmarks, and neighbor comparisons",
+    "Technology filter chips (Fiber, Cable, Fixed Wireless, 5G Home, Satellite, DSL)",
+    "Interactive FAQ accordion with structured microdata citations and data sources modal"
+  ],
+  "image_urls": {
+    "network_abstract_1": "https://images.unsplash.com/photo-1604869515882-4d10fa4b0492?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxmaWJlciUyMG9wdGljJTIwaW50ZXJuZXQlMjBuZXR3b3JrJTIwbWFwJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3OTQ3MDA3Mzd8MA&ixlib=rb-4.1.0&q=85",
+    "network_wires_2": "https://images.unsplash.com/photo-1683322499436-f4383dd59f5a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHxmaWJlciUyMG9wdGljJTIwaW50ZXJuZXQlMjBuZXR3b3JrJTIwbWFwJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3OTQ3MDA3Mzd8MA&ixlib=rb-4.1.0&q=85",
+    "datacenter_ports_3": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHw0fHxmaWJlciUyMG9wdGljJTIwaW50ZXJuZXQlMjBuZXR3b3JrJTIwbWFwJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3OTQ3MDA3Mzd8MA&ixlib=rb-4.1.0&q=85"
+  },
+  "testing_requirements": {
+    "data_testid_rule": "MUST add data-testid attributes to all interactive elements (buttons, search inputs, tabs, filter chips, provider card CTAs, map toggle buttons). Format: data-testid='kebab-case-name'."
+  },
+  "instructions_to_main_agent": [
+    "Read this JSON configuration to style all components consistently across Find Internet Now.",
+    "Ensure the split-screen map/panel experience on desktop works seamlessly with MapLibre GL JS.",
+    "Use deep navy #0B1634 for headings, electric blue #2563EB for primary actions, cyan #06B6D4 for highlights/tech tags, and warm orange #F97316 for featured/best deal badges.",
+    "All interactive inputs must have visible borders (#D9E2EE) and clear focus rings.",
+    "Attach data-testid to every button, link, search bar, filter chip, and modal switch."
+  ]
+}

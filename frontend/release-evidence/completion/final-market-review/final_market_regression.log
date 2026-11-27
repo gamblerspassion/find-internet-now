@@ -1,0 +1,323 @@
+TAP version 13
+# Subtest: complete retained source candidate list supports a signed subset without enabling production
+ok 1 - complete retained source candidate list supports a signed subset without enabling production
+  ---
+  duration_ms: 201.067555
+  type: 'test'
+  ...
+# Subtest: all 1,258 stable identity outlines and 14 added source routes have matching records
+ok 2 - all 1,258 stable identity outlines and 14 added source routes have matching records
+  ---
+  duration_ms: 117.018548
+  type: 'test'
+  ...
+# Subtest: nationwide new local shopping options reproduce original market counts and all locality points retain existing research
+ok 3 - nationwide new local shopping options reproduce original market counts and all locality points retain existing research
+  ---
+  duration_ms: 3403.90331
+  type: 'test'
+  ...
+# Subtest: commercial territory restrictions apply to all new research display surfaces without modifying original data
+ok 4 - commercial territory restrictions apply to all new research display surfaces without modifying original data
+  ---
+  duration_ms: 0.357279
+  type: 'test'
+  ...
+# Subtest: catalog prices and offer terms remain available; current plans win duplicates without losing distinct catalog tiers
+ok 5 - catalog prices and offer terms remain available; current plans win duplicates without losing distinct catalog tiers
+  ---
+  duration_ms: 1.321314
+  type: 'test'
+  ...
+# Subtest: all 291 research gap dispositions preserve original eligibility and recover only authentic V11 speed rows or real related research
+ok 6 - all 291 research gap dispositions preserve original eligibility and recover only authentic V11 speed rows or real related research
+  ---
+  duration_ms: 788.669156
+  type: 'test'
+  ...
+# Subtest: all 60,593 existing directory entries use the saved coverage ranking with unchanged route membership
+ok 7 - all 60,593 existing directory entries use the saved coverage ranking with unchanged route membership
+  ---
+  duration_ms: 211.043855
+  type: 'test'
+  ...
+# Subtest: geographic research ordering prefers measured intersection or corroborated point, never reorders provider results
+ok 8 - geographic research ordering prefers measured intersection or corroborated point, never reorders provider results
+  ---
+  duration_ms: 0.693948
+  type: 'test'
+  ...
+# Subtest: all neighborhood research focus selections originate in existing source profiles and mapped geography
+ok 9 - all neighborhood research focus selections originate in existing source profiles and mapped geography
+  ---
+  duration_ms: 815.83623
+  type: 'test'
+  ...
+# Subtest: exact retained shortlist, offline sitemap families, public data and stable approval hash agree
+ok 10 - exact retained shortlist, offline sitemap families, public data and stable approval hash agree
+  ---
+  duration_ms: 241.608092
+  type: 'test'
+  ...
+# { states: 55, entries: 2477, changed: 12 }
+# Subtest: featured state city shortcuts use the national coverage ranking and preserve membership
+ok 11 - featured state city shortcuts use the national coverage ranking and preserve membership
+  ---
+  duration_ms: 227.061222
+  type: 'test'
+  ...
+# Subtest: research selector skips suppressed examples instead of losing the whole research section
+ok 12 - research selector skips suppressed examples instead of losing the whole research section
+  ---
+  duration_ms: 0.461497
+  type: 'test'
+  ...
+# Subtest: shopping highlights faithfully use the ZIP network denominators and scope restrictions
+ok 13 - shopping highlights faithfully use the ZIP network denominators and scope restrictions
+  ---
+  duration_ms: 15.827604
+  type: 'test'
+  ...
+# Subtest: all edited JSX parses with TypeScript and source retains scoped order selections
+ok 14 - all edited JSX parses with TypeScript and source retains scoped order selections
+  ---
+  duration_ms: 648.937404
+  type: 'test'
+  ...
+# Subtest: restored lookup-only ZIP candidates reproduce the existing source-quality rule without changing migrations or providers
+ok 15 - restored lookup-only ZIP candidates reproduce the existing source-quality rule without changing migrations or providers
+  ---
+  duration_ms: 4640.302297
+  type: 'test'
+  ...
+# Subtest: local offer cards use the recovered price examples and preselect an existing order request
+ok 16 - local offer cards use the recovered price examples and preselect an existing order request
+  ---
+  duration_ms: 1.816722
+  type: 'test'
+  ...
+# Subtest: city and state pages connect local brand identities to shared plan and FAQ sections
+ok 17 - city and state pages connect local brand identities to shared plan and FAQ sections
+  ---
+  duration_ms: 0.67585
+  type: 'test'
+  ...
+# Subtest: provider-state and provider-city pages keep the selected plan through the same existing sheet intake
+ok 18 - provider-state and provider-city pages keep the selected plan through the same existing sheet intake
+  ---
+  duration_ms: 1.831745
+  type: 'test'
+  ...
+# Subtest: the national market identity files cover all local page families without adding bogus provider pairs
+ok 19 - the national market identity files cover all local page families without adding bogus provider pairs
+  ---
+  duration_ms: 5.502336
+  type: 'test'
+  ...
+# Subtest: every partner program has an explicit independently sourced pricing guide, with no fabricated quote status
+ok 20 - every partner program has an explicit independently sourced pricing guide, with no fabricated quote status
+  ---
+  duration_ms: 1.772897
+  type: 'test'
+  ...
+# Subtest: published plans visibly price the partner card even though a partner candidate is not carrier-checkout sellable
+ok 21 - published plans visibly price the partner card even though a partner candidate is not carrier-checkout sellable
+  ---
+  duration_ms: 0.568088
+  type: 'test'
+  ...
+# Subtest: regional published prices do not pretend to apply to all states
+ok 22 - regional published prices do not pretend to apply to all states
+  ---
+  duration_ms: 0.389178
+  type: 'test'
+  ...
+# Subtest: newer provider-published plan wins its tier in the existing order flow; other Internet4All tiers survive
+ok 23 - newer provider-published plan wins its tier in the existing order flow; other Internet4All tiers survive
+  ---
+  duration_ms: 3.135674
+  type: 'test'
+  ...
+# Subtest: order dialog preserves provider plan family and does not market archived prices as live
+ok 24 - order dialog preserves provider plan family and does not market archived prices as live
+  ---
+  duration_ms: 0.972127
+  type: 'test'
+  ...
+# Subtest: conditional overlap uses exact count bounds, not summed coverage, and keeps separate operators
+ok 25 - conditional overlap uses exact count bounds, not summed coverage, and keeps separate operators
+  ---
+  duration_ms: 1.502909
+  type: 'test'
+  ...
+# Subtest: speed denominator belongs to one original row; anomalous, tiny and inconsistent data rejected
+ok 26 - speed denominator belongs to one original row; anomalous, tiny and inconsistent data rejected
+  ---
+  duration_ms: 0.40367
+  type: 'test'
+  ...
+# Subtest: mapped-area intersections prioritize local examples, never create new ZIP relationships
+ok 27 - mapped-area intersections prioritize local examples, never create new ZIP relationships
+  ---
+  duration_ms: 0.848531
+  type: 'test'
+  ...
+# Subtest: all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope
+ok 28 - all national saved city and neighborhood examples exactly reproduce original ZIP rows and associated source scope
+  ---
+  duration_ms: 4843.006378
+  type: 'test'
+  ...
+# Subtest: new UI source parses and connects only to research surfaces, retaining address and historical scope caveats
+ok 29 - new UI source parses and connects only to research surfaces, retaining address and historical scope caveats
+  ---
+  duration_ms: 478.249793
+  type: 'test'
+  ...
+# Subtest: exact same reporting identity, technology, period and basis; contrast uses independent ZIP denominators
+ok 30 - exact same reporting identity, technology, period and basis; contrast uses independent ZIP denominators
+  ---
+  duration_ms: 1.299783
+  type: 'test'
+  ...
+# Subtest: missing, conflicting, tiny and invalid reports cannot become contrast evidence
+ok 31 - missing, conflicting, tiny and invalid reports cannot become contrast evidence
+  ---
+  duration_ms: 0.204919
+  type: 'test'
+  ...
+# Subtest: national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records
+ok 32 - national city and neighborhood stored contrasts exactly reproduce original FCC ZIP records
+  ---
+  duration_ms: 4612.168902
+  type: 'test'
+  ...
+# Subtest: UI integrates contrast and safe ZIP focus with preserved address eligibility
+ok 33 - UI integrates contrast and safe ZIP focus with preserved address eligibility
+  ---
+  duration_ms: 303.191902
+  type: 'test'
+  ...
+# Subtest: quote scope rejects stale ZIP and state results, keeps selected plan family in original market
+ok 34 - quote scope rejects stale ZIP and state results, keeps selected plan family in original market
+  ---
+  duration_ms: 2.237147
+  type: 'test'
+  ...
+# Subtest: not sure and switched providers never inherit initial provider name
+ok 35 - not sure and switched providers never inherit initial provider name
+  ---
+  duration_ms: 0.173291
+  type: 'test'
+  ...
+# Subtest: submission requires the review step and valid consent; entering a field cannot bypass review
+ok 36 - submission requires the review step and valid consent; entering a field cannot bypass review
+  ---
+  duration_ms: 0.590261
+  type: 'test'
+  ...
+# Subtest: comparison is present at desktop and mobile widths with current price evidence
+ok 37 - comparison is present at desktop and mobile widths with current price evidence
+  ---
+  duration_ms: 0.263187
+  type: 'test'
+  ...
+# Subtest: geographic ZIP widget no longer implies carrier coverage and supports keyboard controls and retry
+ok 38 - geographic ZIP widget no longer implies carrier coverage and supports keyboard controls and retry
+  ---
+  duration_ms: 0.825677
+  type: 'test'
+  ...
+# Subtest: archived plan adapter marks examples as historical
+ok 39 - archived plan adapter marks examples as historical
+  ---
+  duration_ms: 0.166541
+  type: 'test'
+  ...
+# Subtest: explicit provider guide tier survives initial address entry, never a ZIP-scoped offer
+ok 40 - explicit provider guide tier survives initial address entry, never a ZIP-scoped offer
+  ---
+  duration_ms: 0.19254
+  type: 'test'
+  ...
+# Subtest: national source shortlist is unique, city-first, and never a published sitemap
+ok 41 - national source shortlist is unique, city-first, and never a published sitemap
+  ---
+  duration_ms: 146.878317
+  type: 'test'
+  ...
+# Subtest: all migration proposals are held; destination city has original ZIP evidence
+ok 42 - all migration proposals are held; destination city has original ZIP evidence
+  ---
+  duration_ms: 1045.500647
+  type: 'test'
+  ...
+# Subtest: all offline XML files equal shortlist exactly; none are copied to public
+ok 43 - all offline XML files equal shortlist exactly; none are copied to public
+  ---
+  duration_ms: 7.998976
+  type: 'test'
+  ...
+# Subtest: canonical origin and path reject unsafe forms and normalize trailing slash
+ok 44 - canonical origin and path reject unsafe forms and normalize trailing slash
+  ---
+  duration_ms: 0.620176
+  type: 'test'
+  ...
+# Subtest: staging remains noindex even if public env flag is set
+ok 45 - staging remains noindex even if public env flag is set
+  ---
+  duration_ms: 2.794228
+  type: 'test'
+  ...
+# Subtest: future approved route policy is exact, local quality veto cannot be overridden
+ok 46 - future approved route policy is exact, local quality veto cannot be overridden
+  ---
+  duration_ms: 0.203617
+  type: 'test'
+  ...
+# Subtest: SSR handles missing neighborhood as genuine 404 and shares robots gate with client
+ok 47 - SSR handles missing neighborhood as genuine 404 and shares robots gate with client
+  ---
+  duration_ms: 0.222115
+  type: 'test'
+  ...
+# Subtest: Phase 5 research examples follow existing Spectrum display scope without changing source or unrelated evidence
+ok 48 - Phase 5 research examples follow existing Spectrum display scope without changing source or unrelated evidence
+  ---
+  duration_ms: 1.678253
+  type: 'test'
+  ...
+# Subtest: a Spectrum contrast must have both endpoints in scope; other provider comparisons remain intact
+ok 49 - a Spectrum contrast must have both endpoints in scope; other provider comparisons remain intact
+  ---
+  duration_ms: 0.184698
+  type: 'test'
+  ...
+# Subtest: both customer-facing research components use the display policy
+ok 50 - both customer-facing research components use the display policy
+  ---
+  duration_ms: 0.780498
+  type: 'test'
+  ...
+# Subtest: all historical provider price examples preserve a dated snapshot status, qualifiers and no checkout assertions
+ok 51 - all historical provider price examples preserve a dated snapshot status, qualifiers and no checkout assertions
+  ---
+  duration_ms: 1.628259
+  type: 'test'
+  ...
+# Subtest: shopping UI uses established catalog prices, preserves material terms and avoids archival labels
+ok 52 - shopping UI uses established catalog prices, preserves material terms and avoids archival labels
+  ---
+  duration_ms: 0.442909
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6590.229836

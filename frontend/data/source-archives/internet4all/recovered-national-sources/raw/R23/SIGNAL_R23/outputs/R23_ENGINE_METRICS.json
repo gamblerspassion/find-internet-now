@@ -1,0 +1,276 @@
+{
+  "totals": {
+    "postal": 41721,
+    "featured": 4323,
+    "address_only": 37398,
+    "no_network": 8790,
+    "state_files": 56
+  },
+  "network_by_technology": [
+    {
+      "technology": "cable",
+      "records": 21071,
+      "markets": 19044
+    },
+    {
+      "technology": "dsl",
+      "records": 22407,
+      "markets": 18651
+    },
+    {
+      "technology": "fiber",
+      "records": 30291,
+      "markets": 19010
+    },
+    {
+      "technology": "fixed_wireless",
+      "records": 61169,
+      "markets": 31946
+    },
+    {
+      "technology": "satellite",
+      "records": 98056,
+      "markets": 32931
+    }
+  ],
+  "candidates_by_brand": [
+    {
+      "brand": "earthlink",
+      "candidates": 41721,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "starlink",
+      "candidates": 32908,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "viasat",
+      "candidates": 32319,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "att_air",
+      "candidates": 27185,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "xfinity",
+      "candidates": 16250,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "brightspeed",
+      "candidates": 15294,
+      "featured_eligible": 636
+    },
+    {
+      "brand": "frontier",
+      "candidates": 9149,
+      "featured_eligible": 1815
+    },
+    {
+      "brand": "att",
+      "candidates": 5873,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "kinetic",
+      "candidates": 4981,
+      "featured_eligible": 676
+    },
+    {
+      "brand": "optimum",
+      "candidates": 3312,
+      "featured_eligible": 608
+    },
+    {
+      "brand": "verizon",
+      "candidates": 1171,
+      "featured_eligible": 697
+    },
+    {
+      "brand": "metronet",
+      "candidates": 840,
+      "featured_eligible": 0
+    },
+    {
+      "brand": "spectrum",
+      "candidates": 371,
+      "featured_eligible": 199
+    },
+    {
+      "brand": "altafiber",
+      "candidates": 336,
+      "featured_eligible": 142
+    }
+  ],
+  "strategy_distribution": [
+    {
+      "strategy": "LOCAL_MARKET_RESEARCH_PLUS_ADDRESS",
+      "markets": 4323
+    },
+    {
+      "strategy": "NETWORK_DISCOVERY_PLUS_ADDRESS",
+      "markets": 30042
+    },
+    {
+      "strategy": "POSTAL_ADDRESS_FIRST",
+      "markets": 7356
+    }
+  ],
+  "featured_by_brand": [
+    {
+      "leading_brand": "frontier",
+      "markets": 1813
+    },
+    {
+      "leading_brand": "kinetic",
+      "markets": 676
+    },
+    {
+      "leading_brand": "brightspeed",
+      "markets": 634
+    },
+    {
+      "leading_brand": "optimum",
+      "markets": 557
+    },
+    {
+      "leading_brand": "verizon",
+      "markets": 423
+    },
+    {
+      "leading_brand": "spectrum",
+      "markets": 179
+    },
+    {
+      "leading_brand": "altafiber",
+      "markets": 41
+    }
+  ],
+  "reference_gaps": [
+    {
+      "brand": "viasat",
+      "missing_payout": 32319
+    },
+    {
+      "brand": "xfinity",
+      "missing_payout": 16250
+    },
+    {
+      "brand": "brightspeed",
+      "missing_payout": 9462
+    },
+    {
+      "brand": "optimum",
+      "missing_payout": 2353
+    },
+    {
+      "brand": "kinetic",
+      "missing_payout": 694
+    },
+    {
+      "brand": "altafiber",
+      "missing_payout": 152
+    }
+  ],
+  "programs": [
+    {
+      "brand": "altafiber",
+      "program_id": "alfa-direct",
+      "status": "active_address_qualified",
+      "territory_basis": "network_footprint"
+    },
+    {
+      "brand": "att",
+      "program_id": "rsi-att",
+      "status": "pending_activation",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "att_air",
+      "program_id": "rsi-att-air",
+      "status": "pending_activation",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "brightspeed",
+      "program_id": "dsi-brightspeed",
+      "status": "active_address_qualified",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "brightspeed",
+      "program_id": "pv-brightspeed",
+      "status": "research_rate_only",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "earthlink",
+      "program_id": "pv-earthlink",
+      "status": "active_address_qualified",
+      "territory_basis": "national_address_inquiry"
+    },
+    {
+      "brand": "frontier",
+      "program_id": "pv-frontier",
+      "status": "active_address_qualified",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "kinetic",
+      "program_id": "pv-kinetic",
+      "status": "active_address_qualified",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "metronet",
+      "program_id": "dsi-tfiber",
+      "status": "active_field",
+      "territory_basis": "contract_turf"
+    },
+    {
+      "brand": "optimum",
+      "program_id": "pv-optimum",
+      "status": "active_address_qualified",
+      "territory_basis": "national_network_scope"
+    },
+    {
+      "brand": "spectrum",
+      "program_id": "spectrum-cd",
+      "status": "active_address_qualified",
+      "territory_basis": "source_turf_only"
+    },
+    {
+      "brand": "starlink",
+      "program_id": "clearlink-starlink",
+      "status": "pending_activation_net60",
+      "territory_basis": "nationwide_research"
+    },
+    {
+      "brand": "t-mobile",
+      "program_id": "research-tmobile-home",
+      "status": "research_only",
+      "territory_basis": "network_footprint"
+    },
+    {
+      "brand": "verizon",
+      "program_id": "pv-verizon",
+      "status": "active_address_qualified",
+      "territory_basis": "ohio_only"
+    },
+    {
+      "brand": "viasat",
+      "program_id": "future-viasat",
+      "status": "prospective",
+      "territory_basis": "nationwide_research"
+    },
+    {
+      "brand": "xfinity",
+      "program_id": "turfquest-xfinity",
+      "status": "pending_approval",
+      "territory_basis": "network_footprint"
+    }
+  ]
+}

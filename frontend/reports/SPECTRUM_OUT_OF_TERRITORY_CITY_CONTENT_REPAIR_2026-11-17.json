@@ -1,0 +1,355 @@
+{
+  "schema": "fin.out-of-territory-spectrum-city-repair.v1",
+  "totals": {
+    "affected": 488,
+    "replacement_brand_pair": 479,
+    "no_supported_alternative": 2,
+    "existing_numeric_fallback": 3,
+    "local_numeric_fallback": 4
+  },
+  "hold_routes": [
+    "/internet/hi/waimea",
+    "/internet/mi/chatham"
+  ],
+  "changed_files": [
+    "public/data/overviews/cities_by_state/AL.json",
+    "public/data/overviews/cities_by_state/AZ.json",
+    "public/data/overviews/cities_by_state/CA.json",
+    "public/data/overviews/cities_by_state/CO.json",
+    "public/data/overviews/cities_by_state/FL.json",
+    "public/data/overviews/cities_by_state/GA.json",
+    "public/data/overviews/cities_by_state/HI.json",
+    "public/data/overviews/cities_by_state/ID.json",
+    "public/data/overviews/cities_by_state/IL.json",
+    "public/data/overviews/cities_by_state/IN.json",
+    "public/data/overviews/cities_by_state/KS.json",
+    "public/data/overviews/cities_by_state/KY.json",
+    "public/data/overviews/cities_by_state/LA.json",
+    "public/data/overviews/cities_by_state/MA.json",
+    "public/data/overviews/cities_by_state/MD.json",
+    "public/data/overviews/cities_by_state/ME.json",
+    "public/data/overviews/cities_by_state/MI.json",
+    "public/data/overviews/cities_by_state/MN.json",
+    "public/data/overviews/cities_by_state/MO.json",
+    "public/data/overviews/cities_by_state/MT.json",
+    "public/data/overviews/cities_by_state/NC.json",
+    "public/data/overviews/cities_by_state/NE.json",
+    "public/data/overviews/cities_by_state/NH.json",
+    "public/data/overviews/cities_by_state/NV.json",
+    "public/data/overviews/cities_by_state/NY.json",
+    "public/data/overviews/cities_by_state/OH.json",
+    "public/data/overviews/cities_by_state/OR.json",
+    "public/data/overviews/cities_by_state/PA.json",
+    "public/data/overviews/cities_by_state/SC.json",
+    "public/data/overviews/cities_by_state/TN.json",
+    "public/data/overviews/cities_by_state/TX.json",
+    "public/data/overviews/cities_by_state/VA.json",
+    "public/data/overviews/cities_by_state/VT.json",
+    "public/data/overviews/cities_by_state/WA.json",
+    "public/data/overviews/cities_by_state/WI.json",
+    "public/data/overviews/cities_by_state/WY.json"
+  ],
+  "samples": [
+    {
+      "route": "/internet/al/adamsville",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/alabaster",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/sylacauga",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/bessemer",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/birmingham",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/cullman",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/sipsey",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/gardendale",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/hissop",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/homewood",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/mountain-brook",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/vestavia-hills",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/hoover",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/jasper",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/decatur",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/athens",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/ballplay",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/albertville",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/crossville",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/fort-payne",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/guntersville",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/montgomery",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/prattville",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/holtville",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "verizon"
+      ],
+      "numeric": false
+    },
+    {
+      "route": "/internet/al/coffee-springs",
+      "old": [
+        "spectrum",
+        "verizon"
+      ],
+      "replacement": [
+        "att",
+        "brightspeed"
+      ],
+      "numeric": false
+    }
+  ],
+  "note": "Commercial city comparisons now use verified non-Spectrum provider ZIP overlap; no raw FCC data altered. Incomplete city comparisons are withheld from SEO."
+}

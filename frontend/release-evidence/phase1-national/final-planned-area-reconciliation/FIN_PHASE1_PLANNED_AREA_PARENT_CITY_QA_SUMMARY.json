@@ -1,0 +1,12 @@
+{
+  "source_planned_area_rows": 6287,
+  "parent_point_status": {
+    "SOURCE_POINT_INSIDE_2025_PARENT_CENSUS_PLACE": 4705,
+    "SOURCE_POINT_OUTSIDE_2025_PARENT_CENSUS_PLACE": 1581,
+    "PARENT_OFFICIAL_PLACE_GEOMETRY_UNAVAILABLE": 1
+  },
+  "method": "VERIFY_SOURCE_POINT_WITHIN_BUNDLED_2025_CENSUS_PLACE_PMTILES_MATCHED_TO_PARENT_GEOID",
+  "does_not_define_neighborhood_polygon": true,
+  "no_route_deleted": true,
+  "no_unverified_city_id_redirects": true
+}

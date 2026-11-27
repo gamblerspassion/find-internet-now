@@ -1,0 +1,398 @@
+{
+  "schema": "fin-original-research-v1",
+  "_fixture": false,
+  "source_period": "2025-12-31",
+  "articles": [
+    {
+      "slug": "fiber-vs-cable-zip-footprint-comparison",
+      "title": "Where fiber and cable compete: a ZIP-market network footprint study",
+      "dek": "Across 32,931 direct-evidence ZIP-area markets, 22,898 contain both fiber and cable network reports. Which type has broader reported reach varies by location.",
+      "category": "Network research",
+      "body": [
+        {
+          "heading": "What we measured",
+          "text": "We compared the largest reported fiber footprint and the largest reported cable footprint within each ZIP-area source, using the same source-period location basis. Each provider footprint can overlap with another; this is not a market-share calculation or a household availability check."
+        },
+        {
+          "heading": "Why the distinction matters",
+          "text": "Both technologies appear in 22,898 mapped ZIP markets, but the largest fiber and cable reporting footprints are within 10 percentage points of one another in 5,434. The remaining areas have more uneven reporting footprints, which can change which providers a customer should check first."
+        },
+        {
+          "heading": "Use the local report",
+          "text": "A statewide count cannot determine service at a particular address. Each local ZIP page shows the underlying provider technologies and network observations, and offers a separate path to investigate actual availability."
+        }
+      ],
+      "findings": [
+        {
+          "type": "network_competition",
+          "headline": "Both fiber and cable appear in thousands of ZIP markets",
+          "explanation": "One area can contain both technologies without both being installable at every address.",
+          "question": "How do these reporting patterns differ across markets?",
+          "measurements": [
+            {
+              "key": "both",
+              "label": "Both reported",
+              "value": 22898,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "fiber",
+              "label": "Fiber leads by at least 20 points",
+              "value": 3097,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "cable",
+              "label": "Cable leads by at least 20 points",
+              "value": 11003,
+              "unit": "ZIP areas"
+            }
+          ],
+          "chart_type": "bar_h",
+          "evidence_refs": [
+            "fcc",
+            "census"
+          ],
+          "source_period": "2025-12-31"
+        }
+      ],
+      "datasets": [
+        {
+          "label": "State-level counts and methods",
+          "format": "CSV",
+          "url": "/data/research/datasets/fiber-vs-cable-zip-footprint-comparison-state-summary.csv"
+        }
+      ],
+      "sources": [
+        {
+          "id": "fcc",
+          "label": "FCC Broadband Data Collection — fixed broadband availability reporting",
+          "url": "https://broadbandmap.fcc.gov/home",
+          "period": "2025-12-31"
+        },
+        {
+          "id": "census",
+          "label": "U.S. Census — 2020 ZIP Code Tabulation Areas",
+          "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+          "period": "2020"
+        }
+      ],
+      "published": "2026-11-15",
+      "isFixture": false
+    },
+    {
+      "slug": "meaningful-wired-network-competition",
+      "title": "How many substantial wired networks appear in a ZIP market?",
+      "dek": "In the FCC-derived reporting sample, 22,920 ZIP markets have at least two distinct wired reporting operator identifiers each with a 20% or greater footprint.",
+      "category": "Competition research",
+      "body": [
+        {
+          "heading": "How we defined substantial reporting",
+          "text": "We count distinct normalized reporting operators using fiber, cable, or DSL when each has a reported footprint covering at least 20% of the compatible ZIP-area source universe. The threshold is an analytic filter; it is not a retail-service guarantee or a competition-law definition."
+        },
+        {
+          "heading": "What different counts can mean",
+          "text": "8,600 ZIP areas show three or more such reporting operator identifiers. Different reporting identities can still share corporate ownership or represent networks that are not individually purchasable, so this is a network-diversity indicator—not an exact count of consumer retail offers."
+        },
+        {
+          "heading": "Make it useful when comparing plans",
+          "text": "The underlying local market report identifies the operators and their reported technology. Actual plan options must be checked separately for a specific address."
+        }
+      ],
+      "findings": [
+        {
+          "type": "network_competition",
+          "headline": "Multiple substantial wired network reports vary by ZIP",
+          "explanation": "Counts include reporting identities, not guaranteed independent retail choices.",
+          "question": "How do these reporting patterns differ across markets?",
+          "measurements": [
+            {
+              "key": "two",
+              "label": "Two or more reporting operators",
+              "value": 22920,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "three",
+              "label": "Three or more reporting operators",
+              "value": 8600,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "direct",
+              "label": "Direct-evidence markets",
+              "value": 32931,
+              "unit": "ZIP areas"
+            }
+          ],
+          "chart_type": "bar_h",
+          "evidence_refs": [
+            "fcc",
+            "census"
+          ],
+          "source_period": "2025-12-31"
+        }
+      ],
+      "datasets": [
+        {
+          "label": "State-level counts and methods",
+          "format": "CSV",
+          "url": "/data/research/datasets/meaningful-wired-network-competition-state-summary.csv"
+        }
+      ],
+      "sources": [
+        {
+          "id": "fcc",
+          "label": "FCC Broadband Data Collection — fixed broadband availability reporting",
+          "url": "https://broadbandmap.fcc.gov/home",
+          "period": "2025-12-31"
+        },
+        {
+          "id": "census",
+          "label": "U.S. Census — 2020 ZIP Code Tabulation Areas",
+          "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+          "period": "2020"
+        }
+      ],
+      "published": "2026-11-15",
+      "isFixture": false
+    },
+    {
+      "slug": "broadband-differences-across-neighboring-zips",
+      "title": "Broadband options can change across a ZIP boundary",
+      "dek": "24,418 ZIP markets have at least one recorded bordering ZIP whose leading fiber footprint differs by 20 percentage points or more.",
+      "category": "Geographic research",
+      "body": [
+        {
+          "heading": "Why we compared actual neighbors",
+          "text": "We used Census ZCTA shared-border relationships and provider-reported network footprints from the same FCC source period. We did not infer that ZIPs with similar digits are physically adjacent."
+        },
+        {
+          "heading": "Geographic differences are often meaningful",
+          "text": "Among markets with comparable neighbors, 24,418 have a leading reported fiber-footprint difference of at least 20 percentage points against some bordering ZIP. For cable, that count is 16,081. These are per-market flags and can refer to multiple neighbors; do not sum them as unique ZIP-border pairs."
+        },
+        {
+          "heading": "Use comparisons to investigate your options",
+          "text": "A difference between neighboring ZIP markets signals where local network conditions may vary. It is a reason to check a particular address, not proof of coverage on one side of a street."
+        }
+      ],
+      "findings": [
+        {
+          "type": "network_competition",
+          "headline": "Neighboring market contrasts can be large",
+          "explanation": "Each count identifies a ZIP with at least one qualifying border comparison.",
+          "question": "How do these reporting patterns differ across markets?",
+          "measurements": [
+            {
+              "key": "fiber",
+              "label": "Fiber delta ≥20 percentage points",
+              "value": 24418,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "cable",
+              "label": "Cable delta ≥20 percentage points",
+              "value": 16081,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "fiber40",
+              "label": "Fiber delta ≥40 percentage points",
+              "value": 16888,
+              "unit": "ZIP areas"
+            }
+          ],
+          "chart_type": "bar_h",
+          "evidence_refs": [
+            "fcc",
+            "census"
+          ],
+          "source_period": "2025-12-31"
+        }
+      ],
+      "datasets": [
+        {
+          "label": "State-level counts and methods",
+          "format": "CSV",
+          "url": "/data/research/datasets/broadband-differences-across-neighboring-zips-state-summary.csv"
+        }
+      ],
+      "sources": [
+        {
+          "id": "fcc",
+          "label": "FCC Broadband Data Collection — fixed broadband availability reporting",
+          "url": "https://broadbandmap.fcc.gov/home",
+          "period": "2025-12-31"
+        },
+        {
+          "id": "census",
+          "label": "U.S. Census — 2020 ZIP Code Tabulation Areas",
+          "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+          "period": "2020"
+        }
+      ],
+      "published": "2026-11-15",
+      "isFixture": false
+    },
+    {
+      "slug": "fixed-wireless-and-wired-internet-alternatives",
+      "title": "Where fixed wireless adds another reported internet technology",
+      "dek": "31,434 ZIP markets contain fixed-wireless reports and at least one meaningful wired-network report under our research threshold.",
+      "category": "Connection alternatives",
+      "body": [
+        {
+          "heading": "Different technologies overlap in the same market",
+          "text": "Fixed wireless and a qualifying wired operator both appear in 31,434 ZIP markets. This does not mean every home has both options or that a fixed-wireless report corresponds to a currently sellable mobile-home plan."
+        },
+        {
+          "heading": "Where the wired picture is thinner",
+          "text": "In 1,234 ZIP markets, fixed wireless appears in the direct network data while no distinct fiber, cable, or DSL reporting operator passes our 20% footprint threshold. Smaller wired footprints may still be present."
+        },
+        {
+          "heading": "Compare the actual address",
+          "text": "For wireless, home location, capacity, signal conditions, and plan rules matter. The provider must confirm eligibility; reported network coverage is a starting point."
+        }
+      ],
+      "findings": [
+        {
+          "type": "network_competition",
+          "headline": "Fixed wireless can add an alternative technology",
+          "explanation": "These are ZIP-market network-report observations, not unique household options.",
+          "question": "How do these reporting patterns differ across markets?",
+          "measurements": [
+            {
+              "key": "both",
+              "label": "Fixed wireless + meaningful wired",
+              "value": 31434,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "fwa",
+              "label": "Fixed wireless markets",
+              "value": 32668,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "thin",
+              "label": "Fixed wireless without major wired reporting",
+              "value": 1234,
+              "unit": "ZIP areas"
+            }
+          ],
+          "chart_type": "bar_h",
+          "evidence_refs": [
+            "fcc",
+            "census"
+          ],
+          "source_period": "2025-12-31"
+        }
+      ],
+      "datasets": [
+        {
+          "label": "State-level counts and methods",
+          "format": "CSV",
+          "url": "/data/research/datasets/fixed-wireless-and-wired-internet-alternatives-state-summary.csv"
+        }
+      ],
+      "sources": [
+        {
+          "id": "fcc",
+          "label": "FCC Broadband Data Collection — fixed broadband availability reporting",
+          "url": "https://broadbandmap.fcc.gov/home",
+          "period": "2025-12-31"
+        },
+        {
+          "id": "census",
+          "label": "U.S. Census — 2020 ZIP Code Tabulation Areas",
+          "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+          "period": "2020"
+        }
+      ],
+      "published": "2026-11-15",
+      "isFixture": false
+    },
+    {
+      "slug": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings",
+      "title": "Where gigabit networks report service: a 56-jurisdiction FCC speed study",
+      "dek": "Across 131 ZIP-area markets with actual joined December 2025 FCC speed evidence, 130 have at least one wired provider/technology record reporting a maximum advertised download of 1,000 Mbps or more.",
+      "category": "Internet speed research",
+      "body": [
+        {
+          "heading": "What the original records show",
+          "text": "This study uses original FCC December 2025 provider-reported fixed broadband data, grouped into Census 2020 ZIP-area approximations across 1 jurisdictions. It counts 2,808 provider-and-technology speed records in 131 matched ZIP-area market records. It does not infer speed tiers from technology labels alone."
+        },
+        {
+          "heading": "Fiber, cable and 2 Gbps reporting",
+          "text": "In the source-backed markets, 127 ZIP areas contain fiber records reaching a maximum advertised download of 1 Gbps or more, 125 contain cable records meeting that threshold, and 29 contain at least one wired record reporting 2 Gbps or more. These groups overlap and must not be added as unique households or exclusive areas."
+        },
+        {
+          "heading": "Limits of this research",
+          "text": "These are network-reported maximum advertised speeds, not speed tests, customer plan prices, address-level qualifications, or installation commitments. FCC data reflect the December 2025 reporting period; ZIP-area joins are approximations. Some postal ZIPs do not have direct ZCTA observations. This study covers the jurisdictions in the source archive; it is not a ranking of guaranteed speeds at every house."
+        }
+      ],
+      "findings": [
+        {
+          "type": "network_competition",
+          "headline": "Wired gigabit reporting is visible across the 56-jurisdiction dataset",
+          "explanation": "Counts indicate at least one source-backed network record in an approximate ZIP area, not retail service coverage at every address.",
+          "question": "Which jurisdictions have wired providers reporting gigabit speed ceilings?",
+          "measurements": [
+            {
+              "key": "gigabit",
+              "label": "Wired ≥1 Gbps reported",
+              "value": 130,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "fiber",
+              "label": "Fiber ≥1 Gbps reported",
+              "value": 127,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "cable",
+              "label": "Cable ≥1 Gbps reported",
+              "value": 125,
+              "unit": "ZIP areas"
+            },
+            {
+              "key": "two",
+              "label": "Wired ≥2 Gbps reported",
+              "value": 29,
+              "unit": "ZIP areas"
+            }
+          ],
+          "chart_type": "bar_h",
+          "evidence_refs": [
+            "fcc",
+            "census"
+          ],
+          "source_period": "2025-12-31"
+        }
+      ],
+      "datasets": [
+        {
+          "label": "56-jurisdiction ZIP-area threshold summary",
+          "format": "CSV",
+          "url": "/data/research/datasets/fifty-six-jurisdiction-reported-gigabit-speed-ceilings-state-summary.csv"
+        }
+      ],
+      "sources": [
+        {
+          "id": "fcc",
+          "label": "FCC Broadband Data Collection — fixed broadband availability",
+          "url": "https://broadbandmap.fcc.gov/home",
+          "period": "2025-12-31"
+        },
+        {
+          "id": "census",
+          "label": "U.S. Census — 2020 ZIP Code Tabulation Areas",
+          "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+          "period": "2020"
+        }
+      ],
+      "published": "2026-11-15",
+      "isFixture": false
+    }
+  ]
+}

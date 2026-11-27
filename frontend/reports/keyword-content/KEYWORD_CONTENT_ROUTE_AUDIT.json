@@ -1,0 +1,246 @@
+{
+  "source": "Internet4ALL_Keyword_Inventory_Audited_2026-10-23.csv",
+  "source_keyword_count": 10856,
+  "original_buyer_keyword_count": 3773,
+  "in_scope_buyer_keyword_count": 3664,
+  "assigned_buyer_keywords": 3183,
+  "needs_review": 481,
+  "excluded": 7192,
+  "distinct_target_routes": 124,
+  "by_page_family": {
+    "technology": 741,
+    "provider": 1482,
+    "find": 787,
+    "city": 140,
+    "state": 25,
+    "provider_city": 7,
+    "intent": 1
+  },
+  "reasons": {
+    "broad_or_other:excluded:not_buyer_search": 6004,
+    "buyer:matched:brand_topic_without_precise_geo": 1482,
+    "support:excluded:not_buyer_search": 1079,
+    "buyer:matched:national_location_search": 787,
+    "buyer:matched:fiber_shopping_topic": 502,
+    "buyer:review:buyer_intent_needs_specific_page_research": 391,
+    "buyer:matched:cable_shopping_topic": 220,
+    "buyer:matched:verified_city_route": 140,
+    "buyer:excluded:cellular_phone_shopping_not_home_internet": 109,
+    "buyer:review:comparison_needs_research_and_provider_overlap": 53,
+    "buyer:review:city_name_not_state_qualified": 37,
+    "buyer:matched:state_shopping_topic": 25,
+    "buyer:matched:wireless_shopping_topic": 19,
+    "buyer:matched:editorially_eligible_provider_city_route": 7,
+    "buyer:matched:moving_or_transferring_internet": 1
+  },
+  "top_routes": [
+    {
+      "route": "/find",
+      "type": "find",
+      "matched_terms": 787
+    },
+    {
+      "route": "/providers/att",
+      "type": "provider",
+      "matched_terms": 559
+    },
+    {
+      "route": "/technology/fiber",
+      "type": "technology",
+      "matched_terms": 502
+    },
+    {
+      "route": "/technology/cable",
+      "type": "technology",
+      "matched_terms": 220
+    },
+    {
+      "route": "/providers/tmobile",
+      "type": "provider",
+      "matched_terms": 209
+    },
+    {
+      "route": "/providers/spectrum",
+      "type": "provider",
+      "matched_terms": 150
+    },
+    {
+      "route": "/providers/frontier",
+      "type": "provider",
+      "matched_terms": 122
+    },
+    {
+      "route": "/providers/optimum",
+      "type": "provider",
+      "matched_terms": 107
+    },
+    {
+      "route": "/providers/xfinity",
+      "type": "provider",
+      "matched_terms": 76
+    },
+    {
+      "route": "/providers/verizon",
+      "type": "provider",
+      "matched_terms": 59
+    },
+    {
+      "route": "/providers/starlink",
+      "type": "provider",
+      "matched_terms": 42
+    },
+    {
+      "route": "/providers/hughesnet",
+      "type": "provider",
+      "matched_terms": 35
+    },
+    {
+      "route": "/providers/viasat",
+      "type": "provider",
+      "matched_terms": 35
+    },
+    {
+      "route": "/providers/brightspeed",
+      "type": "provider",
+      "matched_terms": 33
+    },
+    {
+      "route": "/providers/kinetic",
+      "type": "provider",
+      "matched_terms": 32
+    },
+    {
+      "route": "/technology/fixed-wireless",
+      "type": "technology",
+      "matched_terms": 19
+    },
+    {
+      "route": "/providers/altafiber",
+      "type": "provider",
+      "matched_terms": 18
+    },
+    {
+      "route": "/internet/nc/charlotte",
+      "type": "city",
+      "matched_terms": 8
+    },
+    {
+      "route": "/internet/tx/houston",
+      "type": "city",
+      "matched_terms": 6
+    },
+    {
+      "route": "/internet/ks/kansas-city",
+      "type": "city",
+      "matched_terms": 5
+    },
+    {
+      "route": "/providers/metronet",
+      "type": "provider",
+      "matched_terms": 5
+    },
+    {
+      "route": "/internet/oh/cincinnati",
+      "type": "city",
+      "matched_terms": 5
+    },
+    {
+      "route": "/internet/nv/las-vegas",
+      "type": "city",
+      "matched_terms": 4
+    },
+    {
+      "route": "/internet/fl/jacksonville",
+      "type": "city",
+      "matched_terms": 4
+    },
+    {
+      "route": "/internet/il/chicago",
+      "type": "city",
+      "matched_terms": 4
+    },
+    {
+      "route": "/internet/co/denver",
+      "type": "city",
+      "matched_terms": 4
+    },
+    {
+      "route": "/internet/tx/austin",
+      "type": "city",
+      "matched_terms": 3
+    },
+    {
+      "route": "/internet/tx/san-antonio",
+      "type": "city",
+      "matched_terms": 3
+    },
+    {
+      "route": "/internet/nc/raleigh",
+      "type": "city",
+      "matched_terms": 3
+    },
+    {
+      "route": "/internet/tx",
+      "type": "state",
+      "matched_terms": 3
+    },
+    {
+      "route": "/internet/ky/lexington",
+      "type": "city",
+      "matched_terms": 3
+    },
+    {
+      "route": "/internet/ga/atlanta",
+      "type": "city",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/az/phoenix",
+      "type": "city",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/wa",
+      "type": "state",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/wa/spokane",
+      "type": "city",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/ca",
+      "type": "state",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/me",
+      "type": "state",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/mn",
+      "type": "state",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/ca/san-diego/att",
+      "type": "provider_city",
+      "matched_terms": 2
+    },
+    {
+      "route": "/internet/ne/omaha",
+      "type": "city",
+      "matched_terms": 2
+    }
+  ],
+  "rules": [
+    "Historical buyer search terms are routed to actual pages only.",
+    "Common English words are not treated as town names or state abbreviations.",
+    "Phone-only shopping is excluded from this home internet site.",
+    "Only documented provider-city records can earn a local brand route.",
+    "Unknown geography routes visitors to location search rather than inventing a city.",
+    "Historical volumes are not current organic-search forecasts."
+  ]
+}

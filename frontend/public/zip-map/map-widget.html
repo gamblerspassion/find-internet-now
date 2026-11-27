@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Find Internet Now — Live Residential ZIP Map</title>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.0.1/dist/maplibre-gl.css" />
+
+<style>
+:root{--navy:#0b1634;--mint:#61e4c3;--teal:#087c67}
+*{box-sizing:border-box}html,body{padding:0;margin:0;width:100%;height:100%;background:#0b202a;font:14px/1.4 system-ui,Arial,sans-serif;overflow:hidden}
+.mapwrap{position:relative;width:100%;height:100%;min-height:180px;background:#0b202a;overflow:hidden;isolation:isolate;container-type:inline-size}
+.map-canvas{position:absolute;inset:0;z-index:0}.maplibregl-control-container{display:none}
+.map-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 50% 49%,transparent 37%,rgba(1,12,24,.08) 62%,rgba(1,12,24,.70) 100%)}
+.map-title{position:absolute;z-index:5;top:12px;left:12px;max-width:calc(100% - 80px);background:#0b1634ed;color:#fff;border:1px solid #61e4c3b9;border-radius:12px;padding:9px 12px;box-shadow:0 3px 12px #00101c8b;font-size:clamp(12px,2.2cqw,16px);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.mapzip{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid var(--mint);color:#fff;background:rgba(11,22,52,.96);border-radius:40px;padding:4px 16px;font-size:clamp(18px,3cqw,31px);font-weight:930;letter-spacing:-.5px;box-shadow:0 0 0 3px #61e4c330,0 0 35px #61e4c3b6,0 4px 14px #0009;pointer-events:none}
+.mapzip.approx{border-style:dashed;opacity:.86}.map-corner{position:absolute;z-index:5;left:12px;bottom:27px;pointer-events:none;border:1px solid #61e4c36a;color:#e7fffa;background:#071c29e8;padding:6px 8px;border-radius:7px;font-size:9px;font-weight:890;text-transform:uppercase;letter-spacing:.5px}
+.attribution{position:absolute;z-index:5;bottom:5px;right:7px;max-width:70%;font-size:9px;background:#071c2ac9;color:#edf5f8;padding:3px 5px;border-radius:4px;text-align:right}
+#status{position:absolute;z-index:7;inset:0;background:rgba(8,25,35,.58);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#fff;font-weight:780;padding:20px;gap:6px;white-space:pre-line}
+#status small{font-weight:500;color:#c4e7df}#status.hidden{display:none}
+#approxNote{position:absolute;z-index:5;left:10px;bottom:11px;color:#f3e6c1;background:#0b1634e5;padding:6px 9px;border-radius:6px;font-size:10px;display:none;max-width:58%}
+@media(max-width:550px){.map-title{top:8px;left:8px;padding:7px 10px;font-size:10px}.mapzip{font-size:17px;padding:3px 10px}.map-corner{font-size:7px}.attribution{font-size:7px}}
+.zip-map-controls{position:absolute;z-index:6;right:12px;top:12px;display:grid;gap:4px;padding:4px;border:1px solid #61e4c36a;border-radius:10px;background:#0b1634ed;box-shadow:0 3px 12px #00101c8b}.zip-map-controls button{font:700 24px/1 system-ui;width:40px;height:40px;border:0;background:transparent;color:white;border-radius:6px;cursor:pointer}.zip-map-controls button:hover,.zip-map-controls button:focus-visible{background:#61e4c330;outline:2px solid #61e4c3}.zip-map-controls button:disabled{opacity:.45;cursor:default}.map-title:before{content:'⌖';color:#61e4c3;margin-right:7px}.map-corner{max-width:75%}@media(max-width:550px){.zip-map-controls{top:8px;right:8px}.map-title{font-size:12px;max-width:calc(100% - 70px)}.map-corner{bottom:20px;left:8px}.zip-map-controls button{width:36px;height:36px}}
+
+.mapzip{border:0;background:transparent;box-shadow:none;padding:0;transform:translate(-50%,-100%);display:none;flex-direction:column;align-items:center;gap:5px;filter:drop-shadow(0 2px 6px #0009)}.mapzip .pin-label{border:1px solid #61e4c3;border-radius:7px;padding:4px 9px;background:#0b1634ed;color:#fff;font-size:12px;white-space:nowrap}.mapzip .pin-shape{width:25px;height:25px;background:#087c67;border:2px solid #e8fff9;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 0 2px #61e4c3,0 0 18px #61e4c3a0;position:relative}.pin-shape:after{content:'';position:absolute;inset:7px;border-radius:50%;background:#e8fff9}.mapzip.approx{opacity:1}.mapzip.approx .pin-shape{border-style:dashed}.mapzip.approx .pin-label{border-style:dashed}.mapzip.address .pin-shape{background:#1463da}.mapzip.address .pin-label{border-color:#8dc5ff}
+#status.compact{inset:auto 8px 27px 8px;z-index:7;padding:8px 10px;border-radius:8px;font-size:12px;background:#0b1634ed;pointer-events:none}#status.compact button{pointer-events:auto}#status button{color:white;background:#087c67;border:1px solid #61e4c3;border-radius:7px;padding:8px 14px;min-height:44px;cursor:pointer}#status button:focus-visible{outline:2px solid white}.zip-map-controls button{width:44px;height:44px} @media(max-width:550px){.zip-map-controls button{width:44px;height:44px}.map-title{max-width:calc(100% - 76px)}#approxNote{bottom:24px;max-width:70%}}
+</style></head><body>
+<div class="mapwrap" id="mapWrap" role="region" aria-label="Satellite image with geographic names and selected postal area highlight">
+<div id="map" class="map-canvas"></div><div class="map-vignette"></div>
+<div class="map-title" id="mapTitle"></div><div class="mapzip" id="mapZip" role="img" aria-label="Location pin"><span class="pin-label" id="pinLabel"></span><span class="pin-shape" aria-hidden="true"></span></div>
+<div class="zip-map-controls" role="group" aria-label="Map controls"><button id="zoomIn" type="button" aria-label="Zoom in" disabled>+</button><button id="zoomOut" type="button" aria-label="Zoom out" disabled>−</button><button id="recenter" type="button" aria-label="Recenter on ZIP" disabled>⌖</button></div><div class="map-corner" id="mapCorner">Geographic ZIP boundary</div>
+<div id="approxNote">Approximate location · street address check required</div>
+<div class="attribution">Imagery © Esri, Vantor, Earthstar Geographics · OSM contributors · Census ZCTA</div>
+<div id="status" role="status" aria-live="polite">Loading national map…<small>Real satellite and geographic tiles</small></div></div>
+<script>
+const CARTO_URL='https://tiles.openfreemap.org/styles/liberty';
+const SAT_ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const EMPTY={type:'FeatureCollection',features:[]};
+const roadOpacity={};let roadIds=[],labelIds=[];
+function roadProfile(layer){
+ const id=String(layer.id||'').toLowerCase();
+ const desc=(id+' '+String(layer['source-layer']||'')).toLowerCase();
+ const f=JSON.stringify(layer.filter||[]).toLowerCase();
+ const casing=/casing|outline|edge/.test(id);
+ const tunnel=/tunnel/.test(desc);
+ const rail=/railway|rail/.test(desc);
+ const path=/path|footway|cycleway|pedestrian|track/.test(id);
+ const motor=/motorway|trunk|freeway/.test(id)||(/motorway|trunk/.test(f)&&!/minor|secondary|tertiary/.test(id));
+ const major=motor||/primary|main|major/.test(id);
+ const secondary=/secondary/.test(id);
+ const tertiary=/tertiary/.test(id);
+ let px;
+ if(rail)px=[.35,.48,.62,1.1];
+ else if(path)px=[.22,.32,.48,.8];
+ else if(motor)px=[.95,1.8,2.6,3.8];
+ else if(major)px=[.65,1.25,1.85,2.8];
+ else if(secondary)px=[.48,.95,1.5,2.25];
+ else if(tertiary)px=[.32,.7,1.08,1.7];
+ else px=[.26,.55,.85,1.35];
+ // Highway casings stay subtle; otherwise they make all streets look too thick.
+ if(casing)px=px.map(n=>Math.round(n*1.22*100)/100);
+ const color=casing?'#3b2c29':motor?'#e9d0a9':major?'#dfc5a5':secondary?'#d9d3bc':'#d5d5bd';
+ const opacity=tunnel?.33:casing?.29:rail?.42:path?.34:motor?.78:major?.7:.52;
+ return {width:['interpolate',['linear'],['zoom'],8,px[0],12,px[1],15,px[2],18,px[3]],color,opacity};
+}
+function styleAreaLabel(layer){
+ const id=String(layer.id||'').toLowerCase();
+ const src=String(layer['source-layer']||'').toLowerCase();
+ const isShield=/shield|route|interstate/.test(id);
+ const isPlace=src==='place'||/label_(city|town|other|village|state|country)|settlement/.test(id);
+ const isWater=/water_name|waterway|river|lake/.test(src+' '+id);
+ const isRouteText=src==='transportation_name' && !isShield;
+ const prominent=isPlace && /city|metro/.test(id);
+ const minorPlace=isPlace && /other|neighbour|neighbor|suburb|quarter|locality|hamlet/.test(id);
+ const town=isPlace && /town|village/.test(id);
+ const layout={...(layer.layout||{})};
+ const paint={...(layer.paint||{})};
+ if(layout['text-field']!==undefined){
+   // Replace Liberty's italic glyph choices everywhere (even water names).
+   layout['text-font']=[isPlace||isShield?'Noto Sans Bold':'Noto Sans Regular'];
+   paint['text-opacity']=1;
+   paint['text-color']=isWater?'#e7f5ff':'#ffffff';
+   paint['text-halo-color']='#030912';
+   paint['text-halo-blur']=0.45;
+   paint['text-halo-width']=isPlace?3.0:isShield?0.85:isWater?1.75:1.4;
+   if(isPlace){
+     // Use the actual local place name, not the original Liberty name:latin/name:sl concatenation.
+     layout['text-field']=['coalesce',['get','name_en'],['get','name:latin'],['get','name']];
+     layout['text-rotation-alignment']='viewport';
+     layout['text-rotate']=0;
+     layout['text-keep-upright']=true;
+     layout['text-transform']='none';
+     layout['text-letter-spacing']=0;
+     layout['text-max-width']=14;
+     if(prominent)layout['text-size']=['interpolate',['linear'],['zoom'],7,14,10,19,12,25,14,28];
+     else if(town)layout['text-size']=['interpolate',['linear'],['zoom'],8,12,10,16,12,21,14,24];
+     else if(minorPlace)layout['text-size']=['interpolate',['linear'],['zoom'],8,11,10,14,12,18,14,20];
+     else layout['text-size']=['interpolate',['linear'],['zoom'],7,12,10,16,12,20,14,23];
+   } else if(isShield){
+     // Preserve authentic shield icon-image, sprite and route text. Keep numerals upright.
+     layout['text-rotation-alignment']='viewport';
+   } else if(isRouteText){
+     layout['text-size']=['interpolate',['linear'],['zoom'],10,10,12,12,15,13,18,14];
+     paint['text-halo-width']=1.7;
+   } else if(isWater){
+     layout['text-size']=['interpolate',['linear'],['zoom'],8,11,12,14,15,16];
+   }
+ }
+ layer.layout=layout;
+ layer.paint=paint;
+ return layer;
+}
+
+
+
+function copy(v){return JSON.parse(JSON.stringify(v))}
+function styleRelative(u){return typeof u==='string'&&!/^(https?:|data:|pmtiles:)/.test(u)?new URL(u,CARTO_URL.replace(/\/?$/,'/')+'style.json').href:u}
+const ZIP_LAYERS=[
+ {id:'zip-fill',type:'fill',source:'selected_zip',paint:{'fill-color':'#087c67','fill-opacity':.35}},
+ {id:'zip-soft-tint',type:'fill',source:'selected_zip',paint:{'fill-color':'#61e4c3','fill-opacity':.045}},
+ {id:'zip-outer-glow',type:'line',source:'selected_zip',paint:{'line-color':'#61e4c3','line-opacity':.70,'line-width':25,'line-blur':13}},
+ {id:'zip-inner-glow',type:'line',source:'selected_zip',paint:{'line-color':'#61e4c3','line-opacity':.84,'line-width':11,'line-blur':5}},
+ {id:'zip-dark-keyline',type:'line',source:'selected_zip',paint:{'line-color':'#0b1634','line-width':5}},
+ {id:'zip-mint-outline',type:'line',source:'selected_zip',paint:{'line-color':'#61e4c3','line-width':3.2}},
+ {id:'zip-bright-detail',type:'line',source:'selected_zip',paint:{'line-color':'#e8fff9','line-width':1.05}}
+];
+function baseStyle(external){
+ const base={version:8,sources:{imagery:{type:'raster',tiles:[SAT_ESRI],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Vantor, Earthstar Geographics and the GIS User Community'},tint_world:{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[[[-179,-85],[179,-85],[179,85],[-179,85],[-179,-85]]]},properties:{}}},selected_zip:{type:'geojson',data:EMPTY}},layers:[{id:'background',type:'background',paint:{'background-color':'#0b1634'}},{id:'satellite',type:'raster',source:'imagery',paint:{'raster-brightness-max':.40,'raster-brightness-min':0,'raster-saturation':-.81,'raster-contrast':.45}},{id:'map-tint',type:'fill',source:'tint_world',paint:{'fill-color':'#073b38','fill-opacity':.26}}]};
+ let roads=[],symbols=[];
+ for(const [id,src] of Object.entries(external.sources||{})){const x=copy(src);if(x.url)x.url=styleRelative(x.url);if(x.tiles)x.tiles=x.tiles.map(styleRelative);base.sources[id]=x}
+ if(external.glyphs)base.glyphs=styleRelative(external.glyphs);if(external.sprite)base.sprite=styleRelative(external.sprite);
+ for(const row of external.layers||[]){const n=(row.id+' '+(row['source-layer']||'')).toLowerCase();
+   if(row.type==='line'&&/road|transport|highway|bridge|tunnel|railway|motorway|trunk|street/.test(n)){const l=copy(row),p=roadProfile(l);l.paint={...(l.paint||{}),'line-width':p.width,'line-color':p.color,'line-opacity':Math.min(1,p.opacity*100/82),'line-blur':0};delete l.paint['line-gap-width'];roads.push(l);roadOpacity[l.id]=p.opacity}
+   else if(row.type==='symbol'&&!/poi|house.?number|address|airport|aeroway|transit.?stop|bus.?stop|shop/.test(n)){symbols.push(styleAreaLabel(copy(row)))}
+ }
+ base.layers.push(...roads,...ZIP_LAYERS,...symbols);roadIds=roads.map(x=>x.id);labelIds=symbols.map(x=>x.id);return base;
+}
+
+function el(id){return document.getElementById(id)}
+function lonX(lon){return (lon+180)/360}
+function latY(lat){const rad=Math.max(-85.05112878,Math.min(85.05112878,lat))*Math.PI/180;return .5-Math.log(Math.tan(Math.PI/4+rad/2))/(2*Math.PI)}
+function unY(y){return Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI}
+function cameraFrom(rec){const bbox=rec[3],marker=rec[4],W=el('mapWrap').clientWidth||800,H=el('mapWrap').clientHeight||800;
+ if(rec[2]==='zcta'&&bbox){let x0=lonX(bbox[0]),x1=lonX(bbox[2]),y0=latY(bbox[3]),y1=latY(bbox[1]);
+ let dx=Math.max(1e-7,x1-x0),dy=Math.max(1e-7,y1-y0),pad=.11;
+ let zoom=Math.min(16.8,Math.max(2.1,Math.log2(Math.min(W*(1-2*pad)/(512*dx),H*(1-2*pad)/(512*dy)))));
+ return {center:[(x0+x1)/2*360-180,unY((y0+y1)/2)],zoom};}
+ if(marker)return {center:marker,zoom:11};return null}
+async function unzipResponse(r){if(!r.ok)throw Error('Geography HTTP '+r.status);const bytes=new Uint8Array(await r.arrayBuffer());const gzip=bytes[0]===0x1f&&bytes[1]===0x8b;const data=gzip?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes);return JSON.parse(data)}
+const registryCache=new Map(),geoCache=new Map();let MAP=null,MAP_READY=false,current=null,requestToken=0,errors=0,watchdog=null,desiredZip='',addressPin=null,libraryPromise=null,pending=false,reportedStatus='loading';
+const validPoint=c=>Array.isArray(c)&&c.length===2&&c.every(Number.isFinite)&&Math.abs(c[0])<=180&&Math.abs(c[1])<=85.05112878;
+async function boundedFetch(url,ms=8000){return fetch(url,{signal:AbortSignal.timeout(ms)});}
+function deadline(p,ms=8000){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Map request timed out')),ms)})]).finally(()=>clearTimeout(timer));}
+function library(){if(window.maplibregl)return Promise.resolve();if(!libraryPromise){libraryPromise=deadline(new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='https://unpkg.com/maplibre-gl@5.0.1/dist/maplibre-gl.js';tag.onload=resolve;tag.onerror=()=>reject(Error('Map engine unavailable'));document.head.appendChild(tag)}),8000).catch(e=>{libraryPromise=null;throw e});}return libraryPromise;}
+function shard(kind,prefix){const cache=kind==='index'?registryCache:geoCache;if(!cache.has(prefix)){cache.set(prefix,deadline(boundedFetch(`${kind==='index'?'zip-index':'geo'}/${prefix}.json.gz`).then(unzipResponse)).catch(e=>{cache.delete(prefix);throw e}));if(cache.size>24)cache.delete(cache.keys().next().value)}return cache.get(prefix)}
+function labelFor(zip,rec){const city=zip==='90210'?'Beverly Hills':rec[0]||'ZIP region';return `${zip} — ${city}${rec[1]?', '+rec[1]:''}`}
+function notify(status){reportedStatus=status;if(window.parent!==window)window.parent.postMessage({type:'FIN_ZIP_MAP_STATE',zip:desiredZip,status},location.origin);}
+function setControlState(enabled){for(const id of ['zoomIn','zoomOut','recenter'])el(id).disabled=!enabled}
+function setStatus(main,small,{compact=false,retry=false}={}){setControlState(compact&&MAP_READY);const e=el('status');e.classList.remove('hidden');e.classList.toggle('compact',compact);e.replaceChildren(document.createTextNode(main));if(small){let s=document.createElement('small');s.textContent=small;e.appendChild(s)}if(retry){const b=document.createElement('button');b.type='button';b.textContent='Retry map';b.onclick=()=>{resetMap();loadZip(desiredZip,addressPin)};e.appendChild(b)}}
+function point(){return current?(validPoint(addressPin?.center)?addressPin.center:current.record?.[4]):null}
+function showCanvas(visible){el('map').style.visibility=visible?'visible':'hidden';}
+function positionBadge(){const m=point();const badge=el('mapZip');badge.style.display=validPoint(m)?'flex':'none';if(!validPoint(m))return;const p=MAP&&MAP_READY&&current?.applied&&el('map').style.visibility!=='hidden'?MAP.project(m):{x:el('mapWrap').clientWidth/2,y:el('mapWrap').clientHeight/2};badge.style.left=p.x+'px';badge.style.top=p.y+'px';}
+function labelPin(){const isAddress=validPoint(addressPin?.center),approx=isAddress||!current?.geometry;el('mapZip').classList.toggle('approx',approx);el('mapZip').classList.toggle('address',isAddress);el('pinLabel').textContent=isAddress?'Approximate street':desiredZip;el('mapZip').setAttribute('aria-label',isAddress?'Approximate street location pin':`ZIP ${desiredZip} ${approx?'approximate ':''}location pin`);positionBadge()}
+function currentCamera(){if(!current)return null;const rec=current.record,p=addressPin?.center;
+ if(validPoint(p)){if(!current.geometry)return {center:p,zoom:13};const b=rec[3];if(p[0]<b[0]||p[0]>b[2]||p[1]<b[1]||p[1]>b[3])return cameraFrom([rec[0],rec[1],'zcta',[Math.min(b[0],p[0]),Math.min(b[1],p[1]),Math.max(b[2],p[0]),Math.max(b[3],p[1])],p]);}
+ return cameraFrom(current.geometry?rec:[rec[0],rec[1],'point',null,rec[4]]);}
+function setAddressPin(pin){const before=addressPin?.center?.join(',');addressPin=validPoint(pin?.center)?{center:[...pin.center]}:null;if(MAP_READY&&current&&before!==addressPin?.center?.join(','))recenter();labelPin();}
+function applyPolygon(){if(!MAP_READY||!current)return;const src=MAP.getSource('selected_zip');if(src){current.applied=true;src.setData(current.geometry?{type:'Feature',geometry:current.geometry,properties:{zip:current.zip}}:EMPTY)}}
+function clearPolygon(){try{MAP?.getSource('selected_zip')?.setData(EMPTY)}catch{}}
+function resetMap(){clearTimeout(watchdog);const old=MAP;MAP=null;MAP_READY=false;errors=0;showCanvas(false);try{old?.remove()}catch{}}
+function cameraAudit(){if(!current?.geometry||!MAP)return 'NO_OUTLINE';let bbox=current.record[3],W=el('mapWrap').clientWidth,H=el('mapWrap').clientHeight;let nw=MAP.project([bbox[0],bbox[3]]),se=MAP.project([bbox[2],bbox[1]]),pad=Math.max(5,Math.min(W,H)*.035);return [nw.x,nw.y,W-se.x,H-se.y].every(v=>v>=pad-3)?'PASS':'FAIL_CLIPPED';}
+function degraded(message){clearTimeout(watchdog);const hasPoint=validPoint(point());if(!current||!current.applied)showCanvas(false);labelPin();setStatus(message,hasPoint?'Location shown; internet options remain available.':'Internet options remain available.',{compact:hasPoint,retry:true});if(!current?.applied)setControlState(false);notify(hasPoint?'degraded':'error');}
+function unavailable(message){pending=false;clearTimeout(watchdog);current=null;addressPin=null;clearPolygon();resetMap();el('mapZip').style.display='none';el('mapCorner').style.display='none';el('approxNote').style.display='none';setStatus(message,'Internet options remain available.',{retry:true});notify('error');}
+function finishRender(){if(!MAP||!MAP_READY||!current||current.ready||!current.applied||current.draws<1)return;try{if(!MAP.isSourceLoaded('selected_zip')||!MAP.areTilesLoaded())return}catch{return}showCanvas(true);labelPin();current.ready=true;current.elapsedMs=Math.round(performance.now()-current.t0);current.cameraAudit=cameraAudit();current.tileErrors=errors;clearTimeout(watchdog);if(errors||current.warning||current.cameraAudit==='FAIL_CLIPPED'){degraded(current.warning||(errors?'Some map imagery is unavailable':'Use recenter to fit the ZIP outline'));return}el('status').classList.add('hidden');setControlState(true);notify('ready');window.dispatchEvent(new CustomEvent('fin-zip-map-ready',{detail:{zip:current.zip,ms:current.elapsedMs,framing:current.cameraAudit}}));}
+async function loadZip(zip,pin=null){zip=String(zip||'').trim();const token=++requestToken;desiredZip=zip;pending=true;current=null;errors=0;clearTimeout(watchdog);clearPolygon();showCanvas(false);el('mapZip').style.display='none';el('mapCorner').style.display='none';el('approxNote').style.display='none';el('mapTitle').textContent=zip;setAddressPin(pin);setStatus('Loading '+zip+'…','Satellite imagery and geographic place names');notify('loading');
+ if(!/^\d{5}$/.test(zip)){unavailable('Enter a valid five-digit ZIP');return null}
+ watchdog=setTimeout(()=>{if(token===requestToken){degraded('Map loading is taking longer than expected');}},18000);
+ try{const prefix=zip.slice(0,3),records=await shard('index',prefix);if(token!==requestToken)return null;const rec=records[zip];if(!rec||!validPoint(rec[4])){unavailable('ZIP location unavailable');return null}
+ current={zip,record:rec,geometry:null,t0:performance.now(),draws:0,applied:false,ready:false,elapsedMs:null,tileErrors:0,cameraAudit:null,warning:null};el('mapTitle').textContent=labelFor(zip,rec);labelPin();
+ if(rec[2]==='zcta'){try{const geo=(await shard('geo',prefix))[zip];if(token!==requestToken)return null;if(!geo||!['Polygon','MultiPolygon'].includes(geo.type))throw Error('Verified geometry unavailable');current.geometry=geo}catch(e){if(token!==requestToken)return null;current.warning='ZIP outline unavailable · approximate location shown';}}
+ const cam=currentCamera();if(!cam)throw Error('No usable geographic center');current.frameResolved=true;el('mapCorner').style.display=current.geometry?'block':'none';el('approxNote').style.display=current.geometry?'none':'block';el('mapWrap').setAttribute('aria-label',`Satellite map of ${labelFor(zip,rec)}. ${current.geometry?'ZIP boundary highlighted':'Approximate location, no polygon available'}`);labelPin();
+ if(!MAP){await library();if(token!==requestToken)return null;let external={};try{const r=await boundedFetch(CARTO_URL);if(!r.ok)throw Error('Style unavailable');external=await deadline(r.json())}catch{if(token!==requestToken)return null;current.warning=current.warning||'Street labels unavailable';}if(token!==requestToken)return null;const style=baseStyle(external);
+ MAP=new maplibregl.Map({container:'map',style,center:cam.center,zoom:cam.zoom,interactive:true,scrollZoom:false,dragRotate:false,pitchWithRotate:false,attributionControl:false,preserveDrawingBuffer:false,fadeDuration:0,renderWorldCopies:false});MAP.touchZoomRotate?.disableRotation();
+ const instance=MAP;MAP.on('error',e=>{if(MAP!==instance)return;errors++;if(current?.ready)degraded('Some map imagery is unavailable');if(errors<=3)console.warn('ZIP map service error',e.error||e)});MAP.on('render',()=>{if(MAP===instance&&current?.applied){current.draws++;positionBadge()}});MAP.on('load',()=>{if(MAP!==instance)return;MAP_READY=true;if(current?.frameResolved){MAP.jumpTo(currentCamera());applyPolygon();labelPin();}});MAP.on('idle',()=>{if(MAP===instance)finishRender();});
+ }else if(MAP_READY){MAP.jumpTo(cam);applyPolygon();labelPin();}pending=false;return current;
+ }catch(e){if(token===requestToken){pending=false;if(current)degraded('Map imagery unavailable');else unavailable('ZIP location unavailable');}return null}}
+function recenter(){if(MAP&&MAP_READY&&current?.frameResolved){const cam=currentCamera();if(cam)MAP.jumpTo(cam)}}
+new ResizeObserver(()=>{if(MAP){MAP.resize();recenter()}}).observe(el('mapWrap'));
+el('zoomIn').addEventListener('click',()=>{if(MAP&&MAP_READY)MAP.zoomIn({duration:180})});el('zoomOut').addEventListener('click',()=>{if(MAP&&MAP_READY)MAP.zoomOut({duration:180})});el('recenter').addEventListener('click',recenter);
+window.FIN_MAP_WIDGET={setZip:(zip,pin)=>zip===desiredZip&&(current||pending)?(setAddressPin(pin),notify(reportedStatus),Promise.resolve(current)):loadZip(zip,pin),setAddressPin,getState:()=>current?{zip:current.zip,kind:current.record[2],ready:current.ready,elapsedMs:current.elapsedMs,tileErrors:current.tileErrors,framing:current.cameraAudit}:null};
+loadZip(new URLSearchParams(location.search).get('zip')||'45240');
+</script></body></html>

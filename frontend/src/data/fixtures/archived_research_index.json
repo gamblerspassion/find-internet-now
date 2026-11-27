@@ -1,0 +1,35 @@
+{
+  "_fixture": true,
+  "articles": [
+    {
+      "slug": "two-wire-markets",
+      "title": "Where two wired networks overlap",
+      "dek": "DEMO ARTICLE — illustrates how the research engine's market-competition findings render as an editorial piece.",
+      "published": "2026-06-01",
+      "category": "Competition",
+      "body": [
+        { "heading": "Why overlap matters", "text": "When two wired footprints cover the same homes, shoppers can compare upload speed, equipment and terms between two physical networks rather than one." },
+        { "heading": "How this was measured", "text": "In production, the research engine compares reported location counts per provider and technology against the ZIP's total reported locations." }
+      ],
+      "findings": [
+        { "finding_id": "art1-comp", "type": "network_competition", "headline": "Demo markets with two or more wired footprints above 80%", "measurements": [ { "key": "75201", "label": "75201 Downtown Dallas", "value": 4, "unit": "networks" }, { "key": "45240", "label": "45240 Forest Park", "value": 2, "unit": "networks" }, { "key": "59801", "label": "59801 Missoula", "value": 1, "unit": "networks" }, { "key": "10956", "label": "10956 New City", "value": 1, "unit": "networks" } ], "source_period": "DEMO Jun 2025" },
+        { "finding_id": "art1-hl", "type": "highlight", "headline": "Overlapping fiber + cable in 2 of 6 demo markets", "measurements": [ { "key": "share", "label": "Demo markets with fiber and cable both above 80%", "value": 33, "unit": "%", "emphasis": true } ], "source_period": "DEMO Jun 2025" }
+      ],
+      "datasets": [ { "label": "Demo market shard (452)", "url": "/data/markets/452.json", "format": "JSON" } ],
+      "sources": [ { "id": "src-1", "label": "FCC National Broadband Map (demo period)", "url": "https://broadbandmap.fcc.gov", "period": "DEMO Jun 2025" } ]
+    },
+    {
+      "slug": "upload-gap",
+      "title": "The upload gap between fiber and everything else",
+      "dek": "DEMO ARTICLE — shows a speed-comparison finding rendered with a speed ladder.",
+      "published": "2026-05-15",
+      "category": "Speeds",
+      "body": [ { "heading": "Upload is the hidden spec", "text": "Download headlines dominate advertising, but upload capacity determines video-call quality and backup times." } ],
+      "findings": [
+        { "finding_id": "art2-speed", "type": "speed_comparison", "headline": "Highest reported upload by technology across demo markets", "measurements": [ { "key": "fiber", "label": "Fiber", "value": 7000, "unit": "Mbps up" }, { "key": "fwa", "label": "Fixed wireless", "value": 75, "unit": "Mbps up" }, { "key": "cable", "label": "Cable", "value": 50, "unit": "Mbps up" }, { "key": "sat", "label": "Satellite", "value": 25, "unit": "Mbps up" }, { "key": "dsl", "label": "DSL", "value": 10, "unit": "Mbps up" } ], "source_period": "DEMO Jun 2025" }
+      ],
+      "datasets": [],
+      "sources": [ { "id": "src-1", "label": "FCC National Broadband Map (demo period)", "url": "https://broadbandmap.fcc.gov", "period": "DEMO Jun 2025" } ]
+    }
+  ]
+}

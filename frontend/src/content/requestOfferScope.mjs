@@ -1,0 +1,16 @@
+/** Request-only offers must never inherit live checkout authority from a different market. */
+const normalizeState=s=>String(s||'').trim().toUpperCase();
+const normalizeZip=z=>String(z||'').trim();
+export function sameRequestMarket(initialZip,initialState,zip,state){return /^\d{5}$/.test(normalizeZip(initialZip))&&normalizeZip(initialZip)===normalizeZip(zip)&&/^[A-Z]{2}$/.test(normalizeState(initialState))&&normalizeState(initialState)===normalizeState(state);}
+const stateMatches=(a,b)=>!a||normalizeState(a)===normalizeState(b);
+export function scopedRequestOffers({offer,feed,initialZip,initialState,zip,state}={}){
+ const matchingFeed=feed&&sameRequestMarket(feed.zip,feed.state,zip,state); const rows=matchingFeed&&Array.isArray(feed.offers)?feed.offers:[];
+ const byId=new Map(rows.filter(x=>x?.providerId).map(x=>[x.providerId,x]));
+ if(offer?.providerId&&stateMatches(initialState,state)&&(!initialZip||sameRequestMarket(initialZip,initialState,zip,state))&&(!byId.has(offer.providerId)||(offer.sellable===false && (offer.programId||offer.technology) && byId.get(offer.providerId)?.sellable!==true))){
+  const same=sameRequestMarket(initialZip,initialState,zip,state);byId.set(offer.providerId,same?offer:{...offer,sellable:false,orderHref:null});
+ }
+ return [...byId.values()];
+}
+export function requestProviderName({selectedId,initialId,initialName,activeOffer}={}){return activeOffer?.providerName||(selectedId&&selectedId===initialId?initialName:'')||selectedId||'Not sure';}
+export function canSubmitRequest({step,busy,completeContact,consent}={}){return step===3&&!busy&&completeContact===true&&consent===true;}
+export function planAfterMarketEdit({initialZip,initialState,initialPlanId,planId,offer,state}={}){if(!stateMatches(initialState,state)||initialZip)return '';const plan=offer?.plans?.find(p=>p.planId===planId);return plan&&planId===initialPlanId&&!plan.sellable&&!plan.isDemo?planId:'';}

@@ -1,0 +1,1 @@
+{"schema":"fin-all-speed-zip-overlay-v1","markets":{"53295":{"state":"WI","city":"Milwaukee","upsert":[{"provider":"AT&T Fiber","provider_id":"att","technology":"fiber","rank":4,"address_qualified":false,"status":"area_candidate","order_href":null,"source_basis":"FCC direct positive network report; existing partner program; order request only"}],"exclude":[]}}}

@@ -1,0 +1,205 @@
+{
+  "source_mode": "LOCAL_FULL_SOURCE_WITH_PRIVATE_RESEARCH_ARCHIVES",
+  "checks": 59,
+  "passed": 59,
+  "failed": 0,
+  "source_tables": {
+    "current_zip_registry": 41730,
+    "r13_provider_market": 185206,
+    "r23_commercial_candidates": 191710,
+    "r24_commercial_evidence": 191710,
+    "r24_low_speed_recovery": 29417,
+    "r24_fcc_reporter_technology": 424080,
+    "r24_brand_technology": 232682,
+    "old_25pct_city": 2870,
+    "old_25pct_zip": 4433,
+    "old_provider_zip_matrix": 26471,
+    "old_keyword_ledger": 10856,
+    "old_high_intent_keywords": 288,
+    "old_plan_review_queue": 41,
+    "r13_approved_oldsite_plans": 24,
+    "source_members": 32
+  },
+  "zip_records": 41730,
+  "historical_price_records_active": 0,
+  "no_public_source_data": true,
+  "results": {
+    "row_count:current_zip_registry": {
+      "passed": true
+    },
+    "row_count:r13_provider_market": {
+      "passed": true
+    },
+    "row_count:r23_commercial_candidates": {
+      "passed": true
+    },
+    "row_count:r24_commercial_evidence": {
+      "passed": true
+    },
+    "row_count:r24_low_speed_recovery": {
+      "passed": true
+    },
+    "row_count:r24_fcc_reporter_technology": {
+      "passed": true
+    },
+    "row_count:r24_brand_technology": {
+      "passed": true
+    },
+    "row_count:old_25pct_city": {
+      "passed": true
+    },
+    "row_count:old_25pct_zip": {
+      "passed": true
+    },
+    "row_count:old_provider_zip_matrix": {
+      "passed": true
+    },
+    "row_count:old_keyword_ledger": {
+      "passed": true
+    },
+    "row_count:old_high_intent_keywords": {
+      "passed": true
+    },
+    "row_count:old_plan_review_queue": {
+      "passed": true
+    },
+    "row_count:r13_approved_oldsite_plans": {
+      "passed": true
+    },
+    "row_count:source_members": {
+      "passed": true
+    },
+    "zip_five_chars": {
+      "passed": true
+    },
+    "all_geographies_in_current_site:r13_provider_market": {
+      "passed": true
+    },
+    "all_geographies_in_current_site:r23_commercial_candidates": {
+      "passed": true
+    },
+    "all_geographies_in_current_site:r24_commercial_evidence": {
+      "passed": true
+    },
+    "all_geographies_in_current_site:r24_low_speed_recovery": {
+      "passed": true
+    },
+    "all_geographies_in_current_site:r24_fcc_reporter_technology": {
+      "passed": true
+    },
+    "all_geographies_in_current_site:r24_brand_technology": {
+      "passed": true
+    },
+    "never_mark_historic_plans_current": {
+      "passed": true
+    },
+    "old_r13_market_join_indicator": {
+      "passed": true
+    },
+    "source_entries_complete": {
+      "passed": true
+    },
+    "sha256:raw/R13/public/approved_pv_catalog.json": {
+      "passed": true
+    },
+    "sha256:raw/R13/public/other_provider_reference_catalog.json": {
+      "passed": true
+    },
+    "sha256:raw/R13/R13_PRICE_SOURCE_RECONCILIATION.csv": {
+      "passed": true
+    },
+    "sha256:raw/R13/R13_PROVIDER_MARKET_COUNTS.csv": {
+      "passed": true
+    },
+    "sha256:raw/R13/R13_ARCHIVED_PRICE_CONFLICTS.csv": {
+      "passed": true
+    },
+    "sha256:raw/R13/QA_RESULTS.json": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/inputs/provider_registry.json": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/inputs/pv_approved_catalog.json": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/outputs/internal/evidence_backed_comparisons.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/outputs/internal/ranked_plan_market.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/outputs/internal/market_keyword_theme_candidates.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/outputs/public/market_insights.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R20/SIGNAL_R20/outputs/internal/provider_configuration_snapshot.json": {
+      "passed": true
+    },
+    "sha256:raw/R23/SIGNAL_R23/outputs/R23_COMMERCIAL_CANDIDATES.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R23/SIGNAL_R23/outputs/R23_MARKET_STRATEGY_ALL_POSTAL.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R23/SIGNAL_R23/outputs/R23_ENGINE_METRICS.json": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_COMMERCIAL_EVIDENCE.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_LOW_SPEED_RECOVERY.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_ALL_FCC_REPORTER_TECH.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_BRAND_TECH_COVERAGE.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_MARKET_FCC_CONTEXT.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_NATIONAL_POSTAL_DECISIONS.csv.gz": {
+      "passed": true
+    },
+    "sha256:raw/R24/SIGNAL_R24/outputs/R24_RECONCILIATION.csv.gz": {
+      "passed": true
+    },
+    "sha256:ORIGINAL_SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip": {
+      "passed": true
+    },
+    "sha256:raw/originals/Internet4ALL_COMPLETE_25PCT_PROVIDER_CITY_LIST_2026-10-23.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/Internet4ALL_COMPLETE_25PCT_PROVIDER_ZIP_NETWORKS_2026-10-23.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/Internet4ALL_Keyword_Inventory_Audited_2026-10-23.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/Internet4ALL_High_Intent_Keyword_Candidates_2026-10-23.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/Stance_Complete_Provider_ZIP_Matrix_2026-10-18.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/Internet4ALL_Provider_Offer_Mismatch_Audit_2026-10-23.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/Internet4All_Provider_Extraction_Roster_2026-10-22.csv": {
+      "passed": true
+    },
+    "sha256:raw/originals/41_PLAN_REVIEW_QUEUE.csv": {
+      "passed": true
+    },
+    "private_outside_public": {
+      "passed": true
+    },
+    "current_approval_examples_untouched": {
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "project": "Find Internet Now",
+  "release": "PHASE1_INVENTORY_LOCK_FOR_PHASE2_NO_DROP",
+  "date": "2026-11-23",
+  "original_candidate_routes_preserved": 46056,
+  "harvard_verified_named_outlines": 10284,
+  "overlapping_candidate_routes": 516,
+  "new_harvard_candidate_routes": 9768,
+  "combined_unique_candidate_routes": 55824,
+  "original_zip_research_records_preserved": 32488,
+  "historical_local_names_preserved": 19251,
+  "pages_newly_approved_for_indexing": 0,
+  "redirects_newly_approved": 0,
+  "notes": [
+    "An inventory record is not a Google-indexable page; publication requires quality gates.",
+    "No pre-existing route, research ZIP, or historical local name was deleted from the evidence.",
+    "Missing neighborhood outlines do not cause location deletion or false ZIP outlines.",
+    "Harvard association and HOA geographic files must not be treated as city-defined neighborhoods automatically.",
+    "City/suburb content can advance to Phase 2 while named neighborhood editorial and exact ZIP polygon overlaps continue in Phase 3/4."
+  ],
+  "next_content_phase_counts": {
+    "PRESERVE_SUPPORTING_SITE_SOURCE": 7215,
+    "PHASE2_CITY_AND_SUBURB_CONTENT": 28589,
+    "PHASE3_NAMED_NEIGHBORHOOD_CONTENT": 16375,
+    "PHASE4_ZIP_MIGRATION_AND_RESEARCH": 3645
+  },
+  "boundary_status_counts": {
+    "NO_POLYGON_APPLICABLE": 7215,
+    "OFFICIAL_2025_CENSUS_PLACE_OUTLINE": 22174,
+    "VERIFIED_HARVARD_NAMED_NEIGHBORHOOD": 10284,
+    "NO_INDEPENDENT_CENSUS_PLACE_OUTLINE_USE_CAMERA_ONLY": 4528,
+    "NO_OFFICIAL_NEIGHBORHOOD_POLYGON_IMPORTED": 6286,
+    "OFFICIAL_2025_CENSUS_PLACE_OUTLINE_DRAFT": 1681,
+    "POTENTIAL_TOWN_CENSUS_ID_UNVERIFIED": 11,
+    "OFFICIAL_CENSUS_ZCTA_SOURCE_SEPARATE_ZIP_PAGE": 3645
+  },
+  "files": {
+    "ALL_19251_LEGACY_LOCAL_NAMES_TRIAGE.csv": {
+      "size_bytes": 8133846,
+      "sha256": "bd83bff0f08abc2fe3ce8c0ba5ccaae0deca1712543a6fd7b3460104ca93c875"
+    },
+    "FIN_PHASE1_LOCKED_COMBINED_55824_NO_DROP_CANDIDATE_REGISTER.csv": {
+      "size_bytes": 27938064,
+      "sha256": "1834696350764e18e1f106f6dac3a66dcae5efc801dfcec1f64f03bdcc13511a"
+    },
+    "FIN_PHASE1_LOCK_MANIFEST.json": {
+      "size_bytes": 2452,
+      "sha256": "7c3742a0958074c963ec58bbb5c80906c839dfff5e7ab263f77ff2a2b8d0bc93"
+    },
+    "FIN_SOURCE_MATCHED_HARVARD_AREAS.csv": {
+      "size_bytes": 2212187,
+      "sha256": "72e0ba2124fadac80714e88bcbabd7b6a36977d815b91b3e85ccce969504cfa4"
+    },
+    "ORIGINAL_32488_ZIP_SEO_DECISIONS_VERIFIED.csv": {
+      "size_bytes": 7102037,
+      "sha256": "770f578d10adce4ac93d670942ed2a875b5bd756060e26237d80ada4a061569c"
+    },
+    "READ_FIRST_PHASE1_TO_PHASE2_NO_DROP.md": {
+      "size_bytes": 2788,
+      "sha256": "5fe39dfb4d5b10bb19b5906d281a420836169a813464dd5dd404879d96ac0e16"
+    }
+  }
+}

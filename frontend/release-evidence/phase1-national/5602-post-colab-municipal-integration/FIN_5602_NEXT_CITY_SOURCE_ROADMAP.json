@@ -1,0 +1,270 @@
+{
+  "total_planned": 5602,
+  "recovered_in_city_sourced_polygons": 88,
+  "remaining_without_approved_boundary": 5514,
+  "candidate_status_counts": {
+    "NEEDS_TARGETED_LOCAL_BOUNDARY_SOURCE": 5240,
+    "OVERTURE_PARENT_CITY_DISAGREEMENT_HOLD": 49,
+    "OVERTURE_IDENTITY_AND_LICENSE_REVIEW": 220,
+    "INTEGRATED_VERIFIED_MUNICIPAL_OR_STATISTICAL_POLYGON": 88,
+    "MUNICIPAL_NAME_VARIANT_HOLD": 5
+  },
+  "city_groups": 656,
+  "priority_cities": [
+    {
+      "parent_city_url": "/internet/tx/houston",
+      "state": "TX",
+      "planned_records": 294,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 280,
+      "overture_license_or_identity_review": 14,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Airline Estates | Airline Terrace | Aldine Meadows | Allen Farms | Almeda Genoa | Almeda Manor | Antoine Forest Estates | Arbor Oaks | Armstrong Place | Ashford Forest | Ashford Park | Ashford Village | Bammel | Barclay Place | Barker | Barkley Circle | Barkley Square South | Bay Glen | Bay Knoll | Bay Point | Bayou Estates | Bear Creek Village | Bell Meads | Bellaire Junction | Bellaire West | Bentwood West | Blue Bell Place | Blueridge | Bradford Colony | Braeburn Glen | Brays Village East | Briar Vista | Briargrove | Briarvilla | Brook Smith | Brookhaven | Brookhollow | Brookline | Buckner "
+    },
+    {
+      "parent_city_url": "/internet/il/chicago",
+      "state": "IL",
+      "planned_records": 219,
+      "new_city_sourced_polygons_integrated": 34,
+      "needs_targeted_local_boundary_source": 180,
+      "overture_license_or_identity_review": 5,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Aldine Square | Andersonville | Arcade Row | Archer Limits | Armour Patch | Auburn Park | Avalon Highlands | Back of the Yards | Becks Park | Belgravia Terrace | Belmont Park | Berkeley Cottages | Beverly Hills | Bohemian California | Bowmanville | Boystown | Brainerd | Bricktown | Brookdale | Brookline | Bucktown | Buena Park | Burnham Place | Cabrini Addition | California Park | Calumet | Canal Trustees | Canalport | Canaryville | Carl Sandburg Village | Carpenters Addition | Carville | Cedar Lawn | Central Park | Central Station | Chatham Fields | Cheltenham | Chester Highlands | Chinatown "
+    },
+    {
+      "parent_city_url": "/internet/az/phoenix",
+      "state": "AZ",
+      "planned_records": 169,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 169,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "A and F Trailer Park | A-1 Trailer Park | Adobe | Adobe Mountain Trailer Park | Aristocrat Trailer Park | Basking Ridge | Bell Acres Mobile Home Park | Bell Casas Mobile Home Estates | Biltmore Villas | Blue Palm Mobile Home Park | Boulder Ridge Mobile Home Park | Brandywine | Broadway Trailer Court | Bronze Boot | Cactus | Cactus Cove Trailer Park | Camelback Trailer Ranch | Canyon Trails Mobile Home Park | Canyon Village | Cartwright | Casa de Francisco Mobile Home Park | Catalina Village | Cataline Village Mobile Home Park | Centura West | Chapparal Mobile Village | Chris-Town Travel Traile"
+    },
+    {
+      "parent_city_url": "/internet/nc/charlotte",
+      "state": "NC",
+      "planned_records": 128,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 112,
+      "overture_license_or_identity_review": 16,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Allen Hills | Amarillo Park | Arlington | Ashley Park | Autumnwood | Beverly Woods | Beverly Woods East | Biddleville | Bishops Ridge | Brandon | Brookfield | Carmel Commons | Carmel Park | Carmel Woods | Castleton Gardens | Chantilly | Chateau Woods | Cherry | College Downs | Colonial Heights | Colony Acres | Cotswold | Country Roads | Coventry Woods | Crater Park | Darby Acres | Deerwood | Derita Woods | Devonshire | Dilworth | Druid Hills | Easthaven | Elizabeth | Elliot Acres | Enderly Park | Evergreen Park | Fairfax Woods | Falcon Bridge | Firestone | Forest Rawtucket | Four Seasons | Fou"
+    },
+    {
+      "parent_city_url": "/internet/la/baton-rouge",
+      "state": "LA",
+      "planned_records": 92,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 92,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Acadiana | Afton Oaks | Ardenwood | Bakerfield | Brandon Hollow | Brightside Park | Buffwood | Camelot | Capital Heights | Capitol View | Clearmont | College Park | Country Manor | Crestworth | Dayton | Dent Terrace | Donwood | East Dayton | Essen Plaza | Executive Park | Fairmont | Fairwoods | Florida Plaza | Floyd Place | Forest Oaks | Harwich | Heatherstone | Highland Farms | Howell Park Terrace | Hyacinth Terrace | Inniswold Estates | Jefferson Terrace | Jordan Terrace | Kleinert | Lake Forest Park | Longwood | Magnolia Ridge | Magnolia Terrace | Marwede | Mayfair Park North | McGehee Plac"
+    },
+    {
+      "parent_city_url": "/internet/wa/seattle",
+      "state": "WA",
+      "planned_records": 91,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 84,
+      "overture_license_or_identity_review": 7,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Adams | Alki | Atlantic | Ballard | Beacon Hill | Belltown | Blue Ridge | Briarcliff | Broadway | Capitol Hill | Carlton Park | Cascade | Cedar Park | Central Area | Central Business District | Chelsea | Chinatown-International District | Crown Hill | Delridge | Dunlap | East Queen Anne | Eastlake | Fairmount Park | Fauntleroy | First Hill | Fremont | Gatewood | Genesee | Georgetown | Green Lake | Greenwood | Hawthorne Hills | High Point | Highland Park | Holly Park | International District | Kenwood | Lake City | Laurelhurst | Lawton | Lawton Park | Leschi | Lower Queen Anne | Loyal Heights |"
+    },
+    {
+      "parent_city_url": "/internet/pa/philadelphia",
+      "state": "PA",
+      "planned_records": 133,
+      "new_city_sourced_polygons_integrated": 50,
+      "needs_targeted_local_boundary_source": 75,
+      "overture_license_or_identity_review": 4,
+      "municipal_name_variants_held": 4,
+      "examples_unmapped": "Abbotsford Homes | Alden Park Manor | Allegheny West | Allen Lane | Angora | Ashton Wooden Bridge | Bartram Village | Bell Road (historical) | Bella Vista | Blue Grass | Carpenter | Cedar Grove | Cedar Park | Center City | Chestnut Wood Village | Chopersville | Crescentville | Crestmont Farms | Delaire Landing | East Mount Airy | Eastwick | Elmwood | Fishers | Fitler | Franklinville | Girard Estate | Glen Willow | Hartranft | Hawthorne | High Rue | Holme Circle | Ivy Hill | Kensington | Lagrange | Lawn Crest | Lexington Park | Lower Moyamensing | Manayunk | Mantua | Modena Park | Mount Airy | "
+    },
+    {
+      "parent_city_url": "/internet/al/montgomery",
+      "state": "AL",
+      "planned_records": 74,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 74,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Arrowhead | Bellehurst | Bellwood Plantation | Brickdale Estates | Brookview Manor | Capitol Heights | Carol Villa | Cleveland Meadows | Clisby Park | Cloverland | College Grove | Dalraida | Druid Hills | Eastern Meadows | Eastmont | Eastwood Farms | Edgemont Heights | Elsmeade | Garden Square | Gay Meadows | Gibbs Village | Gladlane Estates | Greater Washington Park | Gunter Grove | Halcyon | Highland Gardens | Highland Village | Highpoint Estates | Hillwood West | Johnstown | Johnstown East | King Hill | Landmarks | Lynwood Terrace | Maxwell Heights | Mayfair | McGehee Estates | Memorial Hei"
+    },
+    {
+      "parent_city_url": "/internet/ny/new-york",
+      "state": "NY",
+      "planned_records": 79,
+      "new_city_sourced_polygons_integrated": 4,
+      "needs_targeted_local_boundary_source": 73,
+      "overture_license_or_identity_review": 1,
+      "municipal_name_variants_held": 1,
+      "examples_unmapped": "Alphabet City | Amalgamated Dwellings | Bowery | Carnegie Hill | Civic Center | Colonial Park Houses | Delano Village | Diamond District | Dumbo | Dyckman Houses | East River Houses | Esplanade Gardens | Flatiron District | Fort George | Franklin Houses | Fulton Ferry | Gashouse District | Governor Alfred E Smith Houses | Gracie Square | Greenwich Village | Hamilton Heights | Hamilton Houses | Harlem River Houses | Harsenville (historical) | Hester - Allen Turnkey Housing | Highbridge Houses | Hillman Housing | Hudson Square | James Weldon Johnson Houses | Kips Bay | Knickerbocker Village | Ko"
+    },
+    {
+      "parent_city_url": "/internet/ca/san-francisco",
+      "state": "CA",
+      "planned_records": 71,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 67,
+      "overture_license_or_identity_review": 4,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Alamo Square | Amanico Ergina Village | Anza Vista | Balboa Terrace | Bayview District | Castro | Central Sunset | Central Waterfront | China Basin | Civic Center | Clarendon Heights | Cole Valley | Cow Hollow | Crocker Amazon | Diamond Heights Village | Doelger City | Dogpatch | Downtown | Duboce Triangle | Eldton | Embarcadero | Fisherman's Warf | Fishermans Wharf | Forest Hill | Fort Mason | Fort Winfield Scott | Friendship Village | Glenridge | Gold Mine Hill | Golden Gate Heights | Hunters Point | Jordan Park | Laguna Heights | Lake District | Laurel Heights | Little Italy | Little Osaka "
+    },
+    {
+      "parent_city_url": "/internet/ut/salt-lake-city",
+      "state": "UT",
+      "planned_records": 66,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 66,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Albert Place | Arlington Hills | Arlington Park | Bamberger Addition | Bonneville on the Hill | Burlington Addition East | Burlington Addition West | Byers and Tolles Addition | Canon Road | Catherine Circle | Clark Learning Office Center | Clover Crest Number 2 | Clover Crest Number 3 | Cloverwood | Coates and Corums South Gale | Cookes | Deskys | Dunfords | Edwards | Federal-Heights | Fraternity Park | Geneva Addition | Germania Gardens | Glendale Addition | Glenn | Grand View | Hunters | Jefferson Street | Kabis and Myers | Majestic Village | Mandalay Terrace | Mar Vian | Mead Circle | Nobh"
+    },
+    {
+      "parent_city_url": "/internet/ca/los-angeles",
+      "state": "CA",
+      "planned_records": 64,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 61,
+      "overture_license_or_identity_review": 3,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Aliso Village | Alla | Alsace | Angelino Heights | Avalon Gardens | Baird Park | Baldwin Hills | Baldwin Hills/Crenshaw | Boston Heights | Brooklyn Heights | Butte Street Junction | Carthay Circle | Carthay Square | Cienega | City Terrace | Country Club Park | Culver Garden | Cypress Grove | Dayton Avenue | Glendale Junction | Graham | Hacienda Village | Hacienda Village (subdivision) | Historic Filipinotown | Hollywood Heights | Home Junction | Jefferson | Jordan Downs | La Brea | Lafayette Square | Little Ethiopia | Little Tokyo | Miracle Mile | Mission Junction | Nadeau | Naud Junction | Ne"
+    },
+    {
+      "parent_city_url": "/internet/nc/fayetteville",
+      "state": "NC",
+      "planned_records": 57,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 57,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Arran Hills | Arran Lakes | Arran Lakes North | Ascot II | Breezewood Acres | Bridle Creek | Broad Acres | Broadell | Cade Hill | Country Club North | Crystal Park | Decker Heights | Eccles Park | Edenroc | Fairview Park | Glenbrook | Glenhaven | Hermitage | Highland Acres | Highland Village | Hillendale | Hollywood | Hollywood Heights | Howard Acres | Lake Shores | Lake Valley | Loch Lommond | Lockwood | Mayfair | Myrtle Hill | North Point Village | Oakland | Pinewood Lakers | Pleasant Acres | Quail Ridge | Queensdale | Rollingwood | Sadie Heights | Savoy Heights | Seabrook Hills | Shadowlawn"
+    },
+    {
+      "parent_city_url": "/internet/nc/raleigh",
+      "state": "NC",
+      "planned_records": 80,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 55,
+      "overture_license_or_identity_review": 25,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "All Star Mobile Home Park | Anderson Heights | Biltmore Hills | Birchwood Hills Estates | Boylan Heights | Brentwood Village | Budleigh | Cameron Park | Candero | Cedar Hills Estates | Chippenhaven Square | Coley Forest | Country Club Houses | Country Club View | Country Life Estates | Deblyn Park | Drewry Hills | Eden Forest | Fairfax Hills | Fairview Hills | Farrior Hills | Georgetown | Glen Eden | Glen Forest | Green Springs Mobile Park | Hayes Barton | Hearthstone | Heather Hills | Hickory Hollow | Hinton | Hopedale | Hunters Creek West | Kenmore | Kent Garden | Lake Anne | Lakemont | Lamb"
+    },
+    {
+      "parent_city_url": "/internet/al/huntsville",
+      "state": "AL",
+      "planned_records": 51,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 51,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Ardmore Estates | Bel Air Estates | Bellemeade | Bluewood Estates | Byrd Springs | Cherry Creek | Country Club Gardens | Country Club Park | Davis Hills Estates | Eastridge | English Terrace | Fagen Springs Estates | Gentily Forest | Glen Park | Grove Park | Grove View Acres | Hillmont | Hillview Acres | Kildere Estates | Lily Flagg | Lynwood Gardens | Madison Highlands | Madison Point | Meadow Lane Estates | Meadow Trace | Mountain Gap Estates | Mountain Heights | Oak Leaf | Oakwood | Parkwood Estates | Pearsall Gardens | Regent Forest | Rocky Top Estates | Rolling Meadows | Russell Hill | Ry"
+    },
+    {
+      "parent_city_url": "/internet/nc/greensboro",
+      "state": "NC",
+      "planned_records": 46,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 46,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Battle Forest | Beechcroft | Bluford Heights | Brookwood Gardens | Carriage Hills | Clinton Hills | Country Park Acres | Cumberland | Dellwood Park | Dudley Heights | Englewood Forest | Forest Valley | Friendly Acres | Friendly Homes | Friendswood | Garden Homes | Green Valley | Greenfield | Greenhaven | Guilford Hills | Hamilton Forest | Hamilton Hills | Hillsdale Park | Hunter Hills | Jefferson Gardens | Lawndale Homes | Lincoln Heights | Madison Woods | Meadowood Homes | North Hills | O Henry Oaks | Oaks West | Pennydale | Quaker Acres | Random Woods | Rolling Roads | Shannon Woods | Smith "
+    },
+    {
+      "parent_city_url": "/internet/al/mobile",
+      "state": "AL",
+      "planned_records": 44,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 44,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Acropolis Heights | Alderbrook | Belle Chene | Belvedere | Bridlewood | Burma Hills | Cambridge Estates | Canebrake | Canterbury Heights | Carriage Hills | Chesterfield Estates | Cottage Hill Estates | Country Squire Estates | Crestview | Dawes Point | Deerwood | Eau Claire Estates | El Monte | Forest Highlands | Glen Acres | Gulf Dale | Hillsdale Heights | Huntleigh Woods | Lansdowne | Lebaron Woods | Lourdes | Michele Estates | Norwood | Oakwood Estates | Overlook Estates | Park Forest | Parkview Estates | Pine Run | Plateau | Princeton Woods | Regency | Sherwood | Skyland Park Estates | Smi"
+    },
+    {
+      "parent_city_url": "/internet/ga/columbus",
+      "state": "GA",
+      "planned_records": 41,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 41,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Andrew Woods | Averett Woods | Avondale Heights | Beallwoods | Booker Washington Heights | Boxwood Estates | Brookridge | Brookstone | Candlestick | Carriage Estates | Carver Heights | Cheshire Valley | City View Heights | Crescent Ridge | Cusseta Heights | Dimon Head | East Lakes | Esquiline Heights | Floyd Grove | Forestdale | Franklin Acres | Hillbrook Estates | Holly Hills | Holly Woods | Hunters Court | Innsbrook | Kingston | Lake Oliver Estates | Levy | Maridale Estates | Merrywood | North Kingston | North Oaks | Pembrook | Spring Lake | Sunshine Acres | Valley Hills | Wesley Heights | W"
+    },
+    {
+      "parent_city_url": "/internet/tn/chattanooga",
+      "state": "TN",
+      "planned_records": 41,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 41,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Alpine Heights | Austin Farm | Battery Heights | Belvoir Terrace | Brainerd Park | Brookfield | Capital Heights | Claremont | Colonial Village | Concord Heights | Creekwood Terrace | East Brainerd | Easton Terrace | Eastwood Acres | Ela Wada Terrace | Engleton Heights | Fairhills | Foxwood Heights | Glenmar Hills | Hampton Heights | Hillsboro Heights | Holiday Hills | Logan Heights | Mana Estates | Milbro Heights | Mountain Ridge | Mountainwood | Norcross Hills | North Brainerd | North Tower Forest | Pineoak Heights | Poindexter Heights | Regency Place | Royal Oaks | Shawnee Park | South Brain"
+    },
+    {
+      "parent_city_url": "/internet/al/tuscaloosa",
+      "state": "AL",
+      "planned_records": 40,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 40,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Alpine Hills | Banks Villa East | Berkley Hills | Camile Terrace | Carolwood | Carolwood Estates | Dearing Place | East End | Eastover | Georgena Terrace | Graceland Acres | Hillswood | Huntington Place | Ingleside Village | Jerusalem Heights | Lake Front Village | Laurel Hills | Loganwood | Meadow Lawn | Monterey Drive | North Valley Acres | Northcliff | Northcrest | Parkside | Parkview | Ridgeland | Rosedale | Rosedale Courts | Running Brook | Sartains Ridgecrest Subdivision | Skyland Park | Sutton Place | Telmar Subdivision | The Staffords | The Vineyards | Timberlane | West Haven | Whisper"
+    },
+    {
+      "parent_city_url": "/internet/tx/san-antonio",
+      "state": "TX",
+      "planned_records": 40,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 39,
+      "overture_license_or_identity_review": 1,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Arsenal | Beckmann | Bel Meade | Bergs Mill | Boldtville | Columbia Heights | Dominion | Eastwood Village | Fort Sam Houston | Fratt | Government Hill | Harvard Place / Eastlawn | Heafer | Hilltop | Historic Gardens | Kelland Heights | Kentwood Manor | King William | Lackland Air Force Base | Lackland City | Lackland Heights | Lackland Terrace | Leon Springs | Longhorn | North Loop | Oakland Estates | Palo Alto Heights | Palo Alto Park | Phoenix | Robards | Salado Junction | San Jose | Shorts Corner | Skyline Park | Terrell Wells | Valley Hi | West Fort | Westwood Village | Wetmore | Withers"
+    },
+    {
+      "parent_city_url": "/internet/la/shreveport",
+      "state": "LA",
+      "planned_records": 38,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 38,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Bellaire | Broadmoor Terrace | Broadview | Century Park | Chasewood | Coleman Park | Cross Lake Hills South | Deep Woods | Dorian Terrace | Elkins | Fairway Forest | Five Oaks | Forest Oak | Forest Villa | Glendale | Hickory Place | Holly Hill | King Forest | Lakeside Acres | Pine Forest | Pineland Place | Ridgewood | Rosewood Estates | Silver Pine Village | South Towne Heights | Southdowns | Southport Country | Steeple Chase | The Cedars | The Meadows | Twilight Meadows | University Park | West Gate Terrace | Western Hills Estates | Western Hills Village | Westwood Park | Wildwood South | Wil"
+    },
+    {
+      "parent_city_url": "/internet/sc/columbia",
+      "state": "SC",
+      "planned_records": 38,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 37,
+      "overture_license_or_identity_review": 1,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Allen Benedict Court | Barhamville Estates | Barony | Booker Washington Heights | Brandywine | Brickyard Village | Charlestowne | Deaswood | Eastmont | Elmwood | Fairfield Arms | Five Points | Foxhall | Galaxy | Hazelwood Acres | Heathwood | Jaggers Terrace | Kilbourne Park | Latimer Manor | Melrose Heights | North Trenholm | North Twenty One Terrace | Old Forest | Old Sandon | Pennington Acres | Ravinwood | Riverview Terrace | Rockbridge | Saint Marks Wood | Sandwood | Saxton Homes | Shandon | Strathaven Forest | University Hill | Village Bond | Wales Garden | Waverly | Yorkshire"
+    },
+    {
+      "parent_city_url": "/internet/ar/little-rock",
+      "state": "AR",
+      "planned_records": 34,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 34,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "American Manor | Applegate | Arbor Cove | Azalea Place | Beverly Terrace | Breckenridge | Brownwood Terrace | Colony West | Hickory Hills | Kensington Place | Longlea | McClellan Place | Mesa View | Overlook Park | Parkway Place | Pebble Beach Park | Pecan Lake | Pleasant Forest | Pleasant Valley | Pleasant Valley Estates | Pleasant View | Ponderosa | Rainwood | River Ridge Manor | Rock Creek | Rusty Pines | Saint Charles | Saint Thomas | Sheraton Park | Timber Ridge | Turtle Creek | Westbrook | Windamere | Woodland Hills"
+    },
+    {
+      "parent_city_url": "/internet/co/arvada",
+      "state": "CO",
+      "planned_records": 34,
+      "new_city_sourced_polygons_integrated": 0,
+      "needs_targeted_local_boundary_source": 34,
+      "overture_license_or_identity_review": 0,
+      "municipal_name_variants_held": 0,
+      "examples_unmapped": "Alkire Estates | Alta Vista | Bridle Dale | Cameo Estates | Churchhill Downs | Club Crest | Crestmont Heights | Eldorado Estates | Green Valley | Hackberry Hills | Happy Valley Gardens | Koldeway | Lakeview Meadows | Lamar Heights | Lamplighter | Leyden | Leyden Junction | Lyndale Park | Maplewood Acres | Meadow Lake | Meadow Wood Farms | North Green Valley | Northwood Acres | Oak Park | Oberon Acres | Paradise Acres | Park Slope | Parkway Estates | Sierra Estates | Sierra Vista | Skyline Estates | Sunland | Village of Five Parks | Wood Run"
+    }
+  ],
+  "matched_source_records": 404,
+  "no_original_area_removed": true,
+  "no_provisional_overture_geometry_published": true,
+  "no_auto_indexing_enabled": true,
+  "phase1_boundary_work_still_open": true
+}

@@ -1,0 +1,321 @@
+city_url,city,state,program_count,program_ids,source_zips,commercial_basis,index_status
+/internet/al/bon-air,BON AIR,AL,1,starlink,35032,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/brookside,Brookside,AL,1,starlink,35036,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/green-pond,Green Pond,AL,2,att-fiber|starlink,35074,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/kansas,KANSAS,AL,1,starlink,35573,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/loachapoka,LOACHAPOKA,AL,1,starlink,36865,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/mount-meigs,Mount Meigs,AL,1,starlink,36057,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/watson,Watson,AL,1,starlink,35181,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/al/westover,Westover,AL,1,starlink,35185,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ar/beirne,Beirne,AR,1,starlink,71721,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ar/little-rock-air-force-base,Little Rock Air Force Base,AR,1,starlink,72099,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/az/higley,Higley,AZ,1,starlink,85236,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/az/rillito,Rillito,AZ,1,starlink,85654,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/altaville,Altaville,CA,1,starlink,95221,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/camp-meeker,Camp Meeker,CA,1,starlink,95419,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/edwards,Edwards,CA,1,starlink,93524,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/finley,Finley,CA,1,starlink,95435,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/goshen,Goshen,CA,1,starlink,93227,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/mount-hermon,Mount Hermon,CA,1,starlink,95041,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/sunset-beach,Sunset Beach,CA,2,frontier|starlink,90742,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/verdugo-city,Verdugo City,CA,1,starlink,91046,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/villa-grande,Villa Grande,CA,1,starlink,95486,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ca/woodland-hills,Woodland Hills,CA,1,starlink,91371,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/co/dupont,Dupont,CO,1,starlink,80024,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/co/lucerne,Lucerne,CO,1,starlink,80646,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ct/canton-center,Canton Center,CT,2,frontier|starlink,06020,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ct/milldale,Milldale,CT,2,frontier|starlink,06467,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ct/pomfret,Pomfret,CT,1,starlink,06258,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ct/rogers,Rogers,CT,2,frontier|starlink,06263,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ct/somersville,Somersville,CT,2,frontier|starlink,06072,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/dc/washington-navy-yard,Washington Navy Yard,DC,1,starlink,20388,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/de/montchanin,Montchanin,DE,1,starlink,19710,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/homosassa,Homosassa,FL,1,starlink,34487,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/mango,Mango,FL,2,frontier|starlink,33550,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/orange-lake,Orange Lake,FL,1,starlink,32681,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/plymouth,Plymouth,FL,2,starlink|t-mobile-fiber,32768,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/scottsmoor,SCOTTSMOOR,FL,1,starlink,32775,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/sharpes,Sharpes,FL,2,att-fiber|starlink,32959,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/fl/telogia,Telogia,FL,1,starlink,32360,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/augusta,Augusta,GA,1,starlink,30912,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/brookfield,Brookfield,GA,1,starlink,31727,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/eton,Eton,GA,1,starlink,30724,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/gracewood,Gracewood,GA,1,starlink,30812,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/graysville,Graysville,GA,1,starlink,30726,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/haralson,HARALSON,GA,2,att-fiber|starlink,30229,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/hardwick,Hardwick,GA,2,kinetic|starlink,31034,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/lovejoy,Lovejoy,GA,1,starlink,30250,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/macon,Macon,GA,1,starlink,31207|31213,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/red-oak,Red Oak,GA,2,att-fiber|starlink,30272,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/sargent,Sargent,GA,1,starlink,30275,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/turin,TURIN,GA,2,att-fiber|starlink,30289,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ga/varnell,Varnell,GA,2,kinetic|starlink,30756,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/hi/fort-shafter,Fort Shafter,HI,1,starlink,96858,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/hi/honolulu,Honolulu,HI,1,starlink,96848|96850,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/hi/j-b-p-h-h,J B P H H,HI,1,starlink,96853,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/hi/kunia,Kunia,HI,1,starlink,96759,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/hi/tripler-army-medical-center,Tripler Army Medical Center,HI,1,starlink,96859,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ia/austinville,Austinville,IA,1,starlink,50608,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ia/kesley,Kesley,IA,1,starlink,50649,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ia/troy-mills,Troy Mills,IA,1,starlink,52344,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/id/boise,Boise,ID,1,starlink,83720|83725,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/il/cambria,Cambria,IL,2,frontier|starlink,62915,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/il/eola,Eola,IL,1,starlink,60519,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/il/lee-center,Lee Center,IL,1,starlink,61331,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/il/rome,Rome,IL,2,starlink|t-mobile-fiber,61562,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/il/russell,Russell,IL,1,starlink,60075,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/atwood,Atwood,IN,2,starlink|xfinity,46502,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/delong,Delong,IN,1,starlink,46922,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/donaldson,Donaldson,IN,2,starlink|xfinity,46513,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/friendship,Friendship,IN,1,starlink,47021,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/grissom-arb,Grissom Arb,IN,1,starlink,46971,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/indianapolis,Indianapolis,IN,1,starlink,46206,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/pershing,Pershing,IN,3,frontier|starlink|xfinity,47370,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/prairie-creek-terre-haute,PRAIRIE CREEK; TERRE HAUTE,IN,1,starlink,47869,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/prairieton,PRAIRIETON,IN,1,starlink,47870,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/putnamville,Putnamville,IN,2,frontier|starlink,46170,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/riley,RILEY,IN,1,starlink,47871,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/shepardsville,SHEPARDSVILLE,IN,1,starlink,47880,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/smithville,Smithville,IN,2,starlink|xfinity,47458,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/spurgeon,SPURGEON,IN,1,starlink,47584,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/state-line,State Line,IN,1,starlink,47982,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/in/templeton,Templeton,IN,1,starlink,47986,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ks/treece,Treece,KS,1,starlink,66778,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/burdine,Burdine,KY,1,starlink,41517,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/dycusburg,Dycusburg,KY,1,starlink,42037,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/fords-branch,Fords Branch,KY,1,starlink,41526,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/garrard,Garrard,KY,2,kinetic|starlink,40941,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/gray-hawk,Gray Hawk,KY,1,starlink,40434,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/keene-nicholasville,KEENE; NICHOLASVILLE,KY,2,kinetic|starlink,40339,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/lejunior,Lejunior,KY,1,starlink,40849,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/lexington,Lexington,KY,1,starlink,40526,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/maple-mount,Maple Mount,KY,1,starlink,42356,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/marshes-siding,Marshes Siding,KY,1,starlink,42631,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/mc-kinney,Mc Kinney,KY,2,kinetic|starlink,40448,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/n-middletown-north-middletown-north-middltown,N MIDDLETOWN; NORTH MIDDLETOWN; NORTH MIDDLTOWN,KY,2,att-fiber|starlink,40357,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/perry-park,Perry Park,KY,1,starlink,40363,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/poole,POOLE,KY,1,starlink,42444,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ky/port-royal,Port Royal,KY,1,starlink,40058,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/la/crowville,Crowville,LA,1,starlink,71230,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/la/perry,Perry,LA,1,starlink,70575,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/la/saint-benedict,Saint Benedict,LA,1,starlink,70457,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ma/bridgewater,Bridgewater,MA,1,starlink,02325,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ma/east-templeton,East Templeton,MA,1,starlink,01438,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ma/linwood,Linwood,MA,1,starlink,01525,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ma/monponsett,Monponsett,MA,1,starlink,02350,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ma/south-carver,South Carver,MA,1,starlink,02366,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ma/village-of-nagog-woods,Village Of Nagog Woods,MA,1,starlink,01718,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/md/libertytown,Libertytown,MD,1,starlink,21762,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/md/maryland-line,Maryland Line,MD,1,starlink,21105,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/md/mount-victoria,Mount Victoria,MD,1,starlink,20661,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/md/saint-james,Saint James,MD,1,starlink,21781,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/biddeford-pool,Biddeford Pool,ME,1,starlink,04006,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/brownville-brownvlle-jct,BROWNVILLE; BROWNVLLE JCT,ME,1,starlink,04415,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/chamberlain,Chamberlain,ME,1,starlink,04541,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/china-village,China Village,ME,1,starlink,04926,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/coopers-mills,Coopers Mills,ME,1,starlink,04341,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/east-wilton,East Wilton,ME,1,starlink,04234,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/shawmut,Shawmut,ME,1,starlink,04975,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/west-bethel,West Bethel,ME,1,starlink,04286,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/me/york-beach,York Beach,ME,1,starlink,03910,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/alanson-oden,ALANSON; ODEN,MI,1,starlink,49764,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/houghton-lake-heights,Houghton Lake Heights,MI,1,starlink,48630,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/macatawa,Macatawa,MI,1,starlink,49434,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/mcbrides,Mcbrides,MI,1,starlink,48852,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/mosherville,Mosherville,MI,1,starlink,49258,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/north-star,North Star,MI,1,starlink,48862,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/norvell,Norvell,MI,1,starlink,49263,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/nottawa,Nottawa,MI,1,starlink,49075,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/riverside,Riverside,MI,1,starlink,49084,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mi/weston,Weston,MI,1,starlink,49289,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mo/brownwood,Brownwood,MO,1,starlink,63738,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mo/kimmswick,KIMMSWICK,MO,2,att-fiber|starlink,63053,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mo/point-lookout,Point Lookout,MO,1,starlink,65726,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mo/rombauer,Rombauer,MO,1,starlink,63962,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mo/strasburg,STRASBURG,MO,1,starlink,64090,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/mo/whiteoak,Whiteoak,MO,1,starlink,63880,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ms/piney-woods,Piney Woods,MS,1,starlink,39148,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ms/verona,Verona,MS,1,starlink,38879,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/alliance,ALLIANCE,NC,1,starlink,28509,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/altamahaw,ALTAMAHAW,NC,1,starlink,27202,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/boiling-springs,Boiling Springs,NC,1,starlink,28017,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/cherry-point,Cherry Point,NC,1,starlink,28533,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/east-spencer,East Spencer,NC,2,att-fiber|starlink,28039,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/faith,Faith,NC,2,kinetic|starlink,28041,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/harris,Harris,NC,1,starlink,28074,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/icard,Icard,NC,1,starlink,28666,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/jonas-ridge,Jonas Ridge,NC,1,starlink,28641,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/lemon-springs,Lemon Springs,NC,1,starlink,28355,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/montezuma,Montezuma,NC,1,starlink,28653,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/ridgeway,Ridgeway,NC,1,starlink,27570,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nc/wilsons-mills,Wilsons Mills,NC,1,starlink,27593,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ne/mcgrew,Mcgrew,NE,1,starlink,69353,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nh/drewsville,Drewsville,NH,1,starlink,03604,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nj/changewater,Changewater,NJ,1,starlink,07831,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nj/convent-station,Convent Station,NJ,1,starlink,07961,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nj/lyons,Lyons,NJ,1,starlink,07939,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nj/mount-tabor,Mount Tabor,NJ,3,optimum|starlink|verizon-fios,07878,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nj/rancocas,Rancocas,NJ,2,starlink|verizon-fios,08073,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nj/south-dennis,South Dennis,NJ,1,starlink,08245,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nm/berino,Berino,NM,1,starlink,88024,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nm/smith-lake,Smith Lake,NM,1,starlink,87365,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nm/white-rock,White Rock,NM,2,starlink|t-mobile-home-internet,87547,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/nv/crystal-bay,CRYSTAL BAY,NV,2,att-fiber|starlink,89402,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/aquebogue,Aquebogue,NY,2,optimum|starlink,11931,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/ardsley-on-hudson,Ardsley On Hudson,NY,1,starlink,10503,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/bayside,Bayside,NY,1,starlink,11359,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/blodgett-mills,BLODGETT MILLS,NY,1,starlink,13738,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/bullville,Bullville,NY,2,frontier|starlink,10915,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/burlingham,Burlingham,NY,1,starlink,12722,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/cleverdale,Cleverdale,NY,1,starlink,12820,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/colliersville,Colliersville,NY,1,starlink,13747,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/coopers-plains,COOPERS PLAINS,NY,1,starlink,14827,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/croton-falls,Croton Falls,NY,1,starlink,10519,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/ellenburg,Ellenburg,NY,1,starlink,12933,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/ellington,Ellington,NY,2,kinetic|starlink,14732,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/fihers-landing-fishers-landing-fishers-lndg,FIHERS LANDING; FISHERS LANDING; FISHERS LNDG,NY,1,starlink,13641,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/grafton,Grafton,NY,1,starlink,12082,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/jamaica,Jamaica,NY,1,starlink,11439|11451,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/kanona,Kanona,NY,1,starlink,14856,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/lexington,Lexington,NY,1,starlink,12452,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/long-island-city,Long Island City,NY,2,starlink|verizon-fios,11109,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/mahopac-falls,Mahopac Falls,NY,2,starlink|verizon-fios,10542,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/maple-springs,Maple Springs,NY,2,kinetic|starlink,14756,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/maryknoll,Maryknoll,NY,2,starlink|verizon-fios,10545,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/meridian,MERIDIAN,NY,1,starlink,13113,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/mottville,Mottville,NY,1,starlink,13119,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/new-haven,New Haven,NY,1,starlink,13121,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/north-evans,North Evans,NY,1,starlink,14112,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/north-greece,North Greece,NY,2,frontier|starlink,14515,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/north-norwich,North Norwich,NY,1,starlink,13814,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/orleans-thousand-island-pa-thousnd-is-pk,ORLEANS; THOUSAND ISLAND PA; THOUSND IS PK,NY,1,starlink,13692,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/peterboro,Peterboro,NY,1,starlink,13134,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/pierrepont-manor,PIERREPONT MANOR,NY,1,starlink,13674,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/rose,Rose,NY,1,starlink,14542,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/south-bethlehem,South Bethlehem,NY,1,starlink,12161,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/south-butler,South Butler,NY,1,starlink,13154,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/staten-island,Staten Island,NY,2,starlink|verizon-fios,10311,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/sterling-forest,Sterling Forest,NY,2,optimum|starlink,10979,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/trout-creek,Trout Creek,NY,1,starlink,13847,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/wampsville,WAMPSVILLE,NY,1,starlink,13163,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/wayne,Wayne,NY,1,starlink,14893,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ny/west-eaton,West Eaton,NY,1,starlink,13484,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/ava,Ava,OH,2,frontier|starlink,43711,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/bentonville,BENTONVILLE,OH,1,starlink,45105,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/blakeslee,BLAKESLEE,OH,1,starlink,43505,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/bowersville,BOWERSVILLE,OH,1,starlink,45307,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/brice,BRICE,OH,1,starlink,43109,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/chatfield,CHATFIELD,OH,1,starlink,44825,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/cherry-fork,CHERRY FORK,OH,1,starlink,45618,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/chester,Chester,OH,1,starlink,45720,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/coal-run,Coal Run,OH,1,starlink,45721,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/feesburg,Feesburg,OH,1,starlink,45119,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/fulton,FULTON,OH,1,starlink,43321,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/fultonham,FULTONHAM,OH,1,starlink,43738,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/glandorf,Glandorf,OH,2,brightspeed|starlink,45848,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/greentown,Greentown,OH,2,att-fiber|starlink,44630,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/highland,HIGHLAND,OH,1,starlink,45132,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/homer,Homer,OH,2,brightspeed|starlink,43027,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/jasper,Jasper,OH,1,starlink,45642,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/lacarne,Lacarne,OH,1,starlink,43439,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/leesville,LEESVILLE,OH,1,starlink,44639,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/miamiville,MIAMIVILLE,OH,1,starlink,45147,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/milledegeville-milledgeville-milledgville,MILLEDEGEVILLE; MILLEDGEVILLE; MILLEDGVILLE,OH,1,starlink,43142,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/mingo,Mingo,OH,1,starlink,43047,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/montezuma,MONTEZUMA,OH,1,starlink,45866,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/north-hampton,NORTH HAMPTON,OH,2,att-fiber|starlink,45349,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/north-robinson,NORTH ROBINSON,OH,1,starlink,44856,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/pettiesville-pettisville-pettitsville,PETTIESVILLE; PETTISVILLE; PETTITSVILLE,OH,2,brightspeed|starlink,43553,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/plainfield,PLAINFIELD,OH,1,starlink,43836,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/sparta,SPARTA,OH,1,starlink,43350,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/sulpher-springs-sulphur-springs,SULPHER SPRINGS; SULPHUR SPRINGS,OH,1,starlink,44881,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/unionville-center,UNIONVILLE CENTER,OH,1,starlink,43077,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/uniopolis,UNIOPOLIS,OH,1,starlink,45888,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/oh/willshire-twp-wren,WILLSHIRE TWP; WREN,OH,1,starlink,45899,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ok/altus-afb,Altus Afb,OK,1,starlink,73523,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ok/dibble,Dibble,OK,1,starlink,73031,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/or/saint-benedict,Saint Benedict,OR,1,starlink,97373,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/aquashicola,Aquashicola,PA,1,starlink,18012,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/bausman,Bausman,PA,1,starlink,17504,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/bowmansville,Bowmansville,PA,2,frontier|starlink,17507,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/chandlers-valley,Chandlers Valley,PA,1,starlink,16312,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/cheyney,Cheyney,PA,2,starlink|verizon-fios,19319,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/codorus,Codorus,PA,1,starlink,17311,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/east-mc-keesport,East Mc Keesport,PA,1,starlink,15035,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/east-texas,East Texas,PA,2,starlink|verizon-fios,18046,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/elton,Elton,PA,1,starlink,15934,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/fairbank,Fairbank,PA,1,starlink,15435,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/fleming,Fleming,PA,1,starlink,16835,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/gwynedd,Gwynedd,PA,2,starlink|verizon-fios,19436,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/kent,Kent,PA,1,starlink,15752,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/knox-dale,Knox Dale,PA,2,kinetic|starlink,15847,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/larimer,Larimer,PA,1,starlink,15647,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/lehman,Lehman,PA,2,frontier|starlink,18627,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/llewellyn,Llewellyn,PA,1,starlink,17944,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/lowber,Lowber,PA,1,starlink,15660,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/lurgan,Lurgan,PA,1,starlink,17232,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/mar-lin,Mar Lin,PA,1,starlink,17951,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/martin,Martin,PA,1,starlink,15460,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/mc-grann,Mc Grann,PA,2,kinetic|starlink,16236,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/milnesville,Milnesville,PA,1,starlink,18239,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/muse,Muse,PA,1,starlink,15350,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/neffs,Neffs,PA,1,starlink,18065,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/nineveh,Nineveh,PA,2,kinetic|starlink,15353,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/norvelt,Norvelt,PA,1,starlink,15674,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/oakland-mills,Oakland Mills,PA,1,starlink,17076,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/ono,Ono,PA,1,starlink,17077,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/pricedale,Pricedale,PA,1,starlink,15072,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/quincy,Quincy,PA,1,starlink,17247,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/rockhill-furnace,Rockhill Furnace,PA,1,starlink,17249,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/rural-ridge,Rural Ridge,PA,1,starlink,15075,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/salina,Salina,PA,1,starlink,15680,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/swengel,Swengel,PA,2,kinetic|starlink,17880,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/treichlers,Treichlers,PA,1,starlink,18086,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/villa-maria,Villa Maria,PA,1,starlink,16155,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/wendel,Wendel,PA,1,starlink,15691,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/pa/white-deer,White Deer,PA,2,kinetic|starlink,17887,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/ri/albion,Albion,RI,1,starlink,02802,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/sc/fingerville,FINGERVILLE,SC,1,starlink,29338,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/sc/lydia,LYDIA,SC,1,starlink,29079,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/sd/fort-meade,Fort Meade,SD,1,starlink,57741,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tn/campaign,Campaign,TN,1,starlink,38550,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tn/gibson,GIBSON,TN,1,starlink,38338,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tn/milligan-college,Milligan College,TN,2,brightspeed|starlink,37682,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tn/nashville,Nashville,TN,2,att-fiber|starlink,37201|37238,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tx/laughlin-a-f-b,Laughlin A F B,TX,1,starlink,78843,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tx/minden,Minden,TX,1,starlink,75680,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tx/randolph-a-f-b,Randolph A F B,TX,1,starlink,78150,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tx/romayor,Romayor,TX,1,starlink,77368,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tx/san-felipe,San Felipe,TX,1,starlink,77473,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/tx/woodlawn,Woodlawn,TX,1,starlink,75694,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/va/fairfax,Fairfax,VA,1,starlink,22035,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/va/haynesville,Haynesville,VA,1,starlink,22472,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/va/occoquan,Occoquan,VA,2,starlink|verizon-fios,22125,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/va/ruthville,Ruthville,VA,1,starlink,23147,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/marlboro,Marlboro,VT,1,starlink,05344,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/mc-indoe-falls,Mc Indoe Falls,VT,1,starlink,05050,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/northfield-falls,Northfield Falls,VT,1,starlink,05664,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/saint-albans-bay,Saint Albans Bay,VT,1,starlink,05481,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/sheldon-springs,Sheldon Springs,VT,1,starlink,05485,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/south-barre,South Barre,VT,1,starlink,05670,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/vt/taftsville,Taftsville,VT,1,starlink,05073,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/carrolls,Carrolls,WA,1,starlink,98609,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/galvin,Galvin,WA,1,starlink,98544,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/littlerock,Littlerock,WA,1,starlink,98556,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/manchester,Manchester,WA,1,starlink,98353,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/marshall,Marshall,WA,1,starlink,99020,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/mckenna,Mckenna,WA,1,starlink,98558,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wa/port-gamble,Port Gamble,WA,1,starlink,98364,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/ashippun,ASHIPPUN,WI,1,starlink,53003,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/gotham,GOTHAM,WI,1,starlink,53540,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/green-valley,GREEN VALLEY,WI,1,starlink,54127,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/king,King,WI,1,starlink,54946,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/lake-delton,Lake Delton,WI,1,starlink,53940,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/mikana,Mikana,WI,1,starlink,54857,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/pell-lake,Pell Lake,WI,1,starlink,53157,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wi/winnebago,Winnebago,WI,1,starlink,54985,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wv/bretz,Bretz,WV,1,starlink,26524,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wv/harper,Harper,WV,1,starlink,25851,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wv/kyle,Kyle,WV,1,starlink,24855,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wv/millville,Millville,WV,2,frontier|starlink,25432,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED
+/internet/wv/short-creek,Short Creek,WV,1,starlink,26058,ZIP_PROVIDER_CANDIDATE_ONLY,UNAPPROVED

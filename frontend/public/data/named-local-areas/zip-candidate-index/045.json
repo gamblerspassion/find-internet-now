@@ -1,0 +1,1 @@
+{"schema":"fin-zip-to-named-area-candidates-v1","prefix":"045","zipCandidates":{"04530":[{"name":"Woolwich","url":"/internet/me/bath/areas/woolwich","parentCityUrl":"/internet/me/bath","parentCity":"Bath","confidence":"HISTORICAL_ZIP_ASSOCIATION_NEEDS_GEOMETRY"}]},"automaticRedirectsAllowed":false,"classification":"ZIP_ASSOCIATION_NOT_BOUNDARY"}

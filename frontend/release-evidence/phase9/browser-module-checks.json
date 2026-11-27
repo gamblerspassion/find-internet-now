@@ -1,0 +1,160 @@
+{
+  "fixtureRenderCases": [
+    {
+      "key": "zip:70130",
+      "width": 660,
+      "height": 620,
+      "raster": 16,
+      "vector": 4,
+      "labels": 0
+    },
+    {
+      "key": "zip:70130",
+      "width": 390,
+      "height": 240,
+      "raster": 4,
+      "vector": 1,
+      "labels": 0
+    },
+    {
+      "key": "zip:97208",
+      "width": 660,
+      "height": 620,
+      "raster": 9,
+      "vector": 4,
+      "labels": 1
+    },
+    {
+      "key": "zip:97208",
+      "width": 390,
+      "height": 240,
+      "raster": 6,
+      "vector": 2,
+      "labels": 0
+    },
+    {
+      "key": "zip:99501",
+      "width": 660,
+      "height": 620,
+      "raster": 12,
+      "vector": 6,
+      "labels": 1
+    },
+    {
+      "key": "zip:99501",
+      "width": 390,
+      "height": 240,
+      "raster": 3,
+      "vector": 2,
+      "labels": 0
+    },
+    {
+      "key": "city:ME:portland",
+      "width": 660,
+      "height": 620,
+      "raster": 9,
+      "vector": 4,
+      "labels": 0
+    },
+    {
+      "key": "city:ME:portland",
+      "width": 390,
+      "height": 240,
+      "raster": 6,
+      "vector": 2,
+      "labels": 0
+    },
+    {
+      "key": "state:ME",
+      "width": 660,
+      "height": 620,
+      "raster": 20,
+      "vector": 2,
+      "labels": 0
+    },
+    {
+      "key": "state:ME",
+      "width": 390,
+      "height": 240,
+      "raster": 2,
+      "vector": 2,
+      "labels": 0
+    },
+    {
+      "key": "area:CO:denver/auraria",
+      "width": 660,
+      "height": 620,
+      "raster": 12,
+      "vector": 4,
+      "labels": 0
+    },
+    {
+      "key": "area:CO:denver/auraria",
+      "width": 390,
+      "height": 240,
+      "raster": 4,
+      "vector": 1,
+      "labels": 0
+    },
+    {
+      "key": "city:NM:santa-fe",
+      "width": 660,
+      "height": 620,
+      "raster": 16,
+      "vector": 2,
+      "labels": 0
+    },
+    {
+      "key": "city:NM:santa-fe",
+      "width": 390,
+      "height": 240,
+      "raster": 6,
+      "vector": 2,
+      "labels": 0
+    }
+  ],
+  "fixtureFailure": {
+    "outlineStillDrawn": true,
+    "vectorFailureCaught": true,
+    "unchanged": true
+  },
+  "allTilesFailed": {
+    "outlineStillDrawn": true,
+    "painted": true,
+    "vectorFailureCaught": false,
+    "complete": false,
+    "requested": 2,
+    "received": 0,
+    "unchanged": true
+  },
+  "partialTiles": {
+    "outlineStillDrawn": true,
+    "painted": true,
+    "vectorFailureCaught": false,
+    "complete": false,
+    "requested": 2,
+    "received": 1,
+    "unchanged": false
+  },
+  "recovered": {
+    "outlineStillDrawn": true,
+    "painted": true,
+    "vectorFailureCaught": false,
+    "complete": true,
+    "requested": 2,
+    "received": 2,
+    "unchanged": false
+  },
+  "javascriptErrors": [],
+  "liveRequests": [
+    {
+      "url": "https://tiles.openfreemap.org/styles/liberty",
+      "error": "TimeoutError: signal timed out"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/9/204/131",
+      "error": "TimeoutError: signal timed out"
+    }
+  ],
+  "scope": "Actual catalog, framing and Canvas modules; no full React app; external tiles synthetic for fixture checks."
+}

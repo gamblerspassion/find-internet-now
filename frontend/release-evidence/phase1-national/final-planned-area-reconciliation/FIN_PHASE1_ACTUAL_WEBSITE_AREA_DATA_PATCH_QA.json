@@ -1,0 +1,15 @@
+{
+  "source_reconciled_rows": 6287,
+  "counts": {
+    "matched_city_neighborhood": 485,
+    "updated_area_records": 6287,
+    "source_named_area_retained": 5602,
+    "corrected_separate_place_identity": 199,
+    "historical_place_identity_hold": 1,
+    "updated_city_directory_records": 6287
+  },
+  "preserves_older_zip_research": true,
+  "changes_automatic_seo_approval": false,
+  "changes_provider_ranking": false,
+  "changes_ordering_backend": false
+}

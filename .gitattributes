@@ -1,0 +1,2 @@
+frontend/public/signal/assets/tiles/zcta.pmtiles filter=lfs diff=lfs merge=lfs -text
+frontend/data/source-archives/internet4all/recovered-national-sources/LEGACY_NATIONAL_SOURCE_EVIDENCE.sqlite filter=lfs diff=lfs merge=lfs -text

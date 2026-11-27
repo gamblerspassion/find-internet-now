@@ -1,0 +1,35 @@
+{
+  "city_defined_files": 147,
+  "city_geojson_files": 129,
+  "total_source_polygons": 13480,
+  "valid_named_map_polygons": 11580,
+  "coded": 1431,
+  "blank": 360,
+  "invalid_polygons": 3,
+  "files_failed": 2,
+  "errors": [
+    {
+      "city": "HonoluluHI",
+      "state": "HI",
+      "original_features": 35,
+      "exported_valid_named": 0,
+      "unnamed": 0,
+      "coded": 0,
+      "invalid_geometry": 0,
+      "crs": "EPSG:4326",
+      "error": "no nbhd field"
+    },
+    {
+      "city": "NewYorkNY",
+      "state": "NY",
+      "original_features": 71,
+      "exported_valid_named": 0,
+      "unnamed": 0,
+      "coded": 0,
+      "invalid_geometry": 0,
+      "crs": "EPSG:2263",
+      "error": "no nbhd field"
+    }
+  ],
+  "seconds": 12.22
+}

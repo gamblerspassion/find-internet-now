@@ -1,0 +1,258 @@
+[
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "public/approved_pv_catalog.json",
+    "relative_path": "raw/R13/public/approved_pv_catalog.json",
+    "bytes": 16251,
+    "sha256": "de2ada4404efdba517d3cc4fdde1d7906cecde2230b0a1c932703221ca803ade"
+  },
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "public/other_provider_reference_catalog.json",
+    "relative_path": "raw/R13/public/other_provider_reference_catalog.json",
+    "bytes": 61635,
+    "sha256": "877949c46660b6cca25de2dbcc5a7719086911cba43336faa5cd4b02ede610db"
+  },
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "R13_PRICE_SOURCE_RECONCILIATION.csv",
+    "relative_path": "raw/R13/R13_PRICE_SOURCE_RECONCILIATION.csv",
+    "bytes": 2015,
+    "sha256": "e1f41ea73af5441958d64962c83a5ff5b874a68050edbf398a3b7cabc40192f3"
+  },
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "R13_PROVIDER_MARKET_COUNTS.csv",
+    "relative_path": "raw/R13/R13_PROVIDER_MARKET_COUNTS.csv",
+    "bytes": 535,
+    "sha256": "c8040aa9d6a76664a7c3d3291dda7461e51e16c0276485eb5878c927fd11fc4a"
+  },
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "R13_ARCHIVED_PRICE_CONFLICTS.csv",
+    "relative_path": "raw/R13/R13_ARCHIVED_PRICE_CONFLICTS.csv",
+    "bytes": 1736,
+    "sha256": "0b6357a86f0a333effade79f474ae9c941944a4619f7c4703f9428251e65d467"
+  },
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "QA_RESULTS.json",
+    "relative_path": "raw/R13/QA_RESULTS.json",
+    "bytes": 3353,
+    "sha256": "e3ca96d5a2d73186c915c44f2a27d84fe2a2849ca1ac71039d97f1d9ca666098"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/inputs/provider_registry.json",
+    "relative_path": "raw/R20/SIGNAL_R20/inputs/provider_registry.json",
+    "bytes": 2723,
+    "sha256": "26a7c339f7145b1fee5a981f8d90d0b835dbd435d1eb35458e567003458bcf5f"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/inputs/pv_approved_catalog.json",
+    "relative_path": "raw/R20/SIGNAL_R20/inputs/pv_approved_catalog.json",
+    "bytes": 16251,
+    "sha256": "de2ada4404efdba517d3cc4fdde1d7906cecde2230b0a1c932703221ca803ade"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/outputs/internal/evidence_backed_comparisons.csv.gz",
+    "relative_path": "raw/R20/SIGNAL_R20/outputs/internal/evidence_backed_comparisons.csv.gz",
+    "bytes": 7645,
+    "sha256": "bd5dad5d4d24f1f0735144b32ff117be151f3448abf252c70e5883dc4462d09f"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/outputs/internal/ranked_plan_market.csv.gz",
+    "relative_path": "raw/R20/SIGNAL_R20/outputs/internal/ranked_plan_market.csv.gz",
+    "bytes": 918188,
+    "sha256": "e5d4e32194acf99a8f1a3eef96bfd5d4029fcdde92ca7aae71ab15e2cdd2a49a"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/outputs/internal/market_keyword_theme_candidates.csv.gz",
+    "relative_path": "raw/R20/SIGNAL_R20/outputs/internal/market_keyword_theme_candidates.csv.gz",
+    "bytes": 90814,
+    "sha256": "2d781b3361b0869f64d9c428eb6a8c29d3fa497563b50f29a69305696e435b22"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/outputs/public/market_insights.csv.gz",
+    "relative_path": "raw/R20/SIGNAL_R20/outputs/public/market_insights.csv.gz",
+    "bytes": 2062063,
+    "sha256": "a35cdcf46989f3f947b2ba226e819ac27e0a7fa39fd2cb1a3d7020d76b07976d"
+  },
+  {
+    "source_release": "R20",
+    "original_zip": "SIGNAL_R20_NATIONAL_INTELLIGENCE_AND_PROVIDER_UPDATES_2026-10-30.zip",
+    "original_member": "SIGNAL_R20/outputs/internal/provider_configuration_snapshot.json",
+    "relative_path": "raw/R20/SIGNAL_R20/outputs/internal/provider_configuration_snapshot.json",
+    "bytes": 2724,
+    "sha256": "1ef1715cd361242874bddb791a927252f73311cd1f11c83d3ade6bed3535ec36"
+  },
+  {
+    "source_release": "R23",
+    "original_zip": "SIGNAL_R23_NATIONAL_COMMERCE_INTELLIGENCE_2026-10-30.zip",
+    "original_member": "SIGNAL_R23/outputs/R23_COMMERCIAL_CANDIDATES.csv.gz",
+    "relative_path": "raw/R23/SIGNAL_R23/outputs/R23_COMMERCIAL_CANDIDATES.csv.gz",
+    "bytes": 1148748,
+    "sha256": "bbbe5d567533b91568648ff8dfdfda90f46e3c8376e34cc5918437c956f0313e"
+  },
+  {
+    "source_release": "R23",
+    "original_zip": "SIGNAL_R23_NATIONAL_COMMERCE_INTELLIGENCE_2026-10-30.zip",
+    "original_member": "SIGNAL_R23/outputs/R23_MARKET_STRATEGY_ALL_POSTAL.csv.gz",
+    "relative_path": "raw/R23/SIGNAL_R23/outputs/R23_MARKET_STRATEGY_ALL_POSTAL.csv.gz",
+    "bytes": 347012,
+    "sha256": "563e7b3ba8094c43ae40328fa1dacad49f611e4edc47cb262a0a93fc2d09b7f3"
+  },
+  {
+    "source_release": "R23",
+    "original_zip": "SIGNAL_R23_NATIONAL_COMMERCE_INTELLIGENCE_2026-10-30.zip",
+    "original_member": "SIGNAL_R23/outputs/R23_ENGINE_METRICS.json",
+    "relative_path": "raw/R23/SIGNAL_R23/outputs/R23_ENGINE_METRICS.json",
+    "bytes": 5876,
+    "sha256": "e5aeed1cbabee654ca31bb05f2360084f90c8a7bbd98fb07a474b7b95eb4db39"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_COMMERCIAL_EVIDENCE.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_COMMERCIAL_EVIDENCE.csv.gz",
+    "bytes": 2359943,
+    "sha256": "bb73f04a4b8d249bc98e5dd7549649c16dff280db60c6dd912dbae40ee34a94c"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_LOW_SPEED_RECOVERY.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_LOW_SPEED_RECOVERY.csv.gz",
+    "bytes": 384321,
+    "sha256": "848ee550684e5b8d247d3493f1f9c2b1f2e02caca4726a6304bde94ad22c880e"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_ALL_FCC_REPORTER_TECH.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_ALL_FCC_REPORTER_TECH.csv.gz",
+    "bytes": 5915387,
+    "sha256": "d0023940b54b6fddef102acbcf8f373a55ca926d31973bb7299739dae6a8b0c9"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_BRAND_TECH_COVERAGE.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_BRAND_TECH_COVERAGE.csv.gz",
+    "bytes": 2786032,
+    "sha256": "5d6c22b48adf0330b24346482e66dafc50768b287eb58f0801029912897256de"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_MARKET_FCC_CONTEXT.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_MARKET_FCC_CONTEXT.csv.gz",
+    "bytes": 206550,
+    "sha256": "fda611b7517b1e3740b9058d890394ac4c8e6e43dfaace276f0690cb1f4907fb"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_NATIONAL_POSTAL_DECISIONS.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_NATIONAL_POSTAL_DECISIONS.csv.gz",
+    "bytes": 378874,
+    "sha256": "45e40d2db6000040f097e7e23e3df8a1425a9311405a0d6e55115ef7582cd469"
+  },
+  {
+    "source_release": "R24",
+    "original_zip": "SIGNAL_R24_NATIONAL_FCC_COMMERCE_RECOVERY_2026-10-30.zip",
+    "original_member": "SIGNAL_R24/outputs/R24_RECONCILIATION.csv.gz",
+    "relative_path": "raw/R24/SIGNAL_R24/outputs/R24_RECONCILIATION.csv.gz",
+    "bytes": 373,
+    "sha256": "a2f8fa21f13bb6aef07d25b382aca0ef2cb3c774798a3f08592cacefdc4e7e36"
+  },
+  {
+    "source_release": "R13",
+    "original_zip": "SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "original_member": "WHOLE_ARCHIVE",
+    "relative_path": "ORIGINAL_SIGNAL_R13_APPROVED_PRICING_MARKET_ENGINE_2026-10-30.zip",
+    "bytes": 5390043,
+    "sha256": "516997638de3658f07142485f2d11c8d64a27a12c4ed0b26cb6b9b0b15c46d3b"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Internet4ALL_COMPLETE_25PCT_PROVIDER_CITY_LIST_2026-10-23.csv",
+    "relative_path": "raw/originals/Internet4ALL_COMPLETE_25PCT_PROVIDER_CITY_LIST_2026-10-23.csv",
+    "bytes": 904598,
+    "sha256": "27544aa0ca2848342f39b4b9040e3122f7b6b32f0eb076717c90926af3fe0ee0"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Internet4ALL_COMPLETE_25PCT_PROVIDER_ZIP_NETWORKS_2026-10-23.csv",
+    "relative_path": "raw/originals/Internet4ALL_COMPLETE_25PCT_PROVIDER_ZIP_NETWORKS_2026-10-23.csv",
+    "bytes": 1476311,
+    "sha256": "8015fae4ceb657f2b56b6f871010555f1499c45b1006d7ebb6074e51ebe2839e"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Internet4ALL_Keyword_Inventory_Audited_2026-10-23.csv",
+    "relative_path": "raw/originals/Internet4ALL_Keyword_Inventory_Audited_2026-10-23.csv",
+    "bytes": 883318,
+    "sha256": "579ed3727a19654f0d1497ad212be2f7333f104886250f9a9fdbb0b7c22d6949"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Internet4ALL_High_Intent_Keyword_Candidates_2026-10-23.csv",
+    "relative_path": "raw/originals/Internet4ALL_High_Intent_Keyword_Candidates_2026-10-23.csv",
+    "bytes": 31681,
+    "sha256": "4f6904eb3e46784f760f2ac4e81121662a9d8a6808b2910c6d7987bff7aa0e4c"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Stance_Complete_Provider_ZIP_Matrix_2026-10-18.csv",
+    "relative_path": "raw/originals/Stance_Complete_Provider_ZIP_Matrix_2026-10-18.csv",
+    "bytes": 4638643,
+    "sha256": "e1cb07b76b7eedc614e7168b4f2375110f2eb55700968e7d7ed5bd8f317fe69c"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Internet4ALL_Provider_Offer_Mismatch_Audit_2026-10-23.csv",
+    "relative_path": "raw/originals/Internet4ALL_Provider_Offer_Mismatch_Audit_2026-10-23.csv",
+    "bytes": 2321,
+    "sha256": "6d1ab91f4662a149d2a7f5b7b9fd3bd0a1e493b838056f325fcd3fdb2fb46212"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "Internet4All_Provider_Extraction_Roster_2026-10-22.csv",
+    "relative_path": "raw/originals/Internet4All_Provider_Extraction_Roster_2026-10-22.csv",
+    "bytes": 19191,
+    "sha256": "287a14360cb77086d29723811b9ed14e4160e5b18faa20d95272fc4ea0cfcf91"
+  },
+  {
+    "source_release": "ORIGINAL",
+    "original_zip": null,
+    "original_member": "41_PLAN_REVIEW_QUEUE.csv",
+    "relative_path": "raw/originals/41_PLAN_REVIEW_QUEUE.csv",
+    "bytes": 17490,
+    "sha256": "4cf2391080c8d63ab47140e96d866c8010edd1b74bfd95502f276559c93bb193"
+  }
+]

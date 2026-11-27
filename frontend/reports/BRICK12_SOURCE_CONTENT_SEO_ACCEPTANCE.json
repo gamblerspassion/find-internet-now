@@ -1,0 +1,24 @@
+{
+  "schema": "fin.brick12-source-seo-acceptance.v1",
+  "status": "PASS",
+  "automated_checks": 34,
+  "source_research_zips": 33791,
+  "all_source_zips": 41730,
+  "candidate_routes": 42784,
+  "keyword_rows": 10856,
+  "keyword_existing_page_owners": 2841,
+  "keywords_held_or_excluded": 8015,
+  "unmapped_consumer_brand_keyword_holds": 431,
+  "wireless_phone_keyword_holds": 174,
+  "provider_city_missing_local_answer_held": 74,
+  "new_provider_city_contrasts": 565,
+  "city_content_held": 90,
+  "build_and_deployment_attempted": false,
+  "errors": [],
+  "limitations": [
+    "Historical keyword observations are not current search volumes or new-domain rankings",
+    "Research60 has unpromoted source methods and uncertified archived reporting periods",
+    "No current retail offer/fees address eligibility inferred from FCC data",
+    "Source-backed eligibility is not human editorial sign-off or live indexation"
+  ]
+}

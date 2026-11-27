@@ -1,0 +1,1 @@
+{"schema":"signal-location-camera-v1","prefix":"733","centers":{"73301":{"center":[-97.7713,30.3264],"method":"site_zip_to_city_center","map_zoom":10,"camera_scope":"city_context"},"73344":{"center":[-97.7713,30.3264],"method":"site_zip_to_city_center","map_zoom":10,"camera_scope":"city_context"}}}

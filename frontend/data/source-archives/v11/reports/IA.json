@@ -1,0 +1,13 @@
+{
+  "state": "IA",
+  "source_rows_scanned": 1108584,
+  "source_rows_joined": 1108576,
+  "source_rows_unmapped": 8,
+  "mapped_zctas": 970,
+  "provider_technology_zip_records": 12922,
+  "compressed_objects": 27,
+  "compressed_bytes": 136921,
+  "low_speed_records_below_100mbps": 2506,
+  "source_db": "working_state.sqlite",
+  "build_basis": "Census 2020 largest-block-overlap ZCTA, not USPS delivery ZIP; FCC 2025-12 reported fixed broadband"
+}

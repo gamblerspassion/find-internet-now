@@ -1,0 +1,6 @@
+{
+  "schema": "fin-city-first-map-navigation-release-v1",
+  "enabled": false,
+  "note": "Enable only after city canonical pages, server redirects, and end-to-end QA pass",
+  "pendingZipRouteCount": 24057
+}

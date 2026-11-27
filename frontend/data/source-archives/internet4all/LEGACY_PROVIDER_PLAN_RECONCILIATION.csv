@@ -1,0 +1,42 @@
+provider,plan,legacy_price,legacy_date,legacy_validation,legacy_source,current_program,current_price,decision,public_status
+T-Mobile Fiber,Fiber 300 Mbps,35,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.t-mobile.com/home-internet/fiber/plans,t-mobile-fiber,35.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+T-Mobile Fiber,Fiber 1 Gig,50,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.t-mobile.com/home-internet/fiber/plans,t-mobile-fiber,50.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+T-Mobile Fiber,Fiber 2 Gig,70,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.t-mobile.com/home-internet/fiber/plans,t-mobile-fiber,70.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Frontier,Fiber 500,44.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://go.frontier.com/fiber/internet,frontier,44.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Frontier,Fiber 1 Gig,64.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://go.frontier.com/fiber/internet,frontier,64.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Frontier,Fiber 2 Gig,79.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://go.frontier.com/fiber/internet,frontier,79.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Frontier,Fiber 5 Gig,104.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://go.frontier.com/fiber/internet,frontier,104.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Frontier,Fiber 7 Gig,124.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://go.frontier.com/fiber/internet,frontier,124.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Kinetic,Fiber 100,19.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://deals.gokinetic.com/internet/fiber,kinetic,19.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Kinetic,Fiber 300,34.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://deals.gokinetic.com/internet/fiber,kinetic,34.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Kinetic,Fiber 1 Gig,39.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://deals.gokinetic.com/internet/fiber,kinetic,39.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Kinetic,Fiber 2 Gig,59.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://deals.gokinetic.com/internet/fiber,kinetic,59.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Kinetic,Fiber Max 2 Gig bundle,79.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://deals.gokinetic.com/internet/fiber,kinetic,79.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Brightspeed,Fiber 200,29.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.brightspeed.com/,brightspeed,29.99,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Brightspeed,Fiber 1 Gig,49.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.brightspeed.com/,brightspeed,79.99,price_conflict,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Brightspeed,Fiber 2 Gig,59.99,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.brightspeed.com/,brightspeed,89.99,price_conflict,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Optimum,Fiber 300,35,2026-10-24,PUBLIC_VARIABLE_OFFER,https://www.optimum.com/internet/fiber,optimum,35.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Optimum,Fiber 500,45,2026-10-24,PUBLIC_VARIABLE_OFFER,https://www.optimum.com/internet/fiber,optimum,45.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Optimum,Fiber 1 Gig,45,2026-10-24,PUBLIC_VARIABLE_OFFER,https://www.optimum.com/internet/fiber,optimum,55.0,price_conflict,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Optimum,Fiber 2 Gig,65,2026-10-24,PUBLIC_VARIABLE_OFFER,https://www.optimum.com/internet/fiber,optimum,65.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Optimum,Fiber 8 Gig,90,2026-10-24,PUBLIC_VARIABLE_OFFER,https://www.optimum.com/internet/fiber,optimum,90.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Spectrum,Internet 100,30,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.spectrum.com/internet/plans,spectrum,30.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Spectrum,Internet 500,40,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.spectrum.com/internet/plans,spectrum,40.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Spectrum,Internet 1 Gig,60,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.spectrum.com/internet/plans,spectrum,60.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Spectrum,Internet 2 Gig,80,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.spectrum.com/internet/plans,spectrum,80.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Verizon,5G Home,60,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.verizon.com/home/internet/5g/,verizon-5g-home,60.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Verizon,5G Home Plus,70,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.verizon.com/home/internet/5g/,verizon-5g-home,70.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Verizon,5G Home Ultimate,85,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.verizon.com/home/internet/5g/,verizon-5g-home,85.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+altafiber,Fioptics 1 Gig,50,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.altafiber.com/offers/1gig,,,provider_missing,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+altafiber,Fioptics 600 MDU,30,2026-10-24,MDU_RESTRICTED,https://www.altafiber.com/mdu-offers,,,provider_missing,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+altafiber,Fioptics 1 Gig MDU,40,2026-10-24,MDU_RESTRICTED,https://www.altafiber.com/mdu-offers,,,provider_missing,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+altafiber,Fioptics 2 Gig MDU,60,2026-10-24,MDU_RESTRICTED,https://www.altafiber.com/mdu-offers,,,provider_missing,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+EarthLink,Fiber 300 Columbus,49.95,2026-10-24,REGIONAL_PUBLIC_OFFER,https://www.earthlink.net/internet-near-me/ohio/columbus/,,,provider_missing,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+EarthLink,Fiber 1 Gig Columbus,74.95,2026-10-24,REGIONAL_PUBLIC_OFFER,https://www.earthlink.net/internet-near-me/ohio/columbus/,,,provider_missing,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+AT&T Fiber,Internet 300,50,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.att.com/internet/fiber/,att-fiber,50.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+AT&T Fiber,Internet 500,60,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.att.com/internet/fiber/,att-fiber,60.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+AT&T Fiber,Internet 1000,70,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.att.com/internet/fiber/,att-fiber,70.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+AT&T Fiber,Internet 5000,110,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.att.com/internet/fiber/,att-fiber,110.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Xfinity,Internet 300,45,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.xfinity.com/learn/deals/internet,xfinity,45.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Xfinity,Internet 500,60,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.xfinity.com/learn/deals/internet,xfinity,60.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED
+Xfinity,Internet 1 Gig,70,2026-10-24,PUBLIC_PROMOTIONAL_LISTING,https://www.xfinity.com/learn/deals/internet,xfinity,70.0,matched_price,HISTORICAL_ONLY_ADDRESS_QUOTE_REQUIRED

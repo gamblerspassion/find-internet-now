@@ -1,0 +1,23 @@
+{
+  "originalQueue": 715,
+  "treatments": {
+    "DIRECT_OR_INTERSECTION_COMPARISON": 162,
+    "DIRECT_SPEED_COMPARISON": 218,
+    "RESELECTED_ORIGINAL_CITY_FINDING": 314,
+    "HISTORICAL_IDENTITY_CONTENT": 10,
+    "NEARBY_NETWORK_COMPARISON": 11
+  },
+  "networkRows": 1546,
+  "speedRows": 1833,
+  "changedDataFiles": 74,
+  "inventoryChanged": false,
+  "commercialDataChanged": false,
+  "citySourceReviewEligible": 28568,
+  "cityRemainingNonDirectOrHistorical": 21,
+  "candidateTotal": 55781,
+  "sourceRegression": {
+    "passed": 603,
+    "failed": 0
+  },
+  "productionBuild": "DEFERRED"
+}

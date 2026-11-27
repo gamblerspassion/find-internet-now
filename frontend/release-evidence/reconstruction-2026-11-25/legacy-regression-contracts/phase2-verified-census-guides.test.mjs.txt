@@ -1,0 +1,25 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..');
+const j=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
+const folder='public/data/phase2-census-guides';
+const states=fs.readdirSync(path.join(root,folder)).filter(f=>/^[A-Z]{2}\.json$/.test(f));
+const cities=states.flatMap(f=>Object.values(j(`${folder}/${f}`).cities));
+test('all 566 verified independent place identities have one Phase 2 route',()=>{
+ assert.equal(cities.length,566);assert.equal(new Set(cities.map(c=>`${c.state}/${c.slug}`)).size,566);assert.equal(new Set(cities.map(c=>c.geoid)).size,566);assert.equal(cities.filter(c=>c.newOverview).length,547);assert.equal(states.length,41);
+});
+test('every route retains exact verified geography and original named area',()=>{
+ for(const c of cities){const m=j(`public/signal/assets/region-ids/cities/${c.state}.json`);assert.equal(m.cities[c.slug],c.geoid);assert.match(c.geoid,/^\d{7}$/);assert.equal(c.geographyVintage,2025);assert.equal(c.zipRelationshipVintage,2020);const [, ,st,parent,,area]=c.sourceDraftUrl.split('/');assert.equal(st.toUpperCase(),c.state);const a=j(`public/data/named-local-areas/by-city/${c.state}/${parent}.json`).areas[area];assert.equal(a.phase1Identity.verifiedCensusPlaceGeoid,c.geoid);assert.deepEqual(a.phase1Identity.verifiedCensusPlaceCenter,c.center);assert.equal(a.phase2StandaloneCityGuide,`/internet/${st}/${c.slug}`);assert.deepEqual(a.zipResearch,c.historicalZipResearch);}
+});
+test('all 566 guides have direct FCC evidence scoped to actual historic Census intersections',()=>{
+ const cache=new Map(); const ceilings={fiber:10000,cable:10000,fixed_wireless:2000,satellite:1000,dsl:1000};
+ for(const c of cities){assert.ok(c.profiles.some(p=>p.direct));const zips=new Set(c.historicalZctaIntersections.map(z=>z.zip));for(const p of c.profiles){assert.ok(zips.has(p.zip));assert.ok(p.landSqM>0);assert.ok(p.placeLandPct>=0&&p.placeLandPct<=100.01);const file=`public/data/markets/${p.zip.slice(0,3)}.json`;if(!cache.has(file))cache.set(file,j(file));const src=cache.get(file).markets[p.zip];assert.ok(src);for(const n of p.networks){assert.ok(src.networks.some(s=>s.reporter===n.reporter&&s.technology===n.technology&&s.reported_footprint_pct===n.pct&&s.reported_location_count===n.locations&&s.source_location_universe===n.universe&&s.source_period===n.period));assert.ok(n.pct>=0&&n.pct<=100);}for(const s of p.speeds){assert.ok(s.downMbps<=ceilings[s.technology]);assert.ok(src.speed_summary.some(n=>n.reporter===s.reporter&&n.technology===s.technology&&n.reported_max_download_mbps===s.downMbps));}}}
+});
+test('547 new drafts have an actual city overview, 19 preserve existing city records',()=>{
+ const original=new Map();for(const c of cities){if(!original.has(c.state))original.set(c.state,j(`public/data/overviews/cities_by_state/${c.state}.json`).cities);const old=original.get(c.state)[c.slug];if(c.newOverview){assert.equal(old,undefined);assert.equal(c.overview.city,c.name);assert.equal(c.overview.citySlug,c.slug);assert.equal(c.overview.seoIndexCandidate,false);assert.equal(c.overview.phase2DraftNoindex,true);assert.equal(c.commercialStatus,'ADDRESS_REQUEST_ONLY');assert.deepEqual(c.overview.zips.map(z=>z.zip),c.profiles.map(z=>z.zip));}else{assert.ok(old);assert.equal(c.commercialStatus,'EXISTING_ROUTE_UNCHANGED');assert.equal(c.overview,undefined);}}
+});
+test('state directories expose new draft routes separately without changing locked V1 inventory',()=>{let n=0,original=0;for(const f of fs.readdirSync(path.join(root,'public/data/national-city-first/state-city-directories'))){if(!/^[A-Z]{2}\.json$/.test(f))continue;const doc=j(`public/data/national-city-first/state-city-directories/${f}`);original+=doc.cities.length;for(const c of doc.phase2DraftCities||[]){n++;assert.ok(c.phase2Draft);assert.ok(cities.some(g=>g.newOverview&&c.url===`/internet/${g.state.toLowerCase()}/${g.slug}`));assert.ok(!doc.cities.some(old=>old.url===c.url));}}assert.equal(original,26702);assert.equal(n,547);});
+test('route loader uses real new guide data, commercial gating, and independent UI',()=>{const loader=raw('src/data/routeLoaders.js');const page=raw('src/pages/Area/AreaPages.jsx');const ui=raw('src/components/research/CensusCityResearch.jsx');assert.match(loader,/getPhase2CensusCity\(st, slug\)/);assert.match(loader,/if \(censusGuide\?\.newOverview\) return \{ overview:censusGuide\.overview, registry, cityBrands:\{\}, partnerCityEvidence:\{\}/);assert.match(page,/isCityIndexEligible\(overview, cityContent, cityPrograms\) \|\| cityFirstSourceEvidence\(overview,cityContent,censusGuide,citySupplement\)/);assert.match(raw('src/seo/indexEligibility.js'),/city\?\.phase2DraftNoindex === true/);assert.match(page,/<CensusCityResearch guide=\{censusGuide\}/);assert.match(ui,/These are geographic land percentages, not internet coverage/);assert.match(raw('src/pages/Area/NamedLocalAreaPage.jsx'),/to=\{a\.phase2StandaloneCityGuide\}/);});

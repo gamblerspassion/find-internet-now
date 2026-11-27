@@ -1,0 +1,24 @@
+# FIN Phase 6 — Shopping performance source checkpoint (2026-11-26)
+
+Applies **after Phase 5**, on the complete 654-pass archive + cumulative 686-pass patch + Phase 4 + Phase 5. This is a source overlay, not a production build. No hosting, ordering, coverage, pricing, publication approval, sitemap or national geometry files were altered. The full-resolution homepage art is unchanged; five responsive derivative assets were added. Map styles, raster source and vector source remain unchanged.
+
+## Implemented
+- Visible static shopping maps start measuring immediately instead of waiting 65 ms; offscreen map data still waits for proximity. Fetch vector style/metadata in parallel with the outline catalog. Satellite and provider rendering do not wait on vector availability.
+- Share vector source metadata, pending requests and decoded tiles across render instances within a browser session. Cache expiry 10 minutes, maximum 32 completed tiles and 16 MiB estimated weight; failed entries are retryable. The weight is a conservative estimate, not measured heap size. In-flight work is shared. Preserve location-specific projection. Avoid unnecessary projection of rejected features, avoid flattening every line to pick a label point, reuse the compiled boundary path within a renderer.
+- Reuse the ZIP search index and precomputed city summaries. Preserve original search ordering, counts, first-coordinate semantics, results and address flow. Stop ZIP prefix scans when enough rows have matched.
+- Add responsive WebP image variants (480, 768, 960 px mobile; 1120, 1440 px desktop). Existing 1185 px mobile and 1672 px desktop sources remain available. Same crop and visual content. Shared responsive picture/preload definitions prevent duplicate image downloads in the tested browsers. Image fidelity recorded relative to the resized original, not a claim of lossless compression.
+- In both SSR and prerender HTML, emit homepage image preload only when the homepage image is present, and map preconnect hints only when a real map is present. No crawler-specific content changes or release gate changes. Remove the Emergent preview script from the production template; development continues to load it. Retain existing PostHog bootstrap/configuration and first-party event code; lower priority of asynchronous SDK request. Live analytics delivery was not verified.
+- Reviewed global CSS; retained it intact (raw 26,455 + 49,277 + 2,100 bytes, individually gzip 7,045 + 10,027 + 900 bytes before build). A risky rewrite or stripping of styles would compromise the approved design. Actual built CSS and JS sizes need measurement after a successful build.
+
+## Results
+- 710 frontend automated tests + 1 root backend test = 711 passing, zero failures/skips. Focused subset 47/47. National verifier zero errors.
+- Real national search fixture: 192 repeated city lookups; Node microbenchmark 1,938.77 ms old, 66.70 ms new, one-time index setup 45.45 ms. This is local CPU only (not end-to-end browser or competitor performance); concurrent local work can affect timings.
+- Responsive image sizes: 66,342 / 155,318 / 226,944 bytes vs original mobile 282,102; 182,554 / 274,088 vs original desktop 315,558. See image-variants.json for structural similarity scores.
+- Chromium, five local fixture viewport/DPR combinations: exactly one image request per page; appropriate responsive candidate chosen. Controlled Canvas 2D fixture matches old renderer pixel-for-pixel after both paints. Uses real code and local image assets; does not certify live tiles, road imagery or full React page rendering. See chromium-local.json.
+- Simulated vector responses in automated tests: simultaneous/repeated renderer instances use the same metadata and tile requests, including retry and cache eviction verification.
+
+## Remaining limitations / next phase
+- npm registry DNS still fails (EAI_AGAIN); clean install, lockfile and actual build remain unverified. npm run audit:html fails on missing esbuild. No actual server-rendered React HTML inspection or live Lighthouse scores. No live external imagery timing, actual competitor measurement, or browser-level production order verification. Existing publication state remains staging-only.
+- Phase 7: crawler accessibility audit and source fixes, including AI search bots, actual HTML audit once build dependencies are available. Phase 8: comparable performance benchmarking. Phase 9: final functional verification. Phase 10: consolidated archive. Hosting changes excluded and $0 cost objective retained.
+
+Reproduce from frontend/: node scripts/audit-phase6-performance.mjs; python scripts/audit-phase6-browser.py /path/to/FIN_Phase4_Static_Shopping_Map_Integration_2026-11-26.zip (requires Playwright and Chromium); node --experimental-strip-types --test tests/*.test.mjs; node scripts/verify-national-data.mjs. Build and live testing are distinct from these source/fixture audits.

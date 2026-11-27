@@ -1,0 +1,7 @@
+# Find Internet Now — integrated commercial recovery checkpoint
+November 25, 2026. **STAGING ONLY — NOT DEPLOYABLE.**
+Complete source, not an overlay against another release. All source modules and data from the previous reconstructed checkpoint are retained, with all-speed partner and non-partner pricing integration added, including checkout, city cards, ZIP options and worker paths. Existing 55,781 locked candidate paths and staging publication holds preserved. The 28,698-city reach report uses local ZIP evidence and is a commercial candidate screening, not address qualification or proof of current commission eligibility. 1,918 draft-city routes remain request-only. Spectrum scope held for review. No live lead sent.
+
+See FIN_COMMERCIAL_INTEGRATED_QA.json and the full regression log for actual pass/fail counts. Remaining tests must be corrected against authentic source evidence before a launch. Build blocked because the CRACO dependency is missing; desktop/mobile rendering and actual delivery remain unverified. Original superseded test contracts are preserved under original-tests. No production deployment performed.
+
+To recover: download every numbered archive part and FULL_SOURCE_MULTIPART_MANIFEST.json in the Google Drive checkpoint. Verify SHA-256, concatenate parts in numeric order, then decompress and extract the resulting tar.zst into an empty directory. The archive contains complete project source including frontend and Netlify functions; dependencies are not bundled.

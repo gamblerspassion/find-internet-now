@@ -1,0 +1,30 @@
+{
+  "release": "FIN_NATIONAL_RADAR_V9_FULL_SOURCE_2026-11-19",
+  "base": "FIN_FULL_NATIONAL_TWO_CHECKBOXES_2026-11-19",
+  "zip_lookup_count": 41730,
+  "radar_assets": {
+    "r4": 4485,
+    "r3": 773
+  },
+  "changed_code_files": [
+    "frontend/src/components/map/engine/signalEngine.js",
+    "frontend/src/components/map/engine/nationalRadarBridge.js",
+    "frontend/public/signal/radar/radarV9NationalRuntime.js",
+    "frontend/public/signal/radar/national_atlas_manifest.json"
+  ],
+  "sha256": {
+    "frontend/src/components/map/engine/signalEngine.js": "5da275dcf9ae7c0c308e9c66b627cbce848b8d8a7a18118989ee8129a954ed09",
+    "frontend/src/components/map/engine/nationalRadarBridge.js": "61d235fd4e7892de23b75b836c4a74373c5aaa30193bb3ff6d2f802d728b56d8",
+    "frontend/public/signal/radar/radarV9NationalRuntime.js": "1d0f50b5bfd16d1e7c561e0e910416674f8ba93c5a1bf8819d4025ac26080b26",
+    "frontend/public/signal/radar/national_atlas_manifest.json": "d46225af8aff976f03ae564c9f0f7d6dcf00a235554fa4ccf05ec02f95332384"
+  },
+  "tests": {
+    "site_node_passed": 231,
+    "site_node_failed": 0,
+    "national_source_audit": "PASS",
+    "runtime_smoke": "PASS"
+  },
+  "live_browser_certified": false,
+  "react_production_build_certified": false,
+  "notes": "National radar data built in local runtime, React/map integration patched and packaged. Staging visual and checkout verification still required."
+}

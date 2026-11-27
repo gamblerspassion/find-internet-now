@@ -1,0 +1,73 @@
+TAP version 13
+# { count: 24057, rich: 23743, findings: 3899, speeds: 250432 }
+# Subtest: owner locked inventory is active; all original records resolve to 55,781 distinct destinations with only 43 alias overlaps
+ok 1 - owner locked inventory is active; all original records resolve to 55,781 distinct destinations with only 43 alias overlaps
+  ---
+  duration_ms: 95.202137
+  type: 'test'
+  ...
+# Subtest: every ZIP stays searchable, only the 3,645 locked ZIP reports remain standalone; 24,057 city targets are unique
+ok 2 - every ZIP stays searchable, only the 3,645 locked ZIP reports remain standalone; 24,057 city targets are unique
+  ---
+  duration_ms: 458.011284
+  type: 'test'
+  ...
+# Subtest: single-ZIP city content is actually assembled from all 24,057 original market records, with territory guard and source figures intact
+ok 3 - single-ZIP city content is actually assembled from all 24,057 original market records, with territory guard and source figures intact
+  ---
+  duration_ms: 5101.107616
+  type: 'test'
+  ...
+# Subtest: SSR and release gates use locked city-first manifest and block unapproved ZIP URLs; large release splits sitemap safely
+ok 4 - SSR and release gates use locked city-first manifest and block unapproved ZIP URLs; large release splits sitemap safely
+  ---
+  duration_ms: 78.416137
+  type: 'test'
+  ...
+# Subtest: new named and city evidence can qualify for future per-route approval without silently publishing drafts
+ok 5 - new named and city evidence can qualify for future per-route approval without silently publishing drafts
+  ---
+  duration_ms: 34.189865
+  type: 'test'
+  ...
+# Subtest: each original Phase 2 outstanding city now has an actual rendered source-based treatment, not a new route
+not ok 6 - each original Phase 2 outstanding city now has an actual rendered source-based treatment, not a new route
+  ---
+  duration_ms: 193.944415
+  type: 'test'
+  location: '/mnt/data/work5/tests/phase2-locked-city-content.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: '/internet/al/bon-air'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/work5/tests/phase2-locked-city-content.test.mjs:13:68)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+ok 7 - intersection qualification requires a documented place ID and real positive overlap; adjacent reports never qualify a route
+  ---
+  duration_ms: 0.380101
+  type: 'test'
+  ...
+# Subtest: new decision content is wired into the actual route and existing city supplement, with research only scoping
+ok 8 - new decision content is wired into the actual route and existing city supplement, with research only scoping
+  ---
+  duration_ms: 0.920271
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6019.856172

@@ -1,0 +1,18 @@
+{
+  "baseFiles": 27798,
+  "expectedFiles": 30467,
+  "workingFiles": 30467,
+  "archives": [
+    "Find_Internet_Now_FULL_654_PASS_2026-11-25.tar.zst",
+    "FIN_686_PASS_PREBUILD_CRAWL_CUMULATIVE_PATCH_2026-11-25.zip",
+    "FIN_Phase4_Static_Shopping_Map_Integration_2026-11-26.zip",
+    "FIN_Phase5_SIGNAL_Explorer_2026-11-26.zip",
+    "FIN_Phase6_Shopping_Performance_2026-11-26.zip",
+    "FIN_Phase7_Crawler_Access_2026-11-26.zip",
+    "FIN_Phase8_Competitor_Benchmark_2026-11-26.zip",
+    "FIN_Phase9_Integrated_QA_2026-11-26.zip"
+  ],
+  "missing": [],
+  "changed": [],
+  "extra": []
+}

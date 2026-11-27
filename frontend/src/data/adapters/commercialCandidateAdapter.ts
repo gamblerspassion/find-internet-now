@@ -1,0 +1,49 @@
+import { siteConfig, joinUrl } from "../../config/site";
+import { getJsonOrNull } from "../client/http";
+import { isZip } from "../schemas/guards";
+import { mergeZipCommercialCandidates } from "../commercial/allSpeedMarketPolicy.mjs";
+
+/**
+ * These are historical FCC/ZIP signals with the owner's 2026-11-14 turf
+ * restrictions applied.  They are NOT qualified retail offers.  None of
+ * the rows can create a checkout or a claim of serviceability.  Only the
+ * original owner-supplied Starlink tracked link is an external handoff.
+ */
+export interface CommercialCandidate {
+  provider: string;
+  provider_id: string;
+  technology: string;
+  status: "area_candidate" | "territory_review_required" | "tracked_link_address_check";
+  address_qualified: false;
+  order_href: string | null;
+  source_basis: string;
+  rank?: number;
+}
+export interface CommercialCandidates {
+  state: string;
+  city: string;
+  candidates: CommercialCandidate[];
+}
+const cache = new Map<string, Promise<any>>();
+
+export async function getCommercialCandidates(zip: string): Promise<CommercialCandidates> {
+  const empty = { state: "", city: "", candidates: [] };
+  if (!isZip(zip)) return empty;
+  const prefix = zip.slice(0, 3);
+  if (!cache.has(prefix)) {
+    const url = joinUrl(siteConfig.marketDataBaseUrl, `commercial-candidates/${prefix}.json`);
+    const p = getJsonOrNull<any>(url).catch(() => null);
+    cache.set(prefix, p);
+  }
+  const j = await cache.get(prefix);
+  const row = j?.schema === "fin-commercial-candidates-v1" ? j.markets?.[zip] : null;
+  const candidates = (Array.isArray(row?.candidates) ? row.candidates : []).filter((c: any) =>
+    typeof c?.provider === "string" &&
+    c.address_qualified === false &&
+    ["area_candidate", "territory_review_required", "tracked_link_address_check"].includes(c.status)
+  ) as CommercialCandidate[];
+  const delta = await getJsonOrNull<any>(joinUrl(siteConfig.marketDataBaseUrl, `commercial/all-speed/zip/${prefix}.json`)).catch(() => null);
+  const change = delta?.schema === 'fin-all-speed-zip-overlay-v1' ? delta.markets?.[zip] : null;
+  const state = String(row?.state || change?.state || "");
+  return { state, city: String(row?.city || change?.city || ""), candidates: mergeZipCommercialCandidates(candidates, change, state) as CommercialCandidate[] };
+}

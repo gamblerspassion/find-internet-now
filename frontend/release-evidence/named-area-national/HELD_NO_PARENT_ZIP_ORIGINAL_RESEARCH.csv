@@ -1,0 +1,127 @@
+id,name,parent_city,zips,reason
+al/doral-estates,Doral Estates,/internet/al/montgomery,36130,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/gibson-hill,Gibson Hill,/internet/al/montgomery,36130,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/heathrow,Heathrow,/internet/al/florence,35632,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/new-castle-estates,New Castle Estates,/internet/al/florence,35632,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/olde-acres,Olde Acres,/internet/al/montgomery,36101,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/rolling-lakes,Rolling Lakes,/internet/al/montgomery,36130,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/rosemary,Rosemary,/internet/al/montgomery,36101,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/suncrest,Suncrest,/internet/al/florence,35632,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/underwood-estates,Underwood Estates,/internet/al/florence,35632,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/vestavia-gardens,Vestavia Gardens,/internet/al/florence,35632,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/westwood-garden-estates,Westwood Garden Estates,/internet/al/birmingham,35254,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+al/wilkes-park,Wilkes Park,/internet/al/florence,35632,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ca/thenard,Thenard,/internet/ca/long-beach,90831,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/anthony-terrace,Anthony Terrace,/internet/ga/macon,31207|31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/avert-acres,Avert Acres,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/brierwood,Brierwood,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/brookwood,Brookwood,/internet/ga/macon,31207,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/eastgate,Eastgate,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/eleanor-village,Eleanor Village,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/garden-acres,Garden Acres,/internet/ga/fort-stewart,31315,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/glenhaven,Glenhaven,/internet/ga/macon,31207,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/heritage-acres,Heritage Acres,/internet/ga/macon,31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/highland-circle,Highland Circle,/internet/ga/macon,31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/hillcrest-heights,Hillcrest Heights,/internet/ga/macon,31207,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/jackson-heights,Jackson Heights,/internet/ga/macon,31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/log-cabin-heights,Log Cabin Heights,/internet/ga/macon,31207,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/martin-woods,Martin Woods,/internet/ga/fort-stewart,31315,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/north-highlands,North Highlands,/internet/ga/macon,31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/oglethorpe-homes,Oglethorpe Homes,/internet/ga/macon,31207|31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/pecan-terrace,Pecan Terrace,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/powell-place,Powell Place,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/riverside-hills,Riverside Hills,/internet/ga/macon,31207|31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/sandalwood,Sandalwood,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/shirley-hills,Shirley Hills,/internet/ga/macon,31213,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/tompkins-village,Tompkins Village,/internet/ga/albany,31704,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ga/westgate-estates,Westgate Estates,/internet/ga/macon,31207,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/aala,Aala,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/chinatown,Chinatown,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/downtown,Downtown,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/east-manoa,East Manoa,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/financial-district,Financial District,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/iwilei-anuenue,Iwilei-Anuenue,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/kakaako,Kaka'ako,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/makiki-lower-punchbowl-tantalus,Makiki / Lower Punchbowl / Tantalus,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/makiki-heights,Makiki Heights,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/makiki-village,Makiki Village,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/manoa,Manoa,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/mayor-wright-housing,Mayor Wright Housing,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/palama,Palama,/internet/hi/honolulu,96850,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/st-louis-heights,St. Louis Heights,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/tantalus,Tantalus,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+hi/upper-manoa,Upper Manoa,/internet/hi/honolulu,96848,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/east-fairlane,East Fairlane,/internet/la/baton-rouge,70825,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/mickens-place,Mickens Place,/internet/la/baton-rouge,70825,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/northdale,Northdale,/internet/la/baton-rouge,70801,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/phebus,Phebus,/internet/la/baton-rouge,70825,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/port-allen,Port Allen,/internet/la/baton-rouge,70801,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/randolph-heights,Randolph Heights,/internet/la/baton-rouge,70825,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/riffel-place,Riffel Place,/internet/la/baton-rouge,70825,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/standard-heights,Standard Heights,/internet/la/baton-rouge,70801,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+la/the-vineyard,The Vineyard,/internet/la/watson,70786,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/brigadoon,Brigadoon,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/carrollton,Carrollton,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/catoctin-park,Catoctin Park,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/edgewood-hill,Edgewood Hill,/internet/md/hagerstown,21746,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/field-pointe,Field Pointe,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/maplewood,Maplewood,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/monocacy-village,Monocacy Village,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/mount-olivet-heights,Mount Olivet Heights,/internet/md/frederick,21705,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+md/yale-heights,Yale Heights,/internet/md/baltimore,21250,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/balfour,Balfour,/internet/nc/mountain-home,28758,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/cannon-woods,Cannon Woods,/internet/nc/mountain-home,28758,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/cornwallis-hills,Cornwallis Hills,/internet/nc/chapel-hill,27599,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/cumberland-village,Cumberland Village,/internet/nc/mountain-home,28758,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/foxcroft,Foxcroft,/internet/nc/charlotte,28274,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/garland-acres,Garland Acres,/internet/nc/chapel-hill,27599,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/hickory-hill,Hickory Hill,/internet/nc/mountain-home,28758,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/stagecoach-run,Stagecoach Run,/internet/nc/chapel-hill,27599,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nc/sunshine-acres,Sunshine Acres,/internet/nc/chapel-hill,27599,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+nm/dona-ana,Dona Ana,/internet/nm/las-cruces,88004,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/bay-view-houses,Bay View Houses,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/breukelen-houses,Breukelen Houses,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/briarwood,Briarwood,/internet/ny/jamaica,11439,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/east-new-york,East New York,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/gouverneur,Gouverneur,/internet/ny/hailesboro,13645,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/hillside,Hillside,/internet/ny/jamaica,11439,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/howard-park,Howard Park,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/lindenwood,Lindenwood,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/old-howard-beach,Old Howard Beach,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/spring-creek,Spring Creek,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ny/spring-creek-towers,Spring Creek Towers,/internet/ny/jamaica,11451,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ok/noble,Noble,/internet/ok/norman,73070,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/capshaw-woods,Capshaw Woods,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/cumberland-gardens,Cumberland Gardens,/internet/tn/nashville,37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/east-end,East End,/internet/tn/nashville,37201|37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/east-germantown,East Germantown,/internet/tn/nashville,37201|37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/eastwood,Eastwood,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/ensor-park,Ensor Park,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/green-acres,Green Acres,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/historic-edgefield,Historic Edgefield,/internet/tn/nashville,37201|37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/hope-gardens,Hope Gardens,/internet/tn/nashville,37201|37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/lockeland-fields,Lockeland Fields,/internet/tn/nashville,37201,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/mccrary-subdivision,McCrary Subdivision,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/metro-second-an-dhume,Metro / Second an dHume,/internet/tn/nashville,37201|37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/metrocenter-north-roads-park,Metrocenter / North Roads Park,/internet/tn/nashville,37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/north-capitol,North Capitol,/internet/tn/nashville,37201|37238,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/oaklawn,Oaklawn,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/shelby-hills,Shelby Hills,/internet/tn/nashville,37201,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/terry-subdivision,Terry Subdivision,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+tn/the-lowlands,The Lowlands,/internet/tn/cookeville,38503|38505,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/barichs,Barichs,/internet/ut/salt-lake-city,84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/kingston-heights-addition,Kingston Heights Addition,/internet/ut/ogden,84408,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/kingston-heights-annexes,Kingston Heights Annexes,/internet/ut/ogden,84408,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/lark-circle,Lark Circle,/internet/ut/ogden,84408,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/monte-vista,Monte Vista,/internet/ut/ogden,84408,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/nelson-park-addition,Nelson Park Addition,/internet/ut/ogden,84408,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/noall,Noall,/internet/ut/salt-lake-city,84138|84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/north-temple-street,North Temple Street,/internet/ut/salt-lake-city,84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/snow,Snow,/internet/ut/salt-lake-city,84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/taylors,Taylors,/internet/ut/salt-lake-city,84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/triad-center,Triad Center,/internet/ut/salt-lake-city,84138|84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/western,Western,/internet/ut/salt-lake-city,84180,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+ut/yalecrest-park,Yalecrest Park,/internet/ut/salt-lake-city,84113,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+wa/east-port-orchard,East Port Orchard,/internet/wa/bremerton,98314,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+wi/de-pere,De Pere,/internet/wi/green-bay,54307,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS
+wv/elkview,Elkview,/internet/wv/pinch,25156,NO_ORIGINAL_FINDING_WITHIN_PARENT_ZIPS

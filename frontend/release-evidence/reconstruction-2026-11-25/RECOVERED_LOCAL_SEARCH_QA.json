@@ -1,0 +1,33 @@
+{
+  "newNameSearchRows": 88,
+  "newVerifiedZipLinks": 107,
+  "changed_files": [
+    "public/data/phase3-neighborhoods/zip-candidate-index/925.json",
+    "public/data/phase3-neighborhoods/search-initial/j.json",
+    "public/data/phase3-neighborhoods/zip-candidate-index/846.json",
+    "public/data/phase3-neighborhoods/search-initial/m.json",
+    "public/data/phase3-neighborhoods/zip-candidate-index/980.json",
+    "public/data/phase3-neighborhoods/search-initial/g.json",
+    "public/data/phase3-neighborhoods/search-initial/n.json",
+    "public/data/phase3-neighborhoods/search-initial/r.json",
+    "public/data/phase3-neighborhoods/search-initial/d.json",
+    "public/data/phase3-neighborhoods/search-initial/e.json",
+    "public/data/phase3-neighborhoods/search-initial/u.json",
+    "public/data/phase3-neighborhoods/search-initial/f.json",
+    "public/data/phase3-neighborhoods/search-initial/o.json",
+    "public/data/phase3-neighborhoods/search-initial/l.json",
+    "public/data/phase3-neighborhoods/zip-candidate-index/840.json",
+    "public/data/phase3-neighborhoods/search-initial/h.json",
+    "public/data/phase3-neighborhoods/search-initial/k.json",
+    "public/data/phase3-neighborhoods/search-initial/p.json",
+    "public/data/phase3-neighborhoods/search-initial/s.json",
+    "public/data/phase3-neighborhoods/search-initial/t.json",
+    "public/data/phase3-neighborhoods/search-initial/v.json",
+    "public/data/phase3-neighborhoods/search-initial/w.json",
+    "public/data/phase3-neighborhoods/search-initial/c.json",
+    "public/data/phase3-neighborhoods/search-initial/i.json",
+    "public/data/phase3-neighborhoods/zip-candidate-index/930.json",
+    "public/data/phase3-neighborhoods/search-initial/a.json"
+  ],
+  "automaticRedirectsAdded": 0
+}

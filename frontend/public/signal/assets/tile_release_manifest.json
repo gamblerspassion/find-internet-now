@@ -1,0 +1,102 @@
+{
+  "schema": "signal-g2-tile-release-v1",
+  "phase1_source_date": "2026-10-28",
+  "archives": {
+    "zcta": {
+      "file": "zcta.pmtiles",
+      "size": 113098128,
+      "sha256": "4df88c6a43e30807063d400eefd9931eeb836b351cf13f4faf8e49da9832c111",
+      "source_layer": "zcta",
+      "zoom_range": [
+        2,
+        12
+      ],
+      "verified_in_phase1": true,
+      "cloudflare_standard_edge_cache_eligible": true,
+      "delivery_note": "Eligible under standard 512 MiB cache-size ceiling (subject to cache rules)"
+    },
+    "state": {
+      "file": "state.pmtiles",
+      "size": 7666853,
+      "sha256": "289537f9d17eb8e1aa609787d8610fb8e1abf4225990bbb0a796724732a07c23",
+      "source_layer": "state",
+      "zoom_range": [
+        2,
+        12
+      ],
+      "verified_in_phase1": true,
+      "local_verified": true,
+      "cloudflare_standard_edge_cache_eligible": true,
+      "delivery_note": "Eligible under standard 512 MiB cache-size ceiling (subject to cache rules)"
+    },
+    "county": {
+      "file": "county.pmtiles",
+      "size": 27418284,
+      "sha256": "e5c89f7f743d46dc978bd20f3795173b0abe0d690ef492dfd57714f667f631ce",
+      "source_layer": "county",
+      "zoom_range": [
+        2,
+        12
+      ],
+      "verified_in_phase1": true,
+      "cloudflare_standard_edge_cache_eligible": true,
+      "delivery_note": "Eligible under standard 512 MiB cache-size ceiling (subject to cache rules)"
+    },
+    "place": {
+      "file": "place.pmtiles",
+      "size": 40010928,
+      "sha256": "07b9547b108faa59d7e95a82f420488b76347db10060222c749c5ad8a159e09c",
+      "source_layer": "place",
+      "zoom_range": [
+        2,
+        12
+      ],
+      "verified_in_phase1": true,
+      "cloudflare_standard_edge_cache_eligible": true,
+      "delivery_note": "Eligible under standard 512 MiB cache-size ceiling (subject to cache rules)"
+    },
+    "h3_r4": {
+      "file": "h3_coverage_r4.pmtiles",
+      "size": 1552641,
+      "sha256": "5dcf933c2e4f7dd8c8845721a08450ccc75879318cfbf98e290d5055b69610d0",
+      "source_layer": "h3_r4",
+      "zoom_range": [
+        2,
+        6
+      ],
+      "verified_in_phase1": true,
+      "local_verified": true,
+      "cloudflare_standard_edge_cache_eligible": true,
+      "delivery_note": "Eligible under standard 512 MiB cache-size ceiling (subject to cache rules)"
+    },
+    "h3_r6": {
+      "file": "h3_coverage_r6.pmtiles",
+      "size": 43381732,
+      "sha256": "7c98d734b7d97cec0d22a30a1a382ae31adc3d289fef7d5aa4ca027866d73404",
+      "source_layer": "h3_r6",
+      "zoom_range": [
+        6,
+        10
+      ],
+      "verified_in_phase1": true,
+      "cloudflare_standard_edge_cache_eligible": true,
+      "delivery_note": "Eligible under standard 512 MiB cache-size ceiling (subject to cache rules)"
+    },
+    "h3_r8": {
+      "file": "h3_coverage_r8.pmtiles",
+      "size": 1304836128,
+      "sha256": "04907eb1e1bdcd9059c75cb09be9ae3fdaff87cbd582e0f60c8df0ed248f532d",
+      "source_layer": "h3_r8",
+      "zoom_range": [
+        10,
+        14
+      ],
+      "verified_in_phase1": true,
+      "cloudflare_standard_edge_cache_eligible": false,
+      "delivery_note": "Large archive: test origin range latency and shard for Cloudflare standard cache eligibility"
+    }
+  },
+  "delivery": "HTTP Range 206; correct Content-Range; CORS; immutable URLs; Mapbox GL JS 3.33 PMTiles",
+  "asset_url_template": "https://<YOUR-CDN-CUSTOM-DOMAIN>/signal/tiles/phase1-20261028/{file}",
+  "live_CDN_certified": false
+}

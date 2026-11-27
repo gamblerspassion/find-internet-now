@@ -1,0 +1,27 @@
+{
+  "schema": "fin-phase1-2025-national-map-readiness",
+  "source": "site-bundled actual 2025 Census Place PMTiles, ZCTA tiles, 2020 identity audit, official city cameras",
+  "counts": {
+    "non_local_supporting": 7215,
+    "main_city_official_outline": 22174,
+    "city_camera_fallback": 10997,
+    "city_camera_current": 15705,
+    "named_area_no_official_polygon": 6802,
+    "main_city_camera_only_no_polygon": 4528,
+    "new_town_official_outline": 1681,
+    "new_town_held": 11,
+    "independent_zip_map": 3645,
+    "register_total": 46056
+  },
+  "full_page_inventory_covered": true,
+  "false_neighborhood_outlines_enabled": 0,
+  "official_neighborhood_geojson_imported": 0,
+  "site_satellite_palette": "V19 Esri night imagery, ZIP widget dark teal tint, mint #61e4c3 edge",
+  "must_import_official_neighborhoods": "CDND 2025 city-defined + municipal polygons. Not available in this environment.",
+  "limitations": [
+    "2025 tile GEOID presence verifies a map feature, not geographic name-to-catchment truth for non-Census localities.",
+    "ZIP-based FCC footprints are not an address-specific sales availability check.",
+    "Missing official polygon = camera-only, never a substituted ZIP boundary as the neighborhood perimeter.",
+    "This map QA does not certify neighborhood editorial distinctness or approve Google indexing."
+  ]
+}

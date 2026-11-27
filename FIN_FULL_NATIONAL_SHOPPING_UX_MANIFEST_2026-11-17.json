@@ -1,0 +1,123 @@
+{
+  "release": "FIN_FULL_NATIONAL_SHOPPING_UX_2026-11-17",
+  "base_complete_website_source": "FIN_FULL_NATIONAL_INTEGRATED_SEO_SOURCE_2026-11-17",
+  "type": "FULL_NATIONAL_WEBSITE_SOURCE_WITH_VISUAL_SHOPPING_UX",
+  "source_data": {
+    "raw_market_shards": 918,
+    "shopping_guidance_shards": 918,
+    "editorial_shards": 918,
+    "searchable_zip_markets": 41730,
+    "source_approved_seo_routes": 42162,
+    "source_approved_routes_by_family": {
+      "static": 78,
+      "zip": 32488,
+      "city": 2481,
+      "provider_city": 6849,
+      "provider": 14,
+      "provider_state": 234,
+      "comparison": 18
+    },
+    "seo_manifest_sha256": "e8f1969e6445fa48253970d71cf6fd4bf75cf72345958641fe495ddcec9d7a21",
+    "public_publication_authorized": false
+  },
+  "tests": {
+    "national_suite_pass": 195,
+    "national_suite_fail": 0,
+    "jsx_syntax_passed": true,
+    "test_log": "FIN_UX_FULL_NATIONAL_TESTS_195_PASS.log"
+  },
+  "changed_files": [
+    {
+      "file": "frontend/src/components/providers/ProviderList.jsx",
+      "bytes": 4767,
+      "sha256": "ace355972cde18f0d86a78b4d62678af6dbd89b011bf2be00f761f8d03d8dabc",
+      "change": "Responsive three-provider mobile preview and six-provider desktop preview; incremental expansion; reset on ZIP navigation."
+    },
+    {
+      "file": "frontend/src/components/providers/providerDisplay.mjs",
+      "bytes": 580,
+      "sha256": "9d9c37c268693fc190a34a0cd5af76a9027b11a94baeef9d6a5aa36fa7e0d8dd",
+      "change": "Pure, unit-tested responsive provider-count policy."
+    },
+    {
+      "file": "frontend/src/components/providers/ProviderCard.jsx",
+      "bytes": 6102,
+      "sha256": "a0243c770d220feeb65cfa450cbc792d34f909cd5926aa298b4f3bc7c98920c9",
+      "change": "Full-width primary mobile CTA; smaller, visible Map and Compare secondary actions."
+    },
+    {
+      "file": "frontend/src/components/providers/ProviderAction.jsx",
+      "bytes": 1780,
+      "sha256": "fb55155f2af3baaa701c2d389eff886011bb921135e253456cc3e342ccd75f29",
+      "change": "Descriptive availability/plan button labels with provider-specific accessible names."
+    },
+    {
+      "file": "frontend/src/pages/Zip/ZipHero.jsx",
+      "bytes": 8919,
+      "sha256": "b8bb36aa54a20010f85c736c04e61d026e276da63a9c22bd28c2e49f50f05fe5",
+      "change": "Remove desktop nested scroll; sticky companion map; 210px compact map with expansion; short direct source-backed local finding near top."
+    },
+    {
+      "file": "frontend/src/pages/Zip/ZipPage.jsx",
+      "bytes": 9729,
+      "sha256": "e3facd084e45b89e194399ed2976b5d7e2e2b178451204650cc426dad2c9926b",
+      "change": "Pass verified local editorial summary into the ZIP shopping hero."
+    },
+    {
+      "file": "frontend/src/pages/Zip/ZipSections.jsx",
+      "bytes": 17851,
+      "sha256": "89dbbdafde8d8ff88a6199c0047038fb11f1f2b625d3f895be14fe37a8337f2b",
+      "change": "Reduce crowded mobile sticky-nav controls while keeping all detailed sections accessible."
+    },
+    {
+      "file": "frontend/src/pages/Home/Home.jsx",
+      "bytes": 11811,
+      "sha256": "de1c8607ae722c43f37d4d37c0ee4112b93d57c0bf81af6adf31a7f516dec95c",
+      "change": "Shorten primary shopping path: four provider cards on phones, earlier location browser, responsive technology accordions, collapsed national state links and detailed guidance, retained research/FAQ."
+    },
+    {
+      "file": "frontend/src/pages/Home/HomeHero.jsx",
+      "bytes": 2989,
+      "sha256": "67d05ba937d1480f7b45bd1a7fee8df440464899d2e275ebe2a28f25de2d28e0",
+      "change": "Shorter mobile satellite map, tightened search hero spacing and direct full-map link."
+    },
+    {
+      "file": "frontend/src/components/map/HomeMapChrome.jsx",
+      "bytes": 3836,
+      "sha256": "586f948e995cd6c675352cbe0622847368e687034e9a3e606d7aa326a9f28e5a",
+      "change": "Hide crowded small-screen zoom stack while retaining layers and coverage legend."
+    },
+    {
+      "file": "frontend/src/components/layout/SiteFooter.jsx",
+      "bytes": 3820,
+      "sha256": "d0e10d6e4525d97e6fee46ef59b1566a8b5821a21ae2d2e8a8b5a606064db529",
+      "change": "Collapse the state directory on mobile while preserving all state links."
+    },
+    {
+      "file": "frontend/tests/mobile-shopping-layout.test.mjs",
+      "bytes": 3917,
+      "sha256": "dc315b4913e88f03c7ae6bdcd0996e3066c9c65d5c4c4e4589e661767bffbe61",
+      "change": "New responsive display, accessibility, content-preservation and map-entry regression tests."
+    },
+    {
+      "file": "frontend/tests/visual-layout-source.test.mjs",
+      "bytes": 3964,
+      "sha256": "2f55194c41a3633887a7915fb9cdc0e7bee14e7134d8bd52bc9022be9bd8cbf6",
+      "change": "Update expected map layout to latest compact/expandable map contract."
+    },
+    {
+      "file": "frontend/tests/zip-conversion-clarity.test.mjs",
+      "bytes": 5785,
+      "sha256": "062abeac1e32d90716ae9c04c91659a4a30007cf2484fd2d4d455f3f20ac1e44",
+      "change": "Update action text assertions to the explicit availability/plan labels."
+    }
+  ],
+  "changed_file_count": 14,
+  "not_proven": [
+    "compiled React production build (project lacks original lockfile, npm registry unreachable in current environment)",
+    "rendered screenshot comparison at 390x844 and 1440x900",
+    "real live map CDN and interactive browser QA",
+    "public indexing or deployment"
+  ],
+  "deployment": "NOT_DEPLOYED"
+}

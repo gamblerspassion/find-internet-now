@@ -1,0 +1,20 @@
+{
+  "schema": "fin.consumer-brands.v1",
+  "purpose": "Explicit consumer-facing brand IDs; no automatic name-based alias merging",
+  "brands": {
+    "att": {"name": "AT&T", "operator_ids": ["att", "att_air"], "service_note": "AT&T Fiber, DSL and Internet Air are different connections and require separate address checks."},
+    "spectrum": {"name": "Spectrum", "operator_ids": ["spectrum"]},
+    "xfinity": {"name": "Xfinity", "operator_ids": ["xfinity"]},
+    "verizon": {"name": "Verizon", "operator_ids": ["verizon"], "service_note": "Verizon 5G Home Internet and Verizon Fios are separate products. This map entry represents its reported fixed wireless network only."},
+    "frontier": {"name": "Frontier", "operator_ids": ["frontier"]},
+    "brightspeed": {"name": "Brightspeed", "operator_ids": ["brightspeed"]},
+    "optimum": {"name": "Optimum", "operator_ids": ["optimum"]},
+    "kinetic": {"name": "Kinetic", "operator_ids": ["kinetic"], "service_note": "Reported network records are attributed to Windstream and do not by themselves confirm a Kinetic plan."},
+    "metronet": {"name": "Metronet / T-Mobile Fiber", "operator_ids": ["metronet"], "service_note": "Check the current retail fiber brand for your address; network records do not establish an active retail offer."},
+    "altafiber": {"name": "altafiber", "operator_ids": ["altafiber"]},
+    "tmobile": {"name": "T-Mobile Home Internet", "operator_ids": ["0006945950"], "service_note": "Wireless service availability and plan eligibility require an address check."},
+    "starlink": {"name": "Starlink", "operator_ids": ["starlink"]},
+    "hughesnet": {"name": "HughesNet", "operator_ids": ["hughesnet"]},
+    "viasat": {"name": "Viasat", "operator_ids": ["viasat"]}
+  }
+}

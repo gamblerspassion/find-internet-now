@@ -1,0 +1,567 @@
+official_2025_census_place_geoid,census_place_name,state,candidate_city_page_url,source_historical_named_area_draft,phase2_work_status,source_point_verification,does_not_authorize_indexing,preserve_original_research
+0181084,West End-Cobb Town,AL,/internet/al/west-end-cobb-town,/internet/al/anniston/areas/west-end-cobb-town,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0113264,Center Point,AL,/internet/al/center-point,/internet/al/birmingham/areas/center-point,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0127088,Forestdale,AL,/internet/al/forestdale,/internet/al/birmingham/areas/forestdale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0131348,Grayson Valley,AL,/internet/al/grayson-valley,/internet/al/birmingham/areas/grayson-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0149072,Minor,AL,/internet/al/minor,/internet/al/birmingham/areas/minor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0140072,Kinsey,AL,/internet/al/kinsey,/internet/al/dothan/areas/kinsey,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0175096,Taylor,AL,/internet/al/taylor,/internet/al/dothan/areas/taylor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0140648,Ladonia,AL,/internet/al/ladonia,/internet/al/phenix-city/areas/ladonia,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0148616,Mignon,AL,/internet/al/mignon,/internet/al/sylacauga/areas/mignon,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0530640,Haskell,AR,/internet/ar/haskell,/internet/ar/benton/areas/haskell,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0500580,Alexander,AR,/internet/ar/alexander,/internet/ar/bryant/areas/alexander,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0542350,McAlmont,AR,/internet/ar/mcalmont,/internet/ar/north-little-rock/areas/mcalmont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+0540120,Little Flock,AR,/internet/ar/little-flock,/internet/ar/rogers/areas/little-flock,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0557125,Prairie Creek,AR,/internet/ar/prairie-creek,/internet/ar/rogers/areas/prairie-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0521430,Elm Springs,AR,/internet/ar/elm-springs,/internet/ar/springdale/areas/elm-springs,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0535500,Johnson,AR,/internet/ar/johnson,/internet/ar/springdale/areas/johnson,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0470530,Sun Lakes,AZ,/internet/az/sun-lakes,/internet/az/chandler/areas/sun-lakes,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0418740,Desert Hills,AZ,/internet/az/desert-hills,/internet/az/lake-havasu-city/areas/desert-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0404880,Avra Valley,AZ,/internet/az/avra-valley,/internet/az/marana/areas/avra-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0402430,Anthem,AZ,/internet/az/anthem,/internet/az/phoenix/areas/anthem,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+0430270,Guadalupe,AZ,/internet/az/guadalupe,/internet/az/tempe/areas/guadalupe,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0423960,Flowing Wells,AZ,/internet/az/flowing-wells,/internet/az/tucson/areas/flowing-wells,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0470240,Summit,AZ,/internet/az/summit,/internet/az/tucson/areas/summit,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0404710,Avenue B and C,AZ,/internet/az/avenue-b-and-c,/internet/az/yuma/areas/avenue-b-and-c,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0419790,Donovan Estates,AZ,/internet/az/donovan-estates,/internet/az/yuma/areas/donovan-estates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0620984,East Pasadena,CA,/internet/ca/east-pasadena,/internet/ca/arcadia/areas/east-pasadena,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0646436,Mayflower Village,CA,/internet/ca/mayflower-village,/internet/ca/arcadia/areas/mayflower-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0651820,North El Monte,CA,/internet/ca/north-el-monte,/internet/ca/arcadia/areas/north-el-monte,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0630938,Greenacres,CA,/internet/ca/greenacres,/internet/ca/bakersfield/areas/greenacres,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0641194,Lenwood,CA,/internet/ca/lenwood,/internet/ca/barstow/areas/lenwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0638086,Kensington,CA,/internet/ca/kensington,/internet/ca/berkeley/areas/kensington,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0621034,East Rancho Dominguez,CA,/internet/ca/east-rancho-dominguez,/internet/ca/compton/areas/east-rancho-dominguez,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0685614,Willowbrook,CA,/internet/ca/willowbrook,/internet/ca/compton/areas/willowbrook,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+0654764,Pacheco,CA,/internet/ca/pacheco,/internet/ca/concord/areas/pacheco,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0682842,Vine Hill,CA,/internet/ca/vine-hill,/internet/ca/concord/areas/vine-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0634302,Home Gardens,CA,/internet/ca/home-gardens,/internet/ca/corona/areas/home-gardens,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0612734,Charter Oak,CA,/internet/ca/charter-oak,/internet/ca/covina/areas/charter-oak,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0613560,Citrus,CA,/internet/ca/citrus,/internet/ca/covina/areas/citrus,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0608338,Broadmoor,CA,/internet/ca/broadmoor,/internet/ca/daly-city/areas/broadmoor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0614736,Colma,CA,/internet/ca/colma,/internet/ca/daly-city/areas/colma,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0631099,Green Valley,CA,/internet/ca/green-valley,/internet/ca/fairfield/areas/green-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0620928,Easton,CA,/internet/ca/easton,/internet/ca/fresno/areas/easton,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0653505,Old Fig Garden,CA,/internet/ca/old-fig-garden,/internet/ca/fresno/areas/old-fig-garden,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0675994,Sunnyside,CA,/internet/ca/sunnyside,/internet/ca/fresno/areas/sunnyside,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0677960,Tarpey Village,CA,/internet/ca/tarpey-village,/internet/ca/fresno/areas/tarpey-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0612902,Cherryland,CA,/internet/ca/cherryland,/internet/ca/hayward/areas/cherryland,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0623350,Fairview,CA,/internet/ca/fairview,/internet/ca/hayward/areas/fairview,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0630944,Green Acres,CA,/internet/ca/green-acres,/internet/ca/hemet/areas/green-acres,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0606028,Bermuda Dunes,CA,/internet/ca/bermuda-dunes,/internet/ca/indio/areas/bermuda-dunes,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0639598,Lakeland Village,CA,/internet/ca/lakeland-village,/internet/ca/lake-elsinore/areas/lakeland-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0684410,West Hollywood,CA,/internet/ca/west-hollywood,/internet/ca/los-angeles/areas/west-hollywood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0648956,Monte Sereno,CA,/internet/ca/monte-sereno,/internet/ca/los-gatos/areas/monte-sereno,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0608172,Bret Harte,CA,/internet/ca/bret-harte,/internet/ca/modesto/areas/bret-harte,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0609353,Bystrom,CA,/internet/ca/bystrom,/internet/ca/modesto/areas/bystrom,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0661106,Riverdale Park,CA,/internet/ca/riverdale-park,/internet/ca/modesto/areas/riverdale-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+0618688,Del Rey Oaks,CA,/internet/ca/del-rey-oaks,/internet/ca/monterey/areas/del-rey-oaks,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0606982,Black Point-Green Point,CA,/internet/ca/black-point-green-point,/internet/ca/novato/areas/black-point-green-point,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0656938,Piedmont,CA,/internet/ca/piedmont,/internet/ca/oakland/areas/piedmont,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0612669,Channel Islands Beach,CA,/internet/ca/channel-islands-beach,/internet/ca/oxnard/areas/channel-islands-beach,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0622370,El Rio,CA,/internet/ca/el-rio,/internet/ca/oxnard/areas/el-rio,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0639612,Lake Los Angeles,CA,/internet/ca/lake-los-angeles,/internet/ca/palmdale/areas/lake-los-angeles,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0641208,Leona Valley,CA,/internet/ca/leona-valley,/internet/ca/palmdale/areas/leona-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0630345,Gold River,CA,/internet/ca/gold-river,/internet/ca/rancho-cordova/areas/gold-river,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0651840,North Fair Oaks,CA,/internet/ca/north-fair-oaks,/internet/ca/redwood-city/areas/north-fair-oaks,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0662700,Rollingwood,CA,/internet/ca/rollingwood,/internet/ca/richmond/areas/rollingwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0668294,San Pablo,CA,/internet/ca/san-pablo,/internet/ca/richmond/areas/san-pablo,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0633574,Highgrove,CA,/internet/ca/highgrove,/internet/ca/riverside/areas/highgrove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0686244,Woodcrest,CA,/internet/ca/woodcrest,/internet/ca/riverside/areas/woodcrest,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0627130,Fruitridge Pocket,CA,/internet/ca/fruitridge-pocket,/internet/ca/sacramento/areas/fruitridge-pocket,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0640410,La Riviera,CA,/internet/ca/la-riviera,/internet/ca/sacramento/areas/la-riviera,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0655800,Parkway,CA,/internet/ca/parkway,/internet/ca/sacramento/areas/parkway,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0662910,Rosemont,CA,/internet/ca/rosemont,/internet/ca/sacramento/areas/rosemont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0601458,Alum Rock,CA,/internet/ca/alum-rock,/internet/ca/san-jose/areas/alum-rock,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+0610088,Cambrian Park,CA,/internet/ca/cambrian-park,/internet/ca/san-jose/areas/cambrian-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0620598,East Foothills,CA,/internet/ca/east-foothills,/internet/ca/san-jose/areas/east-foothills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0602980,Ashland,CA,/internet/ca/ashland,/internet/ca/san-leandro/areas/ashland,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0644399,Lucas Valley-Marinwood,CA,/internet/ca/lucas-valley-marinwood,/internet/ca/san-rafael/areas/lucas-valley-marinwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0670154,Santa Venetia,CA,/internet/ca/santa-venetia,/internet/ca/san-rafael/areas/santa-venetia,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0648147,Mission Canyon,CA,/internet/ca/mission-canyon,/internet/ca/santa-barbara/areas/mission-canyon,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0640426,Larkfield-Wikiup,CA,/internet/ca/larkfield-wikiup,/internet/ca/santa-rosa/areas/larkfield-wikiup,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0670140,Santa Susana,CA,/internet/ca/santa-susana,/internet/ca/simi-valley/areas/santa-susana,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0603209,August,CA,/internet/ca/august,/internet/ca/stockton/areas/august,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0616651,Country Club,CA,/internet/ca/country-club,/internet/ca/stockton/areas/country-club,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0638065,Kennedy,CA,/internet/ca/kennedy,/internet/ca/stockton/areas/kennedy,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0641558,Lincoln Village,CA,/internet/ca/lincoln-village,/internet/ca/stockton/areas/lincoln-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0649180,Morada,CA,/internet/ca/morada,/internet/ca/stockton/areas/morada,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0677595,Taft Mosswood,CA,/internet/ca/taft-mosswood,/internet/ca/stockton/areas/taft-mosswood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0684438,Westlake Village,CA,/internet/ca/westlake-village,/internet/ca/thousand-oaks/areas/westlake-village,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0664462,San Antonio Heights,CA,/internet/ca/san-antonio-heights,/internet/ca/upland/areas/san-antonio-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0632340,Hartley,CA,/internet/ca/hartley,/internet/ca/vacaville/areas/hartley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0649684,Mountain View Acres,CA,/internet/ca/mountain-view-acres,/internet/ca/victorville/areas/mountain-view-acres,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0656120,Patterson Tract,CA,/internet/ca/patterson-tract,/internet/ca/visalia/areas/patterson-tract,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0600135,Acalanes Ridge,CA,/internet/ca/acalanes-ridge,/internet/ca/walnut-creek/areas/acalanes-ridge,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0670266,Saranap,CA,/internet/ca/saranap,/internet/ca/walnut-creek/areas/saranap,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0649045,Monument Hills,CA,/internet/ca/monument-hills,/internet/ca/woodland/areas/monument-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0833502,Gunbarrel,CO,/internet/co/gunbarrel,/internet/co/boulder/areas/gunbarrel,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0830420,Gleneagle,CO,/internet/co/gleneagle,/internet/co/colorado-springs/areas/gleneagle,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0874430,Stratmoor,CO,/internet/co/stratmoor,/internet/co/colorado-springs/areas/stratmoor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0820275,Derby,CO,/internet/co/derby,/internet/co/commerce-city/areas/derby,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0837220,Holly Hills,CO,/internet/co/holly-hills,/internet/co/denver/areas/holly-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0802575,Applewood,CO,/internet/co/applewood,/internet/co/golden/areas/applewood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0884042,West Pleasant View,CO,/internet/co/west-pleasant-view,/internet/co/golden/areas/west-pleasant-view,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0828800,Fruitvale,CO,/internet/co/fruitvale,/internet/co/grand-junction/areas/fruitvale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+0874080,Stonegate,CO,/internet/co/stonegate,/internet/co/parker/areas/stonegate,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+0869480,Shaw Heights,CO,/internet/co/shaw-heights,/internet/co/westminster/areas/shaw-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1034810,Highland Acres,DE,/internet/de/highland-acres,/internet/de/dover/areas/highland-acres,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1038710,Kent Acres,DE,/internet/de/kent-acres,/internet/de/dover/areas/kent-acres,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1061720,Rodney Village,DE,/internet/de/rodney-village,/internet/de/dover/areas/rodney-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1081350,Wyoming,DE,/internet/de/wyoming,/internet/de/dover/areas/wyoming,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1052490,North Star,DE,/internet/de/north-star,/internet/de/hockessin/areas/north-star,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1023240,Edgemoor,DE,/internet/de/edgemoor,/internet/de/wilmington/areas/edgemoor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1024540,Elsmere,DE,/internet/de/elsmere,/internet/de/wilmington/areas/elsmere,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1212675,Clarcona,FL,/internet/fl/clarcona,/internet/fl/apopka/areas/clarcona,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1223375,Forest City,FL,/internet/fl/forest-city,/internet/fl/apopka/areas/forest-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1254912,Paradise Heights,FL,/internet/fl/paradise-heights,/internet/fl/apopka/areas/paradise-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1230200,Highland Beach,FL,/internet/fl/highland-beach,/internet/fl/boca-raton/areas/highland-beach,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1250950,Ocean Ridge,FL,/internet/fl/ocean-ridge,/internet/fl/boynton-beach/areas/ocean-ridge,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1263225,Samoset,FL,/internet/fl/samoset,/internet/fl/bradenton/areas/samoset,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1227360,Greenbriar,FL,/internet/fl/greenbriar,/internet/fl/clearwater/areas/greenbriar,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1231350,Holly Hill,FL,/internet/fl/holly-hill,/internet/fl/daytona-beach/areas/holly-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1227775,Grove City,FL,/internet/fl/grove-city,/internet/fl/englewood/areas/grove-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1242750,Manasota Key,FL,/internet/fl/manasota-key,/internet/fl/englewood/areas/manasota-key,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1207687,Boulevard Gardens,FL,/internet/fl/boulevard-gardens,/internet/fl/fort-lauderdale/areas/boulevard-gardens,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1239525,Lauderdale Lakes,FL,/internet/fl/lauderdale-lakes,/internet/fl/fort-lauderdale/areas/lauderdale-lakes,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1261807,Roosevelt Gardens,FL,/internet/fl/roosevelt-gardens,/internet/fl/fort-lauderdale/areas/roosevelt-gardens,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1275225,Washington Park,FL,/internet/fl/washington-park,/internet/fl/fort-lauderdale/areas/washington-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1278000,Wilton Manors,FL,/internet/fl/wilton-manors,/internet/fl/fort-lauderdale/areas/wilton-manors,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1233585,Indian River Estates,FL,/internet/fl/indian-river-estates,/internet/fl/fort-pierce/areas/indian-river-estates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1277275,White City,FL,/internet/fl/white-city,/internet/fl/fort-pierce/areas/white-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1204650,Beacon Square,FL,/internet/fl/beacon-square,/internet/fl/holiday/areas/beacon-square,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1236535,Key Vista,FL,/internet/fl/key-vista,/internet/fl/holiday/areas/key-vista,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1255750,Pembroke Park,FL,/internet/fl/pembroke-park,/internet/fl/hollywood/areas/pembroke-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1276658,West Park,FL,/internet/fl/west-park,/internet/fl/hollywood/areas/west-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1239950,Leisure City,FL,/internet/fl/leisure-city,/internet/fl/homestead/areas/leisure-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1203250,Baldwin,FL,/internet/fl/baldwin,/internet/fl/jacksonville/areas/baldwin,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1240562,Limestone Creek,FL,/internet/fl/limestone-creek,/internet/fl/jupiter/areas/limestone-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1209875,Campbell,FL,/internet/fl/campbell,/internet/fl/kissimmee/areas/campbell,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1275300,Watertown,FL,/internet/fl/watertown,/internet/fl/lake-city/areas/watertown,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1213775,Combee Settlement,FL,/internet/fl/combee-settlement,/internet/fl/lakeland/areas/combee-settlement,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1215725,Crystal Lake,FL,/internet/fl/crystal-lake,/internet/fl/lakeland/areas/crystal-lake,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1243925,Medulla,FL,/internet/fl/medulla,/internet/fl/lakeland/areas/medulla,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1205125,Belleair Bluffs,FL,/internet/fl/belleair-bluffs,/internet/fl/largo/areas/belleair-bluffs,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1228650,Harbor Bluffs,FL,/internet/fl/harbor-bluffs,/internet/fl/largo/areas/harbor-bluffs,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1260275,Ridgecrest,FL,/internet/fl/ridgecrest,/internet/fl/largo/areas/ridgecrest,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1266062,Silver Lake,FL,/internet/fl/silver-lake,/internet/fl/leesburg/areas/silver-lake,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1209000,Brownsville,FL,/internet/fl/brownsville,/internet/fl/miami/areas/brownsville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1220650,El Portal,FL,/internet/fl/el-portal,/internet/fl/miami/areas/el-portal,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1224562,Fountainebleau,FL,/internet/fl/fountainebleau,/internet/fl/miami/areas/fountainebleau,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1225987,Gladeview,FL,/internet/fl/gladeview,/internet/fl/miami/areas/gladeview,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1257250,Pinewood,FL,/internet/fl/pinewood,/internet/fl/miami/areas/pinewood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1226000,Glencoe,FL,/internet/fl/glencoe,/internet/fl/new-smyrna-beach/areas/glencoe,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1254357,Palmona Park,FL,/internet/fl/palmona-park,/internet/fl/north-fort-myers/areas/palmona-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1269275,Suncoast Estates,FL,/internet/fl/suncoast-estates,/internet/fl/north-fort-myers/areas/suncoast-estates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1275175,Warm Mineral Springs,FL,/internet/fl/warm-mineral-springs,/internet/fl/north-port/areas/warm-mineral-springs,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+1202850,Azalea Park,FL,/internet/fl/azalea-park,/internet/fl/orlando/areas/azalea-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1204070,Bay Hill,FL,/internet/fl/bay-hill,/internet/fl/orlando/areas/bay-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1214050,Conway,FL,/internet/fl/conway,/internet/fl/orlando/areas/conway,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1219900,Edgewood,FL,/internet/fl/edgewood,/internet/fl/orlando/areas/edgewood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1221750,Fairview Shores,FL,/internet/fl/fairview-shores,/internet/fl/orlando/areas/fairview-shores,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1231025,Holden Heights,FL,/internet/fl/holden-heights,/internet/fl/orlando/areas/holden-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+1250638,Oak Ridge,FL,/internet/fl/oak-ridge,/internet/fl/orlando/areas/oak-ridge,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1253100,Orlovista,FL,/internet/fl/orlovista,/internet/fl/orlando/areas/orlovista,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1256500,Pine Castle,FL,/internet/fl/pine-castle,/internet/fl/orlando/areas/pine-castle,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+1271075,Tangelo Park,FL,/internet/fl/tangelo-park,/internet/fl/orlando/areas/tangelo-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1253200,Ormond-by-the-Sea,FL,/internet/fl/ormond-by-the-sea,/internet/fl/ormond-beach/areas/ormond-by-the-sea,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1209725,Callaway,FL,/internet/fl/callaway,/internet/fl/panama-city/areas/callaway,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1211150,Cedar Grove,FL,/internet/fl/cedar-grove,/internet/fl/panama-city/areas/cedar-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1255075,Parker,FL,/internet/fl/parker,/internet/fl/panama-city/areas/parker,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1258962,Pretty Bayou,FL,/internet/fl/pretty-bayou,/internet/fl/panama-city/areas/pretty-bayou,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1268275,Springfield,FL,/internet/fl/springfield,/internet/fl/panama-city/areas/springfield,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1226925,Goulding,FL,/internet/fl/goulding,/internet/fl/pensacola/areas/goulding,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+1239475,Lauderdale-by-the-Sea,FL,/internet/fl/lauderdale-by-the-sea,/internet/fl/pompano-beach/areas/lauderdale-by-the-sea,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1240450,Lighthouse Point,FL,/internet/fl/lighthouse-point,/internet/fl/pompano-beach/areas/lighthouse-point,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1211650,Charlotte Park,FL,/internet/fl/charlotte-park,/internet/fl/punta-gorda/areas/charlotte-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1259050,Progress Village,FL,/internet/fl/progress-village,/internet/fl/riverview/areas/progress-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1217300,Desoto Lakes,FL,/internet/fl/desoto-lakes,/internet/fl/sarasota/areas/desoto-lakes,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+1260475,Ridge Wood Heights,FL,/internet/fl/ridge-wood-heights,/internet/fl/sarasota/areas/ridge-wood-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1267425,Southgate,FL,/internet/fl/southgate,/internet/fl/sarasota/areas/southgate,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1271867,Timber Pines,FL,/internet/fl/timber-pines,/internet/fl/spring-hill/areas/timber-pines,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1278700,Woodville,FL,/internet/fl/woodville,/internet/fl/tallahassee/areas/woodville,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1255540,Pebble Creek,FL,/internet/fl/pebble-creek,/internet/fl/tampa/areas/pebble-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1206875,Bloomingdale,FL,/internet/fl/bloomingdale,/internet/fl/valrico/areas/bloomingdale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+1229200,Haverhill,FL,/internet/fl/haverhill,/internet/fl/west-palm-beach/areas/haverhill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1242900,Mangonia Park,FL,/internet/fl/mangonia-park,/internet/fl/west-palm-beach/areas/mangonia-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1257518,Plantation Mobile Home Park,FL,/internet/fl/plantation-mobile-home-park,/internet/fl/west-palm-beach/areas/plantation-mobile-home-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1264547,Schall Circle,FL,/internet/fl/schall-circle,/internet/fl/west-palm-beach/areas/schall-circle,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1216050,Cypress Gardens,FL,/internet/fl/cypress-gardens,/internet/fl/winter-haven/areas/cypress-gardens,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+1234000,Inwood,FL,/internet/fl/inwood,/internet/fl/winter-haven/areas/inwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1235300,Jan Phyl Village,FL,/internet/fl/jan-phyl-village,/internet/fl/winter-haven/areas/jan-phyl-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+1274775,Wahneta,FL,/internet/fl/wahneta,/internet/fl/winter-haven/areas/wahneta,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1324264,Druid Hills,GA,/internet/ga/druid-hills,/internet/ga/atlanta/areas/druid-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1336472,Hapeville,GA,/internet/ga/hapeville,/internet/ga/atlanta/areas/hapeville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1344956,Lakeview Estates,GA,/internet/ga/lakeview-estates,/internet/ga/conyers/areas/lakeview-estates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1328296,Experiment,GA,/internet/ga/experiment,/internet/ga/griffin/areas/experiment,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1328520,Fair Oaks,GA,/internet/ga/fair-oaks,/internet/ga/marietta/areas/fair-oaks,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1332482,Georgetown,GA,/internet/ga/georgetown,/internet/ga/savannah/areas/georgetown,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1337910,Henderson,GA,/internet/ga/henderson,/internet/ga/savannah/areas/henderson,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1341484,Isle of Hope,GA,/internet/ga/isle-of-hope,/internet/ga/savannah/areas/isle-of-hope,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1376364,Thunderbolt,GA,/internet/ga/thunderbolt,/internet/ga/savannah/areas/thunderbolt,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1364596,Remerton,GA,/internet/ga/remerton,/internet/ga/valdosta/areas/remerton,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1322080,Deenwood,GA,/internet/ga/deenwood,/internet/ga/waycross/areas/deenwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1374628,Sunnyside,GA,/internet/ga/sunnyside,/internet/ga/waycross/areas/sunnyside,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1970995,Saylorville,IA,/internet/ia/saylorville,/internet/ia/des-moines/areas/saylorville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1903160,Asbury,IA,/internet/ia/asbury,/internet/ia/dubuque/areas/asbury,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1948500,Maharishi Vedic City,IA,/internet/ia/maharishi-vedic-city,/internet/ia/fairfield/areas/maharishi-vedic-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1979770,University Heights,IA,/internet/ia/university-heights,/internet/ia/iowa-city/areas/university-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1616750,Coeur d'Alene,ID,/internet/id/coeur-dalene,/internet/id/coeur-d-alene/areas/coeur-dalene,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1620350,Dalton Gardens,ID,/internet/id/dalton-gardens,/internet/id/coeur-d-alene/areas/dalton-gardens,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1776511,Twin Grove,IL,/internet/il/twin-grove,/internet/il/bloomington/areas/twin-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1761678,Prairie Grove,IL,/internet/il/prairie-grove,/internet/il/crystal-lake/areas/prairie-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1770564,South Barrington,IL,/internet/il/south-barrington,/internet/il/hoffman-estates/areas/south-barrington,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+1724920,Fairmont,IL,/internet/il/fairmont,/internet/il/joliet/areas/fairmont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1737465,Ingalls Park,IL,/internet/il/ingalls-park,/internet/il/joliet/areas/ingalls-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1761860,Preston Heights,IL,/internet/il/preston-heights,/internet/il/joliet/areas/preston-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1764902,Rockdale,IL,/internet/il/rockdale,/internet/il/joliet/areas/rockdale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1741346,Lake of the Woods,IL,/internet/il/lake-of-the-woods,/internet/il/mahomet/areas/lake-of-the-woods,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1756627,Orland Hills,IL,/internet/il/orland-hills,/internet/il/orland-park/areas/orland-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1739883,Kildeer,IL,/internet/il/kildeer,/internet/il/palatine/areas/kildeer,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1704871,Bellevue,IL,/internet/il/bellevue,/internet/il/peoria/areas/bellevue,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1730835,Grandview,IL,/internet/il/grandview,/internet/il/springfield/areas/grandview,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1738375,Jerome,IL,/internet/il/jerome,/internet/il/springfield/areas/jerome,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1742769,Leland Grove,IL,/internet/il/leland-grove,/internet/il/springfield/areas/leland-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1770759,Southern View,IL,/internet/il/southern-view,/internet/il/springfield/areas/southern-view,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1757654,Park City,IL,/internet/il/park-city,/internet/il/waukegan/areas/park-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1741716,Lakewood Shores,IL,/internet/il/lakewood-shores,/internet/il/wilmington/areas/lakewood-shores,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1820332,Edgewood,IN,/internet/in/edgewood,/internet/in/anderson/areas/edgewood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1819072,Dunlap,IN,/internet/in/dunlap,/internet/in/elkhart/areas/dunlap,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+1869840,Simonton Lake,IN,/internet/in/simonton-lake,/internet/in/elkhart/areas/simonton-lake,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1848330,Melody Hill,IN,/internet/in/melody-hill,/internet/in/evansville/areas/melody-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1800140,Aberdeen,IN,/internet/in/aberdeen,/internet/in/valparaiso/areas/aberdeen,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+1869642,Shorewood Forest,IN,/internet/in/shorewood-forest,/internet/in/valparaiso/areas/shorewood-forest,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2020000,Edwardsville,KS,/internet/ks/edwardsville,/internet/ks/kansas-city/areas/edwardsville,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2046000,Merriam,KS,/internet/ks/merriam,/internet/ks/shawnee/areas/merriam,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2054450,Park City,KS,/internet/ks/park-city,/internet/ks/wichita/areas/park-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2182146,Westwood,KY,/internet/ky/westwood,/internet/ky/ashland/areas/westwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2128558,Fort Mitchell,KY,/internet/ky/fort-mitchell,/internet/ky/covington/areas/fort-mitchell,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2128612,Fort Wright,KY,/internet/ky/fort-wright,/internet/ky/covington/areas/fort-wright,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2159255,Park Hills,KY,/internet/ky/park-hills,/internet/ky/covington/areas/park-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2102656,Audubon Park,KY,/internet/ky/audubon-park,/internet/ky/louisville/areas/audubon-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2170284,Shively,KY,/internet/ky/shively,/internet/ky/louisville/areas/shively,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2180913,Watterson Park,KY,/internet/ky/watterson-park,/internet/ky/louisville/areas/watterson-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2126528,Farley,KY,/internet/ky/farley,/internet/ky/paducah/areas/farley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2135902,Hendron,KY,/internet/ky/hendron,/internet/ky/paducah/areas/hendron,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2150556,Massac,KY,/internet/ky/massac,/internet/ky/paducah/areas/massac,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2164632,Reidland,KY,/internet/ky/reidland,/internet/ky/paducah/areas/reidland,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2203985,Baker,LA,/internet/la/baker,/internet/la/baton-rouge/areas/baker,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2205210,Bayou Cane,LA,/internet/la/bayou-cane,/internet/la/houma/areas/bayou-cane,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2262647,Prien,LA,/internet/la/prien,/internet/la/lake-charles/areas/prien,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2223567,Elmwood,LA,/internet/la/elmwood,/internet/la/metairie/areas/elmwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2241470,Lakeshore,LA,/internet/la/lakeshore,/internet/la/monroe/areas/lakeshore,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2274340,Swartz,LA,/internet/la/swartz,/internet/la/monroe/areas/swartz,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2278545,Vienna Bend,LA,/internet/la/vienna-bend,/internet/la/natchitoches/areas/vienna-bend,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2473350,Somerset,MD,/internet/md/somerset,/internet/md/bethesda/areas/somerset,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2402025,Arden on the Severn,MD,/internet/md/arden-on-the-severn,/internet/md/crownsville/areas/arden-on-the-severn,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2438025,Herald Harbor,MD,/internet/md/herald-harbor,/internet/md/crownsville/areas/herald-harbor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2441475,Ilchester,MD,/internet/md/ilchester,/internet/md/ellicott-city/areas/ilchester,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+2474560,Spring Ridge,MD,/internet/md/spring-ridge,/internet/md/frederick/areas/spring-ridge,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2456875,North Potomac,MD,/internet/md/north-potomac,/internet/md/gaithersburg/areas/north-potomac,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+2428075,Ferndale,MD,/internet/md/ferndale,/internet/md/glen-burnie/areas/ferndale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2460475,Pasadena,MD,/internet/md/pasadena,/internet/md/glen-burnie/areas/pasadena,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2466850,Riviera Beach,MD,/internet/md/riviera-beach,/internet/md/glen-burnie/areas/riviera-beach,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2406925,Berwyn Heights,MD,/internet/md/berwyn-heights,/internet/md/greenbelt/areas/berwyn-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2470775,Seabrook,MD,/internet/md/seabrook,/internet/md/greenbelt/areas/seabrook,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2428640,Forest Glen,MD,/internet/md/forest-glen,/internet/md/silver-spring/areas/forest-glen,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2429790,Four Corners,MD,/internet/md/four-corners,/internet/md/silver-spring/areas/four-corners,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2443200,Kemp Mill,MD,/internet/md/kemp-mill,/internet/md/silver-spring/areas/kemp-mill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2484375,White Oak,MD,/internet/md/white-oak,/internet/md/silver-spring/areas/white-oak,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2611200,Brownlee Park,MI,/internet/mi/brownlee-park,/internet/mi/battle-creek/areas/brownlee-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2675700,Springfield,MI,/internet/mi/springfield,/internet/mi/battle-creek/areas/springfield,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2636280,Hamtramck,MI,/internet/mi/hamtramck,/internet/mi/detroit/areas/hamtramck,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2681740,Vandercook Lake,MI,/internet/mi/vandercook-lake,/internet/mi/jackson/areas/vandercook-lake,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2662340,Parchment,MI,/internet/mi/parchment,/internet/mi/kalamazoo/areas/parchment,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2686380,Westwood,MI,/internet/mi/westwood,/internet/mi/kalamazoo/areas/westwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2611555,Buena Vista,MI,/internet/mi/buena-vista,/internet/mi/saginaw/areas/buena-vista,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2608460,Bingham Farms,MI,/internet/mi/bingham-farms,/internet/mi/southfield/areas/bingham-farms,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2646320,Lathrup Village,MI,/internet/mi/lathrup-village,/internet/mi/southfield/areas/lathrup-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2752630,Proctor,MN,/internet/mn/proctor,/internet/mn/duluth/areas/proctor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2921898,Ellisville,MO,/internet/mo/ellisville,/internet/mo/ballwin/areas/ellisville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2945668,Manchester,MO,/internet/mo/manchester,/internet/mo/ballwin/areas/manchester,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2980314,Winchester,MO,/internet/mo/winchester,/internet/mo/ballwin/areas/winchester,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2906004,Black Jack,MO,/internet/mo/black-jack,/internet/mo/florissant/areas/black-jack,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2920512,Duquesne,MO,/internet/mo/duquesne,/internet/mo/joplin/areas/duquesne,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2914554,Claycomo,MO,/internet/mo/claycomo,/internet/mo/kansas-city/areas/claycomo,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2927190,Gladstone,MO,/internet/mo/gladstone,/internet/mo/kansas-city/areas/gladstone,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2958520,Pleasant Valley,MO,/internet/mo/pleasant-valley,/internet/mo/kansas-city/areas/pleasant-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2960788,Raytown,MO,/internet/mo/raytown,/internet/mo/kansas-city/areas/raytown,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2918253,Dardenne Prairie,MO,/internet/mo/dardenne-prairie,/internet/mo/o-fallon/areas/dardenne-prairie,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2954074,O'Fallon,MO,/internet/mo/ofallon,/internet/mo/o-fallon/areas/ofallon,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2842800,Lyman,MS,/internet/ms/lyman,/internet/ms/gulfport/areas/lyman,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2850720,Nellieburg,MS,/internet/ms/nellieburg,/internet/ms/meridian/areas/nellieburg,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+2804705,Beechwood,MS,/internet/ms/beechwood,/internet/ms/vicksburg/areas/beechwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3705880,Biltmore Forest,NC,/internet/nc/biltmore-forest,/internet/nc/asheville/areas/biltmore-forest,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3727120,Gorman,NC,/internet/nc/gorman,/internet/nc/durham/areas/gorman,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3755260,Ranlo,NC,/internet/nc/ranlo,/internet/nc/gastonia/areas/ranlo,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3721130,Elroy,NC,/internet/nc/elroy,/internet/nc/goldsboro/areas/elroy,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3741540,Mar-Mac,NC,/internet/nc/mar-mac,/internet/nc/goldsboro/areas/mar-mac,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3744770,Mountain View,NC,/internet/nc/mountain-view,/internet/nc/hickory/areas/mountain-view,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3747695,Northlakes,NC,/internet/nc/northlakes,/internet/nc/hickory/areas/northlakes,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3754160,Pumpkin Center,NC,/internet/nc/pumpkin-center,/internet/nc/jacksonville/areas/pumpkin-center,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+3721500,Enochville,NC,/internet/nc/enochville,/internet/nc/kannapolis/areas/enochville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3746060,Navassa,NC,/internet/nc/navassa,/internet/nc/leland/areas/navassa,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3707765,Brices Creek,NC,/internet/nc/brices-creek,/internet/nc/new-bern/areas/brices-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3722305,Fairfield Harbour,NC,/internet/nc/fairfield-harbour,/internet/nc/new-bern/areas/fairfield-harbour,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3734260,James City,NC,/internet/nc/james-city,/internet/nc/new-bern/areas/james-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3756710,River Bend,NC,/internet/nc/river-bend,/internet/nc/new-bern/areas/river-bend,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3768340,Trent Woods,NC,/internet/nc/trent-woods,/internet/nc/new-bern/areas/trent-woods,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3735870,Kings Grant,NC,/internet/nc/kings-grant,/internet/nc/wilmington/areas/kings-grant,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3745840,Myrtle Grove,NC,/internet/nc/myrtle-grove,/internet/nc/wilmington/areas/myrtle-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3748790,Ogden,NC,/internet/nc/ogden,/internet/nc/wilmington/areas/ogden,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3761950,Silver Lake,NC,/internet/nc/silver-lake,/internet/nc/wilmington/areas/silver-lake,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3770740,Wallburg,NC,/internet/nc/wallburg,/internet/nc/winston-salem/areas/wallburg,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3846640,Lincoln,ND,/internet/nd/lincoln,/internet/nd/bismarck/areas/lincoln,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3140605,Ralston,NE,/internet/ne/ralston,/internet/ne/omaha/areas/ralston,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3361220,Pinardville,NH,/internet/nh/pinardville,/internet/nh/manchester/areas/pinardville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3512430,Carnuel,NM,/internet/nm/carnuel,/internet/nm/albuquerque/areas/carnuel,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3552750,North Valley,NM,/internet/nm/north-valley,/internet/nm/albuquerque/areas/north-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3555270,Paradise Hills,NM,/internet/nm/paradise-hills,/internet/nm/albuquerque/areas/paradise-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3571015,San Ysidro,NM,/internet/nm/san-ysidro,/internet/nm/las-cruces/areas/san-ysidro,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3501220,Agua Fria,NM,/internet/nm/agua-fria,/internet/nm/santa-fe/areas/agua-fria,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3284600,Winchester,NV,/internet/nv/winchester,/internet/nv/las-vegas/areas/winchester,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3214090,Cold Springs,NV,/internet/nv/cold-springs,/internet/nv/reno/areas/cold-springs,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3241800,Lemmon Valley,NV,/internet/nv/lemmon-valley,/internet/nv/reno/areas/lemmon-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3248000,Mogul,NV,/internet/nv/mogul,/internet/nv/reno/areas/mogul,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3646503,Melrose Park,NY,/internet/ny/melrose-park,/internet/ny/auburn/areas/melrose-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3667686,Sloan,NY,/internet/ny/sloan,/internet/ny/buffalo/areas/sloan,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3657001,Pelham,NY,/internet/ny/pelham,/internet/ny/mount-vernon/areas/pelham,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3619408,Cumberland Head,NY,/internet/ny/cumberland-head,/internet/ny/plattsburgh/areas/cumberland-head,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3652040,North Gates,NY,/internet/ny/north-gates,/internet/ny/rochester/areas/north-gates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3643885,Lyncourt,NY,/internet/ny/lyncourt,/internet/ny/syracuse/areas/lyncourt,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3675583,Tuckahoe,NY,/internet/ny/tuckahoe,/internet/ny/yonkers/areas/tuckahoe,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3926166,Fairlawn,OH,/internet/oh/fairlawn,/internet/oh/akron/areas/fairlawn,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3901672,Amberley,OH,/internet/oh/amberley,/internet/oh/cincinnati/areas/amberley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3908602,Bridgetown,OH,/internet/oh/bridgetown,/internet/oh/cincinnati/areas/bridgetown,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3914128,Cheviot,OH,/internet/oh/cheviot,/internet/oh/cincinnati/areas/cheviot,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3919008,Covedale,OH,/internet/oh/covedale,/internet/oh/cincinnati/areas/covedale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+3921518,Delhi Hills,OH,/internet/oh/delhi-hills,/internet/oh/cincinnati/areas/delhi-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3925186,Elmwood Place,OH,/internet/oh/elmwood-place,/internet/oh/cincinnati/areas/elmwood-place,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3925942,Fairfax,OH,/internet/oh/fairfax,/internet/oh/cincinnati/areas/fairfax,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3927104,Finneytown,OH,/internet/oh/finneytown,/internet/oh/cincinnati/areas/finneytown,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+3928966,Fruit Hill,OH,/internet/oh/fruit-hill,/internet/oh/cincinnati/areas/fruit-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3930786,Golf Manor,OH,/internet/oh/golf-manor,/internet/oh/cincinnati/areas/golf-manor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3946312,Madeira,OH,/internet/oh/madeira,/internet/oh/cincinnati/areas/madeira,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3947600,Mariemont,OH,/internet/oh/mariemont,/internet/oh/cincinnati/areas/mariemont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3951212,Monfort Heights,OH,/internet/oh/monfort-heights,/internet/oh/cincinnati/areas/monfort-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3956322,North College Hill,OH,/internet/oh/north-college-hill,/internet/oh/cincinnati/areas/north-college-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3965732,Reading,OH,/internet/oh/reading,/internet/oh/cincinnati/areas/reading,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3970050,Salem Heights,OH,/internet/oh/salem-heights,/internet/oh/cincinnati/areas/salem-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3972522,Silverton,OH,/internet/oh/silverton,/internet/oh/cincinnati/areas/silverton,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3977840,Turpin Hills,OH,/internet/oh/turpin-hills,/internet/oh/cincinnati/areas/turpin-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3925396,Englewood,OH,/internet/oh/englewood,/internet/oh/clayton/areas/englewood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3978470,Union,OH,/internet/oh/union,/internet/oh/clayton/areas/union,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3908336,Bratenahl,OH,/internet/oh/bratenahl,/internet/oh/cleveland/areas/bratenahl,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3909274,Brooklyn Heights,OH,/internet/oh/brooklyn-heights,/internet/oh/cleveland/areas/brooklyn-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+3954250,Newburgh Heights,OH,/internet/oh/newburgh-heights,/internet/oh/cleveland/areas/newburgh-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3906278,Bexley,OH,/internet/oh/bexley,/internet/oh/columbus/areas/bexley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3931304,Grandview Heights,OH,/internet/oh/grandview-heights,/internet/oh/columbus/areas/grandview-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3943792,Lincoln Village,OH,/internet/oh/lincoln-village,/internet/oh/columbus/areas/lincoln-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3950862,Minerva Park,OH,/internet/oh/minerva-park,/internet/oh/columbus/areas/minerva-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3984742,Whitehall,OH,/internet/oh/whitehall,/internet/oh/columbus/areas/whitehall,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3922624,Drexel,OH,/internet/oh/drexel,/internet/oh/dayton/areas/drexel,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+3927846,Fort McKinley,OH,/internet/oh/fort-mckinley,/internet/oh/dayton/areas/fort-mckinley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+3967468,Riverside,OH,/internet/oh/riverside,/internet/oh/dayton/areas/riverside,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3955104,New Miami,OH,/internet/oh/new-miami,/internet/oh/hamilton/areas/new-miami,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3943764,Lincoln Heights,OH,/internet/oh/lincoln-heights,/internet/oh/mansfield/areas/lincoln-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+3958520,Ontario,OH,/internet/oh/ontario,/internet/oh/mansfield/areas/ontario,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3962134,Perry Heights,OH,/internet/oh/perry-heights,/internet/oh/massillon/areas/perry-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3986184,Wintersville,OH,/internet/oh/wintersville,/internet/oh/steubenville/areas/wintersville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3959010,Ottawa Hills,OH,/internet/oh/ottawa-hills,/internet/oh/toledo/areas/ottawa-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3913484,Champion Heights,OH,/internet/oh/champion-heights,/internet/oh/warren/areas/champion-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+3952178,Morgandale,OH,/internet/oh/morgandale,/internet/oh/warren/areas/morgandale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4026850,Forest Park,OK,/internet/ok/forest-park,/internet/ok/oklahoma-city/areas/forest-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4051800,Nichols Hills,OK,/internet/ok/nichols-hills,/internet/ok/oklahoma-city/areas/nichols-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4069200,Spencer,OK,/internet/ok/spencer,/internet/ok/oklahoma-city/areas/spencer,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4073250,The Village,OK,/internet/ok/the-village,/internet/ok/oklahoma-city/areas/the-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4044925,McCord,OK,/internet/ok/mccord,/internet/ok/ponca-city/areas/mccord,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4012900,Catoosa,OK,/internet/ok/catoosa,/internet/ok/tulsa/areas/catoosa,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4112050,Cedar Hills,OR,/internet/or/cedar-hills,/internet/or/beaverton/areas/cedar-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4127825,Garden Home-Whitford,OR,/internet/or/garden-home-whitford,/internet/or/beaverton/areas/garden-home-whitford,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4153988,Oak Hills,OR,/internet/or/oak-hills,/internet/or/beaverton/areas/oak-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4160900,Raleigh Hills,OR,/internet/or/raleigh-hills,/internet/or/beaverton/areas/raleigh-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4180025,West Haven-Sylvan,OR,/internet/or/west-haven-sylvan,/internet/or/beaverton/areas/west-haven-sylvan,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4180900,West Slope,OR,/internet/or/west-slope,/internet/or/beaverton/areas/west-slope,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+4119020,Deschutes River Woods,OR,/internet/or/deschutes-river-woods,/internet/or/bend/areas/deschutes-river-woods,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4114400,Coburg,OR,/internet/or/coburg,/internet/or/eugene/areas/coburg,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4152275,New Hope,OR,/internet/or/new-hope,/internet/or/grants-pass/areas/new-hope,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4161250,Redwood,OR,/internet/or/redwood,/internet/or/grants-pass/areas/redwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4169800,Stafford,OR,/internet/or/stafford,/internet/or/lake-oswego/areas/stafford,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4126750,Four Corners,OR,/internet/or/four-corners,/internet/or/salem/areas/four-corners,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4132850,Hayesville,OR,/internet/or/hayesville,/internet/or/salem/areas/hayesville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4212424,Cetronia,PA,/internet/pa/cetronia,/internet/pa/allentown/areas/cetronia,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4231368,Greenwood,PA,/internet/pa/greenwood,/internet/pa/altoona/areas/greenwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4240992,Lakemont,PA,/internet/pa/lakemont,/internet/pa/altoona/areas/lakemont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+4227008,Fountain Hill,PA,/internet/pa/fountain-hill,/internet/pa/bethlehem/areas/fountain-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4227760,Freemansburg,PA,/internet/pa/freemansburg,/internet/pa/bethlehem/areas/freemansburg,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4268188,Schlusser,PA,/internet/pa/schlusser,/internet/pa/carlisle/areas/schlusser,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4282344,Wesleyville,PA,/internet/pa/wesleyville,/internet/pa/erie/areas/wesleyville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4258712,Penbrook,PA,/internet/pa/penbrook,/internet/pa/harrisburg/areas/penbrook,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4262736,Progress,PA,/internet/pa/progress,/internet/pa/harrisburg/areas/progress,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4213400,Chevy Chase Heights,PA,/internet/pa/chevy-chase-heights,/internet/pa/indiana/areas/chevy-chase-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4218000,Dale,PA,/internet/pa/dale,/internet/pa/johnstown/areas/dale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4255996,Oakland,PA,/internet/pa/oakland,/internet/pa/johnstown/areas/oakland,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4241192,Lampeter,PA,/internet/pa/lampeter,/internet/pa/lancaster/areas/lampeter,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4277744,Tullytown,PA,/internet/pa/tullytown,/internet/pa/levittown/areas/tullytown,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4256232,Oakwood,PA,/internet/pa/oakwood,/internet/pa/new-castle/areas/oakwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4216848,Crafton,PA,/internet/pa/crafton,/internet/pa/pittsburgh/areas/crafton,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4219576,Dormont,PA,/internet/pa/dormont,/internet/pa/pittsburgh/areas/dormont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4231256,Green Tree,PA,/internet/pa/green-tree,/internet/pa/pittsburgh/areas/green-tree,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4237000,Ingram,PA,/internet/pa/ingram,/internet/pa/pittsburgh/areas/ingram,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4251744,Mount Oliver,PA,/internet/pa/mount-oliver,/internet/pa/pittsburgh/areas/mount-oliver,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4231038,Greenfields,PA,/internet/pa/greenfields,/internet/pa/reading/areas/greenfields,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4235888,Houserville,PA,/internet/pa/houserville,/internet/pa/state-college/areas/houserville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4236096,Hudson,PA,/internet/pa/hudson,/internet/pa/wilkes-barre/areas/hudson,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4261112,Plains,PA,/internet/pa/plains,/internet/pa/wilkes-barre/areas/plains,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4536430,James Island,SC,/internet/sc/james-island,/internet/sc/charleston/areas/james-island,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+4511620,Capitol View,SC,/internet/sc/capitol-view,/internet/sc/columbia/areas/capitol-view,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4565207,Seven Oaks,SC,/internet/sc/seven-oaks,/internet/sc/columbia/areas/seven-oaks,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4537465,Judson,SC,/internet/sc/judson,/internet/sc/greenville/areas/judson,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4563700,Sans Souci,SC,/internet/sc/sans-souci,/internet/sc/greenville/areas/sans-souci,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4505410,Belvedere,SC,/internet/sc/belvedere,/internet/sc/north-augusta/areas/belvedere,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4548900,Murphys Estates,SC,/internet/sc/murphys-estates,/internet/sc/north-augusta/areas/murphys-estates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4573330,Utica,SC,/internet/sc/utica,/internet/sc/seneca/areas/utica,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4613355,Colonial Pine Hills,SD,/internet/sd/colonial-pine-hills,/internet/sd/rapid-city/areas/colonial-pine-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4653007,Rapid Valley,SD,/internet/sd/rapid-valley,/internet/sd/rapid-city/areas/rapid-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4700640,Algood,TN,/internet/tn/algood,/internet/tn/cookeville/areas/algood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4730700,Gray,TN,/internet/tn/gray,/internet/tn/johnson-city/areas/gray,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4754700,Oak Grove,TN,/internet/tn/oak-grove,/internet/tn/johnson-city/areas/oak-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4770680,Spurgeon,TN,/internet/tn/spurgeon,/internet/tn/johnson-city/areas/spurgeon,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4716500,Colonial Heights,TN,/internet/tn/colonial-heights,/internet/tn/kingsport/areas/colonial-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4722340,Eagleton Village,TN,/internet/tn/eagleton-village,/internet/tn/maryville/areas/eagleton-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4780740,Wildwood,TN,/internet/tn/wildwood,/internet/tn/maryville/areas/wildwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4819084,Dalworthington Gardens,TX,/internet/tx/dalworthington-gardens,/internet/tx/arlington/areas/dalworthington-gardens,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4855020,Pantego,TX,/internet/tx/pantego,/internet/tx/arlington/areas/pantego,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4805750,Barton Creek,TX,/internet/tx/barton-creek,/internet/tx/austin/areas/barton-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4844162,Lost Creek,TX,/internet/tx/lost-creek,/internet/tx/austin/areas/lost-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4846308,Manchaca,TX,/internet/tx/manchaca,/internet/tx/austin/areas/manchaca,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4863008,Rollingwood,TX,/internet/tx/rollingwood,/internet/tx/austin/areas/rollingwood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4867082,Shady Hollow,TX,/internet/tx/shady-hollow,/internet/tx/austin/areas/shady-hollow,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4871324,Sunset Valley,TX,/internet/tx/sunset-valley,/internet/tx/austin/areas/sunset-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+4877196,Wells Branch,TX,/internet/tx/wells-branch,/internet/tx/austin/areas/wells-branch,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4877632,West Lake Hills,TX,/internet/tx/west-lake-hills,/internet/tx/austin/areas/west-lake-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4812045,Cameron Park,TX,/internet/tx/cameron-park,/internet/tx/brownsville/areas/cameron-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4818260,Cut and Shoot,TX,/internet/tx/cut-and-shoot,/internet/tx/conroe/areas/cut-and-shoot,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4815796,Cockrell Hill,TX,/internet/tx/cockrell-hill,/internet/tx/dallas/areas/cockrell-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4874492,University Park,TX,/internet/tx/university-park,/internet/tx/dallas/areas/university-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4816696,Corinth,TX,/internet/tx/corinth,/internet/tx/denton/areas/corinth,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4867100,Shady Shores,TX,/internet/tx/shady-shores,/internet/tx/denton/areas/shady-shores,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4805768,Bartonville,TX,/internet/tx/bartonville,/internet/tx/flower-mound/areas/bartonville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4821028,Double Oak,TX,/internet/tx/double-oak,/internet/tx/flower-mound/areas/double-oak,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4807552,Benbrook,TX,/internet/tx/benbrook,/internet/tx/fort-worth/areas/benbrook,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4808860,Blue Mound,TX,/internet/tx/blue-mound,/internet/tx/fort-worth/areas/blue-mound,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4822588,Edgecliff Village,TX,/internet/tx/edgecliff-village,/internet/tx/fort-worth/areas/edgecliff-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4824912,Everman,TX,/internet/tx/everman,/internet/tx/fort-worth/areas/everman,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4826544,Forest Hill,TX,/internet/tx/forest-hill,/internet/tx/fort-worth/areas/forest-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4832720,Haslet,TX,/internet/tx/haslet,/internet/tx/fort-worth/areas/haslet,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4841056,Lake Worth,TX,/internet/tx/lake-worth,/internet/tx/fort-worth/areas/lake-worth,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4840744,Lakeside,TX,/internet/tx/lakeside,/internet/tx/fort-worth/areas/lakeside,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4861568,Rendon,TX,/internet/tx/rendon,/internet/tx/fort-worth/areas/rendon,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4861844,Richland Hills,TX,/internet/tx/richland-hills,/internet/tx/fort-worth/areas/richland-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4862384,River Oaks,TX,/internet/tx/river-oaks,/internet/tx/fort-worth/areas/river-oaks,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4864112,Saginaw,TX,/internet/tx/saginaw,/internet/tx/fort-worth/areas/saginaw,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4865660,Sansom Park,TX,/internet/tx/sansom-park,/internet/tx/fort-worth/areas/sansom-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4878544,White Settlement,TX,/internet/tx/white-settlement,/internet/tx/fort-worth/areas/white-settlement,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4837252,Jamaica Beach,TX,/internet/tx/jamaica-beach,/internet/tx/galveston/areas/jamaica-beach,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4866806,Serenada,TX,/internet/tx/serenada,/internet/tx/georgetown/areas/serenada,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+4841580,Las Palmas II,TX,/internet/tx/las-palmas-ii,/internet/tx/harlingen/areas/las-palmas-ii,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4854798,Palm Valley,TX,/internet/tx/palm-valley,/internet/tx/harlingen/areas/palm-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4859540,Primera,TX,/internet/tx/primera,/internet/tx/harlingen/areas/primera,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4811300,Bunker Hill Village,TX,/internet/tx/bunker-hill-village,/internet/tx/houston/areas/bunker-hill-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4815628,Cloverleaf,TX,/internet/tx/cloverleaf,/internet/tx/houston/areas/cloverleaf,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4833068,Hedwig Village,TX,/internet/tx/hedwig-village,/internet/tx/houston/areas/hedwig-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+4834148,Hilshire Village,TX,/internet/tx/hilshire-village,/internet/tx/houston/areas/hilshire-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4835480,Hunters Creek Village,TX,/internet/tx/hunters-creek-village,/internet/tx/houston/areas/hunters-creek-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4837156,Jacinto City,TX,/internet/tx/jacinto-city,/internet/tx/houston/areas/jacinto-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4837612,Jersey Village,TX,/internet/tx/jersey-village,/internet/tx/houston/areas/jersey-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4857800,Piney Point Village,TX,/internet/tx/piney-point-village,/internet/tx/houston/areas/piney-point-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4869272,Southside Place,TX,/internet/tx/southside-place,/internet/tx/houston/areas/southside-place,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4822905,El Cenizo,TX,/internet/tx/el-cenizo,/internet/tx/laredo/areas/el-cenizo,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+4862138,Rio Bravo,TX,/internet/tx/rio-bravo,/internet/tx/laredo/areas/rio-bravo,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4833578,Hideaway,TX,/internet/tx/hideaway,/internet/tx/lindale/areas/hideaway,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4835228,Hudson,TX,/internet/tx/hudson,/internet/tx/lufkin/areas/hudson,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4825224,Fairview,TX,/internet/tx/fairview,/internet/tx/mckinney/areas/fairview,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4847100,Mauriceville,TX,/internet/tx/mauriceville,/internet/tx/orange/areas/mauriceville,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4861592,Reno,TX,/internet/tx/reno,/internet/tx/paris/areas/reno,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4810648,Brookside Village,TX,/internet/tx/brookside-village,/internet/tx/pearland/areas/brookside-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4866848,Seth Ward,TX,/internet/tx/seth-ward,/internet/tx/plainview/areas/seth-ward,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4855152,Parker,TX,/internet/tx/parker,/internet/tx/plano/areas/parker,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4810897,Brushy Creek,TX,/internet/tx/brushy-creek,/internet/tx/round-rock/areas/brushy-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4801600,Alamo Heights,TX,/internet/tx/alamo-heights,/internet/tx/san-antonio/areas/alamo-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4805384,Balcones Heights,TX,/internet/tx/balcones-heights,/internet/tx/san-antonio/areas/balcones-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4813276,Castle Hills,TX,/internet/tx/castle-hills,/internet/tx/san-antonio/areas/castle-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4833146,Helotes,TX,/internet/tx/helotes,/internet/tx/san-antonio/areas/helotes,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4833968,Hill Country Village,TX,/internet/tx/hill-country-village,/internet/tx/san-antonio/areas/hill-country-village,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4834628,Hollywood Park,TX,/internet/tx/hollywood-park,/internet/tx/san-antonio/areas/hollywood-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4839448,Kirby,TX,/internet/tx/kirby,/internet/tx/san-antonio/areas/kirby,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4842388,Leon Valley,TX,/internet/tx/leon-valley,/internet/tx/san-antonio/areas/leon-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4843096,Live Oak,TX,/internet/tx/live-oak,/internet/tx/san-antonio/areas/live-oak,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4853988,Olmos Park,TX,/internet/tx/olmos-park,/internet/tx/san-antonio/areas/olmos-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4872296,Terrell Hills,TX,/internet/tx/terrell-hills,/internet/tx/san-antonio/areas/terrell-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4827102,Four Corners,TX,/internet/tx/four-corners,/internet/tx/sugar-land/areas/four-corners,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4860026,Quail Creek,TX,/internet/tx/quail-creek,/internet/tx/victoria/areas/quail-creek,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4807408,Bellmead,TX,/internet/tx/bellmead,/internet/tx/waco/areas/bellmead,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4808104,Beverly Hills,TX,/internet/tx/beverly-hills,/internet/tx/waco/areas/beverly-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4840168,Lacy-Lakeview,TX,/internet/tx/lacy-lakeview,/internet/tx/waco/areas/lacy-lakeview,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4835254,Hudson Oaks,TX,/internet/tx/hudson-oaks,/internet/tx/weatherford/areas/hudson-oaks,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4879492,Willow Park,TX,/internet/tx/willow-park,/internet/tx/weatherford/areas/willow-park,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4843150,Llano Grande,TX,/internet/tx/llano-grande,/internet/tx/weslaco/areas/llano-grande,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4848272,Midway North,TX,/internet/tx/midway-north,/internet/tx/weslaco/areas/midway-north,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4848280,Midway South,TX,/internet/tx/midway-south,/internet/tx/weslaco/areas/midway-south,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+4964120,River Heights,UT,/internet/ut/river-heights,/internet/ut/logan/areas/river-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5171216,Seven Corners,VA,/internet/va/seven-corners,/internet/va/arlington/areas/seven-corners,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5135976,Haymarket,VA,/internet/va/haymarket,/internet/va/gainesville/areas/haymarket,EXISTING_CITY_ROUTE_REQUIRES_2025_ID_RECHECK,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5187960,Wyndham,VA,/internet/va/wyndham,/internet/va/glen-allen/areas/wyndham,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5106336,Belmont Estates,VA,/internet/va/belmont-estates,/internet/va/harrisonburg/areas/belmont-estates,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5126128,Ettrick,VA,/internet/va/ettrick,/internet/va/petersburg/areas/ettrick,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5150136,Matoaca,VA,/internet/va/matoaca,/internet/va/petersburg/areas/matoaca,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5123744,Dumbarton,VA,/internet/va/dumbarton,/internet/va/richmond/areas/dumbarton,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+5143464,Lakeside,VA,/internet/va/lakeside,/internet/va/richmond/areas/lakeside,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5150568,Meadowbrook,VA,/internet/va/meadowbrook,/internet/va/richmond/areas/meadowbrook,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5301290,Algona,WA,/internet/wa/algona,/internet/wa/auburn/areas/algona,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5337420,Lakeland North,WA,/internet/wa/lakeland-north,/internet/wa/auburn/areas/lakeland-north,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5337430,Lakeland South,WA,/internet/wa/lakeland-south,/internet/wa/auburn/areas/lakeland-south,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5313365,Clyde Hill,WA,/internet/wa/clyde-hill,/internet/wa/bellevue/areas/clyde-hill,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5380150,Yarrow Point,WA,/internet/wa/yarrow-point,/internet/wa/bellevue/areas/yarrow-point,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5326420,Geneva,WA,/internet/wa/geneva,/internet/wa/bellingham/areas/geneva,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5368200,Sudden Valley,WA,/internet/wa/sudden-valley,/internet/wa/bellingham/areas/sudden-valley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5379590,Woodinville,WA,/internet/wa/woodinville,/internet/wa/bothell/areas/woodinville,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5312175,Chico,WA,/internet/wa/chico,/internet/wa/bremerton/areas/chico,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5321800,Enetai,WA,/internet/wa/enetai,/internet/wa/bremerton/areas/enetai,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5348225,Navy Yard City,WA,/internet/wa/navy-yard-city,/internet/wa/bremerton/areas/navy-yard-city,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5359390,Rocky Point,WA,/internet/wa/rocky-point,/internet/wa/bremerton/areas/rocky-point,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5322255,Esperance,WA,/internet/wa/esperance,/internet/wa/edmonds/areas/esperance,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,SOURCE_POINT_NEAR_2025_CENSUS_PLACE_BOUNDARY,YES,YES
+5379835,Woodway,WA,/internet/wa/woodway,/internet/wa/edmonds/areas/woodway,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5319630,Eastmont,WA,/internet/wa/eastmont,/internet/wa/everett/areas/eastmont,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5337917,Lake Stickney,WA,/internet/wa/lake-stickney,/internet/wa/everett/areas/lake-stickney,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5343815,Martha Lake,WA,/internet/wa/martha-lake,/internet/wa/everett/areas/martha-lake,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5370280,Tanglewilde,WA,/internet/wa/tanglewilde,/internet/wa/lacey/areas/tanglewilde,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5349765,North Fort Lewis,WA,/internet/wa/north-fort-lewis,/internet/wa/lakewood/areas/north-fort-lewis,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5301185,Alderwood Manor,WA,/internet/wa/alderwood-manor,/internet/wa/lynnwood/areas/alderwood-manor,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5307395,Bothell West,WA,/internet/wa/bothell-west,/internet/wa/lynnwood/areas/bothell-west,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5338420,Larch Way,WA,/internet/wa/larch-way,/internet/wa/lynnwood/areas/larch-way,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5344585,Meadowdale,WA,/internet/wa/meadowdale,/internet/wa/lynnwood/areas/meadowdale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5305735,Bethel,WA,/internet/wa/bethel,/internet/wa/port-orchard/areas/bethel,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5348645,Newcastle,WA,/internet/wa/newcastle,/internet/wa/renton/areas/newcastle,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5378225,White Center,WA,/internet/wa/white-center,/internet/wa/seattle/areas/white-center,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5372170,Town and Country,WA,/internet/wa/town-and-country,/internet/wa/spokane/areas/town-and-country,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5308325,Browns Point,WA,/internet/wa/browns-point,/internet/wa/tacoma/areas/browns-point,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5323830,Fife Heights,WA,/internet/wa/fife-heights,/internet/wa/tacoma/areas/fife-heights,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5345495,Midland,WA,/internet/wa/midland,/internet/wa/tacoma/areas/midland,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5346125,Minnehaha,WA,/internet/wa/minnehaha,/internet/wa/vancouver/areas/minnehaha,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5351795,Orchards,WA,/internet/wa/orchards,/internet/wa/vancouver/areas/orchards,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,2020_AND_2025_CENSUS_PLACE_GEOID_VERIFIED_POINT_CONFLICT,YES,YES
+5506350,Bellevue,WI,/internet/wi/bellevue,/internet/wi/green-bay/areas/bellevue,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5535950,Howard,WI,/internet/wi/howard,/internet/wi/green-bay/areas/howard,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5527875,French Island,WI,/internet/wi/french-island,/internet/wi/la-crosse/areas/french-island,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5548750,Maple Bluff,WI,/internet/wi/maple-bluff,/internet/wi/madison/areas/maple-bluff,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5553675,Monona,WI,/internet/wi/monona,/internet/wi/madison/areas/monona,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5573750,Shorewood Hills,WI,/internet/wi/shorewood-hills,/internet/wi/madison/areas/shorewood-hills,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5510375,Brown Deer,WI,/internet/wi/brown-deer,/internet/wi/milwaukee/areas/brown-deer,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5529400,Glendale,WI,/internet/wi/glendale,/internet/wi/milwaukee/areas/glendale,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5573725,Shorewood,WI,/internet/wi/shorewood,/internet/wi/milwaukee/areas/shorewood,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5586700,Whitefish Bay,WI,/internet/wi/whitefish-bay,/internet/wi/milwaukee/areas/whitefish-bay,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5536025,Howards Grove,WI,/internet/wi/howards-grove,/internet/wi/sheboygan/areas/howards-grove,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5586975,Whiting,WI,/internet/wi/whiting,/internet/wi/stevens-point/areas/whiting,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5541975,Lake Wazeecha,WI,/internet/wi/lake-wazeecha,/internet/wi/wisconsin-rapids/areas/lake-wazeecha,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5462488,Pea Ridge,WV,/internet/wv/pea-ridge,/internet/wv/huntington/areas/pea-ridge,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5629300,Fox Farm-College,WY,/internet/wy/fox-farm-college,/internet/wy/cheyenne/areas/fox-farm-college,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES
+5671800,South Greeley,WY,/internet/wy/south-greeley,/internet/wy/cheyenne/areas/south-greeley,PHASE2_BUILD_CITY_OR_CDP_PAGE_FROM_CENSUS_ID,POINT_INSIDE_2025_CENSUS_PLACE,YES,YES

@@ -1,0 +1,18 @@
+{
+  "scope": "Latest copy of each runtime/source/test file in Phase 4\u20138 archives",
+  "archives": [
+    "FIN_Phase4_Static_Shopping_Map_Integration_2026-11-26.zip",
+    "FIN_Phase5_SIGNAL_Explorer_2026-11-26.zip",
+    "FIN_Phase6_Shopping_Performance_2026-11-26.zip",
+    "FIN_Phase7_Crawler_Access_2026-11-26.zip",
+    "FIN_Phase8_Competitor_Benchmark_2026-11-26.zip"
+  ],
+  "files": 2626,
+  "differences": [
+    {
+      "file": "frontend/scripts/test-static-map-browser-modules.py",
+      "problem": "changed",
+      "patch": "FIN_Phase4_Static_Shopping_Map_Integration_2026-11-26.zip"
+    }
+  ]
+}

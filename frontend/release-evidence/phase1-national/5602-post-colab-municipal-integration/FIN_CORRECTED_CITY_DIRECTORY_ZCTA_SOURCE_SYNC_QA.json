@@ -1,0 +1,12 @@
+{
+  "total_local_area_directory_entries": 6854,
+  "original_drafts_still_present": 6854,
+  "verified_zip_scope_counts": {
+    "mapped_neighborhood": 574,
+    "verified_point_in_correct_city": 622,
+    "mapped_association": 85,
+    "verified_census_place": 110
+  },
+  "no_missing_draft_urls": true,
+  "old_zip_area_research_preserved": true
+}

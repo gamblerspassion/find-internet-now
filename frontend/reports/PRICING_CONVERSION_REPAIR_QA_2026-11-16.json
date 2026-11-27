@@ -1,0 +1,183 @@
+{
+  "schema": "fin.pricing-conversion-repair.v1",
+  "status": "source_verified_not_deployed",
+  "date": "2026-11-16",
+  "originalCatalogProviders": 29,
+  "originalCatalogPlanRows": 120,
+  "consumerProviderProfiles": 14,
+  "consumerProviderPlans": 65,
+  "consumerProviders": {
+    "att": {
+      "name": "AT&T",
+      "planCount": 5,
+      "startingUsd": 50,
+      "planNames": [
+        "Internet 300",
+        "Internet 500",
+        "Internet 1000",
+        "Internet 2000",
+        "Internet 5000"
+      ]
+    },
+    "spectrum": {
+      "name": "Spectrum",
+      "planCount": 4,
+      "startingUsd": 30,
+      "planNames": [
+        "Internet 100",
+        "Internet 500",
+        "Internet 1 Gig",
+        "Internet 2 Gig"
+      ]
+    },
+    "xfinity": {
+      "name": "Xfinity",
+      "planCount": 9,
+      "startingUsd": 20,
+      "planNames": [
+        "Connect",
+        "NOW Internet",
+        "Internet 300",
+        "Internet 500",
+        "Superfast",
+        "Internet 1 Gig",
+        "Gigabit Extra",
+        "Gigabit x2",
+        "X10 Fiber"
+      ]
+    },
+    "verizon": {
+      "name": "Verizon",
+      "planCount": 3,
+      "startingUsd": 60,
+      "planNames": [
+        "5G Home",
+        "5G Home Plus",
+        "5G Home Ultimate"
+      ]
+    },
+    "frontier": {
+      "name": "Frontier",
+      "planCount": 6,
+      "startingUsd": 29.99,
+      "planNames": [
+        "Fiber 200",
+        "Fiber 500",
+        "Fiber 1 Gig",
+        "Fiber 2 Gig",
+        "Fiber 5 Gig",
+        "Fiber 7 Gig"
+      ]
+    },
+    "brightspeed": {
+      "name": "Brightspeed",
+      "planCount": 4,
+      "startingUsd": 29.99,
+      "planNames": [
+        "Fiber 200",
+        "Fiber 500",
+        "Fiber 1 Gig",
+        "Fiber 2 Gig"
+      ]
+    },
+    "optimum": {
+      "name": "Optimum",
+      "planCount": 5,
+      "startingUsd": 35,
+      "planNames": [
+        "Fiber 300",
+        "Fiber 500",
+        "Fiber 1 Gig",
+        "Fiber 2 Gig",
+        "Fiber 8 Gig"
+      ]
+    },
+    "kinetic": {
+      "name": "Kinetic",
+      "planCount": 10,
+      "startingUsd": 19.99,
+      "planNames": [
+        "100M",
+        "Fiber 100",
+        "300M",
+        "Fiber 300",
+        "1G",
+        "Fiber 1 Gig",
+        "2G",
+        "Fiber 2 Gig",
+        "Fiber Max 2 Gig bundle",
+        "Fiber Max/Max up to 2G"
+      ]
+    },
+    "metronet": {
+      "name": "Metronet / T-Mobile Fiber",
+      "planCount": 4,
+      "startingUsd": 35,
+      "planNames": [
+        "Fiber 300 Mbps",
+        "Fiber 1 Gig",
+        "T-Mobile Fiber 500",
+        "Fiber 2 Gig"
+      ]
+    },
+    "altafiber": {
+      "name": "altafiber",
+      "planCount": 4,
+      "startingUsd": 30,
+      "planNames": [
+        "Fioptics 100",
+        "Fioptics 400",
+        "Fioptics 1 Gig",
+        "Fioptics 2 Gig"
+      ]
+    },
+    "tmobile": {
+      "name": "T-Mobile Home Internet",
+      "planCount": 3,
+      "startingUsd": 30,
+      "planNames": [
+        "Home Internet (Bundled)",
+        "Home Internet",
+        "Home Internet Plus"
+      ]
+    },
+    "starlink": {
+      "name": "Starlink",
+      "planCount": 3,
+      "startingUsd": 39,
+      "planNames": [
+        "Starlink Residential",
+        "Starlink Residential Lite",
+        "Starlink Priority"
+      ]
+    },
+    "hughesnet": {
+      "name": "HughesNet",
+      "planCount": 3,
+      "startingUsd": 49.99,
+      "planNames": [
+        "Select",
+        "Elite",
+        "Fusion (Low-Latency)"
+      ]
+    },
+    "viasat": {
+      "name": "Viasat",
+      "planCount": 2,
+      "startingUsd": 39.99,
+      "planNames": [
+        "Viasat Essentials",
+        "Viasat Unleashed"
+      ]
+    }
+  },
+  "approvedComparisonPairs": 27,
+  "comparisonPairsBothPriced": 27,
+  "nationalMarkets": 41730,
+  "regressionTests": 133,
+  "regressionFailures": 0,
+  "appsScriptChanged": false,
+  "existingSheetHandlerChanged": false,
+  "liveDeployed": false,
+  "productionBrowserTested": false
+}
