@@ -76,7 +76,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const selected=plans.find(p=>p.planId===form.planId)||null;
   // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
-  const verificationNote=verificationFollowUp(selected?.programId||initialProgram);
+  const verificationNote=verificationFollowUp(selected?.programId||initialProgram,selectedProviderId);
   const selectedProviderName=requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer});
   const next=()=>setStep(n=>Math.min(3,n+1));
   const back=()=>setStep(n=>Math.max(1,n-1));
@@ -104,7 +104,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
       const data=await response.json().catch(()=>({}));
       if(!response.ok||data.status!=="request_received"||!data.receipt)throw new Error(data.status==="delivery_unconfirmed"&&data.receipt?`${data.message} Reference: ${data.receipt}`:data.message||"We could not send your request. Please try again.");
       setResult({ok:true,receipt:data.receipt,confirmed:data.sheet_acknowledged===true,
-        mobile:additionalServices.mobile.interested, security:additionalServices.security.interested});
+        mobile:additionalServices.mobile.interested, security:additionalServices.security.interested, verificationNote});
       forgetAddressDraft();
       shopEvent("request_received",{zip:form.zip,state:form.state,providerId:selectedProviderId,planId:selected?.planId||"",intent,receipt:data.receipt});
     }catch(err){setResult({ok:false,message:err.message||"We could not send your request."});shopEvent("request_failed",{zip:form.zip,providerId:selectedProviderId,intent});}
@@ -121,6 +121,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         <h3 className="mt-2 font-display text-xl font-extrabold text-ink">Your request was sent</h3>
         <p className="mt-2 text-sm text-slate">We’ll contact you to confirm your plan, price and installation.</p>
         <p className="mt-3 text-sm font-semibold text-electric-deep">Reference: {result.receipt}</p>
+        {result.verificationNote&&<p className="fin-request-verification-note mt-3" data-testid="request-verification-received">{result.verificationNote}</p>}
         {(result.mobile||result.security)&&<p className="mt-2 text-sm text-slate">You also requested information about {result.mobile&&result.security ? "wireless phone plans and home security" : result.mobile ? "wireless phone plans" : "home security"}.</p>}
       </div>:<form className="mt-2 space-y-4" onSubmit={submit} data-testid="online-request-form">
         <h3 ref={stepHeading} tabIndex={-1} className="fin-request-step-title text-lg font-bold text-ink">{["Choose your internet plan", "Your service details", "Review and confirm"][step-1]}</h3>

@@ -3,6 +3,7 @@
  * src/lib/client/submit-lead.ts. Environment variable is server-side only.
  */
 import { randomUUID } from 'node:crypto';
+import { verificationTaskLabel } from '../../frontend/src/content/requestVerificationRequirements.mjs';
 
 export const response = (statusCode, body) => ({statusCode,headers:{
   'Content-Type':'application/json; charset=utf-8',
@@ -58,6 +59,8 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   // Service family is non-sensitive request context, never proof of eligibility.
   const program=knownRequestProgram(input.providerId,input.request_program_id);
   const programContext=program?`; Program ID: ${program}`:'';
+  const verificationTask=formType==='signup'?verificationTaskLabel(program,clean(input.providerId,100)):'';
+  const verificationContext=verificationTask?`; Verification follow-up: ${verificationTask} (no credentials collected)`:'';
   const page=clean(input.page_url,500);
   let safePage='https://findinternetnow.com/';
   try { const url=new URL(page); if(url.protocol==='https:'&&!url.username&&!url.password&&['findinternetnow.com','www.findinternetnow.com'].includes(url.hostname))safePage=url.origin+url.pathname; }catch{}
@@ -90,7 +93,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
     requested_provider:provider ? `FindInternetNow | ${provider}`:'FindInternetNow',
     requested_provider_slug:clean(input.providerId,100),
     subject:'FindInternetNow internet service submission',
-    message:`Submission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${programContext}${planContext}${extrasMessage}`,
+    message:`Submission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${programContext}${planContext}${verificationContext}${extrasMessage}`,
     page_url:safePage,
     source:'FindInternetNow',site_source:'FindInternetNow',
     consent:input.consent===true,
