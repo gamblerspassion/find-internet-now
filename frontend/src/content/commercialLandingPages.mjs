@@ -1,4 +1,6 @@
+import {EXPANDED_LANDINGS} from './expandedShoppingGuides.mjs';
 export const COMMERCIAL_LANDINGS = {
+  ...EXPANDED_LANDINGS,
   "best-internet": {
     "title": "Best internet providers",
     "description": "Compare featured home internet providers by price, speed and connection type. Explore local network research and check options at your address.",
@@ -35,7 +37,7 @@ export const COMMERCIAL_LANDINGS = {
       "Check equipment, installation and payment requirements.",
       "Choose a speed that fits your household rather than paying for unused capacity."
     ],
-    "seoTitle": "Cheap Internet Plans & Affordable Providers",
+    "seoTitle": "Cheap Internet Plans & WiFi Providers Near You",
     "intentTerms": [
       "cheap internet providers",
       "affordable internet service",
