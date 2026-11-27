@@ -32,6 +32,7 @@ export function TechGuide() {
   const { tech } = useParams();
   const g = techFromSlug(tech);
   if (!g) return <div className="fin-container py-20"><EmptyState title="Guide not found." testId="tech-not-found" /></div>;
+  const shoppingGuide=g.tech==='fiber'?{to:'/fiber-internet',label:'Compare fiber internet providers and plans'}:g.tech==='fixed_wireless'?{to:'/5g-home-internet',label:'Compare 5G home internet plans'}:g.tech==='satellite'?{to:'/rural-internet',label:'Compare rural internet providers'}:null;
   return (
     <>
       <Seo title={`${g.name}: How It Works, Strengths & What to Watch For`} description={g.oneLiner} path={`/technology/${g.slug}`} />
@@ -39,7 +40,7 @@ export function TechGuide() {
         <div className="fin-container py-12">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Technology", href: "/technology" }, { label: TECH_META[g.tech].label, href: `/technology/${g.slug}` }]} />
           <div className="mt-5"><TechTag tech={g.tech} /></div>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{g.name}</h1>
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">What is {g.name.toLowerCase()}?</h1>
           <p className="fin-lede mt-3 max-w-3xl">{g.how}</p>
         </div>
       </header>
@@ -51,7 +52,7 @@ export function TechGuide() {
         <p className="mt-6 text-lg text-ink"><strong>Best for:</strong> {g.bestFor}</p>
       </Section>
       <Section id="find" eyebrow="Local availability" title={`Is ${TECH_META[g.tech].label.toLowerCase()} reported where you live?`} tone="mist">
-        <div className="max-w-2xl"><LocationSearch variant="hero" testPrefix="tech-search" /></div>
+        <div className="max-w-2xl"><LocationSearch variant="hero" buttonLabel="See My Options" testPrefix="tech-search" />{shoppingGuide&&<Link className="fin-link mt-5 inline-flex font-bold" to={shoppingGuide.to}>{shoppingGuide.label} →</Link>}</div>
       </Section>
     </>
   );

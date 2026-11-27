@@ -3,9 +3,9 @@ export * from '../src/ssr/entry-server.jsx';
 import {buildProviderOptions} from '../src/data/adapters/shoppingAdapter';
 import {getProviderPlanExamples} from '../src/content/providerPlans.mjs';
 import {providerPriceSummary} from '../src/components/providers/providerPriceSummary.mjs';
-import {getInformationalPrice} from '../src/data/commercial/informationalPricing.mjs';
-import {visibleCommercialCandidates} from '../src/content/zipShoppingChoices.mjs';
-import {getProgramByName,getPublicCheckoutHref} from '../src/data/commercial/partnerCatalog.mjs';
+import {scopedPublishedPlans,publishedPlanSummary} from '../src/content/providerCommercePresentation.mjs';
+import {COMMERCIAL_LANDINGS} from '../src/content/commercialLandingPages.mjs';
+import {commercialPlans,evidenceForMode} from '../src/content/commercialPlanSelection.mjs';
 import {selectCityPartnerPrograms} from '../src/content/cityPartnerPrograms.mjs';
 import {providerStateCityLink} from '../src/content/providerStateCityLink.mjs';
 import {loaderForPath} from '../src/data/routeLoaders.js';
@@ -15,6 +15,8 @@ import {TECH_GUIDES} from '../src/content/editorial';
 import independentTownRoutes from '../src/seo/independent-town-route-map.json';
 export function expectedContent(route,page){
  const key=loaderForPath(route)?.key||'',d=page.preload[key]||{},ids=[],links=[],textById={};
+ const landing=COMMERCIAL_LANDINGS[route.slice(1)];
+ if(landing){const plans=commercialPlans(landing.mode),evidence=evidenceForMode(landing.mode);ids.push(`commercial-guide-${route.slice(1)}`,...plans.map(p=>`guide-plan-${p.programId}`),...evidence.filter(e=>landing.mode!=='contract'||!plans.some(p=>p.programId===e.programId)).map(e=>`guide-evidence-${e.programId}`));for(const p of plans)textById[`guide-plan-${p.programId}`]=[p.programName,`$${p.priceMonthly}`];}
  if(key==='home'){
   for(const p of (d.providers||[]).slice(0,9)){ids.push(`home-provider-${p.id}`);links.push(`/providers/${p.id}`);}
   for(const a of d.articles||[])links.push(`/research/${a.slug}`);
@@ -31,23 +33,28 @@ export function expectedContent(route,page){
   for(const guide of Object.values(TECH_GUIDES))links.push(`/technology/${guide.slug}`);
  }else if(key.startsWith('zip:')&&d.market?.data){
   const m=d.market.data,opts=buildProviderOptions(m,d.offers,d.registry,d.consumerBrands,d.commercialCandidates);
-  for(const o of opts){const id=`panel-provider-${o.providerId}`,orderable=!!(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref);ids.push(id,`${id}-price-status`,`${id}-down`);textById[id]=[o.partnerProgram?.name||(o.name==="Metronet / T-Mobile Fiber"?"T-Mobile Fiber":o.name)];if(orderable){const p=providerPriceSummary(o,m.state);if(p&&!p.historical){ids.push(`${id}-visible-price`);textById[`${id}-visible-price`]=["$"+Number(p.amount).toLocaleString("en-US",{maximumFractionDigits:2}),"/mo"];}}else {const p=getInformationalPrice(o,m.state);if(p){ids.push(`${id}-informational-price`);textById[`${id}-informational-price`]=["$"+Number(p.amount).toLocaleString("en-US",{maximumFractionDigits:2}),"/mo"];}}}
-  const covered=opts.filter(o=>o.partnerCandidate).map(o=>o.partnerCandidateName);
-  for(const c of visibleCommercialCandidates(d.commercialCandidates,covered)){const program=getProgramByName(c.provider);if(c.provider==='Starlink'&&!getPublicCheckoutHref(program,c))continue;ids.push(c.provider==='Starlink'?'commercial-starlink-featured':`commercial-candidate-${program?.id||c.provider_id}`);}
+  for(const o of opts){const id=`panel-provider-${o.providerId}`,orderable=!!(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref);ids.push(id,`${id}-price-status`,`${id}-down`);textById[id]=[o.partnerProgram?.name||(o.name==="Metronet / T-Mobile Fiber"?"T-Mobile Fiber":o.name)];if(orderable){const p=providerPriceSummary(o,m.state);if(p&&!p.historical){ids.push(`${id}-visible-price`);textById[`${id}-visible-price`]=["$"+Number(p.amount).toLocaleString("en-US",{maximumFractionDigits:2}),"/mo"];}}else {textById[`${id}-price-status`]=["Explore coverage"];}}
+  if(opts.length>=2)ids.push("local-provider-compare");
  }else if(key.startsWith('city:')||key.startsWith('state:')){
   const city=key.startsWith('city:'),o=d.overview;
   if(o){const techs=city?['fiber','cable','dsl','fixed_wireless','satellite']:['fiber','cable','dsl','fixed_wireless'];for(const r of o.networkRollup||[])if(r.technologies.some(t=>techs.includes(t)))ids.push(`area-network-${r.providerId}`);}
   if(city&&o){for(const p of selectCityPartnerPrograms(d.partnerCityEvidence||{},o.zips,o.state))ids.push(`city-program-${p.id}`);for(const a of d.namedAreas||[])links.push(independentTownRoutes[a.url]||a.url);}
   else if(d.stateCityDirectory){for(const a of [...(d.stateCityDirectory.cities||[]),...(d.stateCityDirectory.phase2DraftCities||[]),...(d.stateCityDirectory.phase2AdditionalDraftCities||[])])links.push(a.url);}
  }else if(key.startsWith('provider:')&&d.profile){
-  ids.push('provider-hero');for(const p of getProviderPlanExamples(d.profile.id))ids.push(`provider-plan-${p.planId}`);
+  ids.push('provider-hero');for(const p of getProviderPlanExamples(d.profile.id).filter(p=>!p.isHistoricalExample&&!p.isDemo))ids.push(`provider-plan-${p.planId}`);
   for(const c of d.localCities||[])if(c.seo_eligible===true)links.push(`/internet/${c.state.toLowerCase()}/${c.city_slug}/${d.profile.id}`);
  }else if(key.startsWith('providerCity:')&&d.record){
   for(const z of d.record.reported_zips||[])links.push(`/zip/${z}?provider=${encodeURIComponent(d.record.brand_id)}`);
-  ids.push(`local-offers-${d.record.brand_id}`);
+  const r=d.record,programs=selectCityPartnerPrograms({[r.brand_id]:d.partnerCityPrograms||[]},r.reported_zips,r.state);
+  const examples=programs.length?programs.flatMap(p=>getProviderPlanExamples(r.brand_id,r.state,p.technology).filter(x=>x.programId===p.id)):getProviderPlanExamples(r.brand_id,r.state);
+  const plans=scopedPublishedPlans(examples,{brandId:r.brand_id,technologies:r.technologies}).filter(p=>!programs.length||programs.some(program=>program.id===p.programId&&scopedPublishedPlans([p],{brandId:r.brand_id,technologies:[program.technology].filter(Boolean)}).length));
+  ids.push('regional-provider-metrics','section-city-provider-plans',...plans.map(p=>`local-choose-card-${p.planId}`));
+  const price=publishedPlanSummary(plans).from;if(price!==null)textById['provider-city-starting-price']=[`$${price}`];
  }else if(key.startsWith('providerState:')&&d.record){
   const provider=route.split('/')[2];for(const c of d.record.cities||[])links.push(providerStateCityLink(d.record.state,c.city_slug,provider,c.shopper_link_kind).href);
-  ids.push(`local-offers-${d.record.brand_id}`);
+  const r=d.record,plans=scopedPublishedPlans(getProviderPlanExamples(r.brand_id,r.state),{brandId:r.brand_id,technologies:r.technologies});
+  ids.push('regional-provider-metrics','section-state-plan-options',...plans.map(p=>`local-choose-card-${p.planId}`));
+  const price=publishedPlanSummary(plans).from;if(price!==null)textById['provider-state-starting-price']=[`$${price}`];
  }else if(key.startsWith('namedArea:')&&d.area){
   ids.push('named-area-hero');for(const p of d.area.phase3Research?.profiles||[])ids.push(`neighborhood-network-profile-${p.zip}`);
  }else if(key.startsWith('compare:')&&d.pa&&d.pb){ids.push('compare-matchup-hero',`compare-plans-${d.pa.id}`,`compare-plans-${d.pb.id}`);}

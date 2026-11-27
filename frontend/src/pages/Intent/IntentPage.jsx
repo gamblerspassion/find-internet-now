@@ -21,14 +21,14 @@ export const BUYER_INTENTS = {
     ],
   },
   "lower-bill": {
-    title: "Find lower-cost internet options near you",
+    title: "How to lower your internet bill",
     eyebrow: "Reduce your internet bill",
     description: "See other providers in your area, compare connection types and choose what to investigate next.",
     prompt: "Search where you have service",
     details: [
       ["Know your current total", "Check your monthly internet charge, equipment fees, add-ons and when promotional pricing ends. Those details make comparisons meaningful."],
       ["Compare the right speeds", "Choose a plan that fits how you use the internet, rather than paying for a speed tier you don't need."],
-      ["Look beyond an introductory price", "Review eligibility, regular price, installation costs and equipment terms before changing service. Older examples on this site are not live quotes."],
+      ["Look beyond an introductory price", "Review eligibility, regular price, installation costs and equipment terms before changing service. Confirm the price for your address."],
     ],
   },
   disconnected: {
@@ -67,8 +67,8 @@ export default function IntentPage({ intent }) {
       </div>
     </section>
     <Section id="next-steps" eyebrow="Your next steps" title="What to check before choosing a provider" lede="Local provider results appear first. These details help you make a useful comparison without signing up for something you don't need.">
-      <ol className="grid gap-3 md:grid-cols-3">{d.details.map(([title,body],i)=><li key={title} className="rounded-lg border border-line bg-white p-5"><span className="font-mono text-xs font-bold text-electric">0{i+1}</span><h2 className="mt-2 font-display text-lg font-bold text-ink">{title}</h2><p className="mt-2 text-sm leading-relaxed text-slate">{body}</p></li>)}</ol>
-      <Link className="fin-link mt-6 inline-flex items-center gap-2" to="/providers">Explore provider profiles <ArrowRight className="h-4 w-4"/></Link>
+      <ol className="grid gap-3 md:grid-cols-3">{d.details.map(([title,body],i)=><li key={title} className="rounded-lg border border-line bg-white p-5"><span className="font-mono text-xs font-bold text-electric">0{i+1}</span><h3 className="mt-2 font-display text-lg font-bold text-ink">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate">{body}</p></li>)}</ol>
+      <Link className="fin-link mt-6 inline-flex items-center gap-2" to="/providers">Explore provider profiles <ArrowRight className="h-4 w-4"/></Link>{intent==='lower-bill'&&<Link to="/cheap-internet" className="fin-link mt-4 block font-semibold">Compare affordable internet plans →</Link>}
     </Section>
   </>;
 }

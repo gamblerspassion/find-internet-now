@@ -8,11 +8,12 @@ const clean=html=>html.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style|te
 // Native <details> is also valid: its content is available to users without hydration.
 const voidTags=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 const normalize=s=>decode(s).replace(/\s+/g,' ').trim();
-const hiddenTag=tag=>attr(tag,'inert')!==null||attr(tag,'aria-hidden')==='true'||/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/i.test(attr(tag,'style')||'')||/(?:^|\s)hidden(?:\s|$)/.test(attr(tag,'class')||'')||(attr(tag,'hidden')!==null&&attr(tag,'data-fin-disclosure-item')===null);
+const unconditionallyHiddenClass=tag=>{const c=attr(tag,'class')||'';return /(?:^|\s)hidden(?:\s|$)/.test(c)&&!/(?:^|\s)(?:sm|md|lg|xl|2xl):(?:block|inline|inline-block|flex|inline-flex|grid|table|contents)(?:\s|$)/.test(c);};
+const hiddenTag=tag=>attr(tag,'inert')!==null||attr(tag,'aria-hidden')==='true'||/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/i.test(attr(tag,'style')||'')||unconditionallyHiddenClass(tag)||(attr(tag,'hidden')!==null&&attr(tag,'data-fin-disclosure-item')===null);
 export function renderedContentInventory(body){
- const ids=new Set(),links=new Set(),texts=new Map();let h1=0;
+ const ids=new Set(),links=new Set(),texts=new Map();let h1=0,totalH1=0;const headings=[];let mainText="";
  const stack=[];
- const finish=node=>{const value=normalize(node.parts.join(' '));if(!node.blocked&&value){if(node.id){ids.add(node.id);texts.set(node.id,normalize((texts.get(node.id)||'')+' '+value));}if(node.href)links.add(node.href);if(node.name==='h1')h1++;}if(!node.blocked&&stack.length)stack.at(-1).parts.push(value);};
+ const finish=node=>{const value=normalize(node.parts.join(' '));if(!node.blocked&&value){if(node.id){ids.add(node.id);texts.set(node.id,normalize((texts.get(node.id)||'')+' '+value));}if(node.href)links.add(node.href);if(node.name==='h1')h1++;if(/^h[1-6]$/.test(node.name))headings.push({level:Number(node.name[1]),text:value});if(node.name==='main')mainText=normalize(mainText+' '+value);}if(!node.blocked&&stack.length)stack.at(-1).parts.push(value);};
  // Strip raw text before parsing; quoted angle brackets cannot become new elements.
  const tokens=clean(body).matchAll(/<\/?[a-z][a-z0-9:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+|</gi);
  for(const [token] of tokens){
@@ -20,6 +21,7 @@ export function renderedContentInventory(body){
   if(!m){if(stack.length&&!stack.at(-1).blocked)stack.at(-1).parts.push(token);continue;}
   const name=m[2].toLowerCase();
   if(m[1]){const index=stack.findLastIndex(n=>n.name===name);if(index<0)continue;while(stack.length>index)finish(stack.pop());continue;}
+  if(name==='h1')totalH1++;
   const blocked=Boolean(stack.at(-1)?.blocked)||hiddenTag(token);
   const href=name==='a'?attr(token,'href'):null;
   const node={name,blocked,id:attr(token,'data-testid'),href:href&&!/^(?:javascript|data):/i.test(href)?href:null,parts:[]};
@@ -27,7 +29,7 @@ export function renderedContentInventory(body){
   stack.push(node);
  }
  while(stack.length)finish(stack.pop());
- return {ids,links,h1,texts};
+ return {ids,links,h1,totalH1,headings,mainText,texts};
 }
 function matchesExpected(actual,expected){
  const a=normalize(actual).toLowerCase(),v=normalize(String(expected)).toLowerCase();
@@ -58,6 +60,7 @@ export function assertCrawlerDocument(html,{canonical,noindex}){
  if(!noindex&&meta.some(x=>x.name&&/^(?:googlebot|bingbot|slurp|oai-searchbot|perplexitybot|claude-searchbot)(?:-|$)/i.test(x.name)&&/\b(?:noindex|nofollow|nosnippet|none)\b/i.test(x.content||'')))throw Error('Bot-specific public crawler restriction');
  const body=html.match(/<body\b[^>]*>([\s\S]*?)<\/body\s*>/i)?.[1]||'';
  const inv=renderedContentInventory(body);
- if(!inv.h1||![...inv.links].some(p=>p.startsWith('/')&&!p.startsWith('//')))throw Error('No initial heading or crawlable internal link');
+ if(inv.h1!==1||inv.totalH1!==1)throw Error(`Expected exactly one nonempty visible H1; found ${inv.h1} visible, ${inv.totalH1} total`);
+ if(![...inv.links].some(p=>p.startsWith('/')&&!p.startsWith('//')))throw Error('No crawlable internal link');
  return {h1:inv.h1,internalLinks:[...inv.links].filter(p=>p.startsWith('/')&&!p.startsWith('//')).length};
 }
