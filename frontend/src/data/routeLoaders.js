@@ -1,3 +1,4 @@
+import {LOCAL_GUIDE_PATHS} from '../content/localShoppingSeo.mjs';
 import { COMMERCIAL_PATHS } from "../content/commercialLandingPages.mjs";
 import { readLocalShoppingIndex } from "../content/localShoppingIndex.mjs";
 import { validLocalZips, neighborhoodShoppingZips, localNetworkRows, reconcileAreaPrograms, correctSpectrumTechnology } from "../content/localProviderVisibility.mjs";
@@ -236,6 +237,7 @@ export function loaderForPath(path) {
   const geoState=p.match(/^\/internet\/([a-z]{2})(?:\/|$)/)?.[1] || p.match(/^\/providers\/[a-z0-9-]+\/([a-z]{2})$/)?.[1];
   if(geoState && !Object.hasOwn(US_STATES,geoState.toUpperCase()))return null;
   let m;
+  if (LOCAL_GUIDE_PATHS.includes(p)){const [,,st,city]=p.split("/");return loaders.city(st.toUpperCase(),city);}
   if (p === "/") return loaders.home();
   if (p === "/find" || p === "/explore") return loaders.explore();
   if ((m = p.match(/^\/zip\/(\d{5})$/))) return loaders.zip(m[1]);
