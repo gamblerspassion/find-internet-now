@@ -16,7 +16,7 @@ test('375px mobile Compare has a visible inline, two-choice tray with direct act
  assert.match(list,/selection.compare.enabled && <MobileCompareTray/);
  assert.match(list,/onCheck=\{id => \{ selectProvider\(id, true\); onCheck\?\.\(id\); \}\}/);
  assert.match(tray,/grid grid-cols-2 gap-2/);
- assert.match(tray,/xl:hidden/);
+ assert.doesNotMatch(tray,/xl:hidden/);
  assert.match(tray,/mobile-comparison-action-\$\{option\.providerId\}/);
  assert.match(tray,/ProviderAction option=\{option\}/);
  assert.match(tray,/onClick=\{onClose\}/);

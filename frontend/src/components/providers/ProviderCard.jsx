@@ -4,7 +4,6 @@ import { ProviderAction } from "./ProviderAction";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 import { providerPriceSummary } from "./providerPriceSummary.mjs";
 import { wirelessPartnerMerchandising } from "@/data/commercial/wirelessPartnerMerchandising.mjs";
-import { getInformationalPrice } from "@/data/commercial/informationalPricing.mjs";
 import { cityProgramLogo } from "@/content/cityOfferBranding.mjs";
 import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
 import { getPartnerCardHeadline } from "@/data/commercial/currentPartnerPriceGuide.mjs";
@@ -12,7 +11,7 @@ import { getPartnerCardHeadline } from "@/data/commercial/currentPartnerPriceGui
 const primaryTechnology = (technologies = []) => {
   if (technologies.includes("fiber")) return "Fiber internet";
   if (technologies.includes("cable")) return "Cable internet";
-  if (technologies.includes("fixed_wireless")) return "Fixed wireless";
+  if (technologies.includes("fixed_wireless")) return "Wireless internet";
   if (technologies.includes("satellite")) return "Satellite internet";
   if (technologies.includes("dsl")) return "DSL internet";
   return "Internet service";
@@ -27,7 +26,6 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
   const up = fmtMbps(option.maxUpMbps);
   const reach = fmtPct(option.reportedCoveragePct);
   const price = !researchOnly ? providerPriceSummary(option, state) : null;
-  const informationalPrice = researchOnly ? getInformationalPrice(option, state) : null;
   const currentPrice = price && !price.historical ? price : null;
   const wirelessBenefit = !researchOnly ? wirelessPartnerMerchandising(option.partnerProgram?.id) : null;
   const dslBenefit = !researchOnly && option.commercialTechnology === "dsl" ? getPartnerCardHeadline(option.partnerProgram?.id,"dsl",null) : null;
@@ -44,7 +42,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       <span className="fin-premium-logo"><ProviderMark profile={option.partnerProgram ? { ...option.profile, id: option.consumerBrandId || option.partnerProgram.brandId || id, name, logoUrl: cityProgramLogo(option.partnerProgram) || option.profile?.logoUrl } : option.consumerBrandId ? { ...option.profile, id: option.consumerBrandId, name } : option.profile} name={name} size="hero" /></span>
       <span className="fin-results-provider-labels">
         <span className="fin-results-provider-name" title={name}>{name}</span>
-        <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : primaryTechnology(option.technologies))}</span>
+        <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : primaryTechnology(option.networks?.length ? [[...option.networks].sort((a,b)=>(b.reportedCoveragePct??-1)-(a.reportedCoveragePct??-1))[0].technology] : option.commercialTechnology ? [option.commercialTechnology] : option.technologies))}</span>
         {wirelessBenefit && <span className="fin-results-wireless-detail">{wirelessBenefit.detail}</span>}
         {eligible && leading && <span className="fin-results-provider-featured"><CheckCircle2 size={12} aria-hidden="true" /> Featured</span>}
       </span>
@@ -57,14 +55,10 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       {currentPrice ? <>
         <span className="fin-results-metric-eyebrow">Starting at</span>
         <strong data-testid={`${key}-visible-price`}>${Number(currentPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
-        {!dslBenefit && currentPrice.sourceKind === "provider_public_website" && <span className="fin-results-price-qualifier" title={currentPrice.terms}>Select areas · confirm by address</span>}
-      </> : informationalPrice ? <>
-        <span className="fin-results-metric-eyebrow">{informationalPrice.label}</span>
-        <strong data-testid={`${key}-informational-price`}>${Number(informationalPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
-        <span className="fin-results-price-qualifier" title={informationalPrice.retailBrand}>{informationalPrice.retailBrand !== name ? `${informationalPrice.retailBrand} example · ` : ""}{informationalPrice.note}</span>
+        {!dslBenefit && currentPrice.sourceKind === "provider_public_website" && <span className="fin-results-price-qualifier" title={currentPrice.terms}>Check by address</span>}
       </> : <>
-        <span className="fin-results-metric-eyebrow">{eligible ? "Starting at" : "Market report"}</span>
-        <strong className="fin-results-provider-no-price">{eligible ? "See available prices" : "Coverage listed"}</strong>
+        <span className="fin-results-metric-eyebrow">{eligible ? "Starting at" : "Availability"}</span>
+        <strong className="fin-results-provider-no-price">{eligible ? "See available prices" : "Check local options"}</strong>
       </>}
     </div>
     <div className="fin-results-provider-action">

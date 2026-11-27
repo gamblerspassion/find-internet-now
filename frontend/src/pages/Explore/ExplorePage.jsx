@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPinned } from "lucide-react";
 import { useResource } from "@/hooks/useResource";
 import { loaders } from "@/data/routeLoaders";
 import { MapCanvas } from "@/components/map/MapCanvas";
@@ -9,13 +9,14 @@ import { SignalLensPanel, MapAttribution } from "@/components/map/SignalLensPane
 import { LocationSearch } from "@/components/search/LocationSearch";
 import { MapHeroLocationSearch } from "@/components/search/MapHeroLocationSearch";
 import { DemoBadge } from "@/components/layout/Primitives";
+import { US_STATES } from "@/config/states";
 import { mapTheme } from "@/config/mapTheme";
 import { Seo } from "@/seo/Seo";
 import { readAddressMapPin, clearAddressMapPin } from "@/data/client/addressMapPin.mjs";
 import { getRouteGeographicFrame } from "@/components/map/region/routeGeographicFrame.mjs";
 
 /** Full-screen geographic explorer: search moves the camera; pins open market pages. */
-export default function ExplorePage({ mode = "find" }) {
+function InteractiveCoverage({ mode = "explore" }) {
   const res = useResource(loaders.explore());
   const [params] = useSearchParams();
   const mapRef = useRef(null);
@@ -55,7 +56,6 @@ export default function ExplorePage({ mode = "find" }) {
   const title = mode === "explore" ? "SIGNAL Coverage Explorer" : "Find Internet";
   return (
     <>
-      <Seo title={`${title} — Interactive Internet Map`} description="Search any address, ZIP, city or state and explore reported internet networks on an interactive map." path={`/${mode}`} />
       <section className="relative h-[calc(100vh-64px)] min-h-[560px]" data-testid={`${mode}-page`}>
         <MapCanvas ref={mapRef} camera={localFrame?.camera||mapTheme.initialCamera} region={localFrame?.region||null} focus={target} basemap={basemap} lens={lens} onEngine={setEngine} onLensStatus={setLensStatus} onZipClick={zip=>onSelect({kind:"zip",zip,label:zip,href:`/zip/${zip}`})} onStateSelection={state=>onSelect({kind:"state",state,label:state,href:`/internet/${state.toLowerCase()}`})} pins={shownPins} activePinId={selectedPins.length?"locality-point":focus?.zip} recoveryLabel={focus?.label||""} onPinClick={(p) => p.id!=="locality-point"&&onSelect({ kind: "zip", zip: p.id, center: p.center, href: `/zip/${p.id}`, label: p.id })} testId={`${mode}-map`} />
         <div className="absolute inset-x-3 top-3 z-10 sm:left-6 sm:right-auto sm:top-6 sm:w-[390px]">
@@ -78,4 +78,23 @@ export default function ExplorePage({ mode = "find" }) {
       </section>
     </>
   );
+}
+
+
+export default function ExplorePage({mode="find"}) {
+  const [params] = useSearchParams();
+  const [showMap,setShowMap] = useState(false);
+  const coverage=mode==="explore";
+  return <>
+    <Seo title={coverage?"Explore Internet Coverage by Location":"Find Internet Near You"} description="Browse internet providers by city, ZIP code or address." path={`/${mode}`} />
+    <section className="bg-ink text-white py-12 sm:py-20"><div className="fin-container max-w-4xl">
+      <p className="text-sm font-semibold text-electric">{coverage?"Local internet coverage":"Find your next internet plan"}</p>
+      <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl" style={{color:'#fff'}}>{coverage?"Explore internet coverage":"Find internet at your address"}</h1>
+      <div className="mt-6 rounded-xl bg-white p-4 text-ink sm:p-5"><LocationSearch variant="hero" defaultValue={params.get('q')||''} buttonLabel="Find Internet" testPrefix={`${mode}-search`} /></div>
+      <div className="mt-5 flex flex-wrap gap-5"><Link className="font-semibold text-white underline underline-offset-4" to="/providers">Browse providers</Link><Link className="font-semibold text-white underline underline-offset-4" to="/compare">Compare providers</Link></div>
+    </div></section>
+    <section className="fin-container py-10 sm:py-14"><h2 className="fin-h2">Browse internet by state</h2><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{Object.entries(US_STATES).sort((a,b)=>String(a[1]).localeCompare(String(b[1]))).map(([code,name])=><Link key={code} to={`/internet/${code.toLowerCase()}`} className="rounded-lg border border-line bg-white px-4 py-3 font-semibold text-ink hover:border-electric">{name}</Link>)}</div>
+    {coverage&&<button type="button" onClick={()=>setShowMap(v=>!v)} className="fin-btn-secondary mt-8" aria-expanded={showMap}><MapPinned size={18} aria-hidden="true"/> {showMap?'Close interactive map':'Open interactive map'}</button>}</section>
+    {coverage&&showMap&&<InteractiveCoverage mode="explore"/>}
+  </>;
 }

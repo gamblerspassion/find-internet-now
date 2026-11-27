@@ -273,9 +273,9 @@ export default function ComparePage() {
           style={{ "--fin-match-accent-a": comparisonBrandTheme(a).accent, "--fin-match-accent-b": comparisonBrandTheme(b).accent }}
           data-testid={`compare-discovery-${a}-${b}`}>
           <div className="fin-matchup-discovery-brands">
-            <div className="fin-matchup-discovery-brand"><ProviderMark profile={{id:a,name:nameA}} size="lg" /><span>{nameA}</span></div>
+            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===a)||{id:a,name:nameA}} size="lg" /><span>{nameA}</span></div>
             <span className="fin-matchup-discovery-vs" aria-hidden="true">VS</span>
-            <div className="fin-matchup-discovery-brand"><ProviderMark profile={{id:b,name:nameB}} size="lg" /><span>{nameB}</span></div>
+            <div className="fin-matchup-discovery-brand"><ProviderMark profile={providers.find(p=>p.id===b)||{id:b,name:nameB}} size="lg" /><span>{nameB}</span></div>
           </div>
           <span className="mt-3 block text-xs font-normal text-slate">{sharedCount.toLocaleString()} shared ZIP areas</span>
           <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-ink">View head-to-head comparison <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>

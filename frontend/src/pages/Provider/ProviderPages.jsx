@@ -87,7 +87,7 @@ export function ProvidersPage() {
                   <Link to={`/providers/${provider.profileId}`}
                         className="flex min-h-[90px] h-full items-center gap-3 rounded-xl border border-line-strong bg-white p-3 transition-colors hover:border-electric hover:bg-mist focus-visible:outline-electric sm:p-4"
                         data-testid={`featured-provider-${provider.profileId}`}>
-                    <ProviderMark profile={{id:provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null}} size="lg" />
+                    <ProviderMark profile={{id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null}} size="lg" />
                     <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-ink sm:text-base">{provider.name}</span>
                     <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />
                   </Link>
@@ -128,7 +128,7 @@ export function ProvidersPage() {
                   </div>
                   <ul className="grid grid-cols-1 gap-x-7 sm:grid-cols-2" data-testid={`provider-letter-group-${letter}`}>
                     {entries.map(provider => {
-                      const profile = {id:provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null};
+                      const profile = {id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null};
                       const content = <>
                         <ProviderMark profile={profile} size="md" />
                         <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ink sm:text-[15px]">{provider.name}</span>

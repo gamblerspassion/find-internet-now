@@ -68,7 +68,7 @@ test('Named local search and ZIP search return explicit suggestions without arbi
 test('Named-area React routes and source loaders preserve current provider commercial scope',()=>{
  assert.match(appSrc,/internet\/:state\/:city\/areas\/:area/);
  assert.match(loaderSrc,/namedLocalArea:/);
- assert.match(loaderSrc,/scopePartnerCityEvidence\(partnerCityEvidence,st,citySlug\)/);
+ assert.match(loaderSrc,/loadLocalShopping\(neighborhoodShoppingZips\(area\),st,partnerCityEvidence\)/);
  assert.match(pageSrc,/selectCityPartnerPrograms\(/);
  assert.match(pageSrc,/noindex=\{!namedFirstSourceEvidence\(originalArea\)\} jsonLd/);
  assert.match(pageSrc,/StaticShoppingMap/);

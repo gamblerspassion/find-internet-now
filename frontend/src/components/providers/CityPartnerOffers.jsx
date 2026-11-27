@@ -87,11 +87,11 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
           </div>
           <div className="fin-results-provider-action">
           {program.checkoutHref ? <a href={program.checkoutHref} rel="noopener noreferrer sponsored" target="_blank" className="fin-results-order-button fin-city-offer-cta"
-              onClick={() => shopEvent('provider_checkout_handoff', {page:'city-hero',providerId:program.brandId,programId:program.id})}>Order {program.name} <ArrowRight size={16} aria-hidden="true"/></a>
+              onClick={() => shopEvent('provider_checkout_handoff', {page:'city-hero',providerId:program.brandId,programId:program.id})} aria-label={`Order ${program.name}`}>Start Order <ArrowRight size={16} aria-hidden="true"/></a>
             : <button type="button" className="fin-results-order-button fin-city-offer-cta" onClick={() => {
                 shopEvent('request_opened', {page:'city-hero',providerId:program.brandId,programId:program.id,planId:display.planId});
                 onChoose(selected, display.planId);
-              }}>Start order — {program.name} <ArrowRight size={16} aria-hidden="true"/></button>}
+              }} aria-label={`Start order — ${program.name}`}>Start Order <ArrowRight size={16} aria-hidden="true"/></button>}
           </div>
         </article>;
       })}

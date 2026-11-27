@@ -1,3 +1,4 @@
+import { validLocalZips, neighborhoodShoppingZips, localNetworkRows, reconcileAreaPrograms } from "../content/localProviderVisibility.mjs";
 import {extendZipResearch} from "../content/phase4ZipTransfer.mjs";
 import {getPhase4TransferZips} from "./adapters/phase4ZipTransferAdapter.mjs";
 import {scopeRepairedCityResearch} from '../content/cityDecisionResearch.mjs';
@@ -29,6 +30,28 @@ import { joinUrl, siteConfig } from "../config/site";
 import { getMarketByZip, getMarketOffers, getProviderRegistry, getLookupIndex, listProviders, listResearchArticles, getResearchArticle, getStateOverview, getCityOverview, getProvider, marketData } from "../data";
 
 const getRawZipResearch = async zip => marketData(await getMarketByZip(zip))?.source;
+async function loadLocalShopping(zips,state,legacy={}) {
+  const list=validLocalZips(zips);
+  const brands=await getConsumerBrands();
+  const networks=[], feeds=[];
+  // Bound concurrent shard requests; return only compact display evidence to SSR.
+  for(let i=0;i<list.length;i+=8){
+    const batch=list.slice(i,i+8);
+    const results=await Promise.all(batch.map(async zip=>{
+      const [marketResult,data]=await Promise.all([getMarketByZip(zip),getCommercialCandidates(zip)]);
+      const market=marketData(marketResult);
+      const candidates=(data?.candidates||[]).map(c=>{
+        if(c.provider!=='Spectrum' || !/fib.*cable|cable.*fib/i.test(c.technology))return c;
+        const strongest=(market?.networks||[]).filter(n=>n.providerId==='spectrum'&&['fiber','cable'].includes(n.technology)).sort((a,b)=>(b.reportedCoveragePct??-1)-(a.reportedCoveragePct??-1))[0];
+        return strongest?{...c,technology:strongest.technology}:c;
+      });
+      return {zip,market,data:{...data,candidates}};
+    }));
+    networks.push(...localNetworkRows(results.map(r=>r.market).filter(m=>m?.state===state && !m.isFixture && m.dataStatus==="DIRECT"),brands));
+    feeds.push(...results.map(({zip,data})=>({zip,data})));
+  }
+  return {localNetworkRows:networks,localShoppingZips:list,partnerCityEvidence:reconcileAreaPrograms(legacy,feeds,state)};
+}
 const loadMarkets = async (zips) => (await Promise.all(zips.map(getMarketByZip))).map(marketData).filter(Boolean);
 
 /** Route-level data loaders. Same keys are used for SSR prerender and client hydration. */
@@ -82,7 +105,7 @@ export const loaders = {
     const [overview, registry, providerCityIndex, partnerCityEvidence, cityContent, censusGuide, citySupplement] = await Promise.all([getCityOverview(st, slug), getProviderRegistry(), getProviderCityIndexForState(st), getPartnerCityEvidence(st, slug), getCityResearch(st, slug), getPhase2CensusCity(st, slug), getPhase2CitySupplement(st, slug)]);
     const priorTransferZips=await getPhase4TransferZips(st,`/internet/${st.toLowerCase()}/${slug}`);
     const transferZips=censusGuide?.independentPlaceReclassification ? [...new Set([...priorTransferZips,...(censusGuide.profiles||[]).filter(p=>p.mapped2025PlaceOverlap===true).map(p=>p.zip)])] : priorTransferZips;
-    if (censusGuide?.newOverview) return { overview:censusGuide.overview, registry, cityBrands:{}, partnerCityEvidence:{}, cityContent:null, namedAreas:await getCityNamedAreaIndex(st,slug), zipDeepDive:await extendZipResearch({name:censusGuide.overview.city,zips:transferZips,getRaw:getRawZipResearch}), censusGuide, citySupplement };
+    if (censusGuide?.newOverview) return { overview:censusGuide.overview, registry, cityBrands:{}, ...await loadLocalShopping((censusGuide.profiles||[]).filter(p=>p.mapped2025PlaceOverlap===true).map(p=>p.zip),st), cityContent:null, namedAreas:await getCityNamedAreaIndex(st,slug), zipDeepDive:await extendZipResearch({name:censusGuide.overview.city,zips:transferZips,getRaw:getRawZipResearch}), censusGuide, citySupplement };
     const singleZip=cityContent?.residential_zip_count===1 ? cityContent.local_areas?.[0]?.zip : null;
     const singleZipResearch=async()=>{
       if(!singleZip||!overview?.zips?.some(z=>z.zip===singleZip))return null;
@@ -93,13 +116,13 @@ export const loaders = {
     };
     const [namedAreas,existingDeepDive]=await Promise.all([getCityNamedAreaIndex(st,slug),cityContent?.residential_zip_count>1?getCityZipDeepDive(st,slug):singleZipResearch()]);
     const zipDeepDive=await extendZipResearch({existing:existingDeepDive,name:overview?.city||slug,zips:transferZips,getRaw:getRawZipResearch,existingFindings:cityContent});
-    return { overview:scopeAreaOverview(overview,"city"), registry, cityBrands:scopeCityBrands(providerCityIndex?.cities?.[slug]?.brands || {},st,slug), partnerCityEvidence:scopePartnerCityEvidence(partnerCityEvidence,st,slug), cityContent:scopeRepairedCityResearch(cityContent), namedAreas, zipDeepDive, censusGuide, citySupplement };
+    return { overview:scopeAreaOverview(overview,"city"), registry, cityBrands:scopeCityBrands(providerCityIndex?.cities?.[slug]?.brands || {},st,slug), ...await loadLocalShopping(overview?.zips||[],st,partnerCityEvidence), cityContent:scopeRepairedCityResearch(cityContent), namedAreas, zipDeepDive, censusGuide, citySupplement };
   } }),
   namedLocalArea: (st, citySlug, areaSlug) => ({ key: `namedArea:${st}:${citySlug}:${areaSlug}`, load: async () => {
     const [area,partnerCityEvidence,overview]=await Promise.all([getNamedLocalArea(st,citySlug,areaSlug),getPartnerCityEvidence(st,citySlug),getCityOverview(st,citySlug)]);
     const transferZips=area?await getPhase4TransferZips(st,`/internet/${st.toLowerCase()}/${citySlug}/areas/${areaSlug}`):[];
     const transferredZipResearch=area?await extendZipResearch({name:area.name,zips:transferZips,getRaw:getRawZipResearch,existingFindings:{supporting:area.zipResearch||[]}}):null;
-    return {area,overview:overview?scopeAreaOverview(overview,"city"):null,partnerCityEvidence:scopePartnerCityEvidence(partnerCityEvidence,st,citySlug),transferredZipResearch};
+    return {area,overview:overview?scopeAreaOverview(overview,"city"):null,...await loadLocalShopping(neighborhoodShoppingZips(area),st,partnerCityEvidence),transferredZipResearch};
   }}),
   providerCity: (st, slug, brand) => ({ key: `providerCity:${st.toUpperCase()}:${slug}:${brand}`, load: async () => {
     const [cityIndex, brands, registry, partnerCityEvidence] = await Promise.all([getProviderCityIndexForState(st), getConsumerBrands(), getProviderRegistry(), getPartnerCityEvidence(st, slug)]);

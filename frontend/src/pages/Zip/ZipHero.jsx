@@ -47,7 +47,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
     <div className="fin-results-shopping fin-map-hero-shopping" data-testid="zip-shopping-results">
       {requestedBrand && <div className="fin-results-requested" data-testid="zip-requested-provider-action">
         <strong>Looking for {requestedProviderName}?</strong>
-        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">Start order — {requestedProviderName}</button>
+        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">Start Order</button>
       </div>}
       {!hasOrderable && <div className="fin-results-no-offers" data-testid="zip-request-without-networks">
         <h2>Let's find an internet option for you</h2>
@@ -61,11 +61,11 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
       </p>}
       <div className="fin-results-after-shopping" data-testid="zip-evidence-mobile">
         {market.dataStatus === "DIRECT" && localInsight && <details>
-          <summary>Local coverage findings and source data</summary>
+          <summary>Local coverage details</summary>
           <p>{localInsight.replace(/ Compare the local options and request a plan for your address\.$/, "")}</p>
           <a href="#intelligence">View the full local evidence ↓</a>
         </details>}
-        <p>Reported network reach and maximum speeds are not guaranteed household service or current retail plans. Exact terms are confirmed during ordering.</p>
+        <p>Plans, prices and speeds vary by address.</p>
       </div>
     </div>
 

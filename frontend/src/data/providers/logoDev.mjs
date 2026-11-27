@@ -86,20 +86,34 @@ export function logoDevImage({ id = "", name = "", website = "", token = publicK
   return `https://img.logo.dev/${target}?${q.toString()}`;
 }
 
+/** Local artwork is keyed by known consumer/service identity, not FCC name guesses. */
+const LOCAL_BRAND_ART = Object.freeze({
+  att:'att-fiber',att_air:'att-air','att-fiber':'att-fiber','att-internet-air':'att-air',
+  spectrum:'spectrum',xfinity:'xfinity',frontier:'frontier',brightspeed:'brightspeed',kinetic:'kinetic',optimum:'optimum',
+  metronet:'tmobile-fiber','t-mobile-fiber':'tmobile-fiber',tmobile:'tmobile-5g','0006945950':'tmobile-5g','t-mobile-home-internet':'tmobile-5g',
+  starlink:'starlink',altafiber:'altafiber',verizon:'verizon','verizon-fios':'verizon','verizon-5g-home':'verizon',
+  hughesnet:'hughesnet',viasat:'viasat',cox:'cox',astound:'astound','google-fiber':'google-fiber',fidium:'fidium',earthlink:'earthlink',mediacom:'mediacom',sparklight:'sparklight',wow:'wow',ziply:'ziply',
+});
+const SERVICE_ART = Object.freeze({'at&t internet air':'att-air','at&t fiber':'att-fiber','t-mobile home internet':'tmobile-5g','t-mobile fiber':'tmobile-fiber'});
 /** Images are requested lazily when visible. Missing remote images fall through
  * to branded initials. The website never performs paid search API requests. */
 export function providerLogoSources(profile = {}, fallbackName = "", token = publicKey) {
   const sources = [];
   const id = String(profile?.id || "");
   if (PROVIDER_LOGO_BLOCKED_IDS[id]) return [];
+  const serviceArt = SERVICE_ART[normalizeLogoBrand(profile?.name || fallbackName)];
+  if (serviceArt) sources.push(`/provider-logos/${serviceArt}-logo.webp`);
   const preferredLocal = PROVIDER_LOGO_LOCAL_OVERRIDES[id];
-  if (preferredLocal) sources.push(preferredLocal);
+  if (preferredLocal && !sources.includes(preferredLocal)) sources.push(preferredLocal);
   const local = profile?.logoUrl;
   if (typeof local === "string" && !PROVIDER_LOGO_INVALID_LOCAL.includes(local) &&
       (local.startsWith("/") || /^https:\/\//.test(local)) && !sources.includes(local)) {
     // A current consumer logo must take priority over a known outdated local brand image.
     if (id !== "metronet") sources.push(local);
   }
+  const art = SERVICE_ART[normalizeLogoBrand(profile?.name || fallbackName)] || LOCAL_BRAND_ART[id];
+  const bundled = art ? `/provider-logos/${art}-logo.webp` : "";
+  if (bundled && !sources.includes(bundled)) sources.push(bundled);
   const remote = logoDevImage({ id, name: profile?.name || fallbackName, website: profile?.website, token });
   if (remote && !sources.includes(remote)) sources.push(remote);
   return sources;

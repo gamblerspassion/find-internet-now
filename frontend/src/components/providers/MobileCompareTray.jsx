@@ -4,7 +4,7 @@ import { fmtMbps, fmtPct } from "./ProviderMark";
 /** Display the result where the second Compare button was tapped, including at 375px. */
 export function MobileCompareTray({ first, second, onCheck, zip = "", state = "", intent = "", onClose }) {
   if (!first || !second || first.providerId === second.providerId) return null;
-  return <section className="mt-2 rounded-xl border-2 border-electric bg-ice p-3 xl:hidden" aria-label={`${first.name} versus ${second.name}`} data-testid="mobile-provider-comparison">
+  return <section className="mt-2 rounded-xl border-2 border-electric bg-ice p-3" aria-label={`${first.name} versus ${second.name}`} data-testid="mobile-provider-comparison">
     <div className="mb-2 flex items-start justify-between gap-2">
       <div><p className="text-[10px] font-bold uppercase tracking-wide text-electric-deep">Compare your choices</p><h3 className="font-display text-sm font-extrabold text-ink">Which provider fits your home?</h3></div>
       <button type="button" onClick={onClose} className="min-h-10 shrink-0 rounded border border-line bg-white px-2 text-xs font-semibold text-ink" aria-label="Close provider comparison" data-testid="mobile-comparison-close">Close</button>

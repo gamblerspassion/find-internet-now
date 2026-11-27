@@ -47,7 +47,7 @@
 .fin-matchup-outline-cta:hover { background: #f1f5f9; }
 .fin-matchup-profile-card { border-top: 5px solid var(--fin-match-accent); border-color: var(--fin-match-accent); }
 .fin-matchup-discovery { color: #fff; background: radial-gradient(circle at 70% 0,#18466a 0,transparent 46%),#07182b; }
-.fin-matchup-discovery h1 { margin: 15px 0 10px; font-family: var(--fin-font-display,system-ui); font-size: clamp(34px,5vw,60px); font-weight: 900; text-align: center; }
+.fin-matchup-discovery h1 { color:#fff; margin: 15px 0 10px; font-family: var(--fin-font-display,system-ui); font-size: clamp(34px,5vw,60px); font-weight: 900; text-align: center; }
 .fin-matchup-discovery p { margin: 0 auto; color: #cadce6; text-align: center; max-width: 650px; }
 .fin-matchup-discovery .fin-matchup-eyebrow { justify-content: center; }
 .fin-matchup-discovery .max-w-3xl { margin-inline: auto; }

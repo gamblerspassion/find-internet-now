@@ -1,0 +1,10 @@
+import { Link } from 'react-router-dom';
+import { ProviderMark, fmtMbps } from './ProviderMark';
+import { groupLocalNetworks } from '@/content/localProviderVisibility.mjs';
+const labels={fiber:'Fiber',cable:'Cable',fixed_wireless:'Wireless internet',dsl:'DSL',satellite:'Satellite'};
+export function AreaReportedProviders({rows=[],zips=[],programs=[]}){
+  const providers=groupLocalNetworks(rows,zips,programs);
+  if(!providers.length)return null;
+  const card=p=><li key={p.id} className="flex min-w-0 items-center gap-3 rounded-lg border border-line bg-white px-3 py-2"><ProviderMark profile={{id:p.brandId||p.id,name:p.name}} size="hero"/><div className="min-w-0 flex-1"><p className="break-words text-base font-extrabold text-ink">{p.name}</p><p className="text-sm text-slate">{p.technologies.map(t=>labels[t]||t).join(' · ')}{p.maxDownMbps!=null?` · Up to ${fmtMbps(p.maxDownMbps)}`:''}</p></div><Link className="fin-link shrink-0 text-sm font-bold" to={`/zip/${p.zips[0]}`} aria-label={`View ${p.name} in ZIP ${p.zips[0]}`}>View options →</Link></li>;
+  return <section className="mt-4 border-t border-line pt-4" data-testid="area-reported-providers" aria-label="Other internet providers"><h2 className="mb-3 text-lg font-extrabold text-ink">Other internet providers</h2><ul className="space-y-2">{providers.slice(0,4).map(card)}</ul>{providers.length>4&&<details className="mt-3"><summary className="cursor-pointer font-semibold text-electric-deep">See {providers.length-4} more providers</summary><ul className="mt-3 space-y-2">{providers.slice(4).map(card)}</ul></details>}<p className="mt-2 text-sm text-slate">Reported in nearby ZIP areas. Check your address for service.</p></section>;
+}

@@ -1,3 +1,4 @@
+import { AreaReportedProviders } from "@/components/providers/AreaReportedProviders";
 import {cityFirstSourceEvidence} from "@/seo/cityFirstEvidence.mjs";
 import { cityCheckoutZip } from "@/content/localShoppingPresentation.mjs";
 import { orderFeaturedStateCities } from "@/content/geographicPagePriority.mjs";
@@ -57,7 +58,7 @@ function CitySectionNavigation({research,hasPartnerPrograms,namedAreasCount=0,ha
   </nav>;
 }
 
-function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = {}, partnerCityEvidence = {}, approvedCitySlugs = [], approvedProviderStateBrands = [], stateBrandZipCounts = {}, stateCityDirectory = null, cityContent = null, namedAreas = [], zipDeepDive = null, censusGuide = null, citySupplement = null }) {
+function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = {}, partnerCityEvidence = {}, approvedCitySlugs = [], approvedProviderStateBrands = [], stateBrandZipCounts = {}, stateCityDirectory = null, cityContent = null, namedAreas = [], zipDeepDive = null, censusGuide = null, citySupplement = null, localNetworkRows = [], localShoppingZips = [] }) {
   const navigate = useNavigate();
   const location = useLocation();
   const routeParams = useParams();
@@ -160,6 +161,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
         <div className="fin-map-hero-shopping min-w-0 space-y-4">
           {kind === "city" && activeCityPrograms.length > 0 &&
             <CityPartnerOffers compact place={place} programs={activeCityPrograms} state={overview.state} onChoose={chooseLocal} selectedZip={selectedZip} onClearZip={() => setSelectedZip(null)} />}
+          {kind === "city" && <AreaReportedProviders rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} programs={activeCityPrograms}/> }
           {kind === "city" && selectedZip && activeCityPrograms.length === 0 &&
             <div className="rounded-xl border border-line bg-white p-4 text-sm text-ink">
               <p className="font-bold">Explore more internet options in {overview.city}</p>
@@ -176,7 +178,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
               <h2 className="font-display text-lg font-extrabold text-ink">Find an internet plan in {overview.city}</h2>
               <button type="button" className="fin-results-order-button mt-3" onClick={() => chooseLocal({id:'',name:'',programId:''})}>{censusGuide?.newOverview ? "Check my address →" : "Start order →"}</button>
             </div>}
-          {kind === "city" && cityPrograms.length === 0 && localBrands.length > 0 && <div data-testid="city-shopping-brands" className="fin-area-featured border-t border-line pt-3">
+          {kind === "city" && cityPrograms.length === 0 && localNetworkRows.length === 0 && localBrands.length > 0 && <div data-testid="city-shopping-brands" className="fin-area-featured border-t border-line pt-3">
             <button type="button" className="fin-results-order-button mb-3" onClick={() => chooseLocal(null,'')} data-testid="city-research-address-check">Check my address →</button>
             <div className="mb-3 flex items-baseline justify-between gap-2"><h2 className="font-display text-lg font-extrabold text-ink">Explore providers in {overview.city}</h2><span className="text-xs text-slate">{localBrands.length} brands</span></div>
             <ul className="fin-area-brand-grid grid gap-2 sm:grid-cols-2" data-testid="city-brand-links">
@@ -355,5 +357,5 @@ export function CityPage() {
   const res = useResource(loaders.city(state.toUpperCase(), city));
   if (res.status !== "success") return <Loading />;
   if (!res.data.overview) return <div className="fin-container py-20"><EmptyState title={`No markets found for this city in ${stateName(state)}.`} testId="city-not-found" /></div>;
-  return <AreaView overview={res.data.overview} registry={res.data.registry} cityBrands={res.data.cityBrands} partnerCityEvidence={res.data.partnerCityEvidence} cityContent={res.data.cityContent} namedAreas={res.data.namedAreas||[]} zipDeepDive={res.data.zipDeepDive} censusGuide={res.data.censusGuide} citySupplement={res.data.citySupplement} kind="city" />;
+  return <AreaView overview={res.data.overview} registry={res.data.registry} cityBrands={res.data.cityBrands} partnerCityEvidence={res.data.partnerCityEvidence} cityContent={res.data.cityContent} namedAreas={res.data.namedAreas||[]} zipDeepDive={res.data.zipDeepDive} censusGuide={res.data.censusGuide} citySupplement={res.data.citySupplement} localNetworkRows={res.data.localNetworkRows} localShoppingZips={res.data.localShoppingZips} kind="city" />;
 }
