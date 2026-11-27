@@ -12,7 +12,7 @@ export const BUYER_INTENTS = {
   moving: {
     title: "Find internet for your new home",
     eyebrow: "Moving or relocating",
-    description: "Compare providers serving the area around your new address and plan your next internet connection.",
+    description: "Compare internet and WiFi providers at your new address, plan installation, and decide whether to transfer or switch service.",
     prompt: "Search your destination",
     details: [
       ["Check the new location first", "Your current provider may not serve your new home. Compare the networks reported at the destination before deciding whether to transfer or switch."],
@@ -32,14 +32,14 @@ export const BUYER_INTENTS = {
     ],
   },
   disconnected: {
-    title: "Find another internet connection in your area",
+    title: "Need internet now? Find your next connection",
     eyebrow: "Service disconnected or unavailable",
-    description: "Explore other networks reported near your home and find your next step without waiting on a callback.",
+    description: "Find local internet options for a new connection, self-installation or the earliest available technician appointment.",
     prompt: "Search your location",
     details: [
       ["Check whether it's a temporary outage", "If your service stopped unexpectedly, check your provider's outage status and account details first."],
       ["Find a different network", "A second provider may offer cable, fiber, wireless or satellite internet where your previous service was unavailable. Check your exact address before relying on an alternative."],
-      ["Confirm timing and requirements", "Before switching, check installation or activation timing, any upfront charges and the provider's account requirements. Same-day service is not guaranteed."],
+      ["Confirm timing and requirements", "Ask about self-install kits, pickup or shipping, earliest technician appointments, and upfront charges. Compare wireless gateways when available. Same-day service depends on eligibility and equipment."],
     ],
   },
 };

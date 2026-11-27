@@ -88,12 +88,12 @@ export default function ExplorePage({mode="find"}) {
   const [showMap,setShowMap] = useState(false);
   const coverage=mode==="explore";
   return <>
-    <Seo title={coverage?"Explore Internet Coverage by Location":"Find Internet Near You"} description="Browse internet providers by city, ZIP code or address." path={`/${mode}`} />
+    <Seo title={coverage?"Explore Internet Coverage by Location":"Internet Providers by Address or ZIP Code | Check Availability"} description={coverage?"Explore reported internet network coverage by city and ZIP code.":"Find internet providers for your address or ZIP code, compare local WiFi plans and request service."} path={`/${mode}`} />
     <section className="fin-national-hero bg-ink text-white py-12 sm:py-20"><div className="fin-container max-w-4xl">
       <p className="text-sm font-semibold text-electric">{coverage?"Local internet coverage":"Find your next internet plan"}</p>
-      <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl" style={{color:'#fff'}}>{coverage?"Explore internet coverage":"Find internet at your address"}</h1>
+      <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl" style={{color:'#fff'}}>{coverage?"Explore internet coverage":"Find internet providers by address or ZIP code"}</h1>
       <div className="mt-6 rounded-xl bg-white p-4 text-ink sm:p-5"><LocationSearch variant="hero" defaultValue={params.get('q')||''} buttonLabel="Find Internet" testPrefix={`${mode}-search`} /></div>
-      <div className="mt-5 flex flex-wrap gap-5"><Link className="font-semibold text-white underline underline-offset-4" to="/providers">Browse providers</Link><Link className="font-semibold text-white underline underline-offset-4" to="/compare">Compare providers</Link></div>
+      {!coverage&&<p className="mt-4 text-sm text-slate-200">Enter your service address to explore local network options and plan examples. Confirm exact availability with the provider before ordering.</p>}<div className="mt-5 flex flex-wrap gap-5"><Link className="font-semibold text-white underline underline-offset-4" to="/providers">Browse providers</Link><Link className="font-semibold text-white underline underline-offset-4" to="/compare">Compare providers</Link></div>
     </div></section>
     <section className="fin-container py-10 sm:py-14"><h2 className="fin-h2">Browse internet by state</h2><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{Object.entries(US_STATES).sort((a,b)=>String(a[1]).localeCompare(String(b[1]))).map(([code,name])=><Link key={code} to={`/internet/${code.toLowerCase()}`} className="rounded-lg border border-line bg-white px-4 py-3 font-semibold text-ink hover:border-electric">{name}</Link>)}</div>
     {coverage&&<div className="fin-coverage-note"><h2>Interactive coverage map</h2><p>Explore reported network coverage on the map, or choose a state above for local providers and plans.</p><button type="button" onClick={()=>setShowMap(v=>!v)} className="fin-btn-secondary mt-8" aria-expanded={showMap}><MapPinned size={18} aria-hidden="true"/> {showMap?'Close interactive map':'Open interactive map'}</button></div>}</section>

@@ -41,9 +41,9 @@ export function HomeHero() {
             <div className="fin-home-search-panel fin-map-hero-panel pointer-events-auto bg-white px-1 py-5 sm:px-3 sm:py-8 lg:w-[min(620px,43vw)] lg:max-w-[calc(100vw-72px)] lg:rounded-[28px] lg:p-10 animate-rise">
               <p className="fin-eyebrow">Internet shopping made simple</p>
               <h1 id="home-h1" className="mt-3 font-display text-[clamp(2.05rem,4.3vw,3.9rem)] lg:text-[clamp(2.1rem,3.65vw,3.7rem)] font-extrabold leading-[1.04] tracking-tight text-ink">
-                Find Internet Providers <span className="text-electric">Near You.</span>
+                Find Internet Providers <span className="text-electric">in Your Area.</span>
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-slate sm:text-lg">Compare internet plans, prices and local providers. Find a connection that fits your home.</p>
+              <p className="mt-4 text-base leading-relaxed text-slate sm:text-lg">Compare home internet and WiFi plans, prices and local providers. Find a connection that fits your home.</p>
               <div className="mt-4 sm:mt-6"><LocationSearch variant="hero" autoFocus={false} placeholder="Enter address, city or ZIP" buttonLabel="See My Options" testPrefix="home-search" /></div>
               <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold">
                 <Link className="fin-link" to="/providers">Browse providers →</Link>
