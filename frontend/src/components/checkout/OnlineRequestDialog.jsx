@@ -90,6 +90,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
           ...form,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,
           planId:selected?.planId||null,planName:selected?.name||"",
+          request_program_id:selected?.programId||initialProgram||"",
           install_date:form.installDate,source:"FindInternetNow",
           request_origin:attribution.entryPoint, map_assisted:attribution.mapAssisted, request_device:attribution.device,
           request_comparison_a:attribution.compareA||"", request_comparison_b:attribution.compareB||"",

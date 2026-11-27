@@ -53,7 +53,16 @@ with sync_playwright() as p:
     if path=='/zip/45240':
      action=page.locator('[data-orderable=true] button[data-testid$="-order"]').first
      if action.count():
-      action.click();dialog=page.get_by_test_id('online-request-dialog');dialog.wait_for();assert dialog.get_by_test_id('request-provider').is_visible();assert dialog.get_by_test_id('request-next').is_enabled();dialog.get_by_test_id('request-next').click();dialog.get_by_test_id('request-step-person').wait_for();assert not dialog.get_by_test_id('request-next').is_enabled();page.keyboard.press('Escape');dialog.wait_for(state='hidden');row['checkout']='selection and contact validation passed; no submission'
+      action.click();dialog=page.get_by_test_id('online-request-dialog');dialog.wait_for();assert dialog.get_by_test_id('request-provider').is_visible();assert dialog.get_by_test_id('request-next').is_enabled();dialog.get_by_test_id('request-next').click();dialog.get_by_test_id('request-step-person').wait_for();assert not dialog.get_by_test_id('request-next').is_enabled()
+      # Synthetic values only. A page-level route intercepts POST before it reaches any server.
+      for field,value in [('request-name','Synthetic Test'),('request-email','audit@example.invalid'),('request-phone','5135550100'),('request-street','123 Example Road'),('request-zip','45240')]:dialog.get_by_test_id(field).fill(value)
+      dialog.get_by_label('City',exact=True).fill('Cincinnati');dialog.get_by_label('State',exact=True).fill('OH');dialog.get_by_test_id('request-next').click();dialog.get_by_test_id('request-step-confirm').wait_for();submit=dialog.get_by_test_id('request-submit');assert not submit.is_enabled();dialog.get_by_test_id('request-consent').check();assert submit.is_enabled()
+      attempts=[]
+      def mock_order(route):
+       payload=route.request.post_data_json;attempts.append(payload);assert not any(re.search(r'(?:ssn|social.?security|pin|password)',key,re.I) for key in payload);assert payload.get('consent') is True and payload.get('email')=='audit@example.invalid';assert 'request_program_id' in payload
+       if len(attempts)==1:route.fulfill(status=503,json={'status':'error','message':'Synthetic temporary failure'})
+       else:route.fulfill(status=202,json={'status':'request_received','receipt':'FIN-AUDIT000','sheet_acknowledged':True})
+      page.route(base+'/api/order-request',mock_order);submit.click();dialog.get_by_test_id('request-error').wait_for();submit.click();dialog.get_by_test_id('request-received').wait_for();assert len(attempts)==2;page.unroute(base+'/api/order-request',mock_order);page.keyboard.press('Escape');dialog.wait_for(state='hidden');row['checkout']='synthetic selection, validation, error recovery and confirmation passed; no live submission'
      else:row['checkout']='not exercised: no eligible internal request button';raise AssertionError(row['checkout'])
     page.screenshot(path=str(out/f'{width}-{path.strip("/").replace("/","-") or "home"}.png'),full_page=True,timeout=45000)
     assert not errors,errors;row['status']='pass'

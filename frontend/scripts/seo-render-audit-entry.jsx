@@ -60,3 +60,16 @@ export function expectedContent(route,page){
  }else if(key.startsWith('compare:')&&d.pa&&d.pb){ids.push('compare-matchup-hero',`compare-plans-${d.pa.id}`,`compare-plans-${d.pb.id}`);}
  return {ids: [...new Set(ids)],links:[...new Set(links)],textById};
 }
+
+/** Check the actual route loader and source data without building another HTML document. */
+export async function auditRouteDestination(path){
+ const l=loaderForPath(path);if(!l)return false;const d=await l.load(),k=l.key;
+ if(k.startsWith('zip:'))return ['success','partial'].includes(d.market?.status);
+ if(k.startsWith('city:')||k.startsWith('state:'))return Boolean(d.overview);
+ if(k.startsWith('namedArea:'))return Boolean(d.area);
+ if(k.startsWith('providerCity:')||k.startsWith('providerState:'))return Boolean(d.record&&d.profile);
+ if(k.startsWith('provider:'))return Boolean(d.profile);
+ if(k.startsWith('article:'))return Boolean(d.article);
+ if(k.startsWith('compare:')&&k!=='compare::')return Boolean(d.pa&&d.pb&&d.pa.id!==d.pb.id);
+ return true;
+}
