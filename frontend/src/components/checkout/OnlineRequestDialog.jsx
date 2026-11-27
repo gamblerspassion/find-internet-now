@@ -1,3 +1,5 @@
+import "./OnlineRequestDialog.css";
+import { ProviderMark } from "@/components/providers/ProviderMark";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -6,7 +8,7 @@ import { getMarketOffers } from "@/data";
 import { shopEvent, currentShopAttribution, currentShopSession } from "@/analytics/shopEvents.mjs";
 import { getAddressDraft, forgetAddressDraft } from "@/data/client/addressDraft.mjs";
 import { getProviderPlanExamples, mergeRequestPlans } from "@/content/providerPlans.mjs";
-import { scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit } from "@/content/requestOfferScope.mjs";
+import { scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope } from "@/content/requestOfferScope.mjs";
 import { needForIntent } from "@/content/requestIntent.mjs";
 import { customerPlanTerms, customerPlanPrice } from "@/content/customerPlanPresentation.mjs";
 import OptionalServiceInterests, { emptyAdditionalServices } from "./OptionalServiceInterests";
@@ -56,9 +58,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const selectedProviderId=form.providerId||"";
   const activeOffer=offers.find(p=>p.providerId===selectedProviderId)||null;
   const sameMarket=sameRequestMarket(zip,state,form.zip,form.state);
-  const initialSnapshot = selectedProviderId === providerId && activeOffer === offer;
-  const initialProgram=(sameMarket || initialSnapshot || (!zip && !form.zip && selectedProviderId===providerId)) ? offer?.programId : null;
-  const selectedTechnology=activeOffer?.technology || ((sameMarket || initialSnapshot || (!zip && !form.zip)) && selectedProviderId===providerId ? offer?.technology : null);
+  const {programId:initialProgram,technology:selectedTechnology}=requestProgramScope({selectedId:selectedProviderId,initialId:providerId,activeOffer,initialOffer:offer,sameMarket,initialZip:zip,zip:form.zip});
   const plans=useMemo(() => {
     const partnerPlans = selectedProviderId ? getProviderPlanExamples(selectedProviderId, form.state, selectedTechnology).filter(
       p => initialProgram ? p.programId === initialProgram : (!activeOffer?.programId || p.programId === activeOffer.programId)
@@ -105,15 +105,15 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     finally{submitting.current=false;setBusy(false);}
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
-    <DialogContent className="fin-request-dialog max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
+    <DialogContent className="fin-request-dialog fin-request-dark max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
       <DialogHeader>
         <DialogTitle className="font-display text-2xl font-bold text-ink">{provider ? `Start order — ${provider}` : 'Start your internet order'}</DialogTitle>
-        <DialogDescription>Choose your internet option and enter your service address. Submit your order request so our team can confirm service, pricing and installation with you.</DialogDescription>
+        <DialogDescription>Find Internet Now will confirm your plan, price and installation details.</DialogDescription>
       </DialogHeader>
       {result?.ok?<div role="status" className="rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
         <h3 className="mt-2 font-display text-xl font-extrabold text-ink">Your request was sent</h3>
-        <p className="mt-2 text-sm text-slate">Your order request has been received. Our team will confirm available plans, pricing and installation details with you.</p>
+        <p className="mt-2 text-sm text-slate">We’ll contact you to confirm your plan, price and installation.</p>
         <p className="mt-3 text-sm font-semibold text-electric-deep">Reference: {result.receipt}</p>
         {(result.mobile||result.security)&&<p className="mt-2 text-sm text-slate">You also requested information about {result.mobile&&result.security ? "wireless phone plans and home security" : result.mobile ? "wireless phone plans" : "home security"}.</p>}
       </div>:<form className="mt-2 space-y-4" onSubmit={submit} data-testid="online-request-form">
@@ -122,7 +122,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {[[1,"Provider & plan"],[2,"Your details"],[3,"Confirm"]].map(([n,label])=><li key={n} aria-current={step===n?"step":undefined} className={`rounded px-1.5 py-2 ${step>=n?"bg-ice text-electric-deep":"bg-mist text-slate"}`}>{n}. {label}</li>)}
         </ol>
         {step===1&&<div className="space-y-3" data-testid="request-step-provider">
-          <p className="text-sm text-slate">Choose your preferred plan and enter the address where you need internet service.</p>
+          
           <label className="block text-sm font-semibold text-ink">Provider
             <select className={field} value={selectedProviderId} onChange={e=>setForm(f=>({...f,providerId:e.target.value,planId:"",consent:false}))} data-testid="request-provider">
               <option value="">Not sure — help me choose</option>
@@ -131,20 +131,19 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             </select>
           </label>
           {loading&&<p className="text-xs text-slate" role="status">Finding internet plan options for ZIP {form.zip}…</p>}
-          {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan (optional)
+          {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
             <select className={field} value={form.planId} onChange={set("planId")} data-testid="request-plan">
               <option value="">Please recommend a plan</option>
-              {plans.map(p=><option key={p.planId} value={p.planId}>{p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? " — check price" : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
+              {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? " — check price" : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
             </select>
-          </label>:<p className="rounded bg-ice px-3 py-2 text-sm text-ink">Not seeing a plan you like? We can help you find the right internet option for your home.</p>}
-          {plans.length>0 && <p className="text-xs text-slate">Check your address for available plans and offers.</p>}
-          {selected&&<p className="rounded bg-ice px-3 py-2 text-xs text-slate">{selected.name}{selected.priceMonthly!=null && !selected.isHistoricalExample ? <> · {selected.marketSpecificPromotion ? "Select-market offer" : "Plan price"} <strong>${selected.priceMonthly}/mo</strong></>:null}. {selected.marketSpecificPromotion ? "Select-market promotion (address verification required)." : "We’ll check your address and follow up."}</p>}
+          </label>:<p className="rounded bg-ice px-3 py-2 text-sm text-ink">We can recommend a plan for your address.</p>}
+          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="lg"/><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market offer</span>}</div><strong className="fin-request-plan-price">{!selected.isHistoricalExample&&customerPlanPrice(selected.priceMonthly)||"Confirm price"}</strong>{!selected.isHistoricalExample&&customerPlanTerms(selected.terms)&&<p className="fin-request-plan-terms">{customerPlanTerms(selected.terms)}</p>}</div>}
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
         </div>}
         {step===2&&<div className="space-y-3" data-testid="request-step-person">
-          <p className="text-sm text-slate">Where should we check internet service?</p>
+          
           <label className="block text-sm font-semibold text-ink">Full name<input value={form.name} onChange={set("name")} required maxLength={100} autoComplete="name" className={field} data-testid="request-name" /></label>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">Email<input type="email" value={form.email} onChange={set("email")} required maxLength={150} autoComplete="email" className={field} data-testid="request-email" /></label>
@@ -188,11 +187,11 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         {result&&!result.ok&&<p role="alert" className="rounded border border-red-700 bg-red-50 px-3 py-2 text-sm text-ink" data-testid="request-error">{result.message}</p>}
         <div className="fin-request-actions flex gap-2">
           {step>1&&<button type="button" className="fin-btn-secondary flex min-h-11 items-center gap-1 px-4" onClick={back} disabled={busy}><ArrowLeft className="h-4 w-4"/> Back</button>}
-          {step<3?<button type="button" onClick={next} disabled={step===2&&!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-next">{step===1?"Continue to your details":"Review & confirm"}<ArrowRight className="h-4 w-4"/></button>
-            :<button type="submit" disabled={busy||!form.consent||!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit my internet request"}</button>}
+          {step<3?<button type="button" onClick={next} disabled={step===2&&!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-next">{step===1?"Continue":"Review request"}<ArrowRight className="h-4 w-4"/></button>
+            :<button type="submit" disabled={busy||!form.consent||!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
         </div>
         {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-btn-secondary flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
-        <p className="text-xs text-dim">Offers, speeds and promotional prices may vary at your address.</p>
+        <p className="text-xs text-dim">Plans and prices vary by address.</p>
       </form>}
     </DialogContent>
   </Dialog>;

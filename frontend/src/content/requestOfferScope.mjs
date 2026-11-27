@@ -14,3 +14,9 @@ export function scopedRequestOffers({offer,feed,initialZip,initialState,zip,stat
 export function requestProviderName({selectedId,initialId,initialName,activeOffer}={}){return activeOffer?.providerName||(selectedId&&selectedId===initialId?initialName:'')||selectedId||'Not sure';}
 export function canSubmitRequest({step,busy,completeContact,consent}={}){return step===3&&!busy&&completeContact===true&&consent===true;}
 export function planAfterMarketEdit({initialZip,initialState,initialPlanId,planId,offer,state}={}){if(!stateMatches(initialState,state)||initialZip)return '';const plan=offer?.plans?.find(p=>p.planId===planId);return plan&&planId===initialPlanId&&!plan.sellable&&!plan.isDemo?planId:'';}
+
+/** A provider switch must never inherit the previous provider's program or technology. */
+export function requestProgramScope({selectedId,initialId,activeOffer,initialOffer,sameMarket,initialZip,zip}={}) {
+ const useInitial=Boolean(selectedId && selectedId===initialId && (sameMarket || activeOffer===initialOffer || (!initialZip&&!zip)));
+ return {programId:activeOffer?.programId || (useInitial?initialOffer?.programId:null) || null,technology:activeOffer?.technology || (useInitial?initialOffer?.technology:null) || null};
+}
