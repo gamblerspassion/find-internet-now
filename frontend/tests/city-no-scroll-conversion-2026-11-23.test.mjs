@@ -41,7 +41,7 @@ test('city hero has offers left of map and unobtrusive floating search; ZIP hero
  assert.match(shared,/fin-city-location-popover/);
  assert.match(area,/selectedZip=\{selectedZip\} onClearZip/);
  assert.match(cityOffers,/className="fin-city-hero-offer-list"/);
- assert.match(cityOffers,/Order \{program.name\}/);
+ assert.match(cityOffers,/>Start Order <ArrowRight/);assert.match(cityOffers,/aria-label=\{`Start order — \$\{program.name\}`\}/);
  assert.match(cityOffers,/onChoose\(selected, display\.planId/);
  assert.match(cityOffers,/program\.checkoutHref/);
  assert.match(css,/\.fin-city-location-popover\s*\{position:absolute/);

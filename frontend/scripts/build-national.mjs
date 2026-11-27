@@ -28,6 +28,7 @@ exec('node',['scripts/build-seo-publication.mjs','--audit-only']);
 exec('node',['scripts/build-locked-source-review.mjs']);
 exec('node',['scripts/build-locked-publication-plan.mjs']);
 const release=assertPublicationBuild();
+exec('npm',['run','build:shopping-index']);
 fs.renameSync(data,temp);
 try{exec('npm',['run','build:spa']);}
 finally{fs.renameSync(temp,data);}

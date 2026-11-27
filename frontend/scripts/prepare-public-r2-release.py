@@ -5,10 +5,10 @@ Every *.json and research dataset *.csv is gzip-compressed deterministically;
 R2 object names retain original extensions, Worker sets HTTP Content-Encoding:gzip.
 """
 from __future__ import annotations
-import argparse, gzip, hashlib, json, pathlib, csv, zipfile, io, time
+import argparse, gzip, hashlib, json, pathlib, csv, zipfile, io, time, subprocess
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE=ROOT/'public/data'
-INCLUDE={'markets','page-blueprints','overviews','lookup','providers','commercial-candidates','commercial','shopping-guidance','editorial','seo','provider-cities','provider-states','research','geo','offers','city-research','city-zip-deepdives','named-local-areas','neighborhood-research','national-city-first','phase2-census-guides','phase2-additional-guides','phase2-city-supplements','phase3-neighborhoods'}
+INCLUDE={'local-shopping','markets','page-blueprints','overviews','lookup','providers','commercial-candidates','commercial','shopping-guidance','editorial','seo','provider-cities','provider-states','research','geo','offers','city-research','city-zip-deepdives','named-local-areas','neighborhood-research','national-city-first','phase2-census-guides','phase2-additional-guides','phase2-city-supplements','phase3-neighborhoods'}
 FORBIDDEN={'internal_sales_rank','upstream','commission','commission_amount','password','secret_key','api_key','agent_id','private_note'}
 
 def check_candidate(path,data):
@@ -28,6 +28,7 @@ def check_candidate(path,data):
 
 def run(output,release):
     if not release or not all(c.isalnum() or c in '._-' for c in release):raise ValueError('Invalid immutable release id')
+    subprocess.run(['node','--experimental-strip-types','scripts/build-local-shopping-index.mjs'],cwd=ROOT,check=True)
     prefix=f'site/fin-data/releases/{release}/data'
     entries=[]
     output.parent.mkdir(parents=True,exist_ok=True)

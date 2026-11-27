@@ -58,7 +58,7 @@ export function scopeZipMarketingResult(result,zip) {
     registry:Object.fromEntries(Object.entries(result.registry||{}).filter(([key,row])=>key!=='spectrum'&&!matchesBrand(row)))};
 }
 export function scopeCityBrands(brands,state,citySlug) {
-  if (spectrumCityIsInSalesMarket(state,citySlug)) return brands || {};
+  if (spectrumCityIsInSalesMarket(state,citySlug) || (String(state).toUpperCase()==='OH' && (brands?.spectrum?.reported_zips||[]).some(spectrumReportedZipIsInSalesMarket))) return brands || {};
   return Object.fromEntries(Object.entries(brands||{}).filter(([id])=>id!=='spectrum'));
 }
 export function scopePartnerCityEvidence(programs,state,citySlug) {
@@ -66,7 +66,7 @@ export function scopePartnerCityEvidence(programs,state,citySlug) {
 }
 export function scopeAreaOverview(overview,kind) {
   if (!overview) return overview;
-  const allowed=kind==='city' && spectrumCityIsInSalesMarket(overview.state,overview.citySlug);
+  const allowed=kind==='city' && (spectrumCityIsInSalesMarket(overview.state,overview.citySlug) || (String(overview.state).toUpperCase()==='OH' && (overview.zips||[]).some(z=>spectrumReportedZipIsInSalesMarket(z.zip))));
   if (allowed)return overview;
   return {...overview,
     networkRollup:(overview.networkRollup||[]).filter(n=>!matchesBrand(n)),

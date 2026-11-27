@@ -44,7 +44,7 @@ export default function NamedLocalAreaPage() {
   const mappedBoundaryDescription=a.phase1Identity?.municipalBoundaryDescription||a.phase1Identity?.associationBoundaryDescription||a.phase1Identity?.censusPlaceBoundaryDescription||'';
   const correctedCityOutline=a.phase1Identity?.correctedCityBoundaryEvidence?.sourcePointInside === true ? a.phase1Identity.correctedCityBoundaryEvidence : null;
   const associationFootprint=Boolean(a.phase1Identity?.associationBoundaryDescription);
-  const mappedAreaZipLabel=associationFootprint ? 'Nearby ZIP areas' : a.phase1Identity?.censusPlaceBoundaryDescription ? 'Nearby ZIP areas' : mappedBoundaryDescription ? 'Nearby ZIP areas' : 'Nearby ZIP areas';
+  const mappedAreaZipLabel=associationFootprint ? 'ZIP areas overlapping this community' : 'Nearby ZIP areas';
   const separateCensusPlace=['MATCHED_CENSUS_PLACE_SEPARATE_IDENTITY_REVIEW','CONFIRMED_2025_SEPARATE_CENSUS_PLACE_WITH_2025_TILE'].includes(a.censusPlaceIdentityStatus);
   const historicMergedCommunity=a.censusPlaceIdentityStatus==='HISTORIC_PLACE_2020_CONSOLIDATED_INTO_CURRENT_CITY';
   const path=a.url;

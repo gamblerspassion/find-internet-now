@@ -89,3 +89,6 @@ android-sdk/
 credentials.json
 *.key
 .credentials
+
+# Reproducible compact shopping index (generated before dev/build/R2 packaging)
+/frontend/public/data/local-shopping/

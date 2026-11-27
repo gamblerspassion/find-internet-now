@@ -9,11 +9,24 @@ export function neighborhoodShoppingZips(area) {
   const evidence=[x.verifiedNeighborhoodZctaOverlap,x.verifiedCensusPlaceZctaOverlap,x.verifiedAssociationZctaOverlap,x.verifiedSourcePointZctas].find(z=>z?.length);
   return validLocalZips(evidence || (!outside&&x.safeOriginalPointCamera?area.associatedZips:[]));
 }
+/** A territory-review flag cannot expand existing sales scope. Spectrum uses the owner-approved Ohio ZIP allowlist. */
+export function localCandidateAllowed(candidate,state,zip) {
+  const p=getProgramByName(candidate?.provider);
+  if(!p||candidate.address_qualified!==false||!paidProgramInScope(p,state))return false;
+  if(p.id==='spectrum')return String(state).toUpperCase()==='OH'&&SPECTRUM_METRO_ZIPS.has(zip);
+  return candidate.status!=='territory_review_required';
+}
+/** Choose dominant reported cable/fiber reach, not a minor fiber observation. */
+export function correctSpectrumTechnology(candidates=[],networks=[]) {
+  const best=networks.filter(n=>n.providerId==='spectrum'&&['fiber','cable'].includes(n.technology)&&Number.isFinite(n.reportedCoveragePct)).sort((a,b)=>b.reportedCoveragePct-a.reportedCoveragePct || Number(b.technology==='cable')-Number(a.technology==='cable'))[0];
+  return candidates.map(c=>getProgramByName(c.provider)?.id==='spectrum'&&best?{...c,technology:best.technology}:c);
+}
 export function localNetworkRows(markets, brands={}) {
   const aliases=new Map(Object.entries(brands||{}).flatMap(([id,b])=>(b.operator_ids||[]).map(op=>[op,{id,name:b.name}])));
   const rows=[];
   for(const market of markets||[])for(const n of market?.networks||[]){
     if(!n.providerId || !n.technology)continue;
+    if(n.providerId==='spectrum' && !SPECTRUM_METRO_ZIPS.has(market.zip))continue;
     const brand=aliases.get(n.providerId);
     rows.push({zip:market.zip,id:n.providerId,brandId:brand?.id||null,name:n.providerId==='att_air'?'AT&T Internet Air':brand?.name||n.providerName,technology:n.technology,maxDownMbps:n.maxDownMbps??null,reach:n.reportedCoveragePct??null});
   }
@@ -47,7 +60,7 @@ export function reconcileAreaPrograms(_legacy={},zipFeeds=[],state=''){
     if(String(data?.state||'').toUpperCase()!==String(state).toUpperCase())continue;
     for(const candidate of data.candidates||[]){
       const p=getProgramByName(candidate.provider);
-      if(!p||candidate.address_qualified!==false||!paidProgramInScope(p,state))continue;
+      if(!localCandidateAllowed(candidate,state,zip))continue;
       if(p.id==='starlink'&&!getPublicCheckoutHref(p,candidate))continue;
       if(p.id==='spectrum'&&(String(state).toUpperCase()!=='OH'||!SPECTRUM_METRO_ZIPS.has(zip)))continue;
       const technology=commercialTechnology(candidate.technology);

@@ -47,7 +47,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
     <div className="fin-results-shopping fin-map-hero-shopping" data-testid="zip-shopping-results">
       {requestedBrand && <div className="fin-results-requested" data-testid="zip-requested-provider-action">
         <strong>Looking for {requestedProviderName}?</strong>
-        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">Start Order</button>
+        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">{options.some(o=>o.providerId===requestedProviderActionId&&(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref))?"Start Order":"Check Availability"}</button>
       </div>}
       {!hasOrderable && <div className="fin-results-no-offers" data-testid="zip-request-without-networks">
         <h2>Let's find an internet option for you</h2>

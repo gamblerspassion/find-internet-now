@@ -14,7 +14,7 @@ const source=p=>fs.readFileSync(path.join(root,p),'utf8');
 function loadShoppingAdapter(){
   const js=ts.transpileModule(source('src/data/adapters/shoppingAdapter.ts'),{fileName:'shoppingAdapter.ts',compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const module={exports:{}};
-  vm.runInNewContext(js,{exports:module.exports,module,require:(id)=>id.startsWith('../commercial/') ? require('../src/data/commercial/'+id.split('/').at(-1)) : require(id)});
+  vm.runInNewContext(js,{exports:module.exports,module,require:(id)=>id.startsWith('../commercial/') ? require('../src/data/commercial/'+id.split('/').at(-1)) : id.startsWith('../../content/') ? require('../src/content/'+id.split('/').at(-1)) : require(id)});
   return module.exports;
 }
 

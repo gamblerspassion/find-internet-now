@@ -21,8 +21,8 @@ test('all 18 approved comparison pages are represented by editorial provider pai
 test('the comparison directory displays two real brand marks, not just text labels',()=>{
   assert.match(source,/compare-approved-pairs/);
   assert.match(source,/fin-matchup-discovery-brands/);
-  assert.match(source,/ProviderMark profile=\{\{id:a,name:nameA\}\}/);
-  assert.match(source,/ProviderMark profile=\{\{id:b,name:nameB\}\}/);
+  assert.match(source,/ProviderMark profile=\{providers.find\(p=>p.id===a\)\|\|\{id:a,name:nameA\}\}/);
+  assert.match(source,/ProviderMark profile=\{providers.find\(p=>p.id===b\)\|\|\{id:b,name:nameB\}\}/);
 });
 test('the index uses the existing provider logo pipeline for all approved matchups',()=>{
   const brandIds=new Set(approved.flatMap(route=>route.replace('/compare/','').split('-vs-')));

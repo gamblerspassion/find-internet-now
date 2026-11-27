@@ -1,4 +1,5 @@
-import { validLocalZips, neighborhoodShoppingZips, localNetworkRows, reconcileAreaPrograms } from "../content/localProviderVisibility.mjs";
+import { readLocalShoppingIndex } from "../content/localShoppingIndex.mjs";
+import { validLocalZips, neighborhoodShoppingZips, localNetworkRows, reconcileAreaPrograms, correctSpectrumTechnology } from "../content/localProviderVisibility.mjs";
 import {extendZipResearch} from "../content/phase4ZipTransfer.mjs";
 import {getPhase4TransferZips} from "./adapters/phase4ZipTransferAdapter.mjs";
 import {scopeRepairedCityResearch} from '../content/cityDecisionResearch.mjs';
@@ -32,6 +33,11 @@ import { getMarketByZip, getMarketOffers, getProviderRegistry, getLookupIndex, l
 const getRawZipResearch = async zip => marketData(await getMarketByZip(zip))?.source;
 async function loadLocalShopping(zips,state,legacy={}) {
   const list=validLocalZips(zips);
+  if(!list.length)return {localNetworkRows:[],localShoppingZips:[],partnerCityEvidence:{}};
+  // One state summary rather than repeated large research-shard fetches. Fall back safely for older data deployments.
+  const summary=await getJson(joinUrl(siteConfig.marketDataBaseUrl,`local-shopping/${state}.json`)).catch(()=>null);
+  const compact=readLocalShoppingIndex(summary,list,state);
+  if(compact)return compact;
   const brands=await getConsumerBrands();
   const networks=[], feeds=[];
   // Bound concurrent shard requests; return only compact display evidence to SSR.
@@ -40,11 +46,7 @@ async function loadLocalShopping(zips,state,legacy={}) {
     const results=await Promise.all(batch.map(async zip=>{
       const [marketResult,data]=await Promise.all([getMarketByZip(zip),getCommercialCandidates(zip)]);
       const market=marketData(marketResult);
-      const candidates=(data?.candidates||[]).map(c=>{
-        if(c.provider!=='Spectrum' || !/fib.*cable|cable.*fib/i.test(c.technology))return c;
-        const strongest=(market?.networks||[]).filter(n=>n.providerId==='spectrum'&&['fiber','cable'].includes(n.technology)).sort((a,b)=>(b.reportedCoveragePct??-1)-(a.reportedCoveragePct??-1))[0];
-        return strongest?{...c,technology:strongest.technology}:c;
-      });
+      const candidates=correctSpectrumTechnology(data?.candidates||[],market?.dataStatus==='DIRECT'&&!market.isFixture?market.networks:[]);
       return {zip,market,data:{...data,candidates}};
     }));
     networks.push(...localNetworkRows(results.map(r=>r.market).filter(m=>m?.state===state && !m.isFixture && m.dataStatus==="DIRECT"),brands));
@@ -105,7 +107,7 @@ export const loaders = {
     const [overview, registry, providerCityIndex, partnerCityEvidence, cityContent, censusGuide, citySupplement] = await Promise.all([getCityOverview(st, slug), getProviderRegistry(), getProviderCityIndexForState(st), getPartnerCityEvidence(st, slug), getCityResearch(st, slug), getPhase2CensusCity(st, slug), getPhase2CitySupplement(st, slug)]);
     const priorTransferZips=await getPhase4TransferZips(st,`/internet/${st.toLowerCase()}/${slug}`);
     const transferZips=censusGuide?.independentPlaceReclassification ? [...new Set([...priorTransferZips,...(censusGuide.profiles||[]).filter(p=>p.mapped2025PlaceOverlap===true).map(p=>p.zip)])] : priorTransferZips;
-    if (censusGuide?.newOverview) return { overview:censusGuide.overview, registry, cityBrands:{}, ...await loadLocalShopping((censusGuide.profiles||[]).filter(p=>p.mapped2025PlaceOverlap===true).map(p=>p.zip),st), cityContent:null, namedAreas:await getCityNamedAreaIndex(st,slug), zipDeepDive:await extendZipResearch({name:censusGuide.overview.city,zips:transferZips,getRaw:getRawZipResearch}), censusGuide, citySupplement };
+    if (censusGuide?.newOverview) return { overview:censusGuide.overview, registry, cityBrands:{}, partnerCityEvidence:{}, localShoppingZips:[], localNetworkRows:[], cityContent:null, namedAreas:await getCityNamedAreaIndex(st,slug), zipDeepDive:await extendZipResearch({name:censusGuide.overview.city,zips:transferZips,getRaw:getRawZipResearch}), censusGuide, citySupplement };
     const singleZip=cityContent?.residential_zip_count===1 ? cityContent.local_areas?.[0]?.zip : null;
     const singleZipResearch=async()=>{
       if(!singleZip||!overview?.zips?.some(z=>z.zip===singleZip))return null;

@@ -49,6 +49,6 @@ test('association/HOA map shapes cannot be impersonated by unverified features o
 });
 test('association-specific visible map copy distinguishes ZIP scope and map source attribution',()=>{
  const ui=fs.readFileSync(path.join(R,'src/pages/Area/NamedLocalAreaPage.jsx'),'utf8');
- assert.match(ui,/associationBoundaryDescription/);assert.match(ui,/Association footprint ZIP overlaps/);
+ assert.match(ui,/associationBoundaryDescription/);assert.match(ui,/ZIP areas overlapping this community/);
  assert.match(ui,/verifiedAssociationZctaOverlap/);assert.match(ui,/View geographic boundary source/);
 });
