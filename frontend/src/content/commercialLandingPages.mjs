@@ -43,7 +43,7 @@ export const COMMERCIAL_LANDINGS = {
       "cheapest internet in my area"
     ],
     "sectionHeadings": {
-      "shopping": "Compare cheap internet plans under $50",
+      "shopping": "Compare cheap internet plans at $50 or less",
       "buying": "How to find affordable internet without overpaying",
       "research": "Affordable internet: local network competition",
       "faq": "Cheap internet FAQs"

@@ -1,0 +1,12 @@
+import {useState} from 'react';
+import {Link} from 'react-router-dom';
+import {US_STATES} from '@/config/states';
+import data from '@/content/commercialResearch.json';
+import {RESEARCH_METRICS,researchMetric} from '@/content/researchExplorer.mjs';
+const fmt=n=>n.toLocaleString('en-US');
+export function NationalResearchExplorer(){
+ const [metric,setMetric]=useState('fiber'),[state,setState]=useState('');
+ const result=researchMetric(data,metric,state),national=researchMetric(data,metric);
+ const rows=state?[{label:US_STATES[state]||state,...result},{label:'Nationwide',...national}]:[{label:'Nationwide',...national}];
+ return <section className="fin-research-explorer" aria-labelledby="national-research-explorer-title" data-testid="national-research-explorer"><div className="fin-container"><div className="fin-research-explorer-head"><div><p className="fin-eyebrow">Original broadband intelligence</p><h2 id="national-research-explorer-title">Compare broadband network reports by state</h2><p>Explore the December 2025 FCC reporting sample. Counts are ZIP areas, not homes or measured speeds.</p></div><Link to="/methodology" className="fin-link">Research methodology →</Link></div><div className="fin-research-controls"><label>Network metric<select value={metric} onChange={e=>setMetric(e.target.value)}>{RESEARCH_METRICS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label><label>State or territory<select value={state} onChange={e=>setState(e.target.value)}><option value="">Nationwide</option>{Object.keys(data.states).map(s=><option key={s} value={s}>{US_STATES[s]||s}</option>)}</select></label></div><div className="fin-research-metric-grid" aria-live="polite">{rows.map(r=><article key={r.label}><h3>{r.label}</h3><strong>{fmt(r.count)}</strong><p>{r.label==='Nationwide'?'ZIP areas nationwide':'ZIP areas in this reporting sample'}</p><div className="fin-research-track" aria-hidden="true"><span style={{width:`${r.percent??0}%`}}/></div><p>{r.percent===null?'No comparable records':`${r.percent.toFixed(1)}% of ${fmt(r.sample)} comparable ZIP areas`}</p></article>)}</div><p className="fin-research-footnote">{fmt(data.sourceZipRecords)} source ZIP records · {fmt(data.total.direct)} with direct evidence · {data.sourceShards} source shards. Wired speed metrics use the subset with reported wired speed tiers. Technologies can overlap.</p><Link className="fin-link" to={`/research/${result.study}`}>Read the related original study →</Link></div></section>;
+}
