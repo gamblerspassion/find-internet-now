@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { examplePriceSummary } from "@/data/commercial/partnerCatalog.mjs";
+import { examplePriceSummary } from "@/data/commercial/shoppingPriceCatalog.mjs";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 
 /** Show every sourced price example on demand, with dates/qualifiers intact.

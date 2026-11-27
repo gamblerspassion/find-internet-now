@@ -1,4 +1,4 @@
-import { getPartnerStartingPrice, getPartnerPublishedSpeedMbps, getPartnerCardHeadline } from '../data/commercial/currentPartnerPriceGuide.mjs';
+import { getPartnerStartingPrice, getPartnerPublishedSpeedMbps, getPartnerCardHeadline } from '../data/commercial/shoppingPriceCatalog.mjs';
 import { wirelessPartnerMerchandising } from '../data/commercial/wirelessPartnerMerchandising.mjs';
 const TECH = {fiber:'Fiber internet',cable:'Cable internet',dsl:'Home internet',fixed_wireless:'Fixed wireless',satellite:'Satellite internet'};
 export function featuredOfferPresentation(program, state, plans = []) {
