@@ -20,6 +20,7 @@ import { providerBrandCssVars, providerProfilePresentation } from "@/content/pro
 import { providerShoppingContent } from "@/content/providerShoppingContent.mjs";
 import { publishedPlanSummary } from "@/content/providerCommercePresentation.mjs";
 import { providerEvidenceMeta } from "@/content/nationalPageFamilyContent.mjs";
+import { shoppingPrice } from "@/data/commercial/shoppingPriceCatalog.mjs";
 import { getProviderPlanExamples, providerPageRequestOffer, providerPriceHeadline } from "@/content/providerPlans.mjs";
 
 /**
@@ -135,9 +136,10 @@ export function ProvidersPage() {
                   <ul className="grid grid-cols-1 gap-x-7 sm:grid-cols-2" data-testid={`provider-letter-group-${letter}`}>
                     {entries.map(provider => {
                       const profile = {id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null};
+                      const reference=shoppingPrice({providerId:provider.registryId,technologies:provider.technologies||[]}, "", {includeResearch:true});
                       const content = <>
                         <ProviderMark profile={profile} size="md" />
-                        <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ink sm:text-[15px]">{provider.name}</span>
+                        <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ink sm:text-[15px]">{provider.name}{reference?.informationalOnly&&<span className="fin-research-price-label block">Research example ${reference.amount.toFixed(2)}/mo · {reference.marketScope}</span>}</span>
                         {provider.profileId && <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />}
                       </>;
                       return <li key={provider.registryId} className="border-b border-line" data-testid="provider-directory-entry">

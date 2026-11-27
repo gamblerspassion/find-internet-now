@@ -1,6 +1,4 @@
-import { getPublishedPartnerGuide } from "../data/commercial/currentPartnerPriceGuide.mjs";
-import { PARTNER_PROGRAMS } from '../data/commercial/partnerCatalog.mjs';
-import { INTERNET4ALL_RETAIL_PLANS } from '../data/commercial/internet4allRetailPlans.mjs';
+import { getPublishedPartnerGuide, PARTNER_PROGRAMS, INTERNET4ALL_RETAIL_PLANS } from "../data/commercial/shoppingPriceCatalog.mjs";
 
 const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const dollars = value => Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : null;

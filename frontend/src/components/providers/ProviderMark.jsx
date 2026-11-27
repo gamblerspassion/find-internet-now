@@ -14,12 +14,12 @@ export function ProviderMark({ profile, name, size = "md" }) {
   const src = images.find(url => !failures.includes(url));
   if (src) return <img src={src} alt={`${label} logo`}
     className={`${dim} shrink-0 rounded-md border border-line bg-white object-contain p-0.5`}
-    loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin"
+    loading={size === "hero" ? "eager" : "lazy"} decoding="async" referrerPolicy="strict-origin-when-cross-origin"
     onError={() => setFailed(previous => ({ key, urls: [...new Set([...(previous.key === key ? previous.urls : []), src])] }))}
     data-testid="provider-brand-logo" />;
   return (
     <span className={`${dim} grid shrink-0 place-items-center rounded-md font-mono font-bold text-white`}
-      style={{ background: profile?.brandColor || "#0B1634" }} aria-hidden="true" data-testid="provider-logo-fallback">
+      style={{ background: "#0B1634", border: `2px solid ${profile?.brandColor || "#61e4c3"}` }} aria-hidden="true" data-testid="provider-logo-fallback">
       {initials}
     </span>
   );

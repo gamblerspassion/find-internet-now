@@ -26,8 +26,8 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
   const published=option.partnerProgram?.id?getPartnerPublishedSpeedMbps(option.partnerProgram.id,state,option.commercialTechnology):null;
   const up = fmtMbps(option.maxUpMbps);
   const reach = fmtPct(option.reportedCoveragePct);
-  const price = !researchOnly ? providerPriceSummary(option, state) : null;
-  const currentPrice = price && !price.historical ? price : null;
+  const price = providerPriceSummary(option, state, researchOnly);
+  const currentPrice = price && !price.historical && (!researchOnly || price.informationalOnly) ? price : null;
   const wirelessBenefit = !researchOnly ? wirelessPartnerMerchandising(option.partnerProgram?.id) : null;
   const dslBenefit = !researchOnly && option.commercialTechnology === "dsl" ? getPartnerCardHeadline(option.partnerProgram?.id,"dsl",null) : null;
   const eligible = !researchOnly && Boolean(option.partnerCandidate || option.offer?.sellable === true || option.checkoutHref);
@@ -54,7 +54,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
     </div>
     <div className="fin-results-provider-price" data-testid={`${key}-price-status`}>
       {currentPrice ? <>
-        <span className="fin-results-metric-eyebrow">Starting at</span>
+        <span className="fin-results-metric-eyebrow">{currentPrice.informationalOnly ? "Research example" : "Starting at"}</span>
         <strong data-testid={`${key}-visible-price`}>${Number(currentPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
         {!dslBenefit && currentPrice.terms && <details className="fin-offer-terms"><summary>Offer terms</summary><span>{currentPrice.terms}</span></details>}
       </> : <>

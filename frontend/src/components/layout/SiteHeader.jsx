@@ -11,10 +11,10 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
-  useEffect(() => { setSearchOpen(false); setOpen(false); setActiveMenu(""); }, [location.pathname]);
+  useEffect(() => { setSearchOpen(false); setOpen(false); setActiveMenu(""); }, [location.pathname, location.search]);
   useEffect(()=>{const close=e=>{if(e.key!=="Escape")return;if(searchOpen||open){setSearchOpen(false);setOpen(false);document.querySelector(searchOpen?'[data-testid="header-find-internet-btn"]':'[data-testid="mobile-menu-toggle"]')?.focus();}};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[searchOpen,open]);
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white" data-testid="site-header">
+    <header className="fin-site-header sticky top-0 z-50 border-b border-line bg-white" data-testid="site-header">
       <div className="fin-container fin-header-row flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label="Find Internet Now home" data-testid="header-logo-link"><Logo /></Link>
         <nav aria-label="Primary" className="hidden items-center lg:flex">

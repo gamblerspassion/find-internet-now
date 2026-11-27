@@ -18,7 +18,7 @@ export function Section({ id, eyebrow, title, lede, children, className = "", to
   const headingId=`${id||fallbackId}-title`;
   const bg = tone === "mint" ? "fin-section-mint" : tone === "mist" ? "bg-mist border-y border-line" : "bg-white";
   return (
-    <section id={id} aria-labelledby={headingId} className={`${bg} py-14 sm:py-20 ${className}`} data-testid={`section-${id}`}>
+    <section id={id} aria-labelledby={headingId} className={`fin-editorial-section ${bg} py-14 sm:py-20 ${className}`} data-fin-tone={tone} data-testid={`section-${id}`}>
       <div className="fin-container">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">

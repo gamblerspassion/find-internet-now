@@ -105,7 +105,7 @@ export function providerLogoSources(profile = {}, fallbackName = "", token = pub
   if (serviceArt) sources.push(`/provider-logos/${serviceArt}-logo.webp`);
   const preferredLocal = PROVIDER_LOGO_LOCAL_OVERRIDES[id];
   if (preferredLocal && !sources.includes(preferredLocal)) sources.push(preferredLocal);
-  const local = profile?.logoUrl;
+  const local = profile?.logoUrl || profile?.logo_url;
   if (typeof local === "string" && !PROVIDER_LOGO_INVALID_LOCAL.includes(local) &&
       (local.startsWith("/") || /^https:\/\//.test(local)) && !sources.includes(local)) {
     // A current consumer logo must take priority over a known outdated local brand image.
@@ -114,7 +114,7 @@ export function providerLogoSources(profile = {}, fallbackName = "", token = pub
   const art = SERVICE_ART[normalizeLogoBrand(profile?.name || fallbackName)] || LOCAL_BRAND_ART[id];
   const bundled = art ? `/provider-logos/${art}-logo.webp` : "";
   if (bundled && !sources.includes(bundled)) sources.push(bundled);
-  const remote = logoDevImage({ id, name: profile?.name || fallbackName, website: profile?.website, token });
+  const remote = logoDevImage({ id, name: profile?.name || fallbackName, website: profile?.website || profile?.domain, token });
   if (remote && !sources.includes(remote)) sources.push(remote);
   return sources;
 }
