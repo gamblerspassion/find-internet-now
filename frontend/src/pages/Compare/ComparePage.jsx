@@ -47,7 +47,7 @@ function Picker({ providers, a, b }) {
   );
 }
 
-const priceText = plans => plans?.length
+const priceText = plans => comparisonPlanHighlights(plans)[0]
   ? `$${Number(comparisonPlanHighlights(plans)[0].priceMonthly).toFixed(2)}/mo` : "Request pricing";
 const quickLine = (profile,plans) => plans.length
   ? `${profile.name} has ${plans.length} internet plan ${plans.length===1?'option':'options'} to explore, starting at ${priceText(plans)}.`
@@ -196,8 +196,8 @@ export default function ComparePage() {
   if(res.status!=="success") return <Loading />;
   const {providers,pa,pb,markets=[],sharedCount=0,sharedStates=0,sharedByState={},suggestedPairs=[],providerInsights=[]}=res.data;
   const title=pa&&pb?`${pa.name} vs ${pb.name}`:'Compare internet providers';
-  const aPlans=pa?getProviderPlanExamples(pa.id):[];
-  const bPlans=pb?getProviderPlanExamples(pb.id):[];
+  const aPlans=pa?getProviderPlanExamples(pa.id).filter(p=>!p.isHistoricalExample&&!p.marketSpecificPromotion&&!p.isDemo):[];
+  const bPlans=pb?getProviderPlanExamples(pb.id).filter(p=>!p.isHistoricalExample&&!p.marketSpecificPromotion&&!p.isDemo):[];
   const canonical=pa&&pb?comparisonPath(pa.id,pb.id):'/compare';
   const indexEligible=pa&&pb?isComparisonIndexEligible(pa.id,pb.id,sharedCount,aPlans,bPlans):!pair;
   const faqs=pa&&pb?comparisonFaqs(pa,pb,aPlans,bPlans,sharedCount):[];

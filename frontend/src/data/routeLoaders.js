@@ -1,3 +1,4 @@
+import { COMMERCIAL_PATHS } from "../content/commercialLandingPages.mjs";
 import { readLocalShoppingIndex } from "../content/localShoppingIndex.mjs";
 import { validLocalZips, neighborhoodShoppingZips, localNetworkRows, reconcileAreaPrograms, correctSpectrumTechnology } from "../content/localProviderVisibility.mjs";
 import {extendZipResearch} from "../content/phase4ZipTransfer.mjs";
@@ -249,6 +250,7 @@ export function loaderForPath(path) {
   if ((m = p.match(/^\/compare\/(.+)$/))) {const pair=parsePair(m[1]);return pair[0]&&pair[1]?loaders.compare(...pair):null;}
   // Static information and technology guides also require real server-rendered
   // HTML. Without a loader the national SSR function returned HTTP 404.
+  if (COMMERCIAL_PATHS.includes(p)) return {key:`static:${p}`,load:async()=>({})};
   if (["/technology", "/moving", "/lower-bill", "/disconnected", "/about", "/how-it-works", "/methodology", "/contact", "/privacy", "/terms"].includes(p))
     return { key: `static:${p}`, load: async () => ({}) };
   if (/^\/technology\/(?:fiber|cable|fixed-wireless|dsl|satellite)$/.test(p))

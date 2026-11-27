@@ -1,3 +1,5 @@
+import { COMMERCIAL_LANDINGS } from "@/content/commercialLandingPages.mjs";
+import { CommercialLanding } from "./CommercialLanding";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Seo, ld } from "@/seo/Seo";
@@ -43,6 +45,7 @@ export const BUYER_INTENTS = {
 };
 
 export default function IntentPage({ intent }) {
+  if(Object.hasOwn(COMMERCIAL_LANDINGS,intent)) return <CommercialLanding slug={intent}/>;
   const d = BUYER_INTENTS[intent];
   const crumbs = [{label:"Home",href:"/"},{label:d.eyebrow,href:`/${intent}`}];
   return <>

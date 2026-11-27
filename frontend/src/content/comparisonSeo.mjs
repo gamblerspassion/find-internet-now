@@ -109,7 +109,7 @@ export function buildApprovedComparisons(brands,index) {
  * Source-snapshots remain examples, never made into qualified offers.
  */
 export function comparisonPlanHighlights(plans=[]) {
-  const eligible = plans.filter(p=>!p.marketSpecificPromotion);
+  const eligible = plans.filter(p=>!p.marketSpecificPromotion&&!p.isHistoricalExample&&!p.isDemo);
   if(!eligible.length) return [];
   const cheapest=eligible.reduce((a,b)=> b.priceMonthly<a.priceMonthly?b:a);
   const fastest=eligible.reduce((a,b)=>

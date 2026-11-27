@@ -53,7 +53,7 @@ export function ProvidersPage() {
         path="/providers"
         jsonLd={[ld.breadcrumbs([{label:"Home",href:"/"},{label:"Internet providers",href:"/providers"}])]}
       />
-      <main className="bg-white" data-testid="national-provider-directory">
+      <div className="bg-white" data-testid="national-provider-directory">
         <section className="fin-national-hero border-b-2 border-electric bg-ink text-white" data-testid="provider-directory-shopping-hero">
           <div className="fin-container py-9 sm:py-12">
             <p className="text-xs font-bold uppercase tracking-[.16em] text-electric">Internet providers nationwide</p>
@@ -165,7 +165,7 @@ export function ProvidersPage() {
             <p className="mt-3 font-semibold text-ink">Looking for service? Enter your address above to explore local options.</p>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

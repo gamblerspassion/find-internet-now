@@ -356,3 +356,8 @@ main [id] { scroll-margin-top: calc(var(--fin-header-h) + 96px); }
 
 /* Expandable results stay in initial HTML; the same real items are revealed by the existing controls. */
 [data-fin-disclosure-item][hidden] { display: none !important; }
+
+/* Accessible focus and reduced-motion preferences. */
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #1463d9;outline-offset:3px;}
+:where(section[id],main[id]){scroll-margin-top:90px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}

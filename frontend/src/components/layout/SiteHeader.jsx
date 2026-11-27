@@ -11,6 +11,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   useEffect(() => { setSearchOpen(false); setOpen(false); setActiveMenu(""); }, [location.pathname]);
+  useEffect(()=>{const close=e=>{if(e.key!=="Escape")return;if(searchOpen||open){setSearchOpen(false);setOpen(false);document.querySelector(searchOpen?'[data-testid="header-find-internet-btn"]':'[data-testid="mobile-menu-toggle"]')?.focus();}};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[searchOpen,open]);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white" data-testid="site-header">
       <div className="fin-container flex h-16 items-center justify-between gap-4">
@@ -18,7 +19,7 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden items-center lg:flex">
           {PRIMARY_NAV.map(group => <div key={group.label} className="relative" onKeyDown={e=>{if(e.key==='Escape'){setActiveMenu('');e.currentTarget.querySelector('button')?.focus();}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setActiveMenu(v=>v===group.label?'':v);}}>
             <button type="button" className="flex min-h-11 items-center gap-1 px-3 py-2 text-[15px] font-semibold text-ink hover:text-electric-deep" aria-expanded={activeMenu===group.label} aria-controls={`header-menu-${group.label.toLowerCase()}`} onClick={()=>setActiveMenu(v=>v===group.label?'':group.label)}>{group.label} <ChevronDown size={16} aria-hidden="true"/></button>
-            {activeMenu===group.label&&<div id={`header-menu-${group.label.toLowerCase()}`} className="absolute left-0 top-full z-50 grid w-64 rounded-xl border border-line bg-white p-2 shadow-lg">{group.links.map(n=><NavLink key={n.to} to={n.to} onClick={()=>setActiveMenu('')} className="block rounded-md px-3 py-2.5 text-[15px] font-semibold text-ink hover:bg-mist focus-visible:outline focus-visible:outline-2" data-testid={`nav-${n.to.slice(1).replaceAll('/','-')}`}>{n.label}</NavLink>)}</div>}
+            {activeMenu===group.label&&<div id={`header-menu-${group.label.toLowerCase()}`} className="absolute left-0 top-full z-50 grid max-h-[calc(100dvh-80px)] overflow-y-auto w-64 rounded-xl border border-line bg-white p-2 shadow-lg">{group.links.map(n=><NavLink key={n.to} to={n.to} onClick={()=>setActiveMenu('')} className="block rounded-md px-3 py-2.5 text-[15px] font-semibold text-ink hover:bg-mist focus-visible:outline focus-visible:outline-2" data-testid={`nav-${n.to.slice(1).replaceAll('/','-')}`}>{n.label}</NavLink>)}</div>}
           </div>)}
         </nav>
         <div className="flex items-center gap-2">
