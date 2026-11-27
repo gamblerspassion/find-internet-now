@@ -16,14 +16,19 @@ export function providerVisualTheme(id) { const [accent,deep,tint]=COLORS[String
  return {accent,deep,tint}; }
 export function providerBrandCssVars(id){const {accent,deep,tint}=providerVisualTheme(id);return {"--fin-brand":accent,"--fin-brand-deep":deep,"--fin-brand-tint":tint};}
 
-// Independent FIN retail presentations: accents are design tokens, not official brand manuals.
+// A dark editorial stage unifies the national profiles without changing the
+// provider brand accents or the approved local map color/geometry.
 const PROFILE_SURFACES=Object.freeze({
- att:['#ffffff','#e7f7ff','#0077b6','light'], spectrum:['#05264c','#0a60ad','#409cff','dark'],
- xfinity:['#260950','#6b27ca','#b9a0ff','dark'], verizon:['#fffdf8','#fff2dc','#ffbc00','light'],
- frontier:['#fff8f8','#ffe4e8','#ff003b','light'], brightspeed:['#fff9e7','#ffeb9f','#ff8b36','light'],
- optimum:['#fffdf8','#ffeddb','#ff7900','light'], kinetic:['#f4fffb','#dcf6e8','#f7a83c','light'],
- metronet:['#f5fff5','#edddff','#7950d8','light'], altafiber:['#edf8ff','#dcedff','#3293ef','light'],
- tmobile:['#f7f3f5','#ffe5f2','#e20074','light'], starlink:['#111214','#303238','#cbd5e1','dark'],
- hughesnet:['#effaff','#d8efff','#00a2df','light'], viasat:['#eefafa','#e1f5df','#b4d930','light'],
+ att:['#071c30','#123f56','#39bdf1'], spectrum:['#071b35','#0d396b','#409cff'],
+ xfinity:['#180e30','#3f226c','#b9a0ff'], verizon:['#1c111a','#481b22','#ff686b'],
+ frontier:['#220e19','#55172c','#ff6a79'], brightspeed:['#1b201e','#3d3d1b','#f6c600'],
+ optimum:['#1c1920','#4a2b21','#ff9952'], kinetic:['#111a30','#203d43','#47d4ad'],
+ metronet:['#131b2c','#35234f','#5ce395'], altafiber:['#0b1c32','#18426a','#69b7ff'],
+ tmobile:['#241126','#4d1941','#ff70b4'], starlink:['#111214','#303238','#cbd5e1'],
+ hughesnet:['#071c31','#154265','#39c5f4'], viasat:['#10252b','#244649','#b4d930'],
 });
-export function providerProfilePresentation(id){const key=String(id||'').toLowerCase();const [surface,end,secondary,mode]=PROFILE_SURFACES[key]||['#f4f8fc','#e5eff9','#1761ae','light'];return {mode,style:{...providerBrandCssVars(key),'--fin-profile-surface':surface,'--fin-profile-end':end,'--fin-profile-secondary':secondary,'--fin-profile-ink':mode==='dark'?'#ffffff':'#111827','--fin-profile-muted':mode==='dark'?'#e2e8f0':'#475569'}};}
+export function providerProfilePresentation(id){
+ const key=String(id||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const [surface,end,secondary]=PROFILE_SURFACES[key]||['#0b192b','#163e4b','#61e4c3'];
+ return {mode:'dark',style:{...providerBrandCssVars(key),'--fin-profile-surface':surface,'--fin-profile-end':end,'--fin-profile-secondary':secondary,'--fin-profile-ink':'#ffffff','--fin-profile-muted':'#e2e8f0'}};
+}

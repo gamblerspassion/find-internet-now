@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {providerProfilePresentation} from '../src/content/providerVisualTheme.mjs';
+import {INFORMATIONAL_EVIDENCE} from '../src/data/commercial/informationalPricingEvidence.mjs';
+import {INFORMATIONAL_PRICE_INDEX,getInformationalPrice} from '../src/data/commercial/informationalPricing.mjs';
+const luminance=hex=>{const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};
+const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+test('all fourteen retail heroes and generic fallback use a dark readable stage',()=>{for(const id of ['att','spectrum','xfinity','verizon','frontier','brightspeed','optimum','kinetic','metronet','altafiber','tmobile','starlink','hughesnet','viasat','regional-unknown']){const p=providerProfilePresentation(id);assert.equal(p.mode,'dark');for(const bg of ['--fin-profile-surface','--fin-profile-end'])for(const fg of ['--fin-profile-ink','--fin-profile-muted'])assert.ok(contrast(p.style[bg],p.style[fg])>=4.5,id+' '+bg+' '+fg);}});
+test('exact mapped informational evidence never overrides partner, geography or technology gating',()=>{assert.ok(Object.keys(INFORMATIONAL_EVIDENCE).length>0);for(const [id,e] of Object.entries(INFORMATIONAL_EVIDENCE)){const r=INFORMATIONAL_PRICE_INDEX[id];assert.ok(r);assert.ok(e.marketScope&&e.checkedOn);const option={providerId:id,technologies:r.technology};const actual=getInformationalPrice(option,r.state||'OH');assert.equal(actual.amount,r.amount);assert.equal(actual.marketScope,e.marketScope);assert.equal(getInformationalPrice({...option,partnerCandidate:true},r.state||'OH'),null);assert.equal(getInformationalPrice({...option,technologies:['__unrelated__']},r.state||'OH'),null);if(r.state)assert.equal(getInformationalPrice(option,'XX'),null);}});
