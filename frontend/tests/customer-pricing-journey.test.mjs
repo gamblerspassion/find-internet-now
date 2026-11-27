@@ -62,7 +62,7 @@ test('provider, local, and comparison shopping panels present prices without int
  const local=source('src/components/providers/LocalOfferCards.jsx');
  const compare=source('src/pages/Compare/ComparePage.jsx');
  const form=source('src/components/checkout/OnlineRequestDialog.jsx');
- assert.match(provider,/Choose this plan/);
+ assert.match(provider,/Request This Plan/);
  assert.match(local,/local-offers-helpful-fallback/);
  assert.doesNotMatch(local,/Historical plan examples are shown/);
  assert.doesNotMatch(compare,/archived examples/);

@@ -116,7 +116,7 @@ test('the sales CTA is a real address search, not a directory filter',()=>{
  const page=src('src/pages/Provider/ProviderPages.jsx').split('export function ProviderPage()')[0];
  assert.match(page,/<LocationSearch/);
  assert.match(page,/testPrefix="provider-directory-availability"/);
- assert.match(page,/buttonLabel="Check options"/);
+ assert.match(page,/buttonLabel="See My Options"/);
  assert.doesNotMatch(page,/filterProvider|setSearch|filterByTechnology|type="checkbox"/);
 });
 

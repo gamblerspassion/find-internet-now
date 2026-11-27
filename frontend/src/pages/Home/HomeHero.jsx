@@ -38,13 +38,13 @@ export function HomeHero() {
         </div>
         <div className="pointer-events-none relative z-10 order-1 lg:flex lg:h-[min(685px,calc(100svh-64px))] lg:min-h-[590px] lg:items-center">
           <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 lg:py-10">
-            <div className="fin-map-hero-panel pointer-events-auto bg-white px-1 py-5 sm:px-3 sm:py-8 lg:w-[min(620px,43vw)] lg:max-w-[calc(100vw-72px)] lg:rounded-[28px] lg:p-10 animate-rise">
-              <p className="fin-eyebrow">National internet discovery</p>
+            <div className="fin-home-search-panel fin-map-hero-panel pointer-events-auto bg-white px-1 py-5 sm:px-3 sm:py-8 lg:w-[min(620px,43vw)] lg:max-w-[calc(100vw-72px)] lg:rounded-[28px] lg:p-10 animate-rise">
+              <p className="fin-eyebrow">Internet shopping made simple</p>
               <h1 id="home-h1" className="mt-3 font-display text-[clamp(2.05rem,4.3vw,3.9rem)] lg:text-[clamp(2.1rem,3.65vw,3.7rem)] font-extrabold leading-[1.04] tracking-tight text-ink">
-                Find Better Internet. <span className="text-electric">Right Where You Live.</span>
+                Find Internet Providers <span className="text-electric">Near You.</span>
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-slate sm:text-lg">See local providers, speeds and coverage in one place.</p>
-              <div className="mt-4 sm:mt-6"><LocationSearch variant="hero" autoFocus={false} placeholder="Enter address, city or ZIP" buttonLabel="Find Providers" testPrefix="home-search" /></div>
+              <p className="mt-4 text-base leading-relaxed text-slate sm:text-lg">Compare internet plans, prices and local providers. Find a connection that fits your home.</p>
+              <div className="mt-4 sm:mt-6"><LocationSearch variant="hero" autoFocus={false} placeholder="Enter address, city or ZIP" buttonLabel="See My Options" testPrefix="home-search" /></div>
               <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold">
                 <Link className="fin-link" to="/providers">Browse providers →</Link>
                 <Link className="fin-link" to="/compare">Compare providers →</Link>

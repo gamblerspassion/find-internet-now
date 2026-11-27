@@ -32,7 +32,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
           <span className="hidden sm:inline">{market.seo.h1}</span>
         </>}
       </h1>
-      {!searchedAddress && <p className="fin-results-intro">Explore internet providers in {location || `ZIP ${market.zip}`} and choose an option to order.</p>}
+      {!searchedAddress && <p className="fin-results-intro">Explore internet providers in {location || `ZIP ${market.zip}`} and choose a plan that fits your home.</p>}
       {market.isFixture && <DemoBadge />}
 
     <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
@@ -41,12 +41,12 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
     <div className="fin-results-shopping fin-map-hero-shopping" data-testid="zip-shopping-results">
       {requestedBrand && <div className="fin-results-requested" data-testid="zip-requested-provider-action">
         <strong>Looking for {requestedProviderName}?</strong>
-        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">{options.some(o=>o.providerId===requestedProviderActionId&&(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref))?"Start Order":"Check Availability"}</button>
+        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">{options.some(o=>o.providerId===requestedProviderActionId&&(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref))?"Get Connected":"Request Service"}</button>
       </div>}
       {!hasOrderable && <div className="fin-results-no-offers" data-testid="zip-request-without-networks">
         <h2>Let's find an internet option for you</h2>
         <p>Tell us where you need service. We can help you start an internet order request.</p>
-        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.("")}>Order internet service</button>
+        <button type="button" className="fin-results-order-button" onClick={() => onCheck?.("")}>Request Service</button>
       </div>}
       <ProviderList options={options} onCheck={onCheck} scope="panel" initialLimit={6} zip={market.zip} state={market.state}
         intent={intent} />

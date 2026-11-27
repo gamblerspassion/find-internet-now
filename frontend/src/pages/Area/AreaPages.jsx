@@ -162,7 +162,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
           {kind === "city" && selectedZip && activeCityPrograms.length === 0 &&
             <div className="rounded-xl border border-line bg-white p-4 text-sm text-ink">
               <p className="font-bold">Explore more internet options in {overview.city}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" className="fin-results-order-button" onClick={() => chooseLocal(null,'')}>Check my address →</button><button type="button" className="fin-link font-semibold" onClick={() => setSelectedZip(null)}>See all city options →</button></div>
+              <div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" className="fin-results-order-button" onClick={() => chooseLocal(null,'')}>Request Service →</button><button type="button" className="fin-link font-semibold" onClick={() => setSelectedZip(null)}>See all city options →</button></div>
             </div>}
           {kind === "state" && isStateIndexEligible(overview) && overview.marketIntelligence?.exampleLocalFindings?.[0] &&
             <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="state-evidence-above-fold">
@@ -173,10 +173,10 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
           {kind === "city" && cityPrograms.length === 0 && localBrands.length === 0 &&
             <div className="fin-area-featured border-t border-line pt-3" data-testid="city-standalone-programs">
               <h2 className="font-display text-lg font-extrabold text-ink">Find an internet plan in {overview.city}</h2>
-              <button type="button" className="fin-results-order-button mt-3" onClick={() => chooseLocal({id:'',name:'',programId:''})}>{censusGuide?.newOverview ? "Check my address →" : "Start order →"}</button>
+              <button type="button" className="fin-results-order-button mt-3" onClick={() => chooseLocal({id:'',name:'',programId:''})}>{censusGuide?.newOverview ? "Request Service →" : "Get Connected →"}</button>
             </div>}
           {kind === "city" && cityPrograms.length === 0 && localNetworkRows.length === 0 && localBrands.length > 0 && <div data-testid="city-shopping-brands" className="fin-area-featured border-t border-line pt-3">
-            <button type="button" className="fin-results-order-button mb-3" onClick={() => chooseLocal(null,'')} data-testid="city-research-address-check">Check my address →</button>
+            <button type="button" className="fin-results-order-button mb-3" onClick={() => chooseLocal(null,'')} data-testid="city-research-address-check">Request Service →</button>
             <div className="mb-3 flex items-baseline justify-between gap-2"><h2 className="font-display text-lg font-extrabold text-ink">Explore providers in {overview.city}</h2><span className="text-xs text-slate">{localBrands.length} brands</span></div>
             <ul className="fin-area-brand-grid grid gap-2 sm:grid-cols-2" data-testid="city-brand-links">
               {localBrands.slice(0,4).map(b=><li key={b.brand_id}>

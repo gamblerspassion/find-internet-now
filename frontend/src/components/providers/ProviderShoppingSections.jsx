@@ -36,14 +36,14 @@ export function ProviderPlanCards({ profile, plans = [], program = null, onChoos
             {p.terms&&<p className="text-xs leading-relaxed text-slate" title={p.terms}>{p.terms}</p>}
 
           </div>
-          <button type="button" onClick={() => { shopEvent('provider_plan_selected',{providerId:profile.id,programId:p.programId,planId:p.planId});onChoose(p.planId); }} className="fin-btn-primary mt-5 flex min-h-11 w-full items-center justify-center gap-2" data-testid={`provider-plan-request-${p.planId}`}>Choose this plan <ArrowRight className="h-4 w-4" /></button>
+          <button type="button" onClick={() => { shopEvent('provider_plan_selected',{providerId:profile.id,programId:p.programId,planId:p.planId});onChoose(p.planId); }} className="fin-btn-primary mt-5 flex min-h-11 w-full items-center justify-center gap-2" data-testid={`provider-plan-request-${p.planId}`}>Request This Plan <ArrowRight className="h-4 w-4" /></button>
         </article>)}</div></section>)}
       </div>
       {hiddenCount>0&&!showAll&&<button type="button" className="fin-btn-secondary mt-6 inline-flex items-center gap-2" onClick={()=>setShowAll(true)} data-testid="provider-show-all-plans">See all {plans.length} plan examples <ChevronDown className="h-4 w-4" /></button>}
       <p className="mt-4 max-w-4xl text-xs text-slate" data-testid="provider-plan-pricing-note">Plan prices are advertised examples; offers, discounts, equipment and availability vary by location. We’ll help you find an option that works for your address.</p>
     </> : <div className="grid gap-4 rounded-xl border-2 border-line bg-white p-6 sm:grid-cols-[1fr_auto] sm:items-center" data-testid="provider-no-price-catalog">
       <div><h3 className="font-display text-xl font-extrabold text-ink">Explore your internet options</h3><p className="mt-1 text-sm text-slate">Tell us your address and what you need. We’ll help you compare plans from {profile.name} and other internet providers.</p></div>
-      <button type="button" className="fin-btn-primary min-h-11" onClick={()=>onChoose('')}>Check my options <ArrowRight className="ml-2 inline h-4 w-4" /></button>
+      <button type="button" className="fin-btn-primary min-h-11" onClick={()=>onChoose('')}>Request Service <ArrowRight className="ml-2 inline h-4 w-4" /></button>
     </div>}
     {program?.id==='starlink'&&<div className="mt-5"><PartnerCheckoutLink program={program} className="fin-btn-secondary inline-flex min-h-11 items-center gap-2">Check Starlink directly</PartnerCheckoutLink></div>}
   </Section>;
@@ -71,6 +71,6 @@ export function ProviderFaq({ profile, faqs = [], onChoose }) {
     <div className="mx-auto max-w-4xl divide-y divide-line overflow-hidden rounded-xl border border-line bg-white" data-testid="provider-faq-list">
       {faqs.map(([q,a],i)=><details key={q} open={i===0} className="group px-5 py-4"><summary className="cursor-pointer font-semibold text-ink">{q}</summary><p className="mt-3 text-sm leading-relaxed text-slate">{a}</p></details>)}
     </div>
-    <div className="mt-8 rounded-xl border-2 border-electric bg-ice p-6 text-center"><h3 className="font-display text-xl font-extrabold text-ink">Ready to compare {profile.name} plans?</h3><p className="mt-2 text-sm text-slate">Send your service address and preferred plan. We'll help with the next step or a suitable alternative.</p><button type="button" className="fin-btn-primary mt-4 min-h-11" onClick={()=>onChoose('')} data-testid="provider-faq-request">Check plans for my address <ArrowRight className="ml-1.5 inline h-4 w-4" /></button></div>
+    <div className="mt-8 rounded-xl border-2 border-electric bg-ice p-6 text-center"><h3 className="font-display text-xl font-extrabold text-ink">Ready to compare {profile.name} plans?</h3><p className="mt-2 text-sm text-slate">Send your service address and preferred plan. We'll help with the next step or a suitable alternative.</p><button type="button" className="fin-btn-primary mt-4 min-h-11" onClick={()=>onChoose('')} data-testid="provider-faq-request">Request Service <ArrowRight className="ml-1.5 inline h-4 w-4" /></button></div>
   </Section>;
 }

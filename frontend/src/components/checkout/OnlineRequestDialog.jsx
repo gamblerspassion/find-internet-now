@@ -1,4 +1,5 @@
 import "./OnlineRequestDialog.css";
+import { verificationFollowUp } from "@/content/requestVerificationRequirements.mjs";
 import { ProviderMark } from "@/components/providers/ProviderMark";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -72,6 +73,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     ]);
   },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology]);
   const selected=plans.find(p=>p.planId===form.planId)||null;
+  const verificationNote=verificationFollowUp(selected?.programId||initialProgram);
   const selectedProviderName=requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer});
   const next=()=>setStep(n=>Math.min(3,n+1));
   const back=()=>setStep(n=>Math.max(1,n-1));
@@ -107,8 +109,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
     <DialogContent className="fin-request-dialog fin-request-dark max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
       <DialogHeader>
-        <DialogTitle className="font-display text-2xl font-bold text-ink">{provider ? `Start order — ${provider}` : 'Start your internet order'}</DialogTitle>
-        <DialogDescription>Find Internet Now will confirm your plan, price and installation details.</DialogDescription>
+        <DialogTitle className="font-display text-2xl font-bold text-ink">{selectedProviderId ? `Request service — ${selectedProviderName}` : 'Request internet service'}</DialogTitle>
+        <DialogDescription>We’ll help confirm your plan, price and installation.</DialogDescription>
       </DialogHeader>
       {result?.ok?<div role="status" className="rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
@@ -136,8 +138,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
               <option value="">Please recommend a plan</option>
               {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? " — check price" : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
             </select>
-          </label>:<p className="rounded bg-ice px-3 py-2 text-sm text-ink">We can recommend a plan for your address.</p>}
-          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="lg"/><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market offer</span>}</div><strong className="fin-request-plan-price">{!selected.isHistoricalExample&&customerPlanPrice(selected.priceMonthly)||"Confirm price"}</strong>{!selected.isHistoricalExample&&customerPlanTerms(selected.terms)&&<p className="fin-request-plan-terms">{customerPlanTerms(selected.terms)}</p>}</div>}
+          </label>:<p className="rounded bg-ice px-3 py-2 text-sm text-ink">Check your address for available plans and offers.</p>}
+          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="lg"/><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{!selected.isHistoricalExample&&customerPlanPrice(selected.priceMonthly)||"Confirm price"}</strong>{!selected.isHistoricalExample&&customerPlanTerms(selected.terms)&&<p className="fin-request-plan-terms">{customerPlanTerms(selected.terms)}</p>}</div>}
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
@@ -164,7 +166,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           </div>
           
           {!sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
-          {!completeContact&&<p className="text-xs text-slate">Complete all required contact and address fields before continuing.</p>}
+          {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
         {step===3&&<div className="space-y-3" data-testid="request-step-confirm">
           <div className="rounded-lg border border-line bg-ice p-4 text-sm text-slate">
@@ -178,6 +180,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>
             {form.installDate&&<p><strong>Preferred install:</strong> {form.installDate}</p>}
           </div>
+          {verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
           <OptionalServiceInterests value={additionalServices} onChange={setAdditionalServices} />
           <label className="flex items-start gap-3 rounded-md bg-mist p-3 text-sm text-slate">
             <input type="checkbox" className="mt-1" checked={form.consent} onChange={set("consent")} required data-testid="request-consent" />

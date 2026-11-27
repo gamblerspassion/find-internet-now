@@ -72,7 +72,7 @@ export default function ProviderCityPage() {
           <div className="mt-3 flex flex-wrap gap-2">{types.map(t => <TechTag key={t} tech={t} />)}</div>
           {priceHeadline && <p className="mt-3 text-sm font-semibold text-ink" data-testid="provider-city-starting-price">Plan examples from <strong className="font-display text-xl text-electric-deep">${priceHeadline.from.toFixed(2)}/mo</strong></p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Check service on Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Check my address <ArrowRight className="h-4 w-4" /></button>}
+            {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Check service on Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Request Service <ArrowRight className="h-4 w-4" /></button>}
             <Link className="fin-btn-secondary" to={cityPath}>Compare other providers</Link>
           </div>
         <p className="mt-2 text-xs text-slate">{r.reported_zip_count} ZIP areas · {maxDown ? `Up to ${fmtMbps(maxDown)} reported` : "Check available speeds"}</p>
@@ -120,7 +120,7 @@ export default function ProviderCityPage() {
           <p className="mt-4 text-xs text-dim">Source: FCC broadband network data by ZIP area.</p>
           </>)}
         </div>
-        <div className="rounded-lg bg-ice p-6"><h3 className="font-display text-xl font-bold text-ink">Check your exact address</h3><p className="mt-3 text-sm text-slate">Explore the next step for this provider.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5">Check my address <ArrowRight className="h-4 w-4" /></button></div>
+        <div className="rounded-lg bg-ice p-6"><h3 className="font-display text-xl font-bold text-ink">Check your exact address</h3><p className="mt-3 text-sm text-slate">Explore the next step for this provider.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5">Request Service <ArrowRight className="h-4 w-4" /></button></div>
       </div>
     </Section>}
     {r.local_coverage_examples?.length >= 2 && <Section id="zip-by-zip-reported-coverage" eyebrow="Compare local areas" title={`${r.brand_name} coverage across ZIP areas near ${displayCity}`} lede={evidenceInsight ? "Explore the provider’s reported network footprint in ZIP areas around the city." : "Compare local ZIP areas with stronger and weaker reach in reported network footprints."}>
@@ -149,7 +149,7 @@ export default function ProviderCityPage() {
     </Section>}
     <LocalShoppingFaq place={area} provider={r.brand_name} providersCount={1} zipCount={zips.length} onRequest={()=>choose(null,'')} />
     <Section id="choose" eyebrow="Next step" title={`Check ${r.brand_name} service at your home`}>
-      <div className="rounded-lg border-2 border-ink bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><p className="max-w-xl text-slate">Enter your street address to request a service check. We'll confirm the next steps by email. This does not place an order.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5 shrink-0 sm:mt-0" data-testid="provider-city-bottom-check">Check my address <ArrowRight className="h-4 w-4" /></button></div>
+      <div className="rounded-lg border-2 border-ink bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><p className="max-w-xl text-slate">Enter your street address to request a service check. We'll confirm the next steps by email. This does not place an order.</p><button type="button" onClick={()=>choose(null,'')} className="fin-btn-primary mt-5 shrink-0 sm:mt-0" data-testid="provider-city-bottom-check">Request Service <ArrowRight className="h-4 w-4" /></button></div>
     </Section>
     <OnlineRequestDialog open={open} onOpenChange={setOpen} provider={r.brand_name} providerId={r.brand_id} state={r.state} city={r.city} eligibleZips={zips} operatorIds={r.operator_ids} offer={offer} initialPlanId={selectedPlanId} />
   </>;

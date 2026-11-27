@@ -65,7 +65,7 @@ export function ProvidersPage() {
             </p>
             <div className="mt-7 max-w-3xl rounded-xl border border-white/20 bg-white p-4 text-ink shadow-lg sm:p-5" data-testid="provider-directory-check-availability">
               <p className="mb-2 text-sm font-bold text-ink sm:text-base">See which internet options are available at your address</p>
-              <LocationSearch variant="hero" placeholder="Enter your address or ZIP code" buttonLabel="Check options" testPrefix="provider-directory-availability" />
+              <LocationSearch variant="hero" placeholder="Enter your address or ZIP code" buttonLabel="See My Options" testPrefix="provider-directory-availability" />
             </div>
           </div>
         </section>
@@ -215,14 +215,14 @@ export function ProviderPage() {
                 <div><span>Availability</span><strong>By address</strong></div>
               </div>
               {priceHeadline&&<p className="fin-profile-price-note">Prices and offers vary by address.</p>}
-              <div className="fin-profile-actions"><button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Check plans for my address <ArrowRight size={19}/></button><a href="#plans" className="fin-profile-secondary">Explore plans ↓</a></div>
+              <div className="fin-profile-actions"><button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Request {profile.name} Service <ArrowRight size={19}/></button><a href="#plans" className="fin-profile-secondary">Explore plans ↓</a></div>
               {profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-profile-official" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}
             </div>
             <div className="fin-profile-side">
               <div className="fin-profile-service-panel">
                 <span className="fin-profile-panel-kicker">EXPLORE YOUR OPTIONS</span>
                 {productFamilies.length>0?<div className="fin-profile-families">{productFamilies.map(f=><a key={f.key} href={`#provider-family-${f.key}`} className="fin-profile-family"><div><strong>{f.label}</strong><span>{f.plans.length} plan {f.plans.length===1?'example':'examples'} · Compare options</span></div><ArrowRight size={19}/></a>)}</div>:<p className="fin-profile-empty">Compare internet options at your address.</p>}
-                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="compact" placeholder="Address or ZIP code" buttonLabel="Find plans" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
+                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="compact" placeholder="Address or ZIP code" buttonLabel="See My Options" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
               </div>
             </div>
           </div>

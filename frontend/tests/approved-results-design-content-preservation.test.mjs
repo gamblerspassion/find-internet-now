@@ -53,7 +53,7 @@ test('existing order intake remains provider-selected and does not claim confirm
   assert.match(form, /siteConfig.orderRequestEndpoint/);
   assert.match(form, /request_received/);
   assert.match(form, /Your request was sent/);
-  assert.match(form, /Start order — \$\{provider\}/);
+  assert.match(form, /Request service — \$\{selectedProviderName\}/);
 });
 
 test('ZIP research and sitemap modules are preserved; city-first eligibility has an explicit reviewed exception',()=>{

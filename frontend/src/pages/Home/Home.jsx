@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Layers3, MapPinned, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Layers3, MapPinned, ShieldCheck, Wifi, Zap, Tag, Globe, Home as HomeIcon, Smartphone } from "lucide-react";
 import { useResource } from "@/hooks/useResource";
 import { loaders } from "@/data/routeLoaders";
 import { Section } from "@/components/layout/Primitives";
@@ -10,16 +10,19 @@ import { US_STATES } from "@/config/states";
 import { LocationSearch } from "@/components/search/LocationSearch";
 import { Seo, ld } from "@/seo/Seo";
 import { HomeHero } from "./HomeHero";
+import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
+import research from "@/content/commercialResearch.json";
+import "./HomeCommerce.css";
 
 function ProvidersRail({ providers }) {
   return (
-    <ul className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-line sm:grid-cols-2 lg:grid-cols-3" data-testid="home-providers">
+    <ul className="fin-home-provider-grid" data-testid="home-providers">
       {providers.slice(0, 9).map((p, i) => (
-        <li key={p.id} className={`bg-white ${i >= 4 ? "hidden sm:block" : ""}`}>
-          <Link to={`/providers/${p.id}`} className="group flex items-center gap-3 p-4 transition-colors hover:bg-ice" data-testid={`home-provider-${p.id}`}>
-            <ProviderMark profile={p} />
+        <li key={p.id} className={`fin-home-provider-item ${i >= 4 ? "hidden sm:block" : ""}`} style={providerBrandCssVars(p.id)}>
+          <Link to={`/providers/${p.id}`} className="fin-home-provider-card group" data-testid={`home-provider-${p.id}`}>
+            <ProviderMark profile={p} size="hero" />
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-[17px] font-bold text-ink">{p.name}</span>
+              <span className="block font-display text-[18px] font-bold text-ink">{p.name}</span>
               <span className="mt-1 flex flex-wrap gap-1">{p.technologies.slice(0, 2).map((t) => <TechTag key={t} tech={t} />)}</span>
             </span>
             <ArrowUpRight className="h-5 w-5 text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -84,13 +87,12 @@ function CoverageExplainer() {
 }
 
 function SpeedGuide() {
-  const tiers = [["Everyday browsing & email", "Any reported technology", 18], ["HD streaming on a few screens", "Cable, fiber, fixed wireless, satellite", 42], ["Video calls & working from home", "Look at upload, not just download", 64], ["Large uploads, creators, many devices", "Fiber's symmetrical upload stands out", 92]];
+  const tiers = [["Everyday browsing & email", "Most home connections"], ["HD streaming on a few screens", "Compare download speed and simultaneous devices"], ["Video calls & working from home", "Look at upload, not just download"], ["Large uploads, creators, many devices", "Compare fiber upload speeds"]];
   return (
     <ul className="space-y-3" data-testid="home-speed-guide">
-      {tiers.map(([t, s, w]) => (
+      {tiers.map(([t, s]) => (
         <li key={t} className="rounded-lg border-2 border-line bg-white p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-base font-bold">{t}</h3><span className="text-sm text-slate">{s}</span></div>
-          <div className="mt-2 h-2.5 rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${w}%`, background: "linear-gradient(90deg,#2563EB,#06B6D4)" }} /></div>
         </li>
       ))}
     </ul>
@@ -113,23 +115,38 @@ function IntentStrip() {
   </div>;
 }
 
+const SHOPPING_CATEGORIES = [
+  [Tag,"Cheap internet","Compare plans under $50","/cheap-internet"],
+  [Zap,"Fiber internet","Find fast wired connections","/fiber-internet"],
+  [Wifi,"5G home internet","Explore wireless options","/5g-home-internet"],
+  [Globe,"Internet deals","Compare published offers","/internet-deals"],
+  [HomeIcon,"Gigabit internet","Compare 1 Gig and faster plans","/gigabit-internet"],
+  [Smartphone,"Internet & mobile","Explore qualifying bundle savings","/internet-mobile-bundles"],
+];
+function ShoppingCategories(){return <Section id="shopping-categories" eyebrow="Shop by what matters" title="Find the right internet plan" className="!py-9 sm:!py-16" aside={<Link className="fin-btn-secondary" to="/best-internet">Explore all options</Link>}><div className="fin-home-category-grid">{SHOPPING_CATEGORIES.map(([Icon,title,description,to])=><Link key={to} to={to} className="fin-home-category"><span className="fin-home-category-icon"><Icon size={23} aria-hidden="true"/></span><span><strong>{title}</strong><small>{description}</small></span><ArrowRight size={19} aria-hidden="true"/></Link>)}</div></Section>;}
+const HOME_COMPARISONS=[['att','AT&T','xfinity','Xfinity'],['frontier','Frontier','brightspeed','Brightspeed'],['metronet','T-Mobile Fiber','frontier','Frontier']];
+function PopularComparisons(){return <Section id="popular-comparisons" eyebrow="Compare providers" title="Compare popular internet providers" tone="mist" className="!py-9 sm:!py-16" aside={<Link to="/compare" className="fin-btn-secondary">Compare Providers</Link>}><div className="fin-home-comparison-grid">{HOME_COMPARISONS.map(([a,an,b,bn])=><Link key={a+b} to={`/compare/${a}-vs-${b}`} className="fin-home-comparison"><div><ProviderMark profile={{id:a,name:an}} size="hero"/><span aria-hidden="true">vs</span><ProviderMark profile={{id:b,name:bn}} size="hero"/></div><strong>{an} vs {bn}</strong><span className="fin-home-comparison-action">Compare plans <ArrowRight size={16} aria-hidden="true"/></span></Link>)}</div></Section>;}
+function ResearchHighlights(){const total=research.total;return <div className="fin-home-research-band" data-testid="home-research-highlights"><div><p className="fin-home-light-kicker">Original national broadband research</p><h3>More than a provider list.</h3><p>Explore the networks reported near your home.</p><Link to="/methodology">How we research internet coverage <ArrowRight size={17} aria-hidden="true"/></Link></div><div className="fin-home-research-metrics">{[[research.sourceZipRecords,"ZIP records analyzed"],[total.fiber,"ZIP areas reporting fiber"],[total.gig,"ZIP areas with wired gigabit tiers"]].map(([n,label])=><div key={label}><strong>{n.toLocaleString('en-US')}</strong><span>{label}</span></div>)}<small>FCC December 2025 reporting. Area-level network evidence, not an address-level guarantee.</small></div></div>;}
+
 export default function Home() {
   const res = useResource(loaders.home());
   const data = res.data || {};
   const articles = data.articles || [];
   return (
     <>
-      <Seo title="Find Internet Now — Compare Internet Providers, Speeds & Coverage by Address" description="Explore local internet providers, compare speeds and coverage, and find the right connection for your address." path="/" jsonLd={[ld.website(), ld.faq(HOME_FAQS)]} />
+      <Seo title="Internet Providers Near You | Compare Plans & Prices" description="Compare internet providers, plans and prices near you. Search your address or ZIP code, explore local broadband research and request internet service." path="/" jsonLd={[ld.website(), ld.faq(HOME_FAQS)]} />
       <HomeHero />
       <IntentStrip />
       <Section id="providers" eyebrow="01 · Internet providers" title="Explore internet providers" lede="Choose a provider or search your address to see local options." className="!py-9 sm:!py-16" aside={<Link to="/providers" className="fin-btn-secondary" data-testid="home-all-providers">All providers</Link>}>
         <ProvidersRail providers={data.providers || []} />
       </Section>
+      <ShoppingCategories />
+      <PopularComparisons />
       <Section id="locations" eyebrow="02 · Find internet by location" title="Start with your state or city" className="!py-9 sm:!py-16">
         <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
           <div>
             <h3 className="font-display text-2xl font-bold text-ink">Find your city</h3>
-            <p className="mt-2 mb-4 text-sm leading-relaxed text-slate">Search nationwide to see local internet options. The full city directory is available through the search, not a short list of example ZIP codes.</p>
+            <p className="mt-2 mb-4 text-sm leading-relaxed text-slate">Search nationwide to see local internet options. Compare providers in your city or browse your state.</p>
             <LocationSearch variant="compact" testPrefix="home-city-directory-search" />
           </div>
           <div>
@@ -159,10 +176,11 @@ export default function Home() {
         </div>
         <div className="hidden space-y-6 lg:block"><CoverageExplainer /><div className="grid gap-6 lg:grid-cols-2"><SpeedGuide /><p className="fin-lede">Compare reported speed ceilings, then verify the plan and connection at your address. <Link to="/technology" className="fin-link">Explore the technology guides →</Link></p></div></div>
       </Section>
-      <Section id="research" eyebrow="05 · Original research" title="National broadband intelligence" tone="mist" className="!py-9 sm:!py-16" aside={<Link to="/research" className="fin-btn-secondary" data-testid="home-research-link">Research center</Link>}>
-        <ul className="grid gap-4 lg:grid-cols-2" data-testid="home-articles">
+      <Section id="research" eyebrow="05 · Original research" title="Original broadband research" tone="mist" className="!py-9 sm:!py-16" aside={<Link to="/research" className="fin-btn-secondary" data-testid="home-research-link">Research center</Link>}>
+        <ResearchHighlights />
+        <ul className="mt-6 grid gap-4 lg:grid-cols-2" data-testid="home-articles">
           {articles.map((a, i) => (
-            <li key={a.slug} className={i >= 2 ? "hidden md:block" : ""}><Link to={`/research/${a.slug}`} className="group block rounded-lg border-2 border-ink bg-white p-6 transition-shadow hover:shadow-lift" data-testid={`home-article-${a.slug}`}>
+            <li key={a.slug} className={i >= 2 ? "hidden md:block" : ""}><Link to={`/research/${a.slug}`} className="fin-home-article group block rounded-xl border border-line bg-white p-6 transition-shadow hover:shadow-lift" data-testid={`home-article-${a.slug}`}>
               <p className="fin-eyebrow">{a.category}</p>
               <h3 className="mt-2 text-2xl font-bold group-hover:text-electric">{a.title}</h3>
               <p className="mt-2 text-slate">{a.dek}</p>
@@ -173,6 +191,7 @@ export default function Home() {
       <Section id="faq" eyebrow="06 · FAQ" title="Frequently asked questions" className="!py-9 sm:!py-16">
         <div className="max-w-4xl"><FaqList faqs={HOME_FAQS} testId="home-faq" /></div>
       </Section>
+      <section className="fin-home-final"><div className="fin-container"><div><h2>Ready for better internet?</h2><p>Compare local plans and request service.</p></div><Link className="fin-btn-primary" to="/find">See My Options <ArrowRight size={18} aria-hidden="true"/></Link></div></section>
     </>
   );
 }

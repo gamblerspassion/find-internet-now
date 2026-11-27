@@ -55,6 +55,13 @@
   --fin-radius-sm: 6px;
   --fin-radius-md: 10px;
   --fin-radius-lg: 14px;
+  --fin-radius-feature: 20px;
+  --fin-commerce-navy: #0b192b;
+  --fin-commerce-mint: #a8f1d4;
+  --fin-commerce-text: #14283d;
+  --fin-commerce-muted: #475d70;
+  --fin-commerce-outline: #d9e4eb;
+  --fin-commerce-shadow: 0 8px 24px rgba(11,25,43,.07);
 
   /* shadows */
   --fin-shadow-panel: 0 1px 0 rgba(11, 22, 52, 0.04), 0 8px 24px -12px rgba(11, 22, 52, 0.18);
