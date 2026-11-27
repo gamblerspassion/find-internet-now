@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {scopedPublishedPlans,publishedPlanSummary,planComparisonFacts} from '../src/content/providerCommercePresentation.mjs';
+const p=(id,technology,priceMonthly,extra={})=>({planId:id,programId:id,technology,priceMonthly,checkedOn:'2026-11-27',downloadMbps:1000,...extra});
+test('regional plan presentation excludes archival, demo and unrelated technologies or programs',()=>{const rows=[p('fiber','fiber',60),p('wireless','fixed_wireless',40),p('old','fiber',15,{isHistoricalExample:true}),p('demo','fiber',1,{isDemo:true}),p('promo','fiber',20,{marketSpecificPromotion:true})];assert.deepEqual(scopedPublishedPlans(rows,{brandId:'att',technologies:['fiber']}).map(x=>x.planId),['fiber','promo']);assert.deepEqual(scopedPublishedPlans(rows,{programId:'fiber',technologies:['fiber']}).map(x=>x.planId),['fiber']);assert.deepEqual(publishedPlanSummary(rows),{from:40,maxDown:1000,count:2});assert.equal(publishedPlanSummary([rows[2],rows[3],rows[4]]).from,null);});
+test('price difference is never invented for unpriced provider and is exact for valid examples',()=>{assert.equal(planComparisonFacts([p('a','fiber',59.99)],[p('b','fiber',45)]).priceDifference,14.99);assert.equal(planComparisonFacts([],[p('b','fiber',45)]).priceDifference,null);});
+test('regional pages share plan display and hero calculations without altering map scope or request path',()=>{for(const name of ['ProviderCity','ProviderState']){const s=fs.readFileSync(new URL(`../src/pages/${name}/${name}Page.jsx`,import.meta.url),'utf8');assert.match(s,/scopedPublishedPlans/);assert.match(s,/<RegionalProviderMetrics plans=\{displayPlans\}/);assert.match(s,/<RegionalProviderPlans .*plans=\{displayPlans\}/);assert.match(s,/<StaticShoppingMap/);assert.match(s,/<OnlineRequestDialog/);assert.doesNotMatch(s,/providerPriceHeadline\(/);}const s=fs.readFileSync(new URL('../src/components/providers/RegionalProviderShopping.jsx',import.meta.url),'utf8');assert.match(s,/onChoose\(null,p.planId\)/);assert.match(s,/Select markets only/);});
+
+import {getProviderPlanExamples} from '../src/content/providerPlans.mjs';
+test('real provider tiers match generic wired and wireless program identities',()=>{
+ for(const [id,tech] of [['spectrum','cable'],['xfinity','cable'],['tmobile','fixed_wireless']])assert.ok(scopedPublishedPlans(getProviderPlanExamples(id,'OH'),{brandId:id,technologies:[tech]}).length>0,id);
+ assert.equal(scopedPublishedPlans(getProviderPlanExamples('att','OH'),{brandId:'att',technologies:['fiber']}).some(p=>p.programId==='att-internet-air'),false);
+ assert.equal(scopedPublishedPlans(getProviderPlanExamples('kinetic','CA'),{brandId:'kinetic',technologies:['fiber']}).length,0);
+});

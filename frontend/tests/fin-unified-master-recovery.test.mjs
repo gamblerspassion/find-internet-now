@@ -42,7 +42,7 @@ test('city and state shopping appear left of SIGNAL regional maps with authorita
 });
 test('provider-city page retains brand hero, plans, source ZIP evidence, alternatives and right-side map',()=>{
  const page=read('src/pages/ProviderCity/ProviderCityPage.jsx');
- for(const token of ['fin-provider-city-hero','providerBrandCssVars(r.brand_id)','fin-map-hero','provider-city-map-region','LocalOfferCards','local_coverage_examples','alternatives','OnlineRequestDialog'])assert.ok(page.includes(token),token);
+ for(const token of ['fin-provider-city-hero','providerBrandCssVars(r.brand_id)','fin-map-hero','provider-city-map-region','RegionalProviderPlans','local_coverage_examples','alternatives','OnlineRequestDialog'])assert.ok(page.includes(token),token);
 });
 test('provider-state page retains brand hero, source city/ZIP evidence, right-side SIGNAL map, order flow',()=>{
  const page=read('src/pages/ProviderState/ProviderStatePage.jsx');

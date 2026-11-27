@@ -50,9 +50,12 @@ test('city featured cards, provider-city/state summaries and comparison prices a
   assert.doesNotMatch(city,/\.sort\(\(a,b\) => a\.priceMonthly - b\.priceMonthly\)/);
   for(const page of ['pages/ProviderCity/ProviderCityPage.jsx','pages/ProviderState/ProviderStatePage.jsx']){
     const s=source(page);
-    assert.match(s,/providerPriceHeadline\(/);
+    assert.match(s,/<RegionalProviderMetrics plans=\{displayPlans\}/);
+    assert.match(s,/scopedPublishedPlans\(/);
     assert.doesNotMatch(s,/Math\.min\(\.\.\.\w+\.map\(p=>p\.priceMonthly\)\)/);
   }
+  const presentation=source('content/providerCommercePresentation.mjs');
+  assert.match(presentation,/isDisplayPlan\(p\)&&!p.marketSpecificPromotion/);
   const compar=source('content/comparisonSeo.mjs');
   assert.match(compar,/!p\.marketSpecificPromotion/);
   const sampleA=getProviderPlanExamples('brightspeed','OH');

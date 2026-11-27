@@ -1,3 +1,4 @@
+import { planComparisonFacts } from "@/content/providerCommercePresentation.mjs";
 import {isCurrentShoppingPlan} from "@/content/commercialPlanSelection.mjs";
 import { comparisonEvidenceMeta } from '@/content/nationalPageFamilyContent.mjs';
 import { useParams, useNavigate, Link } from "react-router-dom";
@@ -35,7 +36,7 @@ function Picker({ providers, a, b }) {
       <span className="flex items-center gap-2 text-sm font-semibold text-ink"><span className="h-3 w-3 rounded-sm" style={{ background: color }} />{label}</span>
       <select className="fin-input mt-1.5" value={val || ""} onChange={(e) => onChange(e.target.value)} data-testid={testId}>
         <option value="">Choose a provider</option>
-        {providers.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        {providers.map((p) => <option key={p.id} value={p.id} disabled={p.id===(testId==='compare-select-a'?selectedB:selectedA)}>{p.name}</option>)}
       </select>
     </label>
   );
@@ -72,7 +73,7 @@ function MatchupCorner({ profile, plans, side, onChoose }) {
     </div>
     <button type="button" className="fin-matchup-cta" onClick={() => onChoose(profile, "")}
       data-testid={`compare-matchup-request-${profile.id}`}>
-      Explore {profile.name} <ArrowRight size={18} aria-hidden="true" />
+      Request {profile.name} Service <ArrowRight size={18} aria-hidden="true" />
     </button>
   </article>;
 }
@@ -131,9 +132,9 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
       <p className="mt-2 font-display text-2xl font-extrabold text-ink">${Number(plan.priceMonthly).toFixed(2)}<span className="ml-1 text-sm font-normal text-slate">/mo</span></p>
       <p className="mt-1 text-sm text-slate">{labelSpeed(plan.downloadMbps)} advertised download</p>
       {plan.terms && <p className="mt-2 text-xs text-slate">{plan.terms}</p>}
-      <button type="button" className="fin-matchup-plan-cta mt-3 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,plan.planId)} data-testid={`compare-choose-${profile.id}-${plan.planId}`}>Check this plan <ArrowRight className="h-4 w-4" /></button>
+      <button type="button" className="fin-matchup-plan-cta mt-3 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,plan.planId)} data-testid={`compare-choose-${profile.id}-${plan.planId}`}>Request This Plan <ArrowRight className="h-4 w-4" /></button>
     </div>)}</div> : <p className="mt-4 text-sm text-slate">We can help compare {profile.name} options for your address, even without a listed plan price.</p>}
-    <button type="button" className="fin-matchup-outline-cta mt-4 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,'')} data-testid={`compare-request-${profile.id}`}>Check {profile.name} at my address <ArrowRight className="h-4 w-4"/></button>
+    <button type="button" className="fin-matchup-outline-cta mt-4 flex min-h-11 w-full items-center justify-center gap-2" onClick={()=>onChoose(profile,'')} data-testid={`compare-request-${profile.id}`}>Request {profile.name} Service <ArrowRight className="h-4 w-4"/></button>
     <Link to={`/providers/${profile.id}`} className="fin-link mt-3 block text-center text-sm">More about {profile.name}</Link>
   </article>;
 }
@@ -141,6 +142,7 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
 function ShopperSummary({pa,pb,aPlans,bPlans,sharedCount,onChoose}) {
   const topA=Math.max(0,...aPlans.map(p=>p.downloadMbps||0));
   const topB=Math.max(0,...bPlans.map(p=>p.downloadMbps||0));
+  const facts=planComparisonFacts(aPlans,bPlans);
   const entries=[
     ['Plans starting at',priceText(aPlans),priceText(bPlans)],
     ['Fastest listed plan',topA?labelSpeed(topA):'Ask about speeds',topB?labelSpeed(topB):'Ask about speeds'],
@@ -148,7 +150,7 @@ function ShopperSummary({pa,pb,aPlans,bPlans,sharedCount,onChoose}) {
     ['Reported ZIP overlap',`${sharedCount.toLocaleString()} shared areas`,`${sharedCount.toLocaleString()} shared areas`]
   ];
   return <Section id="quick-compare" eyebrow="At a glance" title={`${pa.name} vs ${pb.name}: plans, speeds and coverage`} lede={`${quickLine(pa,aPlans)} ${quickLine(pb,bPlans)} Use the local search and request form below to narrow your options.`}>
-    <MatchupSpeedBars pa={pa} pb={pb} topA={topA} topB={topB}/><div className="overflow-x-auto rounded-xl border-2 border-line bg-white" data-testid="compare-shopping-summary"><table className="fin-table min-w-[540px]"><thead><tr><th>Compare</th><th>{pa.name}</th><th>{pb.name}</th></tr></thead><tbody>
+    <div className="fin-matchup-decision-strip" data-testid="compare-decision-summary"><div><span>Published starting prices</span><strong>{facts.priceDifference===null?"Request pricing":facts.priceDifference===0?"Same listed starting price":`$${facts.priceDifference.toFixed(2)}/mo difference`}</strong><p>Compare complete offer terms.</p></div><div><span>Reported local overlap</span><strong>{sharedCount.toLocaleString()} ZIP areas</strong><p>Confirm options at your address.</p></div></div><MatchupSpeedBars pa={pa} pb={pb} topA={topA} topB={topB}/><div className="overflow-x-auto rounded-xl border-2 border-line bg-white" data-testid="compare-shopping-summary"><table className="fin-table min-w-[540px]"><thead><tr><th>Compare</th><th>{pa.name}</th><th>{pb.name}</th></tr></thead><tbody>
       {entries.map(([label,v1,v2])=><tr key={label}><td className="font-semibold text-ink">{label}</td><td>{v1}</td><td>{v2}</td></tr>)}
     </tbody></table></div>
     <div className="mt-5 grid gap-3 sm:grid-cols-2">

@@ -18,6 +18,7 @@ import { ProviderPlanCards, ProviderBuyingGuide, ProviderComparisons, ProviderFa
 import { groupProviderPlans, providerRetailTechnologies } from "@/content/providerServiceFamilies.mjs";
 import { providerBrandCssVars, providerProfilePresentation } from "@/content/providerVisualTheme.mjs";
 import { providerShoppingContent } from "@/content/providerShoppingContent.mjs";
+import { publishedPlanSummary } from "@/content/providerCommercePresentation.mjs";
 import { providerEvidenceMeta } from "@/content/nationalPageFamilyContent.mjs";
 import { getProviderPlanExamples, providerPageRequestOffer, providerPriceHeadline } from "@/content/providerPlans.mjs";
 
@@ -49,7 +50,7 @@ export function ProvidersPage() {
     <>
       <Seo
         title="Internet Service Providers in the U.S. — A–Z Directory"
-        description="Browse 350 national and regional internet provider names. Explore featured providers, see recognizable logos and compare internet options at your address."
+        description={`Browse ${providers.length.toLocaleString()} national and regional internet providers. Compare plans, prices and local network options.`}
         path="/providers"
         jsonLd={[ld.breadcrumbs([{label:"Home",href:"/"},{label:"Internet providers",href:"/providers"}])]}
       />
@@ -80,21 +81,21 @@ export function ProvidersPage() {
                 Featured internet providers
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate">
-                Explore providers connected to our current internet-shopping programs. Plan options and availability depend on your address.
+                Compare plans and prices from featured providers. Offers vary by address.
               </p>
             </div>
             <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4" data-testid="provider-directory-featured-list">
-              {featured.map(provider => (
+              {featured.map(provider => {const summary=publishedPlanSummary(getProviderPlanExamples(provider.profileId));return (
                 <li key={provider.profileId}>
                   <Link to={`/providers/${provider.profileId}`}
                         style={providerBrandCssVars(provider.profileId)} className="fin-directory-featured-card"
                         data-testid={`featured-provider-${provider.profileId}`}>
                     <ProviderMark profile={{id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null}} size="hero" />
                     <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-ink sm:text-base">{provider.name}</span>
-                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />
+                    <span className="fin-directory-price">{summary.from!==null?`From $${summary.from.toFixed(2)}/mo`:"Explore plans"}</span><span className="fin-directory-cta">View plans <ArrowRight aria-hidden="true" size={15}/></span>
                   </Link>
                 </li>
-              ))}
+              );})}
             </ul>
           </section>
 
@@ -184,7 +185,7 @@ export function ProviderPage() {
   const partnerProgram = getProgramForBrand(profile.id, profile.technologies || []);
   const content = providerShoppingContent(profile.id, profile.name);
   const priceExamples = getProviderPlanExamples(profile.id);
-  const currentExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.marketSpecificPromotion);
+  const currentExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.marketSpecificPromotion && !p.isDemo);
   const priceHeadline = providerPriceHeadline(currentExamples);
   const shoppingExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.isDemo);
   const productFamilies = groupProviderPlans(shoppingExamples, profile.id);
@@ -210,7 +211,7 @@ export function ProviderPage() {
               <p className="fin-profile-lead" data-testid="provider-editorial-intro">{content.lead}</p>
               <div className="fin-profile-tech" aria-label="Retail service types">{retailTechnologies.map(t=><TechTag key={t} tech={t}/>)}{profile.isFixture&&<DemoBadge/>}</div>
               <div className="fin-profile-stats">
-                <div data-testid="provider-hero-price"><span>{priceHeadline?'Published plan examples from':'Plan pricing'}</span><strong>{priceHeadline?`$${priceHeadline.from.toFixed(2)}`:'Check options'}{priceHeadline&&<small>/mo</small>}</strong></div>
+                <div data-testid="provider-hero-price"><span>{priceHeadline?'Published plan examples from':'Plan pricing'}</span><strong>{priceHeadline?`$${priceHeadline.from.toFixed(2)}`:'Request pricing'}{priceHeadline&&<small>/mo</small>}</strong></div>
                 <div><span>Advertised speeds up to</span><strong>{maxPublishedSpeed?fmtMbps(maxPublishedSpeed):'Varies'}</strong></div>
                 <div><span>Availability</span><strong>By address</strong></div>
               </div>
