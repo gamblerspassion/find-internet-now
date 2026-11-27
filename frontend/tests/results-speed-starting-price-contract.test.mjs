@@ -6,15 +6,17 @@ import { getPartnerStartingPrice, getPartnerPublishedSpeedMbps } from '../src/da
 
 const source = name => readFileSync(new URL(`../src/components/providers/${name}`, import.meta.url), 'utf8');
 
-test('results cards use the same speeds-up-to and starting-at labels', () => {
+test('results cards distinguish advertised plan speeds from network reports and label starting prices', () => {
  const card = source('ProviderCard.jsx');
  const candidates = source('CommercialCandidatesPanel.jsx');
  for (const s of [card, candidates]) {
-  assert.match(s, /Speeds up to/);
+  assert.match(s, /(?:Speeds up to|Advertised plans up to)/);
   assert.match(s, /Starting at/);
   assert.doesNotMatch(s, /metric-eyebrow">From/);
  }
  assert.match(card, /Reported speeds up to/);
+ assert.match(card, /published!=null \? fmtMbps\(published\)/);
+ assert.match(card, /getPartnerPublishedSpeedMbps/);
  assert.match(card, /down === "—" \? "See available speeds" : down/);
  assert.match(candidates, /getPartnerPublishedSpeedMbps/);
 });

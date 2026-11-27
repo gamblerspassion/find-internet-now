@@ -61,11 +61,11 @@ export function SectionNav({ market, options = [], blueprint, shoppingIntelligen
   };
   const links = [["local-provider-compare", "Compare"], ["compare", "All providers"], ["local-details", "Local details"], ["intelligence", "More research"], ["speeds", "Speeds"], ["nearby", "Nearby"], ["head-to-head", "Head-to-head"], ["guidance", "Buying guide"], ["faq", "FAQ"], ["sources", "Sources"]].filter(([id]) => has[id]);
   return (
-    <nav aria-label="On this page" className="sticky top-16 z-30 border-b border-line bg-white" data-testid="zip-section-nav">
+    <nav aria-label="On this page" className="fin-local-section-nav sticky top-16 z-30 border-b border-line bg-white" data-testid="zip-section-nav">
       <div className="fin-container flex min-w-0 items-center gap-2 py-2">
         <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" data-testid="zip-section-nav-links">
           <span className="mr-2 hidden shrink-0 font-mono text-[11px] font-bold uppercase tracking-wider text-dim sm:inline">{market.zip}</span>
-          {links.map(([id, l]) => <a key={id} href={`#${id}`} className={`shrink-0 rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-ice ${["compare", "intelligence", "sources"].includes(id) ? "" : "hidden sm:inline-flex"}`} data-testid={`zip-nav-${id}`}>{l}</a>)}
+          {links.map(([id, l]) => <a key={id} href={`#${id}`} className={`shrink-0 rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-ice `} data-testid={`zip-nav-${id}`}>{l}</a>)}
         </div>
         {selected && <ProviderAction option={selected} onCheck={onCheck} zip={market.zip} state={market.state}
           page="zip-sticky-nav" compact className="fin-btn-primary inline-flex min-h-10 max-w-[46vw] shrink-0 items-center justify-center overflow-hidden text-ellipsis whitespace-nowrap rounded-md px-2 text-[11px] font-bold sm:max-w-none sm:px-3 sm:text-xs"
@@ -172,7 +172,7 @@ export function ZipSections({ market, options, providerNames, blueprint, shoppin
   return (
     <>
       <ShoppingInsights guidance={shoppingIntelligence} />
-      <Section id="intelligence" eyebrow="Local research" title={`What stands out in ${market.areaLabel}`} lede={editorialIntro || research.summary} tone="mist">
+      <Section id="intelligence" eyebrow="Local research" title={`Local internet research in ${market.areaLabel}`} lede={editorialIntro || research.summary} tone="mist">
         {leadFinding ? (
           <div className="space-y-6" data-testid="zip-meaningful-difference-lead">
             <FindingBlock finding={leadFinding} featured />

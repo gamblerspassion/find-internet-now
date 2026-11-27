@@ -88,13 +88,13 @@ export default function NamedLocalAreaPage() {
         {historicMergedCommunity && <p className="mt-2 text-sm leading-relaxed text-slate">Bethel Heights was consolidated into Springdale in August 2020. This is retained as historical local-community research, not a separate current municipality. <a href={a.phase1Identity?.consolidationSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Benton County consolidation order</a>.</p>}
         {areaZips.length>1&&<div className="mt-2 flex flex-wrap items-center gap-2" data-testid="named-area-zip-scope"><label htmlFor="named-area-zip-focus" className="block text-sm font-semibold text-ink">Explore by ZIP area</label><select id="named-area-zip-focus" value={scopedZip} onChange={e=>focusZip(e.target.value)} className="rounded-lg border border-line bg-white px-3 py-2.5 font-semibold text-ink sm:max-w-xs"><option value="">All nearby ZIP areas</option>{[...new Set(areaZips)].map(z=><option key={z} value={z}>ZIP {z}</option>)}</select>{scopedZip&&<Link to={`/zip/${scopedZip}`} className="block text-sm font-semibold text-electric-deep underline">View ZIP {scopedZip} options →</Link>}</div>}
         {scopedZip&&areaZips.length===1&&<p className="mt-3 rounded-lg border border-line px-3 py-2 text-sm">Focusing on ZIP {scopedZip} · <Link className="underline" to={`/zip/${scopedZip}`}>Full ZIP research</Link></p>}
-        <p className="fin-results-intro">Compare local internet networks, then check your address for plans and availability.</p>
+        <p className="fin-results-intro">Compare internet providers, plans and local network coverage.</p>
       <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
         <div className="fin-map-hero-shopping min-w-0">
         <div id="named-area-plans" className="scroll-mt-24">
         {!programs.length && <><h2 className="font-display text-xl font-bold text-ink">Compare internet plans</h2><p className="mt-4 text-slate">Check your address to explore available internet plans.</p>
-          <button type="button" className="fin-btn-primary mt-4" onClick={()=>setRequest({open:true,program:null,planId:''})}>Get help finding internet</button></>}
+          <button type="button" className="fin-btn-primary mt-4" onClick={()=>setRequest({open:true,program:null,planId:''})}>Request Service</button></>}
           <AreaShopping key={`${a.name}:${scopedZip}`} place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip} onClearZip={()=>focusZip('')}/>
         </div>
         {mappedBoundaryDescription && a.phase1Identity?.geometrySourceUrl && <p className="px-1 text-xs leading-relaxed text-slate"><a className="font-semibold underline" href={a.phase1Identity.geometrySourceUrl} target="_blank" rel="noopener noreferrer">View geographic boundary source</a>.</p>}
@@ -108,7 +108,7 @@ export default function NamedLocalAreaPage() {
       <div className="fin-container fin-local-shopping-nav-inner">
         <span className="fin-local-shopping-place"><strong>{a.name}</strong>{scopedZip && <small>ZIP {scopedZip}</small>}</span>
         <a className="fin-local-shopping-link" href="#named-area-plans">Compare plans</a>
-        <a className="fin-local-shopping-primary" href="#named-area-address-check">Check my address</a>
+        <a className="fin-local-shopping-primary" href="#named-area-address-check">See My Options</a>
       </div>
     </nav>
     <AreaProviderCompare place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip}/>

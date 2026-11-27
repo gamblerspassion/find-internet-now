@@ -17,7 +17,7 @@ const techName = tech => TECH[tech] || String(tech || '').replaceAll('_',' ');
 
 function FindingCard({ item, lead = false }) {
   if (!item?.headline || !item?.detail) return null;
-  return <article className={`rounded-xl border-2 bg-white p-5 sm:p-6 ${lead ? 'border-ink' : 'border-line'}`}
+  return <article className={`fin-city-finding rounded-xl border-2 bg-white p-5 sm:p-6 ${lead ? 'fin-city-finding-lead border-ink' : 'border-line'}`}
     data-testid={lead ? 'city-research-lead' : 'city-research-supporting'}>
     <p className="text-xs font-bold uppercase tracking-wider text-electric-deep">ZIP {item.zip} · Local network research</p>
     <h3 className={`mt-2 font-display font-bold text-ink ${lead ? 'text-xl sm:text-2xl' : 'text-lg'}`}>{item.headline}</h3>

@@ -6,7 +6,7 @@ import { providerPriceSummary } from "./providerPriceSummary.mjs";
 import { wirelessPartnerMerchandising } from "@/data/commercial/wirelessPartnerMerchandising.mjs";
 import { cityProgramLogo } from "@/content/cityOfferBranding.mjs";
 import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
-import { getPartnerCardHeadline } from "@/data/commercial/currentPartnerPriceGuide.mjs";
+import { getPartnerPublishedSpeedMbps, getPartnerCardHeadline } from "@/data/commercial/currentPartnerPriceGuide.mjs";
 
 const primaryTechnology = (technologies = []) => {
   if (technologies.includes("fiber")) return "Fiber internet";
@@ -23,6 +23,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
   const key = `${scope}-provider-${id}`;
   const name = option.partnerProgram?.name || (option.name === "Metronet / T-Mobile Fiber" ? "T-Mobile Fiber" : option.name);
   const down = fmtMbps(option.maxDownMbps);
+  const published=option.partnerProgram?.id?getPartnerPublishedSpeedMbps(option.partnerProgram.id,state,option.commercialTechnology):null;
   const up = fmtMbps(option.maxUpMbps);
   const reach = fmtPct(option.reportedCoveragePct);
   const price = !researchOnly ? providerPriceSummary(option, state) : null;
@@ -48,8 +49,8 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       </span>
     </button>
     <div className={`fin-results-provider-speed ${wirelessBenefit ? "is-value-led" : ""}`}>
-      <span className="fin-results-metric-eyebrow">{dslBenefit ? "Home internet" : wirelessBenefit ? wirelessBenefit.eyebrow : (researchOnly ? "Reported speeds up to" : "Speeds up to")}</span>
-      <strong>{dslBenefit || (wirelessBenefit ? wirelessBenefit.benefit : (down === "—" ? "See available speeds" : down))}</strong>
+      <span className="fin-results-metric-eyebrow">{dslBenefit ? "Home internet" : wirelessBenefit ? wirelessBenefit.eyebrow : (published!=null ? "Advertised plans up to" : "Reported speeds up to")}</span>
+      <strong>{dslBenefit || (wirelessBenefit ? wirelessBenefit.benefit : (published!=null ? fmtMbps(published) : down === "—" ? "See available speeds" : down))}</strong>
     </div>
     <div className="fin-results-provider-price" data-testid={`${key}-price-status`}>
       {currentPrice ? <>
@@ -57,8 +58,8 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
         <strong data-testid={`${key}-visible-price`}>${Number(currentPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
         {!dslBenefit && currentPrice.sourceKind === "provider_public_website" && <details className="fin-offer-terms"><summary>Offer terms</summary><span>{currentPrice.terms}</span></details>}
       </> : <>
-        <span className="fin-results-metric-eyebrow">{eligible ? "Starting at" : "Availability"}</span>
-        <strong className="fin-results-provider-no-price">{eligible ? "Check plans" : "Check local options"}</strong>
+        <span className="fin-results-metric-eyebrow">{eligible ? "Plans" : "Service"}</span>
+        <strong className="fin-results-provider-no-price">{eligible ? "Request pricing" : "Explore coverage"}</strong>
       </>}
     </div>
     <div className="fin-results-provider-action">

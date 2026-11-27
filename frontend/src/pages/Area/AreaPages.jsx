@@ -49,7 +49,7 @@ function CitySectionNavigation({research,hasPartnerPrograms,namedAreasCount=0,ha
     ...(research ? [['city-faq','FAQs']] : []),
     ...(research?.research_status==='SOURCE_BACKED'||research?.comparisons?.length ? [['city-source-notes','Sources']] : []),
   ];
-  return <nav className="sticky top-16 z-30 border-b border-line bg-white/95 shadow-sm" aria-label="On this city page" data-testid="city-section-navigation">
+  return <nav className="fin-local-section-nav sticky top-16 z-30 border-b border-line bg-white/95 shadow-sm" aria-label="On this city page" data-testid="city-section-navigation">
     <div className="fin-container flex min-w-0 gap-2 overflow-x-auto py-2">
       <span className="hidden shrink-0 items-center pr-2 text-xs font-bold uppercase tracking-wider text-dim sm:inline-flex">Jump to</span>
       {links.map(([id,label])=><a key={id} href={`#${id}`} className="shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-ink hover:bg-ice focus-visible:outline-2 focus-visible:outline-electric">{label}</a>)}
@@ -206,7 +206,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
           </div>}
           {kind === "state" && approvedStateCities.length > 0 && <div data-testid="state-shopping-cities">
             <h2 className="pt-2 text-sm font-bold uppercase tracking-wider text-ink">Shop internet by city</h2>
-            <div className="mt-2 flex flex-wrap gap-2">{approvedStateCities.slice(0,5).map(c=><Link key={c.slug} to={`/internet/${overview.state.toLowerCase()}/${c.slug}`} className="rounded-md border border-line bg-white px-3 py-2 text-sm font-semibold text-ink hover:border-electric">{c.city}</Link>)}</div>
+            <div className="mt-2 flex flex-wrap gap-2">{approvedStateCities.slice(0,5).map(c=><Link key={c.slug} to={`/internet/${overview.state.toLowerCase()}/${c.slug}`} className="fin-state-city-chip rounded-md border border-line bg-white px-3 py-2 text-sm font-semibold text-ink hover:border-electric">{c.city}</Link>)}</div>
           </div>}
           {kind === "city" && !censusGuide?.newOverview && !cityContent && overview.zips.length > 0 && <details className="border-t border-line pt-2" data-testid="city-zip-directory">
             <summary className="cursor-pointer text-xs font-bold text-electric-deep">Explore all {overview.zips.length} ZIP areas in {overview.city}</summary>

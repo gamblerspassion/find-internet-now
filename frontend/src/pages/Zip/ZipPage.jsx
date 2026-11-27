@@ -37,7 +37,7 @@ function NotInRelease({ zip, message, requestedBrand = "", requestedIntent = "" 
       <Seo title={`Internet Plans for ZIP ${zip} — Compare Your Options`} description={`Find internet options for ZIP ${zip}. Send your address and get help selecting a plan.`} path={`/zip/${zip}`} noindex />
       <EmptyState icon={SearchX} title={`Find internet plans for ZIP ${zip}`} body="Not seeing your ZIP in the listings? Send us your address and we’ll help find internet options for your home." testId="zip-not-found-message" />
       {brand && <p className="mt-3 text-sm font-semibold text-ink" data-testid="zip-not-found-brand">Interested in {brandName}? We can help you explore plans for your address.</p>}
-      <button type="button" className="fin-btn-primary mt-5 min-h-11" onClick={()=>setOpen(true)} data-testid="zip-not-found-request">{brand ? `Check ${brandName} plans` : "Find plans for my address"}</button>
+      <button type="button" className="fin-btn-primary mt-5 min-h-11" onClick={()=>setOpen(true)} data-testid="zip-not-found-request">{brand ? `Check ${brandName} plans` : "Request Service"}</button>
       <OnlineRequestDialog open={open} onOpenChange={setOpen} zip={zip} provider={brandName} providerId={brand} offer={offer} intent={requestedIntent} />
       <div className="mt-6 max-w-xl"><LocationSearch variant="compact" testPrefix="notfound-search" preferredProvider={brand} preferredProviderName={brandName} /></div>
       <Link to="/" className="fin-link mt-6 inline-block">Back to national map</Link>

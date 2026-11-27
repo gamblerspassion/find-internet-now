@@ -8,7 +8,7 @@ export function ShoppingInsights({ guidance }) {
     <Section id="local-details" eyebrow="A closer look" title="What to know before choosing a provider" lede={guidance?.summary}>
       <div className="grid gap-4 lg:grid-cols-2" data-testid="national-local-shopping-guidance">
         {cards.map((card,i) => (
-          <article className={`rounded-xl border border-line bg-white p-5 sm:p-6 ${i===cards.length-1&&cards.length%2===1?"lg:col-span-2":""}`} key={card.family}>
+          <article className={`fin-local-insight-card rounded-xl border border-line bg-white p-5 sm:p-6 ${i===cards.length-1&&cards.length%2===1?"lg:col-span-2":""}`} key={card.family}>
             <h3 className="font-display text-xl font-bold leading-tight text-ink">{card.heading}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-slate">{card.body}</p>
             {card.bars?.length > 0 && (
