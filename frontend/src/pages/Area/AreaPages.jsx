@@ -22,7 +22,7 @@ import { stateName, US_STATES } from "@/config/states";
 import { useEffect, useState } from "react";
 import { partnerBrandRank } from "@/config/providerDisplayOrder";
 import { getInformationalPrice } from "@/data/commercial/informationalPricing.mjs";
-import { providerPageRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
+import { regionalRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { LocalOfferCards, LocalShoppingFaq, localShoppingFaqData } from "@/components/providers/LocalOfferCards";
 import { CensusCityResearch, CitySupplementResearch } from "@/components/research/CensusCityResearch";
@@ -336,8 +336,8 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
         provider={request.brand?.name||''} providerId={request.brand?.id||''}
         state={overview.state} city={kind==='city'?overview.city:''}
         zip={cityCheckoutZip(kind, selectedZip, overview.zips)}
-        offer={request.brand?.id ? providerPageRequestOffer(request.brand.id,request.brand.name,getProviderPlanExamples(request.brand.id,overview.state,request.brand.technology)
-            .filter(p=>!request.brand.programId || p.programId===request.brand.programId)) : null}
+        offer={request.brand?.id ? regionalRequestOffer(request.brand.id,request.brand.name,getProviderPlanExamples(request.brand.id,overview.state,request.brand.technology)
+            .filter(p=>!request.brand.programId || p.programId===request.brand.programId),{programIds:[request.brand.programId],technologies:[request.brand.technology].filter(Boolean),zips:kind==='city'?(selectedZip?[selectedZip]:localShoppingZips):[]}) : null}
         initialPlanId={request.planId}/>
     </>
   );

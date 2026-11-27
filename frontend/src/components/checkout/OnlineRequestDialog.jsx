@@ -47,7 +47,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||"",city:draft?.city||city||"",state:draft?.state||state||""});
     setStep(1);setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent]);
-  const planOnLocationEdit=(f,newState)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState});
+  const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
   useEffect(()=>{
     if(!open||!/^[0-9]{5}$/.test(form.zip)){setFeed(null);setLoading(false);return;}
@@ -61,6 +61,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const sameMarket=sameRequestMarket(zip,state,form.zip,form.state);
   const {programId:initialProgram,technology:selectedTechnology}=requestProgramScope({selectedId:selectedProviderId,initialId:providerId,activeOffer,initialOffer:offer,sameMarket,initialZip:zip,zip:form.zip});
   const plans=useMemo(() => {
+    if(activeOffer?.requestScope)return mergeRequestPlans(activeOffer.plans.filter(p=>!p.isHistoricalExample),activeOffer.plans.filter(p=>p.isHistoricalExample));
     const partnerPlans = selectedProviderId ? getProviderPlanExamples(selectedProviderId, form.state, selectedTechnology).filter(
       p => initialProgram ? p.programId === initialProgram : (!activeOffer?.programId || p.programId === activeOffer.programId)
     ) : [];
@@ -73,6 +74,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     ]);
   },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology]);
   const selected=plans.find(p=>p.planId===form.planId)||null;
+  // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
+  useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
   const verificationNote=verificationFollowUp(selected?.programId||initialProgram);
   const selectedProviderName=requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer});
   const next=()=>setStep(n=>Math.min(3,n+1));
@@ -155,7 +158,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">Apartment / unit<input value={form.unit} onChange={set("unit")} maxLength={50} autoComplete="address-line2" className={field} /></label>
-            <label className="block text-sm font-semibold text-ink">ZIP<input value={form.zip} onChange={e=>setForm(f=>({...f,zip:e.target.value.replace(/\D/g,"").slice(0,5),planId:planOnLocationEdit(f,f.state),consent:false}))} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" className={field} data-testid="request-zip" /></label>
+            <label className="block text-sm font-semibold text-ink">ZIP<input value={form.zip} onChange={e=>setForm(f=>({...f,zip:e.target.value.replace(/\D/g,"").slice(0,5),planId:planOnLocationEdit(f,f.state,e.target.value.replace(/\D/g,"").slice(0,5)),consent:false}))} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" className={field} data-testid="request-zip" /></label>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">City<input value={form.city} onChange={set("city")} required maxLength={100} autoComplete="address-level2" className={field} /></label>
@@ -166,7 +169,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <label className="block text-sm font-semibold text-ink">Preferred install date <span className="font-normal text-dim">(optional)</span><input type="date" value={form.installDate} onChange={set("installDate")} min={new Date().toISOString().slice(0,10)} className={field} /></label>
           </div>
           
-          {!sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
+          {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
         {step===3&&<div className="space-y-3" data-testid="request-step-confirm">

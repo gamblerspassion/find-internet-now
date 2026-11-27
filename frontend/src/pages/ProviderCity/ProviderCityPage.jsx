@@ -22,7 +22,7 @@ import { PartnerCheckoutLink } from "@/components/providers/PartnerCheckoutLink"
 import { RegionalProviderMetrics, RegionalProviderPlans } from "@/components/providers/RegionalProviderShopping";
 import { scopedPublishedPlans } from "@/content/providerCommercePresentation.mjs";
 import { LocalShoppingFaq, localShoppingFaqData } from "@/components/providers/LocalOfferCards";
-import { providerPageRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
+import { regionalRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
 
 /** One city/provider shopping route, created only from explicit brand-to-network identity links. */
 export default function ProviderCityPage() {
@@ -56,7 +56,7 @@ export default function ProviderCityPage() {
   const evidenceInsight = providerCityEvidenceInsight(displayRecord);
   const examplePlans=localPrograms.length ? localPrograms.flatMap(program=>getProviderPlanExamples(r.brand_id,r.state,program.technology).filter(p=>p.programId===program.id)) : getProviderPlanExamples(r.brand_id,r.state);
   const displayPlans=scopedPublishedPlans(examplePlans,{brandId:r.brand_id,technologies:types}).filter(p=>!localPrograms.length||localPrograms.some(program=>program.id===p.programId&&scopedPublishedPlans([p],{brandId:r.brand_id,technologies:[program.technology].filter(Boolean)}).length));
-  const offer=providerPageRequestOffer(r.brand_id,r.brand_name,examplePlans);
+  const offer=regionalRequestOffer(r.brand_id,r.brand_name,displayPlans,{programIds:localPrograms.map(p=>p.id),technologies:types,zips});
   const faqs=localShoppingFaqData(area,r.brand_name);
   return <>
     <Seo title={`${r.brand_name} Internet in ${area} — Coverage & Availability`}

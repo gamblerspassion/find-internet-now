@@ -40,7 +40,7 @@ test('provider-state and provider-city pages keep the selected plan through the 
   assert.match(source,/LocalShoppingFaq/);
   assert.match(source,/OnlineRequestDialog/);
   assert.match(source,/initialPlanId=/);
-  assert.match(source,/providerPageRequestOffer/);
+  assert.match(source,/regionalRequestOffer/);
   assert.match(source,/ld\.faq\(faqs\)/);
  }
  const form=code('src/components/checkout/OnlineRequestDialog.jsx');

@@ -72,7 +72,7 @@ test('all publicly reachable informational routes have SSR loaders and static as
 
 test('online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices',()=>{
   const form=source('src/components/checkout/OnlineRequestDialog.jsx');
-  assert.match(form,/planId:planOnLocationEdit\(f,f.state\)/);
+  assert.match(form,/planId:planOnLocationEdit\(f,f.state,e.target.value/);
   assert.match(form,/planId:planOnLocationEdit\(f,e.target.value.toUpperCase\(\).slice\(0,2\)\)/);
   const offer={sellable:false,plans:[{planId:'snapshot',sellable:false,isDemo:false}]};
   const base={initialState:'OH',initialPlanId:'snapshot',planId:'snapshot',offer,state:'OH'};

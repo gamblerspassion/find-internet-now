@@ -22,7 +22,7 @@ import { stateName } from '@/config/states';
 import { StaticShoppingMap } from '@/components/map/static/StaticShoppingMap';
 import { selectCityPartnerPrograms } from '@/content/cityPartnerPrograms.mjs';
 import { OnlineRequestDialog } from '@/components/checkout/DeferredRequestDialog';
-import { providerPageRequestOffer, getProviderPlanExamples } from '@/content/providerPlans.mjs';
+import { regionalRequestOffer, getProviderPlanExamples } from '@/content/providerPlans.mjs';
 import { NeighborhoodGeographicContext } from '@/components/research/NeighborhoodGeographicContext';
 import { NeighborhoodNetworkResearch } from '@/components/research/NeighborhoodNetworkResearch';
 import { cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
@@ -73,7 +73,7 @@ export default function NamedLocalAreaPage() {
     {label:separateCensusPlace?`${a.parentCity} region`:outsideParentCity?`${contextualParentCity} area`:a.parentCity,href:contextualParentCityUrl},{label:a.name,href:path}];
   const openPlan=(p,planId)=>setRequest({open:true,program:p,planId});
   const selected=request.program;
-  const offer=selected?providerPageRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId)):null;
+  const offer=selected?regionalRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId),{programIds:[selected.programId],technologies:[selected.technology].filter(Boolean),zips:scopedZip?[scopedZip]:areaZips}):null;
   return <>
     <Seo title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}
@@ -82,7 +82,7 @@ export default function NamedLocalAreaPage() {
       <div className="fin-map-hero-header min-w-0">
         <div className="fin-city-hero-heading-row fin-map-hero-heading-row"><Breadcrumbs items={crumbs}/><MapHeroLocationSearch id="named-area-address-check" testId="named-area-hero-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" preferredState={a.state} testPrefix="named-area-search"/></MapHeroLocationSearch></div>
         <p className="text-xs font-bold uppercase tracking-[.16em] text-electric-deep">Local internet options</p>
-        <h1 className="mt-3 fin-results-h1 font-display font-extrabold text-ink">Internet providers in {a.name}</h1>
+        <h1 className="mt-3 fin-results-h1 font-display font-extrabold text-ink">Internet providers {outsideParentCity&&!separateCensusPlace?"near":"in"} {a.name}</h1>
         <p className="fin-map-hero-meta text-sm text-slate">{separateCensusPlace?`${stateName(a.state)}`:outsideParentCity?`Source location in ${contextualParentCity}, ${stateName(a.state)}`:`${a.parentCity}, ${stateName(a.state)}`} · {(a.phase1Identity?.verifiedNeighborhoodZctaOverlap?.length||a.phase1Identity?.verifiedAssociationZctaOverlap?.length||a.phase1Identity?.verifiedCensusPlaceZctaOverlap?.length) ? `${mappedAreaZipLabel}: ${areaZips.join(', ')}` : verifiedSourcePointZctas.length ? `Local ZIP: ${verifiedSourcePointZctas.join(', ')}` : a.associatedZips.length ? `Related ZIP research: ${a.associatedZips.join(', ')}` : 'Address-level check needed'}</p>
         {a.phase2StandaloneCityGuide && <Link className="mt-4 inline-block font-bold text-electric-deep underline" to={a.phase2StandaloneCityGuide}>Explore the independent {a.name} city guide →</Link>}
         {historicMergedCommunity && <p className="mt-2 text-sm leading-relaxed text-slate">Bethel Heights was consolidated into Springdale in August 2020. This is retained as historical local-community research, not a separate current municipality. <a href={a.phase1Identity?.consolidationSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Benton County consolidation order</a>.</p>}

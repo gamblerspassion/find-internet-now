@@ -13,7 +13,7 @@ import { StaticShoppingMap } from '@/components/map/static/StaticShoppingMap';
 import { Seo, ld } from '@/seo/Seo';
 import { isProviderStateIndexEligible } from '@/seo/indexEligibility';
 import { stateName } from '@/config/states';
-import { getProviderPlanExamples, providerPageRequestOffer } from '@/content/providerPlans.mjs';
+import { getProviderPlanExamples, regionalRequestOffer } from '@/content/providerPlans.mjs';
 import { OnlineRequestDialog } from '@/components/checkout/DeferredRequestDialog';
 import { RegionalProviderMetrics, RegionalProviderPlans } from "@/components/providers/RegionalProviderShopping";
 import { scopedPublishedPlans } from "@/content/providerCommercePresentation.mjs";
@@ -38,7 +38,7 @@ export default function ProviderStatePage() {
   const reliableZipVariations=(record.within_city_variations||[]).filter(v=>v.sample_status==='supported');
   const planExamples=getProviderPlanExamples(record.brand_id,record.state);
   const displayPlans=scopedPublishedPlans(planExamples,{brandId:record.brand_id,technologies:record.technologies});
-  const offer=providerPageRequestOffer(record.brand_id,provider,planExamples);
+  const offer=regionalRequestOffer(record.brand_id,provider,displayPlans,{technologies:record.technologies});
   const choose=(_,planId='')=>setRequest({open:true,planId});
   const faqs=localShoppingFaqData(area,provider);
   return <>

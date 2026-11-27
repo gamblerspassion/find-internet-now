@@ -56,7 +56,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       {currentPrice ? <>
         <span className="fin-results-metric-eyebrow">Starting at</span>
         <strong data-testid={`${key}-visible-price`}>${Number(currentPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
-        {!dslBenefit && currentPrice.sourceKind === "provider_public_website" && <details className="fin-offer-terms"><summary>Offer terms</summary><span>{currentPrice.terms}</span></details>}
+        {!dslBenefit && currentPrice.terms && <details className="fin-offer-terms"><summary>Offer terms</summary><span>{currentPrice.terms}</span></details>}
       </> : <>
         <span className="fin-results-metric-eyebrow">{eligible ? "Plans" : "Service"}</span>
         <strong className="fin-results-provider-no-price">{eligible ? "Request pricing" : "Explore coverage"}</strong>

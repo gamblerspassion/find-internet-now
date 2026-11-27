@@ -17,7 +17,7 @@ import { isZipIndexEligible } from "@/seo/indexEligibility";
 import { stateName, slugify } from "@/config/states";
 import { marketFAQs } from "@/content/marketContent";
 import { zipLocalIntro, zipLocalMeta } from "@/content/localEditorialIntro.mjs";
-import { providerPageRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
+import { providerPageRequestOffer, regionalRequestOffer, getProviderPlanExamples } from "@/content/providerPlans.mjs";
 import { getProgramByName, PARTNER_PROGRAMS } from "@/data/commercial/partnerCatalog.mjs";
 import { isBrandInSalesMarket, spectrumZipIsInSalesMarket } from "@/content/territoryVisibility.mjs";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
@@ -77,7 +77,8 @@ function MarketView({ market, offers, registry, blueprint, commercialCandidates,
     const brandPlans = brandId ? getProviderPlanExamples(brandId, market.state, option?.commercialTechnology) : [];
     const programPlans = programId ? brandPlans.filter(p => p.programId === programId) : brandPlans;
     const brandOffer = brandId ? providerPageRequestOffer(brandId, providerName, programPlans) : null;
-    const chosenOffer = option?.commercialTechnology === "dsl" ? brandOffer : option?.offer?.plans?.length ? option.offer : brandOffer;
+    const scopedBrandOffer = programId && brandId ? regionalRequestOffer(brandId,providerName,programPlans,{programIds:[programId],technologies:[option?.commercialTechnology].filter(Boolean),zips:[market.zip]}) : brandOffer;
+    const chosenOffer = option?.commercialTechnology === "dsl" ? scopedBrandOffer : option?.offer?.sellable===true && option?.offer?.plans?.length ? option.offer : scopedBrandOffer;
     setInquiry({
       open:true,
       provider:providerName,
@@ -92,7 +93,7 @@ function MarketView({ market, offers, registry, blueprint, commercialCandidates,
     const allPlans = program ? getProviderPlanExamples(brandId, market.state, candidate?.technology) : [];
     const ownPlans = allPlans.filter(p => p.programId === program?.id);
     const plans = ownPlans.length ? ownPlans : (brandId === "tmobile" ? allPlans : []);
-    const selectedOffer = program ? providerPageRequestOffer(brandId, candidate.provider, plans) : null;
+    const selectedOffer = program ? regionalRequestOffer(brandId,candidate.provider,plans,{programIds:[program.id],technologies:[candidate?.technology].filter(Boolean),zips:[market.zip]}) : null;
     shopEvent("request_opened", { zip:market.zip, state:market.state, providerId:brandId, programId:program?.id || "", page:"zip-candidate", intent:requestedIntent });
     setInquiry({ open:true, provider:candidate?.provider || "Internet options", providerId:brandId, offer:selectedOffer });
   };
