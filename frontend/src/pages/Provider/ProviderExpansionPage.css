@@ -1,1 +1,23 @@
 .fin-exp{background:#edf3f5;color:#13283b}.fin-exp-hero{background:radial-gradient(ellipse at 85% 0,#1b5358 0,transparent 55%),#0b192b;color:#e7f4f3;padding:32px 0 56px}.fin-exp-hero a{color:#a8f1d4}.fin-exp-hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:24px}.fin-exp-hero h1{font-size:clamp(36px,5vw,64px);line-height:1.05;font-weight:850;letter-spacing:-.045em;margin:14px 0;color:white}.fin-exp-hero p{max-width:64ch;line-height:1.7}.fin-exp-kicker{color:#a8f1d4;font-size:12px;font-weight:800;letter-spacing:.16em;margin-bottom:18px}.fin-exp-search{background:#fff;color:#13283b;padding:24px;border-radius:18px;box-shadow:0 20px 55px #0004}.fin-exp-search h2{font-size:22px;font-weight:800;margin-bottom:8px}.fin-exp-search p{font-size:14px;margin-bottom:14px}.fin-exp-search a{color:#075b52}.fin-exp-body{display:grid;gap:22px;padding-top:32px;padding-bottom:56px}.fin-exp-card{border:1px solid #c9dadb;background:linear-gradient(145deg,#fff 60%,#e9f5f0);padding:clamp(20px,3vw,36px);border-radius:18px;box-shadow:0 6px 22px #14283b0b;min-width:0}.fin-exp-card h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.03em;margin-bottom:16px}.fin-exp-card h3{font-size:18px;font-weight:800;margin:12px 0 6px}.fin-exp-card p{line-height:1.65;margin:8px 0}.fin-exp-card a{color:#075e52;font-weight:700;text-decoration:underline;text-underline-offset:3px}.fin-exp-grid,.fin-exp-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.fin-exp-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.fin-exp-metrics>div,.fin-exp-side{border:1px solid #c4dbd7;background:#f3faf7;border-radius:14px;padding:18px}.fin-exp-metrics strong{display:block;font-size:clamp(26px,4vw,42px);color:#075e52;font-weight:850;line-height:1.2}.fin-exp-metrics span{font-size:13px}.fin-exp-reference{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;border-bottom:1px solid #c9dadb;padding:16px 0}.fin-exp-reference strong{display:block;color:#075e52;font-size:36px;font-weight:850}.fin-exp-reference small{font-size:14px}.fin-exp-reference span,.fin-exp-note{font-size:13px;color:#425b68}.fin-exp-table{overflow:auto;max-width:100%}.fin-exp-table table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}.fin-exp-table th,.fin-exp-table td{padding:14px;border-bottom:1px solid #c9dadb;vertical-align:top}.fin-exp-table td small{display:block;font-size:12px;color:#425b68;margin-top:5px}.fin-exp-tags,.fin-exp-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:16px}.fin-exp-hold{background:#694b1e;padding:10px 14px;border-radius:8px;margin-top:16px;color:white}.fin-exp :focus-visible{outline:3px solid #26ba99;outline-offset:3px}@media(max-width:720px){.fin-exp-hero-grid,.fin-exp-grid,.fin-exp-metrics,.fin-exp-reference{grid-template-columns:1fr}.fin-exp-hero{padding-bottom:30px}.fin-exp-search{padding:18px}.fin-exp-body{gap:14px}}
+
+/* P2: provider evidence cards only; do not change the hero or ordering controls. */
+@media(max-width:720px){
+ .fin-exp-body{gap:12px;padding-top:20px;padding-bottom:28px}
+ .fin-exp-card{padding:15px;border-radius:14px}
+ .fin-exp-card h2{font-size:24px;margin-bottom:10px}
+ .fin-exp-card h3{margin:9px 0 5px}
+ .fin-exp-card p{margin:6px 0;line-height:1.55}
+ .fin-exp-metrics{gap:8px;margin:12px 0}
+ .fin-exp-metrics>div{padding:10px;min-width:0}
+ .fin-exp-metrics strong{font-size:clamp(22px,5.6vw,30px);overflow-wrap:anywhere}
+ .fin-exp-metrics span{line-height:1.4;overflow-wrap:anywhere}
+ .fin-exp-reference{gap:8px;padding:12px 0}
+ .fin-exp-reference strong{font-size:29px;overflow-wrap:anywhere}
+ .fin-exp-table{overscroll-behavior-inline:contain}
+ .fin-exp-table th,.fin-exp-table td{padding:10px}
+ .fin-exp-links,.fin-exp-tags{gap:8px 14px;margin-top:12px}
+}
+@media(min-width:375px) and (max-width:720px){
+ .fin-exp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin-exp-metrics>div:last-child:nth-child(odd){grid-column:1/-1}
+}

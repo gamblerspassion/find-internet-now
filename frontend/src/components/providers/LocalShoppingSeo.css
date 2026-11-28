@@ -2,3 +2,18 @@
 .fin-budget-card{border-top-color:var(--fin-brand,#54b99a)}.fin-budget-card .fin-budget-brand img{max-width:88px;object-fit:contain;flex:none}.fin-budget-card a:focus-visible{outline-color:#0755a5}.fin-budget-zip h3{max-width:45ch}
 
 .fin-budget-evidence-bar{height:6px;background:#d4e3e7;border-radius:999px;overflow:hidden;margin-top:10px}.fin-budget-evidence-bar>span{display:block;height:100%;background:#0b8b80;border-radius:999px}
+
+/* P2: supporting evidence only. Budget plan cards, price terms and CTA layout unchanged. */
+@media(max-width:600px){
+ .fin-budget-network,.fin-budget-zip{padding:12px;margin-top:14px}
+ .fin-budget-network>div{gap:8px}
+ .fin-budget-network article{padding:10px;min-width:0}
+ .fin-budget-network article strong{font-size:20px;overflow-wrap:anywhere}
+ .fin-budget-network h3,.fin-budget-zip h3{font-size:20px;margin-bottom:8px}
+ .fin-budget-table{overscroll-behavior-inline:contain}
+ .fin-budget-table th,.fin-budget-table td{padding:8px}
+}
+@media(min-width:400px) and (max-width:600px){
+ .fin-budget-network>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin-budget-network article:last-child:nth-child(odd){grid-column:1/-1}
+}

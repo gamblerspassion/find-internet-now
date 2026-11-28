@@ -11,3 +11,27 @@
 .fin-home-final{padding-block:36px;background:var(--fin-ice);border-top:1px solid var(--fin-line)}.fin-home-final>.fin-container{display:flex;align-items:center;justify-content:space-between;gap:18px}.fin-home-final h2{font-size:clamp(25px,3vw,36px);font-weight:800}.fin-home-final p{color:var(--fin-commerce-muted);margin-top:5px}
 @media(max-width:1023px){.fin-home-provider-grid,.fin-home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-home-research-band{grid-template-columns:1fr}.fin-home-search-panel{box-shadow:none;border:0}}
 @media(max-width:640px){.fin-home-provider-grid,.fin-home-category-grid,.fin-home-comparison-grid{grid-template-columns:1fr;gap:10px}.fin-home-provider-card{min-height:79px;padding:10px 12px}.fin-home-provider-card img{width:78px;height:47px}.fin-home-category{min-height:75px;padding:12px}.fin-home-category strong{font-size:17px}.fin-home-research-metrics{grid-template-columns:1fr}.fin-home-research-metrics>div{display:flex;align-items:center;gap:12px}.fin-home-research-metrics span{margin:0}.fin-home-final>.fin-container{flex-direction:column;align-items:stretch}.fin-home-final .fin-btn-primary{width:100%}}
+
+/* P2: below-hero discovery and research, not featured providers. */
+@media(max-width:640px){
+ #shopping-categories,#popular-comparisons{padding-block:24px!important}
+ #shopping-categories>.fin-container>div:first-child,#popular-comparisons>.fin-container>div:first-child{margin-bottom:14px;gap:10px}
+ .fin-home-category-grid,.fin-home-comparison-grid{gap:8px}
+ .fin-home-category{min-height:64px;padding:10px;gap:9px}
+ .fin-home-category-icon{width:36px;height:36px}
+ .fin-home-category strong{font-size:16px}
+ .fin-home-category small{margin-top:2px;line-height:1.4}
+ .fin-home-comparison{padding:12px;gap:7px}
+ .fin-home-comparison img{width:72px;height:40px}
+ .fin-home-comparison strong{font-size:16px}
+ .fin-home-research-band{padding:16px;gap:12px}
+ .fin-home-research-metrics{gap:7px}
+ .fin-home-research-metrics>div{padding:9px;gap:8px}
+ .fin-home-research-metrics strong{font-size:24px;overflow-wrap:anywhere}
+}
+@media(min-width:400px) and (max-width:640px){
+ .fin-home-research-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin-home-research-metrics>div{display:block}
+ .fin-home-research-metrics span{margin-top:4px}
+ .fin-home-research-metrics>div:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+}
