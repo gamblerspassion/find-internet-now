@@ -11,13 +11,28 @@ export function bandwidthEstimate(counts){if(!Array.isArray(counts)||counts.leng
 export function annualCost({intro,regular,months,equipment,fees,credit}){if([intro,regular,months,equipment,fees,credit].some(n=>!Number.isFinite(n)||n<0)||!Number.isInteger(months)||months>12)return null;const gross=intro*months+regular*(12-months)+equipment*12+fees;if(credit>gross)return null;return {yearOne:Math.round((gross-credit)*100)/100,ongoingMonthly:Math.round((regular+equipment)*100)/100,yearTwo:Math.round((regular+equipment)*1200)/100};}
 export const measuredMbps=(bytes,ms)=>Number.isFinite(bytes)&&bytes>0&&Number.isFinite(ms)&&ms>0?bytes*8/(ms*1000):null;
 export function filteredPlans(plans,{budget=0,down=0,connection='all',sort='price'}={}){return plans.filter(p=>Number.isFinite(p.priceMonthly)&&p.priceMonthly>0&&(!budget||p.priceMonthly<=budget)&&(!down||p.downloadMbps>=down)&&(connection==='all'||p.connection===connection)).sort((a,b)=>sort==='speed'?(b.downloadMbps||0)-(a.downloadMbps||0)||a.priceMonthly-b.priceMonthly:a.priceMonthly-b.priceMonthly||(b.downloadMbps||0)-(a.downloadMbps||0));}
-// Bounded same-origin measurement, explicitly initiated by the user. No results persist or are submitted.
+// Bounded same-origin measurement. Probe once, then extend fast transfers using parallel
+// independently acknowledged requests. No fabricated fallback, latency subtraction or extrapolation.
+const DOWNLOAD_SIZE=3*1024*1024, UPLOAD_PROBE_SIZE=512*1024, UPLOAD_SIZE=3*1024*1024;
+export const SPEED_TEST_MAX_BYTES=DOWNLOAD_SIZE*9+UPLOAD_PROBE_SIZE+UPLOAD_SIZE*8;
+function batchCount(ms){return ms<200?8:ms<450?4:0;}
 export async function runSpeedMeasurement({fetcher=fetch,clock=()=>performance.now(),signal,random=globalThis.crypto,onStage=()=>{}}={}){
- const endpoint='/api/speed-measurement',size=3*1024*1024,upSize=512*1024;
- const req=async(url,opts={})=>{const r=await fetcher(url,{...opts,cache:'no-store',signal,credentials:'same-origin',redirect:'error'});if(!r.ok)throw Error('Measurement endpoint unavailable');return r;};
- const now=()=>clock();const times=[];onStage('HTTP response time');
+ const endpoint='/api/speed-measurement',controller=new AbortController();
+ const abort=()=>controller.abort(signal?.reason);
+ if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+ const req=async(url,opts={})=>{const r=await fetcher(url,{...opts,cache:'no-store',signal:controller.signal,credentials:'same-origin',redirect:'error'});if(!r.ok)throw Error('Measurement endpoint unavailable');return r;};
+ try {
+ const now=()=>clock(),times=[];onStage('HTTP response time');
  for(let i=0;i<3;i++){const start=now(),r=await req(endpoint+'?mode=ping');if(await r.text()!=='pong')throw Error('Unexpected measurement endpoint response');times.push(now()-start);}
- onStage('Download');const start=now(),r=await req(endpoint+'?mode=download');if(!r.headers.get('content-type')?.includes('application/octet-stream'))throw Error('Invalid download response');const data=await r.arrayBuffer(),download=measuredMbps(data.byteLength,now()-start);if(data.byteLength!==size||download===null)throw Error('Incomplete download');
- onStage('Upload');const payload=new Uint8Array(upSize);for(let i=0;i<upSize;i+=65536)random.getRandomValues(payload.subarray(i,i+65536));const upStart=now(),u=await req(endpoint+'?mode=upload',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:payload});const ack=await u.json(),upload=measuredMbps(ack.bytes,now()-upStart);if(ack.bytes!==upSize||upload===null||times.some(t=>!Number.isFinite(t)||t<=0))throw Error('Incomplete measurement');
- return {download,upload,httpMs:times.sort((a,b)=>a-b)[1],downloadBytes:size,uploadBytes:upSize};
+ const downloadOne=async(suffix='')=>{const r=await req(endpoint+'?mode=download'+suffix);if(!r.headers.get('content-type')?.includes('application/octet-stream'))throw Error('Invalid download response');const data=await r.arrayBuffer();if(data.byteLength!==DOWNLOAD_SIZE)throw Error('Incomplete download');return data.byteLength;};
+ const uploadPayload=size=>{const payload=new Uint8Array(size);for(let i=0;i<size;i+=65536)random.getRandomValues(payload.subarray(i,i+65536));return payload;};
+ const uploadOne=async(payload,suffix='')=>{const u=await req(endpoint+'?mode=upload'+suffix,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:payload});const ack=await u.json();if(ack.bytes!==payload.byteLength)throw Error('Incomplete measurement');return ack.bytes;};
+ const timeBatch=async(tasks)=>{const start=now(),counts=await Promise.all(tasks.map(task=>task())),ms=now()-start,bytes=counts.reduce((a,b)=>a+b,0),rate=measuredMbps(bytes,ms);if(rate===null)throw Error('Incomplete measurement');return {ms,bytes,rate};};
+ onStage('Download');let down=await timeBatch([()=>downloadOne()]),downloadBytes=down.bytes;
+ const downCount=batchCount(down.ms);if(downCount){onStage('Download · extended measurement');down=await timeBatch(Array.from({length:downCount},(_,i)=>()=>downloadOne('&sample='+i)));downloadBytes+=down.bytes;}
+ onStage('Upload');const probe=uploadPayload(UPLOAD_PROBE_SIZE);let up=await timeBatch([()=>uploadOne(probe)]),uploadBytes=up.bytes;
+ const upCount=batchCount(up.ms);if(upCount){onStage('Upload · extended measurement');const payloads=Array.from({length:upCount},()=>uploadPayload(UPLOAD_SIZE));up=await timeBatch(payloads.map((p,i)=>()=>uploadOne(p,'&size='+UPLOAD_SIZE+'&sample='+i)));uploadBytes+=up.bytes;}
+ if(times.some(t=>!Number.isFinite(t)||t<=0))throw Error('Incomplete measurement');
+ return {download:down.rate,upload:up.rate,httpMs:times.sort((a,b)=>a-b)[1],downloadBytes,uploadBytes};
+ } finally { controller.abort();signal?.removeEventListener('abort',abort); }
 }
