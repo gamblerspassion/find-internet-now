@@ -1,3 +1,4 @@
+import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -56,6 +57,7 @@ export default function ProviderStatePage() {
         <div className="fin-map-hero-shopping min-w-0">
           <RegionalProviderMetrics plans={displayPlans} zipCount={record.reported_zip_count} technologies={record.technologies} priceTestId="provider-state-starting-price"/>
           <div className="mt-4" data-testid="provider-state-address-search"><button type="button" className="fin-btn-primary" onClick={()=>choose(null,'')}>Request {provider} Service</button></div>
+          <CommissionDisclosure/>
           {isIndexCandidate && reliableZipVariations[0] && <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="provider-state-evidence-above-fold">
             <strong>Measured local difference:</strong> In {reliableZipVariations[0].city}, reported {reliableZipVariations[0].technology.replaceAll('_',' ')} coverage differs between ZIP {reliableZipVariations[0].higher_zip} ({reliableZipVariations[0].higher_pct}%) and ZIP {reliableZipVariations[0].lower_zip} ({reliableZipVariations[0].lower_pct}%).
             <p className="mt-1 text-xs text-slate">FCC {reliableZipVariations[0].source_period} ZIP-area observations, not household availability.</p>

@@ -1,3 +1,4 @@
+import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { useEffect, useState } from "react";
 import { ProviderCard } from "./ProviderCard";
 import { ShoppingFilters } from "./LocalShoppingControls";
@@ -33,7 +34,7 @@ export function ProviderList({ options, onCheck, scope = "panel", showFilters = 
   const anyFeatured = featured.length > 0;
   return <div className="fin-results-provider-list" data-testid={`${scope}-provider-list`}>
     {showFilters && <ShoppingFilters options={options} value={filter} onChange={v=>{setFilter(v);setExtraVisible(0);}} scope={scope}/>}
-    {options.length>=2 && <a className="fin-shopping-compare-link" href="#local-provider-compare">Compare Providers ↓</a>}
+    <div className="fin-p1-utility">{options.length>=2 && <a className="fin-shopping-compare-link" href="#local-provider-compare">Compare Providers ↓</a>}{anyFeatured && <CommissionDisclosure/>}</div>
     {visible.length === 0 && options.length > 0 && <EmptyState icon={Filter} title="No providers match this filter." body="Clear the filter to see all reported networks." testId={`${scope}-no-filter-match`} />}
     {anyFeatured && <h2 className="fin-results-list-heading" data-testid={`${scope}-partner-heading`}><span className="fin-results-heading-star">★</span> Featured providers <span className="fin-local-result-badge">{featured.length}</span></h2>}
     {shownFeatured.length > 0 && <div className="fin-results-cards" data-testid={`${scope}-featured-cards`}>

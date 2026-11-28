@@ -1,3 +1,4 @@
+import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, ArrowRight, Layers3, MapPinned, ShieldCheck, Wifi, Zap, Tag, Globe, Home as HomeIcon, Smartphone } from "lucide-react";
 import { useResource } from "@/hooks/useResource";
@@ -142,6 +143,7 @@ export default function Home() {
       <HomeHero />
       <IntentStrip />
       <Section id="providers" eyebrow="01 · Internet providers" title="Explore internet providers" lede="Choose a provider or search your address to see local options." className="!py-9 sm:!py-16" aside={<Link to="/providers" className="fin-btn-secondary" data-testid="home-all-providers">All providers</Link>}>
+        <CommissionDisclosure/>
         <ProvidersRail providers={data.providers || []} />
       </Section>
       <ShoppingCategories />

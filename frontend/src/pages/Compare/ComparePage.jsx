@@ -1,3 +1,4 @@
+import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {PRODUCT_COMPARISON_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
 import { planComparisonFacts } from "@/content/providerCommercePresentation.mjs";
 import {isCurrentShoppingPlan} from "@/content/commercialPlanSelection.mjs";
@@ -92,6 +93,7 @@ function MatchupHero({ pa, pb, aPlans, bPlans, sharedCount, providers, onChoose 
         <span className="fin-matchup-vs" aria-hidden="true">VS</span>
         <MatchupCorner profile={pb} plans={bPlans} side="b" onChoose={onChoose}/>
       </div>
+      <CommissionDisclosure dark/>
       <details className="fin-matchup-address-disclosure" data-testid="compare-matchup-address-search"><summary>Check availability at your address</summary><div className="fin-matchup-search-panel">
         <div><h2>Which provider is right for your address?</h2><p>Enter your address or ZIP to explore internet options.</p></div>
         <LocationSearch variant="compact" buttonLabel="See My Options" testPrefix="compare-hero-search" />

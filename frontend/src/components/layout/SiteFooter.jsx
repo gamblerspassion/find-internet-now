@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import "./SiteFooter.css";
 import { Logo } from "./Logo";
 import { US_STATES } from "@/config/states";
 
@@ -12,44 +14,43 @@ const GROUPS = [
   { title: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
 ];
 
+// Keep every legacy navigation destination. Collapse only presentation.
+const COLUMNS = [
+  { title: "Shop internet", links: GROUPS[2].links.slice(0, 7), more: [...GROUPS[2].links.slice(7), ...GROUPS[3].links], moreLabel: "More shopping guides" },
+  { title: "Providers & comparisons", links: [...GROUPS[0].links, ...GROUPS[1].links] },
+  { title: "Tools & research", links: GROUPS[5].links, more: GROUPS[4].links, moreLabel: "Internet technologies" },
+  { title: "Company", links: GROUPS[6].links.filter(([name]) => !["Privacy", "Terms"].includes(name)) },
+];
+function FooterLinks({ links }) {
+  return <ul>{links.map(([label, href]) => <li key={href}>{href.includes("#") ? <a href={href}>{label}</a> : <Link to={href}>{label}</Link>}</li>)}</ul>;
+}
+function FooterColumn({ column }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const sync = () => { if (ref.current) ref.current.open = media.matches; };
+    sync(); media.addEventListener?.("change", sync);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
+  return <details ref={ref} className="fin-footer-group">
+    <summary>{column.title}<span aria-hidden="true" className="fin-footer-plus" /></summary>
+    <FooterLinks links={column.links}/>
+    {column.more?.length > 0 && <details className="fin-footer-more"><summary>{column.moreLabel}<span aria-hidden="true" className="fin-footer-plus" /></summary><FooterLinks links={column.more}/></details>}
+  </details>;
+}
 export function SiteFooter() {
-  return (
-    <footer className="border-t-2 border-ink bg-white" data-testid="site-footer">
-      <div className="fin-rule" />
-      <div className="fin-container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-        <div className="lg:col-span-1">
-          <Logo />
-          <p className="mt-4 text-sm text-slate">Reported network data, original research and address-level shopping in one place.</p>
-        </div>
-        {GROUPS.map((g) => (
-          <div key={g.title}>
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink">{g.title}</h3>
-            <ul className="mt-4 space-y-2.5">
-              {g.links.map(([label, href]) => (
-                <li key={href}><Link to={href} className="text-sm font-medium text-slate hover:text-electric">{label}</Link></li>
-              ))}
-            </ul>
-          </div>
-        ))}
+  return <footer className="fin-premium-footer" data-testid="site-footer">
+    <div className="fin-container fin-footer-inner">
+      <div className="fin-footer-top">
+        <div><Link to="/" className="fin-footer-brand" aria-label="Find Internet Now home"><Logo/></Link><p>Reported network data, original research and address-level shopping in one place.</p></div>
+        <Link to="/find" className="fin-footer-cta">Find internet at your address <span aria-hidden="true">→</span></Link>
       </div>
-      <div className="border-t border-line bg-mist">
-        <div className="fin-container py-8">
-          <details className="group sm:hidden" data-testid="footer-mobile-state-directory">
-            <summary className="flex min-h-11 cursor-pointer items-center justify-between font-mono text-xs font-bold uppercase tracking-wide text-ink">Find Internet by State <span className="text-xl text-electric group-open:rotate-45">+</span></summary>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 pb-3">
-              {Object.entries(US_STATES).map(([code, name]) => <li key={code}><Link to={`/internet/${code.toLowerCase()}`} className="text-[13px] font-medium text-slate hover:text-electric">{name}</Link></li>)}
-            </ul>
-          </details>
-          <div className="hidden sm:block">
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink">Find Internet by State</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 lg:grid-cols-8">
-              {Object.entries(US_STATES).map(([code, name]) => <li key={code}><Link to={`/internet/${code.toLowerCase()}`} className="text-[13px] font-medium text-slate hover:text-electric">{name}</Link></li>)}
-            </ul>
-          </div>
-          <p className="mt-5 text-xs text-dim"><a href="https://logo.dev" target="_blank" rel="noopener noreferrer" className="underline hover:text-electric">Logos provided by Logo.dev</a></p>
-          <p className="mt-4 text-xs text-dim">Compare internet providers, plans and local network research by state, city or ZIP code.</p>
-        </div>
-      </div>
-    </footer>
-  );
+      <nav className="fin-footer-columns" aria-label="Footer navigation">{COLUMNS.map(column => <FooterColumn key={column.title} column={column}/>)}</nav>
+      <details className="fin-footer-states" data-testid="footer-mobile-state-directory">
+        <summary>Find internet by state <span aria-hidden="true" className="fin-footer-plus" /></summary>
+        <ul>{Object.entries(US_STATES).map(([code,name]) => <li key={code}><Link to={`/internet/${code.toLowerCase()}`}>{name}</Link></li>)}</ul>
+      </details>
+      <div className="fin-footer-bottom"><p>Compare internet providers, plans and local network research by state, city or ZIP code.</p><div className="fin-footer-legal"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href="/methodology#advertising-disclosure">Advertising Disclosure</a><a href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logos provided by Logo.dev</a></div></div>
+    </div>
+  </footer>;
 }

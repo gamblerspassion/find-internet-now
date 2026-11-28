@@ -1,3 +1,4 @@
+import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {expansionDirectoryPath,serviceLinks,BRAND_EXPANSION_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
 import { DIRECTORY_FACETS } from "@/content/providerDirectoryFacets.mjs";
 import { US_STATES } from "@/config/states";
@@ -91,6 +92,7 @@ export function ProvidersPage() {
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate">
                 Compare plans and prices from featured providers. Offers vary by address.
               </p>
+              <CommissionDisclosure/>
             </div>
             <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4" data-testid="provider-directory-featured-list">
               {featured.map(provider => {const summary=publishedPlanSummary(getProviderPlanExamples(provider.profileId));return (
@@ -228,7 +230,7 @@ export function ProviderPage() {
               </div>
               {priceHeadline&&<p className="fin-profile-price-note">Prices and offers vary by address.</p>}
               <div className="fin-profile-actions"><button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Request {profile.name} Service <ArrowRight size={19}/></button><a href="#plans" className="fin-profile-secondary">Explore plans ↓</a></div>
-              {profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-profile-official" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}
+              <CommissionDisclosure dark/>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-profile-official" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}
             </div>
             <div className="fin-profile-side">
               <div className="fin-profile-service-panel">

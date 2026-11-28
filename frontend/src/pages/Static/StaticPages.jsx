@@ -66,6 +66,11 @@ export function InfoPage({ slug }) {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: p.title, href: `/${slug}` }]} />
       <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight">{p.title}</h1>
       <div className="mt-6 space-y-4">{p.body.map((b, i) => <p key={i} id={b.startsWith("Featured") ? "featured" : undefined} className="text-[17px] leading-relaxed text-slate">{b}</p>)}</div>
+      {slug === "methodology" && <section id="advertising-disclosure" className="mt-8 space-y-3" aria-labelledby="advertising-disclosure-title">
+        <h2 id="advertising-disclosure-title" className="font-display text-2xl font-extrabold">Advertising Disclosure</h2>
+        <p className="text-[17px] leading-relaxed text-slate">We may earn commissions when you order through our website. Featured offers highlight commercial partner programs with configured ordering opportunities. Not every reported network is a commercial partner or appears as a featured offer.</p>
+        <p className="text-[17px] leading-relaxed text-slate">Our reported network information and geographic comparisons are presented separately from featured offers. Featured placement does not change the underlying network data. Check service and plan terms at your address before ordering.</p>
+      </section>}
     </div>
   );
 }

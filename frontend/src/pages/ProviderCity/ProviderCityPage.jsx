@@ -1,3 +1,4 @@
+import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight, Wifi } from "lucide-react";
@@ -76,7 +77,7 @@ export default function ProviderCityPage() {
             {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Order Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Request {r.brand_name} Service <ArrowRight className="h-4 w-4" /></button>}
             <Link className="fin-btn-secondary" to={cityPath}>Compare other providers</Link>
           </div>
-        <p className="mt-2 text-xs text-slate">{r.reported_zip_count} ZIP areas · {maxDown ? `Up to ${fmtMbps(maxDown)} reported` : "Check available speeds"}</p>
+        <CommissionDisclosure/><p className="mt-2 text-xs text-slate">{r.reported_zip_count} ZIP areas · {maxDown ? `Up to ${fmtMbps(maxDown)} reported` : "Check available speeds"}</p>
       </div>
       <div id="local-coverage-map" className="fin-map-hero-map relative min-h-0" data-testid="provider-city-map-region">
             <StaticShoppingMap state={r.state} citySlug={city} displayName={area} testId="provider-city-signal-map" />
