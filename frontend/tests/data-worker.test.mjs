@@ -30,7 +30,7 @@ test('worker supports every published national JSON and CSV data path',async()=>
 });
 
 test('worker rejects private paths, path traversal, missing bucket, writes',async()=>{
- const disallowed=['../../secrets.json','private/sales.json','markets/00.json','markets/xxx.json','provider-cities/ZZZ.json','providers/internal.json'];
+ const disallowed=['../../secrets.json','private/sales.json','markets/00.json','markets/xxx.json','provider-cities/ZZZ.json','providers/internal.json','local-shopping/ZZZ.json','local-shopping/ak.json','local-shopping/AK/private.json'];
  for(const p of disallowed){const r=await worker.fetch(req(p),makeEnv);assert.equal(r.status,404,p);}
  assert.equal((await worker.fetch(req('markets/770.json','POST'),makeEnv)).status,405);
  assert.equal((await worker.fetch(req('markets/770.json'),{})).status,503);

@@ -60,7 +60,7 @@ test('directory logo engine reuses existing local images and known Logo.dev doma
  assert.ok(PROVIDER_LOGO_BLOCKED_IDS['0035509769']);
 });
 
-test('directory is a simple responsive two-column list, not a search/filter app',()=>{
+test('directory retains its responsive two-column list and adds evidence-backed filters',()=>{
  const page=src('src/pages/Provider/ProviderPages.jsx').split('export function ProviderPage()')[0];
  assert.match(page,/sm:grid-cols-2/);
  assert.match(page,/grid-cols-1/);
@@ -68,7 +68,12 @@ test('directory is a simple responsive two-column list, not a search/filter app'
  assert.match(page,/provider-directory-entry/);
  assert.match(page,/<ProviderMark profile=\{profile\}/);
  assert.match(page,/provider\.name/);
- assert.doesNotMatch(page,/<select|<table|setSearch|showAll|providers-table/);
+ assert.match(page,/type="search"/);
+ for(const facet of ['directoryTech','directoryState','priceMode'])assert.match(page,new RegExp(`<select value=\\{${facet}\\}`));
+ assert.match(page,/DIRECTORY_FACETS/);
+ assert.match(page,/filter\(matchFacets\)/);
+ assert.match(page,/not serviceability or authorized sales at an address/);
+ assert.doesNotMatch(page,/<table|showAll|providers-table/);
 });
 
 test('directory uses small independent public JSON; other provider flows remain unchanged',()=>{
