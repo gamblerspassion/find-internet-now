@@ -13,6 +13,8 @@ import {fileURLToPath} from 'node:url';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {renderHtmlDocument} from '../src/ssr/htmlDocument.mjs';
 import {assertRenderedContent,assertCrawlerDocument} from './html-crawl-contract.mjs';
+import {assertStructuredData} from './structured-data-audit.mjs';
+import {discoveryLinks} from '../src/content/discoveryLinks.mjs';
 import {LOCAL_GUIDE_PATHS} from '../src/content/localShoppingSeo.mjs';
 import {COMMERCIAL_PATHS} from '../src/content/commercialLandingPages.mjs';
 import {pageSeoSignals,cohortSeoSignals,verifyRenderedDestinations} from './seo-quality-audit.mjs';
@@ -66,11 +68,13 @@ try{
    const html=renderHtmlDocument(template,page);
    const count=(re)=>[...page.html.matchAll(re)].length;
    const structured=[...page.html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
-   for(const [,json] of structured)JSON.parse(json);
+   for(const [,json] of structured)assertStructuredData(JSON.parse(json),process.env.REACT_APP_SITE_URL,page.head.canonical);
    const h1=count(/<h1(?:\s|>)/gi),anchors=count(/<a\b[^>]*\bhref="\/(?!\/)[^"]*"/gi);
    if(h1!==1||!anchors||page.head.noindex!==!release)throw new Error(`Initial HTML incomplete or robots gate changed: h1=${h1} links=${anchors}`);
    assertCrawlerDocument(html,{canonical:process.env.REACT_APP_SITE_URL+route,noindex:!release});
-   const expected=assertRenderedContent(page.html,ssr.expectedContent(route,page));
+   const contract=ssr.expectedContent(route,page),related=discoveryLinks(route);
+   if(related.length){contract.ids.push('related-discovery');contract.links.push(...related.map(l=>l.to));}
+   const expected=assertRenderedContent(page.html,contract);
    if(page.head.canonical!==`${process.env.REACT_APP_SITE_URL}${route}`)throw Error(`Wrong canonical: ${page.head.canonical}`);
    results.push({route,ok:true,h1,anchors,...expected,structuredData:structured.length,htmlBytes:Buffer.byteLength(html),gzipBytes:gzipSync(html).length,preloadBytes:Buffer.byteLength(JSON.stringify(page.preload)),renderMs:Math.round(performance.now()-start),title:page.head.title,canonical:page.head.canonical,seo:pageSeoSignals(page.html,page.head)});
   }catch(error){results.push({route,ok:false,error:error.message});}

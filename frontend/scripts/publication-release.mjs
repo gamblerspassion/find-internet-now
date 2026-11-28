@@ -11,11 +11,12 @@ export function validateRelease(approval,origin,shortlist){
 }
 export function releaseCrawlerFiles(release){
  if(!release)return {'robots.txt':'User-agent: *\nDisallow: /\n'};
- const {origin,paths}=release;
- if(!origin||!paths.length)throw new Error('Invalid sitemap release size or origin');
+ const {paths}=release,origin=canonicalOrigin(release.origin);
+ if(!origin||!Array.isArray(paths)||!paths.length)throw new Error('Invalid sitemap release size or origin');
+ if(new Set(paths).size!==paths.length||paths.some(p=>canonicalPath(p)!==p))throw new Error('Invalid, duplicate or missing canonical sitemap route');
  const header='<?xml version="1.0" encoding="UTF-8"?>\n';
  const urlset=rows=>header+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows.map(p=>`<url><loc>${origin}${p}</loc></url>`).join('\n')+'\n</urlset>\n';
- const files={'robots.txt':`User-agent: *\nAllow: /\nDisallow: /api/order-request\nDisallow: /api/internet-inquiry\nDisallow: /.netlify/functions/order-request\nDisallow: /.netlify/functions/internet-inquiry\nSitemap: ${origin}/sitemap.xml\n`};
+ const files={'robots.txt':`User-agent: *\nAllow: /\nDisallow: /api/order-request\nDisallow: /api/internet-inquiry\nDisallow: /api/speed-measurement\nDisallow: /.netlify/functions/order-request\nDisallow: /.netlify/functions/internet-inquiry\nDisallow: /.netlify/functions/speed-measurement\nSitemap: ${origin}/sitemap.xml\n`};
  if(release.familyPaths){
   const selected=new Set(paths),seen=new Set(),names=[];
   for(const [family,all] of Object.entries(release.familyPaths)){

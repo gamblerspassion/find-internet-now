@@ -1,3 +1,4 @@
+import { RelatedDiscovery } from "@/components/layout/RelatedDiscovery";
 import { Outlet } from "react-router-dom";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -9,6 +10,7 @@ export function MainLayout() {
       <SiteHeader />
       <main id="main" className="flex-1">
         <Outlet />
+        <RelatedDiscovery />
       </main>
       <SiteFooter />
     </div>

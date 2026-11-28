@@ -30,6 +30,7 @@ exec('node',['scripts/build-locked-publication-plan.mjs']);
 // Derive current local evidence before checking the release snapshot and eligibility.
 exec('npm',['run','build:shopping-index']);
 exec('node',['scripts/build-original-broadband-studies.mjs','--check']);
+exec('node',['scripts/audit-discovery-architecture.mjs','--summary']);
 const release=assertPublicationBuild();
 fs.renameSync(data,temp);
 try{exec('npm',['run','build:spa']);}

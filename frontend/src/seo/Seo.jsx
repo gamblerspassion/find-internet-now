@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect } from "react";
 import { siteConfig } from "@/config/site";
 import approval from "./publication-approval.json";
+import {breadcrumbSchema,faqSchema,websiteSchema,articleSchema} from "./structuredData.mjs";
 import { canonicalOrigin, makePublicationPolicy } from "./publicationPolicy.mjs";
 const publicationPolicy = makePublicationPolicy(approval, siteConfig.siteUrl, siteConfig.seoIndexMode);
 
@@ -51,21 +52,9 @@ export function Seo({ title, description, path, jsonLd = [], noindex = false }) 
 }
 
 export const ld = {
-  breadcrumbs: (items) => ({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, item: `${siteConfig.siteUrl}${it.href}` })),
-  }),
-  faq: (faqs) =>
-    faqs?.length
-      ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
-      : null,
-  website: () => ({
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.name,
-    url: siteConfig.siteUrl,
-    potentialAction: { "@type": "SearchAction", target: `${siteConfig.siteUrl}/find?q={query}`, "query-input": "required name=query" },
-  }),
-  article: (a) => ({ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.dek, ...(a.published ? {datePublished:a.published}:{}), publisher:{"@type":"Organization",name:siteConfig.name,url:siteConfig.siteUrl} }),
+  breadcrumbs: items => breadcrumbSchema(items,siteConfig.siteUrl),
+  faq: faqSchema,
+  website: () => websiteSchema(siteConfig.siteUrl,siteConfig.name),
+  article: a => articleSchema(a,siteConfig.siteUrl,siteConfig.name,`/research/${a.slug}`),
+  study: (a,path) => articleSchema({title:a.title,dek:a.description,published:'2026-11-28'},siteConfig.siteUrl,siteConfig.name,path),
 };

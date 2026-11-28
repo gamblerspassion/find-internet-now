@@ -1,0 +1,7 @@
+import {canonicalOrigin,canonicalPath} from './publicationPolicy.mjs';
+const context='https://schema.org';
+const text=x=>typeof x==='string'&&x.trim().length>0;
+export function breadcrumbSchema(items,siteUrl){const origin=canonicalOrigin(siteUrl);if(!origin||!Array.isArray(items)||items.length<2||items.some(it=>!text(it.label)||canonicalPath(it.href)!==it.href))return null;return {'@context':context,'@type':'BreadcrumbList',itemListElement:items.map((it,i)=>({'@type':'ListItem',position:i+1,name:it.label,item:origin+it.href}))};}
+export function faqSchema(faqs){const entries=[],seen=new Set();for(const f of Array.isArray(faqs)?faqs:[]){if(!text(f.q)||!text(f.a))continue;const key=f.q.trim().toLowerCase();if(seen.has(key))continue;seen.add(key);entries.push({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}});}return entries.length?{'@context':context,'@type':'FAQPage',mainEntity:entries}:null;}
+export function websiteSchema(siteUrl,name){const origin=canonicalOrigin(siteUrl);return origin&&text(name)?{'@context':context,'@type':'WebSite',name,url:origin+'/'}:null;}
+export function articleSchema(a,siteUrl,name,path){const origin=canonicalOrigin(siteUrl),p=canonicalPath(path);if(!origin||!p||!text(a?.title)||!text(a?.dek)||!text(name))return null;return {'@context':context,'@type':'Article',headline:a.title,description:a.dek,mainEntityOfPage:origin+p,...(text(a.published)&&/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(a.published)?{datePublished:a.published}:{}),publisher:{'@type':'Organization',name,url:origin+'/'}};}

@@ -12,6 +12,7 @@ import { TEMPLATE } from './generated-ssr-template.mjs';
 
 import { renderHtmlDocument } from '../src/ssr/htmlDocument.mjs';
 import { validPublicPagePath } from '../src/ssr/publicPaths.mjs';
+import { documentResponseHeaders } from '../src/ssr/responsePolicy.mjs';
 const migrationDigest=createHash("sha256").update(JSON.stringify(migration)).digest("hex");
 const zipMigration=makeZipMigrationPolicy(approval,migration,process.env.REACT_APP_SITE_URL,process.env.REACT_APP_SEO_INDEX_MODE,migrationDigest);
 let configured=false;
@@ -32,14 +33,16 @@ function configure() {
   });
   configured=true;
 }
-function result(statusCode, body, contentType='text/plain; charset=utf-8') {
-  return { statusCode,headers:{'Content-Type':contentType,'Cache-Control':statusCode===200?'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400':'no-store','X-Content-Type-Options':'nosniff'},body };
+function result(statusCode, body, contentType='text/plain; charset=utf-8', options={}) {
+  return {statusCode,headers:documentResponseHeaders(statusCode,{...options,contentType}),body:options.head?'':body};
 }
 export async function handler(event) {
   if(!['GET','HEAD'].includes(event.httpMethod))return result(405,'Method not allowed');
-  const path=event.queryStringParameters?.path || event.path || '';
-  if(!validPublicPagePath(path))return result(404,'Page not found');
-  if(!loaderForPath(path))return result(404,'Page not found');
+  const requested=event.queryStringParameters?.path || event.path || '';
+  const opts={query:event.queryStringParameters,head:event.httpMethod==='HEAD'};
+  if(!validPublicPagePath(requested))return result(404,'Page not found',undefined,opts);
+  const path=requested.replace(/\/+$/,'')||'/';
+  if(!loaderForPath(path))return result(404,'Page not found',undefined,opts);
   const redirect=zipMigration(path,event.queryStringParameters);
   if(redirect)return {statusCode:301,headers:{Location:redirect,'Cache-Control':'public, max-age=300'},body:''};
   try{
@@ -50,11 +53,9 @@ export async function handler(event) {
       if(key==="zip"&&/^\d{5}$/.test(value)||key==="provider"&&/^[a-z0-9-]{1,60}$/.test(value)||key==="intent"&&/^[a-z-]{1,30}$/.test(value)||key==="lookup"&&value==="1")safeQuery.set(key,value);
     }
     const rendered=await render(path+(safeQuery.size?"?"+safeQuery.toString():""));
-    if(rendered.notFound)return result(404,'Page not found');
-    if(!rendered.head?.title || !rendered.head?.description)return result(503,'Page metadata temporarily unavailable');
+    if(rendered.notFound)return result(404,'Page not found',undefined,opts);
+    if(!rendered.head?.title || !rendered.head?.description)return result(503,'Page metadata temporarily unavailable',undefined,opts);
     const body=renderHtmlDocument(TEMPLATE,rendered);
-    const response=result(200,event.httpMethod==='HEAD'?'':body,'text/html; charset=utf-8');
-    if(rendered.head.noindex!==false)response.headers['X-Robots-Tag']='noindex, nofollow';
-    return response;
-  }catch(error){console.error('Website page failed:',path,error?.message||error);return result(503,'Page temporarily unavailable');}
+    return result(200,body,'text/html; charset=utf-8',{...opts,noindex:rendered.head.noindex!==false});
+  }catch(error){console.error('Website page failed:',path,error?.message||error);return result(503,'Page temporarily unavailable',undefined,opts);}
 }
