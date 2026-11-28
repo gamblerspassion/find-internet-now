@@ -1,0 +1,24 @@
+/** Additive SEO candidate inventory; never change the owner-locked geography or grant publication. */
+import {createHash} from 'node:crypto';
+import {COMMERCIAL_PATHS,COMMERCIAL_LANDINGS} from '../content/commercialLandingPages.mjs';
+import {GUIDE_EDITORIAL} from '../content/commercialGuideEditorial.mjs';
+import {LOCAL_GUIDE_PATHS,localGuideReady,localShoppingEvidence,exactTechnologyPrograms} from '../content/localShoppingSeo.mjs';
+import {LOCAL_GUIDE_PILOT} from '../content/localGuidePilot.mjs';
+import {readLocalShoppingIndex} from '../content/localShoppingIndex.mjs';
+const digest=paths=>createHash('sha256').update(paths.join('\n')+'\n').digest('hex');
+const commercialReady=p=>{const d=COMMERCIAL_LANDINGS[p.slice(1)],g=GUIDE_EDITORIAL[d?.mode];return Boolean(d?.seoTitle&&d?.description&&d?.sectionHeadings?.research&&d?.additionalFaq?.length===2&&g?.faq?.length===2&&g?.research);};
+/** read is optional for staging SSR path enumeration. Release validation rechecks actual current data. */
+export function expansionPublicationPlan(base,read){
+ if(base?.schema!=='fin.locked-city-first-manifest.v1'||base.lockedRecordCount!==55824||base.candidateTotal!==base.candidatePaths?.length||base.candidateSha256!==digest(base.candidatePaths)||new Set(base.candidatePaths).size!==base.candidateTotal)throw Error('Invalid locked SEO baseline');
+ const retained=new Set(base.candidatePaths),commercial=COMMERCIAL_PATHS.filter(p=>!retained.has(p)).sort(),local=LOCAL_GUIDE_PATHS.filter(p=>!retained.has(p)).sort();
+ const pilot=new Set(Object.values(LOCAL_GUIDE_PILOT).flat().map(x=>x.path)),ready=[],holds={};
+ const cached=new Map();
+ for(const p of commercial)if(commercialReady(p))ready.push(p);else holds[p]='COMMERCIAL_EDITORIAL_EVIDENCE_HOLD';
+ for(const p of local){const [,,st,city,topic]=p.split('/'),parent=`/internet/${st}/${city}`;let ok=pilot.has(p)&&retained.has(parent);
+  if(ok&&read){const state=st.toUpperCase();if(!cached.has(parent)){const overview=read(`overviews/cities_by_state/${state}.json`)?.cities?.[city];const census=read(`phase2-census-guides/${state}.json`)?.cities?.[city]||read(`phase2-additional-guides/${state}.json`)?.cities?.[city];const data=overview&&!census?.newOverview?readLocalShoppingIndex(read(`local-shopping/${state}.json`),overview.zips,state):null;cached.set(parent,data?localShoppingEvidence(exactTechnologyPrograms(data.partnerCityEvidence,data.localShoppingZips,state),data.localNetworkRows,data.localShoppingZips,state):null);}const e=cached.get(parent);ok=Boolean(e&&localGuideReady(e,topic));}
+  if(ok)ready.push(p);else holds[p]='LOCAL_GUIDE_EVIDENCE_HOLD';
+ }
+ const paths=[...base.candidatePaths,...commercial,...local].sort(),eligible=[...base.sourceReviewEligiblePaths,...ready].sort(),held=[...base.lookupOnlyPaths,...Object.keys(holds)].sort();
+ if(new Set(paths).size!==paths.length||new Set([...eligible,...held]).size!==paths.length||eligible.length+held.length!==paths.length)throw Error('Expanded SEO inventory classification mismatch');
+ return {...base,lockedInventorySha256:base.candidateSha256,candidatePaths:paths,candidateTotal:paths.length,candidateSha256:digest(paths),familyPaths:{...base.familyPaths,commercial,local_guide:local},sourceReviewEligiblePaths:eligible,lookupOnlyPaths:held,lookupOnlyReasons:{...base.lookupOnlyReasons,...holds},sourceReviewCounts:{...base.sourceReviewCounts,commercial:commercial.filter(p=>ready.includes(p)).length,local_guide:local.filter(p=>ready.includes(p)).length},expansionPaths:[...commercial,...local],expansionEligiblePaths:ready.sort(),expansionHeldPaths:Object.keys(holds).sort()};
+}

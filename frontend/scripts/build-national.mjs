@@ -27,8 +27,9 @@ const exec=(cmd,args)=>{const r=spawnSync(cmd,args,{cwd:root,env:process.env,std
 exec('node',['scripts/build-seo-publication.mjs','--audit-only']);
 exec('node',['scripts/build-locked-source-review.mjs']);
 exec('node',['scripts/build-locked-publication-plan.mjs']);
-const release=assertPublicationBuild();
+// Derive current local evidence before checking the release snapshot and eligibility.
 exec('npm',['run','build:shopping-index']);
+const release=assertPublicationBuild();
 fs.renameSync(data,temp);
 try{exec('npm',['run','build:spa']);}
 finally{fs.renameSync(temp,data);}

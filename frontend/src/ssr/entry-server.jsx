@@ -1,6 +1,7 @@
 import {LOCAL_GUIDE_PATHS,localGuideReady,localShoppingEvidence,exactTechnologyPrograms} from '../content/localShoppingSeo.mjs';
 import {COMMERCIAL_PATHS} from "../content/commercialLandingPages.mjs";
 import {createHash} from "node:crypto";
+import {expansionPublicationPlan} from "../seo/expansionPublication.mjs";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import App from "../App";
@@ -35,11 +36,12 @@ export async function collectPaths() {
   if(plan.schema!=="fin.locked-city-first-manifest.v1" || plan.lockedRecordCount!==55824 || plan.candidateTotal!==plan.candidatePaths?.length || new Set(plan.candidatePaths).size!==plan.candidateTotal)throw new Error("Locked city-first inventory missing or invalid.");
   if(process.env.REACT_APP_SEO_INDEX_MODE==='public'){
     if(!publicationReady(approval,process.env.REACT_APP_SITE_URL))throw new Error('Public SEO blocked: no approved release');
-    const digest=createHash('sha256').update(plan.candidatePaths.join('\n')+'\n').digest('hex');
-    if(approval.sourceShortlistSha256!==digest || plan.candidateSha256!==digest)throw new Error('Public SEO blocked: source inventory digest mismatch');
-    const candidates=new Set(plan.candidatePaths),eligible=new Set(plan.sourceReviewEligiblePaths||[]);
-    const lookupOnly=new Set(plan.lookupOnlyPaths||[]);
-    const historical=new Set(manifest.approvedPaths),geographic=new Set([...plan.familyPaths.city,...plan.familyPaths.neighborhood]);
+    const expanded=expansionPublicationPlan(plan);
+    const digest=createHash('sha256').update(expanded.candidatePaths.join('\n')+'\n').digest('hex');
+    if(approval.sourceShortlistSha256!==digest || expanded.candidateSha256!==digest)throw new Error('Public SEO blocked: source inventory digest mismatch');
+    const candidates=new Set(expanded.candidatePaths),eligible=new Set(expanded.sourceReviewEligiblePaths||[]);
+    const lookupOnly=new Set(expanded.lookupOnlyPaths||[]);
+    const historical=new Set(manifest.approvedPaths),geographic=new Set([...plan.familyPaths.city,...plan.familyPaths.neighborhood,...expanded.expansionEligiblePaths]);
     if(!approval.approvedPaths.every(p=>candidates.has(p)&&eligible.has(p)&&!lookupOnly.has(p)&&(geographic.has(p)||historical.has(p))))throw new Error('Public SEO blocked: route outside locked inventory or source eligibility');
     return [...approval.approvedPaths];
   }
