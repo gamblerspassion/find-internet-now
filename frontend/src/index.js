@@ -5,6 +5,7 @@ import "@/index.css";
 import "./styles/provider-showcase.css";
 import App from "@/App";
 import { prepareClientPages } from "@/clientPages";
+import PilotDocumentNavigation from "./delivery/PilotDocumentNavigation";
 import { resourceCache, registerCoverageLayer } from "@/data";
 import { setMapEngine } from "@/components/map/engine/override.mjs";
 
@@ -30,7 +31,7 @@ async function start() {
     const tree = (
       <React.StrictMode>
         <BrowserRouter>
-          <App pages={pages} />
+          <PilotDocumentNavigation><App pages={pages} /></PilotDocumentNavigation>
         </BrowserRouter>
       </React.StrictMode>
     );

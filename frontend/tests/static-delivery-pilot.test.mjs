@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PILOT_ROUTES,documentFile,staticCandidate,pageBytes,checkPilotRender} from '../scripts/static-delivery-pilot-lib.mjs';
+test('exactly ten unique routes and all three agreed ZIPs',()=>{assert.equal(new Set(PILOT_ROUTES).size,10);for(const zip of ['45240','43230','40517'])assert(PILOT_ROUTES.includes('/zip/'+zip));});
+test('nested route output and root output',()=>{assert.equal(documentFile('/tmp/out','/'),' /tmp/out/index.html'.trim());assert.equal(documentFile('/tmp/out','/zip/43230'),'/tmp/out/zip/43230/index.html');});
+test('path traversal or invalid filename rejected',()=>{for(const p of ['/../x','//host','/a/../b','/a?b','/a%2fb','/a/','/a.b'])assert.throws(()=>documentFile('/tmp/out',p));});
+test('only exact cohort and normalized trailing slash served statically',()=>{for(const p of PILOT_ROUTES){assert.equal(staticCandidate(p),p);assert.equal(staticCandidate(p==='/'?'/':p+'/'),p);}assert.equal(staticCandidate('/zip/99999'),null);});
+test('query-specific and external routes never accidentally use canonical static page',()=>{for(const p of ['/zip/43230?provider=frontier','/zip/43230?lookup=1','/zip/43230#plans','https://example.com/zip/43230','//example.com/zip/43230'])assert.equal(staticCandidate(p),null);});
+test('measures UTF-8 and compression, stable hash',()=>{const s='é'.repeat(1000);const m=pageBytes(s,{x:1});assert.equal(m.htmlBytes,2000);assert.equal(m.preloadBytes,7);assert(m.gzipBytes<m.htmlBytes);assert(m.brotliBytes<m.htmlBytes);assert.equal(m.sha256,pageBytes(s).sha256);});
+const valid={notFound:false,html:'<h1>Internet</h1>',head:{title:'Internet',description:'Plans',noindex:true},preload:{zip:{x:1}}};
+test('identical staging render passes',()=>assert.equal(checkPilotRender('/',valid,structuredClone(valid)),true));
+test('fails changed markup, metadata or embedded data',()=>{for(const v of [{...valid,html:'<h1>Changed</h1>'},{...valid,head:{...valid.head,title:'Changed'}},{...valid,preload:{x:2}}])assert.throws(()=>checkPilotRender('/',v,valid));});
+test('fails public mode, missing render, loading marker or not-found',()=>{for(const v of [{...valid,notFound:true},{...valid,head:{...valid.head,noindex:false}},{...valid,html:''},{...valid,html:'<div data-testid="page-loading">Loading</div>'}])assert.throws(()=>checkPilotRender('/',v,v));});
+import {preparedDocumentDestination} from '../src/delivery/pilotNavigation.mjs';
+const opts={origin:'https://findinternetnow.com',pathname:'/zip/45240',state:null,allowlist:PILOT_ROUTES};
+test('ordinary pilot link and ZIP navigation target the prepared document',()=>{assert.equal(preparedDocumentDestination('/zip/43230',opts),'/zip/43230');assert.equal(preparedDocumentDestination('/internet/oh/cincinnati',opts),'/internet/oh/cincinnati');assert.equal(preparedDocumentDestination('/',opts),'/');});
+test('stateful, query, hash, offsite, same-route, non-pilot navigation preserve SPA',()=>{for(const url of ['/zip/45240','/zip/43230?provider=frontier','/zip/43230#plans','https://elsewhere.com/zip/43230','/zip/99999'])assert.equal(preparedDocumentDestination(url,opts),null);assert.equal(preparedDocumentDestination('/zip/43230',{...opts,state:{geographicLookupZip:'43230'}}),null);assert.equal(preparedDocumentDestination('/zip/43230',{...opts,allowlist:undefined}),null);});
