@@ -1,9 +1,12 @@
 import {landingFamily, safeLandingFamily} from "./landingFamily.mjs";
 /** First-party event contract: ZIP, provider, and conversion path; never customer PII. */
-const ALLOWED = new Set(["location_search", "results_viewed", "provider_selected", "map_provider_selected", "price_examples_opened", "offer_selected", "provider_plan_selected", "comparison_request_opened", "provider_checkout_handoff", "city_offer_filter", "request_opened", "request_received", "request_failed"]);
+const ALLOWED = new Set(["session_started", "location_search", "results_viewed", "provider_selected", "map_provider_selected", "price_examples_opened", "offer_selected", "provider_plan_selected", "comparison_request_opened", "provider_checkout_handoff", "city_offer_filter", "request_opened", "request_received", "request_failed"]);
 const SAFE_FIELDS = ["zip", "state", "providerId", "programId", "planId", "category", "page", "intent", "destination", "compareA", "compareB", "entryPoint", "mapAssisted", "device", "receipt"];
 const KEY = "fin_checkout_attribution_v1";
 const SESSION_KEY = "fin_shop_session_v1";
+const START_KEY = "fin_shop_session_started_v1";
+const sessionFallback = new WeakMap();
+const startFallback = new WeakMap();
 
 /** First-party, anonymous session category and landing page family; no address or referrer URL. */
 export function currentShopSession() {
@@ -12,8 +15,9 @@ export function currentShopSession() {
     const saved = JSON.parse(window.sessionStorage?.getItem(SESSION_KEY) || "null");
     if (saved && /^[a-f0-9-]{16,36}$/i.test(saved.sessionId) &&
       ["organic","paid","referral","direct","unknown"].includes(saved.trafficSource) &&
-      typeof saved.landingFamily === "string") return {...saved,landingFamily:safeLandingFamily(saved.landingFamily)};
+      typeof saved.landingFamily === "string") return {sessionId:saved.sessionId,trafficSource:saved.trafficSource,landingFamily:safeLandingFamily(saved.landingFamily)};
   } catch {}
+  if (sessionFallback.has(window)) return sessionFallback.get(window);
   let medium = "", refHost = "";
   try { medium = new URLSearchParams(window.location?.search || "").get("utm_medium")?.toLowerCase() || ""; } catch {}
   try { refHost = new URL(window.document?.referrer || "").hostname.toLowerCase(); } catch {}
@@ -23,8 +27,21 @@ export function currentShopSession() {
     refHost ? "referral" : "direct";
   const generated = typeof window.crypto?.randomUUID === "function" ? window.crypto.randomUUID() : "";
   const session = { sessionId: generated, trafficSource, landingFamily:landingFamily(window.location?.pathname || "") };
+  sessionFallback.set(window, session);
   try { window.sessionStorage?.setItem(SESSION_KEY, JSON.stringify(session)); } catch {}
   return session;
+}
+/** One bounded session-start event, even if a visitor never enters a shopping funnel.
+ * Collector installation/consent remains the host site's responsibility. */
+export function recordShopSessionStart() {
+  if (typeof window === "undefined") return false;
+  const session = currentShopSession();
+  if (!session.sessionId) return false;
+  try { if (window.sessionStorage?.getItem(START_KEY) === session.sessionId) return false; } catch {}
+  if (startFallback.get(window) === session.sessionId) return false;
+  startFallback.set(window,session.sessionId);
+  try { window.sessionStorage?.setItem(START_KEY,session.sessionId); } catch {}
+  return shopEvent("session_started");
 }
 const read = () => { try { return JSON.parse(window.sessionStorage?.getItem(KEY) || "null") || {}; } catch { return {}; } };
 const write = obj => { try { window.sessionStorage?.setItem(KEY, JSON.stringify(obj)); } catch {} };
