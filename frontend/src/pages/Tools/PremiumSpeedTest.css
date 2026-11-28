@@ -9,3 +9,43 @@
 @keyframes fin-speed-active{50%{box-shadow:0 0 0 6px #8ef4cf12}}@media(max-width:740px){.fin-speed-main{grid-template-columns:1fr;gap:20px;margin-top:10px}.fin-speed-gauge{width:min(100%,330px)}.fin-speed-insight{grid-template-columns:1fr}.fin-speed-help{grid-template-columns:1fr}.fin-speed-panel{border-radius:18px}.fin-speed-metric strong{font-size:25px}}@media(max-width:360px){.fin-speed-metric{padding:10px 8px}.fin-speed-metric strong{font-size:19px}.fin-speed-panel{padding:14px}.fin-speed-steps li{font-size:9px}.fin-speed-gauge-readout strong{font-size:29px}}@media(prefers-reduced-motion:reduce){.fin-speed-experience *{animation:none!important;transition:none!important}}
 
 .fin-tool-hero.fin-speed-page-hero{padding:clamp(24px,4vw,45px) 0}.fin-speed-page-hero h1{font-size:clamp(30px,4vw,48px)}
+
+/* Mobile-first density and indivisible numeric readings. */
+.fin-speed-metric>div:nth-child(2){display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;min-width:0}
+.fin-speed-metric strong,.fin-speed-metric small,.fin-speed-gauge-readout strong{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.fin-speed-metric small{margin-left:0}
+@media(max-width:740px){
+.fin-speed-experience{gap:14px}
+.fin-speed-panel{padding:16px}
+.fin-speed-top{gap:8px;align-items:center}
+.fin-speed-top h2{font-size:24px;margin:5px 0}
+.fin-speed-top p{font-size:12px}
+.fin-speed-kicker{font-size:9px;letter-spacing:.08em}
+.fin-speed-badge{font-size:9px;padding:4px 8px}
+.fin-speed-main{gap:12px;margin-top:8px}
+.fin-speed-gauge{width:min(100%,248px)}
+.fin-speed-gauge-readout strong{font-size:clamp(30px,9vw,42px)}
+.fin-speed-gauge-readout small{font-size:12px}
+.fin-speed-controls{width:100%}
+.fin-speed-status{min-height:18px;margin:5px 0 0;font-size:12px}
+.fin-speed-steps{margin-bottom:9px}
+.fin-speed-steps li>span{width:22px;height:22px}
+.fin-speed-metrics{gap:7px}
+.fin-speed-metric{padding:9px 8px;border-radius:10px}
+.fin-speed-metric-label{font-size:11px;gap:4px}
+.fin-speed-metric-label span{font-size:14px}
+.fin-speed-metric strong{font-size:clamp(18px,5.8vw,25px);line-height:1.2}
+.fin-speed-metric small{font-size:10px}
+.fin-speed-metric p{font-size:10px;margin-top:2px}
+.fin-speed-disclosure{margin-top:12px;padding-top:10px;font-size:11px}
+.fin-speed-insight{padding:14px;gap:12px}
+.fin-speed-insight-actions{justify-items:stretch}
+.fin-speed-compare{text-align:center}
+}
+@media(max-width:360px){
+.fin-speed-panel{padding:12px}
+.fin-speed-gauge{width:min(100%,220px)}
+.fin-speed-metric strong{font-size:18px}
+.fin-speed-metric>div:nth-child(2){column-gap:3px}
+.fin-speed-metric-label{font-size:10px}
+}
