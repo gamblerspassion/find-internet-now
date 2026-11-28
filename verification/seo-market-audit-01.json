@@ -1,0 +1,607 @@
+[
+  {
+    "route": "nv/las-vegas",
+    "rank": 1,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Las Vegas",
+      "url": "/internet/nv/las-vegas",
+      "residentialZipCount": 18,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "ny/new-york-city",
+    "rank": 2,
+    "tier": 1,
+    "matched": false,
+    "record": null
+  },
+  {
+    "route": "tx/houston",
+    "rank": 3,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Houston",
+      "url": "/internet/tx/houston",
+      "residentialZipCount": 107,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/dallas",
+    "rank": 4,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Dallas",
+      "url": "/internet/tx/dallas",
+      "residentialZipCount": 47,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/san-antonio",
+    "rank": 5,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "San Antonio",
+      "url": "/internet/tx/san-antonio",
+      "residentialZipCount": 58,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/los-angeles",
+    "rank": 6,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Los Angeles",
+      "url": "/internet/ca/los-angeles",
+      "residentialZipCount": 107,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "co/denver",
+    "rank": 7,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Denver",
+      "url": "/internet/co/denver",
+      "residentialZipCount": 33,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "id/boise",
+    "rank": 8,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Boise",
+      "url": "/internet/id/boise",
+      "residentialZipCount": 2,
+      "research": "source_gap",
+      "connectionFocus": "INSUFFICIENT_DATA"
+    }
+  },
+  {
+    "route": "fl/jacksonville",
+    "rank": 9,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Jacksonville",
+      "url": "/internet/fl/jacksonville",
+      "residentialZipCount": 35,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "or/portland",
+    "rank": 10,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Portland",
+      "url": "/internet/or/portland",
+      "residentialZipCount": 29,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "tx/austin",
+    "rank": 12,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Austin",
+      "url": "/internet/tx/austin",
+      "residentialZipCount": 41,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/san-diego",
+    "rank": 17,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "San Diego",
+      "url": "/internet/ca/san-diego",
+      "residentialZipCount": 45,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/miami",
+    "rank": 19,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Miami",
+      "url": "/internet/fl/miami",
+      "residentialZipCount": 20,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "co/colorado-springs",
+    "rank": 21,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Colorado Springs",
+      "url": "/internet/co/colorado-springs",
+      "residentialZipCount": 26,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/lubbock",
+    "rank": 23,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Lubbock",
+      "url": "/internet/tx/lubbock",
+      "residentialZipCount": 15,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/san-francisco",
+    "rank": 24,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "San Francisco",
+      "url": "/internet/ca/san-francisco",
+      "residentialZipCount": 28,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/pensacola",
+    "rank": 27,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Pensacola",
+      "url": "/internet/fl/pensacola",
+      "residentialZipCount": 5,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/vero-beach",
+    "rank": 28,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Vero Beach",
+      "url": "/internet/fl/vero-beach",
+      "residentialZipCount": 1,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/el-paso",
+    "rank": 30,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "El Paso",
+      "url": "/internet/tx/el-paso",
+      "residentialZipCount": 18,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/tampa",
+    "rank": 31,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Tampa",
+      "url": "/internet/fl/tampa",
+      "residentialZipCount": 14,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/san-jose",
+    "rank": 34,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "San Jose",
+      "url": "/internet/ca/san-jose",
+      "residentialZipCount": 32,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/orlando",
+    "rank": 36,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Orlando",
+      "url": "/internet/fl/orlando",
+      "residentialZipCount": 18,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/sacramento",
+    "rank": 38,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Sacramento",
+      "url": "/internet/ca/sacramento",
+      "residentialZipCount": 19,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/fort-worth",
+    "rank": 39,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Fort Worth",
+      "url": "/internet/tx/fort-worth",
+      "residentialZipCount": 36,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/bakersfield",
+    "rank": 44,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Bakersfield",
+      "url": "/internet/ca/bakersfield",
+      "residentialZipCount": 9,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/killeen",
+    "rank": 45,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Killeen",
+      "url": "/internet/tx/killeen",
+      "residentialZipCount": 4,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/st-petersburg",
+    "rank": 46,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "St. Petersburg",
+      "url": "/internet/fl/st-petersburg",
+      "residentialZipCount": 10,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/san-angelo",
+    "rank": 56,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "San Angelo",
+      "url": "/internet/tx/san-angelo",
+      "residentialZipCount": 6,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/abilene",
+    "rank": 57,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Abilene",
+      "url": "/internet/tx/abilene",
+      "residentialZipCount": 7,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/long-beach",
+    "rank": 59,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Long Beach",
+      "url": "/internet/ca/long-beach",
+      "residentialZipCount": 13,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nv/henderson",
+    "rank": 60,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Henderson",
+      "url": "/internet/nv/henderson",
+      "residentialZipCount": 9,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "fl/fort-lauderdale",
+    "rank": 63,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Fort Lauderdale",
+      "url": "/internet/fl/fort-lauderdale",
+      "residentialZipCount": 10,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ca/oakland",
+    "rank": 69,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Oakland",
+      "url": "/internet/ca/oakland",
+      "residentialZipCount": 15,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/amarillo",
+    "rank": 70,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Amarillo",
+      "url": "/internet/tx/amarillo",
+      "residentialZipCount": 14,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "fl/cape-coral",
+    "rank": 72,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Cape Coral",
+      "url": "/internet/fl/cape-coral",
+      "residentialZipCount": 6,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "nv/reno",
+    "rank": 73,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Reno",
+      "url": "/internet/nv/reno",
+      "residentialZipCount": 13,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/mckinney",
+    "rank": 78,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "McKinney",
+      "url": "/internet/tx/mckinney",
+      "residentialZipCount": 4,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "tx/arlington",
+    "rank": 80,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Arlington",
+      "url": "/internet/tx/arlington",
+      "residentialZipCount": 13,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "or/eugene",
+    "rank": 83,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Eugene",
+      "url": "/internet/or/eugene",
+      "residentialZipCount": 5,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "ca/irvine",
+    "rank": 85,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Irvine",
+      "url": "/internet/ca/irvine",
+      "residentialZipCount": 10,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "id/nampa",
+    "rank": 86,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Nampa",
+      "url": "/internet/id/nampa",
+      "residentialZipCount": 3,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "tx/denton",
+    "rank": 90,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Denton",
+      "url": "/internet/tx/denton",
+      "residentialZipCount": 7,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "id/caldwell",
+    "rank": 91,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Caldwell",
+      "url": "/internet/id/caldwell",
+      "residentialZipCount": 2,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "co/aurora",
+    "rank": 93,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Aurora",
+      "url": "/internet/co/aurora",
+      "residentialZipCount": 11,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "co/grand-junction",
+    "rank": 96,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Grand Junction",
+      "url": "/internet/co/grand-junction",
+      "residentialZipCount": 4,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "fl/naples",
+    "rank": 97,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Naples",
+      "url": "/internet/fl/naples",
+      "residentialZipCount": 7,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "tx/conroe",
+    "rank": 98,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Conroe",
+      "url": "/internet/tx/conroe",
+      "residentialZipCount": 7,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  }
+]

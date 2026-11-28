@@ -1,0 +1,158 @@
+[
+  {
+    "route": "ut/salt-lake-city",
+    "rank": 50,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Salt Lake City",
+      "url": "/internet/ut/salt-lake-city",
+      "residentialZipCount": 14,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "ia/des-moines",
+    "rank": 51,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Des Moines",
+      "url": "/internet/ia/des-moines",
+      "residentialZipCount": 12,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "md/baltimore",
+    "rank": 52,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Baltimore",
+      "url": "/internet/md/baltimore",
+      "residentialZipCount": 26,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "ok/tulsa",
+    "rank": 55,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Tulsa",
+      "url": "/internet/ok/tulsa",
+      "residentialZipCount": 28,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "sc/columbia",
+    "rank": 62,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Columbia",
+      "url": "/internet/sc/columbia",
+      "residentialZipCount": 13,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ma/boston",
+    "rank": 64,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Boston",
+      "url": "/internet/ma/boston",
+      "residentialZipCount": 32,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ok/oklahoma-city",
+    "rank": 66,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Oklahoma City",
+      "url": "/internet/ok/oklahoma-city",
+      "residentialZipCount": 46,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "la/baton-rouge",
+    "rank": 71,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Baton Rouge",
+      "url": "/internet/la/baton-rouge",
+      "residentialZipCount": 15,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "la/new-orleans",
+    "rank": 77,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "New Orleans",
+      "url": "/internet/la/new-orleans",
+      "residentialZipCount": 20,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "wv/morgantown",
+    "rank": 82,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Morgantown",
+      "url": "/internet/wv/morgantown",
+      "residentialZipCount": 2,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "sc/charleston",
+    "rank": 94,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Charleston",
+      "url": "/internet/sc/charleston",
+      "residentialZipCount": 11,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "sc/aiken",
+    "rank": 95,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Aiken",
+      "url": "/internet/sc/aiken",
+      "residentialZipCount": 3,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  }
+]

@@ -1,0 +1,204 @@
+[
+  {
+    "route": "ga/atlanta",
+    "rank": 26,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Atlanta",
+      "url": "/internet/ga/atlanta",
+      "residentialZipCount": 23,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ct",
+    "rank": 29,
+    "tier": 1,
+    "matched": true,
+    "record": null
+  },
+  {
+    "route": "tn/memphis",
+    "rank": 32,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Memphis",
+      "url": "/internet/tn/memphis",
+      "residentialZipCount": 29,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "wi/madison",
+    "rank": 33,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Madison",
+      "url": "/internet/wi/madison",
+      "residentialZipCount": 13,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mo/st-louis",
+    "rank": 35,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "St. Louis",
+      "url": "/internet/mo/st-louis",
+      "residentialZipCount": 19,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mo/columbia",
+    "rank": 37,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Columbia",
+      "url": "/internet/mo/columbia",
+      "residentialZipCount": 5,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ky/louisville",
+    "rank": 40,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Louisville",
+      "url": "/internet/ky/louisville",
+      "residentialZipCount": 17,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "ks/wichita",
+    "rank": 41,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Wichita",
+      "url": "/internet/ks/wichita",
+      "residentialZipCount": 25,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mo/kansas-city",
+    "rank": 43,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Kansas City",
+      "url": "/internet/mo/kansas-city",
+      "residentialZipCount": 49,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mn/minneapolis",
+    "rank": 47,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Minneapolis",
+      "url": "/internet/mn/minneapolis",
+      "residentialZipCount": 21,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "tn/nashville",
+    "rank": 53,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Nashville",
+      "url": "/internet/tn/nashville",
+      "residentialZipCount": 2,
+      "research": "source_gap",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "wi/milwaukee",
+    "rank": 58,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Milwaukee",
+      "url": "/internet/wi/milwaukee",
+      "residentialZipCount": 22,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mo/springfield",
+    "rank": 61,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Springfield",
+      "url": "/internet/mo/springfield",
+      "residentialZipCount": 9,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mn/duluth",
+    "rank": 75,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Duluth",
+      "url": "/internet/mn/duluth",
+      "residentialZipCount": 8,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "tn/knoxville",
+    "rank": 76,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Knoxville",
+      "url": "/internet/tn/knoxville",
+      "residentialZipCount": 15,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "mo/jefferson-city",
+    "rank": 88,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Jefferson City",
+      "url": "/internet/mo/jefferson-city",
+      "residentialZipCount": 2,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  }
+]

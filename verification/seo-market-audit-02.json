@@ -1,0 +1,314 @@
+[
+  {
+    "route": "wa/seattle",
+    "rank": 11,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Seattle",
+      "url": "/internet/wa/seattle",
+      "residentialZipCount": 27,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "az/phoenix",
+    "rank": 13,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Phoenix",
+      "url": "/internet/az/phoenix",
+      "residentialZipCount": 47,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "ne/omaha",
+    "rank": 14,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Omaha",
+      "url": "/internet/ne/omaha",
+      "residentialZipCount": 31,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "pa/philadelphia",
+    "rank": 15,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Philadelphia",
+      "url": "/internet/pa/philadelphia",
+      "residentialZipCount": 52,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/charlotte",
+    "rank": 16,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Charlotte",
+      "url": "/internet/nc/charlotte",
+      "residentialZipCount": 28,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nm/albuquerque",
+    "rank": 18,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Albuquerque",
+      "url": "/internet/nm/albuquerque",
+      "residentialZipCount": 15,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "az/tucson",
+    "rank": 20,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Tucson",
+      "url": "/internet/az/tucson",
+      "residentialZipCount": 23,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "il/chicago",
+    "rank": 22,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Chicago",
+      "url": "/internet/il/chicago",
+      "residentialZipCount": 57,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "oh/columbus",
+    "rank": 25,
+    "tier": 1,
+    "matched": true,
+    "record": {
+      "name": "Columbus",
+      "url": "/internet/oh/columbus",
+      "residentialZipCount": 33,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/raleigh",
+    "rank": 42,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Raleigh",
+      "url": "/internet/nc/raleigh",
+      "residentialZipCount": 17,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/fayetteville",
+    "rank": 48,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Fayetteville",
+      "url": "/internet/nc/fayetteville",
+      "residentialZipCount": 9,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "wa/spokane",
+    "rank": 49,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Spokane",
+      "url": "/internet/wa/spokane",
+      "residentialZipCount": 11,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "az/mesa",
+    "rank": 54,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Mesa",
+      "url": "/internet/az/mesa",
+      "residentialZipCount": 14,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "wa/vancouver",
+    "rank": 65,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Vancouver",
+      "url": "/internet/wa/vancouver",
+      "residentialZipCount": 7,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "az/flagstaff",
+    "rank": 67,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Flagstaff",
+      "url": "/internet/az/flagstaff",
+      "residentialZipCount": 4,
+      "research": "source_backed",
+      "connectionFocus": "FIXED_WIRELESS_GAP"
+    }
+  },
+  {
+    "route": "oh/cleveland",
+    "rank": 68,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Cleveland",
+      "url": "/internet/oh/cleveland",
+      "residentialZipCount": 16,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/greenville",
+    "rank": 74,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Greenville",
+      "url": "/internet/nc/greenville",
+      "residentialZipCount": 2,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/winston-salem",
+    "rank": 79,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Winston-Salem",
+      "url": "/internet/nc/winston-salem",
+      "residentialZipCount": 10,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "oh/dayton",
+    "rank": 81,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Dayton",
+      "url": "/internet/oh/dayton",
+      "residentialZipCount": 12,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "az/kingman",
+    "rank": 84,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Kingman",
+      "url": "/internet/az/kingman",
+      "residentialZipCount": 2,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  },
+  {
+    "route": "nc/greensboro",
+    "rank": 87,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Greensboro",
+      "url": "/internet/nc/greensboro",
+      "residentialZipCount": 12,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/jacksonville",
+    "rank": 89,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Jacksonville",
+      "url": "/internet/nc/jacksonville",
+      "residentialZipCount": 6,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "nc/durham",
+    "rank": 92,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Durham",
+      "url": "/internet/nc/durham",
+      "residentialZipCount": 10,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    }
+  },
+  {
+    "route": "az/chandler",
+    "rank": 99,
+    "tier": 2,
+    "matched": true,
+    "record": {
+      "name": "Chandler",
+      "url": "/internet/az/chandler",
+      "residentialZipCount": 6,
+      "research": "source_backed",
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  }
+]
