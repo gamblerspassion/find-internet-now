@@ -1,0 +1,5941 @@
+{
+  "method": "Source-level audit of current local-shopping index and city overview; not address qualification, rendered QA or publication approval.",
+  "groups": [
+    {
+      "route": "nv/las-vegas",
+      "keywordPriority": {
+        "route": "nv/las-vegas",
+        "rank": 1,
+        "tier": 1,
+        "price": 5,
+        "fiber": 0,
+        "speed": 7,
+        "wifi": 13,
+        "best": 11,
+        "keywordVariations": 46
+      },
+      "zipCount": 51,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 18,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 18,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 18,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 18,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 18,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/nv/las-vegas/cheap-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 51,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/nv/las-vegas/fiber-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 5,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/nv/las-vegas/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/nv/las-vegas/fastest-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 1,
+          "pricedZips": 5,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/nv/las-vegas/internet-deals",
+          "ready": false,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 51,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "ny/new-york",
+      "keywordPriority": {
+        "route": "ny/new-york",
+        "rank": 2,
+        "tier": 1,
+        "price": 6,
+        "fiber": 1,
+        "speed": 1,
+        "wifi": 12,
+        "best": 12,
+        "keywordVariations": 37
+      },
+      "zipCount": 296,
+      "pricedBrands": 5,
+      "pricedTiers": 18,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 4,
+          "zips": 139,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 7,
+          "zips": 58,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 19,
+          "zips": 174,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 174,
+          "max": 10000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 174,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/houston",
+      "keywordPriority": {
+        "route": "tx/houston",
+        "rank": 3,
+        "tier": 1,
+        "price": 3,
+        "fiber": 1,
+        "speed": 4,
+        "wifi": 7,
+        "best": 9,
+        "keywordVariations": 36
+      },
+      "zipCount": 200,
+      "pricedBrands": 7,
+      "pricedTiers": 32,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 4,
+          "zips": 105,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 11,
+          "zips": 105,
+          "max": 500
+        },
+        {
+          "type": "fiber",
+          "providers": 22,
+          "zips": 105,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 105,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 105,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/tx/houston/cheap-internet",
+          "ready": true,
+          "pricedBrands": 7,
+          "pricedTiers": 29,
+          "pricedZips": 200,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/tx/houston/fiber-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 17,
+          "pricedZips": 107,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/tx/houston/cable-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 2,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/tx/houston/fastest-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 10,
+          "pricedZips": 107,
+          "lowest": 55,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/tx/houston/internet-deals",
+          "ready": true,
+          "pricedBrands": 7,
+          "pricedTiers": 29,
+          "pricedZips": 200,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 3
+        }
+      ]
+    },
+    {
+      "route": "tx/dallas",
+      "keywordPriority": {
+        "route": "tx/dallas",
+        "rank": 4,
+        "tier": 1,
+        "price": 4,
+        "fiber": 1,
+        "speed": 3,
+        "wifi": 8,
+        "best": 6,
+        "keywordVariations": 30
+      },
+      "zipCount": 116,
+      "pricedBrands": 6,
+      "pricedTiers": 23,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 6,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 9,
+          "zips": 46,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 23,
+          "zips": 46,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 46,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 46,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/tx/dallas/cheap-internet",
+          "ready": true,
+          "pricedBrands": 6,
+          "pricedTiers": 23,
+          "pricedZips": 116,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/tx/dallas/fiber-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 12,
+          "pricedZips": 46,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/tx/dallas/cable-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 1,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/tx/dallas/fastest-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 7,
+          "pricedZips": 46,
+          "lowest": 55,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/tx/dallas/internet-deals",
+          "ready": true,
+          "pricedBrands": 6,
+          "pricedTiers": 23,
+          "pricedZips": 116,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 3
+        }
+      ]
+    },
+    {
+      "route": "tx/san-antonio",
+      "keywordPriority": {
+        "route": "tx/san-antonio",
+        "rank": 5,
+        "tier": 1,
+        "price": 5,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 6,
+        "best": 3,
+        "keywordVariations": 27
+      },
+      "zipCount": 84,
+      "pricedBrands": 4,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 40,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 7,
+          "zips": 56,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 20,
+          "zips": 57,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 15,
+          "zips": 58,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 58,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/tx/san-antonio/cheap-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 17,
+          "pricedZips": 84,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/tx/san-antonio/fiber-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 9,
+          "pricedZips": 56,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/tx/san-antonio/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/tx/san-antonio/fastest-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 5,
+          "pricedZips": 56,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/tx/san-antonio/internet-deals",
+          "ready": false,
+          "pricedBrands": 4,
+          "pricedTiers": 17,
+          "pricedZips": 84,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "ca/los-angeles",
+      "keywordPriority": {
+        "route": "ca/los-angeles",
+        "rank": 6,
+        "tier": 1,
+        "price": 6,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 8,
+        "best": 10,
+        "keywordVariations": 27
+      },
+      "zipCount": 136,
+      "pricedBrands": 4,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 14,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 6,
+          "zips": 105,
+          "max": 940
+        },
+        {
+          "type": "fiber",
+          "providers": 20,
+          "zips": 104,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 13,
+          "zips": 105,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 105,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/ca/los-angeles/cheap-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 17,
+          "pricedZips": 136,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/ca/los-angeles/fiber-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 9,
+          "pricedZips": 105,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/ca/los-angeles/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/ca/los-angeles/fastest-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 5,
+          "pricedZips": 105,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/ca/los-angeles/internet-deals",
+          "ready": false,
+          "pricedBrands": 4,
+          "pricedTiers": 17,
+          "pricedZips": 136,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "co/denver",
+      "keywordPriority": {
+        "route": "co/denver",
+        "rank": 7,
+        "tier": 1,
+        "price": 2,
+        "fiber": 0,
+        "speed": 3,
+        "wifi": 7,
+        "best": 6,
+        "keywordVariations": 25
+      },
+      "zipCount": 59,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 28,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 28,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 16,
+          "zips": 28,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 14,
+          "zips": 28,
+          "max": 10000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 28,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/co/denver/cheap-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 7,
+          "pricedZips": 59,
+          "lowest": 50,
+          "highestAdvertisedSpeed": 200,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/co/denver/fiber-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/co/denver/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/co/denver/fastest-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/co/denver/internet-deals",
+          "ready": false,
+          "pricedBrands": 3,
+          "pricedTiers": 7,
+          "pricedZips": 59,
+          "lowest": 50,
+          "highestAdvertisedSpeed": 200,
+          "dealCount": 0
+        }
+      ]
+    },
+    {
+      "route": "id/boise",
+      "keywordPriority": {
+        "route": "id/boise",
+        "rank": 8,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 3,
+        "wifi": 4,
+        "best": 6,
+        "keywordVariations": 24
+      },
+      "zipCount": 23,
+      "pricedBrands": 1,
+      "pricedTiers": 3,
+      "networkTypes": [],
+      "topics": []
+    },
+    {
+      "route": "fl/jacksonville",
+      "keywordPriority": {
+        "route": "fl/jacksonville",
+        "rank": 9,
+        "tier": 1,
+        "price": 2,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 6,
+        "best": 3,
+        "keywordVariations": 23
+      },
+      "zipCount": 53,
+      "pricedBrands": 4,
+      "pricedTiers": 15,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 32,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 8,
+          "zips": 31,
+          "max": 500
+        },
+        {
+          "type": "fiber",
+          "providers": 15,
+          "zips": 32,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 31,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 32,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/fl/jacksonville/cheap-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 15,
+          "pricedZips": 53,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/fl/jacksonville/fiber-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 8,
+          "pricedZips": 31,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/fl/jacksonville/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/fl/jacksonville/fastest-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 4,
+          "pricedZips": 31,
+          "lowest": 59.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/fl/jacksonville/internet-deals",
+          "ready": false,
+          "pricedBrands": 4,
+          "pricedTiers": 15,
+          "pricedZips": 53,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "or/portland",
+      "keywordPriority": {
+        "route": "or/portland",
+        "rank": 10,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 3,
+        "wifi": 4,
+        "best": 5,
+        "keywordVariations": 22
+      },
+      "zipCount": 53,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 27,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 27,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 27,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 27,
+          "max": 2500
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 27,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "wa/seattle",
+      "keywordPriority": {
+        "route": "wa/seattle",
+        "rank": 11,
+        "tier": 1,
+        "price": 2,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 5,
+        "best": 5,
+        "keywordVariations": 21
+      },
+      "zipCount": 51,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 24,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 24,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 24,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 24,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 24,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/wa/seattle/cheap-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 7,
+          "pricedZips": 51,
+          "lowest": 50,
+          "highestAdvertisedSpeed": 200,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/wa/seattle/fiber-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/wa/seattle/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/wa/seattle/fastest-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/wa/seattle/internet-deals",
+          "ready": false,
+          "pricedBrands": 3,
+          "pricedTiers": 7,
+          "pricedZips": 51,
+          "lowest": 50,
+          "highestAdvertisedSpeed": 200,
+          "dealCount": 0
+        }
+      ]
+    },
+    {
+      "route": "tx/austin",
+      "keywordPriority": {
+        "route": "tx/austin",
+        "rank": 12,
+        "tier": 1,
+        "price": 2,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 4,
+        "best": 8,
+        "keywordVariations": 20
+      },
+      "zipCount": 77,
+      "pricedBrands": 5,
+      "pricedTiers": 20,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 33,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 9,
+          "zips": 41,
+          "max": 300
+        },
+        {
+          "type": "fiber",
+          "providers": 14,
+          "zips": 41,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 13,
+          "zips": 41,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 41,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/tx/austin/cheap-internet",
+          "ready": true,
+          "pricedBrands": 5,
+          "pricedTiers": 20,
+          "pricedZips": 77,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/tx/austin/fiber-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 12,
+          "pricedZips": 41,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/tx/austin/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/tx/austin/fastest-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 6,
+          "pricedZips": 41,
+          "lowest": 55,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/tx/austin/internet-deals",
+          "ready": true,
+          "pricedBrands": 5,
+          "pricedTiers": 20,
+          "pricedZips": 77,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 2
+        }
+      ]
+    },
+    {
+      "route": "az/phoenix",
+      "keywordPriority": {
+        "route": "az/phoenix",
+        "rank": 13,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 3,
+        "wifi": 4,
+        "best": 6,
+        "keywordVariations": 19
+      },
+      "zipCount": 82,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 47,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 7,
+          "zips": 47,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 15,
+          "zips": 47,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 47,
+          "max": 100000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 47,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ne/omaha",
+      "keywordPriority": {
+        "route": "ne/omaha",
+        "rank": 14,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 4,
+        "best": 4,
+        "keywordVariations": 18
+      },
+      "zipCount": 47,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 29,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 6,
+          "zips": 29,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 17,
+          "zips": 29,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 11,
+          "zips": 29,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 29,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "pa/philadelphia",
+      "keywordPriority": {
+        "route": "pa/philadelphia",
+        "rank": 15,
+        "tier": 1,
+        "price": 2,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 6,
+        "best": 5,
+        "keywordVariations": 17
+      },
+      "zipCount": 89,
+      "pricedBrands": 5,
+      "pricedTiers": 19,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 4,
+          "zips": 50,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 21,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 50,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 50,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 50,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/pa/philadelphia/cheap-internet",
+          "ready": true,
+          "pricedBrands": 5,
+          "pricedTiers": 19,
+          "pricedZips": 89,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/pa/philadelphia/fiber-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 11,
+          "pricedZips": 48,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/pa/philadelphia/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/pa/philadelphia/fastest-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 7,
+          "pricedZips": 48,
+          "lowest": 64.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/pa/philadelphia/internet-deals",
+          "ready": false,
+          "pricedBrands": 5,
+          "pricedTiers": 19,
+          "pricedZips": 89,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        }
+      ]
+    },
+    {
+      "route": "nc/charlotte",
+      "keywordPriority": {
+        "route": "nc/charlotte",
+        "rank": 16,
+        "tier": 1,
+        "price": 3,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 5,
+        "best": 5,
+        "keywordVariations": 17
+      },
+      "zipCount": 73,
+      "pricedBrands": 4,
+      "pricedTiers": 16,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 3,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 7,
+          "zips": 24,
+          "max": 300
+        },
+        {
+          "type": "fiber",
+          "providers": 16,
+          "zips": 24,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 24,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 24,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/nc/charlotte/cheap-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 16,
+          "pricedZips": 73,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/nc/charlotte/fiber-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 8,
+          "pricedZips": 25,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/nc/charlotte/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/nc/charlotte/fastest-internet",
+          "ready": true,
+          "pricedBrands": 2,
+          "pricedTiers": 4,
+          "pricedZips": 25,
+          "lowest": 59.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/nc/charlotte/internet-deals",
+          "ready": false,
+          "pricedBrands": 4,
+          "pricedTiers": 16,
+          "pricedZips": 73,
+          "lowest": 24.99,
+          "highestAdvertisedSpeed": 2000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "ca/san-diego",
+      "keywordPriority": {
+        "route": "ca/san-diego",
+        "rank": 17,
+        "tier": 1,
+        "price": 3,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 4,
+        "best": 5,
+        "keywordVariations": 17
+      },
+      "zipCount": 85,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 33,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 6,
+          "zips": 39,
+          "max": 200
+        },
+        {
+          "type": "fiber",
+          "providers": 15,
+          "zips": 39,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 40,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 40,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/ca/san-diego/cheap-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 85,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/ca/san-diego/fiber-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 37,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/ca/san-diego/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/ca/san-diego/fastest-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 1,
+          "pricedZips": 37,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/ca/san-diego/internet-deals",
+          "ready": false,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 85,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "nm/albuquerque",
+      "keywordPriority": {
+        "route": "nm/albuquerque",
+        "rank": 18,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 2,
+        "best": 3,
+        "keywordVariations": 17
+      },
+      "zipCount": 39,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 14,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 14,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 14,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 15,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 15,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/miami",
+      "keywordPriority": {
+        "route": "fl/miami",
+        "rank": 19,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 3,
+        "best": 3,
+        "keywordVariations": 17
+      },
+      "zipCount": 60,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 18,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 18,
+          "max": 940
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 18,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 18,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 18,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "az/tucson",
+      "keywordPriority": {
+        "route": "az/tucson",
+        "rank": 20,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 3,
+        "wifi": 2,
+        "best": 0,
+        "keywordVariations": 16
+      },
+      "zipCount": 39,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 19,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 19,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 18,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 20,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 20,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "co/colorado-springs",
+      "keywordPriority": {
+        "route": "co/colorado-springs",
+        "rank": 21,
+        "tier": 1,
+        "price": 0,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 3,
+        "best": 3,
+        "keywordVariations": 15
+      },
+      "zipCount": 50,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 23,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 24,
+          "max": 200
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 24,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 24,
+          "max": 2500
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 24,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "il/chicago",
+      "keywordPriority": {
+        "route": "il/chicago",
+        "rank": 22,
+        "tier": 1,
+        "price": 5,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 3,
+        "best": 1,
+        "keywordVariations": 15
+      },
+      "zipCount": 87,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 55,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 9,
+          "zips": 55,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 55,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 55,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 55,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/il/chicago/cheap-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 11,
+          "pricedZips": 87,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/il/chicago/fiber-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 57,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/il/chicago/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/il/chicago/fastest-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 1,
+          "pricedZips": 57,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/il/chicago/internet-deals",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 11,
+          "pricedZips": 87,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 2
+        }
+      ]
+    },
+    {
+      "route": "tx/lubbock",
+      "keywordPriority": {
+        "route": "tx/lubbock",
+        "rank": 24,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 2,
+        "keywordVariations": 11
+      },
+      "zipCount": 27,
+      "pricedBrands": 6,
+      "pricedTiers": 22,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 14,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 14,
+          "max": 300
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 14,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 14,
+          "max": 500
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 14,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/san-francisco",
+      "keywordPriority": {
+        "route": "ca/san-francisco",
+        "rank": 25,
+        "tier": 1,
+        "price": 3,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 11
+      },
+      "zipCount": 59,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 26,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 26,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 26,
+          "max": 25000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 26,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 26,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/ca/san-francisco/cheap-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 59,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/ca/san-francisco/fiber-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 27,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/ca/san-francisco/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/ca/san-francisco/fastest-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 1,
+          "pricedZips": 27,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/ca/san-francisco/internet-deals",
+          "ready": false,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 59,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "oh/columbus",
+      "keywordPriority": {
+        "route": "oh/columbus",
+        "rank": 26,
+        "tier": 1,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 9
+      },
+      "zipCount": 48,
+      "pricedBrands": 7,
+      "pricedTiers": 25,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 31,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 8,
+          "zips": 32,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 14,
+          "zips": 32,
+          "max": 7000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 32,
+          "max": 1200
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 32,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/oh/columbus/cheap-internet",
+          "ready": true,
+          "pricedBrands": 7,
+          "pricedTiers": 25,
+          "pricedZips": 48,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/oh/columbus/fiber-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 13,
+          "pricedZips": 32,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/oh/columbus/cable-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 4,
+          "lowest": 45,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/oh/columbus/fastest-internet",
+          "ready": true,
+          "pricedBrands": 4,
+          "pricedTiers": 9,
+          "pricedZips": 32,
+          "lowest": 55,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/oh/columbus/internet-deals",
+          "ready": true,
+          "pricedBrands": 7,
+          "pricedTiers": 25,
+          "pricedZips": 48,
+          "lowest": 29.99,
+          "highestAdvertisedSpeed": 7000,
+          "dealCount": 2
+        }
+      ]
+    },
+    {
+      "route": "ga/atlanta",
+      "keywordPriority": {
+        "route": "ga/atlanta",
+        "rank": 27,
+        "tier": 1,
+        "price": 2,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 0,
+        "keywordVariations": 7
+      },
+      "zipCount": 82,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 22,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 22,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 22,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 22,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 22,
+          "max": 280
+        }
+      ],
+      "topics": [
+        {
+          "topic": "cheap-internet",
+          "path": "/local-guides/ga/atlanta/cheap-internet",
+          "ready": true,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 82,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "fiber-internet",
+          "path": "/local-guides/ga/atlanta/fiber-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 3,
+          "pricedZips": 22,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "cable-internet",
+          "path": "/local-guides/ga/atlanta/cable-internet",
+          "ready": false,
+          "pricedBrands": 0,
+          "pricedTiers": 0,
+          "pricedZips": 0,
+          "lowest": null,
+          "highestAdvertisedSpeed": 0,
+          "dealCount": 0
+        },
+        {
+          "topic": "fastest-internet",
+          "path": "/local-guides/ga/atlanta/fastest-internet",
+          "ready": false,
+          "pricedBrands": 1,
+          "pricedTiers": 1,
+          "pricedZips": 22,
+          "lowest": 60,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 0
+        },
+        {
+          "topic": "internet-deals",
+          "path": "/local-guides/ga/atlanta/internet-deals",
+          "ready": false,
+          "pricedBrands": 3,
+          "pricedTiers": 10,
+          "pricedZips": 82,
+          "lowest": 35,
+          "highestAdvertisedSpeed": 1000,
+          "dealCount": 1
+        }
+      ]
+    },
+    {
+      "route": "fl/pensacola",
+      "keywordPriority": {
+        "route": "fl/pensacola",
+        "rank": 28,
+        "tier": 1,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 16,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 4,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 4,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 4,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 4,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 4,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/vero-beach",
+      "keywordPriority": {
+        "route": "fl/vero-beach",
+        "rank": 29,
+        "tier": 1,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 0,
+        "keywordVariations": 2
+      },
+      "zipCount": 5,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 1,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 1,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 5,
+          "zips": 1,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 1,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 1,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/el-paso",
+      "keywordPriority": {
+        "route": "tx/el-paso",
+        "rank": 31,
+        "tier": 2,
+        "price": 1,
+        "fiber": 1,
+        "speed": 1,
+        "wifi": 4,
+        "best": 2,
+        "keywordVariations": 19
+      },
+      "zipCount": 133,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 17,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 17,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 17,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 17,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/tampa",
+      "keywordPriority": {
+        "route": "fl/tampa",
+        "rank": 32,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 3,
+        "wifi": 2,
+        "best": 4,
+        "keywordVariations": 19
+      },
+      "zipCount": 46,
+      "pricedBrands": 5,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 1,
+          "max": null
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 4,
+          "max": 10
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 13,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 13,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 13,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tn/memphis",
+      "keywordPriority": {
+        "route": "tn/memphis",
+        "rank": 33,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 5,
+        "best": 3,
+        "keywordVariations": 17
+      },
+      "zipCount": 63,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 28,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 6,
+          "zips": 27,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 10,
+          "zips": 28,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 28,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 28,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "wi/madison",
+      "keywordPriority": {
+        "route": "wi/madison",
+        "rank": 34,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 4,
+        "best": 2,
+        "keywordVariations": 17
+      },
+      "zipCount": 34,
+      "pricedBrands": 4,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 11,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 11,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 11,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 11,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/san-jose",
+      "keywordPriority": {
+        "route": "ca/san-jose",
+        "rank": 35,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 4,
+        "wifi": 2,
+        "best": 2,
+        "keywordVariations": 17
+      },
+      "zipCount": 61,
+      "pricedBrands": 4,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 30,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 9,
+          "zips": 31,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 15,
+          "zips": 31,
+          "max": 25000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 16,
+          "zips": 32,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 32,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mo/st-louis",
+      "keywordPriority": {
+        "route": "mo/st-louis",
+        "rank": 36,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 3,
+        "best": 2,
+        "keywordVariations": 16
+      },
+      "zipCount": 19,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 19,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 19,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 19,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 19,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/orlando",
+      "keywordPriority": {
+        "route": "fl/orlando",
+        "rank": 37,
+        "tier": 2,
+        "price": 2,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 2,
+        "best": 3,
+        "keywordVariations": 16
+      },
+      "zipCount": 43,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 13,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 16,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 16,
+          "max": 40000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 18,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 18,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mo/columbia",
+      "keywordPriority": {
+        "route": "mo/columbia",
+        "rank": 38,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 5,
+        "best": 3,
+        "keywordVariations": 14
+      },
+      "zipCount": 11,
+      "pricedBrands": 4,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 3,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 3,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 3,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 3,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 3,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/sacramento",
+      "keywordPriority": {
+        "route": "ca/sacramento",
+        "rank": 39,
+        "tier": 2,
+        "price": 2,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 2,
+        "best": 3,
+        "keywordVariations": 14
+      },
+      "zipCount": 93,
+      "pricedBrands": 4,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 19,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 19,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 10,
+          "zips": 19,
+          "max": 7000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 14,
+          "zips": 19,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 19,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/fort-worth",
+      "keywordPriority": {
+        "route": "tx/fort-worth",
+        "rank": 40,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 3,
+        "best": 1,
+        "keywordVariations": 13
+      },
+      "zipCount": 60,
+      "pricedBrands": 6,
+      "pricedTiers": 18,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 4,
+          "zips": 4,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 8,
+          "zips": 34,
+          "max": 500
+        },
+        {
+          "type": "fiber",
+          "providers": 23,
+          "zips": 34,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 13,
+          "zips": 35,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 35,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ky/louisville",
+      "keywordPriority": {
+        "route": "ky/louisville",
+        "rank": 41,
+        "tier": 2,
+        "price": 3,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 3,
+        "best": 3,
+        "keywordVariations": 13
+      },
+      "zipCount": 49,
+      "pricedBrands": 5,
+      "pricedTiers": 19,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 15,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 15,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 15,
+          "max": 10000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 15,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ks/wichita",
+      "keywordPriority": {
+        "route": "ks/wichita",
+        "rank": 42,
+        "tier": 2,
+        "price": 2,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 3,
+        "best": 2,
+        "keywordVariations": 13
+      },
+      "zipCount": 30,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 25,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 25,
+          "max": 940
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 25,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 13,
+          "zips": 25,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 25,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/raleigh",
+      "keywordPriority": {
+        "route": "nc/raleigh",
+        "rank": 43,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 2,
+        "keywordVariations": 11
+      },
+      "zipCount": 44,
+      "pricedBrands": 5,
+      "pricedTiers": 21,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 16,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 16,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 16,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 16,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mo/kansas-city",
+      "keywordPriority": {
+        "route": "mo/kansas-city",
+        "rank": 44,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 3,
+        "keywordVariations": 11
+      },
+      "zipCount": 74,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 18,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 49,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 49,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 11,
+          "zips": 49,
+          "max": 3000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 49,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/bakersfield",
+      "keywordPriority": {
+        "route": "ca/bakersfield",
+        "rank": 45,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 2,
+        "best": 2,
+        "keywordVariations": 11
+      },
+      "zipCount": 22,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 9,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 9,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 9,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 9,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/killeen",
+      "keywordPriority": {
+        "route": "tx/killeen",
+        "rank": 46,
+        "tier": 2,
+        "price": 1,
+        "fiber": 1,
+        "speed": 1,
+        "wifi": 2,
+        "best": 2,
+        "keywordVariations": 10
+      },
+      "zipCount": 8,
+      "pricedBrands": 5,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 1,
+          "max": null
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 4,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 4,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 4,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 4,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/st-petersburg",
+      "keywordPriority": {
+        "route": "fl/st-petersburg",
+        "rank": 47,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 2,
+        "keywordVariations": 10
+      },
+      "zipCount": 10,
+      "pricedBrands": 5,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 10,
+          "max": 1200
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 7,
+          "max": 10
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 10,
+          "max": 7000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mn/minneapolis",
+      "keywordPriority": {
+        "route": "mn/minneapolis",
+        "rank": 48,
+        "tier": 2,
+        "price": 2,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 3,
+        "keywordVariations": 10
+      },
+      "zipCount": 39,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 21,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 21,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 10,
+          "zips": 21,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 21,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 21,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/fayetteville",
+      "keywordPriority": {
+        "route": "nc/fayetteville",
+        "rank": 49,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 0,
+        "best": 3,
+        "keywordVariations": 10
+      },
+      "zipCount": 11,
+      "pricedBrands": 5,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 9,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 5,
+          "zips": 9,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 9,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 9,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "wa/spokane",
+      "keywordPriority": {
+        "route": "wa/spokane",
+        "rank": 50,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 10
+      },
+      "zipCount": 24,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 11,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 11,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 10,
+          "zips": 11,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 11,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 11,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ut/salt-lake-city",
+      "keywordPriority": {
+        "route": "ut/salt-lake-city",
+        "rank": 51,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 3,
+        "keywordVariations": 10
+      },
+      "zipCount": 43,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 10,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 10,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 10,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ia/des-moines",
+      "keywordPriority": {
+        "route": "ia/des-moines",
+        "rank": 52,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 2,
+        "keywordVariations": 10
+      },
+      "zipCount": 58,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 12,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 12,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 15,
+          "zips": 12,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 12,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 12,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "md/baltimore",
+      "keywordPriority": {
+        "route": "md/baltimore",
+        "rank": 53,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 10
+      },
+      "zipCount": 50,
+      "pricedBrands": 4,
+      "pricedTiers": 12,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 22,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 16,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 21,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 9,
+          "zips": 22,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 22,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tn/nashville",
+      "keywordPriority": {
+        "route": "tn/nashville",
+        "rank": 54,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 2,
+        "best": 4,
+        "keywordVariations": 10
+      },
+      "zipCount": 18,
+      "pricedBrands": 2,
+      "pricedTiers": 6,
+      "networkTypes": [],
+      "topics": []
+    },
+    {
+      "route": "az/mesa",
+      "keywordPriority": {
+        "route": "az/mesa",
+        "rank": 55,
+        "tier": 2,
+        "price": 0,
+        "fiber": 2,
+        "speed": 1,
+        "wifi": 1,
+        "best": 2,
+        "keywordVariations": 10
+      },
+      "zipCount": 20,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 14,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 14,
+          "max": 300
+        },
+        {
+          "type": "fiber",
+          "providers": 15,
+          "zips": 14,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 13,
+          "zips": 14,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 14,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ok/tulsa",
+      "keywordPriority": {
+        "route": "ok/tulsa",
+        "rank": 56,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 9
+      },
+      "zipCount": 51,
+      "pricedBrands": 5,
+      "pricedTiers": 19,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 28,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 6,
+          "zips": 28,
+          "max": 300
+        },
+        {
+          "type": "fiber",
+          "providers": 14,
+          "zips": 28,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 28,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 28,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/san-angelo",
+      "keywordPriority": {
+        "route": "tx/san-angelo",
+        "rank": 57,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 1,
+        "keywordVariations": 9
+      },
+      "zipCount": 7,
+      "pricedBrands": 6,
+      "pricedTiers": 20,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 4,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 3,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 5,
+          "zips": 4,
+          "max": 7000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 5,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 5,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/abilene",
+      "keywordPriority": {
+        "route": "tx/abilene",
+        "rank": 58,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 3,
+        "best": 1,
+        "keywordVariations": 9
+      },
+      "zipCount": 11,
+      "pricedBrands": 5,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 6,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 6,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 6,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 9,
+          "zips": 6,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 6,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "wi/milwaukee",
+      "keywordPriority": {
+        "route": "wi/milwaukee",
+        "rank": 59,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 9
+      },
+      "zipCount": 36,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 4,
+          "max": 100
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 22,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 22,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 22,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 22,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/long-beach",
+      "keywordPriority": {
+        "route": "ca/long-beach",
+        "rank": 60,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 1,
+        "best": 3,
+        "keywordVariations": 9
+      },
+      "zipCount": 26,
+      "pricedBrands": 4,
+      "pricedTiers": 16,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 2,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 10,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 10,
+          "max": 7000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "id/idaho-falls",
+      "keywordPriority": {
+        "route": "id/idaho-falls",
+        "rank": 61,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 1,
+        "best": 3,
+        "keywordVariations": 9
+      },
+      "zipCount": 6,
+      "pricedBrands": 2,
+      "pricedTiers": 6,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 3,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 3,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 3,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 3,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 3,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nv/henderson",
+      "keywordPriority": {
+        "route": "nv/henderson",
+        "rank": 62,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 2,
+        "wifi": 1,
+        "best": 3,
+        "keywordVariations": 9
+      },
+      "zipCount": 13,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 8,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 9,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 9,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 9,
+          "zips": 9,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 9,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mo/springfield",
+      "keywordPriority": {
+        "route": "mo/springfield",
+        "rank": 63,
+        "tier": 2,
+        "price": 2,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 2,
+        "best": 0,
+        "keywordVariations": 8
+      },
+      "zipCount": 16,
+      "pricedBrands": 4,
+      "pricedTiers": 13,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 8,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 8,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 8,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 8,
+          "max": 400
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 8,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "sc/columbia",
+      "keywordPriority": {
+        "route": "sc/columbia",
+        "rank": 64,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 2,
+        "keywordVariations": 8
+      },
+      "zipCount": 34,
+      "pricedBrands": 5,
+      "pricedTiers": 15,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 1,
+          "max": 1200
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 12,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 11,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 12,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 12,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/fort-lauderdale",
+      "keywordPriority": {
+        "route": "fl/fort-lauderdale",
+        "rank": 65,
+        "tier": 2,
+        "price": 0,
+        "fiber": 1,
+        "speed": 0,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 8
+      },
+      "zipCount": 30,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 4,
+          "zips": 10,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 10,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 10,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ma/boston",
+      "keywordPriority": {
+        "route": "ma/boston",
+        "rank": 66,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 3,
+        "best": 4,
+        "keywordVariations": 8
+      },
+      "zipCount": 52,
+      "pricedBrands": 4,
+      "pricedTiers": 12,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 27,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 9,
+          "max": null
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 27,
+          "max": 400000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 27,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 27,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "wa/vancouver",
+      "keywordPriority": {
+        "route": "wa/vancouver",
+        "rank": 67,
+        "tier": 2,
+        "price": 0,
+        "fiber": 2,
+        "speed": 1,
+        "wifi": 1,
+        "best": 0,
+        "keywordVariations": 8
+      },
+      "zipCount": 10,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 7,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 7,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 7,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 7,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 7,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ok/oklahoma-city",
+      "keywordPriority": {
+        "route": "ok/oklahoma-city",
+        "rank": 68,
+        "tier": 2,
+        "price": 3,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 3,
+        "keywordVariations": 8
+      },
+      "zipCount": 82,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 45,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 6,
+          "zips": 46,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 17,
+          "zips": 46,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 46,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 46,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "az/flagstaff",
+      "keywordPriority": {
+        "route": "az/flagstaff",
+        "rank": 69,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 8
+      },
+      "zipCount": 5,
+      "pricedBrands": 4,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 3,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 3,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 3,
+          "zips": 2,
+          "max": 3000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 4,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 4,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "oh/cleveland",
+      "keywordPriority": {
+        "route": "oh/cleveland",
+        "rank": 70,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 7
+      },
+      "zipCount": 28,
+      "pricedBrands": 4,
+      "pricedTiers": 13,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 5,
+          "zips": 10,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 15,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 15,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 15,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 15,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/oakland",
+      "keywordPriority": {
+        "route": "ca/oakland",
+        "rank": 71,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 7
+      },
+      "zipCount": 27,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 15,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 15,
+          "max": 1000
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 15,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 15,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 15,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/amarillo",
+      "keywordPriority": {
+        "route": "tx/amarillo",
+        "rank": 72,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 7
+      },
+      "zipCount": 28,
+      "pricedBrands": 5,
+      "pricedTiers": 20,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 14,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 14,
+          "max": 500
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 14,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 14,
+          "max": 79118
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 14,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "la/baton-rouge",
+      "keywordPriority": {
+        "route": "la/baton-rouge",
+        "rank": 73,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 2,
+        "keywordVariations": 7
+      },
+      "zipCount": 36,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 13,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 12,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 12,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 13,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 13,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/cape-coral",
+      "keywordPriority": {
+        "route": "fl/cape-coral",
+        "rank": 74,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 1,
+        "keywordVariations": 7
+      },
+      "zipCount": 8,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 6,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 6,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 6,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 6,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 6,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nv/reno",
+      "keywordPriority": {
+        "route": "nv/reno",
+        "rank": 75,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 7
+      },
+      "zipCount": 24,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 13,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 13,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 14,
+          "zips": 13,
+          "max": 1024
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 13,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/greenville",
+      "keywordPriority": {
+        "route": "nc/greenville",
+        "rank": 76,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 1,
+        "keywordVariations": 7
+      },
+      "zipCount": 5,
+      "pricedBrands": 6,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 2,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 2,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 2,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 2,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 2,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mn/duluth",
+      "keywordPriority": {
+        "route": "mn/duluth",
+        "rank": 77,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 7
+      },
+      "zipCount": 11,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 1,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 7,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 6,
+          "max": 3000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 7,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 7,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ia/iowa-city",
+      "keywordPriority": {
+        "route": "ia/iowa-city",
+        "rank": 78,
+        "tier": 2,
+        "price": 0,
+        "fiber": 2,
+        "speed": 0,
+        "wifi": 1,
+        "best": 2,
+        "keywordVariations": 7
+      },
+      "zipCount": 6,
+      "pricedBrands": 5,
+      "pricedTiers": 12,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 4,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 4,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 13,
+          "zips": 4,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 4,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 4,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tn/knoxville",
+      "keywordPriority": {
+        "route": "tn/knoxville",
+        "rank": 79,
+        "tier": 2,
+        "price": 1,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 3,
+        "keywordVariations": 7
+      },
+      "zipCount": 27,
+      "pricedBrands": 4,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 14,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 14,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 14,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 14,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 14,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "la/new-orleans",
+      "keywordPriority": {
+        "route": "la/new-orleans",
+        "rank": 80,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 3,
+        "keywordVariations": 7
+      },
+      "zipCount": 60,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 18,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 18,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 17,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 18,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 18,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/mckinney",
+      "keywordPriority": {
+        "route": "tx/mckinney",
+        "rank": 81,
+        "tier": 2,
+        "price": 0,
+        "fiber": 1,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 4,
+      "pricedBrands": 4,
+      "pricedTiers": 13,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 4,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 4,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 4,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 4,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 4,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/winston-salem",
+      "keywordPriority": {
+        "route": "nc/winston-salem",
+        "rank": 82,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 26,
+      "pricedBrands": 6,
+      "pricedTiers": 24,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 8,
+          "max": 300
+        },
+        {
+          "type": "fiber",
+          "providers": 10,
+          "zips": 8,
+          "max": 6000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 9,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 9,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/arlington",
+      "keywordPriority": {
+        "route": "tx/arlington",
+        "rank": 83,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 19,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 2,
+          "max": 100
+        },
+        {
+          "type": "dsl",
+          "providers": 5,
+          "zips": 13,
+          "max": 500
+        },
+        {
+          "type": "fiber",
+          "providers": 12,
+          "zips": 13,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 13,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 13,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "oh/dayton",
+      "keywordPriority": {
+        "route": "oh/dayton",
+        "rank": 84,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 31,
+      "pricedBrands": 6,
+      "pricedTiers": 24,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 9,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 10,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "wv/morgantown",
+      "keywordPriority": {
+        "route": "wv/morgantown",
+        "rank": 86,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 2,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 5,
+      "pricedBrands": 4,
+      "pricedTiers": 13,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 2,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 2,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 5,
+          "zips": 2,
+          "max": 7000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 2,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 2,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "or/eugene",
+      "keywordPriority": {
+        "route": "or/eugene",
+        "rank": 87,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 6
+      },
+      "zipCount": 6,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 5,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 5,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 5,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 5,
+          "max": 400
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 5,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "az/kingman",
+      "keywordPriority": {
+        "route": "az/kingman",
+        "rank": 88,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 3,
+      "pricedBrands": 5,
+      "pricedTiers": 16,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 2,
+          "max": 940
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 2,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 3,
+          "zips": 2,
+          "max": 3000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 2,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 2,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "ca/irvine",
+      "keywordPriority": {
+        "route": "ca/irvine",
+        "rank": 89,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 14,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 9,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 9,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 9,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 9,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 9,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "id/pocatello",
+      "keywordPriority": {
+        "route": "id/pocatello",
+        "rank": 90,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 6
+      },
+      "zipCount": 4,
+      "pricedBrands": 2,
+      "pricedTiers": 6,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 2,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 2,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 6,
+          "zips": 2,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 8,
+          "zips": 2,
+          "max": 500
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 2,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "id/nampa",
+      "keywordPriority": {
+        "route": "id/nampa",
+        "rank": 91,
+        "tier": 2,
+        "price": 0,
+        "fiber": 1,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 5,
+      "pricedBrands": 2,
+      "pricedTiers": 6,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 3,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 3,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 3,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 3,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 3,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/greensboro",
+      "keywordPriority": {
+        "route": "nc/greensboro",
+        "rank": 92,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 30,
+      "pricedBrands": 4,
+      "pricedTiers": 14,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 11,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 11,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 11,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 11,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "mo/jefferson-city",
+      "keywordPriority": {
+        "route": "mo/jefferson-city",
+        "rank": 93,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 11,
+      "pricedBrands": 5,
+      "pricedTiers": 16,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 2,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 2,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 2,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 2,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 2,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/jacksonville",
+      "keywordPriority": {
+        "route": "nc/jacksonville",
+        "rank": 94,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 1,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 7,
+      "pricedBrands": 5,
+      "pricedTiers": 15,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 6,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 3,
+          "zips": 5,
+          "max": 5120
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 6,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 6,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/denton",
+      "keywordPriority": {
+        "route": "tx/denton",
+        "rank": 95,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 10,
+      "pricedBrands": 5,
+      "pricedTiers": 17,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 5,
+          "max": 1500
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 6,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 6,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 11,
+          "zips": 6,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 6,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "id/caldwell",
+      "keywordPriority": {
+        "route": "id/caldwell",
+        "rank": 96,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 3,
+      "pricedBrands": 2,
+      "pricedTiers": 6,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 2,
+          "max": 1000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 2,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 2,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 7,
+          "zips": 2,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 2,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/fort-myers",
+      "keywordPriority": {
+        "route": "fl/fort-myers",
+        "rank": 97,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 2,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 10,
+      "pricedBrands": 4,
+      "pricedTiers": 11,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 5,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 5,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 5,
+          "max": 40000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 5,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 5,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nc/durham",
+      "keywordPriority": {
+        "route": "nc/durham",
+        "rank": 98,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 0,
+        "wifi": 0,
+        "best": 3,
+        "keywordVariations": 5
+      },
+      "zipCount": 17,
+      "pricedBrands": 6,
+      "pricedTiers": 21,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 9,
+          "max": 115
+        },
+        {
+          "type": "fiber",
+          "providers": 7,
+          "zips": 9,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 10,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "co/aurora",
+      "keywordPriority": {
+        "route": "co/aurora",
+        "rank": 99,
+        "tier": 2,
+        "price": 0,
+        "fiber": 1,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 17,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 11,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 3,
+          "zips": 11,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 10,
+          "zips": 11,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 13,
+          "zips": 11,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 11,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "sc/charleston",
+      "keywordPriority": {
+        "route": "sc/charleston",
+        "rank": 100,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 2,
+        "keywordVariations": 5
+      },
+      "zipCount": 17,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 10,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 10,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 5,
+          "zips": 10,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 3,
+          "zips": 10,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 10,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "sc/aiken",
+      "keywordPriority": {
+        "route": "sc/aiken",
+        "rank": 101,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 5,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 3,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 3,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 5,
+          "zips": 3,
+          "max": 5000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 3,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 3,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "co/grand-junction",
+      "keywordPriority": {
+        "route": "co/grand-junction",
+        "rank": 102,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 5
+      },
+      "zipCount": 5,
+      "pricedBrands": 3,
+      "pricedTiers": 7,
+      "networkTypes": [
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 4,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 4,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 5,
+          "zips": 4,
+          "max": 300
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 4,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "fl/naples",
+      "keywordPriority": {
+        "route": "fl/naples",
+        "rank": 103,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 1,
+        "best": 0,
+        "keywordVariations": 5
+      },
+      "zipCount": 9,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 3,
+          "zips": 7,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 1,
+          "zips": 7,
+          "max": 100
+        },
+        {
+          "type": "fiber",
+          "providers": 9,
+          "zips": 6,
+          "max": 40000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 4,
+          "zips": 7,
+          "max": 450
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 7,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "tx/conroe",
+      "keywordPriority": {
+        "route": "tx/conroe",
+        "rank": 104,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 8,
+      "pricedBrands": 6,
+      "pricedTiers": 26,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 7,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 7,
+          "max": 500
+        },
+        {
+          "type": "fiber",
+          "providers": 14,
+          "zips": 7,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 6,
+          "zips": 7,
+          "max": 500
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 7,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "nv/north-las-vegas",
+      "keywordPriority": {
+        "route": "nv/north-las-vegas",
+        "rank": 105,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 1,
+        "keywordVariations": 5
+      },
+      "zipCount": 11,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 1,
+          "zips": 8,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 2,
+          "zips": 8,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 8,
+          "zips": 8,
+          "max": 10000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 10,
+          "zips": 8,
+          "max": 2000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 8,
+          "max": 280
+        }
+      ],
+      "topics": []
+    },
+    {
+      "route": "az/chandler",
+      "keywordPriority": {
+        "route": "az/chandler",
+        "rank": 106,
+        "tier": 2,
+        "price": 0,
+        "fiber": 0,
+        "speed": 1,
+        "wifi": 0,
+        "best": 2,
+        "keywordVariations": 5
+      },
+      "zipCount": 8,
+      "pricedBrands": 3,
+      "pricedTiers": 10,
+      "networkTypes": [
+        {
+          "type": "cable",
+          "providers": 2,
+          "zips": 6,
+          "max": 2000
+        },
+        {
+          "type": "dsl",
+          "providers": 4,
+          "zips": 6,
+          "max": 140
+        },
+        {
+          "type": "fiber",
+          "providers": 11,
+          "zips": 6,
+          "max": 8000
+        },
+        {
+          "type": "fixed_wireless",
+          "providers": 12,
+          "zips": 6,
+          "max": 1000
+        },
+        {
+          "type": "satellite",
+          "providers": 3,
+          "zips": 6,
+          "max": 280
+        }
+      ],
+      "topics": []
+    }
+  ],
+  "summary": {
+    "cityGroups": 103,
+    "overviews": 103,
+    "missingOverview": [],
+    "candidateTopics": 80,
+    "evidenceReady": 39,
+    "held": 41,
+    "byTopic": {
+      "cheap-internet": {
+        "ready": 16,
+        "held": 0
+      },
+      "fiber-internet": {
+        "ready": 9,
+        "held": 7
+      },
+      "cable-internet": {
+        "ready": 0,
+        "held": 16
+      },
+      "fastest-internet": {
+        "ready": 9,
+        "held": 7
+      },
+      "internet-deals": {
+        "ready": 5,
+        "held": 11
+      }
+    }
+  }
+}

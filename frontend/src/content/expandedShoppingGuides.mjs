@@ -1,4 +1,4 @@
-/** Editorial expansion, November 27, 2026. Official terms links do not authorize sales. */
+/** Editorial expansion: separate task-specific evidence, not sales authorization. */
 export const EXPANDED_LANDINGS={
   "cable-internet": {
     "title": "Cable internet providers and plans",
@@ -12,12 +12,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Cable Internet Providers & Plans Near You",
     "intentTerms": [
       "Cable internet providers and plans",
-      "Cable Internet Providers & Plans Near You"
+      "Cable Internet Providers & Plans Near You",
+      "cable internet near me"
     ],
     "sectionHeadings": {
       "shopping": "Compare cable-capable providers",
       "buying": "What to check before choosing cable internet providers and plans",
-      "research": "Local network research",
+      "research": "Cable and fiber network overlap by state",
       "faq": "Cable internet providers and plans FAQs"
     },
     "decision": "Cable and fiber can be sold under the same brand; the actual connection type depends on your address.",
@@ -38,12 +39,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Internet and TV Bundles & Packages Near You",
     "intentTerms": [
       "Internet and TV bundles",
-      "Internet and TV Bundles & Packages Near You"
+      "Internet and TV Bundles & Packages Near You",
+      "internet and tv packages"
     ],
     "sectionHeadings": {
       "shopping": "Compare internet and TV package options",
       "buying": "What to check before choosing internet and tv bundles",
-      "research": "Local network research",
+      "research": "Cable network footprint and alternative connections",
       "faq": "Internet and TV bundles FAQs"
     },
     "decision": "Cable reporting does not establish television availability or package eligibility.",
@@ -64,12 +66,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Satellite Internet Providers & Plans Near You",
     "intentTerms": [
       "Satellite internet providers and plans",
-      "Satellite Internet Providers & Plans Near You"
+      "Satellite Internet Providers & Plans Near You",
+      "satellite internet near me"
     ],
     "sectionHeadings": {
       "shopping": "Compare satellite internet options",
       "buying": "What to check before choosing satellite internet providers and plans",
-      "research": "Local network research",
+      "research": "Where alternative connections are reported",
       "faq": "Satellite internet providers and plans FAQs"
     },
     "decision": "Satellite reporting is geographic evidence, not proof of an unobstructed installation site or local capacity.",
@@ -90,12 +93,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Internet for Apartments & Renters | Compare WiFi Plans",
     "intentTerms": [
       "Internet for apartments and renters",
-      "Internet for Apartments & Renters"
+      "Internet for Apartments & Renters",
+      "wifi for apartments"
     ],
     "sectionHeadings": {
       "shopping": "Compare internet plans for your apartment",
       "buying": "What to check before choosing internet for apartments and renters",
-      "research": "Local network research",
+      "research": "Network choice across nearby ZIP areas",
       "faq": "Internet for apartments and renters FAQs"
     },
     "decision": "A ZIP-level network report cannot establish which providers serve a particular apartment building.",
@@ -116,12 +120,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Prepaid Internet Plans | No Credit Check Options",
     "intentTerms": [
       "Prepaid internet and WiFi plans",
-      "Prepaid Internet Plans"
+      "Prepaid Internet Plans",
+      "prepaid home wifi"
     ],
     "sectionHeadings": {
       "shopping": "Explore verified prepaid internet options",
       "buying": "What to check before choosing prepaid internet and wifi plans",
-      "research": "Local network research",
+      "research": "Reported local network alternatives",
       "faq": "Prepaid internet and WiFi plans FAQs"
     },
     "decision": "Network diversity does not establish prepaid product availability.",
@@ -142,12 +147,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Internet Installation | Self-Install & Technician Options",
     "intentTerms": [
       "Internet installation and setup",
-      "Internet Installation"
+      "Internet Installation",
+      "internet self installation"
     ],
     "sectionHeadings": {
       "shopping": "Compare providers for your next installation",
       "buying": "What to check before choosing internet installation and setup",
-      "research": "Local network research",
+      "research": "Reported network alternatives for a new connection",
       "faq": "Internet installation and setup FAQs"
     },
     "decision": "A reported network does not establish installation timing.",
@@ -168,12 +174,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Unlimited Internet Plans & Data Policies",
     "intentTerms": [
       "Unlimited internet plans",
-      "Unlimited Internet Plans & Data Policies"
+      "Unlimited Internet Plans & Data Policies",
+      "unlimited home wifi"
     ],
     "sectionHeadings": {
       "shopping": "Explore plans with documented unlimited data",
       "buying": "What to check before choosing unlimited internet plans",
-      "research": "Local network research",
+      "research": "Wired and wireless alternatives to compare",
       "faq": "Unlimited internet plans FAQs"
     },
     "decision": "FCC reporting does not measure plan data allowances.",
@@ -194,12 +201,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Low-Income Internet | Lifeline & Affordable Plans",
     "intentTerms": [
       "Low-income internet and affordable plans",
-      "Low-Income Internet"
+      "Low-Income Internet",
+      "affordable connectivity options"
     ],
     "sectionHeadings": {
       "shopping": "Explore assistance and affordable alternatives",
       "buying": "What to check before choosing low-income internet and affordable plans",
-      "research": "Local network research",
+      "research": "Local network choice and affordable alternatives",
       "faq": "Low-income internet and affordable plans FAQs"
     },
     "decision": "Network diversity is not a measure of household income or assistance eligibility.",
@@ -220,12 +228,13 @@ export const EXPANDED_LANDINGS={
     "seoTitle": "Best Internet for Streaming | Compare WiFi Speeds",
     "intentTerms": [
       "Internet for streaming TV and movies",
-      "Best Internet for Streaming"
+      "Best Internet for Streaming",
+      "wifi for streaming tv"
     ],
     "sectionHeadings": {
       "shopping": "Compare internet plans for streaming",
       "buying": "What to check before choosing internet for streaming tv and movies",
-      "research": "Local network research",
+      "research": "Reported wired speed tiers across states",
       "faq": "Internet for streaming TV and movies FAQs"
     },
     "decision": "Advertised speed is not measured streaming performance.",
@@ -237,7 +246,7 @@ export const EXPANDED_LANDINGS={
 };
 export const EXPANDED_EDITORIAL={
   "cable": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Cable shopping",
     "lead": "Compare cable internet plans, advertised download speeds and local cable or fiber availability.",
     "heading": "Compare cable-capable providers",
     "metric": "cable",
@@ -260,18 +269,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "How do I check cable internet at my address?",
+        "Enter your service address, compare cable-capable providers and confirm that the selected plan uses coaxial service at your home."
+      ],
+      [
+        "How can I tell whether my cable plan has faster upload speeds?",
+        "Check the provider’s Broadband Facts label for typical download and upload speeds. Coaxial network upgrades and available tiers vary by address."
       ]
     ],
     "related": [
       "fiber-internet",
       "internet-tv-bundles",
       "cheap-internet"
-    ]
+    ],
+    "research": "fiber-vs-cable-zip-footprint-comparison"
   },
   "tv": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Compare your whole entertainment bill",
     "lead": "Compare internet and television packages, channel choices, equipment costs and standalone alternatives.",
     "heading": "Compare internet and TV package options",
     "metric": "cable",
@@ -294,24 +308,29 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "How can I find an internet and TV package at home?",
+        "Check both the internet service address and the available TV lineup. Ask for all channel, receiver and broadcast fees."
+      ],
+      [
+        "Can I use streaming TV with a different internet provider?",
+        "Many streaming services work over any suitable internet connection. Compare required channels, device costs and any provider-specific TV requirements before subscribing."
       ]
     ],
     "related": [
       "cable-internet",
       "internet-mobile-bundles",
       "cheap-internet"
-    ]
+    ],
+    "research": "fiber-vs-cable-zip-footprint-comparison"
   },
   "satellite": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Connection beyond the wire",
     "lead": "Compare satellite home internet, equipment, data policies and installation requirements.",
     "heading": "Compare satellite internet options",
-    "metric": "satellite",
+    "metric": "wirelessWithoutMajorWired",
     "denominator": "direct",
-    "metricLabel": "ZIP areas reporting satellite networks",
-    "why": "Satellite reporting is geographic evidence, not proof of an unobstructed installation site or local capacity.",
+    "metricLabel": "ZIP areas with fixed wireless and no substantial wired report",
+    "why": "This measures one kind of potential alternative where substantial wired reporting is limited; it is not a measure of satellite installability or capacity.",
     "criteria": [
       [
         "Check the sky view",
@@ -328,18 +347,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "What do I need to check before ordering satellite service?",
+        "Check the service address, capacity, equipment requirements, sky view and total installation cost."
+      ],
+      [
+        "How should I compare satellite latency?",
+        "Check typical latency in the Broadband Facts label. Orbit, congestion, weather and installation can affect responsiveness; compare wired and fixed-wireless options where they exist."
       ]
     ],
     "related": [
       "rural-internet",
       "5g-home-internet",
       "fiber-internet"
-    ]
+    ],
+    "research": "fixed-wireless-and-wired-internet-alternatives"
   },
   "apartment": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Connect your next home",
     "lead": "Find internet for your apartment, compare flexible plans, building wiring and installation options.",
     "heading": "Compare internet plans for your apartment",
     "metric": "wired2",
@@ -362,18 +386,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "How do I find internet service for my exact apartment?",
+        "Enter the service address including unit number and ask the provider to verify the building connection and installation permissions."
+      ],
+      [
+        "Can I activate internet before moving in?",
+        "Ask the provider whether the unit can be prequalified, whether equipment can ship in advance and when activation is possible. Building access may limit technician appointments."
       ]
     ],
     "related": [
       "moving",
       "prepaid-internet",
       "no-contract-internet"
-    ]
+    ],
+    "research": "broadband-differences-across-neighboring-zips"
   },
   "prepaid": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Flexible payment options",
     "lead": "Compare pay-in-advance home internet, activation requirements and provider terms.",
     "heading": "Explore verified prepaid internet options",
     "metric": "wired2",
@@ -396,18 +425,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "Where can I find prepaid internet service?",
+        "Use the provider’s official prepaid availability check, not just its standard internet coverage map. Verify eligible address, activation and renewal payment."
+      ],
+      [
+        "Is month-to-month internet the same as prepaid?",
+        "Not necessarily. Prepaid service is paid before the service period; month-to-month service describes a commitment term. Ask about billing, credit checks and missed-payment rules."
       ]
     ],
     "related": [
       "cheap-internet",
       "no-contract-internet",
       "internet-for-apartments"
-    ]
+    ],
+    "research": "meaningful-wired-network-competition"
   },
   "installation": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "From order to activation",
     "lead": "Compare internet setup choices, equipment, activation fees and earliest appointments.",
     "heading": "Compare providers for your next installation",
     "metric": "wired2",
@@ -430,18 +464,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "How do I confirm an installation appointment?",
+        "Use the exact address and request a confirmed installation or self-activation date with the provider. Verify equipment availability and building access."
+      ],
+      [
+        "What equipment do I need to self-install internet?",
+        "Confirm which modem, gateway or fiber terminal the provider supports and whether the outlet is already active. Follow provider activation instructions rather than assuming all wiring is ready."
       ]
     ],
     "related": [
       "disconnected",
       "moving",
       "internet-for-apartments"
-    ]
+    ],
+    "research": "broadband-differences-across-neighboring-zips"
   },
   "unlimited": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Understand the data policy",
     "lead": "Compare home internet data policies, speed limits and published plan terms.",
     "heading": "Explore plans with documented unlimited data",
     "metric": "wired2",
@@ -464,18 +503,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "How can I check whether unlimited data is included?",
+        "Read the Broadband Facts label and data usage terms for your exact tier and address. Confirm whether an additional subscription or equipment charge applies."
+      ],
+      [
+        "Does a data cap affect video quality?",
+        "A cap is a monthly usage allowance, not a speed tier. A provider may charge for extra usage, reduce speeds or manage traffic after a threshold. Review the specific plan policy."
       ]
     ],
     "related": [
       "cable-internet",
       "satellite-internet",
       "internet-for-streaming"
-    ]
+    ],
+    "research": "fixed-wireless-and-wired-internet-alternatives"
   },
   "assistance": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Reduce your internet bill",
     "lead": "Explore qualifying internet assistance, affordable home WiFi and provider eligibility requirements.",
     "heading": "Explore assistance and affordable alternatives",
     "metric": "wired2",
@@ -498,18 +542,23 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "Where do I apply for internet assistance?",
+        "Start with USAC’s official Lifeline eligibility process or ask a participating provider about an eligible service. Low standard prices do not establish assistance eligibility."
+      ],
+      [
+        "Can a household get more than one Lifeline benefit?",
+        "Lifeline generally permits one benefit per eligible household. Review USAC household and eligibility rules before applying; provider discounts may have separate terms."
       ]
     ],
     "related": [
       "cheap-internet",
       "prepaid-internet",
       "lower-bill"
-    ]
+    ],
+    "research": "meaningful-wired-network-competition"
   },
   "streaming": {
-    "eyebrow": "Find the right connection",
+    "eyebrow": "Make room for every screen",
     "lead": "Compare home internet for streaming, simultaneous screens and household WiFi needs.",
     "heading": "Compare internet plans for streaming",
     "metric": "gig",
@@ -532,15 +581,20 @@ export const EXPANDED_EDITORIAL={
     ],
     "faq": [
       [
-        "How do I check my address?",
-        "Enter your service address to explore local options and confirm the exact product and terms with the provider."
+        "How can I find an internet plan for multiple screens?",
+        "Use the simultaneous streaming calculator, then compare the provider’s available typical speeds, data policy and local WiFi setup."
+      ],
+      [
+        "Why does streaming buffer even on a fast plan?",
+        "WiFi interference, weak signal, device limitations, congestion and the streaming service itself can cause buffering. Compare a wired test with the device’s WiFi connection before upgrading."
       ]
     ],
     "related": [
       "fastest-internet",
       "internet-tv-bundles",
       "gigabit-internet"
-    ]
+    ],
+    "research": "fifty-six-jurisdiction-reported-gigabit-speed-ceilings"
   }
 };
 export const GUIDE_SOURCE_LINKS={

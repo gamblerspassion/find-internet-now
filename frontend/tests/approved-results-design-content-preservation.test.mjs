@@ -38,10 +38,11 @@ test('historical prices cannot become order-card headline prices',()=>{
   const card=src('components/providers/ProviderCard.jsx');
   const price=src('components/providers/providerPriceSummary.mjs');
   assert.match(card, /!price.historical/);
-  assert.match(card, /!researchOnly \? providerPriceSummary/);
+  assert.match(card, /providerPriceSummary\(option, state, researchOnly\)/);
+  assert.match(card, /!researchOnly \|\| price.informationalOnly/);
   assert.match(card, /currentPrice \?/);
-  assert.match(price, /old Internet4All snapshots must never be silently promoted/i);
-  assert.match(price, /offer\?\.sellable === true/);
+  assert.match(price, /shoppingPrice/);
+  assert.match(src('data/commercial/shoppingPriceCatalog.mjs'),/offer\?\.sellable===true/);
   assert.doesNotMatch(card, /Archived example|not a current quote/);
 });
 

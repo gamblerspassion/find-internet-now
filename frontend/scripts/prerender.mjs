@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {LOCAL_GUIDE_PATHS} from '../src/content/localShoppingSeo.mjs';
 import {COMMERCIAL_PATHS} from "../src/content/commercialLandingPages.mjs";
 import {spawnSync} from 'node:child_process';
 /**
@@ -78,9 +79,9 @@ const manifest=JSON.parse(fs.readFileSync(path.join(root,"public/data/seo/releas
 const retained=JSON.parse(fs.readFileSync(path.join(root,"public/data/seo/locked-city-first-manifest.json"),"utf8"));
 const paths = release?.paths || await ssr.collectPaths();
 const manifestSet=new Set(release?.paths || retained.candidatePaths);
-if(!release && process.env.REACT_APP_SEO_INDEX_MODE!=="public" && process.env.FIN_PRERENDER_MODE!=="all") for(const p of COMMERCIAL_PATHS)manifestSet.add(p);
+if(!release && process.env.REACT_APP_SEO_INDEX_MODE!=="public") for(const p of [...COMMERCIAL_PATHS,...LOCAL_GUIDE_PATHS])manifestSet.add(p);
 if(paths.some(p=>!manifestSet.has(p)))throw new Error("Unapproved route in prerender list");
-if(process.env.FIN_PRERENDER_MODE==="all" && paths.length!==(release?.approvedTotal ?? retained.candidateTotal))
+if(process.env.FIN_PRERENDER_MODE==="all" && paths.length!==(release?.approvedTotal ?? manifestSet.size))
   throw new Error(`Approved route/prerender count mismatch: ${paths.length}/${retained.candidateTotal}`);
 let rejected=0;
 if (!release && !paths.some(p => /^\/zip\/\d{5}$/.test(p))) {
@@ -110,7 +111,7 @@ for (const p of paths) {
 }
 const site = (process.env.REACT_APP_SITE_URL || "").replace(/\/$/, "");
 const indexed = Boolean(site && /^https:\/\//.test(site) && process.env.REACT_APP_SEO_INDEX_MODE === "public");
-if(indexed && (process.exitCode || rejected || ok!==(release?.approvedTotal ?? retained.candidateTotal) || paths.length!==(release?.approvedTotal ?? retained.candidateTotal) || !manifest.rawMarketIntegrityComplete))
+if(indexed && (process.exitCode || rejected || ok!==(release?.approvedTotal ?? retained.candidateTotal) || paths.length!==(release?.approvedTotal ?? manifestSet.size) || !manifest.rawMarketIntegrityComplete))
   throw new Error("Public SEO blocked: approved routes, rendered HTML, and sitemap must match exactly.");
 if (indexed) {
   // Validate actual provider results, links and final metadata for every approved route.

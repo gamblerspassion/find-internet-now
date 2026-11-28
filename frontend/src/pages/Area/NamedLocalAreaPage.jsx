@@ -75,7 +75,7 @@ export default function NamedLocalAreaPage() {
     {label:separateCensusPlace?`${a.parentCity} region`:outsideParentCity?`${contextualParentCity} area`:a.parentCity,href:contextualParentCityUrl},{label:a.name,href:path}];
   const openPlan=(p,planId)=>setRequest({open:true,program:p,planId});
   const selected=request.program;
-  const offer=selected?regionalRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId),{programIds:[selected.programId],technologies:[selected.technology].filter(Boolean),zips:scopedZip?[scopedZip]:areaZips}):null;
+  const offer=selected?regionalRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId),{programIds:[selected.programId],technologies:[selected.technology].filter(Boolean),zips:selected.matchedZips||(scopedZip?[scopedZip]:areaZips)}):null;
   return <>
     <Seo title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}

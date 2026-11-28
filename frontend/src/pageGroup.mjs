@@ -7,6 +7,7 @@ export function pageGroupForPath(pathname) {
   if(n===1&&['find','explore'].includes(first))return 'explore';
   if(n===1&&(['moving','lower-bill','disconnected'].includes(first)||Object.hasOwn(COMMERCIAL_LANDINGS,first)))return 'intent';
   if(first==='zip'&&n===2)return 'zip';
+  if(first==='local-guides'&&n===4)return 'area';
   if(first==='internet'){
     if(n===5&&fourth==='areas')return 'neighborhood';
     if(n===4)return 'providerCity';

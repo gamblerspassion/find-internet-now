@@ -1,3 +1,5 @@
+import { DIRECTORY_FACETS } from "@/content/providerDirectoryFacets.mjs";
+import { US_STATES } from "@/config/states";
 import { useParams, Link } from "react-router-dom";
 import "../NationalShopping.css";
 import { useState } from "react";
@@ -31,13 +33,17 @@ import { getProviderPlanExamples, providerPageRequestOffer, providerPriceHeadlin
  */
 export function ProvidersPage() {
   const res = useResource(loaders.providers());
-  const [query,setQuery]=useState("");
+  const [query,setQuery]=useState(""),[directoryTech,setDirectoryTech]=useState(""),[directoryState,setDirectoryState]=useState(""),[priceMode,setPriceMode]=useState("");
   if (res.status !== "success") return <Loading label="Loading provider directory…" />;
 
   const providers = res.data?.providers || [];
   const featured = featuredDirectoryProviders(providers);
   const groups = new Map();
-  for (const provider of providers.filter(p=>p.name.toLowerCase().includes(query.trim().toLowerCase()))) {
+  const facets=p=>DIRECTORY_FACETS[p.registryId]||{technologies:p.technologies||[],states:[]};
+  const reference=p=>shoppingPrice({providerId:p.registryId,technologies:facets(p).technologies},directoryState,{includeResearch:true});
+  const matchFacets=p=>(!directoryTech||facets(p).technologies.includes(directoryTech))&&(!directoryState||facets(p).states.includes(directoryState))&&(!priceMode||(priceMode==='published'?Boolean(p.profileId&&publishedPlanSummary(getProviderPlanExamples(p.profileId,directoryState)).from!==null):Boolean(reference(p)?.informationalOnly)));
+
+  for (const provider of providers.filter(p=>p.name.toLowerCase().includes(query.trim().toLowerCase())).filter(matchFacets)) {
     const first = provider.name?.trim().charAt(0)?.toUpperCase() || "#";
     const letter = /^[A-Z]$/.test(first) ? first : "#";
     if (!groups.has(letter)) groups.set(letter, []);
@@ -111,7 +117,7 @@ export function ProvidersPage() {
                 The directory includes companies outside our shopping programs.
               </p>
             </div>
-            <label className="fin-directory-search">Find a provider by name<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search providers" /></label>
+            <div className="fin-directory-filter-panel"><label className="fin-directory-search">Find a provider by name<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search providers" /></label><label>Reported connection<select value={directoryTech} onChange={e=>setDirectoryTech(e.target.value)}><option value="">All connections</option>{[['fiber','Fiber'],['cable','Cable'],['fixed_wireless','Fixed wireless'],['dsl','DSL'],['satellite','Satellite']].map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><label>Reported state or territory<select value={directoryState} onChange={e=>setDirectoryState(e.target.value)}><option value="">All areas</option>{Object.entries(US_STATES).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><label>Pricing information<select value={priceMode} onChange={e=>setPriceMode(e.target.value)}><option value="">All providers</option><option value="published">Published plan examples</option><option value="research">Informational price research</option></select></label><p>Network filings indicate reported presence, not serviceability or authorized sales at an address.</p></div>
             <p role="status" className="text-sm text-slate">{directoryGroups.reduce((n,[,entries])=>n+entries.length,0)} providers found</p>
             <nav className="my-6 flex flex-wrap gap-1.5 sm:gap-2" aria-label="Jump to provider names by letter" data-testid="provider-directory-letters">
               {directoryGroups.map(([letter]) => (
@@ -136,10 +142,10 @@ export function ProvidersPage() {
                   <ul className="grid grid-cols-1 gap-x-7 sm:grid-cols-2" data-testid={`provider-letter-group-${letter}`}>
                     {entries.map(provider => {
                       const profile = {id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null};
-                      const reference=shoppingPrice({providerId:provider.registryId,technologies:provider.technologies||[]}, "", {includeResearch:true});
+                      const priceReference=reference(provider);
                       const content = <>
                         <ProviderMark profile={profile} size="md" />
-                        <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ink sm:text-[15px]">{provider.name}{reference?.informationalOnly&&<span className="fin-research-price-label block">Research example ${reference.amount.toFixed(2)}/mo · {reference.marketScope}</span>}</span>
+                        <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ink sm:text-[15px]">{provider.name}{priceReference?.informationalOnly&&<span className="fin-research-price-label block">Research example ${priceReference.amount.toFixed(2)}/mo · {priceReference.marketScope}</span>}</span>
                         {provider.profileId && <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />}
                       </>;
                       return <li key={provider.registryId} className="border-b border-line" data-testid="provider-directory-entry">

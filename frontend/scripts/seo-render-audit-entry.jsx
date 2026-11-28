@@ -15,6 +15,7 @@ import {TECH_GUIDES} from '../src/content/editorial';
 import independentTownRoutes from '../src/seo/independent-town-route-map.json';
 export function expectedContent(route,page){
  const key=loaderForPath(route)?.key||'',d=page.preload[key]||{},ids=[],links=[],textById={};
+ if(route.startsWith('/local-guides/'))return {ids:['local-shopping-dashboard'],links:[route.replace('/local-guides/','/internet/').split('/').slice(0,4).join('/')],textById:{}};
  const landing=COMMERCIAL_LANDINGS[route.slice(1)];
  if(landing){const plans=commercialPlans(landing.mode),evidence=evidenceForMode(landing.mode);ids.push(`commercial-guide-${route.slice(1)}`,...plans.map(p=>`guide-plan-${p.programId}`),...evidence.filter(e=>landing.mode!=='contract'||!plans.some(p=>p.programId===e.programId)).map(e=>`guide-evidence-${e.programId}`));for(const p of plans)textById[`guide-plan-${p.programId}`]=[p.programName,`$${p.priceMonthly}`];}
  if(key==='home'){

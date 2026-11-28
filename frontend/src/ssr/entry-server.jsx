@@ -85,7 +85,7 @@ export async function render(url) {
     const topic=url.split("?")[0].split("/").at(-1),zips=loaded.localShoppingZips||[];
     const e=localShoppingEvidence(exactTechnologyPrograms(loaded.partnerCityEvidence,zips,loaded.overview.state),loaded.localNetworkRows,zips,loaded.overview.state);
     // A held guide remains available in staging for editorial inspection; it is never silently promoted.
-    if(process.env.REACT_APP_SEO_INDEX_MODE==='public'&&!localGuideReady(e,topic))notFound=true;
+    if(process.env.REACT_APP_SEO_INDEX_MODE==='public'&&(!localGuideReady(e,topic)||loaded.censusGuide?.newOverview))notFound=true;
   }
   // No asynchronous work between cache reset, React rendering and snapshot.
   resourceCache.clear();

@@ -10,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {renderHtmlDocument} from '../src/ssr/htmlDocument.mjs';
 import {assertRenderedContent,assertCrawlerDocument} from './html-crawl-contract.mjs';
+import {LOCAL_GUIDE_PATHS} from '../src/content/localShoppingSeo.mjs';
 import {COMMERCIAL_PATHS} from '../src/content/commercialLandingPages.mjs';
 import {pageSeoSignals,cohortSeoSignals,verifyRenderedDestinations} from './seo-quality-audit.mjs';
 import {assertPublicationBuild} from './check-phase7-publication.mjs';
@@ -31,6 +32,7 @@ const read=p=>JSON.parse(fs.readFileSync(path.join(publicDir,p),'utf8'));
 const plan=read('data/seo/locked-city-first-manifest.json');
 const paths=new Set(['/', '/find','/explore','/moving','/lower-bill','/disconnected','/providers','/compare','/research','/technology','/about','/internet/oh','/internet/ny','/zip/45240','/zip/10001']);
 for(const p of COMMERCIAL_PATHS)paths.add(p);
+for(const p of LOCAL_GUIDE_PATHS)paths.add(p);
 for(const [family,rows] of Object.entries(plan.familyPaths)){
  const indices=family==='provider'||family==='comparison'||family==='static'?rows.map((_,i)=>i):[0,Math.floor(rows.length/2),rows.length-1];
  for(const i of indices)if(rows[i])paths.add(rows[i]);

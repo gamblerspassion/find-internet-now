@@ -39,7 +39,7 @@ export const BUYER_INTENTS = {
     details: [
       ["Check whether it's a temporary outage", "If your service stopped unexpectedly, check your provider's outage status and account details first."],
       ["Find a different network", "A second provider may offer cable, fiber, wireless or satellite internet where your previous service was unavailable. Check your exact address before relying on an alternative."],
-      ["Confirm timing and requirements", "Ask about self-install kits, pickup or shipping, earliest technician appointments, and upfront charges. Compare wireless gateways when available. Same-day service depends on eligibility and equipment."],
+      ["Confirm timing and requirements", "Ask about self-install kits, pickup or shipping, earliest technician appointments, and upfront charges. Compare wireless gateways when available. Same-day service is not guaranteed; eligibility and equipment determine timing."],
     ],
   },
 };

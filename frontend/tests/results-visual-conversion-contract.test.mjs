@@ -20,7 +20,7 @@ test('dated Internet4All snapshots never become headline prices; current partner
 test('partner-only public starting prices never leak into FCC-only network cards', () => {
   const card = src('components/providers/ProviderCard.jsx');
   const candidate = src('components/providers/CommercialCandidatesPanel.jsx');
-  assert.match(card,/!researchOnly \? providerPriceSummary/);
+  assert.match(card,/providerPriceSummary\(option, state, researchOnly\)/);assert.match(card,/!researchOnly \|\| price.informationalOnly/);
   assert.match(candidate,/getPartnerStartingPrice\(program.id, market\?\.state\)/);
   assert.doesNotMatch(card,/Archived example|Past advertised from/);
   assert.match(card,/visible-price/);
@@ -33,7 +33,7 @@ test('approved mobile shopping hierarchy, with current prices only on the offer 
   assert.match(hero,/zip-evidence-mobile/);
   assert.ok(hero.indexOf('zip-map-column') > hero.indexOf('zip-shopping-results'));
   assert.ok(hero.indexOf('<ProviderList') < hero.indexOf('data-testid="zip-evidence-mobile"'));
-  assert.match(card,/providerPriceSummary\(option, state\)/);
+  assert.match(card,/providerPriceSummary\(option, state, researchOnly\)/);
   assert.match(card,/!price\.historical/);
   assert.match(card,/visible-price/);
   assert.match(card,/check-current-price/);
