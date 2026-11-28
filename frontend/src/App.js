@@ -1,3 +1,5 @@
+import {TOOL_PATHS} from "@/content/consumerTools.mjs";
+import {STUDY_PATHS} from "@/content/originalBroadbandStudies.mjs";
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { MainLayout } from "@/layouts/MainLayout";
@@ -13,7 +15,7 @@ function ScrollToTop() {
 
 /** Router-agnostic route table: wrapped by BrowserRouter (client) or StaticRouter (prerender). */
 export default function App({ pages }) {
-  const { Home, ZipPage, ProviderCityPage, ProviderStatePage, StatePage, CityPage, NamedLocalAreaPage, ProvidersPage, ProviderPage, ComparePage, ResearchHome, ResearchArticle, TechIndex, TechGuide, InfoPage, NotFound, ExplorePage, IntentPage, ProviderExpansionPage } = pages;
+  const { Home, ZipPage, ProviderCityPage, ProviderStatePage, StatePage, CityPage, NamedLocalAreaPage, ProvidersPage, ProviderPage, ComparePage, ResearchHome, ResearchArticle, TechIndex, TechGuide, InfoPage, NotFound, ExplorePage, IntentPage, ProviderExpansionPage, ToolsAndStudies } = pages;
   return (
     <>
       <ScrollToTop />
@@ -33,6 +35,7 @@ export default function App({ pages }) {
           <Route path="internet/:state/:city/areas/:area" element={<NamedLocalAreaPage />} />
           <Route path="internet/:state/:city/:brand" element={<ProviderCityPage />} />
           <Route path="providers" element={<ProvidersPage />} />
+          {[...TOOL_PATHS,...STUDY_PATHS].map(p=><Route key={p} path={p.slice(1)} element={<ToolsAndStudies/>}/>)}
           {PROVIDER_EXPANSION_PATHS.map(p=><Route key={p} path={p.slice(1)} element={<ProviderExpansionPage/>}/>)}
           <Route path="providers/:providerId" element={<ProviderPage />} />
           <Route path="providers/:providerId/:state" element={<ProviderStatePage />} />

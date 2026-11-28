@@ -1,3 +1,5 @@
+import {TOOL_PATHS} from "../content/consumerTools.mjs";
+import {STUDY_PATHS,studyReady} from "../content/originalBroadbandStudies.mjs";
 import {BRAND_EXPANSION_PATHS,SERVICE_PATHS,PRODUCT_COMPARISON_PATHS,expansionPage} from '../content/providerExpansion.mjs';
 /** Additive SEO candidate inventory; never change the owner-locked geography or grant publication. */
 import {createHash} from 'node:crypto';
@@ -23,6 +25,11 @@ export function expansionPublicationPlan(base,read){
  const additions=Object.values(families).flat().filter(p=>!retained.has(p));
  const registry=read?.('providers/registry.json')?.providers,index=read?.('providers/market-zip-index.json')?.providers;
  for(const p of additions){const d=expansionPage(p);let ok=Boolean(d?.ready);if(ok&&read&&d.kind==='brand'){ok=Boolean(registry&&index&&d.operatorIds.every(id=>registry[id]&&index[id])&&new Set(d.operatorIds.flatMap(id=>index[id].zips||[])).size===d.reportedZipCount);}if(ok)ready.push(p);else holds[p]='PROVIDER_EXPANSION_EVIDENCE_HOLD';}
+ const toolPaths=TOOL_PATHS.filter(p=>!retained.has(p)),studyPaths=STUDY_PATHS.filter(p=>!retained.has(p));
+ for(const p of toolPaths)ready.push(p);
+ for(const p of studyPaths)if(studyReady(p))ready.push(p);else holds[p]='ORIGINAL_STUDY_EVIDENCE_HOLD';
+ additions.push(...toolPaths,...studyPaths);
+ families.tools=toolPaths;families.original_study=studyPaths;
  const paths=[...base.candidatePaths,...commercial,...local,...additions].sort(),eligible=[...base.sourceReviewEligiblePaths,...ready].sort(),held=[...base.lookupOnlyPaths,...Object.keys(holds)].sort();
  if(new Set(paths).size!==paths.length||new Set([...eligible,...held]).size!==paths.length||eligible.length+held.length!==paths.length)throw Error('Expanded SEO inventory classification mismatch');
  return {...base,lockedInventorySha256:base.candidateSha256,candidatePaths:paths,candidateTotal:paths.length,candidateSha256:digest(paths),familyPaths:{...base.familyPaths,commercial,local_guide:local,...Object.fromEntries(Object.entries(families).map(([k,v])=>[k,v.filter(p=>additions.includes(p))]))},sourceReviewEligiblePaths:eligible,lookupOnlyPaths:held,lookupOnlyReasons:{...base.lookupOnlyReasons,...holds},sourceReviewCounts:{...base.sourceReviewCounts,commercial:commercial.filter(p=>ready.includes(p)).length,local_guide:local.filter(p=>ready.includes(p)).length,...Object.fromEntries(Object.entries(families).map(([k,v])=>[k,v.filter(p=>ready.includes(p)).length]))},expansionPaths:[...commercial,...local,...additions],expansionEligiblePaths:ready.sort(),expansionHeldPaths:Object.keys(holds).sort()};

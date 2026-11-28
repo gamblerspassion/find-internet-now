@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { pageGroupForPath } from './pageGroup.mjs';
 
 const groups = {
+  toolsStudies:{names:['ToolsAndStudies'],load:()=>import('./pages/Tools/ToolsAndStudies').then(m=>({ToolsAndStudies:m.default}))},
   providerExpansion: {names:['ProviderExpansionPage'], load:()=>import('./pages/Provider/ProviderExpansionPage').then(m=>({ProviderExpansionPage:m.default}))},
   home: {names:['Home'], load:()=>import('./pages/Home/Home').then(m=>({Home:m.default}))},
   zip: {names:['ZipPage'], load:()=>import('./pages/Zip/ZipPage').then(m=>({ZipPage:m.default}))},

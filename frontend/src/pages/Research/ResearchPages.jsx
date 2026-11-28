@@ -1,3 +1,4 @@
+import {STUDIES} from "@/content/originalBroadbandStudies.mjs";
 import "../NationalShopping.css";
 import "./ResearchPresentation.css";
 import { NationalResearchExplorer } from "@/components/research/NationalResearchExplorer";
@@ -26,6 +27,7 @@ export function ResearchHome() {
           <h1 className="mt-2 max-w-4xl font-display text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-6xl">Original research on how America connects.</h1><p className="fin-research-intro">Explore broadband competition, speeds and coverage across the United States.</p><div className="fin-research-links"><Link to="/explore">Explore coverage →</Link><Link to="/methodology">Our methodology →</Link></div>
         </div>
       </div>
+      <section className="fin-container py-10"><h2 className="font-display text-3xl font-bold">Latest original studies</h2><div className="fin-research-grid mt-4">{Object.entries(STUDIES).map(([p,d])=><article key={p} className="fin-research-card"><h3 className="font-display text-xl font-bold"><Link to={p}>{d.title}</Link></h3><p>{d.description}</p><Link to={p}>Explore results and download data →</Link></article>)}</div></section>
       <NationalResearchExplorer/>
       <div className="fin-container grid gap-6 py-12 lg:grid-cols-[1.3fr_1fr]">
         {!lead&&<EmptyState title="No research articles are available right now."/>}

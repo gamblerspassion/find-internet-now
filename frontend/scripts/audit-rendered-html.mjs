@@ -1,3 +1,5 @@
+import {TOOL_PATHS} from "../src/content/consumerTools.mjs";
+import {STUDY_PATHS} from "../src/content/originalBroadbandStudies.mjs";
 import {PROVIDER_EXPANSION_PATHS} from "../src/content/providerExpansion.mjs";
 /** Local, non-deployment SEO smoke audit. Requires the real installed frontend deps.
  * Uses the existing React SSR route tree and local national data, no network.
@@ -34,7 +36,7 @@ const plan=read('data/seo/locked-city-first-manifest.json');
 const paths=new Set(['/', '/find','/explore','/moving','/lower-bill','/disconnected','/providers','/compare','/research','/technology','/about','/internet/oh','/internet/ny','/zip/45240','/zip/10001']);
 for(const p of COMMERCIAL_PATHS)paths.add(p);
 for(const p of LOCAL_GUIDE_PATHS)paths.add(p);
-for(const p of PROVIDER_EXPANSION_PATHS)paths.add(p);
+for(const p of [...PROVIDER_EXPANSION_PATHS,...TOOL_PATHS,...STUDY_PATHS])paths.add(p);
 for(const [family,rows] of Object.entries(plan.familyPaths)){
  const indices=family==='provider'||family==='comparison'||family==='static'?rows.map((_,i)=>i):[0,Math.floor(rows.length/2),rows.length-1];
  for(const i of indices)if(rows[i])paths.add(rows[i]);

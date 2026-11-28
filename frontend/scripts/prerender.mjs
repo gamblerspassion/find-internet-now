@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {TOOL_PATHS} from "../src/content/consumerTools.mjs";
+import {STUDY_PATHS} from "../src/content/originalBroadbandStudies.mjs";
 import {PROVIDER_EXPANSION_PATHS} from "../src/content/providerExpansion.mjs";
 import {LOCAL_GUIDE_PATHS} from '../src/content/localShoppingSeo.mjs';
 import {COMMERCIAL_PATHS} from "../src/content/commercialLandingPages.mjs";
@@ -80,7 +82,7 @@ const manifest=JSON.parse(fs.readFileSync(path.join(root,"public/data/seo/releas
 const retained=JSON.parse(fs.readFileSync(path.join(root,"public/data/seo/locked-city-first-manifest.json"),"utf8"));
 const paths = release?.paths || await ssr.collectPaths();
 const manifestSet=new Set(release?.paths || retained.candidatePaths);
-if(!release && process.env.REACT_APP_SEO_INDEX_MODE!=="public") for(const p of [...COMMERCIAL_PATHS,...LOCAL_GUIDE_PATHS,...PROVIDER_EXPANSION_PATHS])manifestSet.add(p);
+if(!release && process.env.REACT_APP_SEO_INDEX_MODE!=="public") for(const p of [...COMMERCIAL_PATHS,...LOCAL_GUIDE_PATHS,...PROVIDER_EXPANSION_PATHS,...TOOL_PATHS,...STUDY_PATHS])manifestSet.add(p);
 if(paths.some(p=>!manifestSet.has(p)))throw new Error("Unapproved route in prerender list");
 if(process.env.FIN_PRERENDER_MODE==="all" && paths.length!==(release?.approvedTotal ?? manifestSet.size))
   throw new Error(`Approved route/prerender count mismatch: ${paths.length}/${retained.candidateTotal}`);

@@ -1,7 +1,10 @@
+import {TOOL_PATHS} from "./content/consumerTools.mjs";
+import {STUDY_PATHS} from "./content/originalBroadbandStudies.mjs";
 import {PROVIDER_EXPANSION_PATHS} from "./content/providerExpansion.mjs";
 import { COMMERCIAL_LANDINGS } from "./content/commercialLandingPages.mjs";
 /** Select the initial browser chunk using the same page families as App's route table. */
 export function pageGroupForPath(pathname) {
+  if([...TOOL_PATHS,...STUDY_PATHS].includes(String(pathname).replace(/\/+$/,'')))return 'toolsStudies';
   if(PROVIDER_EXPANSION_PATHS.includes(String(pathname).replace(/\/+$/,'')))return 'providerExpansion';
   const segments=String(pathname||'/').split('/').filter(Boolean).map(s=>{try{return decodeURIComponent(s).toLowerCase();}catch{return s.toLowerCase();}});
   const [first,,,fourth]=segments, n=segments.length;

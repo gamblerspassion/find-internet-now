@@ -1,3 +1,5 @@
+import {TOOL_PATHS} from "../src/content/consumerTools.mjs";
+import {STUDY_PATHS} from "../src/content/originalBroadbandStudies.mjs";
 import {expansionPage} from "../src/content/providerExpansion.mjs";
 /** Only bundled by local audit, never part of the customer application. */
 export * from '../src/ssr/entry-server.jsx';
@@ -16,6 +18,7 @@ import {TECH_GUIDES} from '../src/content/editorial';
 import independentTownRoutes from '../src/seo/independent-town-route-map.json';
 export function expectedContent(route,page){
  const key=loaderForPath(route)?.key||'',d=page.preload[key]||{},ids=[],links=[],textById={};
+ if([...TOOL_PATHS,...STUDY_PATHS].includes(route))return {ids:['tools-and-studies-page'],links:['/find','/research'],textById:{}};
  if(expansionPage(route))return {ids:['provider-expansion-page'],links:['/find','/providers','/compare'],textById:{'provider-expansion-page':[expansionPage(route).name]}};
  if(route.startsWith('/local-guides/'))return {ids:['local-shopping-dashboard'],links:[route.replace('/local-guides/','/internet/').split('/').slice(0,4).join('/')],textById:{}};
  const landing=COMMERCIAL_LANDINGS[route.slice(1)];

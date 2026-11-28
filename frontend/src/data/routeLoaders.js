@@ -1,3 +1,5 @@
+import {TOOL_PATHS} from "../content/consumerTools.mjs";
+import {STUDY_PATHS} from "../content/originalBroadbandStudies.mjs";
 import {LOCAL_GUIDE_PATHS} from '../content/localShoppingSeo.mjs';
 import { COMMERCIAL_PATHS } from "../content/commercialLandingPages.mjs";
 import { readLocalShoppingIndex } from "../content/localShoppingIndex.mjs";
@@ -235,6 +237,7 @@ export const parsePair = (pair = "") => {
 import {expansionPage} from "../content/providerExpansion.mjs";
 export function loaderForPath(path) {
   const p = path.replace(/\/+$/, "") || "/";
+  if([...TOOL_PATHS,...STUDY_PATHS].includes(p))return {key:`toolsStudies:${p}`,load:async()=>({path:p})};
   const expansion=expansionPage(p);
   if(expansion)return {key:`providerExpansion:${p}`,load:async()=>({expansion})};
   const geoState=p.match(/^\/internet\/([a-z]{2})(?:\/|$)/)?.[1] || p.match(/^\/providers\/[a-z0-9-]+\/([a-z]{2})$/)?.[1];
