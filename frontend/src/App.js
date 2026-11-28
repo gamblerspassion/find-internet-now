@@ -26,7 +26,7 @@ export default function App({ pages }) {
           <Route path="disconnected" element={<IntentPage intent="disconnected" />} />
           <Route path="explore" element={<ExplorePage mode="explore" />} />
           <Route path="zip/:zip" element={<ZipPage />} />
-          <Route path="local-guides/:state/:city/cheap-internet" element={<CityPage localGuide/>}/>
+          <Route path="local-guides/:state/:city/:topic" element={<CityPage localGuide/>}/>
           <Route path="internet/:state" element={<StatePage />} />
           <Route path="internet/:state/:city" element={<CityPage />} />
           <Route path="internet/:state/:city/areas/:area" element={<NamedLocalAreaPage />} />

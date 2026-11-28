@@ -10,8 +10,8 @@ export const KEYWORD_MARKETS=Object.freeze({
     "wifi": 13,
     "best": 11
   },
-  "ny/new-york-city": {
-    "route": "ny/new-york-city",
+  "ny/new-york": {
+    "route": "ny/new-york",
     "rank": 2,
     "tier": 1,
     "price": 6,

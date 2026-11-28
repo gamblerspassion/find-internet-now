@@ -13,11 +13,18 @@
     }
   },
   {
-    "route": "ny/new-york-city",
+    "route": "ny/new-york",
     "rank": 2,
     "tier": 1,
-    "matched": false,
-    "record": null
+    "matched": true,
+    "record": {
+      "name": "New York",
+      "url": "/internet/ny/new-york",
+      "residentialZipCount": 206,
+      "research": "source_backed",
+      "connectionFocus": "GIGABIT_15_PLUS"
+    },
+    "originalCandidate": "ny/new-york-city"
   },
   {
     "route": "tx/houston",

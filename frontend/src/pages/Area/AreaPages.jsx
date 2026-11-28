@@ -1,5 +1,5 @@
 import { LocalShoppingSeo } from '@/components/providers/LocalShoppingSeo';
-import { localGuidePath, localGuideReady, localShoppingEvidence } from '@/content/localShoppingSeo.mjs';
+import { localGuidePath, localGuideReady, localShoppingEvidence, exactTechnologyPrograms, LOCAL_TOPICS } from '@/content/localShoppingSeo.mjs';
 import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
 import {cityFirstSourceEvidence} from "@/seo/cityFirstEvidence.mjs";
 import { cityCheckoutZip } from "@/content/localShoppingPresentation.mjs";
@@ -59,7 +59,7 @@ function CitySectionNavigation({research,hasPartnerPrograms,namedAreasCount=0,ha
   </nav>;
 }
 
-function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = {}, partnerCityEvidence = {}, approvedCitySlugs = [], approvedProviderStateBrands = [], stateBrandZipCounts = {}, stateCityDirectory = null, cityContent = null, namedAreas = [], zipDeepDive = null, censusGuide = null, citySupplement = null, localNetworkRows = [], localShoppingZips = [], localGuide = false }) {
+function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = {}, partnerCityEvidence = {}, approvedCitySlugs = [], approvedProviderStateBrands = [], stateBrandZipCounts = {}, stateCityDirectory = null, cityContent = null, namedAreas = [], zipDeepDive = null, censusGuide = null, citySupplement = null, localNetworkRows = [], localShoppingZips = [], localGuide = '' }) {
   const navigate = useNavigate();
   const location = useLocation();
   const routeParams = useParams();
@@ -78,8 +78,8 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
   const [request, setRequest] = useState({open:false, brand:null, planId:''});
   const place = kind === "city" ? `${overview.city}, ${overview.state}` : overview.stateName;
   const cityPath = kind === "city" ? `/internet/${overview.state.toLowerCase()}/${overview.citySlug}` : `/internet/${overview.state.toLowerCase()}`;
-  const path=localGuide?localGuidePath(overview.state,overview.citySlug):cityPath;
-  const crumbs = [{ label: "Home", href: "/" }, { label: overview.stateName, href: `/internet/${overview.state.toLowerCase()}` }, ...(kind === "city" ? [{ label: overview.city, href: cityPath }] : []), ...(localGuide?[{label:"Affordable internet",href:path}]:[])];
+  const path=localGuide?localGuidePath(overview.state,overview.citySlug,localGuide):cityPath;
+  const crumbs = [{ label: "Home", href: "/" }, { label: overview.stateName, href: `/internet/${overview.state.toLowerCase()}` }, ...(kind === "city" ? [{ label: overview.city, href: cityPath }] : []), ...(localGuide?[{label:LOCAL_TOPICS[localGuide].label,href:path}]:[])];
   const total = overview.zips.length || 1;
   const approvedStateCities = kind === "state" ? orderFeaturedStateCities(overview.cities, approvedCitySlugs, stateCityDirectory, overview.state) : [];
   // On city pages, satellite is a genuine category of local internet options.
@@ -117,6 +117,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
     href:approvedProviderStateBrands.includes(b.brandId)?`/providers/${b.brandId}/${overview.state.toLowerCase()}`:`/providers/${b.brandId}`,
     subtitle:`Reported in ${b.reportedZips} unique ZIP areas`,
   }));
+  const exactPrograms=kind==='city'?exactTechnologyPrograms(partnerCityEvidence,localShoppingZips,overview.state):[];
   const chooseLocal = (b,planId='') => setRequest({open:true, brand:b, planId});
   const selectMapZip = zip => {
     const normalized = String(zip || '');
@@ -135,7 +136,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
   const rows = major.map((r) => ({key:r.providerId,
     label:`${registry[r.providerId]?.name || r.providerName} · ${r.technologies.join(", ").replace(/_/g," ")}`,
     value:r.marketCount, unit:r.marketCount === 1 ? 'ZIP area' : 'ZIP areas'}));
-  if(localGuide){const e=localShoppingEvidence(cityPrograms,localNetworkRows,localShoppingZips,overview.state);const ready=localGuideReady(e);return <><Seo title={`Affordable Internet in ${place} | Compare Local Prices`} description={`Compare local published plan prices, ZIP-level differences and first-year internet costs in ${place}.`} path={path} noindex={!ready} jsonLd={[ld.breadcrumbs(crumbs)]}/><section className="fin-guide-hero bg-ink text-white py-10"><div className="fin-container"><Breadcrumbs items={crumbs}/><p className="mt-4 text-sm font-bold" style={{color:'#a8f1d4'}}>LOCAL AFFORDABILITY REPORT</p><h1 className="mt-3 text-4xl font-extrabold" style={{color:'#fff'}}>Affordable internet in {place}</h1><p className="mt-3 max-w-2xl text-slate-200">Find lower-cost internet options, compare the actual plan tier and calculate your first-year bill.</p><div className="mt-5 max-w-xl rounded-xl bg-white p-4 text-ink"><LocationSearch variant="compact" placeholder="Enter service address or ZIP" buttonLabel="Check availability"/></div><Link className="mt-4 inline-block underline text-white" to={cityPath}>All local providers and coverage map →</Link></div></section><LocalShoppingSeo place={place} state={overview.state} citySlug={overview.citySlug} programs={cityPrograms} rows={localNetworkRows} zips={localShoppingZips} onChoose={chooseLocal} topic/><Section title="Compare more than the monthly price" eyebrow="Buying guidance" tone="mist"><p>Check the introductory rate, regular rate, equipment, installation, payment requirements and any required mobile service before switching. The calculator above uses your actual quoted terms.</p><Link className="fin-link mt-4 inline-block" to={cityPath}>Explore the full local network report →</Link></Section><OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(r=>({...r,open}))} provider={request.brand?.name||''} providerId={request.brand?.id||''} state={overview.state} city={overview.city} zip={cityCheckoutZip(kind,null,overview.zips)} offer={request.brand?.id?regionalRequestOffer(request.brand.id,request.brand.name,getProviderPlanExamples(request.brand.id,overview.state,request.brand.technology).filter(p=>p.programId===request.brand.programId),{programIds:[request.brand.programId],technologies:[request.brand.technology].filter(Boolean),zips:localShoppingZips}):null} initialPlanId={request.planId}/></>;}
+  if(localGuide){const topic=LOCAL_TOPICS[localGuide],e=localShoppingEvidence(exactPrograms,localNetworkRows,localShoppingZips,overview.state);const ready=localGuideReady(e,localGuide);return <><Seo title={`${topic.label} in ${place} | ${topic.heading}`} description={`${topic.heading} in ${place}, using local network and published plan evidence. Check availability at your address.`} path={path} noindex={!ready} jsonLd={[ld.breadcrumbs(crumbs)]}/><section className="fin-guide-hero bg-ink text-white py-10"><div className="fin-container"><Breadcrumbs items={crumbs}/><p className="mt-4 text-sm font-bold" style={{color:'#a8f1d4'}}>LOCAL INTERNET SHOPPING REPORT</p><h1 className="mt-3 text-4xl font-extrabold" style={{color:'#fff'}}>{topic.label} in {place}</h1><p className="mt-3 max-w-2xl text-slate-200">{topic.heading}. Check the service address and offer terms before ordering.</p><div className="mt-5 max-w-xl rounded-xl bg-white p-4 text-ink"><LocationSearch variant="compact" placeholder="Enter service address or ZIP" buttonLabel="Check availability"/></div><Link className="mt-4 inline-block underline text-white" to={cityPath}>All local providers and coverage map →</Link></div></section><LocalShoppingSeo place={place} state={overview.state} citySlug={overview.citySlug} programs={exactPrograms} rows={localNetworkRows} zips={localShoppingZips} onChoose={chooseLocal} topic={localGuide}/><Section title="Compare more than the monthly price" eyebrow="Buying guidance" tone="mist"><p>Check the introductory rate, regular rate, equipment, installation, payment requirements and any required mobile service before switching. The calculator above uses your actual quoted terms.</p><Link className="fin-link mt-4 inline-block" to={cityPath}>Explore the full local network report →</Link></Section><OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(r=>({...r,open}))} provider={request.brand?.name||''} providerId={request.brand?.id||''} state={overview.state} city={overview.city} zip={cityCheckoutZip(kind,null,overview.zips)} offer={request.brand?.id?regionalRequestOffer(request.brand.id,request.brand.name,getProviderPlanExamples(request.brand.id,overview.state,request.brand.technology).filter(p=>p.programId===request.brand.programId),{programIds:[request.brand.programId],technologies:[request.brand.technology].filter(Boolean),zips:localShoppingZips}):null} initialPlanId={request.planId}/></>;}
   return (
     <>
       <Seo title={localGuide?`Affordable Internet in ${place} | Compare Local Prices`:`Internet Providers in ${place} | Compare Home WiFi Plans`}
@@ -225,7 +226,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
       </section>
       {kind === "city" && <AreaProviderCompare place={place} state={overview.state} programs={activeCityPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal} selectedZip={selectedZip}/>}
       <div className="fin-local-research-flow">
-      {kind==="city"&&<LocalShoppingSeo place={place} state={overview.state} citySlug={overview.citySlug} programs={activeCityPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal} topic={localGuide}/>}
+      {kind==="city"&&<LocalShoppingSeo place={place} state={overview.state} citySlug={overview.citySlug} programs={exactPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal}/>}
       {localGuide&&<Section title="Compare all internet options" tone="mist"><Link className="fin-link" to={cityPath}>All providers, neighborhoods and coverage in {place} →</Link></Section>}
       {kind === 'state' && <StateCityDirectory state={overview.state} stateName={overview.stateName} directory={stateCityDirectory} />}
       {kind === 'city' && !censusGuide?.newOverview && <CitySectionNavigation research={cityContent} hasPartnerPrograms={cityPrograms.length>0} namedAreasCount={namedAreas.length} hasDeepDive={Boolean(zipDeepDive?.zips?.length)} />}
@@ -359,10 +360,11 @@ export function StatePage() {
 }
 
 export function CityPage({localGuide=false}={}) {
-  const { state, city } = useParams();
+  const { state, city, topic } = useParams();
+  const guideTopic=localGuide?topic:'';
   const res = useResource(loaders.city(state.toUpperCase(), city));
   if (res.status !== "success") return <Loading />;
   if (!res.data.overview) return <div className="fin-container py-20"><EmptyState title={`No markets found for this city in ${stateName(state)}.`} testId="city-not-found" /></div>;
-  if(localGuide&&!localGuidePath(state,city))return <div className="fin-container py-20"><EmptyState title="Local shopping guide not found." /></div>;
-  return <AreaView localGuide={localGuide} overview={res.data.overview} registry={res.data.registry} cityBrands={res.data.cityBrands} partnerCityEvidence={res.data.partnerCityEvidence} cityContent={res.data.cityContent} namedAreas={res.data.namedAreas||[]} zipDeepDive={res.data.zipDeepDive} censusGuide={res.data.censusGuide} citySupplement={res.data.citySupplement} localNetworkRows={res.data.localNetworkRows} localShoppingZips={res.data.localShoppingZips} kind="city" />;
+  if(localGuide&&!localGuidePath(state,city,guideTopic))return <div className="fin-container py-20"><EmptyState title="Local shopping guide not found." /></div>;
+  return <AreaView localGuide={guideTopic} overview={res.data.overview} registry={res.data.registry} cityBrands={res.data.cityBrands} partnerCityEvidence={res.data.partnerCityEvidence} cityContent={res.data.cityContent} namedAreas={res.data.namedAreas||[]} zipDeepDive={res.data.zipDeepDive} censusGuide={res.data.censusGuide} citySupplement={res.data.citySupplement} localNetworkRows={res.data.localNetworkRows} localShoppingZips={res.data.localShoppingZips} kind="city" />;
 }
