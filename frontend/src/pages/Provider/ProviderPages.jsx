@@ -1,3 +1,4 @@
+import {expansionDirectoryPath,serviceLinks,BRAND_EXPANSION_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
 import { DIRECTORY_FACETS } from "@/content/providerDirectoryFacets.mjs";
 import { US_STATES } from "@/config/states";
 import { useParams, Link } from "react-router-dom";
@@ -40,7 +41,7 @@ export function ProvidersPage() {
   const featured = featuredDirectoryProviders(providers);
   const groups = new Map();
   const facets=p=>DIRECTORY_FACETS[p.registryId]||{technologies:p.technologies||[],states:[]};
-  const reference=p=>shoppingPrice({providerId:p.registryId,technologies:facets(p).technologies},directoryState,{includeResearch:true});
+  const reference=p=>{const expanded=expansionPage(expansionDirectoryPath(p.name));if(expanded&&(!expanded.ready||expanded.transition))return null;return shoppingPrice({providerId:p.registryId,technologies:facets(p).technologies},directoryState,{includeResearch:true});};
   const matchFacets=p=>(!directoryTech||facets(p).technologies.includes(directoryTech))&&(!directoryState||facets(p).states.includes(directoryState))&&(!priceMode||(priceMode==='published'?Boolean(p.profileId&&publishedPlanSummary(getProviderPlanExamples(p.profileId,directoryState)).from!==null):Boolean(reference(p)?.informationalOnly)));
 
   for (const provider of providers.filter(p=>p.name.toLowerCase().includes(query.trim().toLowerCase())).filter(matchFacets)) {
@@ -143,14 +144,15 @@ export function ProvidersPage() {
                     {entries.map(provider => {
                       const profile = {id:provider.profileId||provider.registryId,name:provider.name,logoUrl:provider.logoUrl||null,website:provider.domain||null};
                       const priceReference=reference(provider);
+                      const expandedPath=expansionDirectoryPath(provider.name);
                       const content = <>
                         <ProviderMark profile={profile} size="md" />
                         <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ink sm:text-[15px]">{provider.name}{priceReference?.informationalOnly&&<span className="fin-research-price-label block">Research example ${priceReference.amount.toFixed(2)}/mo · {priceReference.marketScope}</span>}</span>
-                        {provider.profileId && <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />}
+                        {(provider.profileId||expandedPath) && <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-electric-deep" />}
                       </>;
                       return <li key={provider.registryId} className="border-b border-line" data-testid="provider-directory-entry">
-                        {provider.profileId ? (
-                          <Link to={`/providers/${provider.profileId}`}
+                        {(provider.profileId||expandedPath) ? (
+                          <Link to={provider.profileId?`/providers/${provider.profileId}`:expandedPath}
                                 className="flex min-h-[64px] items-center gap-3 rounded-sm px-2 py-2 transition-colors hover:bg-mist focus-visible:bg-mist"
                                 data-testid={`providers-row-${provider.profileId}`}>
                             {content}
@@ -166,6 +168,7 @@ export function ProvidersPage() {
             </div>
           </section>
 
+          <section className="mt-10"><h2 className="font-display text-2xl font-bold">Independent provider research</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{BRAND_EXPANSION_PATHS.map(p=><Link key={p} to={p} className="rounded-xl border border-line bg-mist p-4 font-semibold">{expansionPage(p).name} →</Link>)}</div></section>
           <div className="mt-12 rounded-xl border border-line bg-mist p-5 text-sm leading-relaxed text-slate" data-testid="provider-directory-methodology">
             <h2 className="font-display text-base font-bold text-ink">About this provider list</h2>
             <p className="mt-2">
@@ -238,6 +241,7 @@ export function ProviderPage() {
         </div>
       </section>
       <nav className="fin-provider-section-nav border-b border-line bg-white" style={providerBrandCssVars(profile.id)} aria-label="Provider page sections" data-testid="provider-section-navigation"><div className="fin-container flex flex-wrap gap-x-6 gap-y-2 py-3 text-xs font-semibold text-electric-deep sm:text-sm"><a href="#plans">Plans & prices</a><a href="#buyer-guide">Buying guide</a><a href="#compare">Compare providers</a><a href="#geography">Local coverage</a><a href="#questions">FAQs</a></div></nav>
+      {serviceLinks(profile.id).length>0&&<Section title="Explore specific internet services" eyebrow="Separate products"><div className="grid gap-3 sm:grid-cols-2">{serviceLinks(profile.id).map(p=><Link key={p.path} to={p.path} className="rounded-xl border border-line p-4 font-semibold text-electric-deep">{p.name} →</Link>)}</div></Section>}
       <ProviderPlanCards key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
       {priceExamples.some(p=>p.isHistoricalExample)&&<Section id="past-prices" eyebrow="Pricing research" title="Previous advertised plans"><details className="rounded-lg border border-line p-4"><summary className="cursor-pointer font-semibold">View previous prices</summary><p className="mt-3 text-sm text-slate">Past advertised prices, not current offers.</p><ul className="mt-3 divide-y divide-line">{priceExamples.filter(p=>p.isHistoricalExample).map(p=><li key={p.planId} className="py-3"><strong>{p.shortName}</strong> · ${p.priceMonthly}/mo · {p.checkedOn}<p className="text-sm text-slate">{p.terms}</p></li>)}</ul></details></Section>}
       <ProviderBuyingGuide profile={profile} content={content} onChoose={choose} />

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { MainLayout } from "@/layouts/MainLayout";
 import { COMMERCIAL_LANDINGS } from "@/content/commercialLandingPages.mjs";
+import {PROVIDER_EXPANSION_PATHS} from "@/content/providerExpansion.mjs";
 import { INFO_PAGES } from "@/content/editorial";
 
 function ScrollToTop() {
@@ -12,7 +13,7 @@ function ScrollToTop() {
 
 /** Router-agnostic route table: wrapped by BrowserRouter (client) or StaticRouter (prerender). */
 export default function App({ pages }) {
-  const { Home, ZipPage, ProviderCityPage, ProviderStatePage, StatePage, CityPage, NamedLocalAreaPage, ProvidersPage, ProviderPage, ComparePage, ResearchHome, ResearchArticle, TechIndex, TechGuide, InfoPage, NotFound, ExplorePage, IntentPage } = pages;
+  const { Home, ZipPage, ProviderCityPage, ProviderStatePage, StatePage, CityPage, NamedLocalAreaPage, ProvidersPage, ProviderPage, ComparePage, ResearchHome, ResearchArticle, TechIndex, TechGuide, InfoPage, NotFound, ExplorePage, IntentPage, ProviderExpansionPage } = pages;
   return (
     <>
       <ScrollToTop />
@@ -32,6 +33,7 @@ export default function App({ pages }) {
           <Route path="internet/:state/:city/areas/:area" element={<NamedLocalAreaPage />} />
           <Route path="internet/:state/:city/:brand" element={<ProviderCityPage />} />
           <Route path="providers" element={<ProvidersPage />} />
+          {PROVIDER_EXPANSION_PATHS.map(p=><Route key={p} path={p.slice(1)} element={<ProviderExpansionPage/>}/>)}
           <Route path="providers/:providerId" element={<ProviderPage />} />
           <Route path="providers/:providerId/:state" element={<ProviderStatePage />} />
           <Route path="compare" element={<ComparePage />} />

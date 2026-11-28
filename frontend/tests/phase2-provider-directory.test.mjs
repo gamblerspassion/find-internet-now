@@ -29,13 +29,14 @@ test('directory sources point to existing FCC identities or explicitly documente
  }
 });
 
-test('exactly 14 directory names link to established full profiles, without generating thin pages',()=>{
+test('14 established profiles retained; new links use explicit editorial allowlist',()=>{
  const linked=entries.filter(x=>x.profileId);
  assert.equal(linked.length,14);
  assert.deepEqual(new Set(linked.map(x=>x.profileId)), new Set(Object.keys(brands)));
  const page=src('src/pages/Provider/ProviderPages.jsx').split('export function ProviderPage()')[0];
- assert.match(page,/provider\.profileId \? \(/);
- assert.match(page,/to=\{`\/providers\/\$\{provider\.profileId\}`\}/);
+ assert.match(page,/provider\.profileId\|\|expandedPath/);
+ assert.match(page,/to=\{provider\.profileId\?`\/providers\/\$\{provider\.profileId\}`:expandedPath\}/);
+ assert.match(page,/expansionDirectoryPath\(provider.name\)/);
  assert.doesNotMatch(page,/to=\{`\/providers\/\$\{provider\.registryId\}`\}/);
 });
 
@@ -129,5 +130,6 @@ test('directory does not send shoppers to external provider websites',()=>{
  const page=src('src/pages/Provider/ProviderPages.jsx').split('export function ProviderPage()')[0];
  assert.doesNotMatch(page,/<a[^>]+href=\{provider\.(domain|website|url)\}/);
  assert.doesNotMatch(page,/target="_blank"/);
- assert.match(page,/to=\{`\/providers\/\$\{provider\.profileId\}`\}/);
+ assert.match(page,/to=\{provider\.profileId\?`\/providers\/\$\{provider\.profileId\}`:expandedPath\}/);
+ assert.match(page,/expansionDirectoryPath\(provider.name\)/);
 });

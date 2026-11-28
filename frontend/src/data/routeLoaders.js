@@ -232,8 +232,11 @@ export const parsePair = (pair = "") => {
 };
 
 /** Maps a URL path to its loader (used by the prerenderer). */
+import {expansionPage} from "../content/providerExpansion.mjs";
 export function loaderForPath(path) {
   const p = path.replace(/\/+$/, "") || "/";
+  const expansion=expansionPage(p);
+  if(expansion)return {key:`providerExpansion:${p}`,load:async()=>({expansion})};
   const geoState=p.match(/^\/internet\/([a-z]{2})(?:\/|$)/)?.[1] || p.match(/^\/providers\/[a-z0-9-]+\/([a-z]{2})$/)?.[1];
   if(geoState && !Object.hasOwn(US_STATES,geoState.toUpperCase()))return null;
   let m;

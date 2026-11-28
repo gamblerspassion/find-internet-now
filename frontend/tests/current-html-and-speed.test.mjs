@@ -52,8 +52,10 @@ test('all locked route families resolve to the correct initial browser chunk',()
 test('browser only imports page modules on demand; server retains synchronous rendering with the same routes',()=>{
  const app=source('src/App.js'),client=source('src/clientPages.jsx'),server=source('src/ssr/pageComponents.js'),entry=source('src/index.js');
  assert.doesNotMatch(app,/from ["'][^"']*\/pages\//);assert.match(client,/await loadGroup\(group\)/);assert.match(client,/id===group\?first\[name\]:deferredPage/);
- assert.equal((client.match(/import\('\.\/pages\//g)||[]).length,12);
- assert.equal((server.match(/from "@\/pages\//g)||[]).length,12);
+ assert.equal((client.match(/import\('\.\/pages\//g)||[]).length,13);
+ assert.match(client,/providerExpansion:.*ProviderExpansionPage/);
+ assert.equal((server.match(/from "@\/pages\//g)||[]).length,13);
+ assert.match(server,/import ProviderExpansionPage from/);
  assert.ok(entry.indexOf('await prepareClientPages')<entry.indexOf('ReactDOM.hydrateRoot'));
  assert.match(source('src/ssr/entry-server.jsx'),/<App pages=\{serverPages\}/);
 });

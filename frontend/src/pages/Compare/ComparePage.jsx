@@ -1,3 +1,4 @@
+import {PRODUCT_COMPARISON_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
 import { planComparisonFacts } from "@/content/providerCommercePresentation.mjs";
 import {isCurrentShoppingPlan} from "@/content/commercialPlanSelection.mjs";
 import { comparisonEvidenceMeta } from '@/content/nationalPageFamilyContent.mjs';
@@ -226,6 +227,7 @@ export default function ComparePage() {
           <p>Choose two providers to compare plan examples, advertised speeds and local network coverage.</p>
           <div className="mt-7 max-w-3xl"><Picker providers={providers} a={pa?.id} b={pb?.id}/></div>
         </div></div>}
+    {!pair&&<Section title="Compare specific services and connection types" eyebrow="Shopping comparisons"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{PRODUCT_COMPARISON_PATHS.map(p=><Link key={p} to={p} className="rounded-xl border border-line p-4 font-semibold text-electric-deep">{expansionPage(p).name} →</Link>)}</div></Section>}
     {pa&&pb ? <>
       <ShopperSummary pa={pa} pb={pb} aPlans={aPlans} bPlans={bPlans} sharedCount={sharedCount} onChoose={openRequest}/>
       <Section id="plans" eyebrow="Compare prices" title={`${pa.name} and ${pb.name} internet plan examples`} tone="mist" lede="Compare published plans and check availability at your address.">
