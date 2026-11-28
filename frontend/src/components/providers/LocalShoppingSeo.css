@@ -17,3 +17,13 @@
  .fin-budget-network>div{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fin-budget-network article:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+/* P3: cost estimator only; keep primary offers single-stack. */
+@media(max-width:600px){
+ .fin-budget-estimator .fin-budget-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+ .fin-budget-estimator .fin-budget-controls label{min-width:0;align-content:end;line-height:1.4;overflow-wrap:anywhere}
+ .fin-budget-estimator .fin-budget-controls :is(input,select){font-size:16px;box-sizing:border-box;min-height:46px}
+ .fin-budget-estimator{gap:12px}
+ .fin-budget-total{padding:14px;gap:8px}
+}
+@media(max-width:359px){.fin-budget-estimator .fin-budget-controls{grid-template-columns:minmax(0,1fr)}}

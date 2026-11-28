@@ -49,3 +49,13 @@
 .fin-speed-metric>div:nth-child(2){column-gap:3px}
 .fin-speed-metric-label{font-size:10px}
 }
+
+/* P3: keep results readable at the smallest viewport without changing measurement logic. */
+@media(max-width:740px){
+ .fin-speed-start,.fin-speed-stop{min-height:48px}
+ .fin-speed-metric strong{font-size:clamp(18px,5vw,25px)}
+ .fin-speed-help>div{padding:12px}
+ .fin-speed-help a{display:inline-flex;align-items:center;min-height:44px;margin-top:3px}
+ .fin-speed-privacy{line-height:1.5}
+}
+@media(max-width:360px){.fin-speed-gauge-readout strong{font-size:clamp(26px,8vw,30px)}}

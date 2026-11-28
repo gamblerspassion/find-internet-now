@@ -6,3 +6,6 @@
 
 /* Dark frame, mint action and readable light dropdowns. */
 .fin-site-header{background:#0b192b;border-color:#3e5969;box-shadow:0 8px 24px #0b192b14}.fin-site-header .fin-header-row>a .text-ink{color:#f4fafc}.fin-site-header .fin-header-row>a .text-electric{color:#a8f1d4}.fin-site-header .fin-nav-group>button{color:#dcebf0}.fin-site-header .fin-nav-group>button:hover,.fin-site-header .fin-nav-group>button[aria-expanded=true]{color:#a8f1d4;background:#1d3746}.fin-site-header [data-testid=header-find-internet-btn]{background:#a8f1d4;color:#0b192b}.fin-site-header [data-testid=header-find-internet-btn]:hover{background:#d0ffec}.fin-site-header [data-testid=mobile-menu-toggle]{color:#fff}.fin-site-header [data-testid=mobile-menu-toggle]:hover{background:#1d3746}.fin-site-header .fin-header-row :focus-visible{outline-color:#a8f1d4}.fin-site-header .fin-nav-group>div :focus-visible{outline-color:#087c67}
+
+/* P3: keep the mobile menu target at least 44px wide. */
+@media(max-width:400px){.fin-header-row [data-testid="mobile-menu-toggle"]{width:44px;min-width:44px;min-height:44px}.fin-header-row>div:last-child{gap:4px}}
