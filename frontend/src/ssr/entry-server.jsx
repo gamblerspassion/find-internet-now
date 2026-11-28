@@ -1,3 +1,4 @@
+import {LOCAL_GUIDE_PATHS,localGuideReady,localShoppingEvidence,exactTechnologyPrograms} from '../content/localShoppingSeo.mjs';
 import {COMMERCIAL_PATHS} from "../content/commercialLandingPages.mjs";
 import {createHash} from "node:crypto";
 import { renderToString } from "react-dom/server";
@@ -46,7 +47,7 @@ export async function collectPaths() {
   const all=process.env.FIN_PRERENDER_MODE==="all";
   if(all && process.env.FIN_NATIONAL_EDITORIAL_QA_APPROVED!=="true")
     throw new Error("Full HTML prerender requires editorial acceptance. No silent route promotion.");
-  if(all)return approved;
+  if(all)return [...new Set([...approved,...COMMERCIAL_PATHS,...LOCAL_GUIDE_PATHS])];
   // Sampling is strictly a QA render of the FULL national source, not a release
   // or a replacement for it. Preview routes are a subset of the approved ledger.
   const preview=await getJson(joinUrl(siteConfig.marketDataBaseUrl,"lookup/prerender-zips.json"));
@@ -57,7 +58,7 @@ export async function collectPaths() {
   for(const family of ["city","neighborhood","zip","provider_city","provider_state","comparison","provider","static"]){
     for(const p of (families[family]||[]).slice(0,3))examples.push(p);
   }
-  return [...new Set([...examples,...local])].filter(p=>approved.includes(p)).concat(COMMERCIAL_PATHS.filter(p=>!approved.includes(p)));
+  return [...new Set([...examples,...local])].filter(p=>approved.includes(p)).concat([...COMMERCIAL_PATHS,...LOCAL_GUIDE_PATHS].filter(p=>!approved.includes(p)));
 }
 
 export async function render(url) {
@@ -79,6 +80,12 @@ export async function render(url) {
       || (loader.key.startsWith("compare:") && loader.key !== "compare::" && (!data.pa || !data.pb || data.pa.id === data.pb.id))
       || (loader.key.startsWith("article:") && !data.article)
       || (loader.key.startsWith("state:") && !data.overview);
+  }
+  if(LOCAL_GUIDE_PATHS.includes(url.split("?")[0])&&loaded?.overview){
+    const topic=url.split("?")[0].split("/").at(-1),zips=loaded.localShoppingZips||[];
+    const e=localShoppingEvidence(exactTechnologyPrograms(loaded.partnerCityEvidence,zips,loaded.overview.state),loaded.localNetworkRows,zips,loaded.overview.state);
+    // A held guide remains available in staging for editorial inspection; it is never silently promoted.
+    if(process.env.REACT_APP_SEO_INDEX_MODE==='public'&&!localGuideReady(e,topic))notFound=true;
   }
   // No asynchronous work between cache reset, React rendering and snapshot.
   resourceCache.clear();

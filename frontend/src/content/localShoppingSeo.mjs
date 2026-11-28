@@ -25,8 +25,8 @@ export function localTopicEvidence(e,topic='cheap-internet'){
  const priced=e.priced.filter(p=>(!t.technology||p.technology===t.technology)&&(!t.fast||p.speed>=1000));
  const networks=e.networks.filter(n=>!t.technology||n.type===t.technology);
  const zipPrices=e.zipPrices.map(z=>{const p=priced.filter(x=>x.zips.includes(z.zip));return p.length?{zip:z.zip,amount:p[0].amount,brands:new Set(p.map(x=>x.brandId)).size,provider:p[0].name}:null}).filter(Boolean).sort((a,b)=>a.amount-b.amount||a.zip.localeCompare(b.zip));
- const deals=t.deals?DEAL_EVIDENCE.filter(d=>priced.some(p=>p.id===d.programId)):[];
+ const deals=t.deals?DEAL_EVIDENCE.filter(d=>priced.some(p=>p.id===d.programId&&p.sourceKind!=='historical')):[];
  return {...e,priced,networks,zipPrices,deals};
 }
-export const localGuideReady=(e,topic='cheap-internet')=>{const t=LOCAL_TOPICS[topic],x=localTopicEvidence(e,topic);return !!t&&new Set(x.priced.map(p=>p.brandId)).size>=2&&x.zipPrices.length>0&&(!t.technology||x.networks.some(n=>n.zips>0))&&(!t.deals||x.deals.length>=2);};
+export const localGuideReady=(e,topic='cheap-internet')=>{const t=LOCAL_TOPICS[topic],x=localTopicEvidence(e,topic);return !!t&&new Set(x.priced.map(p=>p.brandId)).size>=2&&x.zipPrices.length>=2&&(!t.technology||x.networks.some(n=>n.zips>0))&&(!t.deals||x.deals.length>=2);};
 export function firstYearCost({intro,regular,months,fees=0,monthlyFees=0}){if([intro,regular,months,fees,monthlyFees].some(x=>!Number.isFinite(x)||x<0)||months>12||!Number.isInteger(months))return null;return intro*months+regular*(12-months)+fees+monthlyFees*12;}
