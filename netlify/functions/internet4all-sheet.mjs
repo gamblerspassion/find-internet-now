@@ -3,6 +3,7 @@
  * src/lib/client/submit-lead.ts. Environment variable is server-side only.
  */
 import { randomUUID } from 'node:crypto';
+import { safeLandingFamily } from '../../frontend/src/analytics/landingFamily.mjs';
 import { verificationTaskLabel } from '../../frontend/src/content/requestVerificationRequirements.mjs';
 
 export const response = (statusCode, body) => ({statusCode,headers:{
@@ -79,7 +80,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   const rawSession=clean(input.request_session_id,36);
   const session=/^[a-f0-9-]{16,36}$/i.test(rawSession)?rawSession:'';
   const traffic=['organic','paid','referral','direct','unknown'].includes(input.request_traffic_source)?input.request_traffic_source:'unknown';
-  const family=['home','zip','city','state','provider-city','provider-state','provider','comparison','intent','other'].includes(input.request_landing_family)?input.request_landing_family:'other';
+  const family=safeLandingFamily(input.request_landing_family);
   return {
     form_type:formType,
     order_ref:receipt || ref(),

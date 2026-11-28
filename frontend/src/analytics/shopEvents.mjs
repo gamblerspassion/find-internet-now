@@ -1,21 +1,10 @@
+import {landingFamily, safeLandingFamily} from "./landingFamily.mjs";
 /** First-party event contract: ZIP, provider, and conversion path; never customer PII. */
 const ALLOWED = new Set(["location_search", "results_viewed", "provider_selected", "map_provider_selected", "price_examples_opened", "offer_selected", "provider_plan_selected", "comparison_request_opened", "provider_checkout_handoff", "city_offer_filter", "request_opened", "request_received", "request_failed"]);
 const SAFE_FIELDS = ["zip", "state", "providerId", "programId", "planId", "category", "page", "intent", "destination", "compareA", "compareB", "entryPoint", "mapAssisted", "device", "receipt"];
 const KEY = "fin_checkout_attribution_v1";
 const SESSION_KEY = "fin_shop_session_v1";
 
-function landingFamily(path = "") {
-  if (/^\/zip\/\d{5}\/?$/.test(path)) return "zip";
-  if (/^\/internet\/[a-z]{2}\/[^/]+\/[^/]+\/?$/i.test(path)) return "provider-city";
-  if (/^\/internet\/[a-z]{2}\/[^/]+\/?$/i.test(path)) return "city";
-  if (/^\/internet\/[a-z]{2}\/?$/i.test(path)) return "state";
-  if (/^\/providers\/[^/]+\/[^/]+\/?$/i.test(path)) return "provider-state";
-  if (/^\/providers\/[^/]+\/?$/i.test(path)) return "provider";
-  if (/^\/compare\//.test(path)) return "comparison";
-  if (["/moving", "/lower-bill", "/disconnected"].includes(path)) return "intent";
-  if (path === "/" || path === "") return "home";
-  return "other";
-}
 /** First-party, anonymous session category and landing page family; no address or referrer URL. */
 export function currentShopSession() {
   if (typeof window === "undefined") return { sessionId:"", trafficSource:"unknown", landingFamily:"other" };
@@ -23,7 +12,7 @@ export function currentShopSession() {
     const saved = JSON.parse(window.sessionStorage?.getItem(SESSION_KEY) || "null");
     if (saved && /^[a-f0-9-]{16,36}$/i.test(saved.sessionId) &&
       ["organic","paid","referral","direct","unknown"].includes(saved.trafficSource) &&
-      typeof saved.landingFamily === "string") return saved;
+      typeof saved.landingFamily === "string") return {...saved,landingFamily:safeLandingFamily(saved.landingFamily)};
   } catch {}
   let medium = "", refHost = "";
   try { medium = new URLSearchParams(window.location?.search || "").get("utm_medium")?.toLowerCase() || ""; } catch {}
