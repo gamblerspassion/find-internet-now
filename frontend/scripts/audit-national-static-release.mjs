@@ -1,0 +1,20 @@
+/** Independently recheck the actual assembled static publish directory. */
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import {auditDeployment} from './national-release-audit-lib.mjs';
+import {routeInventory} from './national-static-lib.mjs';
+import {expansionPublicationPlan} from '../src/seo/expansionPublication.mjs';
+import {canonicalOrigin} from '../src/seo/publicationPolicy.mjs';
+import {assertPublicationBuild} from './check-phase7-publication.mjs';
+import {releaseCrawlerFiles} from './publication-release.mjs';
+import {assertCrawlerDocument} from './html-crawl-contract.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const [generation]=process.argv.slice(2);
+if(!generation||process.argv.length!==3||!/^[a-f0-9]{64}$/.test(path.basename(generation)))throw Error('Usage: node scripts/audit-national-static-release.mjs static-national/<generation-id>');
+const dir=path.resolve(root,generation);if(path.dirname(dir)!==path.join(root,'static-national'))throw Error('Unexpected generation directory');
+const mode=process.env.REACT_APP_SEO_INDEX_MODE||'staging',origin=canonicalOrigin(process.env.REACT_APP_SITE_URL||'');
+if(!origin||!['staging','public'].includes(mode))throw Error('Explicit canonical site origin and valid mode required');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,'public/data',p),'utf8'));
+const release=mode==='public'?assertPublicationBuild():null;
+const records=routeInventory(expansionPublicationPlan(read('seo/locked-city-first-manifest.json')),read('lookup/locations.json'),release);
+const report=auditDeployment({build:path.join(root,'build'),generation:dir,records,mode,origin,crawlerFiles:releaseCrawlerFiles(release),assertCrawlerDocument});
+console.log(JSON.stringify(report,null,2));

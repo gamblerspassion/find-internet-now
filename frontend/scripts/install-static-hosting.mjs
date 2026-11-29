@@ -1,7 +1,11 @@
 /** P4.9: package validated P4.8 documents into an isolated deployment output.
  * Called only after browser assets, SSR fallback and crawler files are built. */
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
-import {routingRules,verifyGeneration,hashedAssetHeaders,deploymentFootprint} from './static-hosting-lib.mjs';
+import {routingRules,verifyGeneration,hashedAssetHeaders} from './static-hosting-lib.mjs';
+import {auditDeployment} from './national-release-audit-lib.mjs';
+import {assertCrawlerDocument} from './html-crawl-contract.mjs';
+import {releaseCrawlerFiles} from './publication-release.mjs';
+import {canonicalOrigin} from '../src/seo/publicationPolicy.mjs';
 import {documentPath,routeInventory,atomicWrite} from './national-static-lib.mjs';
 import {expansionPublicationPlan} from '../src/seo/expansionPublication.mjs';
 import {assertPublicationBuild} from './check-phase7-publication.mjs';
@@ -37,11 +41,12 @@ export function installHosting(){
   }
   atomicWrite(path.join(next,'_redirects'),routingRules(true));
   const headers=hashedAssetHeaders(next);if(fs.existsSync(path.join(next,'_headers')))throw Error('Existing headers require explicit merge');if(headers)atomicWrite(path.join(next,'_headers'),headers);
-  const footprint=deploymentFootprint(next);
+  const audit=auditDeployment({build:next,generation:directory,records,mode,origin:canonicalOrigin(process.env.REACT_APP_SITE_URL),crawlerFiles:releaseCrawlerFiles(release),assertCrawlerDocument});
+  atomicWrite(path.join(directory,'deployment-audit.json'),JSON.stringify(audit,null,2));
   const guard=fs.readFileSync(path.join(root,'scripts/static-hosting-edge.mjs'),'utf8');
   atomicWrite(edge,guard+'\nexport default makeStaticGuard('+JSON.stringify(records.filter(r=>r.approved&&r.kind==='document').map(r=>r.route))+');\nexport const config={path:"/*",excludedPath:["/api/*","/.netlify/*","/static/*","/data/*"],method:["GET","HEAD"]};\n');
   fs.renameSync(build,old);moved=true;fs.renameSync(next,build);installed=true;
-  console.log(JSON.stringify({staticHosting:true,mode,directory,footprint,...summary.totals},null,2));
+  console.log(JSON.stringify({staticHosting:true,mode,directory,audit,...summary.totals},null,2));
  }finally{
   if(moved&&!installed)fs.renameSync(old,build);
   if(!installed)clearGeneratedGuard();
