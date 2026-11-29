@@ -1,11 +1,11 @@
 import { siteConfig, joinUrl } from "../../config/site";
 import { getJsonOrNull } from "../client/http";
 import { isZip } from "../schemas/guards";
-import { mergeZipCommercialCandidates } from "../commercial/allSpeedMarketPolicy.mjs";
+import { mergeZipCommercialCandidates, expandXfinityFootprint } from "../commercial/allSpeedMarketPolicy.mjs";
 
 /**
- * These are historical FCC/ZIP signals with the owner's 2026-11-14 turf
- * restrictions applied.  They are NOT qualified retail offers.  None of
+ * These are FCC/ZIP signals with current owner turf authorization applied.
+ * Xfinity now uses nationwide direct wired coverage evidence.  They are NOT qualified retail offers.  None of
  * the rows can create a checkout or a claim of serviceability.  Only the
  * original owner-supplied Starlink tracked link is an external handoff.
  */
@@ -26,7 +26,7 @@ export interface CommercialCandidates {
 }
 const cache = new Map<string, Promise<any>>();
 
-export async function getCommercialCandidates(zip: string): Promise<CommercialCandidates> {
+export async function getCommercialCandidates(zip: string, market?: any): Promise<CommercialCandidates> {
   const empty = { state: "", city: "", candidates: [] };
   if (!isZip(zip)) return empty;
   const prefix = zip.slice(0, 3);
@@ -44,6 +44,7 @@ export async function getCommercialCandidates(zip: string): Promise<CommercialCa
   ) as CommercialCandidate[];
   const delta = await getJsonOrNull<any>(joinUrl(siteConfig.marketDataBaseUrl, `commercial/all-speed/zip/${prefix}.json`)).catch(() => null);
   const change = delta?.schema === 'fin-all-speed-zip-overlay-v1' ? delta.markets?.[zip] : null;
-  const state = String(row?.state || change?.state || "");
-  return { state, city: String(row?.city || change?.city || ""), candidates: mergeZipCommercialCandidates(candidates, change, state) as CommercialCandidate[] };
+  const state = String(row?.state || change?.state || market?.state || "");
+  const direct = market?.zip === zip && market?.state === state && market?.dataStatus === 'DIRECT' && !market.isFixture ? market.networks || [] : [];
+  return { state, city: String(row?.city || change?.city || market?.city || ""), candidates: expandXfinityFootprint(mergeZipCommercialCandidates(candidates, change, state), direct) as CommercialCandidate[] };
 }

@@ -49,8 +49,8 @@ async function loadLocalShopping(zips,state,legacy={}) {
   for(let i=0;i<list.length;i+=8){
     const batch=list.slice(i,i+8);
     const results=await Promise.all(batch.map(async zip=>{
-      const [marketResult,data]=await Promise.all([getMarketByZip(zip),getCommercialCandidates(zip)]);
-      const market=marketData(marketResult);
+      const market=marketData(await getMarketByZip(zip));
+      const data=await getCommercialCandidates(zip,market);
       const candidates=correctSpectrumTechnology(data?.candidates||[],market?.dataStatus==='DIRECT'&&!market.isFixture?market.networks:[]);
       return {zip,market,data:{...data,candidates}};
     }));
@@ -84,7 +84,7 @@ export const loaders = {
       const market = await getMarketByZip(zip);
       if (market.status !== "success" && market.status !== "partial") return { market };
       const state = market.status === "success" || market.status === "partial" ? market.data.state : "";
-      const [offers, allProviders, blueprint, commercialCandidates, shoppingIntelligence, consumerBrands, editorialDecision, zipDisposition, mappedAreaLinks] = await Promise.all([getMarketOffers(zip, state), getProviderRegistry(), getPageBlueprint(zip), getCommercialCandidates(zip), getShoppingIntelligence(zip), getConsumerBrands(), getEditorialDecision(zip), getNationalZipDisposition(zip), getVerifiedZipAreaLinks(zip)]);
+      const [offers, allProviders, blueprint, commercialCandidates, shoppingIntelligence, consumerBrands, editorialDecision, zipDisposition, mappedAreaLinks] = await Promise.all([getMarketOffers(zip, state), getProviderRegistry(), getPageBlueprint(zip), getCommercialCandidates(zip,market.data), getShoppingIntelligence(zip), getConsumerBrands(), getEditorialDecision(zip), getNationalZipDisposition(zip), getVerifiedZipAreaLinks(zip)]);
       const ids = market.status === "success" || market.status === "partial"
         ? [...new Set(market.data.networks.map(n => n.providerId))] : [];
       const registry = Object.fromEntries(ids.filter(id => allProviders[id]).map(id => [id, allProviders[id]]));
@@ -142,8 +142,9 @@ export const loaders = {
     const eligibleAlternativeBrandIds=Object.entries(cityIndex?.cities?.[slug]?.brands||{})
       .filter(([id,r])=>id!==brand && isProviderCityIndexEligible(scopeProviderCityRecord(r)))
       .map(([id])=>id);
+    const evidence = brand==='xfinity' ? (await loadLocalShopping(record.reported_zips||[],String(st).toUpperCase(),partnerCityEvidence)).partnerCityEvidence : partnerCityEvidence;
     return { record:scoped, brand: info || null, profile: profile || null, eligibleAlternativeBrandIds,
-      partnerCityPrograms: scopePartnerCityEvidence(partnerCityEvidence,st,slug)[brand] || [] };
+      partnerCityPrograms: scopePartnerCityEvidence(evidence,st,slug)[brand] || [] };
   } }),
   providerState: (brand, st) => ({ key: `providerState:${brand}:${st.toUpperCase()}`, load: async () => {
     const [record,profile] = await Promise.all([getProviderState(st,brand),getConsumerBrandProfile(brand)]);

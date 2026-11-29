@@ -49,10 +49,12 @@ test('one AT&T Internet Air program and one AT&T Fiber program use distinct prog
   assert.deepEqual(p.map(x=>x.id),['att-fiber','att-internet-air']);
 });
 
-test('out-of-market Xfinity excluded, while one permitted wired provider can appear alone',()=>{
+test('Xfinity nationwide scope preserves priority and requires matching ZIP evidence',()=>{
   const e={xfinity:[{programId:'xfinity',brandId:'xfinity',rank:9,zips:['12345']}],
     frontier:[{programId:'frontier',brandId:'frontier',rank:4,zips:['12345']}]};
-  assert.deepEqual(selectCityPartnerPrograms(e,['12345'],'IL').map(x=>x.id),['frontier']);
+  assert.deepEqual(selectCityPartnerPrograms(e,['12345'],'IL').map(x=>x.id),['frontier','xfinity']);
+  assert.deepEqual(selectCityPartnerPrograms(e,['99999'],'IL'),[]);
+  assert.equal(selectCityPartnerPrograms(e,['12345'],'CA').find(p=>p.id==='xfinity').rank,9);
   assert.deepEqual(selectCityPartnerPrograms(e,['12345'],'IN').map(x=>x.id),['frontier','xfinity']);
 });
 

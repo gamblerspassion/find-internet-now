@@ -73,7 +73,6 @@ for(const [st,markets] of [...byState].sort(([a],[b])=>a.localeCompare(b))){
     if(!['area_candidate','tracked_link_address_check'].includes(c.status))continue;
     const p=getProgramByName(c.provider);
     if(!p||!programMap.has(p.id)){stats.unsupportedCandidateRows++;continue;}
-    if(p.id==='xfinity'&&!['OH','IN'].includes(st)){stats.xfinityOutOfScopeSkipped++;continue;}
     if(p.id==='spectrum'&&!spectrumCityIsInSalesMarket(st,slug)){stats.spectrumOutOfScopeSkipped++;continue;}
     // Starlink's one external checkout is checked against its known exact URL.
     if(p.id==='starlink' && c.order_href!==p.checkout?.href)continue;

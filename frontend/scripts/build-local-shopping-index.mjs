@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeTechnology } from '../src/config/technologies.ts';
 import { num, str } from '../src/data/schemas/guards.ts';
-import { mergeZipCommercialCandidates } from '../src/data/commercial/allSpeedMarketPolicy.mjs';
+import { mergeZipCommercialCandidates, expandXfinityFootprint } from '../src/data/commercial/allSpeedMarketPolicy.mjs';
 import { correctSpectrumTechnology, localNetworkRows } from '../src/content/localProviderVisibility.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../public/data');
 const read=p=>fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{};
@@ -23,7 +23,8 @@ for(const file of [...prefixes].sort()){
   if(direct)for(const r of m.speed_summary||[]){const k=key(r.reporter,normalizeTechnology(r.technology)),v=num(r.reported_max_download_mbps??r.max_down_mbps);if(v!==null)speeds.set(k,Math.max(speeds.get(k)??0,v));}
   const networks=direct?(m.networks||[]).map(n=>{const providerId=str(n.provider_id)||str(n.operator_key)||str(n.frn);const providerName=str(n.provider_name)||str(n.reporter)||providerId;const technology=normalizeTechnology(n.technology??n.technology_code);return {providerId,providerName,technology,reportedCoveragePct:num(n.coverage_pct??n.reported_footprint_pct),maxDownMbps:num(n.max_down_mbps)??speeds.get(key(providerName,technology))??null};}).filter(n=>n.providerId):[];
   const feedState=String(b?.state||d?.state||'').toUpperCase();
-  const candidates=feedState===state?correctSpectrumTechnology(mergeZipCommercialCandidates((b?.candidates||[]).filter(c=>typeof c?.provider==='string'&&c.address_qualified===false&&['area_candidate','territory_review_required','tracked_link_address_check'].includes(c.status)),d,state),networks):[];
+  const existing=feedState===state?correctSpectrumTechnology(mergeZipCommercialCandidates((b?.candidates||[]).filter(c=>typeof c?.provider==='string'&&c.address_qualified===false&&['area_candidate','territory_review_required','tracked_link_address_check'].includes(c.status)),d,state),networks):[];
+  const candidates=expandXfinityFootprint(existing,networks);
   const rows=localNetworkRows([{zip,networks}],brands).map(r=>[r.id,r.brandId,r.name,r.technology,r.maxDownMbps,r.reach]);
   const programs=candidates.map(c=>[c.provider,c.technology,c.rank??null,c.status,c.order_href??null]);
   if(!states.has(state))states.set(state,{});states.get(state)[zip]={n:rows,p:programs};count++;networkCount+=rows.length;

@@ -1,0 +1,5 @@
+# Xfinity national commercial scope — owner decision 2026-11-29
+
+Xfinity sales are authorized across its entire service footprint. The OH/IN-only rule is superseded. Commercial program rank remains 9, after Optimum and before T-Mobile Home Internet / AT&T Internet Air / Starlink. Other provider policies, source data, pricing, and ordering handoffs remain unchanged.
+
+Existing local DIRECT positive Xfinity cable/fiber reporting is now an area-level sales candidate; no new customer address qualification is inferred. The ZIP adapter and compact state index derive candidates from already-loaded records, including older external data snapshots. Future shopping-index builds materialize the same rule. Candidate-only generators and city selectors no longer enforce the obsolete state rule. Existing legacy JSON inventories and historical audits are snapshots, not the revised nationwide candidate count. Run full national build and regression suite before production promotion. Internet-4-All should consume the identical policy in its planned data transplant.

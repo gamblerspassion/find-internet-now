@@ -14,8 +14,7 @@ export function selectCityPartnerPrograms(partnerCityEvidence = {}, associatedZi
     for (const row of rows) {
       const program = getProgramById(row?.programId);
       if (!program || row.brandId !== brandId || program.brandId !== brandId || !paidProgramInScope(program,state)) continue;
-      // Keep the active commercial scope independent of raw FCC footprints.
-      if (program.id === 'xfinity' && !['OH','IN'].includes(String(state).toUpperCase())) continue;
+      // Programs still require positive ZIP evidence intersecting the requested city.
       const matchingZips = (row.zips || []).map(String).filter(z => allowedZips.has(z));
       if (!matchingZips.length) continue;
       const current = result.get(program.id);

@@ -30,7 +30,7 @@ test('locked V1 candidate-only fallback restores shopping options without rewrit
    assert.ok(selected.length,`Missing option ${st}/${slug}`);
    for(const p of selected){
     assert.ok(p.zips.length>0 && p.zips.every(z=>allowed.has(z)));
-    if(p.id==='xfinity')assert.ok(['OH','IN'].includes(st));
+    if(p.id==='xfinity')assert.equal(p.rank,9);
     assert.ok((brands[p.brandId]||[]).some(x=>x.programId===p.id&&x.candidateBasis==='ZIP_PROVIDER_CANDIDATE_ONLY'));
     programs++;
    }

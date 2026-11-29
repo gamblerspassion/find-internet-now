@@ -25,11 +25,12 @@ test('compensation priority is preserved across DSL and satellite',()=>{
  assert.ok(rank('Frontier','dsl')>rank('Starlink','satellite'));
  assert.ok(rank('Frontier','fiber')<rank('Starlink','satellite'));
 });
-test('ZIP overlay preserves fiber-first decision, removes restricted Xfinity and retains tracked handoff',()=>{
+test('ZIP overlay preserves fiber-first decision, retains nationally authorized Xfinity and retains tracked handoff',()=>{
  const base=[row('Frontier','dsl',12.3),row('Xfinity','cable',9),{...row('Starlink','satellite',12),order_href:'https://example.test/tracked'}];
  const result=mergeZipCommercialCandidates(base,{upsert:[row('Frontier','fiber',2)]},'CA');
- assert.deepEqual(result.map(r=>[r.provider,r.technology]),[['Frontier','fiber'],['Starlink','satellite']]);
- assert.equal(result[1].order_href,base[2].order_href);
+ assert.deepEqual(result.map(r=>[r.provider,r.technology]),[['Frontier','fiber'],['Xfinity','cable'],['Starlink','satellite']]);
+ assert.equal(result[1].rank,9);
+ assert.equal(result[2].order_href,base[2].order_href);
 });
 test('city candidate technology resolves mixed market to fiber, not duplicate DSL cards',()=>{
  const fiber={programId:'frontier',brandId:'frontier',technology:'fiber',rank:2,zips:['45240']};

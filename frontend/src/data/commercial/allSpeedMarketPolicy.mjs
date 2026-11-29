@@ -12,7 +12,9 @@ export const isDsl = t => commercialTechnology(t) === 'dsl';
 const techOrder = {fiber:0,cable:1,dsl:2,fixed_wireless:3,satellite:4};
 export const technologyPriority = t => techOrder[commercialTechnology(t)] ?? 99;
 export function paidProgramInScope(program,state) {
-  return Boolean(program?.featuredInSearch && (program.id !== 'xfinity' || ['OH','IN'].includes(String(state || '').toUpperCase())));
+  // Owner authorization updated 2026-11-29: Xfinity's entire reported service footprint.
+  // Geographic authorization is not address qualification; positive area evidence is still required.
+  return Boolean(program?.featuredInSearch);
 }
 export function candidateRank(program, row = {}) {
   if (!program) return 1000;
@@ -23,6 +25,36 @@ export function candidateRank(program, row = {}) {
   if (program.id === 'brightspeed') return row.rank === program.rank ? program.rank : 12.2;
   if (program.id === 'frontier') return 12.3;
   return 12.5;
+}
+/** Expand only Xfinity, using positive, direct, wired evidence in an already loaded local market.
+ * Callers must supply non-fixture DIRECT network rows (or their compact state-index projection).
+ * No additional network requests, prices, address qualification or rank changes.
+ */
+export function expandXfinityFootprint(candidates = [], networks = []) {
+  const program = getProgramById('xfinity');
+  if (!program?.featuredInSearch) return candidates;
+  const positive = n => (typeof n === 'number' && Number.isFinite(n) && n > 0);
+  const matches = networks.filter(n =>
+    (n.providerId ?? n.id) === 'xfinity' &&
+    ['fiber','cable'].includes(commercialTechnology(n.technology)) &&
+    (positive(n.reportedCoveragePct ?? n.reach) || positive(n.locationCount))
+  );
+  if (!matches.length) return candidates;
+  const prior = candidates.find(c => getProgramByName(c?.provider)?.id === program.id);
+  if (prior?.status === 'area_candidate' && prior.address_qualified === false &&
+      prior.rank === program.rank && matches.some(n => commercialTechnology(n.technology) === commercialTechnology(prior.technology))) return candidates;
+  const best = [...matches].sort((a,b) =>
+    (b.reportedCoveragePct ?? b.reach ?? 0) - (a.reportedCoveragePct ?? a.reach ?? 0) ||
+    Number(commercialTechnology(b.technology) === 'cable') - Number(commercialTechnology(a.technology) === 'cable')
+  )[0];
+  const added = { provider:program.name, provider_id:program.brandId,
+    technology:commercialTechnology(best.technology), rank:program.rank, status:'area_candidate',
+    address_qualified:false, order_href:null,
+    source_basis:'Owner-authorized national Xfinity footprint (2026-11-29); direct positive FCC wired area evidence; address request only' };
+  const out = candidates.filter(c => getProgramByName(c?.provider)?.id !== program.id);
+  const next = out.findIndex(c => candidateRank(getProgramByName(c.provider),c) > program.rank);
+  out.splice(next < 0 ? out.length : next,0,added);
+  return out;
 }
 export function mergeZipCommercialCandidates(base = [], change = {}, state = '') {
   const excluded = new Set(change?.exclude || []);
