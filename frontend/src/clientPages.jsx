@@ -2,20 +2,20 @@ import { useEffect, useState } from 'react';
 import { pageGroupForPath } from './pageGroup.mjs';
 
 const groups = {
-  toolsStudies:{names:['ToolsAndStudies'],load:()=>import('./pages/Tools/ToolsAndStudies').then(m=>({ToolsAndStudies:m.default}))},
-  providerExpansion: {names:['ProviderExpansionPage'], load:()=>import('./pages/Provider/ProviderExpansionPage').then(m=>({ProviderExpansionPage:m.default}))},
-  home: {names:['Home'], load:()=>import('./pages/Home/Home').then(m=>({Home:m.default}))},
-  zip: {names:['ZipPage'], load:()=>import('./pages/Zip/ZipPage').then(m=>({ZipPage:m.default}))},
-  area: {names:['StatePage','CityPage'], load:()=>import('./pages/Area/AreaPages')},
-  neighborhood: {names:['NamedLocalAreaPage'], load:()=>import('./pages/Area/NamedLocalAreaPage').then(m=>({NamedLocalAreaPage:m.default}))},
-  providerCity: {names:['ProviderCityPage'], load:()=>import('./pages/ProviderCity/ProviderCityPage').then(m=>({ProviderCityPage:m.default}))},
-  providerState: {names:['ProviderStatePage'], load:()=>import('./pages/ProviderState/ProviderStatePage').then(m=>({ProviderStatePage:m.default}))},
-  provider: {names:['ProvidersPage','ProviderPage'], load:()=>import('./pages/Provider/ProviderPages')},
-  compare: {names:['ComparePage'], load:()=>import('./pages/Compare/ComparePage').then(m=>({ComparePage:m.default}))},
-  research: {names:['ResearchHome','ResearchArticle'], load:()=>import('./pages/Research/ResearchPages')},
-  static: {names:['TechIndex','TechGuide','InfoPage','NotFound'], load:()=>import('./pages/Static/StaticPages')},
-  explore: {names:['ExplorePage'], load:()=>import('./pages/Explore/ExplorePage').then(m=>({ExplorePage:m.default}))},
-  intent: {names:['IntentPage'], load:()=>import('./pages/Intent/IntentPage').then(m=>({IntentPage:m.default}))},
+  toolsStudies:{names:['ToolsAndStudies'],load:()=>import(/* webpackChunkName: 'fin-route-toolsStudies' */ './pages/Tools/ToolsAndStudies').then(m=>({ToolsAndStudies:m.default}))},
+  providerExpansion: {names:['ProviderExpansionPage'], load:()=>import(/* webpackChunkName: 'fin-route-providerExpansion' */ './pages/Provider/ProviderExpansionPage').then(m=>({ProviderExpansionPage:m.default}))},
+  home: {names:['Home'], load:()=>import(/* webpackChunkName: 'fin-route-home' */ './pages/Home/Home').then(m=>({Home:m.default}))},
+  zip: {names:['ZipPage'], load:()=>import(/* webpackChunkName: 'fin-route-zip' */ './pages/Zip/ZipPage').then(m=>({ZipPage:m.default}))},
+  area: {names:['StatePage','CityPage'], load:()=>import(/* webpackChunkName: 'fin-route-area' */ './pages/Area/AreaPages')},
+  neighborhood: {names:['NamedLocalAreaPage'], load:()=>import(/* webpackChunkName: 'fin-route-neighborhood' */ './pages/Area/NamedLocalAreaPage').then(m=>({NamedLocalAreaPage:m.default}))},
+  providerCity: {names:['ProviderCityPage'], load:()=>import(/* webpackChunkName: 'fin-route-providerCity' */ './pages/ProviderCity/ProviderCityPage').then(m=>({ProviderCityPage:m.default}))},
+  providerState: {names:['ProviderStatePage'], load:()=>import(/* webpackChunkName: 'fin-route-providerState' */ './pages/ProviderState/ProviderStatePage').then(m=>({ProviderStatePage:m.default}))},
+  provider: {names:['ProvidersPage','ProviderPage'], load:()=>import(/* webpackChunkName: 'fin-route-provider' */ './pages/Provider/ProviderPages')},
+  compare: {names:['ComparePage'], load:()=>import(/* webpackChunkName: 'fin-route-compare' */ './pages/Compare/ComparePage').then(m=>({ComparePage:m.default}))},
+  research: {names:['ResearchHome','ResearchArticle'], load:()=>import(/* webpackChunkName: 'fin-route-research' */ './pages/Research/ResearchPages')},
+  static: {names:['TechIndex','TechGuide','InfoPage','NotFound'], load:()=>import(/* webpackChunkName: 'fin-route-static' */ './pages/Static/StaticPages')},
+  explore: {names:['ExplorePage'], load:()=>import(/* webpackChunkName: 'fin-route-explore' */ './pages/Explore/ExplorePage').then(m=>({ExplorePage:m.default}))},
+  intent: {names:['IntentPage'], load:()=>import(/* webpackChunkName: 'fin-route-intent' */ './pages/Intent/IntentPage').then(m=>({IntentPage:m.default}))},
 };
 const loaded = new Map(), pending = new Map();
 function loadGroup(group) {

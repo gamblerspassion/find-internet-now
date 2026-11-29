@@ -1,3 +1,4 @@
+import {pageGroupForPath} from '../pageGroup.mjs';
 import {TOOL_PATHS} from "../content/consumerTools.mjs";
 import {STUDY_PATHS} from "../content/originalBroadbandStudies.mjs";
 import {PROVIDER_EXPANSION_PATHS} from "../content/providerExpansion.mjs";
@@ -103,5 +104,5 @@ export async function render(url) {
       </StaticRouter>
     </HeadContext.Provider>,
   );
-  return { html, head, preload: resourceCache.snapshot(), notFound };
+  return { html, head, preload: resourceCache.snapshot(), notFound, routeGroup:pageGroupForPath(url.split("?")[0]) };
 }

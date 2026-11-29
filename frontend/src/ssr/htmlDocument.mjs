@@ -1,10 +1,13 @@
 import {homeHeroMobile,homeHeroDesktop} from "../content/homeHeroImages.mjs";
+import {ROUTE_PRELOAD_ID,serializeRoutePreload} from '../data/client/routePreload.mjs';
+import {applyRouteDeliveryHints} from './routeDeliveryHints.mjs';
 /** Shared HTML assembly for both static prerender and on-demand SSR.
  * Page content comes from the existing React render, never a crawler-only template.
  */
 const escapeAttribute = (value = '') => String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const attr = (tag, name) => tag.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`,'i'))?.slice(1).find(v=>v!==undefined)?.toLowerCase();
-export function renderHtmlDocument(template, {html, head, preload}) {
+export function renderHtmlDocument(template, {html, head, preload, routeGroup}) {
+  template=applyRouteDeliveryHints(template,routeGroup);
   if(typeof html!=='string'||!html.trim()||!head?.title?.trim()||!head?.description?.trim()) throw new Error('Incomplete server-rendered page');
   const root=/<div\s+id=(?:"root"|'root')\s*>\s*<\/div>/i;
   const title=/<title\b[^>]*>[\s\S]*?<\/title>/gi;
@@ -21,6 +24,6 @@ export function renderHtmlDocument(template, {html, head, preload}) {
   const heroHints=html.includes('data-testid="home-static-map-image"')
     ? [homeHeroMobile,homeHeroDesktop].map(i=>`<link rel="preload" as="image" media="${safe(i.media)}" imagesrcset="${safe(i.srcSet)}" imagesizes="${safe(i.sizes)}" fetchpriority="high">`).join(''):'';
   const withHints=document.replace(/<\/head\s*>/i,()=>mapHints+heroHints+'</head>');
-  const data=JSON.stringify(preload||{}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-  return withHints.replace(root,()=>`<div id="root">${html}</div><script>window.__FIN_PRELOAD__=${data}</script>`);
+  const data=serializeRoutePreload(preload);
+  return withHints.replace(root,()=>`<div id="root">${html}</div><script id="${ROUTE_PRELOAD_ID}" type="application/json">${data}</script>`);
 }

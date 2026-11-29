@@ -8,14 +8,7 @@ import { cityProgramLogo } from "@/content/cityOfferBranding.mjs";
 import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
 import { getPartnerPublishedSpeedMbps, getPartnerCardHeadline } from "@/data/commercial/currentPartnerPriceGuide.mjs";
 
-const primaryTechnology = (technologies = []) => {
-  if (technologies.includes("fiber")) return "Fiber internet";
-  if (technologies.includes("cable")) return "Cable internet";
-  if (technologies.includes("fixed_wireless")) return "Wireless internet";
-  if (technologies.includes("satellite")) return "Satellite internet";
-  if (technologies.includes("dsl")) return "DSL internet";
-  return "Internet service";
-};
+import { providerCardTechnology, providerCardTechnologyLabel } from "@/content/providerCardTechnology.mjs";
 
 /** Source-backed shopping row. FCC-only records are research, not orderable offers. */
 export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel", zip = "", state = "", intent = "", researchOnly = false, leading = false, collapsed = false }) {
@@ -29,7 +22,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
   const price = providerPriceSummary(option, state, researchOnly);
   const currentPrice = price && !price.historical && (!researchOnly || price.informationalOnly) ? price : null;
   const wirelessBenefit = !researchOnly ? wirelessPartnerMerchandising(option.partnerProgram?.id) : null;
-  const dslBenefit = !researchOnly && option.commercialTechnology === "dsl" ? getPartnerCardHeadline(option.partnerProgram?.id,"dsl",null) : null;
+  const dslBenefit = !researchOnly && providerCardTechnology(option,researchOnly) === "dsl" ? getPartnerCardHeadline(option.partnerProgram?.id,"dsl",null) : null;
   const eligible = !researchOnly && Boolean(option.partnerCandidate || option.offer?.sellable === true || option.checkoutHref);
   const choose = () => {
     if (!option.candidateOnly) onSelect?.(id, true);
@@ -43,7 +36,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       <span className="fin-premium-logo"><ProviderMark profile={option.partnerProgram ? { ...option.profile, id: option.consumerBrandId || option.partnerProgram.brandId || id, name, logoUrl: cityProgramLogo(option.partnerProgram) || option.profile?.logoUrl } : option.consumerBrandId ? { ...option.profile, id: option.consumerBrandId, name } : option.profile} name={name} size="hero" /></span>
       <span className="fin-results-provider-labels">
         <span className="fin-results-provider-name" title={name}>{name}</span>
-        <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : primaryTechnology(option.networks?.length ? [[...option.networks].sort((a,b)=>(b.reportedCoveragePct??-1)-(a.reportedCoveragePct??-1))[0].technology] : option.commercialTechnology ? [option.commercialTechnology] : option.technologies))}</span>
+        <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : providerCardTechnologyLabel(option,researchOnly))}</span>
 
         {eligible && leading && <span className="fin-results-provider-featured"><CheckCircle2 size={12} aria-hidden="true" /> Featured</span>}
       </span>

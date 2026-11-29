@@ -31,6 +31,7 @@ import { getStateCityDirectory } from "./adapters/stateCityDirectoryAdapter.mjs"
 import { getVerifiedZipAreaLinks } from "./adapters/locationDiscoveryAdapter.mjs";
 import { getNationalZipDisposition } from "./adapters/nationalZipDispositionAdapter.mjs";
 import { getJson } from "./client/http";
+import {projectZipConsumerBrands} from './client/zipBrandProjection.mjs';
 import { joinUrl, siteConfig } from "../config/site";
 import { getMarketByZip, getMarketOffers, getProviderRegistry, getLookupIndex, listProviders, listResearchArticles, getResearchArticle, getStateOverview, getCityOverview, getProvider, marketData } from "../data";
 
@@ -87,7 +88,8 @@ export const loaders = {
       const ids = market.status === "success" || market.status === "partial"
         ? [...new Set(market.data.networks.map(n => n.providerId))] : [];
       const registry = Object.fromEntries(ids.filter(id => allProviders[id]).map(id => [id, allProviders[id]]));
-      return scopeZipMarketingResult({ market, offers, registry, blueprint, commercialCandidates, shoppingIntelligence, consumerBrands, editorialDecision, zipDisposition, mappedAreaLinks },zip);
+      const scoped=scopeZipMarketingResult({ market, offers, registry, blueprint, commercialCandidates, shoppingIntelligence, consumerBrands, editorialDecision, zipDisposition, mappedAreaLinks },zip);
+      return {...scoped,consumerBrands:projectZipConsumerBrands(scoped.consumerBrands,scoped.market.data.networks)};
     },
   }),
   state: (st) => ({ key: `state:${st}`, load: async () => {

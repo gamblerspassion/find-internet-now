@@ -7,6 +7,7 @@ import App from "@/App";
 import { prepareClientPages } from "@/clientPages";
 import PilotDocumentNavigation from "./delivery/PilotDocumentNavigation";
 import { resourceCache, registerCoverageLayer } from "@/data";
+import {readRoutePreload} from './data/client/routePreload.mjs';
 import { setMapEngine } from "@/components/map/engine/override.mjs";
 
 // Preview instrumentation is not part of a production shopping page.
@@ -18,8 +19,9 @@ if (process.env.NODE_ENV === "development") {
   document.head.appendChild(preview);
 }
 
-// Hydration: prerendered pages embed the exact data used to render them.
-resourceCache.seed(window.__FIN_PRELOAD__);
+// Hydration uses inert JSON and preserves the completed server document.
+// Legacy HTML remains supported during a version transition.
+let routePreload;
 
 // Integration hooks for the existing FIN map engine / data QA (see DATA_INTEGRATION.md).
 window.FIN = { registerCoverageLayer, setMapEngine };
@@ -28,6 +30,9 @@ const rootEl = document.getElementById("root");
 async function start() {
   try {
     const pages = await prepareClientPages(window.location.pathname);
+    if(routePreload===undefined)routePreload=readRoutePreload(document,window);
+    if(rootEl.hasChildNodes()&&!routePreload)throw Error('Missing server route data');
+    resourceCache.seed(routePreload);
     const tree = (
       <React.StrictMode>
         <BrowserRouter>
@@ -35,7 +40,7 @@ async function start() {
         </BrowserRouter>
       </React.StrictMode>
     );
-    if (rootEl.hasChildNodes() && window.__FIN_PRELOAD__) ReactDOM.hydrateRoot(rootEl, tree);
+    if (rootEl.hasChildNodes() && routePreload) ReactDOM.hydrateRoot(rootEl, tree);
     else ReactDOM.createRoot(rootEl).render(tree);
   } catch {
     // Preserve readable server HTML when a route chunk is temporarily unreachable.

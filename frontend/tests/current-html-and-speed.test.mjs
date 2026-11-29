@@ -17,8 +17,8 @@ test('shared HTML renderer emits one authoritative metadata set, literal pricing
  assert.equal((document.match(/property="og:title"/gi)||[]).length,1);
  assert.match(document,/content="index,follow"/);assert.match(document,/\$&amp; \$` \$' &lt;fast&gt;/);
  assert.ok(document.includes(html));assert.ok(document.includes('/app.js'));assert.ok(document.includes('name="viewport"'));
- const script=document.match(/<script>(window\.__FIN_PRELOAD__=[\s\S]*?)<\/script>/)[1];
- const ctx={window:{}};vm.runInNewContext(script,ctx);assert.equal(JSON.stringify(ctx.window.__FIN_PRELOAD__),JSON.stringify(preload));assert.ok(!script.includes('</script>'));
+ const script=document.match(/<script id="fin-route-preload" type="application\/json">([\s\S]*?)<\/script>/)[1];
+ assert.equal(JSON.stringify(JSON.parse(script)),JSON.stringify(preload));assert.ok(!script.includes('</script>'));
 });
 test('staging HTML cannot inherit index metadata; missing page data or broken root fails closed',()=>{
  const html=renderHtmlDocument(shell,{html:'<h1>Local internet</h1>',head:{...head,canonical:'',noindex:true},preload:{}});
@@ -52,7 +52,7 @@ test('all locked route families resolve to the correct initial browser chunk',()
 test('browser only imports page modules on demand; server retains synchronous rendering with the same routes',()=>{
  const app=source('src/App.js'),client=source('src/clientPages.jsx'),server=source('src/ssr/pageComponents.js'),entry=source('src/index.js');
  assert.doesNotMatch(app,/from ["'][^"']*\/pages\//);assert.match(client,/await loadGroup\(group\)/);assert.match(client,/id===group\?first\[name\]:deferredPage/);
- assert.equal((client.match(/import\('\.\/pages\//g)||[]).length,14);
+ assert.equal((client.match(/import\(\/\* webpackChunkName: 'fin-route-[A-Za-z]+' \*\/ '\.\/pages\//g)||[]).length,14);
  assert.match(client,/toolsStudies:.*ToolsAndStudies/);
  assert.match(server,/import ToolsAndStudies from/);
  assert.match(client,/providerExpansion:.*ProviderExpansionPage/);

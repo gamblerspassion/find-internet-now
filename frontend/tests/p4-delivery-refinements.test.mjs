@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {providerCardTechnologyLabel} from '../src/content/providerCardTechnology.mjs';
+import {projectZipConsumerBrands} from '../src/data/client/zipBrandProjection.mjs';
+import {serializeRoutePreload,readRoutePreload} from '../src/data/client/routePreload.mjs';
+import {applyRouteDeliveryHints} from '../src/ssr/routeDeliveryHints.mjs';
+import RouteDeliveryAssetsPlugin from '../plugins/route-delivery-assets.cjs';
+const mixed={networks:[{providerId:'a',technology:'dsl',reportedCoveragePct:96},{providerId:'a',technology:'fiber',reportedCoveragePct:30}]};
+test('fiber service label is independent of dominant reported DSL',()=>{for(const id of ['att-fiber','t-mobile-fiber','verizon-fios'])assert.equal(providerCardTechnologyLabel({...mixed,partnerProgram:{id},commercialTechnology:'dsl'}),'Fiber internet');});
+test('wireless and satellite service identities are not conflated with wired reports',()=>{for(const id of ['att-internet-air','t-mobile-home-internet','verizon-5g-home'])assert.equal(providerCardTechnologyLabel({...mixed,partnerProgram:{id}}),'Wireless internet');assert.equal(providerCardTechnologyLabel({...mixed,partnerProgram:{id:'starlink'}}),'Satellite internet');});
+test('flexible commercial products use selected technology; research retains strongest reported network',()=>{assert.equal(providerCardTechnologyLabel({...mixed,commercialTechnology:'fiber'}),'Fiber internet');assert.equal(providerCardTechnologyLabel({...mixed,commercialTechnology:'fiber'},true),'DSL internet');assert.equal(providerCardTechnologyLabel({technologies:['cable']},true),'Cable internet');assert.equal(mixed.networks[0].technology,'dsl');});
+test('ZIP projection preserves all brand names, local duplicate matches, field order and source',()=>{const brands={a:{name:'A',operator_ids:['x','y','z'],service_note:'Keep'},b:{name:'B',operator_ids:['z','other']},c:{name:'C',operator_ids:['none']}};const before=JSON.stringify(brands);const result=projectZipConsumerBrands(brands,[{providerId:'z'}]);assert.deepEqual(result,{a:{name:'A',operator_ids:['z'],service_note:'Keep'},b:{name:'B',operator_ids:['z']},c:{name:'C',operator_ids:[]}});assert.equal(JSON.stringify(brands),before);assert.ok(JSON.stringify(result).length<before.length);});
+test('inert JSON round-trips special characters and refuses malformed payload',()=>{const d={'zip:45240':{text:'</script><script>bad()</script> $& \u2028\u2029',n:42,list:[null,false,0]}};const s=serializeRoutePreload(d);assert.ok(!s.includes('</script>'));assert.deepEqual(JSON.parse(s),d);assert.deepEqual(readRoutePreload({getElementById:()=>({textContent:s})},{}),d);assert.throws(()=>readRoutePreload({getElementById:()=>({textContent:'{'})},{}));});
+test('old SSR HTML and normal client-only pages remain supported',()=>{const doc={getElementById:()=>null};assert.deepEqual(readRoutePreload(doc,{__FIN_PRELOAD__:{x:1}}),{x:1});assert.equal(readRoutePreload(doc,{}),null);assert.throws(()=>readRoutePreload(doc,{__FIN_PRELOAD__:[] }));});
+
+test('route assets are selected from the current build only, and duplicate/unsafe/other-family links are excluded',()=>{
+ const groups={zip:['/static/js/zip.123.js','/static/css/zip.123.css','/static/js/zip.123.js','/static/js/main.js','//bad.test/static/js/evil.js'],home:['/static/js/home.js']};
+ const shell='<head><script src="/static/js/main.js"></script><!--FIN_ROUTE_ASSETS:'+JSON.stringify(groups)+'--></head>';
+ const html=applyRouteDeliveryHints(shell,'zip');assert.match(html,/rel="preload" as="script" href="\/static\/js\/zip.123.js"/);assert.match(html,/rel="stylesheet" href="\/static\/css\/zip.123.css"/);assert.equal(html.split('/static/js/zip.123.js').length-1,1);assert.doesNotMatch(html,/home.js|bad.test|FIN_ROUTE_ASSETS/);assert.equal(html.split('/static/js/main.js').length-1,1);assert.doesNotMatch(applyRouteDeliveryHints(shell,'unknown'),/zip.123|FIN_ROUTE_ASSETS/);assert.equal(applyRouteDeliveryHints('<head></head>','zip'),'<head></head>');
+});
+test('build plugin extracts actual chunk-group files and preserves template',()=>{
+ let install,process,updated;const compiler={hooks:{thisCompilation:{tap:(_,fn)=>install=fn}},webpack:{Compilation:{PROCESS_ASSETS_STAGE_REPORT:5000},sources:{RawSource:class{constructor(v){this.v=v}source(){return this.v}}}}};
+ new RouteDeliveryAssetsPlugin().apply(compiler);const groups=new Map([['fin-route-zip',{getFiles:()=>['static/js/zip.123.js','static/css/zip.123.css','static/js/absent.js','static/js/zip.js.map']}]]);const existing=new Set(['static/js/zip.123.js','static/css/zip.123.css']);
+ install({hooks:{processAssets:{tap:(_,fn)=>process=fn}},outputOptions:{publicPath:'/'},namedChunkGroups:groups,getAsset:f=>f==='index.html'?{source:{source:()=>'<head><title>original</title></head>'}}:existing.has(f)?{}:null,updateAsset:(f,asset)=>{assert.equal(f,'index.html');updated=asset.source()}});process();assert.match(updated,/<title>original<\/title>/);assert.match(updated,/FIN_ROUTE_ASSETS/);assert.doesNotMatch(updated,/absent|js.map/);assert.match(applyRouteDeliveryHints(updated,'zip'),/zip.123.css/);
+});

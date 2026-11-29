@@ -123,6 +123,8 @@ let webpackConfig = {
         ],
       };
 
+      // Build-time route asset map; no new runtime requests or dependencies.
+      if (!isDevServer) webpackConfig.plugins.push(new (require('./plugins/route-delivery-assets.cjs'))());
       // Add health check plugin to webpack if enabled
       if (config.enableHealthCheck && healthPluginInstance) {
         webpackConfig.plugins.push(healthPluginInstance);
