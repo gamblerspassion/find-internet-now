@@ -9,8 +9,10 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {assertPublicationBuild} from './check-phase7-publication.mjs';
 import {releaseCrawlerFiles} from './publication-release.mjs';
+import {clearGeneratedGuard,installHosting} from './install-static-hosting.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+clearGeneratedGuard();
 const data=path.join(root,'public','data');
 const temp=path.join(root,`.data-during-build-${process.pid}`);
 // The stash is a sibling of public/, not inside public/: CRA copies public/ to build/.
@@ -47,5 +49,6 @@ if(release){
 // Publish only the exact reviewed release; staging never emits a sitemap.
 for(const name of fs.readdirSync(path.join(root,'build')))if(/^sitemap(?:-[a-z0-9-]+)?\.xml$/.test(name))fs.rmSync(path.join(root,'build',name),{force:true});
 for(const [name,content] of Object.entries(releaseCrawlerFiles(release)))fs.writeFileSync(path.join(root,'build',name),content);
+installHosting();
 const htmlSize=fs.statSync(path.join(root,'build','index.html')).size;
-console.log(`National build succeeded. Browser shell ${htmlSize} bytes, source data served separately, SSR function bundled.`);
+console.log(`National build succeeded. Initial HTML ${htmlSize} bytes, source data served separately, SSR function bundled.`);
