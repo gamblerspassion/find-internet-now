@@ -2,6 +2,8 @@ import { correctSpectrumTechnology, localCandidateAllowed } from "../../content/
 import type { MarketViewModel, ReportedNetwork } from "../../types/market";
 import { getProgramForCandidate, getPublicCheckoutHref, getProgramByName } from "../commercial/partnerCatalog.mjs";
 import { candidateRank, commercialTechnology } from "../commercial/allSpeedMarketPolicy.mjs";
+import { serviceReach,compareFeaturedReach } from "../../content/featuredCoverage.mjs";
+import { providerCardTechnology } from "../../content/providerCardTechnology.mjs";
 import type { CommercialOffer, MarketOffers } from "../../types/offer";
 import type { ProviderProfile, Technology } from "../../types/provider";
 
@@ -14,6 +16,7 @@ export interface ProviderOption {
   maxDownMbps: number | null;
   maxUpMbps: number | null;
   reportedCoveragePct: number | null;
+  commercialReportedCoveragePct?: number | null;
   offer: CommercialOffer | null;
   featured: boolean;
   partnerCandidate?: boolean;
@@ -90,10 +93,11 @@ export function buildProviderOptions(
       checkoutHref: partnerProgram ? getPublicCheckoutHref(partnerProgram, partner) : null,
     };
   });
+  for(const o of opts)o.commercialReportedCoveragePct=market.dataStatus==="DIRECT"&&!market.isFixture?serviceReach(o.networks,providerCardTechnology(o)):null;
   // One unified featured list. Candidate-only rows use the same existing card;
   // no separate block may put low-tier DSL ahead of the Starlink handoff.
   const represented = new Set<string>();
-  for (const option of [...opts].sort((a,b)=>(b.reportedCoveragePct ?? -1)-(a.reportedCoveragePct ?? -1))) {
+  for (const option of [...opts].sort((a,b)=>(b.commercialReportedCoveragePct ?? -1)-(a.commercialReportedCoveragePct ?? -1))) {
     const id = option.partnerProgram?.id;
     if (!id) continue;
     if (represented.has(id)) {
@@ -110,7 +114,7 @@ export function buildProviderOptions(
     const technology = commercialTechnology(c.technology);
     const technologies = technology ? [technology as Technology] : [];
     opts.push({providerId:`candidate:${p.id}`,consumerBrandId:p.brandId,name:p.name,profile:null,networks:[],technologies,
-      maxDownMbps:null,maxUpMbps:null,reportedCoveragePct:null,offer:null,featured:false,partnerCandidate:true,
+      maxDownMbps:null,maxUpMbps:null,reportedCoveragePct:null,commercialReportedCoveragePct:null,offer:null,featured:false,partnerCandidate:true,
       partnerCandidateName:p.name,partnerPriority:candidateRank(p,c),partnerProgram:p,checkoutHref,
       commercialTechnology:technology,candidateOnly:true,commercialCandidate:c});
     represented.add(p.id);
@@ -128,5 +132,5 @@ export function buildProviderOptions(
     if (wireless) return o.consumerBrandId ? 4 : 5;
     return o.consumerBrandId ? 6 : 7;
   };
-  return opts.sort((a,b) => category(a)-category(b) || (a.partnerCandidate && b.partnerCandidate ? 0 : Number(b.featured)-Number(a.featured)) || (a.partnerPriority ?? Number.MAX_SAFE_INTEGER)-(b.partnerPriority ?? Number.MAX_SAFE_INTEGER) || (b.reportedCoveragePct ?? -1)-(a.reportedCoveragePct ?? -1) || a.name.localeCompare(b.name));
+  return opts.sort((a,b) => category(a)-category(b) || (a.partnerCandidate && b.partnerCandidate ? compareFeaturedReach(a,b) : Number(b.featured)-Number(a.featured)) || (a.partnerPriority ?? Number.MAX_SAFE_INTEGER)-(b.partnerPriority ?? Number.MAX_SAFE_INTEGER) || (b.reportedCoveragePct ?? -1)-(a.reportedCoveragePct ?? -1) || a.name.localeCompare(b.name));
 }

@@ -520,3 +520,6 @@
 }
 /* Native hidden state must win over any author display:grid declaration. */
 .fin-map-hero .fin-premium-card[hidden]{display:none!important}
+
+/* Coverage stays in the existing connection-type label. */
+.fin-coverage-inline{font:inherit;font-weight:700;white-space:nowrap;display:inline}

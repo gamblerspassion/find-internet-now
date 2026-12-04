@@ -74,7 +74,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
             <div className="fin-city-hero-offer-info fin-results-provider-labels min-w-0">
               {featured && <span className="fin-city-hero-featured-badge" data-testid="city-featured-provider-badge">✦ FEATURED</span>}
               <h3 className="fin-results-provider-name">{program.name}</h3>
-              <span className="fin-results-provider-kind">{display.serviceType}</span>
+              <span className="fin-results-provider-kind">{display.serviceType}{program.coverageText&&<span className="fin-coverage-inline" title="Reported local footprint; ZIP counts are not household coverage"> · {program.coverageText}</span>}</span>
               
             </div>
           </div>
@@ -107,7 +107,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
           style={providerBrandCssVars(program.brandId)} data-testid={`city-program-${program.id}`}>
           <div className="flex items-center gap-3"><ProviderMark profile={{id:program.brandId,name:program.name,logoUrl:cityProgramLogo(program)}} size="hero" />
             <div><h3 className="font-display text-lg font-extrabold text-ink">{program.name}</h3>
-              <p className="text-xs text-slate">{program.zips.length} associated ZIP {program.zips.length === 1 ? 'area' : 'areas'}</p></div>
+              <p className="text-xs text-slate">{program.zips.length} associated ZIP {program.zips.length === 1 ? 'area' : 'areas'}{program.coverageText&&<span className="fin-coverage-inline"> · {program.coverageText}</span>}</p></div>
           </div>
           <div className="mt-4 flex-1 space-y-2">{plans.length ? plans.map(plan =>
             <button key={plan.planId} onClick={() => onChoose(selected,plan.planId)} className="block w-full rounded-lg border border-line bg-ice p-3 text-left hover:border-electric">

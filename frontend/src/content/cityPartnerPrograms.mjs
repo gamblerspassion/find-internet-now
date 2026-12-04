@@ -3,9 +3,10 @@
  * A SINGLE program and a SINGLE ZIP are valid inputs.
  */
 import { getProgramById } from '../data/commercial/partnerCatalog.mjs';
+import { rankAreaPrograms } from './featuredCoverage.mjs';
 import { candidateRank, commercialTechnology, technologyPriority, paidProgramInScope } from '../data/commercial/allSpeedMarketPolicy.mjs';
 
-export function selectCityPartnerPrograms(partnerCityEvidence = {}, associatedZips = [], state = '') {
+export function selectCityPartnerPrograms(partnerCityEvidence = {}, associatedZips = [], state = '', networkRows = null) {
   const allowedZips = new Set(associatedZips.map(z => String(typeof z === 'string' ? z : z?.zip || ''))
     .filter(z => /^\d{5}$/.test(z)));
   const result = new Map();
@@ -37,5 +38,6 @@ export function selectCityPartnerPrograms(partnerCityEvidence = {}, associatedZi
     for(const row of partnerCityEvidence.spectrum||[]){const tech=commercialTechnology(row.technology);if(row.programId==='spectrum'&&counts[tech])for(const z of row.zips||[])if(allowedZips.has(String(z)))counts[tech].add(String(z));}
     if(counts.cable.size||counts.fiber.size)spectrum.technology=counts.fiber.size>counts.cable.size?'fiber':'cable';
   }
-  return [...result.values()].sort((a,b)=>a.rank-b.rank || a.name.localeCompare(b.name));
+  const ranked=[...result.values()].sort((a,b)=>a.rank-b.rank || a.name.localeCompare(b.name));
+  return networkRows===null?ranked:rankAreaPrograms(ranked,networkRows,associatedZips);
 }

@@ -9,6 +9,7 @@ import { providerBrandCssVars } from "@/content/providerVisualTheme.mjs";
 import { getPartnerPublishedSpeedMbps, getPartnerCardHeadline } from "@/data/commercial/currentPartnerPriceGuide.mjs";
 
 import { providerCardTechnology, providerCardTechnologyLabel } from "@/content/providerCardTechnology.mjs";
+import { coverageLabel } from "@/content/featuredCoverage.mjs";
 
 /** Source-backed shopping row. FCC-only records are research, not orderable offers. */
 export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel", zip = "", state = "", intent = "", researchOnly = false, leading = false, collapsed = false }) {
@@ -24,6 +25,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
   const wirelessBenefit = !researchOnly ? wirelessPartnerMerchandising(option.partnerProgram?.id) : null;
   const dslBenefit = !researchOnly && providerCardTechnology(option,researchOnly) === "dsl" ? getPartnerCardHeadline(option.partnerProgram?.id,"dsl",null) : null;
   const eligible = !researchOnly && Boolean(option.partnerCandidate || option.offer?.sellable === true || option.checkoutHref);
+  const coverage=eligible?coverageLabel(option.commercialReportedCoveragePct):"";
   const choose = () => {
     if (!option.candidateOnly) onSelect?.(id, true);
     shopEvent("provider_selected", { providerId: id, programId: option.partnerProgram?.id || "", zip, state, page: "zip-results" });
@@ -36,7 +38,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       <span className="fin-premium-logo"><ProviderMark profile={option.partnerProgram ? { ...option.profile, id: option.consumerBrandId || option.partnerProgram.brandId || id, name, logoUrl: cityProgramLogo(option.partnerProgram) || option.profile?.logoUrl } : option.consumerBrandId ? { ...option.profile, id: option.consumerBrandId, name } : option.profile} name={name} size="hero" /></span>
       <span className="fin-results-provider-labels">
         <span className="fin-results-provider-name" title={name}>{name}</span>
-        <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : providerCardTechnologyLabel(option,researchOnly))}</span>
+        <span className="fin-results-provider-kind">{wirelessBenefit?.serviceType || (dslBenefit ? "Home internet" : providerCardTechnologyLabel(option,researchOnly))}{coverage&&<span className="fin-coverage-inline" title="Reported coverage for this service; confirm availability by address"> · {coverage}</span>}</span>
 
         {eligible && leading && <span className="fin-results-provider-featured"><CheckCircle2 size={12} aria-hidden="true" /> Featured</span>}
       </span>

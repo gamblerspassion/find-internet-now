@@ -94,9 +94,9 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
   // independently: approved local page if available, provider overview otherwise.
   const cityBrandSelection = kind !== 'city' ? {brands: [], mode: 'none'}
     : selectCityShoppingBrands(cityBrands);
-  const cityPrograms = kind === 'city' ? selectCityPartnerPrograms(partnerCityEvidence, overview.zips, overview.state) : [];
+  const cityPrograms = kind === 'city' ? selectCityPartnerPrograms(partnerCityEvidence, overview.zips, overview.state,localNetworkRows) : [];
   const activeCityPrograms = kind === 'city' && selectedZip
-    ? selectCityPartnerPrograms(partnerCityEvidence, [selectedZip], overview.state) : cityPrograms;
+    ? selectCityPartnerPrograms(partnerCityEvidence, [selectedZip], overview.state,localNetworkRows) : cityPrograms;
   const localRank = id => partnerCityEvidence[id]?.[0]?.rank ?? 1000;
   const localBrands = [...cityBrandSelection.brands].sort((a,b) =>
     localRank(a.brand_id) - localRank(b.brand_id) ||

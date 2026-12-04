@@ -39,7 +39,7 @@ export function ProviderList({ options, onCheck, scope = "panel", showFilters = 
     {anyFeatured && <h2 className="fin-results-list-heading" data-testid={`${scope}-partner-heading`}><span className="fin-results-heading-star">★</span> Featured providers <span className="fin-local-result-badge">{featured.length}</span></h2>}
     {shownFeatured.length > 0 && <div className="fin-results-cards" data-testid={`${scope}-featured-cards`}>
       {featured.map((o, index) => <ProviderCard key={o.providerId} option={o} scope={scope} active={selection.providerId === o.providerId}
-        onSelect={selectProvider} onCheck={onCheck} zip={zip} state={state} intent={intent} leading={o.providerId === options.find(isOrderable)?.providerId} collapsed={index >= shownFeatured.length} />)}
+        onSelect={selectProvider} onCheck={onCheck} zip={zip} state={state} intent={intent} leading={o.providerId === featured[0]?.providerId} collapsed={index >= shownFeatured.length} />)}
     </div>}
     {shownFeatured.length < featured.length && <button type="button" className="fin-results-show-more" onClick={() => setExtraVisible(n => nextProviderExtraCount(n, featured.length, baseLimit))}
       aria-expanded={shownFeatured.length === featured.length} data-testid={`${scope}-show-more-providers`}>Show more featured providers ({featured.length - shownFeatured.length})</button>}

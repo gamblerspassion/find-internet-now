@@ -70,7 +70,7 @@ export default function NamedLocalAreaPage() {
   const focusZip=zip=>{const next=new URLSearchParams(searchParams);if(zip&&areaZips.includes(zip))next.set('zip',zip);else next.delete('zip');setSearchParams(next,{preventScrollReset:true});};
   // A historic ZIP/city relationship cannot authorize offers in a different municipality.
   const visibleZipFindings=a.zipResearch.filter(f=>(!scopedZip||f.zip===scopedZip)&&localReportVisible(f,f.zip));
-  const programs=(outsideParentCity || separateCensusPlace || historicMergedCommunity) ? [] : selectCityPartnerPrograms(res.data.partnerCityEvidence,(scopedZip?[scopedZip]:areaZips).map(zip=>({zip})),a.state);
+  const programs=(outsideParentCity || separateCensusPlace || historicMergedCommunity) ? [] : selectCityPartnerPrograms(res.data.partnerCityEvidence,(scopedZip?[scopedZip]:areaZips).map(zip=>({zip})),a.state,res.data.localNetworkRows||[]);
   const crumbs=[{label:'Home',href:'/'},{label:stateName(a.state),href:`/internet/${a.state.toLowerCase()}`},
     {label:separateCensusPlace?`${a.parentCity} region`:outsideParentCity?`${contextualParentCity} area`:a.parentCity,href:contextualParentCityUrl},{label:a.name,href:path}];
   const openPlan=(p,planId)=>setRequest({open:true,program:p,planId});
