@@ -1,5 +1,6 @@
 import { siteConfig, joinUrl } from "../../config/site";
 import { getJsonOrNull } from "../client/http";
+import {retryData} from "../client/retryData.mjs";
 import { isZip } from "../schemas/guards";
 import { mergeZipCommercialCandidates, expandXfinityFootprint } from "../commercial/allSpeedMarketPolicy.mjs";
 
@@ -24,25 +25,21 @@ export interface CommercialCandidates {
   city: string;
   candidates: CommercialCandidate[];
 }
-const cache = new Map<string, Promise<any>>();
+// Shared bounded HTTP cache owns successful requests.
 
 export async function getCommercialCandidates(zip: string, market?: any): Promise<CommercialCandidates> {
   const empty = { state: "", city: "", candidates: [] };
   if (!isZip(zip)) return empty;
   const prefix = zip.slice(0, 3);
-  if (!cache.has(prefix)) {
-    const url = joinUrl(siteConfig.marketDataBaseUrl, `commercial-candidates/${prefix}.json`);
-    const p = getJsonOrNull<any>(url).catch(() => null);
-    cache.set(prefix, p);
-  }
-  const j = await cache.get(prefix);
+  const [j,delta]=await Promise.all([retryData(()=>getJsonOrNull<any>(joinUrl(siteConfig.marketDataBaseUrl,`commercial-candidates/${prefix}.json`))),retryData(()=>getJsonOrNull<any>(joinUrl(siteConfig.marketDataBaseUrl,`commercial/all-speed/zip/${prefix}.json`)))]);
+  if(j!==null&&(j?.schema!=="fin-commercial-candidates-v1"||!j.markets))throw Error("Invalid commercial candidate data");
+  if(delta!==null&&(delta?.schema!=="fin-all-speed-zip-overlay-v1"||!delta.markets))throw Error("Invalid commercial overlay data");
   const row = j?.schema === "fin-commercial-candidates-v1" ? j.markets?.[zip] : null;
   const candidates = (Array.isArray(row?.candidates) ? row.candidates : []).filter((c: any) =>
     typeof c?.provider === "string" &&
     c.address_qualified === false &&
     ["area_candidate", "territory_review_required", "tracked_link_address_check"].includes(c.status)
   ) as CommercialCandidate[];
-  const delta = await getJsonOrNull<any>(joinUrl(siteConfig.marketDataBaseUrl, `commercial/all-speed/zip/${prefix}.json`)).catch(() => null);
   const change = delta?.schema === 'fin-all-speed-zip-overlay-v1' ? delta.markets?.[zip] : null;
   const state = String(row?.state || change?.state || market?.state || "");
   const direct = market?.zip === zip && market?.state === state && market?.dataStatus === 'DIRECT' && !market.isFixture ? market.networks || [] : [];

@@ -21,12 +21,15 @@ async function decodeResponse(res: Response, url: string): Promise<any> {
 }
 
 const browserFetcher: JsonFetcher = async (url) => {
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
+  try {
+  const res = await fetch(url, { headers: { Accept: "application/json" },signal:controller.signal });
   if (res.status === 404) throw new DataNotFoundError(url);
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const ct = res.headers.get("content-type") || "";
   if (ct.includes("text/html")) throw new Error(`Unexpected HTML data response for ${url}`);
-  return decodeResponse(res, url);
+  return await decodeResponse(res, url);
+  } finally {clearTimeout(timer);}
 };
 
 let fetcher: JsonFetcher = browserFetcher;
@@ -49,7 +52,7 @@ export function getJson<T = any>(url: string): Promise<T> {
     inflight.set(url, hit);
     return hit;
   }
-  const p = fetcher(url).catch((e) => {
+  const p = Promise.resolve().then(()=>fetcher(url)).catch((e) => {
     if (inflight.get(url) === p) inflight.delete(url);
     throw e;
   });

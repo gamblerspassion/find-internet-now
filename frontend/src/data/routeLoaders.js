@@ -31,6 +31,7 @@ import { getStateCityDirectory } from "./adapters/stateCityDirectoryAdapter.mjs"
 import { getVerifiedZipAreaLinks } from "./adapters/locationDiscoveryAdapter.mjs";
 import { getNationalZipDisposition } from "./adapters/nationalZipDispositionAdapter.mjs";
 import { getJson } from "./client/http";
+import {retryData} from "./client/retryData.mjs";
 import {projectZipConsumerBrands} from './client/zipBrandProjection.mjs';
 import { joinUrl, siteConfig } from "../config/site";
 import { getMarketByZip, getMarketOffers, getProviderRegistry, getLookupIndex, listProviders, listResearchArticles, getResearchArticle, getStateOverview, getCityOverview, getProvider, marketData } from "../data";
@@ -42,14 +43,16 @@ async function loadLocalShopping(zips,state,legacy={}) {
   // One state summary rather than repeated large research-shard fetches. Fall back safely for older data deployments.
   const summary=await getJson(joinUrl(siteConfig.marketDataBaseUrl,`local-shopping/${state}.json`)).catch(()=>null);
   const compact=readLocalShoppingIndex(summary,list,state);
-  if(compact)return compact;
+  if(compact&&!compact.missingZips?.length)return compact;
+  const missing=compact?.missingZips||list;
   const brands=await getConsumerBrands();
-  const networks=[], feeds=[];
+  const networks=[...(compact?.localNetworkRows||[])], feeds=[];
   // Bound concurrent shard requests; return only compact display evidence to SSR.
-  for(let i=0;i<list.length;i+=8){
-    const batch=list.slice(i,i+8);
+  for(let i=0;i<missing.length;i+=8){
+    const batch=missing.slice(i,i+8);
     const results=await Promise.all(batch.map(async zip=>{
-      const market=marketData(await getMarketByZip(zip));
+      const loaded=await retryData(async()=>{const r=await getMarketByZip(zip);if(r.status==="error")throw Error("Local market temporarily unavailable: "+zip);return r;});
+      const market=marketData(loaded);
       const data=await getCommercialCandidates(zip,market);
       const candidates=correctSpectrumTechnology(data?.candidates||[],market?.dataStatus==='DIRECT'&&!market.isFixture?market.networks:[]);
       return {zip,market,data:{...data,candidates}};
@@ -57,7 +60,9 @@ async function loadLocalShopping(zips,state,legacy={}) {
     networks.push(...localNetworkRows(results.map(r=>r.market).filter(m=>m?.state===state && !m.isFixture && m.dataStatus==="DIRECT"),brands));
     feeds.push(...results.map(({zip,data})=>({zip,data})));
   }
-  return {localNetworkRows:networks,localShoppingZips:list,partnerCityEvidence:reconcileAreaPrograms(legacy,feeds,state)};
+  const fallback=reconcileAreaPrograms(legacy,feeds,state),existing=compact?.partnerCityEvidence||{};
+  const partnerCityEvidence=Object.fromEntries([...new Set([...Object.keys(existing),...Object.keys(fallback)])].map(id=>[id,[...(existing[id]||[]),...(fallback[id]||[])]]));
+  return {localNetworkRows:networks,localShoppingZips:list,partnerCityEvidence};
 }
 const loadMarkets = async (zips) => (await Promise.all(zips.map(getMarketByZip))).map(marketData).filter(Boolean);
 
