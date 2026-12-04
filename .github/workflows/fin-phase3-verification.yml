@@ -1,0 +1,43 @@
+name: FIN Phase 3 data release verification (no deployment)
+on:
+  push:
+    branches: [fin-release-preparation-2026-12-04]
+permissions:
+  contents: read
+jobs:
+  phase3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify release identity contracts
+        run: node --test tests/public-data-release-identity.test.mjs
+      - name: Audit real national source
+        run: |
+          mkdir -p phase3-evidence
+          FIN_DATA_AUDIT_OUT=phase3-evidence/national-data.json node scripts/verify-national-data.mjs
+      - name: Generate exact public data package and verify Worker routes
+        run: |
+          python3 scripts/prepare-public-r2-release.py --output phase3-evidence/fin-public-data.zip --release "fin-${GITHUB_SHA}"
+          node scripts/verify-public-data-release.mjs > phase3-evidence/source-identity.json
+          node --test tests/data-worker.test.mjs
+      - name: Install dependencies for integrated regression checks
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Integrated tests
+        run: npm test
+      - name: Save source audit and immutable package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fin-phase3-release-evidence
+          path: |
+            frontend/phase3-evidence/
+            frontend/package-lock.json
+          if-no-files-found: warn
+          retention-days: 7

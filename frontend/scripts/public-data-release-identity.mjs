@@ -25,6 +25,8 @@ export function publicDataInventory(root){
  const marketPaths=records.filter(r=>/^markets\/\d{3}\.json$/.test(r.path));
  const lookup=read('lookup/locations.json').zips;
  const zips=new Set(lookup.map(r=>r.zip));
+ const lookupStates=new Map(lookup.map(r=>[r.zip,r.state]));
+ for(const [zip,state] of lookupStates)if(!/^\d{5}$/.test(zip)||! /^[A-Z]{2}$/.test(state))throw Error('Invalid lookup ZIP or state '+zip);
  if(marketPaths.length!==918||lookup.length!==41730||zips.size!==41730)throw Error('National market inventory mismatch');
  const seen=new Set(),states=new Map();
  for(const r of marketPaths){
@@ -32,18 +34,23 @@ export function publicDataInventory(root){
   if(doc.schema!=='signal.market-shard.v1.2'||doc.prefix!==prefix)throw Error('Invalid market shard '+r.path);
   for(const [zip,m] of Object.entries(doc.markets||{})){
    if(!zips.has(zip)||seen.has(zip)||m.zip!==zip||!zip.startsWith(prefix))throw Error('Invalid or duplicate market '+zip);
+   if(m.state!==lookupStates.get(zip))throw Error('Market/lookup state mismatch '+zip);
    seen.add(zip);states.set(zip,m.state);
   }
  }
  if(seen.size!==zips.size)throw Error('Incomplete national market inventory');
  // Compact shopping rows are required for every national ZIP, even when explicitly empty.
- for(const state of new Set(states.values())){
-  const doc=read('local-shopping/'+state+'.json');
-  if(doc.schema!=='fin.local-shopping.v1'||doc.state!==state)throw Error('Invalid compact state '+state);
-  for(const [zip,st] of states)if(st===state){
-   const r=doc.zips?.[zip];if(!r||!Array.isArray(r.n)||!Array.isArray(r.p))throw Error('Missing compact shopping ZIP '+zip);
+ const compactSeen=new Set();
+ const compactFiles=records.filter(r=>/^local-shopping\/[A-Z]{2}\.json$/.test(r.path));
+ for(const {path:relative} of compactFiles){
+  const state=relative.slice(15,17),doc=read(relative);
+  if(doc.schema!=='fin.local-shopping.v1'||doc.state!==state||!doc.zips||Array.isArray(doc.zips))throw Error('Invalid compact state '+state);
+  for(const [zip,r] of Object.entries(doc.zips)){
+   if(states.get(zip)!==state||compactSeen.has(zip)||!r||!Array.isArray(r.n)||!Array.isArray(r.p))throw Error('Unexpected or invalid compact shopping ZIP '+zip);
+   compactSeen.add(zip);
   }
  }
+ if(compactSeen.size!==zips.size)throw Error('Incomplete compact shopping ZIP inventory');
  if(records.length<=11000)throw Error('Incomplete public data families');
  const digest=sha256(records.map(r=>r.path+'\0'+r.sha256+'\n').join(''));
  return {records,identity:{schema:'fin.public-data-identity.v1',source_sha256:digest,source_object_count:records.length,market_shards:918,zip_records:41730}};

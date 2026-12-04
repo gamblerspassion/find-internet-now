@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {configuredDataOrigin,releaseSamples,verifyRemoteRelease,sha256} from '../scripts/public-data-release-identity.mjs';
+const origin='https://data.example.test';
+const data=new Map([['markets/452.json',Buffer.from('{"markets":{}}')],['markets/005.json',Buffer.from('{"markets":{"00501":{}}}')],['research/datasets/fixture.csv',Buffer.from('zip,value\n45202,1\n')]]);
+const inventory={identity:{schema:'fin.public-data-identity.v1',source_sha256:'fixture-digest',source_object_count:data.size,market_shards:918,zip_records:41730},records:[...data].map(([path,b])=>({path,bytes:b.length,sha256:sha256(b)}))};
+const mock=(override={})=>async url=>{const path=new URL(url).pathname.slice(6);if(path==='release-identity.json')return Response.json(override.identity??inventory.identity);if(path==='markets/99999.json')return new Response(null,{status:override.missing??404});const bytes=data.get(path);if(!bytes)return new Response(null,{status:404});return new Response(path===override.corrupt?'corrupted':bytes,{headers:{'content-type':path===override.wrongType?'text/html':path.endsWith('.csv')?'text/csv':'application/json'}});};
+test('browser and SSR data origins must match',()=>{assert.equal(configuredDataOrigin({REACT_APP_MARKET_DATA_BASE_URL:origin+'/data/',FIN_PUBLIC_DATA_ORIGIN:origin}),origin);for(const [browser,server] of [[origin+'/data','https://other.example.test'],[origin,origin],[origin+'/data',origin+'/data'],['http://data.example.test/data',origin],[origin+'/data?x=1',origin]])assert.throws(()=>configuredDataOrigin({REACT_APP_MARKET_DATA_BASE_URL:browser,FIN_PUBLIC_DATA_ORIGIN:server}));});
+test('samples include both critical shards and CSV',()=>assert.equal(releaseSamples(inventory.records).length,3));
+test('remote verification checks identity and actual bytes',async()=>{const audit=await verifyRemoteRelease({origin,inventory,fetcher:mock(),full:true});assert.equal(audit.remote_objects_verified,3);assert.equal(audit.full_remote_verification,true);});
+test('mismatched identity blocks release',async()=>assert.rejects(verifyRemoteRelease({origin,inventory,fetcher:mock({identity:{...inventory.identity,source_sha256:'wrong'}})}),/identity mismatch/));
+test('corrupted bytes block release',async()=>assert.rejects(verifyRemoteRelease({origin,inventory,fetcher:mock({corrupt:'markets/452.json'})}),/bytes mismatch/));
+test('incorrect content type blocks release',async()=>assert.rejects(verifyRemoteRelease({origin,inventory,fetcher:mock({wrongType:'markets/452.json'})}),/content type/));
+test('unknown paths must return 404',async()=>assert.rejects(verifyRemoteRelease({origin,inventory,fetcher:mock({missing:200})}),/does not return 404/));
