@@ -1,7 +1,10 @@
 [build]
-  command = "cd frontend && npm run build:national"
+  command = "npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund && npm --prefix frontend run build:national"
   publish = "frontend/build"
   functions = "netlify/functions"
+  [build.environment]
+    NODE_VERSION = "22.16.0"
+    NPM_VERSION = "10.9.2"
 
 # build-national emits the exact legacy SSR rules by default. Only a verified
 # FIN_STATIC_DELIVERY=1 build emits non-forced document fallbacks; API rules
