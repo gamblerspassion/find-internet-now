@@ -117,5 +117,8 @@ test('old customer checkout, ZIP pages and mapping source files are not targeted
  assert.match(page,/eligibleAlternativeSet\.has\(a\.brand_id\)/);
  assert.match(page,/OnlineRequestDialog/);
  assert.match(cityPage,/areaLocalMeta\(overview, kind\)/);
- assert.match(loader,/source.*original|return scopeZipMarketingResult/);
+ // ZIP scoping must still precede the payload-only national brand projection.
+ const zipLoader=loader.slice(loader.indexOf('  zip: (zip)'),loader.indexOf('  state: (st)'));
+ assert.match(zipLoader,/const scoped=scopeZipMarketingResult\(\{ market, offers, registry, blueprint, commercialCandidates, shoppingIntelligence, consumerBrands, editorialDecision, zipDisposition, mappedAreaLinks \},zip\);/);
+ assert.match(zipLoader,/return \{\.\.\.scoped,consumerBrands:projectZipConsumerBrands\(scoped.consumerBrands,scoped.market.data.networks\)\};/);
 });

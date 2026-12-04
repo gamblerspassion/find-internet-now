@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
+import {routingRules} from '../scripts/static-hosting-lib.mjs';
 import {planAfterMarketEdit} from "../src/content/requestOfferScope.mjs";
 const require=createRequire(import.meta.url);
 const ts=require('typescript')
@@ -66,8 +67,17 @@ test('all publicly reachable informational routes have SSR loaders and static as
   for(const required of ['"/technology"','"/about"','"/how-it-works"','"/methodology"','"/contact"','"/privacy"','"/terms"'])assert.ok(code.includes(required),required);
   assert.match(code,/fiber\|cable\|fixed-wireless\|dsl\|satellite/);
   const net=fs.readFileSync(path.resolve(root,'../netlify.toml'),'utf8');
-  const wildcard=net.slice(net.lastIndexOf('from = "/*"'));
-  assert.match(wildcard,/force = false/);
+  // Hosting rules now originate from the build generator, not netlify.toml.
+  assert.doesNotMatch(net,/\[\[redirects\]\]/);
+  const install=source('scripts/install-static-hosting.mjs');
+  assert.match(install,/FIN_STATIC_DELIVERY!=='1'\)\{atomicWrite\(path.join\(build,'_redirects'\),routingRules\(\)\)/);
+  assert.match(install,/atomicWrite\(path.join\(next,'_redirects'\),routingRules\(true\)\)/);
+  for(const mode of [false,true]) {
+    const rules=routingRules(mode).trim().split('\n');
+    assert.equal(rules.at(-1),'/* /.netlify/functions/fin-render?path=/:splat 200');
+    for(const endpoint of ['speed-measurement','internet-inquiry','location-resolve','order-request']) assert.ok(rules.includes(`/api/${endpoint} /.netlify/functions/${endpoint} 200!`));
+    if(mode) assert.equal(rules.filter(r=>r.endsWith('200!')).length,4);
+  }
 });
 
 test('online request clears ZIP-scoped plan selections but retains explicit provider-profile snapshot choices',()=>{
