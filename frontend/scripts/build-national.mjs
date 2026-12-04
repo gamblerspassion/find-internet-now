@@ -10,6 +10,7 @@ import {spawnSync} from 'node:child_process';
 import {assertPublicationBuild} from './check-phase7-publication.mjs';
 import {releaseCrawlerFiles} from './publication-release.mjs';
 import {clearGeneratedGuard,installHosting} from './install-static-hosting.mjs';
+import {configuredDataOrigin,publicDataInventory,verifyRemoteRelease} from './public-data-release-identity.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 clearGeneratedGuard();
@@ -34,6 +35,10 @@ exec('npm',['run','build:shopping-index']);
 exec('node',['scripts/build-original-broadband-studies.mjs','--check']);
 exec('node',['scripts/audit-discovery-architecture.mjs','--summary']);
 const release=assertPublicationBuild();
+// Validate matching live data before removing local data from the deploy artifact.
+const origin=configuredDataOrigin(),inventory=publicDataInventory(data);
+const remoteAudit=await verifyRemoteRelease({origin,inventory});
+console.log('Verified immutable data release:',JSON.stringify(remoteAudit));
 fs.renameSync(data,temp);
 try{exec('npm',['run','build:spa']);}
 finally{fs.renameSync(temp,data);}
