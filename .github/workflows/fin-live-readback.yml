@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fafb55d84f19a043a712cc61459fcb4fca335ade
+          ref: ${{ github.sha }}
           persist-credentials: true
       - uses: actions/setup-node@v4
         with:
@@ -30,6 +30,7 @@ jobs:
           mkdir -p phase3-readback
           python3 scripts/prepare-public-r2-release.py --output phase3-readback/fin-public-data.zip --release fin-fafb55d84f19a043a712cc61459fcb4fca335ade
           node scripts/verify-public-data-release.mjs > phase3-readback/source-identity.json
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const x=JSON.parse(fs.readFileSync("phase3-readback/source-identity.json"));assert.equal(x.source_sha256,"a6f472bc38482496dd4c209222f7e7b48ecbdfe3e0ea5edf79881f7b5b48b9e4");'
       - name: Verify live HTTPS identity and representative data
         working-directory: frontend
         run: |
@@ -50,6 +51,28 @@ jobs:
           npm --version
           node scripts/prepare-release-dependencies.mjs --resolve-locks
           npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Regenerate research aggregates and independently verify exact two context-only moves
+        working-directory: frontend
+        run: |
+          cp src/content/originalStudyData.mjs phase3-readback/old-study.mjs
+          node scripts/build-original-broadband-studies.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {STUDY_DATA as before} from './phase3-readback/old-study.mjs';
+          import {STUDY_DATA as after} from './src/content/originalStudyData.mjs';
+          assert.deepEqual(after.total,before.total);
+          const expected=structuredClone(before.states);
+          assert.equal(expected.UNASSIGNED.all,2);
+          assert.equal(expected.UNASSIGNED.context,2);
+          assert.equal(expected.UNASSIGNED.direct,0);
+          delete expected.UNASSIGNED;
+          for(const st of ['LA','AR']){expected[st].all++;expected[st].context++;}
+          assert.deepEqual(after.states,expected);
+          assert.equal(after.shards,918);
+          console.log('National metrics unchanged; only two context-only records assigned to verified jurisdictions.');
+          JS
+          cp src/content/originalStudyData.mjs phase3-readback/originalStudyData.mjs
+          node scripts/build-original-broadband-studies.mjs --check
       - name: Build actual FIN website in isolated staging mode
         working-directory: frontend
         run: |
@@ -92,6 +115,7 @@ jobs:
           path: |
             frontend/phase3-readback/*.json
             frontend/phase3-readback/*.log
+            frontend/phase3-readback/originalStudyData.mjs
             package-lock.json
             frontend/package-lock.json
             frontend/static-delivery-pilot/report.json
