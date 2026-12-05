@@ -1,0 +1,72 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+const base=process.env.FIN_AUDIT_BASE || 'http://127.0.0.1:4173';
+const output='fin-browser-audit';
+await fs.mkdir(output,{recursive:true});
+const browser=await chromium.launch({headless:true});
+const routes=['/','/find','/explore','/internet/oh','/internet/oh/bridgetown','/internet/oh/cincinnati','/internet/oh/forest-park','/internet/oh/cincinnati/areas/avondale','/zip/91210','/zip/45240','/zip/43230','/zip/40517','/providers','/providers/att','/providers/frontier','/providers/metronet','/providers/spectrum','/providers/xfinity','/providers/att/oh','/internet/oh/cincinnati/spectrum','/compare','/compare/att-vs-xfinity','/5g-home-internet','/cheap-internet','/fiber-internet','/internet-deals','/moving'];
+const sizes=[[320,740],[390,844],[768,1024],[1440,900]];
+const results=[];
+const jobs=routes.flatMap(route=>sizes.map(([width,height])=>({route,width,height})));
+const name=(route,width)=>width+'-'+(route==='/'?'home':route.slice(1).replace(/[^a-z0-9-]/g,'-'));
+async function context(width,height){
+ const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<600,hasTouch:width<600});
+ await c.route('**/*',async r=>{const q=r.request();const u=new URL(q.url());if(!['GET','HEAD','OPTIONS'].includes(q.method())&&!(u.origin===base&&/location-resolve|\/api\/location/.test(u.pathname)))return r.abort();if(/posthog|google-analytics|doubleclick/.test(u.hostname))return r.abort();return r.continue();});
+ return c;
+}
+async function measure(p){return p.evaluate(()=>{
+ const vw=document.documentElement.clientWidth,vh=window.innerHeight;
+ const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';};
+ const describe=e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,testid:e.getAttribute('data-testid'),className:typeof e.className==='string'?e.className.slice(0,180):'',text:(e.innerText||e.getAttribute('aria-label')||e.getAttribute('placeholder')||'').trim().slice(0,100),x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height),scrollWidth:e.scrollWidth,clientWidth:e.clientWidth};};
+ const elements=[...document.querySelectorAll('body *')].filter(visible);
+ return {viewport:vw,documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,title:document.title,h1:[...document.querySelectorAll('h1')].map(describe),firstScreenControls:elements.filter(e=>e.matches('button,a,input,select,[role=button]')&&e.getBoundingClientRect().top<vh&&e.getBoundingClientRect().bottom>0).map(describe).slice(0,65),inputs:elements.filter(e=>e.matches('input,select,textarea')).map(describe).slice(0,50),cards:elements.filter(e=>e.matches('.fin-premium-card,.fin-area-brand-link,.fin-home-provider-card,.fin-directory-featured-card')).slice(0,25).map(describe),overflow:elements.filter(e=>{const r=e.getBoundingClientRect();return r.right>vw+3||r.left< -3;}).filter(e=>!e.closest('svg,canvas,[aria-hidden=true]')).slice(0,60).map(describe),dialog:document.querySelector('[role=dialog]')?describe(document.querySelector('[role=dialog]')):null,firstScreenText:elements.filter(e=>e.matches('h1,h2,h3,p')&&e.getBoundingClientRect().top<vh).map(describe).slice(0,35)};
+ });}
+async function ready(p){await p.waitForLoadState('domcontentloaded');await p.locator('h1').first().waitFor({state:'visible',timeout:12000}).catch(()=>{});await p.evaluate(()=>document.fonts.ready).catch(()=>{});await p.waitForTimeout(900);}
+async function shot(p,stem){await p.screenshot({path:output+'/'+stem+'.png',animations:'disabled',timeout:15000});}
+let next=0;
+async function worker(){while(next<jobs.length){const job=jobs[next++];const {route,width,height}=job;const stem=name(route,width);const c=await context(width,height);const p=await c.newPage();const errors=[];const bad=[];p.on('pageerror',e=>errors.push(e.message.slice(0,200)));p.on('response',r=>{if(r.status()>=400&&new URL(r.url()).origin===base)bad.push({status:r.status(),path:new URL(r.url()).pathname});});try{const resp=await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);const top=await measure(p);await shot(p,stem+'-top');if(width===390||width===1440){await p.evaluate(()=>scrollBy(0,innerHeight*.78));await p.waitForTimeout(300);await shot(p,stem+'-next');}results.push({...job,status:resp?.status(),finalUrl:p.url(),...top,errors,bad});console.log(JSON.stringify({route,width,status:resp?.status(),docWidth:top.documentWidth,overflow:top.overflow.length,firstScreenControls:top.firstScreenControls.length,h1:top.h1[0]?.text}));}catch(e){results.push({...job,error:String(e).slice(0,400),errors,bad});}finally{await c.close();}}}
+await Promise.all(Array.from({length:4},worker));
+const flows=[];
+async function flow(label,route,fn,width=390){const c=await context(width,844);const p=await c.newPage();const events=[];p.on('response',async r=>{const u=new URL(r.url());if(/location-resolve|\/api\/location|geocod|mapbox/i.test(u.pathname+' '+u.hostname)){let body;try{const j=await r.json();body={status:j.status,source:j.source,precision:j.precision,message:j.message,zip:j.zip};}catch{}events.push({host:u.hostname,path:u.pathname,status:r.status(),body});}});try{await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);await fn(p,label);flows.push({label,width,route,events});}catch(e){flows.push({label,width,route,error:String(e).slice(0,500),events});await shot(p,label+'-error').catch(()=>{});}finally{await c.close();}}
+async function capture(p,label){await shot(p,label);flows.push({label,metrics:await measure(p)});}
+async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value)){await list.selectOption(options.find(o=>o.value).value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value))await plan.selectOption(opts.find(o=>o.value).value);await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
+for(const width of [320,390,1440]){await flow('checkout-provider-'+width,'/providers/metronet',(p,l)=>checkout(p,l,true),width);await flow('checkout-local-'+width,'/internet/oh/bridgetown',(p,l)=>checkout(p,l,true),width);}
+await flow('checkout-zip-390','/zip/45240',(p,l)=>checkout(p,l,true));
+await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.getByText('Internet',{exact:true}).first();await cat.click();await capture(p,l+'-internet-expanded');});
+await flow('address-lookup-390','/providers/att',async(p,l)=>{const input=p.getByTestId('provider-search-input');await input.scrollIntoViewIfNeeded();await input.fill('1000 Main St, Cincinnati, OH');await p.waitForTimeout(1000);await capture(p,l+'-typed');await p.getByTestId('provider-search-submit').click();await p.waitForTimeout(3500);await capture(p,l+'-submitted');flows.push({label:l+'-destination',url:p.url()});});
+await flow('zip-lookup-390','/',async(p,l)=>{const input=p.locator('input[data-testid$="-input"]').first();await input.fill('45240');await p.waitForTimeout(1000);await capture(p,l+'-typed');await p.locator('button[data-testid$="-submit"]').first().click();await p.waitForTimeout(2500);await capture(p,l+'-submitted');});
+await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows},null,2));
+console.log('FLOW RESULTS '+JSON.stringify(flows.map(f=>({label:f.label,options:f.options,events:f.events,error:f.error,url:f.url,dialog:f.metrics?.dialog,documentWidth:f.metrics?.documentWidth}))));
+// Assert the new explicit choice paths in the real interactive build.
+const checks=[];
+for(const width of [320,390,1440]){
+ const c=await context(width,844);const p=await c.newPage();
+ try{
+  await p.goto(base+'/internet/oh/bridgetown',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+  await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:10000});
+  const d=p.getByTestId('online-request-dialog');await d.waitFor();
+  const provider=p.getByTestId('request-provider'),next=p.getByTestId('request-next');
+  const choices=await provider.locator('option').evaluateAll(es=>es.filter(e=>e.value).map(e=>e.value));
+  if(choices.length<2)throw Error('Generic checkout must expose real provider preferences');
+  if(await next.isEnabled())throw Error('An unselected generic request must require a choice');
+  await d.getByRole('button',{name:'Help me choose',exact:true}).click();
+  if(!await next.isEnabled())throw Error('Guided choice must permit continuation');
+  await capture(p,'guided-choice-'+width);
+  await next.click();await p.getByTestId('request-step-person').waitFor();
+  await capture(p,'guided-details-'+width);
+  const back=p.getByRole('button',{name:'Back',exact:true});await back.click();
+  await d.getByRole('button',{name:'Choose a provider',exact:true}).click();
+  await provider.selectOption(choices[0]);await capture(p,'explicit-provider-'+width);
+  const dims=await d.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:document.documentElement.clientWidth}));
+  if(dims.scrollWidth>dims.width+3||dims.left< -2||dims.right>dims.viewport+2)throw Error('Checkout still overflows '+JSON.stringify(dims));
+  checks.push({width,ok:true,choices:choices.length,dims});
+ }catch(e){checks.push({width,ok:false,error:String(e)});await shot(p,'guided-failed-'+width).catch(()=>{});}
+ finally{await c.close();}
+}
+await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
+await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
+console.log('REDESIGN CHECKS '+JSON.stringify(checks));
+await browser.close();
+const pageFailures=results.filter(r=>r.error||r.status!==200||!r.h1?.length||r.documentWidth>r.viewport+3);
+console.log('PAGE FAILURES '+JSON.stringify(pageFailures.map(r=>({route:r.route,width:r.width,documentWidth:r.documentWidth,viewport:r.viewport,error:r.error,status:r.status}))));
+if(checks.some(c=>!c.ok)||pageFailures.length)process.exitCode=1;
