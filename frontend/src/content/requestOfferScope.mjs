@@ -35,3 +35,18 @@ export function requestProgramScope({selectedId,initialId,activeOffer,initialOff
  const useInitial=Boolean(selectedId && selectedId===initialId && (sameMarket || activeOffer===initialOffer || (!initialZip&&!zip)));
  return {programId:activeOffer?.programId || (useInitial?initialOffer?.programId:null) || null,technology:activeOffer?.technology || (useInitial?initialOffer?.technology:null) || null};
 }
+
+// A preference is not an offer. Do not put national catalog entries in the
+// market offer array or assign them price, serviceability or checkout authority.
+export function requestPreferenceChoices(programs=[],offers=[]){
+ const localIds=new Set(offers.map(o=>o.providerId));
+ const groups=new Map();
+ for(const p of programs){
+  if(!p.featuredInSearch||!p.brandId||!p.name||localIds.has(p.brandId))continue;
+  const names=groups.get(p.brandId)||[];
+  if(!names.includes(p.name))names.push(p.name);
+  groups.set(p.brandId,names);
+ }
+ return [...groups].map(([providerId,names])=>({providerId,providerName:names.join(' / ')}));
+}
+export function canChooseRequestPath(providerId,guided){return Boolean(providerId)||guided===true;}
