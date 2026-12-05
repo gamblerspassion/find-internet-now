@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Search, MapPin, ChevronDown, ArrowRight } from "lucide-react";
 import "./CommercialNav.css";
-import { PRIMARY_NAV, GROUPED_PRIMARY_NAV } from "@/content/primaryNavigation.mjs";
+import { GROUPED_PRIMARY_NAV } from "@/content/primaryNavigation.mjs";
 import { COMMERCIAL_LANDINGS } from "@/content/commercialLandingPages.mjs";
 import { US_STATES } from "@/config/states";
 import { Logo } from "./Logo";
