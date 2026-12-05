@@ -149,8 +149,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const showPanel = open && q.trim();
   return (
     <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`}>
-      <form onSubmit={submit} role="search" className={`flex w-full gap-2 ${hero ? "flex-col sm:flex-row" : ""}`}>
-        <label className="relative flex-1">
+      <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
+        <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
           <input
@@ -171,7 +171,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
           />
           {(loading || resolving) && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-electric" aria-label="Searching" data-testid={`${testPrefix}-loading`} />}
         </label>
-        <button type="submit" disabled={resolving} className={`fin-btn-primary ${hero ? "fin-btn-lg" : ""}`} data-testid={`${testPrefix}-submit`}>
+        <button type="submit" disabled={resolving} className={`fin-btn-primary w-full shrink-0 sm:w-auto ${hero ? "fin-btn-lg" : ""}`} data-testid={`${testPrefix}-submit`}>
           {resolving ? "Locating…" : buttonLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>
