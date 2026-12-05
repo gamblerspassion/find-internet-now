@@ -649,3 +649,21 @@
 /* Audit: retain an uninterrupted monthly price when cents are present. */
 @media(max-width:639px){.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(24px,7.3vw,30px);letter-spacing:-.055em;overflow-wrap:normal;white-space:nowrap}.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-price strong small,.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-city-price-value small{display:inline;font-size:10px;margin-left:1px;white-space:nowrap}}
 .fin-map-hero .fin-map-hero-header .fin-results-eyebrow{color:#a9e8d5}
+
+/* All commercial partners remain in normal page flow, not a nested offer rail. */
+.fin-map-hero.fin-city-shopping-hero .fin-city-hero-offer-list{max-height:none;overflow:visible}
+/* Search belongs beside the offers on local results pages. */
+.fin-shopping-location-row{position:relative;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 10px;margin-bottom:9px;border-bottom:1px solid #d1dfe6;color:#40586a;min-width:0}
+.fin-shopping-location-label{font-size:13px;line-height:1.35;min-width:0;overflow-wrap:break-word}
+.fin-shopping-location-label strong{color:#10283e;font-weight:750}
+.fin-map-hero .fin-shopping-location-row .fin-map-hero-search{position:static;flex-shrink:0;margin-left:0}
+.fin-map-hero .fin-shopping-location-row .fin-map-hero-search>summary{min-height:40px;border-color:#bfd1dc;background:#fff;color:#12497a;box-shadow:none;white-space:normal;text-align:left;font-size:13px}
+.fin-map-hero .fin-shopping-location-row .fin-map-hero-search[open]>.fin-map-hero-search-popover{top:100%;left:0;right:0;width:100%;z-index:45}
+@media(max-width:639px){.fin-shopping-location-row{gap:6px;padding-bottom:8px;margin-bottom:6px}.fin-shopping-location-label{font-size:12px}.fin-map-hero .fin-shopping-location-row .fin-map-hero-search>summary{font-size:12px;min-height:44px;padding:7px 8px}}
+/* Preserve the approved desktop four-column row: identity, speed, plain price, action.
+   Mobile retains the approved compact two-column shopping design. */
+@media(min-width:1024px){
+ .fin-map-hero .fin-premium-card .fin-results-provider-price{background:transparent;padding:0;border:0;border-radius:0}
+ .fin-map-hero .fin-premium-card :is(.fin-results-provider-name,.fin-results-provider-kind){overflow-wrap:normal;word-break:normal}
+ .fin-map-hero .fin-premium-card .fin-results-provider-kind .fin-coverage-inline{display:block;line-height:1.35}
+}
