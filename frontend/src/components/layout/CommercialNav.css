@@ -22,3 +22,47 @@
 .fin-site-header #site-location-search .fin-container{padding-block:10px}
 }
 @media(max-width:639px){.fin-header-row{height:56px;gap:6px}.fin-header-row [data-testid=header-find-internet-btn]{padding:8px 10px;font-size:12px;min-height:44px}.fin-header-row [data-testid=mobile-menu-toggle]{width:44px;min-width:44px}.fin-site-header #mobile-nav{max-height:calc(100dvh - 56px)}}
+
+/* Approved V3 navigation: grouped links, conventional disclosure, one location control. */
+.fin-grouped-header .fin-header-row{height:68px;gap:16px;position:static}
+.fin-grouped-header .fin-grouped-desktop{align-self:stretch;gap:4px}
+.fin-grouped-header .fin-nav-group{display:flex;align-items:stretch;position:static}
+.fin-grouped-header .fin-nav-group>button.fin-menu-trigger{display:flex;align-items:center;gap:6px;padding:3px 12px 0;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;font-size:15px;font-weight:700}
+.fin-grouped-header .fin-nav-group>button.fin-menu-trigger[aria-expanded=true],.fin-grouped-header .fin-nav-group>button.fin-menu-trigger:hover{color:#a8f1d4;border-bottom-color:#a8f1d4;background:transparent}
+.fin-grouped-header .fin-nav-group>.fin-grouped-dropdown{position:absolute;top:100%;left:50%;right:auto;transform:translateX(-50%);width:min(800px,calc(100vw - 40px));display:grid;grid-template-columns:1.14fr 1fr .9fr;max-height:calc(100dvh - 75px);overflow:auto;overscroll-behavior:contain;z-index:55;background:#fff;border:1px solid #d7e3e8;border-top:3px solid #19a58d;border-radius:0 0 14px 14px;box-shadow:0 16px 36px #10283e29}
+.fin-grouped-header .fin-grouped-dropdown[data-menu-group=Providers]{width:min(650px,calc(100vw - 40px));grid-template-columns:repeat(3,minmax(0,1fr))}
+.fin-grouped-header .fin-grouped-dropdown[data-menu-group=Locations]{width:min(470px,calc(100vw - 40px));grid-template-columns:repeat(2,minmax(0,1fr))}
+.fin-grouped-header .fin-menu-column{padding:20px 22px 22px;min-width:0;border-right:1px solid #e1e9ee}
+.fin-grouped-header .fin-grouped-dropdown .fin-menu-column:last-child{background:#f0f7f6;border:0}
+.fin-grouped-header .fin-menu-column h3,.fin-grouped-header .fin-mobile-quick h3{color:#55717b;letter-spacing:.09em;text-transform:uppercase;font-size:11px;font-weight:750;line-height:1.4;margin:0 0 9px}
+.fin-grouped-header .fin-menu-column .fin-nav-item{display:block;padding:8px 6px;font-size:14px;font-weight:650;line-height:1.35;min-height:36px;color:#10283e;border-radius:5px;overflow-wrap:anywhere}
+.fin-grouped-header .fin-menu-column .fin-nav-item small{display:block;font-size:12px;font-weight:400;line-height:1.35;color:#607887;margin-top:3px}
+.fin-grouped-header .fin-menu-column .fin-nav-item:hover,.fin-grouped-header .fin-menu-column .fin-nav-item[aria-current=page]{background:#e5f4ef;color:#08715e}
+.fin-grouped-header .fin-header-actions{gap:8px;min-width:0}
+.fin-grouped-header .fin-header-actions .fin-header-location{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #4b6571;border-radius:10px;background:#152b3b;color:#e4f6ef;font-size:13px;font-weight:700;min-height:44px;max-width:220px}
+.fin-grouped-header .fin-header-location span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fin-grouped-header .fin-header-location svg{flex:none;color:#a8f1d4}
+.fin-grouped-header .fin-header-location:hover,.fin-grouped-header .fin-header-location[aria-expanded=true]{background:#223e4c}
+.fin-grouped-header .fin-header-search-panel{position:absolute;inset-inline:0;top:100%;background:#fff;border-bottom:1px solid #d7e3e8;box-shadow:0 12px 30px #10283e29;z-index:56;color:#10283e}
+/* The header location switch replaces only redundant generic results search.
+   Provider-specific and interactive map search remain independent and intact. */
+body:has(.fin-grouped-header[data-location-mode=local]) :is([data-testid=zip-mobile-change-location],[data-testid=city-hero-change-location],[data-testid=state-hero-change-location]){display:none}
+@media(max-width:1023px){
+ .fin-grouped-header .fin-header-row{height:60px;gap:8px}
+ .fin-grouped-header .fin-header-actions{gap:4px}
+ .fin-grouped-header .fin-header-actions .fin-header-location{max-width:132px;padding:8px 10px;font-size:12px}
+ .fin-grouped-header #mobile-nav.fin-grouped-mobile{position:absolute;top:100%;inset-inline:0;max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#10283e;border-top:1px solid #d7e3e8;box-shadow:0 16px 30px #10283e26}
+ .fin-grouped-header #mobile-nav>.fin-container{padding:14px 16px 18px}
+ .fin-grouped-header .fin-mobile-quick{padding:14px 14px 8px;background:#eef7f5;border:1px solid #d3e8e2;border-radius:10px;margin-bottom:10px}
+ .fin-grouped-header .fin-mobile-quick a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:8px 0;border-bottom:1px solid #d6e8e2;font-size:14px;font-weight:700;color:#143c39}
+ .fin-grouped-header .fin-mobile-quick a:last-child{border:0}
+ .fin-grouped-header .fin-mobile-menu-group{border-bottom:1px solid #e1e8ec}
+ .fin-grouped-header .fin-mobile-menu-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:12px 3px;text-align:left;font-size:16px;font-weight:750;color:#10283e}
+ .fin-grouped-header .fin-mobile-menu-trigger[aria-expanded=true]{color:#08715e}
+ .fin-grouped-header .fin-mobile-menu-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+ .fin-grouped-header .fin-mobile-menu-links{padding:0 0 8px}
+ .fin-grouped-header .fin-mobile-menu-links .fin-menu-column{padding:12px 0 10px;border:0;border-top:1px solid #e7edef}
+ .fin-grouped-header .fin-mobile-menu-links .fin-nav-item{min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:8px 9px}
+ .fin-grouped-header #mobile-nav :focus-visible{outline:2px solid #087c67;outline-offset:2px}
+}
+@media(max-width:374px){.fin-grouped-header .fin-header-row{padding-inline:10px;gap:4px}.fin-grouped-header .fin-header-actions .fin-header-location{max-width:104px;padding:7px}.fin-grouped-header .fin-header-location svg:last-child:not(:first-child){display:none}}
