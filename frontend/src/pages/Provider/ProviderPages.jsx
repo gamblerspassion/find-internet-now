@@ -19,7 +19,6 @@ import { getProgramForBrand } from "@/data/commercial/partnerCatalog.mjs";
 import { PartnerCheckoutLink } from "@/components/providers/PartnerCheckoutLink";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { ProviderPlanCards, ProviderBuyingGuide, ProviderComparisons, ProviderFaq } from "@/components/providers/ProviderShoppingSections";
-import { providerRetailTechnologies } from "@/content/providerServiceFamilies.mjs";
 import { providerBrandCssVars, providerProfilePresentation } from "@/content/providerVisualTheme.mjs";
 import { providerShoppingContent } from "@/content/providerShoppingContent.mjs";
 import { publishedPlanSummary } from "@/content/providerCommercePresentation.mjs";
@@ -203,8 +202,6 @@ export function ProviderPage() {
   const shoppingExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.isDemo);
   
   const presentation = providerProfilePresentation(profile.id);
-  const maxPublishedSpeed = Math.max(0,...currentExamples.map(p=>Number(p.downloadMbps)||0));
-  const retailTechnologies = providerRetailTechnologies(profile, priceExamples);
   const offerForRequest = providerPageRequestOffer(profile.id, profile.name, priceExamples);
   const choose = (planId = "") => setRequest({ open:true, planId });
   const faqs = [...content.faq, [
@@ -214,38 +211,23 @@ export function ProviderPage() {
   return (
     <>
       <Seo title={`${profile.name} Internet Plans, Prices & Availability`} description={providerEvidenceMeta(profile,fullMarket,providerInsight)} path={`/providers/${profile.id}`} jsonLd={[ld.breadcrumbs(crumbs), ld.faq(faqs.map(([q,a]) => ({q,a})))]} noindex={!isConsumerProviderIndexEligible(profile)} />
-      <section className="fin-provider-hero fin-provider-profile-hero fin-provider-buy-first" style={presentation.style} data-brand={profile.id} data-tone={presentation.mode} data-testid="provider-hero">
+      <section className="fin-provider-hero fin-provider-profile-hero fin-provider-sales-hero" style={presentation.style} data-brand={profile.id} data-tone={presentation.mode} data-testid="provider-hero">
         <div className="fin-container fin-profile-wrap">
           <div className="fin-profile-breadcrumb"><Breadcrumbs items={crumbs} /></div>
-          <div className="fin-profile-grid">
-            <div className="fin-profile-main">
-              <div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/><span>INTERNET PLANS &amp; COVERAGE</span></div>
-              <h1>{profile.name}<span> Internet Plans &amp; Prices</span></h1>
-              <p className="fin-profile-lead fin-profile-shopping-intro">Compare plans and check availability at your address.</p>
-            </div>
-            <div className="fin-profile-side">
-              <div className="fin-profile-service-panel">
-                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="hero" placeholder="Address or ZIP code" buttonLabel="See My Options" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
-              </div>
-            </div>
-            <div className="fin-profile-facts">
-              <div className="fin-profile-tech" aria-label="Retail service types">{retailTechnologies.map(t=><TechTag key={t} tech={t}/>)}{profile.isFixture&&<DemoBadge/>}</div>
-              <div className="fin-profile-stats">
-                <div data-testid="provider-hero-price"><span>{priceHeadline?'Advertised plans from':'Plan pricing'}</span><strong>{priceHeadline?`$${priceHeadline.from.toFixed(2)}`:'Request pricing'}{priceHeadline&&<small>/mo</small>}</strong></div>
-                <div><span>Advertised speeds up to</span><strong>{maxPublishedSpeed?fmtMbps(maxPublishedSpeed):'Varies'}</strong></div>
-                <div><span>Availability</span><strong>By address</strong></div>
-              </div>
-              {priceHeadline&&<p className="fin-profile-price-note">Prices and offers vary by address.</p>}
-              <div className="fin-profile-actions"><button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Request {profile.name} Service <ArrowRight size={19}/></button><a href="#plans" className="fin-profile-secondary">Explore plans ↓</a></div>
-              <CommissionDisclosure dark/>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-profile-official" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}
+          <div className="fin-sales-hero-row">
+            <div className="fin-sales-brand"><div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/>{profile.isFixture&&<DemoBadge/>}</div><div><h1>{profile.name} Internet Plans &amp; Prices</h1><p className="fin-profile-shopping-intro">Choose your plan and request service online.</p></div></div>
+            <div className="fin-sales-hero-action">
+              <div className="fin-sales-starting-price" data-testid="provider-hero-price">{priceHeadline?<><span>Advertised plans from </span><strong>${priceHeadline.from.toFixed(2)}<small>/mo</small></strong></>:<span>Request current pricing</span>}</div>
+              {partnerProgram?.id==='starlink'?<PartnerCheckoutLink program={partnerProgram} className="fin-profile-primary">Order Starlink</PartnerCheckoutLink>:<button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Get Connected <ArrowRight size={18}/></button>}
             </div>
           </div>
+          <div className="fin-sales-disclosure"><CommissionDisclosure dark/><span>Plans and prices vary by address.</span></div>
         </div>
       </section>
-      <ProviderPlanCards key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
+      <ProviderPlanCards sales key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
       <nav className="fin-provider-section-nav border-b border-line bg-white" style={providerBrandCssVars(profile.id)} aria-label="Provider page sections" data-testid="provider-section-navigation"><div className="fin-container flex flex-wrap gap-x-6 gap-y-2 py-3 text-xs font-semibold text-electric-deep sm:text-sm"><a href="#plans">Plans & prices</a><a href="#buyer-guide">Buying guide</a><a href="#compare">Compare providers</a><a href="#geography">Local coverage</a><a href="#questions">FAQs</a></div></nav>
       {serviceLinks(profile.id).length>0&&<Section title="Explore specific internet services" eyebrow="Separate products"><div className="grid gap-3 sm:grid-cols-2">{serviceLinks(profile.id).map(p=><Link key={p.path} to={p.path} className="rounded-xl border border-line p-4 font-semibold text-electric-deep">{p.name} →</Link>)}</div></Section>}
-      <Section title={`About ${profile.name} internet`} eyebrow="Provider overview"><p data-testid="provider-editorial-intro" className="text-slate leading-relaxed">{content.lead}</p></Section>
+      <Section title={`About ${profile.name} internet`} eyebrow="Provider overview"><p data-testid="provider-editorial-intro" className="text-slate leading-relaxed">{content.lead}</p>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-link mt-3 inline-flex items-center gap-1 text-sm" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}</Section>
       {priceExamples.some(p=>p.isHistoricalExample)&&<Section id="past-prices" eyebrow="Pricing research" title="Previous advertised plans"><details className="rounded-lg border border-line p-4"><summary className="cursor-pointer font-semibold">View previous prices</summary><p className="mt-3 text-sm text-slate">Past advertised prices, not current offers.</p><ul className="mt-3 divide-y divide-line">{priceExamples.filter(p=>p.isHistoricalExample).map(p=><li key={p.planId} className="py-3"><strong>{p.shortName}</strong> · ${p.priceMonthly}/mo · {p.checkedOn}<p className="text-sm text-slate">{p.terms}</p></li>)}</ul></details></Section>}
       <ProviderBuyingGuide profile={profile} content={content} onChoose={choose} />
       <ProviderComparisons profile={profile} comparisons={consumerComparisons} />
@@ -257,7 +239,7 @@ export function ProviderPage() {
             <p className="mt-0.5 text-xs text-slate">ZIP areas reporting this connection</p>
           </div>)}
         </div>
-        <p className="mt-4 text-sm text-slate">These numbers describe reported networks, not verified home availability. Search your address for actual options.</p>
+        <p className="mt-4 text-sm text-slate">These numbers describe reported networks, not verified home availability. Request an address check for actual options.</p>
       </Section>}
       <Section id="geography" eyebrow="Explore coverage" title={`States where ${profile.name} has reported network coverage`} lede={`Network reports include ${(fullMarket?.zips.length ?? profile.marketZipCount ?? profile.marketZips.length).toLocaleString()} ZIP areas. Service at your home still needs an address check.`}>
         <div className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="provider-state-directory">
@@ -276,10 +258,10 @@ export function ProviderPage() {
           const filtered = editorialCities.filter(c => !citySearch || `${c.city} ${c.state}`.toLowerCase().includes(citySearch.trim().toLowerCase()));
           return <><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{filtered.map((c,i)=><Link data-fin-disclosure-item="" hidden={i>=cityLimit} key={`${c.state}-${c.city_slug}`} className="rounded-md border border-line p-3 text-sm font-semibold text-ink hover:border-electric hover:bg-ice" to={`/internet/${c.state.toLowerCase()}/${c.city_slug}/${profile.id}`}>{c.city}, {c.state}<span className="mt-1 block text-sm font-normal text-slate">{c.reported_zip_count} ZIP areas</span></Link>)}</div>
           {filtered.length > cityLimit && <button type="button" className="fin-btn-secondary mt-5" onClick={() => setCityLimit(n => Math.min(filtered.length,n+48))}>Show more cities ({filtered.length.toLocaleString()} matches)</button>}
-          {filtered.length === 0 && <p className="mt-4 text-sm text-slate">No cities match that search. Try the state or ZIP search above.</p>}</>;
+          {filtered.length === 0 && <p className="mt-4 text-sm text-slate">No cities match that search. Try a nearby city or state.</p>}</>;
         })()}
       </Section>}
-      <Section id="markets" eyebrow="Find internet locally" title={`Explore ${profile.name} near you`} lede={`Use the state links above or search any ZIP code. The locations below help you explore network reports; available plans require an address check.`}>
+      <Section id="markets" eyebrow="Find internet locally" title={`Explore ${profile.name} near you`} lede={`Use the state links above or explore the reported ZIP areas. The locations below help you explore network reports; available plans require an address check.`}>
         {markets.length ? (
           <div className="overflow-x-auto rounded-lg border-2 border-ink"><table className="fin-table min-w-[640px]" data-testid="provider-markets-table">
             <thead><tr><th>ZIP area</th><th>Technology</th><th>Max down</th><th>Max up</th><th>Reported reach</th></tr></thead>
