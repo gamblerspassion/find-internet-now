@@ -645,3 +645,7 @@
  .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-offer-terms summary::-webkit-details-marker{display:none}
  .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-offer-terms[open] span{position:static;display:block;width:auto;max-width:100%;overflow-wrap:anywhere}
 }
+
+/* Audit: retain an uninterrupted monthly price when cents are present. */
+@media(max-width:639px){.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(24px,7.3vw,30px);letter-spacing:-.055em;overflow-wrap:normal;white-space:nowrap}.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-price strong small,.fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-city-price-value small{display:inline;font-size:10px;margin-left:1px;white-space:nowrap}}
+.fin-map-hero .fin-map-hero-header .fin-results-eyebrow{color:#a9e8d5}
