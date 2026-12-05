@@ -678,3 +678,47 @@
 .fin-map-hero .fin-inline-location .fin-map-hero-search>summary svg{width:14px;height:14px}
 .fin-map-hero .fin-inline-location .fin-map-hero-search[open]>.fin-map-hero-search-popover{inset-inline:0;top:100%;width:100%;z-index:45}
 @media(max-width:639px){.fin-map-hero .fin-featured-heading-row .fin-results-list-heading{font-size:16px;line-height:1.15}.fin-map-hero .fin-inline-location .fin-map-hero-search>summary{font-size:12px;min-height:32px}.fin-map-hero .fin-inline-location .fin-map-hero-search>summary svg{width:12px;height:12px}.fin-featured-heading-row .fin-local-result-badge{font-size:11px;padding-inline:4px}}
+
+/* Provider shopping-first hero. Preserve the existing provider brand palette. */
+.fin-provider-buy-first .fin-profile-wrap{padding-block:14px 24px}
+.fin-provider-buy-first .fin-profile-breadcrumb{margin-bottom:12px}
+.fin-provider-buy-first .fin-profile-grid{gap:20px;align-items:center}
+.fin-provider-buy-first .fin-profile-identity{margin-bottom:10px}
+.fin-provider-buy-first h1{font-size:clamp(31px,3.6vw,50px);line-height:1.08}
+.fin-provider-buy-first .fin-profile-lead{margin:8px 0;font-size:15px}
+.fin-provider-buy-first .fin-profile-stats{margin:10px 0 5px}
+.fin-provider-buy-first .fin-profile-stats>div{padding:9px 8px}
+.fin-provider-buy-first .fin-profile-stats strong{font-size:clamp(17px,2vw,25px)}
+.fin-provider-buy-first .fin-profile-price-note{margin:0 0 6px}
+.fin-provider-buy-first .fin-profile-actions{margin-top:8px}
+.fin-provider-buy-first .fin-profile-official{margin-top:6px}
+.fin-provider-buy-first .fin-profile-service-panel{border-radius:14px;padding:18px}
+.fin-provider-buy-first .fin-profile-search{margin:0;border:0!important;padding:0!important}
+.fin-provider-buy-first .fin-profile-search h2{font-size:20px}
+.fin-provider-buy-first .fin-profile-search p{margin:4px 0 10px}
+.fin-provider-buy-first + section#plans{padding-block:22px 30px}
+.fin-provider-buy-first + section#plans .fin-profile-plan-family-heading{margin-bottom:8px}
+@media(max-width:767px){
+ .fin-provider-buy-first .fin-profile-grid{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ .fin-provider-buy-first .fin-profile-main{display:contents}
+ .fin-provider-buy-first .fin-profile-identity{order:0;margin:0}
+ .fin-provider-buy-first h1{order:1;font-size:clamp(29px,8vw,37px)}
+ .fin-provider-buy-first .fin-profile-lead{order:2;margin:0}
+ .fin-provider-buy-first .fin-profile-side{order:3}
+ .fin-provider-buy-first .fin-profile-actions{order:4;display:flex;flex-wrap:nowrap;margin:0;gap:7px}
+ .fin-provider-buy-first .fin-profile-actions>*{width:auto;flex:1;font-size:12px;padding:8px}
+ .fin-provider-buy-first .fin-profile-stats{order:5;margin:0}
+ .fin-provider-buy-first .fin-profile-price-note{order:6;margin:0}
+ .fin-provider-buy-first .fin-profile-tech{order:7}
+ .fin-provider-buy-first .fin-profile-official{order:9;margin:0}
+ .fin-provider-buy-first .fin-profile-grid>*:not([class]),.fin-provider-buy-first .fin-profile-grid>.fin-commission-disclosure{order:8}
+ .fin-provider-buy-first .fin-profile-service-panel{padding:12px}
+ .fin-provider-buy-first .fin-profile-search h2{font-size:17px}
+ .fin-provider-buy-first .fin-profile-search p{display:none}
+ .fin-provider-buy-first .fin-profile-search form{margin-top:8px}
+ .fin-provider-buy-first .fin-profile-search small{margin-top:5px}
+ .fin-provider-buy-first + section#plans .fin-profile-plan-card{padding:13px}
+ .fin-provider-buy-first + section#plans .fin-profile-plan-card h4{margin-top:8px;font-size:18px}
+ .fin-provider-buy-first + section#plans .fin-profile-plan-card .fin-btn-primary{margin-top:8px}
+ .fin-provider-buy-first + section#plans .fin-profile-plan-card .fin-premium-plan-price{font-size:32px}
+}
