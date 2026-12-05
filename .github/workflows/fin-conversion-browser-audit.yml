@@ -1,0 +1,28 @@
+name: FIN live conversion browser audit (read only)
+on:
+  push:
+    branches: [fin-conversion-browser-audit-2026-12-05]
+    paths: ['audit/**', '.github/workflows/fin-conversion-browser-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          sparse-checkout: audit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix audit --no-package-lock --no-audit --no-fund playwright@1.58.2
+      - run: cd audit && npx playwright install --with-deps chromium
+      - run: node audit/fin-conversion-browser-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-live-conversion-audit
+          path: fin-browser-audit/
+          retention-days: 14
