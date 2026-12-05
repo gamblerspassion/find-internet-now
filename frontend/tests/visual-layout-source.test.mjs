@@ -26,7 +26,7 @@ test('one compact source-backed offer row, without card research; all networks r
   assert.match(card,/ProviderAction/);
   assert.match(card,/fin-results-provider-name/);
   assert.doesNotMatch(card,/onViewCoverage|onCompare|Why this provider appears/);
-  assert.match(list,/shownFeatured = featured\.slice/);
+  assert.match(list,/shownFeatured = featured;/);assert.doesNotMatch(list,/collapsed=\{/);
   assert.match(list,/additional-reported-networks/);
   assert.match(list,/Other internet providers/);
   assert.match(list,/isFeaturedOption/);
