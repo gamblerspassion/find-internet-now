@@ -15,18 +15,18 @@ function speedLabel(value) {
 }
 
 /** Standout plan picker is visible by default; it no longer hides in a <details>. */
-export function ProviderPlanCards({ profile, plans = [], program = null, onChoose }) {
+export function ProviderPlanCards({ profile, plans = [], program = null, onChoose, sales = false }) {
   const [showAll, setShowAll] = useState(false);
   const displayPlans=plans.filter(p=>!p.isHistoricalExample&&!p.isDemo);
   const groups=groupProviderPlans(displayPlans,profile.id);
   const hiddenCount=groups.reduce((n,g)=>n+Math.max(0,g.plans.length-3),0);
   const hasPlans = displayPlans.length > 0;
-  return <Section id="plans" eyebrow="Plans & prices" title={`${profile.name} internet plans & prices`} lede={hasPlans
+  return <Section id="plans" className={sales?"fin-sales-plans":""} eyebrow={sales?undefined:"Plans & prices"} title={sales?(hasPlans?"Choose your internet plan":"Request internet service"):`${profile.name} internet plans & prices`} lede={sales?undefined:hasPlans
     ? `Explore ${displayPlans.length} internet plan ${displayPlans.length===1?'option':'options'}, compare speeds and prices, and select the offer you like.`
     : `Explore ${profile.name} as a local internet option. Enter your address to request available providers and prices.`} tone="mist">
     {hasPlans ? <>
       <div className="fin-profile-plan-groups" data-testid="provider-plan-cards">
-        {groups.map(group=><section key={group.key} id={`provider-family-${group.key}`} className="fin-profile-plan-family" style={providerBrandCssVars(profile.id)}><div className="fin-profile-family-heading"><h3>{group.label}</h3><span>{group.plans.length} plan {group.plans.length===1?"example":"examples"}</span></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{group.plans.map((p,i) => <article data-fin-disclosure-item="" hidden={!showAll && i>=3} key={p.planId} style={providerBrandCssVars(profile.id)} className="fin-premium-plan-card fin-profile-plan-card flex h-full flex-col bg-white p-5" data-testid={`provider-plan-${p.planId}`}>
+        {groups.map(group=><section key={group.key} id={`provider-family-${group.key}`} className="fin-profile-plan-family" style={providerBrandCssVars(profile.id)}><div className="fin-profile-family-heading"><h3>{group.label}</h3><span>{group.plans.length} plan {group.plans.length===1?"example":"examples"}</span></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{group.plans.map((p,i) => <article data-fin-disclosure-item="" hidden={!sales && !showAll && i>=3} key={p.planId} style={providerBrandCssVars(profile.id)} className="fin-premium-plan-card fin-profile-plan-card flex h-full flex-col bg-white p-5" data-testid={`provider-plan-${p.planId}`}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="fin-profile-plan-badge rounded px-2 py-1 text-[11px] font-bold">{p.programName}</span>
             {p.isHistoricalExample?<span className="rounded bg-mist px-2 py-1 text-[11px] font-bold text-slate">Earlier price example</span>:p.marketSpecificPromotion?<span className="rounded bg-mist px-2 py-1 text-[11px] font-bold text-slate">Select-market offer</span>:i===0 && !p.isHistoricalExample && p.priceMonthly === Math.min(...plans.filter(t=>!t.marketSpecificPromotion&&!t.isHistoricalExample&&t.priceMonthly>0).map(t=>t.priceMonthly)) && <span className="rounded bg-mist px-2 py-1 text-[11px] font-bold text-slate">Published starting price</span>}
@@ -38,13 +38,13 @@ export function ProviderPlanCards({ profile, plans = [], program = null, onChoos
             {(p.terms||p.sourceUrl)&&<details className="fin-provider-offer-terms"><summary>Offer terms</summary>{p.terms&&<p>{p.terms}</p>}{p.sourceUrl&&<a href={p.sourceUrl}>Provider price source</a>}</details>}
 
           </div>
-          <button type="button" onClick={() => { shopEvent('provider_plan_selected',{providerId:profile.id,programId:p.programId,planId:p.planId});onChoose(p.planId); }} className="fin-btn-primary mt-5 flex min-h-11 w-full items-center justify-center gap-2" data-testid={`provider-plan-request-${p.planId}`}>Request This Plan <ArrowRight className="h-4 w-4" /></button>
+          <button type="button" onClick={() => { shopEvent('provider_plan_selected',{providerId:profile.id,programId:p.programId,planId:p.planId});onChoose(p.planId); }} className="fin-btn-primary mt-5 flex min-h-11 w-full items-center justify-center gap-2" data-testid={`provider-plan-request-${p.planId}`}>{sales?"Get Connected":"Request This Plan"} <ArrowRight className="h-4 w-4" /></button>
         </article>)}</div></section>)}
       </div>
-      {hiddenCount>0&&!showAll&&<button type="button" className="fin-btn-secondary mt-6 inline-flex items-center gap-2" onClick={()=>setShowAll(true)} data-testid="provider-show-all-plans">See all {displayPlans.length} plan examples <ChevronDown className="h-4 w-4" /></button>}
+      {!sales&&hiddenCount>0&&!showAll&&<button type="button" className="fin-btn-secondary mt-6 inline-flex items-center gap-2" onClick={()=>setShowAll(true)} data-testid="provider-show-all-plans">See all {displayPlans.length} plan examples <ChevronDown className="h-4 w-4" /></button>}
       <p className="mt-4 max-w-4xl text-xs text-slate" data-testid="provider-plan-pricing-note">Plan prices are advertised examples; offers, discounts, equipment and availability vary by location. We’ll help you find an option that works for your address.</p>
     </> : <div className="grid gap-4 rounded-xl border-2 border-line bg-white p-6 sm:grid-cols-[1fr_auto] sm:items-center" data-testid="provider-no-price-catalog">
-      <div><h3 className="font-display text-xl font-extrabold text-ink">Explore your internet options</h3><p className="mt-1 text-sm text-slate">Tell us your address and what you need. We’ll help you compare plans from {profile.name} and other internet providers.</p></div>
+      <div><h3 className="font-display text-xl font-extrabold text-ink">Explore your internet options</h3><p className="mt-1 text-sm text-slate">Tell us your address and what you need. We’ll check {profile.name} service options for your home.</p></div>
       <button type="button" className="fin-btn-primary min-h-11" onClick={()=>onChoose('')}>Request Service <ArrowRight className="ml-2 inline h-4 w-4" /></button>
     </div>}
     {program?.id==='starlink'&&<div className="mt-5"><PartnerCheckoutLink program={program} className="fin-btn-secondary inline-flex min-h-11 items-center gap-2">Check Starlink directly</PartnerCheckoutLink></div>}
