@@ -67,7 +67,7 @@ test('city featured cards, provider-city/state summaries and comparison prices a
 
 test('select-market promo price is labeled explicitly in the plan selector, not silently preselected on the city hero',()=>{
   const dialog=source('components/checkout/OnlineRequestDialog.jsx');
-  assert.match(dialog,/select-market offer \$\$\{p\.priceMonthly\}/);
+  assert.match(dialog,/select-market offer \$\{customerPlanPrice\(p\.priceMonthly\)\}/);
   assert.match(dialog,/Select-market promotion \(address verification required\)/);
   assert.match(source('components/providers/ProviderShoppingSections.jsx'),/Select-market offer/);
 });
