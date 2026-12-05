@@ -224,6 +224,36 @@ for(const route of ['/zip/45240','/zip/43230','/zip/40517','/internet/oh/cincinn
   finally{await c.close();}
  }
 }
+// Provider-family conversion checks: real routes, visible price cards, exact plan handoff.
+for(const [route,kind] of [['/providers/metronet','national'],['/providers/att','national'],['/providers/spectrum','national'],['/providers/att/oh','regional'],['/internet/oh/cincinnati/spectrum','regional']]){
+ for(const width of [390,1440]){
+  const c=await context(width,900);const p=await c.newPage();
+  try{
+   await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+   const national=kind==='national';
+   const card=p.locator(national?'#plans .fin-profile-plan-card:visible':'.fin-map-hero-shopping .fin-regional-plan:visible').first();
+   await card.waitFor({state:'visible'});
+   const box=await card.boundingBox();
+   if(box.y>900)throw Error('First plan below initial shopping screen: '+Math.round(box.y));
+   if(national){
+    const address=await p.getByTestId('provider-search-input').boundingBox();
+    if(!address||address.y>600)throw Error('Address input remains too low');
+   }
+   await shot(p,'provider-buy-first-'+name(route,width));
+   const button=card.locator('button').last();
+   const target=await button.getAttribute('data-testid');
+   await button.click();
+   const d=p.getByTestId('online-request-dialog');await d.waitFor();
+   const plan=p.getByTestId('request-plan');
+   await plan.waitFor({state:'visible'});
+   const chosen=await plan.inputValue();
+   if(!chosen||!target?.endsWith(chosen))throw Error('Selected plan not retained in checkout');
+   await shot(p,'provider-plan-checkout-'+name(route,width));
+   checks.push({label:'provider-buy-first',route,width,ok:true,firstPlanY:Math.round(box.y),selectedPlan:chosen});
+  }catch(e){checks.push({label:'provider-buy-first',route,width,ok:false,error:String(e).slice(0,400)});await shot(p,'provider-buy-first-failed-'+name(route,width)).catch(()=>{});}
+  finally{await c.close();}
+ }
+}
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
 console.log('REDESIGN CHECKS '+JSON.stringify(checks));
