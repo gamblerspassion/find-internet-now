@@ -4,15 +4,15 @@ import fs from 'node:fs';
 import { initialProviderPreviewCount, nextProviderExtraCount } from '../src/components/providers/providerDisplay.mjs';
 const source = name => fs.readFileSync(new URL(`../src/${name}`, import.meta.url),'utf8');
 
-test('mobile first-view featured choices stay short; reported networks and filters remain accessible', () => {
+test('all featured partners are immediately visible; reported networks and filters remain accessible', () => {
   assert.equal(initialProviderPreviewCount(false,6),3);
   assert.equal(initialProviderPreviewCount(true,6),6);
   assert.equal(nextProviderExtraCount(0,18,3),6);
   const list=source('components/providers/ProviderList.jsx');
-  assert.match(list,/shownFeatured = featured\.slice\(0, baseLimit \+ extraVisible\)/);
+  assert.match(list,/shownFeatured = featured;/);
   assert.match(list,/featured = visible\.filter\(isOrderable\)/);
   assert.match(list,/additional = visible\.filter/);
-  assert.match(list,/Show more featured providers/);
+  assert.doesNotMatch(list,/Show more featured providers|collapsed=\{/);
   assert.match(list,/additional-reported-networks/);
   assert.match(list,/<ShoppingFilters/);
   assert.ok(list.indexOf("<ShoppingFilters")<list.indexOf("featured.map"));
