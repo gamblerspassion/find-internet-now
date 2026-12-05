@@ -35,3 +35,9 @@
  .fin-home-research-metrics span{margin-top:4px}
  .fin-home-research-metrics>div:nth-last-child(2):nth-child(odd){grid-column:1/-1}
 }
+
+/* Brand-forward homepage cards without tinted backgrounds behind opaque logos. */
+.fin-home-provider-card:hover,.fin-home-comparison:hover{background:#fff;box-shadow:0 4px 15px #10283e16}
+.fin-home-provider-card img,.fin-home-provider-card [data-testid=provider-logo-fallback]{width:114px;height:60px;max-width:100%;padding:0;border:0;object-fit:contain}
+.fin-home-comparison img{width:108px;height:52px;max-width:100%;object-fit:contain}
+@media(max-width:640px){.fin-home-provider-card img,.fin-home-provider-card [data-testid=provider-logo-fallback]{width:112px;height:54px}.fin-home-comparison img{width:92px;height:44px}}
