@@ -12,7 +12,7 @@ import { Filter } from "lucide-react";
 const isOrderable = isFeaturedOption;
 
 /** Featured orderable options first, FCC-only reporting remains accessible below. */
-export function ProviderList({ options, onCheck, scope = "panel", showFilters = false, initialLimit = 6, zip = "", state = "", intent = "" }) {
+export function ProviderList({ options, onCheck, scope = "panel", showFilters = false, initialLimit = 6, zip = "", state = "", intent = "", locationControl = null }) {
   const { selection, selectProvider } = useSelection();
   const [filter,setFilter] = useState("all");
   const [wide, setWide] = useState(false);
@@ -34,9 +34,9 @@ export function ProviderList({ options, onCheck, scope = "panel", showFilters = 
     {showFilters && <ShoppingFilters options={options} value={filter} onChange={setFilter} scope={scope}/>}
     {anyFeatured && <div className="fin-p1-utility"><CommissionDisclosure/></div>}
     {visible.length === 0 && options.length > 0 && <EmptyState icon={Filter} title="No providers match this filter." body="Clear the filter to see all reported networks." testId={`${scope}-no-filter-match`} />}
-    {anyFeatured && <h2 className="fin-results-list-heading" data-testid={`${scope}-partner-heading`}><span className="fin-results-heading-star">★</span> Featured providers <span className="fin-local-result-badge">{featured.length}</span></h2>}
+    {(anyFeatured || locationControl) && <div className="fin-featured-heading-row">{anyFeatured ? <h2 className="fin-results-list-heading" data-testid={`${scope}-partner-heading`}><span className="fin-results-heading-star">★</span> Featured providers <span className="fin-local-result-badge">{featured.length}</span></h2> : <h2 className="fin-results-list-heading">Internet options</h2>}{locationControl}</div>}
     {shownFeatured.length > 0 && <div className="fin-results-cards" data-testid={`${scope}-featured-cards`}>
-      {shownFeatured.map(o => <ProviderCard key={o.providerId} option={o} scope={scope} active={selection.providerId === o.providerId}
+      {featured.map(o => <ProviderCard key={o.providerId} option={o} scope={scope} active={selection.providerId === o.providerId}
         onSelect={selectProvider} onCheck={onCheck} zip={zip} state={state} intent={intent} leading={o.providerId === featured[0]?.providerId} />)}
     </div>}
     {additional.length > 0 && <section className="fin-results-more-networks" aria-label="Other reported internet networks">
