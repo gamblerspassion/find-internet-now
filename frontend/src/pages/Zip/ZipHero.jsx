@@ -23,7 +23,6 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
     <div className="fin-results-location fin-map-hero-header" data-testid="zip-location-header">
       <div className="fin-city-hero-heading-row fin-map-hero-heading-row">
         <div className="fin-results-breadcrumbs"><Breadcrumbs items={crumbs} /></div>
-        <MapHeroLocationSearch testId="zip-mobile-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" testPrefix="zip-search" /></MapHeroLocationSearch>
       </div>
       <span className="fin-results-eyebrow">LOCAL INTERNET OPTIONS</span>
       <h1 id="zip-h1" className="fin-results-h1" data-testid="zip-results-heading">
@@ -39,6 +38,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
         </div>
 
     <div className="fin-results-shopping fin-map-hero-shopping" data-testid="zip-shopping-results">
+      <div className="fin-shopping-location-row" data-testid="shopping-location-row"><span className="fin-shopping-location-label">Shopping in <strong>{market.zip}</strong></span><MapHeroLocationSearch testId="zip-mobile-change-location" label="Change ZIP or address"><LocationSearch variant="compact" placeholder="Enter address or ZIP code" buttonLabel="Find plans" testPrefix="zip-search" /></MapHeroLocationSearch></div>
       {requestedBrand && <div className="fin-results-requested" data-testid="zip-requested-provider-action">
         <strong>Looking for {requestedProviderName}?</strong>
         <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">{options.some(o=>o.providerId===requestedProviderActionId&&(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref))?"Get Connected":"Request Service"}</button>
