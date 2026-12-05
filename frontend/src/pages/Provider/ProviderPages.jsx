@@ -19,6 +19,7 @@ import { getProgramForBrand } from "@/data/commercial/partnerCatalog.mjs";
 import { PartnerCheckoutLink } from "@/components/providers/PartnerCheckoutLink";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { ProviderPlanCards, ProviderBuyingGuide, ProviderComparisons, ProviderFaq } from "@/components/providers/ProviderShoppingSections";
+import { providerRetailTechnologies } from "@/content/providerServiceFamilies.mjs";
 import { providerBrandCssVars, providerProfilePresentation } from "@/content/providerVisualTheme.mjs";
 import { providerShoppingContent } from "@/content/providerShoppingContent.mjs";
 import { publishedPlanSummary } from "@/content/providerCommercePresentation.mjs";
@@ -202,6 +203,8 @@ export function ProviderPage() {
   const shoppingExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.isDemo);
   
   const presentation = providerProfilePresentation(profile.id);
+  const maxPublishedSpeed = Math.max(0,...currentExamples.map(p=>Number(p.downloadMbps)||0));
+  const retailTechnologies = providerRetailTechnologies(profile, priceExamples);
   const offerForRequest = providerPageRequestOffer(profile.id, profile.name, priceExamples);
   const choose = (planId = "") => setRequest({ open:true, planId });
   const faqs = [...content.faq, [
@@ -227,7 +230,7 @@ export function ProviderPage() {
       <ProviderPlanCards key={profile.id} sales profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
       <nav className="fin-provider-section-nav border-b border-line bg-white" style={providerBrandCssVars(profile.id)} aria-label="Provider page sections" data-testid="provider-section-navigation"><div className="fin-container flex flex-wrap gap-x-6 gap-y-2 py-3 text-xs font-semibold text-electric-deep sm:text-sm"><a href="#plans">Plans & prices</a><a href="#buyer-guide">Buying guide</a><a href="#compare">Compare providers</a><a href="#geography">Local coverage</a><a href="#questions">FAQs</a></div></nav>
       {serviceLinks(profile.id).length>0&&<Section title="Explore specific internet services" eyebrow="Separate products"><div className="grid gap-3 sm:grid-cols-2">{serviceLinks(profile.id).map(p=><Link key={p.path} to={p.path} className="rounded-xl border border-line p-4 font-semibold text-electric-deep">{p.name} →</Link>)}</div></Section>}
-      <Section title={`About ${profile.name} internet`} eyebrow="Provider overview"><p data-testid="provider-editorial-intro" className="text-slate leading-relaxed">{content.lead}</p>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-link mt-3 inline-flex items-center gap-1 text-sm" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}</Section>
+      <Section title={`About ${profile.name} internet`} eyebrow="Provider overview"><p data-testid="provider-editorial-intro" className="text-slate leading-relaxed">{content.lead}</p><div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-ink" data-testid="provider-retail-summary"><strong>Advertised speeds up to {maxPublishedSpeed?fmtMbps(maxPublishedSpeed):"address-specific speeds"}</strong><div className="flex flex-wrap gap-2" aria-label="Retail service types">{retailTechnologies.map(t=><TechTag key={t} tech={t}/>)}</div><span>Availability varies by address.</span></div>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-link mt-3 inline-flex items-center gap-1 text-sm" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}</Section>
       {priceExamples.some(p=>p.isHistoricalExample)&&<Section id="past-prices" eyebrow="Pricing research" title="Previous advertised plans"><details className="rounded-lg border border-line p-4"><summary className="cursor-pointer font-semibold">View previous prices</summary><p className="mt-3 text-sm text-slate">Past advertised prices, not current offers.</p><ul className="mt-3 divide-y divide-line">{priceExamples.filter(p=>p.isHistoricalExample).map(p=><li key={p.planId} className="py-3"><strong>{p.shortName}</strong> · ${p.priceMonthly}/mo · {p.checkedOn}<p className="text-sm text-slate">{p.terms}</p></li>)}</ul></details></Section>}
       <ProviderBuyingGuide profile={profile} content={content} onChoose={choose} />
       <ProviderComparisons profile={profile} comparisons={consumerComparisons} />
