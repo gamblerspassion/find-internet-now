@@ -156,15 +156,13 @@ export function providerPriceHeadline(plans) {
 
 /** Checkout is a request, not a live carrier quote. Prefer current priced tiers
  * within the already-authorized service scope. Never offer duplicate archive
- * rows alongside current prices; keep dated references only when no current
- * priced choices are available. Retain original plan IDs and terms. */
+ * rows alongside current prices; exclude dated examples from checkout. Retain original plan IDs and terms. */
 export function checkoutRequestPlans(localPlans=[],retailPlans=[]){
-  const merged=mergeRequestPlans(localPlans,retailPlans);
+  // Prefer verified provider-published records over local snapshot rows for the same tier.
   const priced=p=>Number.isFinite(p.priceMonthly)&&p.priceMonthly>0;
-  const current=merged.filter(p=>!p.isHistoricalExample&&!p.informationalOnly&&priced(p));
-  const candidates=current.length?current:merged.filter(p=>p.isHistoricalExample&&priced(p)&&!p.informationalOnly);
+  const current=mergeRequestPlans(retailPlans.filter(p=>p.sourceType==='PROVIDER_PUBLISHED_OFFER'),[...localPlans,...retailPlans]).filter(p=>!p.isHistoricalExample&&!p.informationalOnly&&priced(p));
   const seen=new Set();
-  return candidates.filter(p=>{
+  return current.filter(p=>{
     const speed=Number(p.downloadMbps)||0;
     const technology=p.technology||'';
     const key=JSON.stringify([p.programId||'',technology,speed||slug(p.shortName||p.name),p.priceMonthly,Boolean(p.marketSpecificPromotion),p.marketSpecificPromotion?p.marketScope||'':'']);
