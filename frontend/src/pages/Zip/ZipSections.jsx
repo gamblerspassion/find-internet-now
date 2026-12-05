@@ -93,11 +93,11 @@ function SpeedSection({ market, selectedFindingIds }) {
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <div className="rounded-lg border-2 border-ink bg-white p-5 sm:p-6">
             <SpeedLadder rows={rows} testId="zip-speed-ladder" />
-            <table className="fin-table mt-6">
+            <div className="min-w-0 max-w-full overflow-x-auto" role="region" aria-label="Speed summary by technology" tabIndex={0}><table className="fin-table mt-6">
               <caption className="sr-only">Speed summary by technology</caption>
               <thead><tr><th>Technology</th><th>Max down</th><th>Max up</th><th>Networks</th>{market.speedSummary.some(s=>s.coveragePct!=null)&&<th>Reach</th>}</tr></thead>
               <tbody>{market.speedSummary.map((s) => <tr key={s.technology}><td className="font-semibold !text-ink">{s.technologyLabel}</td><td className="fin-mono-num !text-ink">{fmtMbps(s.maxDownMbps)}</td><td className="fin-mono-num !text-ink">{fmtMbps(s.maxUpMbps)}</td><td className="fin-mono-num">{s.providerCount ?? "—"}</td>{market.speedSummary.some(s=>s.coveragePct!=null)&&<td className="fin-mono-num">{fmtPct(s.coveragePct)}</td>}</tr>)}</tbody>
-            </table>
+            </table></div>
           </div>
           <div className="space-y-6">{findings.map((f) => <FindingBlock key={f.id} finding={f} />)}</div>
         </div>
