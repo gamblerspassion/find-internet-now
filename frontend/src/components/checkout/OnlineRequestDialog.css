@@ -28,3 +28,12 @@
  .fin-request-dark [data-testid="optional-services"]{padding:8px 11px}
  .fin-request-dark [data-testid="optional-services"] label{min-height:44px}
 }
+
+/* Conversion redesign: contain the actual grid instead of clipping overflowing controls. */
+.fin-request-dialog.fin-request-dark{box-sizing:border-box;grid-template-columns:minmax(0,1fr);min-width:0;overflow-wrap:anywhere;width:min(36rem,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+.fin-request-dark :is(form,fieldset,label,.grid,.fin-request-plan-summary,.fin-request-progress){min-width:0;max-width:100%;box-sizing:border-box}
+.fin-request-dark .fin-request-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fin-request-dark .fin-request-plan-summary{grid-template-columns: minmax(0,auto) minmax(0,1fr) minmax(0,auto)}
+.fin-request-dark .fin-request-plan-summary img{background:#fff;border-radius:7px;padding:4px}
+.fin-request-dark .fin-request-plan-summary .fin-request-plan-terms{overflow-wrap:anywhere}
+@media(max-width:639px){.fin-request-dialog.fin-request-dark{width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:14px;grid-template-columns:minmax(0,1fr)}.fin-request-dark .fin-request-plan-summary{grid-template-columns:64px minmax(0,1fr)}.fin-request-dark .fin-request-plan-price{grid-column:2;text-align:left}.fin-request-dark .fin-request-progress li{min-width:0;font-size:11px}.fin-request-dark h2{font-size:21px;line-height:1.2}.fin-request-dark .fin-input{width:100%;max-width:100%;min-width:0}.fin-request-dark .fin-request-actions button{min-height:44px}}
