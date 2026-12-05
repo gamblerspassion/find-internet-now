@@ -22,3 +22,6 @@
  .fin-study-bars>div>div:first-child{line-height:1.4;overflow-wrap:anywhere}
 }
 @media(max-width:359px){.fin-tool-compare .fin-tool-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Audit: explicit contrast on dark tool/study hero, including overridden global heading styles. */
+.fin-national-hero.fin-tool-hero h1{color:#fff!important}.fin-tool-hero .fin-eyebrow,.fin-tool-hero nav a,.fin-tool-hero nav span{color:#b9e4de!important}
