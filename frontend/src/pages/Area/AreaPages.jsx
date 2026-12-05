@@ -148,7 +148,6 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
         <div className="fin-map-hero-header min-w-0">
           <div className="fin-city-hero-heading-row fin-map-hero-heading-row">
             <Breadcrumbs items={crumbs} />
-            <MapHeroLocationSearch testId={`${kind}-hero-change-location`}><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" testPrefix={`${kind}-search`} /></MapHeroLocationSearch>
           </div>
           <h1 className="font-display font-extrabold text-ink">Internet providers in {place}</h1>
           <p className="fin-area-lead text-slate" data-testid={`${kind}-local-editorial-intro`}>
@@ -163,6 +162,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
         <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
         <div className="fin-map-hero-shopping min-w-0 space-y-4">
+          <div className="fin-shopping-location-row" data-testid="shopping-location-row"><span className="fin-shopping-location-label">Shopping in <strong>{selectedZip || place}</strong></span><MapHeroLocationSearch testId={`${kind}-hero-change-location`} label="Change ZIP or address"><LocationSearch variant="compact" placeholder="Enter address or ZIP code" buttonLabel="Find plans" testPrefix={`${kind}-search`} /></MapHeroLocationSearch></div>
           {kind === "city" && <AreaShopping key={`${place}:${selectedZip||""}`} place={place} state={overview.state} programs={activeCityPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal} selectedZip={selectedZip} onClearZip={()=>setSelectedZip(null)}/>}
           {kind === "city" && selectedZip && activeCityPrograms.length === 0 &&
             <div className="rounded-xl border border-line bg-white p-4 text-sm text-ink">
