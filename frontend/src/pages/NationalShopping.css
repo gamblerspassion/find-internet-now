@@ -9,3 +9,7 @@
 .fin-directory-featured-card:hover{background:#fff;box-shadow:0 4px 15px #10283e16}
 .fin-directory-featured-card img{width:160px;height:65px;max-width:100%;object-fit:contain}
 @media(max-width:480px){.fin-directory-featured-card img{width:132px;height:54px}}
+
+/* Compact discovery and state browsing, with usable touch targets. */
+.fin-state-directory .fin-state-directory-link{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:639px){.fin-discovery-hero{padding-block:22px}.fin-discovery-hero h1{font-size:clamp(28px,7.5vw,35px);line-height:1.15}.fin-state-directory{padding-block:22px}.fin-state-directory .grid{gap:8px}.fin-state-directory .fin-state-directory-link{padding:9px 10px;font-size:14px;min-height:44px}.fin-buyer-intent-hero h1{font-size:clamp(27px,7.4vw,34px);line-height:1.15}}
