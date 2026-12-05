@@ -224,7 +224,7 @@ export function ProviderPage() {
           <div className="fin-sales-disclosure"><CommissionDisclosure dark/><span>Plans and prices vary by address.</span></div>
         </div>
       </section>
-      <ProviderPlanCards sales key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
+      <ProviderPlanCards key={profile.id} sales profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
       <nav className="fin-provider-section-nav border-b border-line bg-white" style={providerBrandCssVars(profile.id)} aria-label="Provider page sections" data-testid="provider-section-navigation"><div className="fin-container flex flex-wrap gap-x-6 gap-y-2 py-3 text-xs font-semibold text-electric-deep sm:text-sm"><a href="#plans">Plans & prices</a><a href="#buyer-guide">Buying guide</a><a href="#compare">Compare providers</a><a href="#geography">Local coverage</a><a href="#questions">FAQs</a></div></nav>
       {serviceLinks(profile.id).length>0&&<Section title="Explore specific internet services" eyebrow="Separate products"><div className="grid gap-3 sm:grid-cols-2">{serviceLinks(profile.id).map(p=><Link key={p.path} to={p.path} className="rounded-xl border border-line p-4 font-semibold text-electric-deep">{p.name} →</Link>)}</div></Section>}
       <Section title={`About ${profile.name} internet`} eyebrow="Provider overview"><p data-testid="provider-editorial-intro" className="text-slate leading-relaxed">{content.lead}</p>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-link mt-3 inline-flex items-center gap-1 text-sm" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}</Section>
