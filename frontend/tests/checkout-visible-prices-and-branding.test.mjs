@@ -15,7 +15,7 @@ test('current matching local offer wins and archive duplicates are excluded',()=
  const same={...current,planId:'published',name:'Premier 500'};
  const old={...current,planId:'old',priceMonthly:50,isHistoricalExample:true};
  assert.deepEqual(checkoutRequestPlans([current],[same,old]),[current]);
- assert.deepEqual(checkoutRequestPlans([],[old]),[old]);
+ assert.deepEqual(checkoutRequestPlans([],[old]),[]);
 });
 test('shared browser and SSR template retains compact brand favicon',()=>{
  assert.match(source('public/index.html'),/rel="icon"[^>]*favicon\.svg/);
@@ -26,4 +26,19 @@ test('logo fallback catches failed images before hydration; SSR key matches brow
  assert.match(source('src/components/providers/ProviderMark.jsx'),/naturalWidth===0/);
  assert.doesNotMatch(source('src/data/providers/logoDev.mjs'),/typeof process !==/);
  assert.match(source('scripts/build-render-function.mjs'),/REACT_APP_LOGO_DEV_PUBLISHABLE_KEY/);
+});
+
+test('DSL checkout preserves the current copper price and excludes fiber tiers',()=>{
+ for(const [brand,price] of [['kinetic',44.99],['brightspeed',65],['frontier',64.99]]){
+  const rows=checkoutRequestPlans([],getProviderPlanExamples(brand,'OH','dsl'));
+  assert.equal(rows.length,1,brand);
+  assert.equal(rows[0].priceMonthly,price);
+  assert.equal(rows[0].technology,'dsl');
+  assert.equal(rows[0].shortName,'Unlimited Data');
+ }
+});
+test('published tier supersedes competing stale local pricing',()=>{
+ const local={planId:'local',name:'Internet 500',programId:'spectrum',technology:'cable',downloadMbps:500,priceMonthly:40};
+ const published={...local,planId:'published',priceMonthly:45,sourceType:'PROVIDER_PUBLISHED_OFFER'};
+ assert.deepEqual(checkoutRequestPlans([local],[published]),[published]);
 });
