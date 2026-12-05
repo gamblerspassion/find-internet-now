@@ -523,3 +523,15 @@
 
 /* Coverage stays in the existing connection-type label. */
 .fin-coverage-inline{font:inherit;font-weight:700;white-space:nowrap;display:inline}
+
+/* Approved FIN shopping polish: white logo surfaces, compact controls, flush map. */
+.fin-map-hero .fin-p1-utility{margin:0 0 5px;padding:0;min-height:0;justify-content:flex-start}
+.fin-map-hero .fin-p1-utility .fin-commission-note{margin:0;font-size:11px;line-height:1.35}
+.fin-map-hero .fin-map-hero-shopping{padding-top:8px}
+.fin-map-hero .fin-map-hero-shopping .fin-premium-card,.fin-map-hero .fin-map-hero-shopping .fin-premium-card.is-leading-offer,.fin-map-hero.fin-city-shopping-hero .fin-premium-card.fin-city-hero-offer.is-featured,.fin-map-hero .fin-map-hero-shopping .fin-premium-card:hover{background:#fff}
+.fin-map-hero .fin-map-hero-shopping .fin-premium-card.is-leading-offer,.fin-map-hero.fin-city-shopping-hero .fin-premium-card.fin-city-hero-offer.is-featured{border-color:#00a98a;box-shadow:0 3px 12px #10283e12}
+.fin-map-hero .fin-premium-card .fin-premium-logo{flex:0 0 112px;width:112px;max-width:100%;padding:0;border:0;background:#fff}
+.fin-map-hero .fin-premium-card .fin-premium-logo img{width:100%;height:54px;max-height:54px;border:0;background:#fff;object-fit:contain}
+@media(min-width:1024px){.fin-map-hero .fin-map-hero-map,.fin-map-hero .fin-map-hero-map.fin-results-map-column{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}.fin-map-hero .fin-premium-card .fin-premium-logo{flex-basis:clamp(100px,15cqw,126px);width:clamp(100px,15cqw,126px)}}
+@media(max-width:639px){.fin-map-hero .fin-premium-card .fin-premium-logo{flex-basis:104px;width:104px}.fin-map-hero .fin-premium-card .fin-premium-logo img{height:50px;max-height:50px}}
+@media(max-width:374px){.fin-map-hero .fin-premium-card .fin-premium-logo{flex-basis:90px;width:90px}}
