@@ -14,7 +14,9 @@ test('Comparison appears below the hero at mobile and desktop with both choices 
  const list=source('src/components/providers/ProviderList.jsx');
  const control=source('src/components/providers/LocalShoppingControls.jsx');
  const tray=source('src/components/providers/MobileCompareTray.jsx');
- assert.match(list,/href="#local-provider-compare"/);
+ assert.doesNotMatch(list,/href="#local-provider-compare"/);
+ assert.match(source("src/pages/Zip/ZipPage.jsx"),/<LocalProviderCompare/);
+ assert.match(control,/id="local-provider-compare"/);
  assert.match(control,/show&&first&&second&&a!==b/);
  assert.match(control,/options.map\(o=>/);
  assert.match(tray,/grid grid-cols-2 gap-3/);
