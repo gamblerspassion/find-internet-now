@@ -222,6 +222,13 @@ export function ProviderPage() {
               <div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/><span>INTERNET PLANS &amp; COVERAGE</span></div>
               <h1>{profile.name}<span> Internet Plans &amp; Prices</span></h1>
               <p className="fin-profile-lead fin-profile-shopping-intro">Compare plans and check availability at your address.</p>
+            </div>
+            <div className="fin-profile-side">
+              <div className="fin-profile-service-panel">
+                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="hero" placeholder="Address or ZIP code" buttonLabel="See My Options" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
+              </div>
+            </div>
+            <div className="fin-profile-facts">
               <div className="fin-profile-tech" aria-label="Retail service types">{retailTechnologies.map(t=><TechTag key={t} tech={t}/>)}{profile.isFixture&&<DemoBadge/>}</div>
               <div className="fin-profile-stats">
                 <div data-testid="provider-hero-price"><span>{priceHeadline?'Advertised plans from':'Plan pricing'}</span><strong>{priceHeadline?`$${priceHeadline.from.toFixed(2)}`:'Request pricing'}{priceHeadline&&<small>/mo</small>}</strong></div>
@@ -231,11 +238,6 @@ export function ProviderPage() {
               {priceHeadline&&<p className="fin-profile-price-note">Prices and offers vary by address.</p>}
               <div className="fin-profile-actions"><button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Request {profile.name} Service <ArrowRight size={19}/></button><a href="#plans" className="fin-profile-secondary">Explore plans ↓</a></div>
               <CommissionDisclosure dark/>{profile.website&&<a href={profile.website} target="_blank" rel="noopener noreferrer" className="fin-profile-official" data-testid="provider-website">Official provider website <ExternalLink size={14}/></a>}
-            </div>
-            <div className="fin-profile-side">
-              <div className="fin-profile-service-panel">
-                <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="hero" placeholder="Address or ZIP code" buttonLabel="See My Options" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
-              </div>
             </div>
           </div>
         </div>
