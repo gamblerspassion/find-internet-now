@@ -63,7 +63,7 @@ export default function ProviderCityPage() {
     <Seo title={`${r.brand_name} Internet in ${area} — Coverage & Availability`}
       description={localProviderMetaDescription(displayRecord)}
       path={path} noindex={!isProviderCityIndexEligible(r)} jsonLd={[ld.breadcrumbs(crumbs),ld.faq(faqs)]} />
-    <section className="fin-provider-city-hero fin-map-hero" style={providerBrandCssVars(r.brand_id)} data-testid="provider-city-hero">
+    <section className="fin-provider-city-hero fin-map-hero fin-regional-buy-first" style={providerBrandCssVars(r.brand_id)} data-testid="provider-city-hero">
       <div className="fin-map-hero-header min-w-0">
           <div className="fin-city-hero-heading-row fin-map-hero-heading-row"><Breadcrumbs items={crumbs} /><MapHeroLocationSearch testId="provider-city-hero-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" testPrefix="provider-city-search" preferredProvider={r.brand_id} preferredProviderName={r.brand_name} preferredState={r.state} /></MapHeroLocationSearch></div>
           <div className="fin-provider-display-logo mt-3 flex items-center gap-3"><ProviderMark profile={profile} name={r.brand_name} size="lg" /><p className="fin-eyebrow">Internet options in {area}</p></div>
@@ -72,18 +72,19 @@ export default function ProviderCityPage() {
       <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
           <div className="fin-map-hero-shopping min-w-0" data-testid="provider-city-shopping-panel">
+          <CommissionDisclosure/>
+          <RegionalProviderPlans compact profile={profile||{id:r.brand_id,name:r.brand_name}} place={area} plans={displayPlans} onChoose={choose} id="city-provider-plans" program={partnerProgram} directCheckout={localCandidateZips.length>0}/>
           <RegionalProviderMetrics plans={displayPlans} zipCount={r.reported_zip_count} technologies={types} priceTestId="provider-city-starting-price"/>
           <div className="mt-4 flex flex-wrap gap-2">
             {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Order Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Request {r.brand_name} Service <ArrowRight className="h-4 w-4" /></button>}
             <Link className="fin-btn-secondary" to={cityPath}>Compare other providers</Link>
           </div>
-        <CommissionDisclosure/><p className="mt-2 text-xs text-slate">{r.reported_zip_count} ZIP areas · {maxDown ? `Up to ${fmtMbps(maxDown)} reported` : "Check available speeds"}</p>
+        <p className="mt-2 text-xs text-slate">{r.reported_zip_count} ZIP areas · {maxDown ? `Up to ${fmtMbps(maxDown)} reported` : "Check available speeds"}</p>
       </div>
       <div id="local-coverage-map" className="fin-map-hero-map relative min-h-0" data-testid="provider-city-map-region">
             <StaticShoppingMap state={r.state} citySlug={city} displayName={area} testId="provider-city-signal-map" />
           </div>
     </section>
-    <RegionalProviderPlans profile={profile||{id:r.brand_id,name:r.brand_name}} place={area} plans={displayPlans} onChoose={choose} id="city-provider-plans" program={partnerProgram} directCheckout={localCandidateZips.length>0}/>
     <Section id="local-coverage" eyebrow="Local availability" title={`Where ${r.brand_name} is reported around ${displayCity}`}
       lede={`Our network records include ${r.brand_name} in ${zips.length} ZIP areas associated with ${displayCity}. Your specific address may have different choices.`}>
       <div className="grid gap-7 lg:grid-cols-[1fr_300px]">
