@@ -12,11 +12,8 @@ const quickPaths=new Set(["/find","/internet-deals","/lower-bill","/moving"]);
 function navId(path){return path.slice(1).replaceAll('/','-');}
 function searchPresentation(path){
  const p=path.split('/').filter(Boolean);
- if(p[0]==='zip'&&p.length===2&&/^\d{5}$/.test(p[1]))return {mode:"local",label:"ZIP "+p[1]};
- if(p[0]==='internet'&&p.length>=2&&p.length<=3&&US_STATES[p[1].toUpperCase()]){
-  const label=p.length===2?US_STATES[p[1].toUpperCase()]:p[2].split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
-  return {mode:"local",label};
- }
+ if(p[0]==='zip'&&p.length===2)return {mode:"page"};
+ if(p[0]==='internet'&&p.length>=2&&p.length<=3&&US_STATES[p[1].toUpperCase()])return {mode:"page"};
  if(!p.length||path==='/providers'||['find','explore','moving','lower-bill','disconnected'].includes(p[0])||Object.hasOwn(COMMERCIAL_LANDINGS,p[0]))return {mode:"page"};
  // Regional/provider search carries provider preference and must not be replaced by generic search.
  if((p[0]==='providers'&&p.length>1)||(p[0]==='internet'&&p.length>3)||p[0]==='local-guides')return {mode:"page"};
