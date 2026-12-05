@@ -722,3 +722,33 @@
  .fin-provider-buy-first + section#plans .fin-profile-plan-card .fin-btn-primary{margin-top:8px}
  .fin-provider-buy-first + section#plans .fin-profile-plan-card .fin-premium-plan-price{font-size:32px}
 }
+
+/* Reading order: identity, address input, facts/actions, individual plans. */
+.fin-provider-buy-first .fin-profile-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"identity search" "facts search";gap:8px 28px;align-items:center}
+.fin-provider-buy-first .fin-profile-main{grid-area:identity;min-width:0}
+.fin-provider-buy-first .fin-profile-side{grid-area:search;min-width:0}
+.fin-provider-buy-first .fin-profile-facts{grid-area:facts;min-width:0}
+.fin-provider-buy-first .fin-profile-facts .fin-profile-tech{gap:4px}
+.fin-provider-buy-first .fin-profile-facts .fin-profile-tech .fin-tag{font-size:11px;padding:3px 7px}
+.fin-provider-buy-first .fin-profile-facts .fin-profile-actions{margin-top:7px}
+@media(max-width:1023px){
+ .fin-provider-buy-first .fin-profile-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "search" "facts";gap:10px}
+ .fin-provider-buy-first .fin-profile-main{display:block}
+ .fin-provider-buy-first .fin-profile-identity{margin-bottom:8px}
+ .fin-provider-buy-first .fin-profile-facts .fin-profile-stats{margin-block:8px 4px}
+ .fin-provider-buy-first .fin-profile-facts .fin-profile-actions{display:flex;flex-wrap:wrap}
+ .fin-provider-buy-first .fin-profile-facts .fin-profile-actions>*{width:auto;flex:1 1 auto}
+ .fin-provider-buy-first .fin-profile-facts .fin-profile-tech{margin:0}
+}
+@media(max-width:639px){
+ section#plans .fin-profile-plan-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.85fr);grid-template-areas:"badge badge" "name price" "speed action" "terms action";gap:5px 10px;padding:12px}
+ section#plans .fin-profile-plan-card>div:nth-of-type(1){grid-area:badge}
+ section#plans .fin-profile-plan-card h4{grid-area:name;margin:0;font-size:17px;overflow-wrap:break-word}
+ section#plans .fin-profile-plan-card>div:nth-of-type(2){grid-area:price;margin:0;gap:2px}
+ section#plans .fin-profile-plan-card>p{grid-area:speed;margin:0;font-size:12px;color:#10283e}
+ section#plans .fin-profile-plan-card>div:nth-of-type(3){grid-area:terms;margin:0;padding:2px 0 0;border:0;font-size:12px}
+ section#plans .fin-profile-plan-card .fin-btn-primary{grid-area:action;margin:0;font-size:12px;padding:7px;white-space:normal;min-height:44px}
+ section#plans .fin-profile-plan-card .fin-premium-plan-price{font-size:30px;white-space:nowrap}
+ section#plans .fin-profile-plan-card>div:nth-of-type(2)>span:last-child{font-size:11px}
+ section#plans .fin-profile-plan-card .fin-profile-plan-badge{font-size:10px}
+}
