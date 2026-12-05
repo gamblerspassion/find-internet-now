@@ -11,9 +11,12 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
       - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
       - run: node frontend/scripts/generate-favicons.mjs
+      - run: npm --prefix frontend run build:shopping-index
       - run: npm --prefix frontend test
