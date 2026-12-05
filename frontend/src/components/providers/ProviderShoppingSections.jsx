@@ -16,7 +16,7 @@ function speedLabel(value) {
 
 /** Standout plan picker is visible by default; it no longer hides in a <details>. */
 export function ProviderPlanCards({ profile, plans = [], program = null, onChoose, sales = false }) {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(sales);
   const displayPlans=plans.filter(p=>!p.isHistoricalExample&&!p.isDemo);
   const groups=groupProviderPlans(displayPlans,profile.id);
   const hiddenCount=groups.reduce((n,g)=>n+Math.max(0,g.plans.length-3),0);
@@ -26,7 +26,7 @@ export function ProviderPlanCards({ profile, plans = [], program = null, onChoos
     : `Explore ${profile.name} as a local internet option. Enter your address to request available providers and prices.`} tone="mist">
     {hasPlans ? <>
       <div className="fin-profile-plan-groups" data-testid="provider-plan-cards">
-        {groups.map(group=><section key={group.key} id={`provider-family-${group.key}`} className="fin-profile-plan-family" style={providerBrandCssVars(profile.id)}><div className="fin-profile-family-heading"><h3>{group.label}</h3><span>{group.plans.length} plan {group.plans.length===1?"example":"examples"}</span></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{group.plans.map((p,i) => <article data-fin-disclosure-item="" hidden={!sales && !showAll && i>=3} key={p.planId} style={providerBrandCssVars(profile.id)} className="fin-premium-plan-card fin-profile-plan-card flex h-full flex-col bg-white p-5" data-testid={`provider-plan-${p.planId}`}>
+        {groups.map(group=><section key={group.key} id={`provider-family-${group.key}`} className="fin-profile-plan-family" style={providerBrandCssVars(profile.id)}><div className="fin-profile-family-heading"><h3>{group.label}</h3><span>{group.plans.length} plan {group.plans.length===1?"example":"examples"}</span></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{group.plans.map((p,i) => <article data-fin-disclosure-item="" hidden={!showAll && i>=3} key={p.planId} style={providerBrandCssVars(profile.id)} className="fin-premium-plan-card fin-profile-plan-card flex h-full flex-col bg-white p-5" data-testid={`provider-plan-${p.planId}`}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="fin-profile-plan-badge rounded px-2 py-1 text-[11px] font-bold">{p.programName}</span>
             {p.isHistoricalExample?<span className="rounded bg-mist px-2 py-1 text-[11px] font-bold text-slate">Earlier price example</span>:p.marketSpecificPromotion?<span className="rounded bg-mist px-2 py-1 text-[11px] font-bold text-slate">Select-market offer</span>:i===0 && !p.isHistoricalExample && p.priceMonthly === Math.min(...plans.filter(t=>!t.marketSpecificPromotion&&!t.isHistoricalExample&&t.priceMonthly>0).map(t=>t.priceMonthly)) && <span className="rounded bg-mist px-2 py-1 text-[11px] font-bold text-slate">Published starting price</span>}
