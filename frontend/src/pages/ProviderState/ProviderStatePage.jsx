@@ -46,7 +46,7 @@ export default function ProviderStatePage() {
     <Seo title={`${provider} Internet in ${area} — Cities & Availability`}
       description={providerStateEvidenceMeta(record,area)}
       path={path} noindex={!isIndexCandidate} jsonLd={[ld.breadcrumbs(crumbs),ld.faq(faqs)]}/>
-    <section className="fin-provider-state-hero fin-map-hero" style={providerBrandCssVars(record.brand_id)} data-testid="provider-state-hero">
+    <section className="fin-provider-state-hero fin-map-hero fin-regional-buy-first" style={providerBrandCssVars(record.brand_id)} data-testid="provider-state-hero">
       <div className="fin-map-hero-header min-w-0">
           <div className="fin-city-hero-heading-row fin-map-hero-heading-row"><Breadcrumbs items={crumbs}/><MapHeroLocationSearch id="provider-state-location-search" testId="provider-state-hero-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" testPrefix="provider-state-search" preferredProvider={record.brand_id} preferredProviderName={provider} preferredState={record.state} /></MapHeroLocationSearch></div>
           <div className="fin-provider-display-logo mt-4 flex items-center gap-3"><ProviderMark profile={profile} size="lg"/><p className="fin-eyebrow">Internet options in {area}</p></div>
@@ -55,9 +55,10 @@ export default function ProviderStatePage() {
       <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
         </div>
         <div className="fin-map-hero-shopping min-w-0">
+          <CommissionDisclosure/>
+          <RegionalProviderPlans compact profile={profile} place={area} plans={displayPlans} onChoose={choose} id="state-plan-options"/>
           <RegionalProviderMetrics plans={displayPlans} zipCount={record.reported_zip_count} technologies={record.technologies} priceTestId="provider-state-starting-price"/>
           <div className="mt-4" data-testid="provider-state-address-search"><button type="button" className="fin-btn-primary" onClick={()=>choose(null,'')}>Request {provider} Service</button></div>
-          <CommissionDisclosure/>
           {isIndexCandidate && reliableZipVariations[0] && <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="provider-state-evidence-above-fold">
             <strong>Measured local difference:</strong> In {reliableZipVariations[0].city}, reported {reliableZipVariations[0].technology.replaceAll('_',' ')} coverage differs between ZIP {reliableZipVariations[0].higher_zip} ({reliableZipVariations[0].higher_pct}%) and ZIP {reliableZipVariations[0].lower_zip} ({reliableZipVariations[0].lower_pct}%).
             <p className="mt-1 text-xs text-slate">FCC {reliableZipVariations[0].source_period} ZIP-area observations, not household availability.</p>
@@ -66,7 +67,6 @@ export default function ProviderStatePage() {
       </div>
       <div id="local-coverage-map" className="fin-map-hero-map relative min-h-0" data-testid="provider-state-map-region"><StaticShoppingMap state={record.state} displayName={area} testId="provider-state-signal-map" /></div>
     </section>
-    <RegionalProviderPlans profile={profile} place={area} plans={displayPlans} onChoose={choose} id="state-plan-options"/>
     {isIndexCandidate && record.multi_city_source_evidence?.length>=2 && <Section id="regional-reported-zip-evidence"
       eyebrow="Statewide comparison from local reports" title={`How ${provider} network reports vary across ${area}`}
       lede="These are two ZIP-area examples from separate city areas with documented FCC locations. They are not household availability or statewide coverage percentages.">
