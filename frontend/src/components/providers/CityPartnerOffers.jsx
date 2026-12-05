@@ -67,6 +67,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
         return <article key={program.id}
           className={`fin-city-hero-offer fin-results-provider-card fin-premium-card is-orderable ${featured ? 'is-featured is-leading-offer' : ''}`}
           style={providerBrandCssVars(program.brandId)} data-testid={`city-program-${program.id}`}>
+          <div className="fin-compact-card-info">
           <div className="fin-city-hero-offer-brand fin-results-provider-identity fin-results-static-identity">
             <span className="fin-city-hero-offer-logo fin-premium-logo">
               <ProviderMark profile={{id:program.brandId,name:program.name,logoUrl:cityProgramLogo(program)}} size="hero" />
@@ -79,6 +80,9 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
             </div>
           </div>
           <div className="fin-results-provider-speed"><span className="fin-results-metric-eyebrow">{display.eyebrow}</span><strong>{display.benefit || (display.maxDown ? fmtMbps(display.maxDown) : 'See available speeds')}</strong></div>
+          {program.coverageText&&<span className="fin-compact-card-coverage">{program.coverageText}</span>}
+          </div>
+          <div className="fin-compact-card-shop">
           <div className={`fin-city-hero-offer-price fin-results-provider-price ${price ? 'has-price' : 'no-price'}`}>
             {price ? <><span className="fin-results-metric-eyebrow">Starting at</span>
               <div className="fin-city-price-value" aria-label={`Starting at $${display.price.amount.toFixed(2)} per month`}>
@@ -92,6 +96,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
                 shopEvent('request_opened', {page:'city-hero',providerId:program.brandId,programId:program.id,planId:display.planId});
                 onChoose(selected, display.planId);
               }} aria-label={`Get Connected — ${program.name}`}>Get Connected <ArrowRight size={16} aria-hidden="true"/></button>}
+          </div>
           </div>
         </article>;
       })}
