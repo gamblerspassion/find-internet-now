@@ -157,7 +157,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
               : cityPrograms.length > 1
                 ? `Compare ${cityPrograms.slice(0, 2).map(p => p.name).join(' and ')}${cityPrograms.length > 2 ? ', plus more internet options' : ''} in ${overview.city}.`
                 : `Explore internet plans in ${overview.city}.`)
-              : areaLocalIntro(overview, kind)}
+              : `Compare internet providers in ${overview.stateName}. Check plans for your address.`}
           </p>
           {overview.markets.some((m) => m.isFixture) && <DemoBadge />}
         <a className="fin-mobile-coverage-link" href="#local-coverage-map">View local map ↓</a>
@@ -169,11 +169,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
               <p className="font-bold">Explore more internet options in {overview.city}</p>
               <div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" className="fin-results-order-button" onClick={() => chooseLocal(null,'')}>Request Service →</button><button type="button" className="fin-link font-semibold" onClick={() => setSelectedZip(null)}>See all city options →</button></div>
             </div>}
-          {kind === "state" && isStateIndexEligible(overview) && overview.marketIntelligence?.exampleLocalFindings?.[0] &&
-            <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="state-evidence-above-fold">
-              <strong>Local network finding:</strong> {overview.marketIntelligence.exampleLocalFindings[0].headline} in ZIP {overview.marketIntelligence.exampleLocalFindings[0].zip}. <Link className="font-semibold text-electric-deep underline" to={`/zip/${overview.marketIntelligence.exampleLocalFindings[0].zip}`}>Explore the ZIP evidence</Link>.
-              <p className="mt-1 text-xs text-slate">Source: FCC broadband network reports for the local ZIP area.</p>
-            </div>}
+
 
           {kind === "city" && cityPrograms.length === 0 && localBrands.length === 0 &&
             <div className="fin-area-featured border-t border-line pt-3" data-testid="city-standalone-programs">
@@ -226,6 +222,13 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
       </section>
       {kind === "city" && <AreaProviderCompare place={place} state={overview.state} programs={activeCityPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal} selectedZip={selectedZip}/>}
       <div className="fin-local-research-flow">
+      {kind === "state" && <section className="fin-container py-6"><h2 className="font-display text-xl font-bold">Local network research in {overview.stateName}</h2><p className="mt-2 text-sm text-slate">{areaLocalIntro(overview, kind)}</p>
+          {kind === "state" && isStateIndexEligible(overview) && overview.marketIntelligence?.exampleLocalFindings?.[0] &&
+            <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="state-evidence-below-shopping">
+              <strong>Local network finding:</strong> {overview.marketIntelligence.exampleLocalFindings[0].headline} in ZIP {overview.marketIntelligence.exampleLocalFindings[0].zip}. <Link className="font-semibold text-electric-deep underline" to={`/zip/${overview.marketIntelligence.exampleLocalFindings[0].zip}`}>Explore the ZIP evidence</Link>.
+              <p className="mt-1 text-xs text-slate">Source: FCC broadband network reports for the local ZIP area.</p>
+            </div>}
+      </section>}
       {kind==="city"&&<LocalShoppingSeo place={place} state={overview.state} citySlug={overview.citySlug} programs={exactPrograms} rows={localNetworkRows} zips={selectedZip?[selectedZip]:localShoppingZips} onChoose={chooseLocal}/>}
 
       {kind === 'state' && <StateCityDirectory state={overview.state} stateName={overview.stateName} directory={stateCityDirectory} />}
@@ -248,7 +251,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
               const label = mappedCityBrand?.brand_name || mappedStateBrand?.brandName || registry[r.providerId]?.name || r.providerName;
               return brand ? <Link to={mappedCityBrand ? cityBrandHref(mappedCityBrand) : (approvedProviderStateBrands.includes(mappedStateBrand.brandId) ? `/providers/${mappedStateBrand.brandId}/${overview.state.toLowerCase()}` : `/providers/${mappedStateBrand.brandId}`)} className="flex-1 font-semibold text-ink hover:text-electric">{label}</Link>
                 : <span className="flex-1 text-sm text-slate" title="FCC reporting identity; no verified consumer brand mapping">{/^\d{8,12}$/.test(String(r.providerId)) ? "FCC reporting operator" : label} </span>;
-            })()}{(() => { const price = getInformationalPrice(r, overview.state); return price ? <span className="shrink-0 text-right text-xs text-slate" title={`${price.retailBrand} · ${price.note}`} data-testid={`area-informational-price-${r.providerId}`}>{price.label}<strong className="block text-sm text-ink">${Number(price.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}/mo</strong><span className="block text-[10px]">{price.retailBrand} · {price.note}</span></span> : null; })()}<span className="hidden gap-1 sm:flex">{r.technologies.map((t) => <TechTag key={t} tech={t} />)}</span><span className="fin-mono-num w-20 text-right text-sm text-ink">{fmtMbps(r.maxDownMbps)}</span></li>)}</ul>{allMajor.length>networkLimit && <button type="button" onClick={()=>setNetworkLimit(n=>Math.min(n+50,allMajor.length))} className="fin-btn-secondary mt-4">Show more networks ({allMajor.length.toLocaleString()} listed)</button>}</div>
+            })()}{(() => { const price = getInformationalPrice(r, overview.state); return price ? <span className="fin-area-network-price min-w-0 text-right text-xs text-slate" title={`${price.retailBrand} · ${price.note}`} data-testid={`area-informational-price-${r.providerId}`}>{price.label}<strong className="block text-sm text-ink">${Number(price.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}/mo</strong><span className="block text-[10px]">{price.retailBrand} · {price.note}</span></span> : null; })()}<span className="hidden gap-1 sm:flex">{r.technologies.map((t) => <TechTag key={t} tech={t} />)}</span><span className="fin-mono-num fin-area-network-speed shrink-0 w-20 text-right text-sm text-ink">{fmtMbps(r.maxDownMbps)}</span></li>)}</ul>{allMajor.length>networkLimit && <button type="button" onClick={()=>setNetworkLimit(n=>Math.min(n+50,allMajor.length))} className="fin-btn-secondary mt-4">Show more networks ({allMajor.length.toLocaleString()} listed)</button>}</div>
           : <EmptyState icon={MapPinned} title="No published market records for this area yet." body="ZIP pages appear here as the data release covers this area." testId={`${kind}-empty`} />}
       </Section>}
       {kind === "city" && !cityContent && overview.geo18Comparison && (
