@@ -535,3 +535,29 @@
 @media(min-width:1024px){.fin-map-hero .fin-map-hero-map,.fin-map-hero .fin-map-hero-map.fin-results-map-column{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}.fin-map-hero .fin-premium-card .fin-premium-logo{flex-basis:clamp(100px,15cqw,126px);width:clamp(100px,15cqw,126px)}}
 @media(max-width:639px){.fin-map-hero .fin-premium-card .fin-premium-logo{flex-basis:104px;width:104px}.fin-map-hero .fin-premium-card .fin-premium-logo img{height:50px;max-height:50px}}
 @media(max-width:374px){.fin-map-hero .fin-premium-card .fin-premium-logo{flex-basis:90px;width:90px}}
+
+/* FIN conversion card treatment: elevated surfaces, price contrast, concise mobile rows. */
+.fin-map-hero .fin-map-hero-shopping :is(.fin-results-cards,.fin-city-hero-offer-list){gap:10px}
+.fin-map-hero .fin-map-hero-shopping .fin-premium-card{border:1px solid #c3d4df;border-radius:16px;background:#fff;box-shadow:0 4px 14px #10283e12;transition:border-color .15s,box-shadow .15s}
+.fin-map-hero .fin-map-hero-shopping .fin-premium-card:hover{border-color:#7495a8;box-shadow:0 6px 18px #10283e20}
+.fin-map-hero .fin-map-hero-shopping .fin-premium-card.is-leading-offer{border:1px solid #15957f;border-inline-start:4px solid #15957f;box-shadow:0 5px 16px #087c671c}
+.fin-map-hero .fin-premium-card .fin-results-provider-price{background:#eef5ff;border-radius:10px;padding:9px 10px;color:#10283e;min-width:0}
+.fin-map-hero .fin-premium-card .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card .fin-city-price-value strong{color:#123d8d}
+.fin-map-hero .fin-premium-card .fin-results-metric-eyebrow{font-size:11px;line-height:1.25;font-weight:550;color:#526777}
+.fin-map-hero .fin-premium-card .fin-results-provider-kind .fin-coverage-inline{font-weight:400;white-space:normal;color:#526777}
+.fin-map-hero .fin-premium-card .fin-results-order-button{border-radius:10px;min-height:44px;font-size:14px;line-height:1.2;white-space:normal}
+.fin-map-hero .fin-premium-card .fin-results-provider-name{line-height:1.2}
+@media(max-width:639px){
+.fin-map-hero .fin-premium-card.fin-results-provider-card,.fin-map-hero.fin-city-shopping-hero .fin-premium-card.fin-city-hero-offer{grid-template-columns:minmax(0,1fr) minmax(100px,.65fr);grid-template-areas:"identity price" "speed price" "action action";gap:6px 8px;padding:10px;align-items:center}
+.fin-map-hero .fin-premium-card .fin-results-provider-identity{gap:5px;align-items:flex-start;flex-direction:column;text-align:left}
+.fin-map-hero .fin-premium-card .fin-premium-logo{width:88px;flex:0 0 auto;min-height:0;max-width:100%}
+.fin-map-hero .fin-premium-card .fin-premium-logo img{height:32px;max-height:32px}
+.fin-map-hero .fin-premium-card .fin-results-provider-name{font-size:14px;overflow-wrap:anywhere}
+.fin-map-hero .fin-premium-card .fin-results-provider-kind{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.fin-map-hero .fin-premium-card .fin-results-provider-speed strong{font-size:15px;line-height:1.25}
+.fin-map-hero .fin-premium-card .fin-results-provider-price{padding:8px 6px;align-items:center;text-align:center;align-self:stretch;justify-content:center}
+.fin-map-hero .fin-premium-card .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card .fin-city-price-value strong{font-size:clamp(23px,6vw,29px)}
+.fin-map-hero .fin-premium-card .fin-results-order-button{min-height:44px;padding:8px 10px}
+.fin-map-hero .fin-premium-card .fin-offer-terms{font-size:10px}
+.fin-map-hero .fin-premium-card[hidden]{display:none!important}
+}
