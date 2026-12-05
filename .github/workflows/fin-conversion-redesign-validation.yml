@@ -1,0 +1,65 @@
+name: FIN conversion redesign validation (no deployment)
+on:
+  push:
+    branches: [fin-conversion-design-2026-12-05]
+permissions:
+  contents: read
+concurrency:
+  group: fin-conversion-redesign-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: /data
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: node frontend/scripts/generate-favicons.mjs
+      - run: npm --prefix frontend run build:shopping-index
+      - name: Full regression suite
+        id: regression
+        run: |
+          mkdir -p validation-output
+          set -o pipefail
+          npm --prefix frontend test 2>&1 | tee validation-output/regression.log
+      - name: Compile isolated staging website
+        if: ${{ !cancelled() && steps.regression.outcome != 'skipped' }}
+        id: compile
+        run: |
+          set -o pipefail
+          npm --prefix frontend run build:spa 2>&1 | tee validation-output/build.log
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          npm install --prefix audit --no-package-lock --no-audit --no-fund playwright@1.58.2
+          cd audit && npx playwright install --with-deps chromium
+      - name: Inspect real browser render and checkout flows
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          (cd frontend && node scripts/static-delivery-pilot.mjs --serve) > validation-output/server.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:4173/ -o /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:4173/ -o /dev/null
+          node audit/fin-conversion-redesign-validation.mjs 2>&1 | tee validation-output/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-redesign-validation-evidence
+          path: |
+            validation-output/
+            fin-browser-audit/
+          retention-days: 14
