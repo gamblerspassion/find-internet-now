@@ -37,7 +37,7 @@ async function checkout(p,label,select){const d=p.getByTestId('online-request-di
 for(const width of [320,390,1440]){await flow('checkout-provider-'+width,'/providers/metronet',(p,l)=>checkout(p,l,true),width);await flow('checkout-local-'+width,'/internet/oh/bridgetown',(p,l)=>checkout(p,l,true),width);}
 await flow('checkout-zip-390','/zip/45240',(p,l)=>checkout(p,l,true));
 await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.locator('#mobile-nav .fin-mobile-menu-trigger').filter({hasText:/^Internet$/}).first();await cat.click();await capture(p,l+'-internet-expanded');});
-await flow('address-lookup-390','/providers/att',async(p,l)=>{const input=p.getByTestId('provider-search-input');await input.scrollIntoViewIfNeeded();await input.fill('1000 Main St, Cincinnati, OH');await p.waitForTimeout(1000);await capture(p,l+'-typed');await p.getByTestId('provider-search-submit').click();await p.waitForTimeout(3500);await capture(p,l+'-submitted');flows.push({label:l+'-destination',url:p.url()});});
+// Generic location lookup remains on discovery pages; dedicated provider sales pages open checkout directly.
 await flow('zip-lookup-390','/',async(p,l)=>{const input=p.locator('input[data-testid$="-input"]').first();await input.fill('45240');await p.waitForTimeout(1000);await capture(p,l+'-typed');await p.locator('button[data-testid$="-submit"]').first().click();await p.waitForTimeout(2500);await capture(p,l+'-submitted');});
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows},null,2));
 console.log('FLOW RESULTS '+JSON.stringify(flows.map(f=>({label:f.label,options:f.options,events:f.events,error:f.error,url:f.url,dialog:f.metrics?.dialog,documentWidth:f.metrics?.documentWidth}))));
@@ -234,22 +234,30 @@ for(const [route,kind] of [['/providers/metronet','national'],['/providers/att',
    const card=p.locator(national?'#plans .fin-profile-plan-card:visible':'.fin-map-hero-shopping .fin-regional-plan:visible').first();
    await card.waitFor({state:'visible'});
    const box=await card.boundingBox();
-   if(box.y>900)throw Error('First plan below initial shopping screen: '+Math.round(box.y));
+   if(box.y>(national&&width<640?540:900))throw Error('First plan below initial shopping screen: '+Math.round(box.y));
    if(national){
-    const address=await p.getByTestId('provider-search-input').boundingBox();
-    if(!address||address.y>600)throw Error('Address input remains too low');
+    if(await p.getByTestId('provider-search-input').count())throw Error('National provider page sends shoppers to search results');
+    const cards=p.locator('#plans .fin-profile-plan-card');
+    if(await cards.count()!==await p.locator('#plans .fin-profile-plan-card:visible').count())throw Error('Provider plan is hidden');
+    if(!await p.getByTestId('provider-hero-request').isVisible())throw Error('Direct request action is missing');
    }
    await shot(p,'provider-buy-first-'+name(route,width));
+   const urlBefore=p.url();
    const button=card.locator('button').last();
    const target=await button.getAttribute('data-testid');
    await button.click();
    const d=p.getByTestId('online-request-dialog');await d.waitFor();
+   if(p.url()!==urlBefore)throw Error('Plan click navigated away from provider page');
    const plan=p.getByTestId('request-plan');
    await plan.waitFor({state:'visible'});
    const chosen=await plan.inputValue();
    if(!chosen||!target?.endsWith(chosen))throw Error('Selected plan not retained in checkout');
    await shot(p,'provider-plan-checkout-'+name(route,width));
-   checks.push({label:'provider-buy-first',route,width,ok:true,firstPlanY:Math.round(box.y),selectedPlan:chosen});
+   await p.getByTestId('request-next').click();
+   await p.getByTestId('request-street').waitFor();
+   if(p.url()!==urlBefore)throw Error('Customer details navigated away from provider');
+   await shot(p,'provider-direct-order-details-'+name(route,width));
+   checks.push({label:'provider-buy-first',route,width,ok:true,firstPlanY:Math.round(box.y),selectedPlan:chosen,directOrder:true});
   }catch(e){checks.push({label:'provider-buy-first',route,width,ok:false,error:String(e).slice(0,400)});await shot(p,'provider-buy-first-failed-'+name(route,width)).catch(()=>{});}
   finally{await c.close();}
  }
