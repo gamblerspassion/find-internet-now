@@ -33,6 +33,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
 
   return <article data-fin-disclosure-item="" hidden={collapsed} className={`fin-results-provider-card fin-premium-card ${leading && eligible ? "is-leading-offer" : ""} ${active ? "is-active" : ""} ${eligible ? "is-orderable" : "is-research"}`}
     style={providerBrandCssVars(option.consumerBrandId || option.partnerProgram?.brandId || id)} data-testid={key} data-active={active ? "true" : "false"} data-orderable={eligible ? "true" : "false"}>
+    <div className="fin-compact-card-info">
     <button type="button" className="fin-results-provider-identity" onClick={choose} aria-pressed={active}
       aria-label={option.candidateOnly ? name : `Select ${name}`} disabled={Boolean(option.candidateOnly)} data-testid={`${key}-select`}>
       <span className="fin-premium-logo"><ProviderMark profile={option.partnerProgram ? { ...option.profile, id: option.consumerBrandId || option.partnerProgram.brandId || id, name, logoUrl: cityProgramLogo(option.partnerProgram) || option.profile?.logoUrl } : option.consumerBrandId ? { ...option.profile, id: option.consumerBrandId, name } : option.profile} name={name} size="hero" /></span>
@@ -47,6 +48,9 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       <span className="fin-results-metric-eyebrow">{dslBenefit ? "Home internet" : wirelessBenefit ? wirelessBenefit.eyebrow : (published!=null ? "Advertised plans up to" : "Reported speeds up to")}</span>
       <strong>{dslBenefit || (wirelessBenefit ? wirelessBenefit.benefit : (published!=null ? fmtMbps(published) : down === "—" ? "See available speeds" : down))}</strong>
     </div>
+    {coverage&&<span className="fin-compact-card-coverage">{coverage}</span>}
+    </div>
+    <div className="fin-compact-card-shop">
     <div className="fin-results-provider-price" data-testid={`${key}-price-status`}>
       {currentPrice ? <>
         <span className="fin-results-metric-eyebrow">{currentPrice.informationalOnly ? "Research example" : "Starting at"}</span>
@@ -60,6 +64,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
     <div className="fin-results-provider-action">
       {eligible ? <ProviderAction option={option} onCheck={pid => { choose(); onCheck?.(pid); }} zip={zip} state={state} page="zip-results" intent={intent}
         className="fin-results-order-button" testId={`${key}-order`} /> : <a className="fin-results-research-link" href="#intelligence" onClick={choose}>View coverage <ArrowUpRight size={15} aria-hidden="true" /></a>}
+    </div>
     </div>
     {eligible && !currentPrice && <span className="sr-only" data-testid={`${key}-check-current-price`}>Plan prices will be confirmed for the service address.</span>}
     <span className="sr-only" data-testid={`${key}-down`}>{down}</span>
