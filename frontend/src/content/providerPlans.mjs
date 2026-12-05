@@ -174,8 +174,10 @@ export function checkoutRequestPlans(localPlans=[],retailPlans=[]){
 // are not address-qualified, do not change starting-price headlines, and never
 // authorize a new provider or technology. Keep existing catalog IDs intact.
 const CHECKOUT_EXTRA_TIERS = {
-  spectrum: {technologies:['cable','fiber'], sourceUrl:'https://www.spectrum.com/internet/plans', terms:'First-year internet-only promotional price; select areas and eligible new customers only.', tiers:[['Internet 2 Gig',2000,80]]},
-  optimum: {technologies:['fiber'], sourceUrl:'https://www.optimum.com/internet/fiber/', terms:'With eligible AutoPay and paperless billing; taxes and fees extra; availability and offers vary by address.', tiers:[['Fiber 2 Gig',2000,65],['Fiber 8 Gig',8000,90]]},
+  'att-fiber': {technologies:['fiber'], sourceUrl:'https://www.att.com/internet/fiber/', terms:'New-customer promotional rate for 12 months with eligible AutoPay and paperless billing; taxes and fees extra; limited availability.', tiers:[['Internet 5 Gig',5000,100]]},
+  't-mobile-fiber': {technologies:['fiber'], sourceUrl:'https://www.t-mobile.com/home-internet/fiber/fiber-internet-deals', terms:'With eligible Fiber AutoPay; $65 without discount; taxes and fees extra; limited availability.', tiers:[['Fiber 500 Mbps',500,55]]},
+  spectrum: {technologies:['cable','fiber'], sourceUrl:'https://www.spectrum.com/internet/plans/internet-gig/2-gig', terms:'First-year internet-only promotional price; select areas and eligible new customers only.', tiers:[['Internet 2 Gig',2000,80]]},
+  optimum: {technologies:['fiber'], sourceUrl:'https://www.optimum.com/internet?bsp=X&off=NA', terms:'Internet-only introductory price for 12 months with eligible AutoPay and paperless billing; taxes and fees extra; availability varies by address.', tiers:[['Fiber 2 Gig',2000,65],['Fiber 8 Gig',8000,90]]},
   brightspeed: {technologies:['fiber'], sourceUrl:'https://www.brightspeed.com/internet/?gad=1', terms:'With AutoPay and paperless billing; limited availability; confirm promotional eligibility at service address.', tiers:[['Fiber 5 Gig',5000,89.99],['Fiber 8 Gig',8000,119.99]]},
 };
 export function appendVerifiedCheckoutTiers(plans, technology){
