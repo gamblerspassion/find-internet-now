@@ -169,3 +169,28 @@ export function checkoutRequestPlans(localPlans=[],retailPlans=[]){
     if(seen.has(key))return false;seen.add(key);return true;
   });
 }
+
+// Additional current public residential tiers, checkout only. These prices
+// are not address-qualified, do not change starting-price headlines, and never
+// authorize a new provider or technology. Keep existing catalog IDs intact.
+const CHECKOUT_EXTRA_TIERS = {
+  spectrum: {technologies:['cable','fiber'], sourceUrl:'https://www.spectrum.com/internet/plans', terms:'First-year internet-only promotional price; select areas and eligible new customers only.', tiers:[['Internet 2 Gig',2000,80]]},
+  optimum: {technologies:['fiber'], sourceUrl:'https://www.optimum.com/internet/fiber/', terms:'With eligible AutoPay and paperless billing; taxes and fees extra; availability and offers vary by address.', tiers:[['Fiber 2 Gig',2000,65],['Fiber 8 Gig',8000,90]]},
+  brightspeed: {technologies:['fiber'], sourceUrl:'https://www.brightspeed.com/internet/?gad=1', terms:'With AutoPay and paperless billing; limited availability; confirm promotional eligibility at service address.', tiers:[['Fiber 5 Gig',5000,89.99],['Fiber 8 Gig',8000,119.99]]},
+  'att-fiber': {technologies:['fiber'], sourceUrl:'https://www.att.com/internet/fiber/', terms:'New-customer promotional price with eligible AutoPay and paperless billing; taxes and fees extra; select markets; confirm current price at address.', tiers:[['Internet 5 Gig',5000,95]]},
+};
+export function appendVerifiedCheckoutTiers(plans, technology){
+  if(!technology)return plans;
+  const extras=[];
+  for(const programId of new Set(plans.filter(p=>p.sourceType==='PROVIDER_PUBLISHED_OFFER'&&!p.isHistoricalExample).map(p=>p.programId))){
+    const record=CHECKOUT_EXTRA_TIERS[programId];
+    if(!record?.technologies.includes(technology))continue;
+    const existing=plans.filter(p=>p.programId===programId);
+    if(existing.some(p=>p.technology==='dsl'))continue;
+    for(const [name,downloadMbps,priceMonthly] of record.tiers){
+      if(existing.some(p=>p.downloadMbps===downloadMbps))continue;
+      extras.push({planId:`checkout-current-${programId}-${downloadMbps}`,programId,programName:existing[0]?.programName,name,shortName:name,technology,downloadMbps,priceMonthly,sourceType:'PROVIDER_PUBLISHED_OFFER',sourceUrl:record.sourceUrl,checkedOn:'2026-12-05',terms:record.terms,marketSpecificPromotion:true,marketScope:'Select qualifying addresses only',isDemo:false,isHistoricalExample:false});
+    }
+  }
+  return [...plans,...extras];
+}
