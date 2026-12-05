@@ -1,4 +1,6 @@
 import { chromium } from 'playwright';
+import {handler as suggestAddress} from '../netlify/functions/location-suggest.mjs';
+import {handler as resolveAddress} from '../netlify/functions/location-resolve.mjs';
 import fs from 'node:fs/promises';
 import {PRIMARY_NAV,GROUPED_PRIMARY_NAV} from '../frontend/src/content/primaryNavigation.mjs';
 const base=process.env.FIN_AUDIT_BASE || 'http://127.0.0.1:4173';
@@ -130,6 +132,65 @@ for(const width of [320,390,1024,1440]){
   if(await p.getByTestId('global-location-search').count())throw Error('Escape did not close location search');
   checks.push({label:'grouped-navigation',width,ok:true,destinations:found.size});
  }catch(e){checks.push({label:'grouped-navigation',width,ok:false,error:String(e)});await shot(p,'navigation-failed-'+width).catch(()=>{});}
+ finally{await c.close();}
+}
+// Exercise real Mapbox and Census handlers behind the isolated static preview.
+const sample='1000 Main Street, Cincinnati, OH';
+const live=await suggestAddress({httpMethod:'POST',body:JSON.stringify({query:sample})});
+const liveSuggestions=JSON.parse(live.body).suggestions||[];
+checks.push({label:'live-mapbox-provider',width:0,ok:live.statusCode===200&&liveSuggestions.length>0,status:live.statusCode,matchCount:liveSuggestions.length});
+for(const width of [390,1440]){
+ const c=await context(width,900);const p=await c.newPage();
+ try{
+  // Only the two search endpoints use real provider handlers. Order POST is
+  // deliberately intercepted and never reaches a production destination.
+  await p.route('**/.netlify/functions/location-suggest',async route=>{const result=await suggestAddress({httpMethod:'POST',body:route.request().postData()});await route.fulfill({status:result.statusCode,headers:result.headers,body:result.body});});
+  await p.route('**/api/location-resolve',async route=>{const result=await resolveAddress({httpMethod:'POST',body:route.request().postData()});await route.fulfill({status:result.statusCode,headers:result.headers,body:result.body});});
+  let submitted=null;
+  await p.route('**/api/order-request',async route=>{submitted=route.request().postDataJSON();await route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({status:'request_received',receipt:'FIN-AUDIT-ONLY',sheet_acknowledged:false})});});
+  await p.goto(base+'/',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+  const input=p.locator('input[data-testid$="-input"]').first();
+  await input.fill(sample);
+  const option=p.locator('[data-testid*="-suggestion-mapbox-address-"]').first();
+  await option.waitFor({state:'visible',timeout:15000});
+  const text=await option.innerText();
+  await shot(p,'live-address-suggestions-'+width);
+  await option.click();
+  await p.waitForURL(/\/zip\/\d{5}/,{timeout:20000});
+  await ready(p);
+  await shot(p,'address-results-'+width);
+  const zip=new URL(p.url()).pathname.split('/').at(-1);
+  if(!text.includes(zip))throw Error('Selected address routed to mismatched ZIP');
+  const heading=await p.locator('h1').first().innerText();
+  if(!/Main/i.test(heading))throw Error('Selected street missing from results heading');
+  await p.locator('.fin-premium-card.is-orderable:visible button.fin-results-order-button').first().click();
+  const dialog=p.getByTestId('online-request-dialog');await dialog.waitFor();
+  const provider=p.getByTestId('request-provider');
+  if(!await provider.inputValue()){const options=await provider.locator('option').evaluateAll(es=>es.filter(e=>e.value).map(e=>e.value));await provider.selectOption(options[0]);}
+  const plan=p.getByTestId('request-plan');if(await plan.count()){const plans=await plan.locator('option').evaluateAll(es=>es.filter(e=>e.value).map(e=>e.value));if(plans.length)await plan.selectOption(plans[0]);}
+  await p.getByTestId('request-next').click();
+  await p.getByTestId('request-street').waitFor();
+  const street=await p.getByTestId('request-street').inputValue();
+  if(!/Main/i.test(street)||await p.getByTestId('request-zip').inputValue()!==zip)throw Error('Address not retained in checkout');
+  const city=await dialog.locator('input[autocomplete="address-level2"]').inputValue(),state=await dialog.locator('input[autocomplete="address-level1"]').inputValue();
+  if(!city||state!=='OH')throw Error('Address city/state not populated');
+  await shot(p,'address-checkout-prefill-'+width);
+  await p.getByTestId('request-first-name').fill('Audit');
+  await p.getByTestId('request-last-name').fill('Only');
+  await p.getByTestId('request-email').fill('audit@example.com');
+  await p.getByTestId('request-phone').fill('2025550100');
+  await p.getByTestId('request-next').click();
+  await p.getByTestId('request-step-confirm').waitFor();
+  if(await p.getByTestId('request-submit').isEnabled())throw Error('Consent gate missing');
+  await p.getByTestId('request-consent').check();
+  await shot(p,'address-checkout-confirm-'+width);
+  await p.getByTestId('request-submit').click();
+  await p.getByTestId('request-received').waitFor({timeout:8000});
+  if(submitted?.name!=='Audit Only'||submitted.zip!==zip||submitted.street!==street||submitted.consent!==true)throw Error('Order payload mismatch');
+  if(!/FIN-AUDIT-ONLY/.test(await p.getByTestId('request-received').innerText()))throw Error('Receipt missing');
+  await shot(p,'address-checkout-receipt-'+width);
+  checks.push({label:'live-address-to-simulated-order',width,ok:true,zip});
+ }catch(e){checks.push({label:'live-address-to-simulated-order',width,ok:false,error:String(e).slice(0,500)});await shot(p,'address-journey-failed-'+width).catch(()=>{});}
  finally{await c.close();}
 }
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
