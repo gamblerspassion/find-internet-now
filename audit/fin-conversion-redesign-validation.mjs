@@ -29,7 +29,7 @@ await Promise.all(Array.from({length:4},worker));
 const flows=[];
 async function flow(label,route,fn,width=390){const c=await context(width,844);const p=await c.newPage();const events=[];p.on('response',async r=>{const u=new URL(r.url());if(/location-resolve|\/api\/location|geocod|mapbox/i.test(u.pathname+' '+u.hostname)){let body;try{const j=await r.json();body={status:j.status,source:j.source,precision:j.precision,message:j.message,zip:j.zip};}catch{}events.push({host:u.hostname,path:u.pathname,status:r.status(),body});}});try{await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);await fn(p,label);flows.push({label,width,route,events});}catch(e){flows.push({label,width,route,error:String(e).slice(0,500),events});await shot(p,label+'-error').catch(()=>{});}finally{await c.close();}}
 async function capture(p,label){await shot(p,label);flows.push({label,metrics:await measure(p)});}
-async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value)){await list.selectOption(options.find(o=>o.value).value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value))await plan.selectOption(opts.find(o=>o.value).value);await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
+async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value)){await list.selectOption(options.find(o=>o.value).value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value)){const gig=opts.find(o=>/1 Gig|1000 Mbps/i.test(o.label));await plan.selectOption((gig||opts.find(o=>o.value)).value);const summary=p.getByTestId('request-selected-plan-summary');await summary.waitFor();if(await summary.locator('.fin-request-plan-terms').count())throw Error('Expanded terms remain in selected plan');const logo=summary.locator('.fin-request-logo-tile');if(await logo.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(255, 255, 255)')throw Error('Logo tile lacks white background');}await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
 for(const width of [320,390,1440]){await flow('checkout-provider-'+width,'/providers/metronet',(p,l)=>checkout(p,l,true),width);await flow('checkout-local-'+width,'/internet/oh/bridgetown',(p,l)=>checkout(p,l,true),width);}
 await flow('checkout-zip-390','/zip/45240',(p,l)=>checkout(p,l,true));
 await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.locator('#mobile-nav summary').filter({hasText:/^Internet$/}).first();await cat.click();await capture(p,l+'-internet-expanded');});
@@ -54,6 +54,21 @@ for(const width of [320,390,1440]){
   await capture(p,'guided-choice-'+width);
   await next.click();await p.getByTestId('request-step-person').waitFor();
   await capture(p,'guided-details-'+width);
+  await p.getByTestId('request-first-name').fill('Taylor');
+  await p.getByTestId('request-email').fill('test@example.com');
+  await p.getByTestId('request-phone').fill('2025550100');
+  await p.getByTestId('request-street').fill('1000 Test Street');
+  await p.getByTestId('request-zip').fill('45240');
+  await d.locator('input[autocomplete="address-level2"]').fill('Cincinnati');
+  await d.locator('input[autocomplete="address-level1"]').fill('OH');
+  if(await next.isEnabled())throw Error('Missing last name allowed');
+  await p.getByTestId('request-last-name').fill('Example');
+  if(!await next.isEnabled())throw Error('Valid first and last names did not enable review');
+  await next.click();
+  const review=p.getByTestId('request-step-confirm');await review.waitFor();
+  if(!((await review.innerText()).includes('Taylor Example')))throw Error('Combined name missing from confirmation');
+  await capture(p,'guided-review-'+width);
+  await d.getByRole('button',{name:'Back',exact:true}).click();
   const back=p.getByRole('button',{name:'Back',exact:true});await back.click();
   await d.getByRole('button',{name:'Choose a provider',exact:true}).click();
   await provider.selectOption(choices[0]);await capture(p,'explicit-provider-'+width);
@@ -69,4 +84,4 @@ console.log('REDESIGN CHECKS '+JSON.stringify(checks));
 await browser.close();
 const pageFailures=results.filter(r=>r.error||r.status!==200||!r.h1?.length||r.documentWidth>r.viewport+3);
 console.log('PAGE FAILURES '+JSON.stringify(pageFailures.map(r=>({route:r.route,width:r.width,documentWidth:r.documentWidth,viewport:r.viewport,error:r.error,status:r.status}))));
-if(checks.some(c=>!c.ok)||pageFailures.length)process.exitCode=1;
+if(checks.some(c=>!c.ok)||pageFailures.length||flows.some(f=>f.error&&f.label.startsWith('checkout-')))process.exitCode=1;
