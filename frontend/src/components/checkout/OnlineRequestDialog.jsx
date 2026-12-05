@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 import { getMarketOffers } from "@/data";
 import { shopEvent, currentShopAttribution, currentShopSession } from "@/analytics/shopEvents.mjs";
 import { getAddressDraft, forgetAddressDraft } from "@/data/client/addressDraft.mjs";
-import { getProviderPlanExamples, checkoutRequestPlans } from "@/content/providerPlans.mjs";
+import { getProviderPlanExamples, checkoutRequestPlans, appendVerifiedCheckoutTiers } from "@/content/providerPlans.mjs";
 import { scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope } from "@/content/requestOfferScope.mjs";
 import { needForIntent } from "@/content/requestIntent.mjs";
 import { customerPlanTerms, customerPlanPrice } from "@/content/customerPlanPresentation.mjs";
@@ -61,17 +61,17 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const sameMarket=sameRequestMarket(zip,state,form.zip,form.state);
   const {programId:initialProgram,technology:selectedTechnology}=requestProgramScope({selectedId:selectedProviderId,initialId:providerId,activeOffer,initialOffer:offer,sameMarket,initialZip:zip,zip:form.zip});
   const plans=useMemo(() => {
-    if(activeOffer?.requestScope)return checkoutRequestPlans(activeOffer.plans.filter(p=>!p.isHistoricalExample),activeOffer.plans.filter(p=>p.isHistoricalExample));
+    if(activeOffer?.requestScope)return appendVerifiedCheckoutTiers(checkoutRequestPlans(activeOffer.plans.filter(p=>!p.isHistoricalExample),activeOffer.plans.filter(p=>p.isHistoricalExample)),selectedTechnology);
     const partnerPlans = selectedProviderId ? getProviderPlanExamples(selectedProviderId, form.state, selectedTechnology).filter(
-      p => initialProgram ? p.programId === initialProgram : (!activeOffer?.programId || p.programId === activeOffer.programId)
+      p => (initialProgram ? p.programId === initialProgram : (!activeOffer?.programId || p.programId === activeOffer.programId)) && (!selectedTechnology || !p.technology || p.technology === selectedTechnology)
     ) : [];
     // Keep distinct catalog tiers selectable; matching live local plans come first.
     const localPlans=(activeOffer?.plans||[]).filter(p => (!initialProgram || p.programId === initialProgram) && !p.isDemo && (!selectedTechnology || !p.technology || p.technology === selectedTechnology));
-    return checkoutRequestPlans(localPlans.filter(p=>!p.isHistoricalExample),[
+    return appendVerifiedCheckoutTiers(checkoutRequestPlans(localPlans.filter(p=>!p.isHistoricalExample),[
       ...partnerPlans.filter(p=>!p.isHistoricalExample),
       ...localPlans.filter(p=>p.isHistoricalExample),
       ...partnerPlans.filter(p=>p.isHistoricalExample),
-    ]);
+    ]),selectedTechnology);
   },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology]);
   const selected=plans.find(p=>p.planId===form.planId)||null;
   // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
