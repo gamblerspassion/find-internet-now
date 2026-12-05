@@ -122,14 +122,24 @@ for(const width of [320,390,1024,1440]){
   const missing=destinations.filter(href=>!found.has(href));if(missing.length)throw Error('Missing navigation links '+missing.join(','));
   await p.keyboard.press('Escape');
   if(mobile&&await p.getByTestId('mobile-menu-toggle').getAttribute('aria-expanded')!=='false')throw Error('Escape did not close mobile menu');
-  const old=p.getByTestId('zip-mobile-change-location');
-  if(await old.isVisible())throw Error('Redundant ZIP location control remains visible');
-  const loc=p.getByTestId('header-find-internet-btn');
-  if(!((await loc.innerText()).includes('45240')))throw Error('Current ZIP not shown in header');
-  await loc.click();await p.getByTestId('global-search-input').waitFor();
+  const local=p.getByTestId('shopping-location-row');
+  await local.waitFor({state:'visible'});
+  if(!((await local.innerText()).includes('45240')))throw Error('Current ZIP not shown beside featured offers');
+  if(await p.getByTestId('header-find-internet-btn').isVisible())throw Error('Duplicate global location control');
+  const loc=local.locator('summary');
+  if(!/Change ZIP or address/i.test(await loc.innerText()))throw Error('Missing explicit location action');
+  await loc.click();await p.getByTestId('zip-search-input').waitFor();
   await shot(p,'navigation-location-search-'+width);
   await p.keyboard.press('Escape');
-  if(await p.getByTestId('global-location-search').count())throw Error('Escape did not close location search');
+  if(await p.getByTestId('zip-search-input').isVisible())throw Error('Escape did not close location search');
+  const featured=p.getByTestId('panel-featured-cards');
+  const all=await featured.locator('article').count(),visible=await featured.locator('article:visible').count();
+  if(!all||all!==visible||await p.getByTestId('panel-show-more-providers').count())throw Error('Featured providers not all visible');
+  if(width>=1024){
+   const price=featured.locator('.fin-results-provider-price').first();
+   if(await price.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgba(0, 0, 0, 0)')throw Error('Desktop price box is still shaded');
+  }
+  await shot(p,'local-shopping-location-'+width);
   checks.push({label:'grouped-navigation',width,ok:true,destinations:found.size});
  }catch(e){checks.push({label:'grouped-navigation',width,ok:false,error:String(e)});await shot(p,'navigation-failed-'+width).catch(()=>{});}
  finally{await c.close();}
@@ -192,6 +202,23 @@ for(const width of [390,1440]){
   checks.push({label:'live-address-to-simulated-order',width,ok:true,zip});
  }catch(e){checks.push({label:'live-address-to-simulated-order',width,ok:false,error:String(e).slice(0,500)});await shot(p,'address-journey-failed-'+width).catch(()=>{});}
  finally{await c.close();}
+}
+// Every sampled local market must expose every featured partner without extra clicks.
+for(const route of ['/zip/45240','/zip/43230','/zip/40517','/internet/oh/cincinnati','/internet/oh/forest-park']){
+ for(const width of [390,1440]){
+  const c=await context(width,900);const p=await c.newPage();
+  try{
+   await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+   const partners=p.locator('.fin-map-hero-shopping .fin-premium-card.is-orderable');
+   const all=await partners.count(),visible=await p.locator('.fin-map-hero-shopping .fin-premium-card.is-orderable:visible').count();
+   if(all!==visible)throw Error('Hidden partner offers: '+visible+'/'+all);
+   if(await p.locator('[data-testid="panel-show-more-providers"],[data-testid="city-browse-more-offers"]').count())throw Error('Partner expansion control remains');
+   const rail=p.locator('#city-offer-rail');if(await rail.count()&&await rail.evaluate(e=>e.scrollHeight>e.clientHeight+3&&getComputedStyle(e).overflowY!=='visible'))throw Error('City partner rail is clipped');
+   await shot(p,'all-partners-'+name(route,width));
+   checks.push({label:'all-partners-visible',route,width,ok:true,all,visible});
+  }catch(e){checks.push({label:'all-partners-visible',route,width,ok:false,error:String(e)});}
+  finally{await c.close();}
+ }
 }
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
