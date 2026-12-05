@@ -6,7 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 import { Search, MapPin, Building2, Map as MapIcon, Loader2, Info, ArrowRight } from "lucide-react";
 import { searchLocations } from "@/data";
-import { looksLikeAddress, resolveAddressToZip, extractSearchZip } from "@/data/adapters/lookupAdapter";
+import { looksLikeAddress, resolveAddressToZip, extractSearchZip, suggestStreetAddresses } from "@/data/adapters/lookupAdapter";
 import { rememberAddressMapPin, clearAddressMapPin } from "@/data/client/addressMapPin.mjs";
 import { rememberAddressDraft, rememberSelectedAddressDraft } from "@/data/client/addressDraft.mjs";
 import { shoppingSearchDestination } from "@/content/shoppingSearchDestination.mjs";
@@ -45,13 +45,15 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (!q.trim()) { setRes(null); setLoading(false); return undefined; }
     setRes(null);
     setLoading(true);
+    const controller=new AbortController();
+    const streetQuery=looksLikeAddress(q);
     const t = setTimeout(() => {
-      Promise.all([searchLocations(q),namedAreaSearchSuggestions(q).catch(()=>[]),getDraftCitySuggestions(q).catch(()=>[])])
-        .then(([r,areas,cities]) => {if(id !== reqId.current)return;const suggestions=rankLocationSuggestions(q,[...(r?.suggestions||[]),...cities,...areas],preferredState);setRes({...r, suggestions, ...(suggestions.length&&r.status!=="address_needs_geocoder"?{status:"matches",message:""}:{})});})
+      Promise.all([searchLocations(q),namedAreaSearchSuggestions(q).catch(()=>[]),getDraftCitySuggestions(q).catch(()=>[]),streetQuery?suggestStreetAddresses(q,controller.signal):Promise.resolve([])])
+        .then(([r,areas,cities,addresses]) => {if(id !== reqId.current)return;const local=rankLocationSuggestions(q,[...(r?.suggestions||[]),...cities,...areas],preferredState);const suggestions=[...addresses,...local];setRes({...r, suggestions, ...(addresses.length?{status:"matches",message:""}:suggestions.length&&r.status!=="address_needs_geocoder"?{status:"matches",message:""}:{})});})
         .catch(() => id === reqId.current && setRes({ status: "error", suggestions: [], message: "Location search is temporarily unavailable." }))
         .finally(() => id === reqId.current && setLoading(false));
-    }, 140);
-    return () => {clearTimeout(t); invalidateSuggestionRequest(id);};
+    }, streetQuery ? 350 : 140);
+    return () => {clearTimeout(t); controller.abort(); invalidateSuggestionRequest(id);};
   }, [q,preferredState,invalidateSuggestionRequest]);
 
   useEffect(() => {
@@ -91,9 +93,31 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     }
   };
 
+  const selectSuggestion = async (s) => {
+    if(s.autocompleteSource!=="mapbox")return choose(s);
+    const id=++reqId.current;
+    setLoading(false);setResolving(true);setOpen(false);
+    try{
+      // A user-selected address is resolved independently; Mapbox results never
+      // become FCC availability evidence or replace the existing map/geocoder.
+      const result=await resolveAddressToZip(s.label);
+      if(id!==reqId.current)return;
+      const matched=result.status==="matches"&&result.suggestions.find(v=>v.zip===s.zip);
+      resolvedAddress.current=s.label;
+      return choose(matched?{...matched,label:s.label,structuredAddress:s.structuredAddress}:{
+        ...s,searchPrecision:"zip_research",addressEvidence:null,sublabel:"ZIP-based lookup only"
+      });
+    }catch{
+      if(id!==reqId.current)return;
+      resolvedAddress.current=s.label;
+      return choose({...s,searchPrecision:"zip_research",addressEvidence:null});
+    }finally{if(id===reqId.current)setResolving(false);}
+  };
   const submit = async (e) => {
     e.preventDefault();
     if (resolving) return;
+    const highlighted=res?.query?.trim()===q.trim()&&active>=0?res.suggestions?.[active]:null;
+    if(highlighted)return selectSuggestion(highlighted);
     if (looksLikeAddress(q)) {
       resolvedAddress.current = "";
       const addressRequestId=++reqId.current; setLoading(false);
@@ -188,11 +212,11 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
               const Icon = ICONS[s.kind] || MapPin;
               return (
                 <li key={s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
-                  <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => choose(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
+                  <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-ink">{customerFacingText(s.label)}</span>
-                      <span className="block truncate text-sm text-slate">{customerFacingText(s.sublabel)}</span>
+                      <span className="block break-words font-semibold text-ink">{customerFacingText(s.label)}</span>
+                      <span className="block break-words text-sm text-slate">{customerFacingText(s.sublabel)}</span>
                     </span>
                     <span className="fin-tag border-line-strong text-dim">{locationKindLabel(s.kind)}</span>
                   </button>
