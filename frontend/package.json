@@ -65,8 +65,8 @@
   "scripts": {
     "build:shopping-index": "node --experimental-strip-types scripts/build-local-shopping-index.mjs",
     "prestart": "npm run build:shopping-index",
-    "prebuild": "npm run build:shopping-index",
-    "prebuild:spa": "node --experimental-strip-types scripts/build-local-shopping-index.mjs --allow-stash",
+    "prebuild": "node scripts/generate-favicons.mjs && npm run build:shopping-index",
+    "prebuild:spa": "node scripts/generate-favicons.mjs && node --experimental-strip-types scripts/build-local-shopping-index.mjs --allow-stash",
     "start": "craco start",
     "build": "craco build && node scripts/prerender.mjs",
     "build:spa": "craco build",
