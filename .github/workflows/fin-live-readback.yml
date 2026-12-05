@@ -1,0 +1,74 @@
+name: FIN live data readback and staging build (no deployment)
+on:
+  push:
+    branches: [fin-phase3-live-readback-2026-12-05]
+permissions:
+  contents: read
+jobs:
+  live-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_SEO_INDEX_MODE: staging
+      FIN_STATIC_DELIVERY: '0'
+      GENERATE_SOURCEMAP: 'false'
+      CONTEXT: deploy-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fafb55d84f19a043a712cc61459fcb4fca335ade
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Reconstruct exact validated national source
+        working-directory: frontend
+        run: |
+          mkdir -p phase3-readback
+          python3 scripts/prepare-public-r2-release.py --output phase3-readback/fin-public-data.zip --release fin-fafb55d84f19a043a712cc61459fcb4fca335ade
+          node scripts/verify-public-data-release.mjs > phase3-readback/source-identity.json
+      - name: Verify live HTTPS identity and representative data
+        working-directory: frontend
+        run: |
+          set -o pipefail
+          node scripts/verify-public-data-release.mjs --remote | tee phase3-readback/remote-samples.json
+      - name: Verify all public data objects against approved source
+        working-directory: frontend
+        run: |
+          set -o pipefail
+          node scripts/verify-public-data-release.mjs --remote --full | tee phase3-readback/remote-full.json
+      - name: Restore and verify original national ZIP map tile
+        run: |
+          tile=frontend/public/signal/assets/tiles/zcta.pmtiles
+          expected=$(git show "HEAD:$tile" | sed -n 's/^oid sha256://p')
+          test "${#expected}" -eq 64
+          git lfs pull --include="$tile" --exclude=""
+          printf '%s  %s\n' "$expected" "$tile" | sha256sum --check --strict
+      - name: Resolve reproducible dependency locks
+        run: |
+          npm --version
+          node scripts/prepare-release-dependencies.mjs --resolve-locks
+          npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Build actual FIN website in isolated staging mode
+        working-directory: frontend
+        run: |
+          set -o pipefail
+          npm run build:national | tee phase3-readback/staging-build.log
+      - name: Confirm no publication authorization
+        working-directory: frontend
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const a=JSON.parse(fs.readFileSync("src/seo/publication-approval.json"));assert.equal(a.publicPublicationAuthorized,false);assert.equal(a.status,"STAGING_ONLY");assert(fs.existsSync("build/index.html"));assert(!fs.existsSync("build/data"));assert(!fs.existsSync("build/sitemap.xml"));console.log("Staging build only; no public SEO approval or deployment.");'
+      - name: Preserve evidence and resolved locks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fin-live-readback-and-staging-evidence
+          path: |
+            frontend/phase3-readback/*.json
+            frontend/phase3-readback/*.log
+            package-lock.json
+            frontend/package-lock.json
+          retention-days: 14
