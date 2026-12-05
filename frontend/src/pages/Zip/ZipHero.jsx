@@ -38,7 +38,6 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
         </div>
 
     <div className="fin-results-shopping fin-map-hero-shopping" data-testid="zip-shopping-results">
-      <div className="fin-shopping-location-row" data-testid="shopping-location-row"><span className="fin-shopping-location-label">Shopping in <strong>{market.zip}</strong></span><MapHeroLocationSearch testId="zip-mobile-change-location" label="Change ZIP or address"><LocationSearch variant="compact" placeholder="Enter address or ZIP code" buttonLabel="Find plans" testPrefix="zip-search" /></MapHeroLocationSearch></div>
       {requestedBrand && <div className="fin-results-requested" data-testid="zip-requested-provider-action">
         <strong>Looking for {requestedProviderName}?</strong>
         <button type="button" className="fin-results-order-button" onClick={() => onCheck?.(requestedProviderActionId || requestedBrand)} data-testid="zip-requested-provider-check">{options.some(o=>o.providerId===requestedProviderActionId&&(o.partnerCandidate||o.offer?.sellable===true||o.checkoutHref))?"Get Connected":"Request Service"}</button>
@@ -48,7 +47,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
         <p>Tell us where you need service. We can help you start an internet order request.</p>
         <button type="button" className="fin-results-order-button" onClick={() => onCheck?.("")}>Request Service</button>
       </div>}
-      <ProviderList options={options} onCheck={onCheck} scope="panel" initialLimit={6} zip={market.zip} state={market.state}
+      <ProviderList locationControl={<div className="fin-inline-location" data-testid="shopping-location-row"><MapHeroLocationSearch testId="zip-mobile-change-location" label="Change location"><LocationSearch variant="compact" placeholder="Enter address or ZIP code" buttonLabel="Find plans" testPrefix="zip-search" /></MapHeroLocationSearch></div>} options={options} onCheck={onCheck} scope="panel" initialLimit={6} zip={market.zip} state={market.state}
         intent={intent} />
       {geographicLookup && !searchedAddress && <p role="status" className="fin-results-small-note" data-testid="geographic-zip-notice">
         {geographicLookup.nearby ? "Showing nearby ZIP options. Confirm service for your address." : "Select a provider to check the available plans at your address."}
