@@ -7,7 +7,7 @@ import { shoppingSearchDestination } from '../src/content/shoppingSearchDestinat
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 
-test('provider-state, provider-city and provider-profile searches keep brand through ZIP routing',()=>{
+test('regional searches retain brand and national provider sales open direct branded requests',()=>{
   assert.equal(shoppingSearchDestination('/zip/45240',{providerId:'brightspeed'}),'/zip/45240?provider=brightspeed');
   assert.equal(shoppingSearchDestination('/zip/45240',{providerId:'att',intent:'moving'}),'/zip/45240?intent=moving&provider=att');
   assert.equal(shoppingSearchDestination('/zip/45240?source=nearby',{providerId:'frontier'}),'/zip/45240?source=nearby&provider=frontier');
@@ -22,7 +22,11 @@ test('provider-state, provider-city and provider-profile searches keep brand thr
   const profile=read('src/pages/Provider/ProviderPages.jsx');
   assert.match(city,/testPrefix="provider-city-search" preferredProvider=\{r\.brand_id\}/);
   assert.match(state,/testPrefix="provider-state-search" preferredProvider=\{record\.brand_id\}/);
-  assert.match(profile,/testPrefix="provider-search" preferredProvider=\{profile\.id\}/);
+  const sales=profile.slice(profile.indexOf("export function ProviderPage()"));
+  assert.doesNotMatch(sales,/<LocationSearch/);
+  assert.match(sales,/<ProviderPlanCards[^>]*onChoose=\{choose\}/);
+  assert.match(sales,/providerId=\{profile\.id\}/);
+  assert.match(sales,/initialPlanId=\{request\.planId\}/);
 });
 
 test('Spectrum context stays within Cincinnati/Dayton region without affecting others',()=>{
