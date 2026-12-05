@@ -1,0 +1,51 @@
+name: FIN restore tested dependency locks to preview branch
+on:
+  push:
+    branches: [fin-lockfile-recovery-2026-12-05]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6cb455cf3a1eb8a6f76c214f599171c2ffdcf594
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Download exact previously compiled build evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: fin-live-readback-and-staging-evidence
+          run-id: 47467940556
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/fin-build-evidence
+      - name: Verify recovered lockfiles and package declarations
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/fin-build-evidence"
+          printf '%s\n' '9c4bee738ad164dbd65746d4a89fdc43f7c97799e0b2ca778462e7005a95851f  package-lock.json' 'b30fbb547d9118dcba48053d5d94a157b7be5898283c916cd5c14e8abc9256f1  frontend/package-lock.json' | sha256sum -c --strict
+          cd "$GITHUB_WORKSPACE"
+          cp "$RUNNER_TEMP/fin-build-evidence/package-lock.json" package-lock.json
+          cp "$RUNNER_TEMP/fin-build-evidence/frontend/package-lock.json" frontend/package-lock.json
+          npm install --global npm@10.9.2 --no-audit --no-fund
+          node scripts/prepare-release-dependencies.mjs
+      - name: Commit only verified locks to the existing staging branch
+        run: |
+          set -euo pipefail
+          target=refs/heads/fin-phase3-live-readback-2026-12-05
+          expected=6cb455cf3a1eb8a6f76c214f599171c2ffdcf594
+          test "$(git ls-remote origin "$target" | cut -f1)" = "$expected"
+          test "$(git rev-parse HEAD)" = "$expected"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- package-lock.json frontend/package-lock.json
+          test "$(git diff --cached --name-only | sort)" = "$(printf '%s\n' frontend/package-lock.json package-lock.json)"
+          git commit -m "Commit exact dependency lockfiles from successful FIN staging compilation"
+          git push origin "HEAD:$target"
+          test "$(git ls-remote origin "$target" | cut -f1)" = "$(git rev-parse HEAD)"
+          git log -1 --format='%H %s'
