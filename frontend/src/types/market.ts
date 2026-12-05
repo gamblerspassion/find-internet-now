@@ -113,6 +113,8 @@ export interface LocationSuggestion {
   state?: string;
   center?: [number, number] | null;
   /** Original Internet4All FCC/H3 indexed research, never address qualification. */
+  structuredAddress?: {street:string;city:string;state:string;zip:string};
+  autocompleteSource?: "mapbox";
   addressEvidence?: {precision:string; providers:{name:string;technology:string;max_mbps:number|null}[]}|null;
   searchPrecision?: string;
   streetMapCenter?: [number, number] | null;
