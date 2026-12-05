@@ -598,3 +598,9 @@
 .fin-area-network-speed{width:auto;max-width:4.5rem;font-size:12px}
 .fin-area-brand-link{min-width:0;padding:9px;gap:8px}
 }
+
+/* Keep ZIP research tables and intrinsic grid widths inside their sections. */
+.fin-local-research-flow,.fin-local-research-flow .fin-container,.fin-local-research-flow .grid,.fin-local-research-flow .grid>*{min-width:0;max-width:100%;box-sizing:border-box}
+.fin-local-research-flow :is([data-testid=zip-source-backed-comparison],[data-testid=zip-border-peers],.overflow-x-auto){min-width:0;max-width:100%;overflow-x:auto}
+.fin-local-compare .fin-container,.fin-local-compare-selectors,.fin-local-compare-selectors>*{min-width:0;max-width:100%}
+@media(max-width:639px){.fin-map-hero .fin-premium-card .fin-results-provider-identity{flex-direction:row;align-items:center;gap:8px}.fin-map-hero .fin-premium-card .fin-premium-logo{width:64px;flex:0 0 64px}.fin-map-hero .fin-premium-card .fin-premium-logo img{height:30px;max-height:30px}.fin-map-hero .fin-premium-card .fin-results-provider-name{font-size:13px}.fin-map-hero .fin-premium-card .fin-results-provider-kind{font-size:11px}.fin-map-hero .fin-premium-card .fin-results-metric-eyebrow{font-size:10px}.fin-map-hero .fin-premium-card .fin-results-provider-price{padding:6px 4px}.fin-map-hero .fin-premium-card .fin-results-provider-speed{min-width:0}.fin-map-hero .fin-premium-card .fin-results-order-button{min-height:44px}}
