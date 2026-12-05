@@ -19,7 +19,7 @@ import { getProgramForBrand } from "@/data/commercial/partnerCatalog.mjs";
 import { PartnerCheckoutLink } from "@/components/providers/PartnerCheckoutLink";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { ProviderPlanCards, ProviderBuyingGuide, ProviderComparisons, ProviderFaq } from "@/components/providers/ProviderShoppingSections";
-import { groupProviderPlans, providerRetailTechnologies } from "@/content/providerServiceFamilies.mjs";
+import { providerRetailTechnologies } from "@/content/providerServiceFamilies.mjs";
 import { providerBrandCssVars, providerProfilePresentation } from "@/content/providerVisualTheme.mjs";
 import { providerShoppingContent } from "@/content/providerShoppingContent.mjs";
 import { publishedPlanSummary } from "@/content/providerCommercePresentation.mjs";
@@ -201,7 +201,7 @@ export function ProviderPage() {
   const currentExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.marketSpecificPromotion && !p.isDemo);
   const priceHeadline = providerPriceHeadline(currentExamples);
   const shoppingExamples = priceExamples.filter(p=>!p.isHistoricalExample && !p.isDemo);
-  const productFamilies = groupProviderPlans(shoppingExamples, profile.id);
+  
   const presentation = providerProfilePresentation(profile.id);
   const maxPublishedSpeed = Math.max(0,...currentExamples.map(p=>Number(p.downloadMbps)||0));
   const retailTechnologies = providerRetailTechnologies(profile, priceExamples);
@@ -214,7 +214,7 @@ export function ProviderPage() {
   return (
     <>
       <Seo title={`${profile.name} Internet Plans, Prices & Availability`} description={providerEvidenceMeta(profile,fullMarket,providerInsight)} path={`/providers/${profile.id}`} jsonLd={[ld.breadcrumbs(crumbs), ld.faq(faqs.map(([q,a]) => ({q,a})))]} noindex={!isConsumerProviderIndexEligible(profile)} />
-      <section className="fin-provider-hero fin-provider-profile-hero" style={presentation.style} data-brand={profile.id} data-tone={presentation.mode} data-testid="provider-hero">
+      <section className="fin-provider-hero fin-provider-profile-hero fin-provider-buy-first" style={presentation.style} data-brand={profile.id} data-tone={presentation.mode} data-testid="provider-hero">
         <div className="fin-container fin-profile-wrap">
           <div className="fin-profile-breadcrumb"><Breadcrumbs items={crumbs} /></div>
           <div className="fin-profile-grid">
@@ -234,17 +234,15 @@ export function ProviderPage() {
             </div>
             <div className="fin-profile-side">
               <div className="fin-profile-service-panel">
-                <span className="fin-profile-panel-kicker">FIND PLANS AT YOUR ADDRESS</span>
-                {productFamilies.length>0?<div className="fin-profile-families">{productFamilies.map(f=><a key={f.key} href={`#provider-family-${f.key}`} className="fin-profile-family"><div><strong>{f.label}</strong><span>{f.plans.length} plan {f.plans.length===1?'example':'examples'} · Compare options</span></div><ArrowRight size={19}/></a>)}</div>:<p className="fin-profile-empty">Compare internet options at your address.</p>}
                 <div className="fin-provider-hero-search fin-profile-search"><h2>Find {profile.name} near you</h2><p>Search your address or ZIP code.</p><LocationSearch variant="hero" placeholder="Address or ZIP code" buttonLabel="See My Options" testPrefix="provider-search" preferredProvider={profile.id} preferredProviderName={profile.name}/><small>Plans vary by address.</small>{partnerProgram?.id==='starlink'&&<PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-4 inline-flex w-full justify-center">Check Starlink directly</PartnerCheckoutLink>}</div>
               </div>
             </div>
           </div>
         </div>
       </section>
+      <ProviderPlanCards key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
       <nav className="fin-provider-section-nav border-b border-line bg-white" style={providerBrandCssVars(profile.id)} aria-label="Provider page sections" data-testid="provider-section-navigation"><div className="fin-container flex flex-wrap gap-x-6 gap-y-2 py-3 text-xs font-semibold text-electric-deep sm:text-sm"><a href="#plans">Plans & prices</a><a href="#buyer-guide">Buying guide</a><a href="#compare">Compare providers</a><a href="#geography">Local coverage</a><a href="#questions">FAQs</a></div></nav>
       {serviceLinks(profile.id).length>0&&<Section title="Explore specific internet services" eyebrow="Separate products"><div className="grid gap-3 sm:grid-cols-2">{serviceLinks(profile.id).map(p=><Link key={p.path} to={p.path} className="rounded-xl border border-line p-4 font-semibold text-electric-deep">{p.name} →</Link>)}</div></Section>}
-      <ProviderPlanCards key={profile.id} profile={profile} plans={shoppingExamples} program={partnerProgram} onChoose={choose} />
       <Section title={`About ${profile.name} internet`} eyebrow="Provider overview"><p data-testid="provider-editorial-intro" className="text-slate leading-relaxed">{content.lead}</p></Section>
       {priceExamples.some(p=>p.isHistoricalExample)&&<Section id="past-prices" eyebrow="Pricing research" title="Previous advertised plans"><details className="rounded-lg border border-line p-4"><summary className="cursor-pointer font-semibold">View previous prices</summary><p className="mt-3 text-sm text-slate">Past advertised prices, not current offers.</p><ul className="mt-3 divide-y divide-line">{priceExamples.filter(p=>p.isHistoricalExample).map(p=><li key={p.planId} className="py-3"><strong>{p.shortName}</strong> · ${p.priceMonthly}/mo · {p.checkedOn}<p className="text-sm text-slate">{p.terms}</p></li>)}</ul></details></Section>}
       <ProviderBuyingGuide profile={profile} content={content} onChoose={choose} />
