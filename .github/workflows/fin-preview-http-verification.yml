@@ -1,0 +1,51 @@
+name: FIN preview live HTTP verification (no deployment)
+on:
+  push:
+    branches: [fin-preview-http-verification-2026-12-05]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect public preview and new release assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, hashlib, time
+          base='https://find-internet-now-preview.netlify.app'
+          expected_svg='<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#0B1634"/><circle cx="17" cy="17" r="10.5" fill="none" stroke="#06B6D4" stroke-width="2" stroke-dasharray="3 3"/><circle cx="17" cy="17" r="5.5" fill="none" stroke="#2563EB" stroke-width="2.5"/><circle cx="17" cy="17" r="2.2" fill="#F97316"/></svg>'
+          results={}
+          for path in ['/', '/zip/45240', '/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest']:
+            try:
+              req=urllib.request.Request(base+path,headers={'User-Agent':'FIN release verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=12) as r:
+                body=r.read()
+                ct=r.headers.get('Content-Type','')
+                row={'status':r.status,'content_type':ct,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest(),'url':r.url}
+                if path in ('/','/zip/45240'):
+                  row['new_manifest_link']=b'site.webmanifest' in body
+                  row['new_apple_icon_link']=b'apple-touch-icon.png' in body
+                  row['noindex']=b'noindex' in body.lower()
+                  row['new_svg_link']=b'favicon.svg' in body
+                elif path=='/favicon.svg':
+                  row['exact_new_svg']=body.decode(errors='replace').strip()==expected_svg
+                elif path=='/site.webmanifest':
+                  try:
+                    j=json.loads(body);row['manifest_name']=j.get('name');row['icons']=j.get('icons')
+                  except ValueError:row['manifest_valid']=False
+                elif path.endswith('.png'):row['png_signature']=body.startswith(bytes.fromhex('89504e470d0a1a0a'))
+                elif path.endswith('.ico'):row['ico_signature']=body.startswith(bytes.fromhex('00000100'))
+                results[path]=row
+            except Exception as exc:
+              results[path]={'error':str(exc),'status':getattr(exc,'code',None)}
+          print(json.dumps(results,indent=2),flush=True)
+          assert results.get('/favicon.svg',{}).get('exact_new_svg') is True, 'New release SVG not confirmed on public preview'
+          assert results.get('/site.webmanifest',{}).get('manifest_name')=='Find Internet Now'
+          assert results.get('/favicon.ico',{}).get('ico_signature') is True
+          assert results.get('/apple-touch-icon.png',{}).get('png_signature') is True
+          for path in ('/','/zip/45240'):
+            assert results[path].get('status')==200 and results[path].get('new_manifest_link') and results[path].get('new_apple_icon_link') and results[path].get('new_svg_link'),path
+          print('New release asset and HTML fingerprints confirmed on the public preview. This is not an exact commit or functional checkout attestation.')
+          PY
