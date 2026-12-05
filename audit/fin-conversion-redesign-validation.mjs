@@ -124,10 +124,14 @@ for(const width of [320,390,1024,1440]){
   if(mobile&&await p.getByTestId('mobile-menu-toggle').getAttribute('aria-expanded')!=='false')throw Error('Escape did not close mobile menu');
   const local=p.getByTestId('shopping-location-row');
   await local.waitFor({state:'visible'});
-  if(!((await local.innerText()).includes('45240')))throw Error('Current ZIP not shown beside featured offers');
+  if(!((await p.locator('h1').first().innerText()).includes('45240')))throw Error('Current ZIP not shown in heading');
+  const heading=local.locator('..');
+  if(!await heading.locator('.fin-results-list-heading').isVisible())throw Error('Location control not in featured heading');
+  const boxes=await heading.evaluate(e=>{const a=e.querySelector('h2').getBoundingClientRect(),b=e.querySelector('summary').getBoundingClientRect();return {aTop:a.top,aBottom:a.bottom,aRight:a.right,bTop:b.top,bBottom:b.bottom,bLeft:b.left};});
+  if(boxes.aBottom<boxes.bTop||boxes.bBottom<boxes.aTop||boxes.aRight>boxes.bLeft+2)throw Error('Location action not inline '+JSON.stringify(boxes));
   if(await p.getByTestId('header-find-internet-btn').isVisible())throw Error('Duplicate global location control');
   const loc=local.locator('summary');
-  if(!/Change ZIP or address/i.test(await loc.innerText()))throw Error('Missing explicit location action');
+  if(!/Change location/i.test(await loc.innerText()))throw Error('Missing explicit location action');
   await loc.click();await p.getByTestId('zip-search-input').waitFor();
   await shot(p,'navigation-location-search-'+width);
   await p.keyboard.press('Escape');
