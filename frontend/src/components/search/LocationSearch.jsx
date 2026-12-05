@@ -38,6 +38,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const invalidateRequests = useCallback(() => { ++selectionEpoch.current; ++reqId.current; }, []);
   useEffect(() => invalidateRequests, [invalidateRequests]);
   const resolvedAddress = useRef("");
+  const invalidateSuggestionRequest = useCallback((id) => { if (reqId.current === id) ++reqId.current; }, []);
 
   useEffect(() => {
     const id = ++reqId.current;
@@ -50,8 +51,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
         .catch(() => id === reqId.current && setRes({ status: "error", suggestions: [], message: "Location search is temporarily unavailable." }))
         .finally(() => id === reqId.current && setLoading(false));
     }, 140);
-    return () => {clearTimeout(t); if(reqId.current===id)reqId.current++;};
-  }, [q,preferredState]);
+    return () => {clearTimeout(t); invalidateSuggestionRequest(id);};
+  }, [q,preferredState,invalidateSuggestionRequest]);
 
   useEffect(() => {
     const close = (e) => wrap.current && !wrap.current.contains(e.target) && setOpen(false);
