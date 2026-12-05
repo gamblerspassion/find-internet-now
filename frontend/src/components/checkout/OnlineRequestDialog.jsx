@@ -16,7 +16,7 @@ import { customerPlanTerms, customerPlanPrice } from "@/content/customerPlanPres
 import OptionalServiceInterests, { emptyAdditionalServices } from "./OptionalServiceInterests";
 
 const newForm=(city,state,zip,providerId,intent="") => ({
-  providerId:providerId||"",planId:"",need:needForIntent(intent),name:"",email:"",phone:"",street:"",unit:"",city:city||"",state:state||"",zip:zip||"",dob:"",installDate:"",consent:false,
+  providerId:providerId||"",planId:"",need:needForIntent(intent),firstName:"",lastName:"",email:"",phone:"",street:"",unit:"",city:city||"",state:state||"",zip:zip||"",dob:"",installDate:"",consent:false,
 });
 const purposes=[['new-service','New internet service'],['switching','Switching providers'],['moving','Moving to a new address'],['upgrading','Upgrading service'],['cheaper','Looking for a better price'],['no-service','Currently without internet']];
 const field="fin-input mt-1";
@@ -84,7 +84,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const selectedProviderName=guided?"Help me choose":requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer:activeOffer||preferences.find(p=>p.providerId===selectedProviderId)});
   const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
-  const completeContact=Boolean(form.name.trim().length>=2&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&form.phone.replace(/\D/g,'').length>=10&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip));
+  const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
+  const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&form.phone.replace(/\D/g,'').length>=10&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
     e.preventDefault();if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
@@ -95,7 +96,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     try{
       const response=await fetch(siteConfig.orderRequestEndpoint||"/api/order-request",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-          ...form,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,
+          ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,
           planId:selected?.planId||null,planName:selected?.name||"",
           request_program_id:selected?.programId||initialProgram||"",
           install_date:form.installDate,source:"FindInternetNow",
@@ -115,10 +116,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     finally{submitting.current=false;setBusy(false);}
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
-    <DialogContent className="fin-request-dialog fin-request-dark max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
+    <DialogContent className="fin-request-dialog fin-request-dark fin-request-refresh max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
       <DialogHeader>
         <DialogTitle className="font-display text-2xl font-bold text-ink">{selectedProviderId ? `Request service — ${selectedProviderName}` : 'Request internet service'}</DialogTitle>
-        <DialogDescription>We’ll help confirm your plan, price and installation.</DialogDescription>
+        <DialogDescription>Let’s find the right plan for your home.</DialogDescription>
       </DialogHeader>
       {result?.ok?<div role="status" className="rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
@@ -152,14 +153,14 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
               {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.isHistoricalExample ? ` — previously advertised ${customerPlanPrice(p.priceMonthly)}` : p.marketSpecificPromotion ? ` — select-market offer ${customerPlanPrice(p.priceMonthly)}` : ` — ${customerPlanPrice(p.priceMonthly)}`}</option>)}
             </select>
           </label>:null}
-          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="lg"/><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong>{customerPlanTerms(selected.terms)&&<p className="fin-request-plan-terms">{customerPlanTerms(selected.terms)}</p>}</div>}
+          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><div className="fin-request-logo-tile"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong></div>}
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
         </div>}
         {step===2&&<div className="space-y-3" data-testid="request-step-person">
           
-          <label className="block text-sm font-semibold text-ink">Full name<input value={form.name} onChange={set("name")} required maxLength={100} autoComplete="name" className={field} data-testid="request-name" /></label>
+          <div className="fin-request-name-grid grid gap-3"><label className="block text-sm font-semibold text-ink">First name<input value={form.firstName} onChange={set("firstName")} required maxLength={49} autoComplete="given-name" className={field} data-testid="request-first-name" /></label><label className="block text-sm font-semibold text-ink">Last name<input value={form.lastName} onChange={set("lastName")} required maxLength={50} autoComplete="family-name" className={field} data-testid="request-last-name" /></label></div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">Email<input type="email" value={form.email} onChange={set("email")} required maxLength={150} autoComplete="email" className={field} data-testid="request-email" /></label>
             <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={set("phone")} required maxLength={25} autoComplete="tel" className={field} data-testid="request-phone" /></label>
@@ -188,7 +189,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <p><strong>Plan:</strong> {selected?.name||"Request a recommendation"}</p>
             {selected && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>{selected.isHistoricalExample?"Previously advertised price:":"Plan price:"}</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
             {selected && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
-            <p><strong>Name:</strong> {form.name}</p>
+            <p><strong>Name:</strong> {contactName}</p>
             <p><strong>Contact:</strong> {form.phone} · {form.email}</p>
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>
             {form.installDate&&<p><strong>Preferred install:</strong> {form.installDate}</p>}
@@ -207,7 +208,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             :<button type="submit" disabled={busy||!form.consent||!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
         </div>
         {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-btn-secondary flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
-        <p className="text-xs text-dim">Plans and prices vary by address.</p>
+        {step===3&&<p className="text-xs text-dim">Plans and prices vary by address.</p>}
       </form>}
     </DialogContent>
   </Dialog>;
