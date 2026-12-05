@@ -1,7 +1,7 @@
 import { customerFacingText, locationKindLabel } from "@/content/customerFacingText.mjs";
 import approval from '@/seo/publication-approval.json';
 import {protectZipLookup} from '@/seo/zipMigrationPolicy.mjs';
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 import { Search, MapPin, Building2, Map as MapIcon, Loader2, Info, ArrowRight } from "lucide-react";
@@ -34,7 +34,9 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const wrap = useRef(null);
   const reqId = useRef(0);
   const selectionEpoch = useRef(0);
-  useEffect(() => () => { ++selectionEpoch.current; ++reqId.current; }, []);
+  // Invalidate the latest asynchronous requests on unmount, not the epoch captured at mount.
+  const invalidateRequests = useCallback(() => { ++selectionEpoch.current; ++reqId.current; }, []);
+  useEffect(() => invalidateRequests, [invalidateRequests]);
   const resolvedAddress = useRef("");
 
   useEffect(() => {

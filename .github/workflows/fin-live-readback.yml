@@ -54,8 +54,8 @@ jobs:
       - name: Regenerate research aggregates and independently verify exact two context-only moves
         working-directory: frontend
         run: |
-          cp src/content/originalStudyData.mjs phase3-readback/old-study.mjs
-          node scripts/build-original-broadband-studies.mjs
+          git show fafb55d84f19a043a712cc61459fcb4fca335ade:frontend/src/content/originalStudyData.mjs > phase3-readback/old-study.mjs
+          node scripts/build-original-broadband-studies.mjs --check
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {STUDY_DATA as before} from './phase3-readback/old-study.mjs';
@@ -73,6 +73,11 @@ jobs:
           JS
           cp src/content/originalStudyData.mjs phase3-readback/originalStudyData.mjs
           node scripts/build-original-broadband-studies.mjs --check
+      - name: Re-run integrated regression suite on corrected source
+        working-directory: frontend
+        run: |
+          set -o pipefail
+          npm test | tee phase3-readback/integrated-regression.log
       - name: Build actual FIN website in isolated staging mode
         working-directory: frontend
         run: |
