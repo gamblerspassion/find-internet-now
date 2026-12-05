@@ -144,7 +144,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             </select>
           </label>}
           {guided&&<p className="fin-request-guided-note">Tell us where you need service. We’ll help narrow down providers and plans.</p>}
-          {!guided&&selectedProviderId&&!activeOffer&&<p className="fin-request-guided-note">We’ll check whether your preferred provider serves your address.</p>}
+          {!guided&&selectedProviderId&&!activeOffer&&<p className="fin-request-guided-note">Check your address for available plans and offers. We’ll confirm whether your preferred provider serves it.</p>}
           {loading&&<p className="text-xs text-slate" role="status">Finding internet plan options for ZIP {form.zip}…</p>}
           {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
             <select className={field} value={form.planId} onChange={e=>setForm(f=>({...f,planId:e.target.value,consent:false}))} data-testid="request-plan">
