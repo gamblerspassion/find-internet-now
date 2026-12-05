@@ -146,7 +146,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     setHelpOpen(true);
   };
   const hero = variant === "hero";
-  const showPanel = open && q.trim();
+  const showPanel = open && q.trim() && (loading || resolving || Boolean(res?.suggestions?.length) || Boolean(res?.message));
   return (
     <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`}>
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
@@ -206,7 +206,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
           </div>}
         </div>
       )}
-      <OnlineRequestDialog open={helpOpen} onOpenChange={setHelpOpen} zip={extractSearchZip(q) || ""} state={preferredState} providerId={preferredProvider} provider={preferredProviderName}
+      <OnlineRequestDialog open={helpOpen} onOpenChange={setHelpOpen} zip={extractSearchZip(q) || ""} state={preferredState} providerId={preferredProvider} provider={preferredProviderName} initialGuided={!preferredProvider} initialStreet={!extractSearchZip(q)&&looksLikeAddress(q)?q.trim():""}
         intent={new URLSearchParams(location.search).get("intent") || (["moving","lower-bill","disconnected"].includes(location.pathname.slice(1)) ? location.pathname.slice(1) : "")} />
     </div>
   );
