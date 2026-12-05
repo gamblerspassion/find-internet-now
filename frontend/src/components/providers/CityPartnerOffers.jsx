@@ -12,19 +12,20 @@ import { cityProgramLogo, cityPriceParts } from '@/content/cityOfferBranding.mjs
 /** Displays actual city commercial programs, including single-program markets,
  * separate AT&T Fiber vs Internet Air, and Starlink's tracked handoff.
  */
-export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId }) {
+export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId, locationControl = null }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const filters = availableCityOfferFilters(programs);
   const activeCategory = filters.some(f => f.id === activeFilter) ? activeFilter : 'all';
   const visiblePrograms = filterCityOffers(programs, activeCategory);
   if (!programs.length) return null;
   if (compact) return <section id="city-partner-offers" className="fin-city-hero-offers" aria-label={`Internet offers in ${place}`} data-testid="city-partner-programs">
-    <div className="fin-city-offers-top">
+    <div className="fin-city-offers-top fin-featured-heading-row">
       <h2 className="fin-results-list-heading"><span className="fin-city-offers-heading-icon" aria-hidden="true">✦</span> Featured providers</h2>
       <div className="fin-city-offers-controls">
-        {visiblePrograms.length > 1 && <span className="fin-city-offers-count" role="status">{visiblePrograms.length} options</span>}
+        {!locationControl && visiblePrograms.length > 1 && <span className="fin-city-offers-count" role="status">{visiblePrograms.length} options</span>}
         {selectedZip && onClearZip && <button type="button" className="fin-city-selected-zip" onClick={onClearZip} data-testid="city-offers-clear-zip">ZIP {selectedZip} <span aria-hidden="true">×</span><span className="sr-only"> — show all local options</span></button>}
       </div>
+      {locationControl}
     </div>
     {showFilters && filters.length > 0 && <div className="fin-city-offer-filters" role="group" aria-label="Filter internet options by connection type" data-testid="city-hero-tech-filters">
       {filters.map(filter => <button type="button" key={filter.id}
