@@ -604,3 +604,44 @@
 .fin-local-research-flow :is([data-testid=zip-source-backed-comparison],[data-testid=zip-border-peers],.overflow-x-auto){min-width:0;max-width:100%;overflow-x:auto}
 .fin-local-compare .fin-container,.fin-local-compare-selectors,.fin-local-compare-selectors>*{min-width:0;max-width:100%}
 @media(max-width:639px){.fin-map-hero .fin-premium-card .fin-results-provider-identity{flex-direction:row;align-items:center;gap:8px}.fin-map-hero .fin-premium-card .fin-premium-logo{width:64px;flex:0 0 64px}.fin-map-hero .fin-premium-card .fin-premium-logo img{height:30px;max-height:30px}.fin-map-hero .fin-premium-card .fin-results-provider-name{font-size:13px}.fin-map-hero .fin-premium-card .fin-results-provider-kind{font-size:11px}.fin-map-hero .fin-premium-card .fin-results-metric-eyebrow{font-size:10px}.fin-map-hero .fin-premium-card .fin-results-provider-price{padding:6px 4px}.fin-map-hero .fin-premium-card .fin-results-provider-speed{min-width:0}.fin-map-hero .fin-premium-card .fin-results-order-button{min-height:44px}}
+
+/* Approved compact shopping concept B. Desktop retains the original grid. */
+.fin-compact-card-info,.fin-compact-card-shop{display:contents}
+.fin-compact-card-coverage{display:none}
+.fin-map-hero .fin-premium-card .fin-results-provider-speed strong,
+.fin-map-hero .fin-premium-card .fin-results-provider-speed.is-value-led strong,
+.fin-map-hero.fin-city-shopping-hero .fin-premium-card .fin-results-provider-speed strong{color:#10283e}
+@media(max-width:639px){
+ .fin-map-hero .fin-premium-card.fin-results-provider-card:has(.fin-compact-card-info),
+ .fin-map-hero.fin-city-shopping-hero .fin-premium-card.fin-city-hero-offer:has(.fin-compact-card-info){
+  grid-template-columns:minmax(0,1fr) minmax(116px,36%);grid-template-areas:"info shop";align-items:stretch;gap:10px;padding:11px;min-height:0;border-radius:13px
+ }
+ .fin-map-hero .fin-premium-card .fin-compact-card-info{grid-area:info;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;min-width:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop{grid-area:shop;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:5px;border-inline-start:1px solid #dce6ed;padding-inline-start:10px;min-width:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-identity,
+ .fin-map-hero.fin-city-shopping-hero .fin-premium-card .fin-compact-card-info .fin-city-hero-offer-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;width:100%;text-align:left;padding:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-premium-logo{width:116px;max-width:100%;height:38px;min-height:0;flex:0 0 auto;justify-content:flex-start;padding:0;border:0;background:#fff}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-premium-logo img{width:100%;height:38px;max-height:38px;object-fit:contain;object-position:left center;padding:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-labels{width:100%;min-width:0;gap:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-identity:has(img) .fin-results-provider-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-kind{font-size:12px;font-weight:400;line-height:1.25;color:#526777}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info :is(.fin-coverage-inline,.fin-results-provider-featured,.fin-city-hero-featured-badge){display:none}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-speed{display:block;padding:0;margin:0;border:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-speed .fin-results-metric-eyebrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .fin-map-hero .fin-premium-card .fin-compact-card-info .fin-results-provider-speed strong{font-size:15px;font-weight:800;line-height:1.2;color:#10283e;overflow-wrap:anywhere}
+ .fin-map-hero .fin-premium-card .fin-compact-card-coverage{display:block;font-size:11px;font-weight:400;line-height:1.3;color:#526777;overflow-wrap:anywhere}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-price,
+ .fin-map-hero.fin-city-shopping-hero .fin-premium-card .fin-compact-card-shop .fin-city-hero-offer-price{display:contents;background:none;padding:0;border:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-metric-eyebrow{order:0;font-size:11px;line-height:1.2}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop :is(.fin-results-provider-price>strong,.fin-city-price-value){order:1;min-width:0;text-align:left}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(26px,8vw,34px);line-height:1.05;color:#103f94;letter-spacing:-.055em;white-space:normal;overflow-wrap:anywhere}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-provider-action{order:2;width:100%;min-width:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-order-button,
+ .fin-map-hero.fin-city-shopping-hero .fin-premium-card .fin-compact-card-shop .fin-city-offer-cta{display:flex;width:100%;min-width:0;max-width:100%;min-height:44px;height:auto;padding:6px 5px;gap:4px;font-size:11px;line-height:1.15;border-radius:8px;white-space:normal;text-align:center}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-results-order-button svg{width:12px;height:12px;flex-shrink:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-offer-terms{order:3;font-size:10px;color:#526777;text-align:left;max-width:100%;margin:0}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-offer-terms summary{list-style:none;text-decoration:underline}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-offer-terms summary::-webkit-details-marker{display:none}
+ .fin-map-hero .fin-premium-card .fin-compact-card-shop .fin-offer-terms[open] span{position:static;display:block;width:auto;max-width:100%;overflow-wrap:anywhere}
+}
