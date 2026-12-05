@@ -667,3 +667,14 @@
  .fin-map-hero .fin-premium-card :is(.fin-results-provider-name,.fin-results-provider-kind){overflow-wrap:normal;word-break:normal}
  .fin-map-hero .fin-premium-card .fin-results-provider-kind .fin-coverage-inline{display:block;line-height:1.35}
 }
+
+/* Inline location change: occupies the existing section heading, never a new row. */
+.fin-map-hero .fin-featured-heading-row{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:12;min-width:0;margin:0 0 8px;padding:0}
+.fin-map-hero .fin-featured-heading-row .fin-results-list-heading{margin:0;flex:1;min-width:0}
+.fin-featured-heading-row .fin-city-offers-controls:empty{display:none}
+.fin-inline-location{flex:0 0 auto;position:static}
+.fin-map-hero .fin-inline-location .fin-map-hero-search{position:static;margin:0}
+.fin-map-hero .fin-inline-location .fin-map-hero-search>summary{padding:0 2px;gap:5px;min-height:32px;border:0;border-radius:4px;box-shadow:none;background:transparent;color:#12497a;font-size:13px;font-weight:700;white-space:nowrap}
+.fin-map-hero .fin-inline-location .fin-map-hero-search>summary svg{width:14px;height:14px}
+.fin-map-hero .fin-inline-location .fin-map-hero-search[open]>.fin-map-hero-search-popover{inset-inline:0;top:100%;width:100%;z-index:45}
+@media(max-width:639px){.fin-map-hero .fin-featured-heading-row .fin-results-list-heading{font-size:16px;line-height:1.15}.fin-map-hero .fin-inline-location .fin-map-hero-search>summary{font-size:12px;min-height:32px}.fin-map-hero .fin-inline-location .fin-map-hero-search>summary svg{width:12px;height:12px}.fin-featured-heading-row .fin-local-result-badge{font-size:11px;padding-inline:4px}}
