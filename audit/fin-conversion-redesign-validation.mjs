@@ -262,6 +262,28 @@ for(const [route,kind] of [['/providers/metronet','national'],['/providers/att',
   finally{await c.close();}
  }
 }
+// Checkout visual hierarchy: choices are quiet, form fields remain recognizable, one dominant action.
+for(const width of [320,390,1440]){
+ const c=await context(width,900);const p=await c.newPage();
+ try{
+  await p.goto(base+'/providers/metronet',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+  await p.locator('#plans .fin-profile-plan-card:visible button').first().click();
+  const d=p.getByTestId('online-request-dialog');await d.waitFor();
+  const style=await d.locator('.fin-request-choice button').evaluateAll(es=>es.map(e=>({background:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderTopWidth})));
+  if(style.some(x=>x.background!=='rgba(0, 0, 0, 0)'||x.border!=='0px'))throw Error('Choice controls still look like action buttons');
+  if(await d.locator('ol li').evaluateAll(es=>es.some(e=>getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)')))throw Error('Progress looks like buttons');
+  const plan=p.getByTestId('request-plan');const id=await plan.inputValue();if(!id)throw Error('Selected plan missing');
+  await shot(p,'clean-checkout-plan-'+width);
+  await p.getByTestId('request-next').click();await p.getByTestId('request-step-person').waitFor();
+  const expected=['request-first-name','request-last-name','request-email','request-phone','request-street','request-zip'];
+  for(const t of expected)if(!await p.getByTestId(t).isVisible())throw Error('Missing contact field '+t);
+  for(const ac of ['address-line2','address-level2','address-level1'])if(!await d.locator('input[autocomplete="'+ac+'"]').isVisible())throw Error('Missing address field '+ac);
+  if(await d.locator('input[type=date]').count()!==2)throw Error('Missing date fields');
+  await shot(p,'clean-checkout-details-'+width);
+  checks.push({label:'clean-checkout',width,ok:true,selectedPlan:id});
+ }catch(e){checks.push({label:'clean-checkout',width,ok:false,error:String(e)});await shot(p,'clean-checkout-failed-'+width).catch(()=>{});}
+ finally{await c.close();}
+}
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
 console.log('REDESIGN CHECKS '+JSON.stringify(checks));
