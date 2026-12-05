@@ -44,7 +44,7 @@ test('exactly two checkboxes on existing confirmation step; no dropdowns or new 
  const component=source('src/components/checkout/OptionalServiceInterests.jsx');
  assert.match(checkout,/step===3&&/);
  assert.match(checkout,/<OptionalServiceInterests value=\{additionalServices\} onChange=\{setAdditionalServices\}/);
- assert.match(checkout,/\.\.\.form,additionalServices,provider/);
+ assert.match(checkout,/\.\.\.form,name:contactName,additionalServices,provider/);
  assert.equal((component.match(/type="checkbox"/g)||[]).length,2);
  assert.doesNotMatch(component,/<select|<option|while reviewing|reviewing your order/);
  for (const phrase of ['Wireless phone plans','AT&amp;T or Verizon','Home security','ADT or Guardian Protection']) assert.ok(component.includes(phrase),phrase);
