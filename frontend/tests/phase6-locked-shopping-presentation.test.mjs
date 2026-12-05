@@ -5,7 +5,7 @@ import {offerRailState,nextOfferRailScroll,cityCheckoutZip} from '../src/content
 import {filterCityOffers} from '../src/content/cityOfferTechnology.mjs';
 import {customerPlanPrice,customerPlanTerms} from '../src/content/customerPlanPresentation.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('offer rail exposes additional cards and reaches the final card without reordering',()=>{
+test('all city partner offers render in page order without a separate scroll rail',()=>{
  for (const height of [160,220,320,590]) {
   for(const count of [1,2,3,6,12]) {
    const scrollHeight=Math.max(height,count*112);
@@ -17,7 +17,7 @@ test('offer rail exposes additional cards and reaches the final card without reo
   }
  }
  const programs=[{id:'frontier'},{id:'spectrum'},{id:'starlink'}];assert.deepEqual(filterCityOffers(programs,'all'),programs);
- const jsx=read('src/components/providers/CityPartnerOffers.jsx');assert.match(jsx,/visiblePrograms.map\(program/);assert.match(jsx,/aria-controls="city-offer-rail"/);assert.match(jsx,/list.scrollTop = nextOfferRailScroll\(list\)/);assert.match(jsx,/onChoose\(selected, display\.planId\)/);
+ const jsx=read('src/components/providers/CityPartnerOffers.jsx');assert.match(jsx,/visiblePrograms.map\(program/);assert.doesNotMatch(jsx,/city-browse-more-offers|list.scrollTop = nextOfferRailScroll/);assert.match(jsx,/onChoose\(selected, display\.planId\)/);
 });
 test('city checkout preserves only validated ZIP context, not arbitrary URL inputs or state-level ZIPs',()=>{
  const zips=[{zip:'45240'},{zip:'45208'},{zip:'01234'}];
