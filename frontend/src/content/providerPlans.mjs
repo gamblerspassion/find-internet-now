@@ -177,7 +177,6 @@ const CHECKOUT_EXTRA_TIERS = {
   spectrum: {technologies:['cable','fiber'], sourceUrl:'https://www.spectrum.com/internet/plans', terms:'First-year internet-only promotional price; select areas and eligible new customers only.', tiers:[['Internet 2 Gig',2000,80]]},
   optimum: {technologies:['fiber'], sourceUrl:'https://www.optimum.com/internet/fiber/', terms:'With eligible AutoPay and paperless billing; taxes and fees extra; availability and offers vary by address.', tiers:[['Fiber 2 Gig',2000,65],['Fiber 8 Gig',8000,90]]},
   brightspeed: {technologies:['fiber'], sourceUrl:'https://www.brightspeed.com/internet/?gad=1', terms:'With AutoPay and paperless billing; limited availability; confirm promotional eligibility at service address.', tiers:[['Fiber 5 Gig',5000,89.99],['Fiber 8 Gig',8000,119.99]]},
-  'att-fiber': {technologies:['fiber'], sourceUrl:'https://www.att.com/internet/fiber/', terms:'New-customer promotional price with eligible AutoPay and paperless billing; taxes and fees extra; select markets; confirm current price at address.', tiers:[['Internet 5 Gig',5000,95]]},
 };
 export function appendVerifiedCheckoutTiers(plans, technology){
   if(!technology)return plans;
