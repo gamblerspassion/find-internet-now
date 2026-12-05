@@ -109,7 +109,7 @@ test('state consumer-brand count is a set union of true ZIP identities, never ar
 test('actual page templates expose the eligibility decisions and lead evidence in shopper-visible components',()=>{
  const checks={
   'src/pages/Zip/ZipPage.jsx':['isZipIndexEligible','zipLocalIntro'],
-  'src/pages/Area/AreaPages.jsx':['isCityIndexEligible','isStateIndexEligible','state-evidence-above-fold','city-measured-contrast'],
+  'src/pages/Area/AreaPages.jsx':['isCityIndexEligible','isStateIndexEligible','state-evidence-below-shopping','city-measured-contrast'],
   'src/pages/ProviderCity/ProviderCityPage.jsx':['isProviderCityIndexEligible','localProviderAnswer'],
   'src/pages/ProviderState/ProviderStatePage.jsx':['isIndexCandidate','provider-state-source-comparisons'],
   'src/pages/Compare/ComparePage.jsx':['isComparisonIndexEligible','compare-price-cards']
