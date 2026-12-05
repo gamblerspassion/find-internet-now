@@ -19,5 +19,5 @@ const alias={name:'fin-ssr-alias',setup(b){
   b.onResolve({filter:/^(?:maplibre-gl|pmtiles)$/},args=>({path:args.path,namespace:'map-stub'}));
   b.onLoad({filter:/.*/,namespace:'map-stub'},()=>({contents:'module.exports={};',loader:'js'}));
 }};
-await build({entryPoints:[path.join(root,'scripts','ssr-function-entry.mjs')],bundle:true,platform:'node',format:'cjs',target:'node20',outfile:out,jsx:'automatic',loader:{'.js':'jsx','.css':'empty','.svg':'empty','.png':'empty','.webp':'empty'},plugins:[alias],define:{'process.env.NODE_ENV':'"production"'},minify:true,logLevel:'warning'});
+await build({entryPoints:[path.join(root,'scripts','ssr-function-entry.mjs')],bundle:true,platform:'node',format:'cjs',target:'node20',outfile:out,jsx:'automatic',loader:{'.js':'jsx','.css':'empty','.svg':'empty','.png':'empty','.webp':'empty'},plugins:[alias],define:{'process.env.NODE_ENV':'"production"','process.env.REACT_APP_LOGO_DEV_PUBLISHABLE_KEY':JSON.stringify(process.env.REACT_APP_LOGO_DEV_PUBLISHABLE_KEY||'')},minify:true,logLevel:'warning'});
 console.log(`Built national SSR function: ${out} (${fs.statSync(out).size.toLocaleString()} bytes)`);

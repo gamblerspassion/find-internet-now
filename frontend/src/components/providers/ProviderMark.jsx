@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TECH_META } from "@/config/technologies";
 import { providerLogoSources } from "@/data/providers/logoDev.mjs";
 
@@ -12,10 +12,14 @@ export function ProviderMark({ profile, name, size = "md" }) {
   const [failed, setFailed] = useState({ key: "", urls: [] });
   const failures = failed.key === key ? failed.urls : [];
   const src = images.find(url => !failures.includes(url));
-  if (src) return <img src={src} alt={`${label} logo`}
+  const imageRef=useRef(null);
+  const markFailed=()=>setFailed(previous => ({key,urls:[...new Set([...(previous.key===key?previous.urls:[]),src])]}));
+  // SSR images can fail before React attaches its onError handler.
+  useEffect(()=>{const img=imageRef.current;if(src&&img?.complete&&img.naturalWidth===0)markFailed();},[key,src]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (src) return <img key={src} ref={imageRef} src={src} alt={`${label} logo`}
     className={`${dim} shrink-0 rounded-md border border-line bg-white object-contain p-0.5`}
     loading={size === "hero" ? "eager" : "lazy"} decoding="async" referrerPolicy="strict-origin-when-cross-origin"
-    onError={() => setFailed(previous => ({ key, urls: [...new Set([...(previous.key === key ? previous.urls : []), src])] }))}
+    onError={markFailed}
     data-testid="provider-brand-logo" />;
   return (
     <span className={`${dim} grid shrink-0 place-items-center rounded-md font-mono font-bold text-white`}

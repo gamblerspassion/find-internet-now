@@ -51,7 +51,7 @@ test('ZIP options can bridge to original brand plans and request intake even wit
  assert.match(zipPage,/zip-not-found-request/);
  assert.match(zipHero,/zip-request-without-networks/);
  assert.doesNotMatch(zipHero,/No networks in this data release/);
- assert.match(form,/mergeRequestPlans/);
+ assert.match(form,/checkoutRequestPlans/);
  assert.match(form,/getProviderPlanExamples\(selectedProviderId, form.state, selectedTechnology\)/);
  assert.match(form,/source:"FindInternetNow"/);
  assert.match(form,/orderRequestEndpoint/);

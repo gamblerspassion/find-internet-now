@@ -4,9 +4,9 @@ import { PROVIDER_LOGO_DOMAINS, PROVIDER_LOGO_LOCAL_OVERRIDES, PROVIDER_LOGO_BLO
  * Uses only the PUBLIC CDN key. The REST API secret must never ship to browsers.
  * Existing user-owned brand files have priority over remote images.
  */
-const publicKey = typeof process !== "undefined"
-  ? String(process.env.REACT_APP_LOGO_DEV_PUBLISHABLE_KEY || "pk_eb3jzanIR3GIu5laNBPhxQ").trim()
-  : "";
+// CRA replaces the environment expression at build time. Do not guard it
+// with typeof process: browsers may not expose a Node process global.
+const publicKey = String(process.env.REACT_APP_LOGO_DEV_PUBLISHABLE_KEY || "pk_eb3jzanIR3GIu5laNBPhxQ").trim();
 
 // Manually recognized public brand domains. For unlisted regional providers,
 // Logo.dev supports /name/{brand}; a broken/missing logo falls back to initials.

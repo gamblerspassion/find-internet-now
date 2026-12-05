@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 import { getMarketOffers } from "@/data";
 import { shopEvent, currentShopAttribution, currentShopSession } from "@/analytics/shopEvents.mjs";
 import { getAddressDraft, forgetAddressDraft } from "@/data/client/addressDraft.mjs";
-import { getProviderPlanExamples, mergeRequestPlans } from "@/content/providerPlans.mjs";
+import { getProviderPlanExamples, checkoutRequestPlans } from "@/content/providerPlans.mjs";
 import { scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope } from "@/content/requestOfferScope.mjs";
 import { needForIntent } from "@/content/requestIntent.mjs";
 import { customerPlanTerms, customerPlanPrice } from "@/content/customerPlanPresentation.mjs";
@@ -61,13 +61,13 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const sameMarket=sameRequestMarket(zip,state,form.zip,form.state);
   const {programId:initialProgram,technology:selectedTechnology}=requestProgramScope({selectedId:selectedProviderId,initialId:providerId,activeOffer,initialOffer:offer,sameMarket,initialZip:zip,zip:form.zip});
   const plans=useMemo(() => {
-    if(activeOffer?.requestScope)return mergeRequestPlans(activeOffer.plans.filter(p=>!p.isHistoricalExample),activeOffer.plans.filter(p=>p.isHistoricalExample));
+    if(activeOffer?.requestScope)return checkoutRequestPlans(activeOffer.plans.filter(p=>!p.isHistoricalExample),activeOffer.plans.filter(p=>p.isHistoricalExample));
     const partnerPlans = selectedProviderId ? getProviderPlanExamples(selectedProviderId, form.state, selectedTechnology).filter(
       p => initialProgram ? p.programId === initialProgram : (!activeOffer?.programId || p.programId === activeOffer.programId)
     ) : [];
     // Keep distinct catalog tiers selectable; matching live local plans come first.
     const localPlans=(activeOffer?.plans||[]).filter(p => (!initialProgram || p.programId === initialProgram) && !p.isDemo && (!selectedTechnology || !p.technology || p.technology === selectedTechnology));
-    return mergeRequestPlans(localPlans.filter(p=>!p.isHistoricalExample),[
+    return checkoutRequestPlans(localPlans.filter(p=>!p.isHistoricalExample),[
       ...partnerPlans.filter(p=>!p.isHistoricalExample),
       ...localPlans.filter(p=>p.isHistoricalExample),
       ...partnerPlans.filter(p=>p.isHistoricalExample),
@@ -141,10 +141,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
             <select className={field} value={form.planId} onChange={e=>setForm(f=>({...f,planId:e.target.value,consent:false}))} data-testid="request-plan">
               <option value="">Please recommend a plan</option>
-              {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.priceMonthly!=null ? p.isHistoricalExample ? " — check price" : p.marketSpecificPromotion ? ` — select-market offer $${p.priceMonthly}/mo` : ` — $${p.priceMonthly}/mo` : " — verify plan rate"}</option>)}
+              {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.isHistoricalExample ? ` — previously advertised ${customerPlanPrice(p.priceMonthly)}` : p.marketSpecificPromotion ? ` — select-market offer ${customerPlanPrice(p.priceMonthly)}` : ` — ${customerPlanPrice(p.priceMonthly)}`}</option>)}
             </select>
           </label>:<p className="rounded bg-ice px-3 py-2 text-sm text-ink">Check your address for available plans and offers.</p>}
-          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="lg"/><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{!selected.isHistoricalExample&&customerPlanPrice(selected.priceMonthly)||"Confirm price"}</strong>{!selected.isHistoricalExample&&customerPlanTerms(selected.terms)&&<p className="fin-request-plan-terms">{customerPlanTerms(selected.terms)}</p>}</div>}
+          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="lg"/><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong>{customerPlanTerms(selected.terms)&&<p className="fin-request-plan-terms">{customerPlanTerms(selected.terms)}</p>}</div>}
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
@@ -178,8 +178,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <h3 className="mb-2 font-semibold text-ink">Review your service request</h3>
             <p><strong>Provider:</strong> {selectedProviderName}</p>
             <p><strong>Plan:</strong> {selected?.name||"Request a recommendation"}</p>
-            {selected && !selected.isHistoricalExample && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>Plan price:</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
-            {selected && !selected.isHistoricalExample && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
+            {selected && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>{selected.isHistoricalExample?"Previously advertised price:":"Plan price:"}</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
+            {selected && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
             <p><strong>Name:</strong> {form.name}</p>
             <p><strong>Contact:</strong> {form.phone} · {form.email}</p>
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>

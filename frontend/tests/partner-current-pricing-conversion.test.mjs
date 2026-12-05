@@ -48,10 +48,10 @@ test('order dialog preserves provider plan family and does not market archived p
  const form=source('components/checkout/OnlineRequestDialog.jsx');
  const cards=source('components/providers/ProviderCard.jsx');
  assert.match(form,/p\.programId === activeOffer\.programId/);
- assert.match(form,/p\.isHistoricalExample \?/);
- assert.match(form,/p\.isHistoricalExample \? " — check price"/);
- assert.doesNotMatch(form,/reference price/i);
- assert.match(form,/!selected\.isHistoricalExample && customerPlanPrice/);
+ assert.match(form,/checkoutRequestPlans/);
+ assert.doesNotMatch(form,/ — check price/);
+ assert.match(form,/previously advertised/);
+ assert.match(form,/Previously advertised price:/);
  assert.match(form,/Check your address for available plans and offers/i);
  assert.match(cards,/visible-price/);
  assert.doesNotMatch(cards,/Past advertised from/);
