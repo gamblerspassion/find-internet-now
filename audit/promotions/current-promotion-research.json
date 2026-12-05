@@ -1,0 +1,254 @@
+{
+  "schema": "fin-promotion-research-v1",
+  "verifiedDate": "2026-12-05",
+  "purpose": "Research inventory only. Not a live public feed. No changes to prices, rankings, coverage or checkout eligibility.",
+  "publicationPolicy": {
+    "requireChannelApproval": true,
+    "requirePlanAndGeographicScope": true,
+    "unknownExpirationRecheckHours": 24,
+    "neverInferEligibility": true
+  },
+  "offers": [
+    {
+      "id": "fiber-1gig-free",
+      "programId": "t-mobile-fiber",
+      "downloadMbps": [
+        1000
+      ],
+      "headline": "1 month free",
+      "terms": "One month via bill credit; eligible addresses. User confirmed first-month promotion for sales channel.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
+      "channelStatus": "owner_confirmed",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "fiber-2gig-free",
+      "programId": "t-mobile-fiber",
+      "downloadMbps": [
+        2000
+      ],
+      "headline": "1 month free",
+      "terms": "One month via bill credit; eligible addresses. User confirmed first-month promotion for sales channel.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
+      "channelStatus": "owner_confirmed",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "fiber-1gig-card",
+      "programId": "t-mobile-fiber",
+      "downloadMbps": [
+        1000
+      ],
+      "headline": "$100 prepaid card",
+      "terms": "Qualifying new service, address and account eligibility; card redemption rules; channel eligibility not confirmed.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "fiber-2gig-card",
+      "programId": "t-mobile-fiber",
+      "downloadMbps": [
+        2000
+      ],
+      "headline": "Up to $300 in prepaid cards",
+      "terms": "Qualifying service; allow 14 weeks after installation; potential chargeback for early cancellation.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "fiber-5gig-holiday",
+      "programId": "t-mobile-fiber",
+      "downloadMbps": [
+        5000
+      ],
+      "headline": "Months 1 and 3 free + up to $300 in cards",
+      "terms": "Select markets; new qualifying service and redemption restrictions. Do not infer tier availability.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "residential-holiday",
+      "programId": "starlink",
+      "downloadMbps": [],
+      "headline": "50% off service for 6 months",
+      "terms": "New residential customers at qualifying addresses; hardware not included in discount. Verify on provider checkout.",
+      "sourceUrl": "https://starlink.com/gf/support/article/dc3df3ec-0dd8-070f-5671-94d88e8bbf9e",
+      "channelStatus": "public_direct_checkout",
+      "expiresAt": "2026-12-27T07:59:00Z",
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "holiday-gift",
+      "programId": "frontier",
+      "downloadMbps": [],
+      "headline": "Holiday gift options",
+      "terms": "Public local page lists TV and soundbar or up to $300 in gift cards, depending on plan; no universal amount or sales-channel claim.",
+      "sourceUrl": "https://frontier.com/local/ohio/buffalo",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "holiday-card",
+      "programId": "kinetic",
+      "downloadMbps": [],
+      "headline": "Up to $300 prepaid card",
+      "terms": "Holiday landing page advertises maximum; qualifying tier/bundle, address and redemption must be verified. Separate 2 Gig offers list $100 standard and $200 Max bundle.",
+      "sourceUrl": "https://www.gokinetic.com/holiday-offer",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "online-reward",
+      "programId": "att-fiber",
+      "downloadMbps": [],
+      "headline": "$100 reward card + 3 months YouTube TV",
+      "terms": "Online-only offer for qualifying 1 Gig or faster plans; new YouTube TV subscribers; ongoing paid renewal unless canceled; 90-day internet retention and redemption.",
+      "sourceUrl": "https://www.att.com/deals/internet/",
+      "channelStatus": "online_only_unconfirmed",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "holiday-card",
+      "programId": "brightspeed",
+      "downloadMbps": [],
+      "headline": "Up to $250 prepaid card",
+      "terms": "Select fiber tiers and addresses, new customers, 90 days of qualifying service; supplies limited.",
+      "sourceUrl": "https://www.brightspeed.com/",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "holiday-reward",
+      "programId": "verizon-fios",
+      "downloadMbps": [],
+      "headline": "Holiday gift + 2 months of service",
+      "terms": "Select plans only; exact tier, terms and dealer eligibility must be confirmed.",
+      "sourceUrl": "https://www.verizon.com/about/news/holiday/holiday-media-hub",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "holiday-reward-5g",
+      "programId": "verizon-5g-home",
+      "downloadMbps": [],
+      "headline": "Holiday gift + 2 months of service",
+      "terms": "Eligible 5G Home plans only; not an authorization to feature this program or expand geographic scope.",
+      "sourceUrl": "https://www.verizon.com/about/news/holiday/holiday-media-hub",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "mobile-line",
+      "programId": "spectrum",
+      "downloadMbps": [
+        100,
+        500,
+        1000
+      ],
+      "headline": "Mobile service free for 1 year",
+      "terms": "Qualifying internet and mobile signup; verify agent channel and mobile eligibility.",
+      "sourceUrl": "https://www.spectrum.com/internet",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "bundle-card",
+      "programId": "optimum",
+      "downloadMbps": [
+        1000
+      ],
+      "headline": "Up to $600 gift card with bundle",
+      "terms": "Qualifying 1 Gig with TV/mobile or both; bundle conditions and channel not confirmed.",
+      "sourceUrl": "https://www.optimum.com/internet/",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "mobile-line",
+      "programId": "xfinity",
+      "downloadMbps": [
+        300,
+        500,
+        1000
+      ],
+      "headline": "Mobile line free for 1 year",
+      "terms": "New internet customers; qualifying mobile service, bank AutoPay and paperless billing for advertised price; public offer states ends 1/25, year inferred from current holiday campaign.",
+      "sourceUrl": "https://www.xfinity.com/learn/deals/internet",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "5g-month-card",
+      "programId": "t-mobile-home-internet",
+      "downloadMbps": [],
+      "headline": "1 month on us + up to $200 back",
+      "terms": "Rely/Amplified $100, All-In $200; qualifying new internet line and voice bundle; redemption within 30 days; confirm dealer eligibility.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    },
+    {
+      "id": "wireless-bundle",
+      "programId": "att-internet-air",
+      "downloadMbps": [],
+      "headline": "Wireless customer savings",
+      "terms": "Public site confirms eligible wireless plan can lower rate; no verified standalone seasonal reward.",
+      "sourceUrl": "https://www.att.com/internet/internet-air/",
+      "channelStatus": "pending_channel",
+      "expiresAt": null,
+      "verifiedDate": "2026-12-05",
+      "scope": "qualifying addresses only",
+      "publish": false
+    }
+  ]
+}
