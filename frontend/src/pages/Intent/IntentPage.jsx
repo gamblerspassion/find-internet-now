@@ -50,19 +50,19 @@ export default function IntentPage({ intent }) {
   const crumbs = [{label:"Home",href:"/"},{label:d.eyebrow,href:`/${intent}`}];
   return <>
     <Seo title={`${d.title} — Compare local providers`} description={d.description} path={`/${intent}`} jsonLd={[ld.breadcrumbs(crumbs)]}/>
-    <section className="border-b border-line bg-mist" data-testid={`intent-${intent}`}>
-      <div className="fin-container grid gap-7 py-8 md:grid-cols-[1.1fr_.9fr] md:items-center md:py-12">
+    <section className="fin-buyer-intent-hero border-b border-line bg-mist" data-testid={`intent-${intent}`}>
+      <div className="fin-container grid gap-4 py-6 md:grid-cols-[1.1fr_.9fr] md:items-center md:gap-7 md:py-12">
         <div>
           <Breadcrumbs items={crumbs}/>
-          <p className="fin-eyebrow mt-5">{d.eyebrow}</p>
+          <p className="fin-eyebrow mt-3">{d.eyebrow}</p>
           <h1 className="mt-2 max-w-2xl font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">{d.title}</h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate">{d.description}</p>
-          <p className="mt-5 text-xs font-semibold text-electric-deep">Search nationwide · ZIP, city or supported address</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate sm:text-base">{d.description}</p>
+          
         </div>
         <div className="rounded-xl border border-line bg-white p-4 shadow-sm sm:p-6" data-testid="intent-location-search">
           <div className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-ink"><MapPin className="h-5 w-5 text-electric"/>{d.prompt}</div>
           <LocationSearch variant="compact" placeholder="Enter ZIP, city or address" buttonLabel="Compare providers" testPrefix={`intent-${intent}-search`}/>
-          <p className="mt-3 text-xs leading-relaxed text-slate">Choose a location to see local provider results. Service at one address may differ from the reported area.</p>
+          <p className="mt-3 text-xs leading-relaxed text-slate">Plans and availability vary by address.</p>
         </div>
       </div>
     </section>
