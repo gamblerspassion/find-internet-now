@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
+import {PRIMARY_NAV,GROUPED_PRIMARY_NAV} from '../frontend/src/content/primaryNavigation.mjs';
 const base=process.env.FIN_AUDIT_BASE || 'http://127.0.0.1:4173';
 const output='fin-browser-audit';
 await fs.mkdir(output,{recursive:true});
@@ -7,7 +8,8 @@ const browser=await chromium.launch({headless:true});
 const routes=['/','/find','/explore','/internet/oh','/internet/oh/bridgetown','/internet/oh/cincinnati','/internet/oh/forest-park','/internet/oh/cincinnati/areas/avondale','/zip/91210','/zip/45240','/zip/43230','/zip/40517','/providers','/providers/att','/providers/frontier','/providers/metronet','/providers/spectrum','/providers/xfinity','/providers/att/oh','/internet/oh/cincinnati/spectrum','/compare','/compare/att-vs-xfinity','/5g-home-internet','/cheap-internet','/fiber-internet','/internet-deals','/moving'];
 const sizes=[[320,740],[390,844],[768,1024],[1440,900]];
 const results=[];
-const jobs=routes.flatMap(route=>sizes.map(([width,height])=>({route,width,height})));
+const destinations=PRIMARY_NAV.flatMap(g=>g.links.map(n=>n.to));
+const jobs=[...new Set([...routes,...destinations])].flatMap(route=>sizes.map(([width,height])=>({route,width,height})));
 const name=(route,width)=>width+'-'+(route==='/'?'home':route.slice(1).replace(/[^a-z0-9-]/g,'-'));
 async function context(width,height){
  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<600,hasTouch:width<600});
@@ -32,7 +34,7 @@ async function capture(p,label){await shot(p,label);flows.push({label,metrics:aw
 async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value)){await list.selectOption(options.find(o=>o.value).value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value)){const gig=opts.find(o=>/1 Gig|1000 Mbps/i.test(o.label));await plan.selectOption((gig||opts.find(o=>o.value)).value);const summary=p.getByTestId('request-selected-plan-summary');await summary.waitFor();if(await summary.locator('.fin-request-plan-terms').count())throw Error('Expanded terms remain in selected plan');const logo=summary.locator('.fin-request-logo-tile');if(await logo.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(255, 255, 255)')throw Error('Logo tile lacks white background');}await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
 for(const width of [320,390,1440]){await flow('checkout-provider-'+width,'/providers/metronet',(p,l)=>checkout(p,l,true),width);await flow('checkout-local-'+width,'/internet/oh/bridgetown',(p,l)=>checkout(p,l,true),width);}
 await flow('checkout-zip-390','/zip/45240',(p,l)=>checkout(p,l,true));
-await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.locator('#mobile-nav summary').filter({hasText:/^Internet$/}).first();await cat.click();await capture(p,l+'-internet-expanded');});
+await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.locator('#mobile-nav .fin-mobile-menu-trigger').filter({hasText:/^Internet$/}).first();await cat.click();await capture(p,l+'-internet-expanded');});
 await flow('address-lookup-390','/providers/att',async(p,l)=>{const input=p.getByTestId('provider-search-input');await input.scrollIntoViewIfNeeded();await input.fill('1000 Main St, Cincinnati, OH');await p.waitForTimeout(1000);await capture(p,l+'-typed');await p.getByTestId('provider-search-submit').click();await p.waitForTimeout(3500);await capture(p,l+'-submitted');flows.push({label:l+'-destination',url:p.url()});});
 await flow('zip-lookup-390','/',async(p,l)=>{const input=p.locator('input[data-testid$="-input"]').first();await input.fill('45240');await p.waitForTimeout(1000);await capture(p,l+'-typed');await p.locator('button[data-testid$="-submit"]').first().click();await p.waitForTimeout(2500);await capture(p,l+'-submitted');});
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows},null,2));
@@ -94,6 +96,40 @@ for(const width of [320,390,1440]){
   await shot(p,'approved-compact-cards-'+width);
   checks.push({label:'compact-card-layout',width,ok:true,cards});
  }catch(e){checks.push({label:'compact-card-layout',width,ok:false,error:String(e)});await shot(p,'compact-cards-failed-'+width).catch(()=>{});}
+ finally{await c.close();}
+}
+// Every navigation destination is reachable and each real menu is within viewport.
+for(const width of [320,390,1024,1440]){
+ const c=await context(width,900);const p=await c.newPage();
+ try{
+  await p.goto(base+'/zip/45240',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+  const mobile=width<1024,nav=p.locator(mobile?'#mobile-nav':'nav[aria-label="Primary"]');
+  if(mobile){await p.getByTestId('mobile-menu-toggle').click();await shot(p,'navigation-menu-'+width);}
+  const found=new Set();
+  if(mobile)for(const href of await nav.locator('.fin-mobile-quick a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))))found.add(href);
+  for(const group of GROUPED_PRIMARY_NAV){
+   const button=nav.getByRole('button',{name:group.label,exact:true});await button.click();
+   const panel=p.locator(mobile?'#mobile-menu-'+group.label.toLowerCase():'#header-menu-'+group.label.toLowerCase());
+   await panel.waitFor();
+   for(const href of await panel.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))))found.add(href);
+   const dims=await panel.evaluate(e=>{const b=e.getBoundingClientRect();return {left:b.left,right:b.right,viewport:document.documentElement.clientWidth,width:e.clientWidth,scrollWidth:e.scrollWidth}});
+   if(dims.left< -2||dims.right>dims.viewport+2||dims.scrollWidth>dims.width+3)throw Error('Menu overflow '+group.label+' '+JSON.stringify(dims));
+   await shot(p,'navigation-'+group.label.toLowerCase()+'-'+width);
+   if(!mobile)await button.click();
+  }
+  const missing=destinations.filter(href=>!found.has(href));if(missing.length)throw Error('Missing navigation links '+missing.join(','));
+  await p.keyboard.press('Escape');
+  if(mobile&&await p.getByTestId('mobile-menu-toggle').getAttribute('aria-expanded')!=='false')throw Error('Escape did not close mobile menu');
+  const old=p.getByTestId('zip-mobile-change-location');
+  if(await old.isVisible())throw Error('Redundant ZIP location control remains visible');
+  const loc=p.getByTestId('header-find-internet-btn');
+  if(!((await loc.innerText()).includes('45240')))throw Error('Current ZIP not shown in header');
+  await loc.click();await p.getByTestId('global-search-input').waitFor();
+  await shot(p,'navigation-location-search-'+width);
+  await p.keyboard.press('Escape');
+  if(await p.getByTestId('global-location-search').count())throw Error('Escape did not close location search');
+  checks.push({label:'grouped-navigation',width,ok:true,destinations:found.size});
+ }catch(e){checks.push({label:'grouped-navigation',width,ok:false,error:String(e)});await shot(p,'navigation-failed-'+width).catch(()=>{});}
  finally{await c.close();}
 }
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
