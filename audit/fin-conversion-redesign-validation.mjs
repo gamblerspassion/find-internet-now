@@ -78,6 +78,24 @@ for(const width of [320,390,1440]){
  }catch(e){checks.push({width,ok:false,error:String(e)});await shot(p,'guided-failed-'+width).catch(()=>{});}
  finally{await c.close();}
 }
+// Approved compact layout: validate actual card geometry, benefit colors and touch targets.
+for(const width of [320,390,1440]){
+ const c=await context(width,900);const p=await c.newPage();
+ try{
+  await p.goto(base+'/zip/45240',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+  await p.locator('.fin-premium-card.is-orderable:visible').first().waitFor();
+  const cards=await p.locator('.fin-premium-card.is-orderable:visible').evaluateAll(es=>es.map(e=>{
+   const box=x=>{const r=x?.getBoundingClientRect();return r?{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}:null};
+   const speed=e.querySelector('.fin-results-provider-speed strong'),price=e.querySelector('.fin-results-provider-price strong'),button=e.querySelector('.fin-results-order-button'),logo=e.querySelector('.fin-premium-logo');
+   return {id:e.dataset.testid,card:box(e),speed:box(speed),price:box(price),button:box(button),logo:box(logo),speedColor:speed?getComputedStyle(speed).color:null,priceSize:price?parseFloat(getComputedStyle(price).fontSize):null};
+  }));
+  if(!cards.length||cards.some(c=>c.speedColor!=='rgb(16, 40, 62)'))throw Error('Inconsistent speed or benefit color '+JSON.stringify(cards));
+  if(width<640&&cards.some(c=>!c.button||!c.logo||c.button.x<c.logo.right-2||c.button.w>c.card.w*.48||c.button.h<44||c.button.right>c.card.right+1||c.logo.w<90))throw Error('Mobile compact card geometry failed '+JSON.stringify(cards));
+  await shot(p,'approved-compact-cards-'+width);
+  checks.push({label:'compact-card-layout',width,ok:true,cards});
+ }catch(e){checks.push({label:'compact-card-layout',width,ok:false,error:String(e)});await shot(p,'compact-cards-failed-'+width).catch(()=>{});}
+ finally{await c.close();}
+}
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
 console.log('REDESIGN CHECKS '+JSON.stringify(checks));
