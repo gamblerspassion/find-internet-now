@@ -1,0 +1,74 @@
+name: FIN Washington DC live ZIP reconciliation (read only)
+on:
+  push:
+    branches: [fin-conversion-browser-audit-2026-12-05]
+    paths: ['.github/workflows/fin-dc-live-reconciliation.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          ref: e85cfa98f34672b91e2d357c81f1389fad4f724a
+          sparse-checkout: |
+            frontend/public/data/markets
+            frontend/public/data/commercial-candidates
+            frontend/public/data/overviews/states
+      - name: Compare all DC ZIPs against live SSR and Worker data
+        run: |
+          mkdir -p dc-audit
+          python - <<'PY'
+          import urllib.request, urllib.error, json, pathlib, concurrent.futures, collections, re, csv
+          from html.parser import HTMLParser
+          root=pathlib.Path('frontend/public/data')
+          base='https://findinternetnow.netlify.app'
+          worker='https://find-internet-now-public-data.gamblerspassion.workers.dev'
+          zips=[x['zip'] for x in json.loads((root/'overviews/states/DC.json').read_text())['zips']]
+          prefixes=sorted(set(z[:3] for z in zips))
+          def get(url):
+            try:
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 FIN read-only release verification','Accept':'*/*'}),timeout=15) as r:
+                return r.status,r.read(),r.url
+            except urllib.error.HTTPError as e:return e.code,b'',e.url
+            except Exception as e:return 0,str(e).encode(),url
+          def load(f):return json.loads((root/f).read_text())['markets']
+          market={}; candidates={}; live_market={}; live_candidates={}; transport=[]
+          for prefix in prefixes:
+            for path,dest,remote in [('markets/'+prefix+'.json',market,live_market),('commercial-candidates/'+prefix+'.json',candidates,live_candidates)]:
+              dest.update(load(path)); status,body,url=get(worker+'/data/'+path)
+              try:remote.update(json.loads(body)['markets'])
+              except Exception:pass
+              transport.append(dict(path=path,status=status,bytes=len(body)))
+          class Page(HTMLParser):
+            def __init__(self):super().__init__();self.cards=[];self.tests=set()
+            def handle_starttag(self,tag,attrs):
+              a=dict(attrs);t=a.get('data-testid','');self.tests.add(t)
+              if tag=='article' and t.startswith('panel-provider-'):
+                self.cards.append(dict(id=t.removeprefix('panel-provider-'),orderable=a.get('data-orderable')=='true',hidden='hidden' in a))
+          def probe(z):
+            status,body,url=get(base+'/zip/'+z);p=Page()
+            if status==200:p.feed(body.decode(errors='replace'))
+            m=market.get(z,{});c=candidates.get(z,{});lm=live_market.get(z);lc=live_candidates.get(z)
+            def cn(x):return [r.get('provider') for r in (x or {}).get('candidates',[])]
+            ids=[r['id'] for r in p.cards]
+            n=len(m.get('networks',[]))
+            return dict(zip=z,source_status=m.get('network_data_status'),source_networks=n,source_findings=len(m.get('findings',[])),source_candidates=cn(c),worker_networks=None if lm is None else len(lm.get('networks',[])),worker_findings=None if lm is None else len(lm.get('findings',[])),worker_candidates=None if lc is None else cn(lc),http=status,url=url,ssr_cards=ids,ssr_featured=[r['id'] for r in p.cards if r['orderable']],ssr_hero='zip-hero' in p.tests,ssr_other='panel-other-heading' in p.tests,ssr_comparison='zip-detailed-provider-comparison' in p.tests,ssr_starlink_only=bool(ids) and all('starlink' in x.lower() for x in ids))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:rows=list(e.map(probe,zips))
+          controls=[probe(z) for z in ['20021','20221']]
+          summary={'transport':transport,'total':len(rows),'http':dict(collections.Counter(r['http'] for r in rows)),'direct':sum(r['source_networks']>0 for r in rows),'source_starlink_only':sum(r['source_candidates']==['Starlink'] for r in rows),'live_ssr_starlink_only':sum(r['ssr_starlink_only'] for r in rows),'live_ssr_empty':sum(not r['ssr_cards'] for r in rows),'direct_with_starlink_only':[r['zip'] for r in rows if r['source_networks'] and r['ssr_starlink_only']],'direct_with_no_cards':[r['zip'] for r in rows if r['source_networks'] and not r['ssr_cards']],'worker_network_count_mismatch':[r['zip'] for r in rows if r['worker_networks']!=r['source_networks']],'worker_candidate_mismatch':[r['zip'] for r in rows if r['worker_candidates']!=r['source_candidates']],'controls':controls,'direct_details':[r for r in rows if r['source_networks']]}
+          for path in ['/internet/dc','/internet/dc/washington']:
+            status,body,url=get(base+path);p=Page();p.feed(body.decode(errors='replace'))
+            summary.setdefault('area_pages',[]).append(dict(path=path,status=status,url=url,tests=sorted(t for t in p.tests if t.startswith(('state-provider-','area-network-','city-shopping','city-provider','state-evidence'))),research_section=bool(re.search(rb'id=["\x27]area-research["\x27]',body))))
+          pathlib.Path('dc-audit/report.json').write_text(json.dumps({'summary':summary,'zips':rows},indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dc-live-zip-reconciliation
+          path: dc-audit/
+          retention-days: 14
