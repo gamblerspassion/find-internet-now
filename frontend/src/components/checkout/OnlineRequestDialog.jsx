@@ -116,10 +116,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     finally{submitting.current=false;setBusy(false);}
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
-    <DialogContent className="fin-request-dialog fin-request-dark fin-request-refresh max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
+    <DialogContent className="fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
       <DialogHeader>
         <DialogTitle className="font-display text-2xl font-bold text-ink">{selectedProviderId ? `Request service — ${selectedProviderName}` : 'Request internet service'}</DialogTitle>
-        <DialogDescription>Let’s find the right plan for your home.</DialogDescription>
+        <DialogDescription>Complete your service request below.</DialogDescription>
       </DialogHeader>
       {result?.ok?<div role="status" className="rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
@@ -135,7 +135,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         </ol>
         {step===1&&<div className="space-y-3" data-testid="request-step-provider">
           
-          <div className="fin-request-choice" role="group" aria-label="How would you like to choose?"><button type="button" aria-pressed={!guided} onClick={()=>setGuided(false)}>Choose a provider</button><button type="button" aria-pressed={guided} onClick={()=>{setGuided(true);setForm(f=>({...f,providerId:"",planId:"",consent:false}));}}>Help me choose</button></div>
+          <div className="fin-request-choice fin-request-choice-quiet" role="group" aria-label="How would you like to choose?"><button type="button" aria-pressed={!guided} onClick={()=>setGuided(false)}><span className="fin-choice-radio" aria-hidden="true"/>Choose a provider</button><button type="button" aria-pressed={guided} onClick={()=>{setGuided(true);setForm(f=>({...f,providerId:"",planId:"",consent:false}));}}><span className="fin-choice-radio" aria-hidden="true"/>Help me choose</button></div>
           {!guided&&<label className="block text-sm font-semibold text-ink">Preferred provider
             <select className={field} value={selectedProviderId} onChange={e=>setForm(f=>({...f,providerId:e.target.value,planId:"",consent:false}))} data-testid="request-provider">
               <option value="">Select a provider</option>
@@ -183,7 +183,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
         {step===3&&<div className="space-y-3" data-testid="request-step-confirm">
-          <div className="rounded-lg border border-line bg-ice p-4 text-sm text-slate">
+          <div className="fin-request-review text-sm text-slate">
             <h3 className="mb-2 font-semibold text-ink">Review your service request</h3>
             <p><strong>Provider:</strong> {selectedProviderName}</p>
             <p><strong>Plan:</strong> {selected?.name||"Request a recommendation"}</p>
@@ -196,18 +196,18 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           </div>
           {verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
           <OptionalServiceInterests value={additionalServices} onChange={setAdditionalServices} />
-          <label className="flex items-start gap-3 rounded-md bg-mist p-3 text-sm text-slate">
+          <label className="fin-request-consent flex items-start gap-3 text-sm text-slate">
             <input type="checkbox" className="mt-1" checked={form.consent} onChange={set("consent")} required data-testid="request-consent" />
             <span>By submitting, I agree that Find Internet Now and its service partners may contact me by phone, text, or email about my internet order and any optional services I select.</span>
           </label>
         </div>}
         {result&&!result.ok&&<p role="alert" className="rounded border border-red-700 bg-red-50 px-3 py-2 text-sm text-ink" data-testid="request-error">{result.message}</p>}
         <div className="fin-request-actions flex gap-2">
-          {step>1&&<button type="button" className="fin-btn-secondary flex min-h-11 items-center gap-1 px-4" onClick={back} disabled={busy}><ArrowLeft className="h-4 w-4"/> Back</button>}
+          {step>1&&<button type="button" className="fin-btn-secondary fin-request-back flex min-h-11 items-center gap-1 px-4" onClick={back} disabled={busy}><ArrowLeft className="h-4 w-4"/> Back</button>}
           {step<3?<button type="button" onClick={next} disabled={(step===1&&!canChooseRequestPath(selectedProviderId,guided))||(step===2&&!completeContact)} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-next">{step===1?"Continue":"Review request"}<ArrowRight className="h-4 w-4"/></button>
             :<button type="submit" disabled={busy||!form.consent||!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
         </div>
-        {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-btn-secondary flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
+        {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-request-external flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
         {step===3&&<p className="text-xs text-dim">Plans and prices vary by address.</p>}
       </form>}
     </DialogContent>
