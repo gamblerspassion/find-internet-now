@@ -54,7 +54,7 @@ test('intent never becomes new-service in selected provider, empty ZIP or help f
  assert.match(zip,/offer=\{offer\} intent=\{requestedIntent\}/);
  assert.match(search,/intent=\{new URLSearchParams\(location\.search\)\.get\("intent"\)/);
  assert.match(checkout,/need:needForIntent\(intent\)/);
- assert.match(checkout,/\[open,provider,providerId,city,state,zip,initialPlanId,intent\]/);
+ assert.match(checkout,/\[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet\]/);
 });
 
 test('comparison pair survives from start through accepted request and existing Sheet message',()=>{
