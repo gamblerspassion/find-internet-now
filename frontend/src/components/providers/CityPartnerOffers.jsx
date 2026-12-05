@@ -1,5 +1,5 @@
-import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
 import { shopEvent } from '@/analytics/shopEvents.mjs';
 import { availableCityOfferFilters, filterCityOffers } from '@/content/cityOfferTechnology.mjs';
 import { Section } from '@/components/layout/Primitives';
@@ -8,38 +8,15 @@ import { providerBrandCssVars } from '@/content/providerVisualTheme.mjs';
 import { getProviderPlanExamples } from '@/content/providerPlans.mjs';
 import { featuredOfferPresentation } from "@/content/featuredOfferPresentation.mjs";
 import { cityProgramLogo, cityPriceParts } from '@/content/cityOfferBranding.mjs';
-import { offerRailState, nextOfferRailScroll } from '@/content/localShoppingPresentation.mjs';
 
 /** Displays actual city commercial programs, including single-program markets,
  * separate AT&T Fiber vs Internet Air, and Starlink's tracked handoff.
  */
 export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId }) {
   const [activeFilter, setActiveFilter] = useState('all');
-  const listRef = useRef(null);
-  const [scrollState, setScrollState] = useState({ more: false, back: false });
   const filters = availableCityOfferFilters(programs);
   const activeCategory = filters.some(f => f.id === activeFilter) ? activeFilter : 'all';
   const visiblePrograms = filterCityOffers(programs, activeCategory);
-  const programKey = visiblePrograms.map(p => p.id).join('|');
-  useEffect(() => {
-    const list = listRef.current;
-    if (!compact || !list) return;
-    const sync = () => setScrollState(offerRailState(list));
-    list.scrollTop = 0;
-    sync();
-    list.addEventListener('scroll', sync, {passive:true});
-    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : null;
-    resize?.observe(list);
-    for (const child of list.children) resize?.observe(child);
-    window.addEventListener('resize', sync);
-    return () => { resize?.disconnect(); list.removeEventListener('scroll', sync); window.removeEventListener('resize', sync); };
-  }, [compact, place, selectedZip, programKey]);
-  const browseMore = () => {
-    const list = listRef.current;
-    if (!list) return;
-    // Scroll only the offer rail, not the page or map.
-    list.scrollTop = nextOfferRailScroll(list);
-  };
   if (!programs.length) return null;
   if (compact) return <section id="city-partner-offers" className="fin-city-hero-offers" aria-label={`Internet offers in ${place}`} data-testid="city-partner-programs">
     <div className="fin-city-offers-top">
@@ -47,7 +24,6 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
       <div className="fin-city-offers-controls">
         {visiblePrograms.length > 1 && <span className="fin-city-offers-count" role="status">{visiblePrograms.length} options</span>}
         {selectedZip && onClearZip && <button type="button" className="fin-city-selected-zip" onClick={onClearZip} data-testid="city-offers-clear-zip">ZIP {selectedZip} <span aria-hidden="true">×</span><span className="sr-only"> — show all local options</span></button>}
-        {(scrollState.more || scrollState.back) && <button type="button" className="fin-city-browse-offers" onClick={browseMore} aria-controls="city-offer-rail" data-testid="city-browse-more-offers">{scrollState.more ? <>More options <ChevronDown size={15} aria-hidden="true"/></> : <>Back to first <ChevronUp size={15} aria-hidden="true"/></>}</button>}
       </div>
     </div>
     {showFilters && filters.length > 0 && <div className="fin-city-offer-filters" role="group" aria-label="Filter internet options by connection type" data-testid="city-hero-tech-filters">
@@ -55,7 +31,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
         onClick={() => { setActiveFilter(filter.id); shopEvent('city_offer_filter', {category: filter.id, page:'city-hero'}); }} aria-pressed={activeCategory === filter.id}
         className={`fin-city-offer-filter ${activeCategory === filter.id ? 'is-active' : ''}`}>{filter.label}</button>)}
     </div>}
-    <div className="fin-city-hero-offer-list" id="city-offer-rail" role="region" ref={listRef} tabIndex={scrollState.more || scrollState.back ? 0 : undefined} aria-label={`Internet options in ${place}`} data-testid="city-offers-scroll-list">
+    <div className="fin-city-hero-offer-list" id="city-offer-rail" role="region" aria-label={`Internet options in ${place}`} data-testid="city-offers-scroll-list">
       {visiblePrograms.map(program => {
         const plans = getProviderPlanExamples(program.brandId, state, program.technology)
           .filter(p => p.programId === program.id && p.isHistoricalExample !== true && !p.marketSpecificPromotion)
