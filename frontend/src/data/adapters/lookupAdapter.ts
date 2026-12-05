@@ -98,6 +98,23 @@ export async function resolveAddressToZip(raw: string): Promise<SearchResult> {
   }
 }
 
+/** Street-only autocomplete, with the local postal inventory as the routing authority. */
+export async function suggestStreetAddresses(raw: string, signal?: AbortSignal): Promise<LocationSuggestion[]> {
+ const query=raw.trim();
+ if(query.length<7||!looksLikeAddress(query))return [];
+ try{
+  const r=await fetch('/.netlify/functions/location-suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query}),signal:signal||AbortSignal.timeout(6000),cache:'no-store'});
+  if(!r.ok)return [];
+  const body=await r.json();
+  const lookup=await getLookupIndex();
+  const byZip=locationSearchIndex(lookup.zips).byZip;
+  return (Array.isArray(body.suggestions)?body.suggestions:[]).slice(0,5).flatMap((v:any,i:number)=>{
+   if(!v||!/^\d{5}$/.test(v.zip)||!byZip.has(v.zip)||typeof v.label!=='string'||typeof v.street!=='string'||typeof v.city!=='string'||typeof v.state!=='string'||byZip.get(v.zip)?.state!==v.state)return [];
+   return [{kind:'address' as const,id:'mapbox-address-'+i,label:v.label,sublabel:'Street address',href:'/zip/'+v.zip,zip:v.zip,state:v.state,structuredAddress:{street:v.street,city:v.city,state:v.state,zip:v.zip},autocompleteSource:'mapbox' as const}];
+  });
+ }catch{return [];}
+}
+
 export async function searchLocations(raw: string): Promise<SearchResult> {
   const query = raw.trim();
   if (!query) return { query, status: "empty", suggestions: [] };
