@@ -4,6 +4,9 @@ export function documentResponseHeaders(status,{query={},noindex=true,contentTyp
  const qualified=Object.keys(query||{}).some(k=>k!=='path');
  const cacheable=status===200&&!noindex&&!qualified;
  const h={'Content-Type':contentType,'Cache-Control':cacheable?'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400':'private, no-store','X-Content-Type-Options':'nosniff'};
+ // Only already-approved, canonical, unqualified public documents use Netlify durable CDN caching.
+ // Staging, held, query-dependent and unsuccessful responses retain no-store.
+ if(cacheable)h['Netlify-CDN-Cache-Control']='public, durable, max-age=3600, stale-while-revalidate=86400';
  if(status===404||status===200&&noindex)h['X-Robots-Tag']='noindex, nofollow';
  if(status===503)h['Retry-After']='60';
  if(status===405)h.Allow='GET, HEAD';

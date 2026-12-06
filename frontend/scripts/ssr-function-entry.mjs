@@ -13,6 +13,8 @@ import { TEMPLATE } from './generated-ssr-template.mjs';
 import { renderHtmlDocument } from '../src/ssr/htmlDocument.mjs';
 import { validPublicPagePath } from '../src/ssr/publicPaths.mjs';
 import { documentResponseHeaders } from '../src/ssr/responsePolicy.mjs';
+import {canMemoHome,createHomeDocumentMemo} from '../src/ssr/homeDocumentMemo.mjs';
+const homeMemo=createHomeDocumentMemo();
 const migrationDigest=createHash("sha256").update(JSON.stringify(migration)).digest("hex");
 const zipMigration=makeZipMigrationPolicy(approval,migration,process.env.REACT_APP_SITE_URL,process.env.REACT_APP_SEO_INDEX_MODE,migrationDigest);
 let configured=false;
@@ -52,10 +54,16 @@ export async function handler(event) {
       if(typeof value!=="string")continue;
       if(key==="zip"&&/^\d{5}$/.test(value)||key==="provider"&&/^[a-z0-9-]{1,60}$/.test(value)||key==="intent"&&/^[a-z-]{1,30}$/.test(value)||key==="lookup"&&value==="1")safeQuery.set(key,value);
     }
-    const rendered=await render(path+(safeQuery.size?"?"+safeQuery.toString():""));
-    if(rendered.notFound)return result(404,'Page not found',undefined,opts);
-    if(!rendered.head?.title || !rendered.head?.description)return result(503,'Page metadata temporarily unavailable',undefined,opts);
-    const body=renderHtmlDocument(TEMPLATE,rendered);
-    return result(200,body,'text/html; charset=utf-8',{...opts,noindex:rendered.head.noindex!==false});
+    const started=performance.now();
+    const renderDocument=async()=>{
+      const rendered=await render(path+(safeQuery.size?"?"+safeQuery.toString():""));
+      if(rendered.notFound)return result(404,'Page not found',undefined,{...opts,head:false});
+      if(!rendered.head?.title || !rendered.head?.description)return result(503,'Page metadata temporarily unavailable',undefined,{...opts,head:false});
+      const body=renderHtmlDocument(TEMPLATE,rendered);
+      return result(200,body,'text/html; charset=utf-8',{...opts,head:false,noindex:rendered.head.noindex!==false});
+    };
+    const response=canMemoHome(path,event)?await homeMemo.get(renderDocument):{...await renderDocument(),memo:'bypass'};
+    const {memo,...output}=response;
+    return {...output,body:opts.head?'':output.body,headers:{...output.headers,'Server-Timing':`fin-render;dur=${(performance.now()-started).toFixed(1)}, fin-home-memo;desc="${memo}"`}};
   }catch(error){console.error('Website page failed:',path,error?.message||error);return result(503,'Page temporarily unavailable',undefined,opts);}
 }

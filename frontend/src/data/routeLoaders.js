@@ -33,6 +33,7 @@ import { getNationalZipDisposition } from "./adapters/nationalZipDispositionAdap
 import { getJson } from "./client/http";
 import {retryData} from "./client/retryData.mjs";
 import {projectZipConsumerBrands} from './client/zipBrandProjection.mjs';
+import {projectHomeCards} from './client/homeCardProjection.mjs';
 import { joinUrl, siteConfig } from "../config/site";
 import { getMarketByZip, getMarketOffers, getProviderRegistry, getLookupIndex, listProviders, listResearchArticles, getResearchArticle, getStateOverview, getCityOverview, getProvider, marketData } from "../data";
 
@@ -76,7 +77,7 @@ export const loaders = {
     const heroProviders = preferred.map((id) => allProviders.find((p) => p.id === id)).filter(Boolean);
     const others = allProviders.filter((p) => p.logoUrl && !preferred.includes(p.id) && (p.marketZipCount ?? 0) > 0)
       .sort((a,b) => (b.marketZipCount ?? 0) - (a.marketZipCount ?? 0));
-    return { providers: [...heroProviders, ...others].slice(0, 24), articles };
+    return projectHomeCards([...heroProviders, ...others],articles);
   } }),
   explore: () => ({ key: "explore", load: async () => {
     // Do not embed all 41,730 lookup rows in every pre-rendered explorer HTML page.
