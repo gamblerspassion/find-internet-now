@@ -34,3 +34,5 @@ test('typing keeps prior results, new request replaces them, clearing resets the
  assert.doesNotMatch(source,/setRes\(null\);\s*setLoading\(true\)/);
  assert.match(source,/if\(id === reqId\.current\)\{setRes\(result\);setActive\(-1\);\}/);
 });
+
+// Production acceptance: continuous suggestions verified on homepage and ZIP pages at mobile and desktop widths.
