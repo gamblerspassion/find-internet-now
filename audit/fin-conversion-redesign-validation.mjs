@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import {handler as suggestAddress} from '../netlify/functions/location-suggest.mjs';
+import {handler as speedBackup} from '../netlify/functions/speed-measurement.mjs';
 import {handler as resolveAddress} from '../netlify/functions/location-resolve.mjs';
 import fs from 'node:fs/promises';
 import {PRIMARY_NAV,GROUPED_PRIMARY_NAV} from '../frontend/src/content/primaryNavigation.mjs';
@@ -33,7 +34,7 @@ await Promise.all(Array.from({length:4},worker));
 const flows=[];
 async function flow(label,route,fn,width=390){const c=await context(width,844);const p=await c.newPage();const events=[];p.on('response',async r=>{const u=new URL(r.url());if(/location-resolve|\/api\/location|geocod|mapbox/i.test(u.pathname+' '+u.hostname)){let body;try{const j=await r.json();body={status:j.status,source:j.source,precision:j.precision,message:j.message,zip:j.zip};}catch{}events.push({host:u.hostname,path:u.pathname,status:r.status(),body});}});try{await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);await fn(p,label);flows.push({label,width,route,events});}catch(e){flows.push({label,width,route,error:String(e).slice(0,500),events});await shot(p,label+'-error').catch(()=>{});}finally{await c.close();}}
 async function capture(p,label){await shot(p,label);flows.push({label,metrics:await measure(p)});}
-async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value&&o.value!=='__guided__')){if(!await list.isVisible())await d.getByRole('button',{name:'Change provider',exact:true}).click();await list.selectOption(options.find(o=>o.value&&o.value!=='__guided__').value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value)){const gig=opts.find(o=>/1 Gig|1000 Mbps/i.test(o.label));await plan.selectOption((gig||opts.find(o=>o.value)).value);const summary=p.getByTestId('request-selected-plan-summary');await summary.waitFor();if(await summary.locator('.fin-request-plan-terms').count())throw Error('Expanded terms remain in selected plan');const logo=summary.locator('.fin-request-logo-tile');if(await logo.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(255, 255, 255)')throw Error('Logo tile lacks white background');}await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
+async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value&&o.value!=='__guided__')){if(!await list.isVisible())await d.getByRole('button',{name:'Change provider',exact:true}).click();await list.selectOption(options.find(o=>o.value&&o.value!=='__guided__').value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value)){const gig=opts.find(o=>/1 Gig|1000 Mbps/i.test(o.label));await plan.selectOption((gig||opts.find(o=>o.value)).value);const summary=p.getByTestId('request-selected-plan-summary');await summary.waitFor();if(await summary.locator('.fin-request-plan-terms').count())throw Error('Expanded terms remain in selected plan');const logo=await d.getByTestId('request-brand-header').count()?d.getByTestId('request-brand-header'):summary.locator('.fin-request-logo-tile');if(await logo.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(255, 255, 255)')throw Error('Logo tile lacks white background');}await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
 for(const width of [320,390,1440]){await flow('checkout-provider-'+width,'/providers/metronet',(p,l)=>checkout(p,l,true),width);await flow('checkout-local-'+width,'/internet/oh/bridgetown',(p,l)=>checkout(p,l,true),width);}
 await flow('checkout-zip-390','/zip/45240',(p,l)=>checkout(p,l,true));
 await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.locator('#mobile-nav .fin-mobile-menu-trigger').filter({hasText:/^Internet$/}).first();await cat.click();await capture(p,l+'-internet-expanded');});
@@ -314,6 +315,32 @@ for(const [route,selector] of [['/providers/metronet','#plans .fin-profile-plan-
    checks.push({label:'inline-promotion-layout',route,width,ok:true,matched});
   }catch(e){checks.push({label:'inline-promotion-layout',route,width,ok:false,error:String(e)});}
  }
+}
+// Browser evidence for real Cloudflare measurements and forced primary outage.
+for(const fallback of [false,true]){
+ const width=390,c=await context(width,844),p=await c.newPage();
+ try{
+  let backupCalls=0;
+  await c.route('https://speed.cloudflare.com/**',r=>fallback?r.abort():r.continue());
+  await c.route('**/api/speed-measurement?**',async r=>{
+    backupCalls++;const q=r.request(),u=new URL(q.url()),body=q.postDataBuffer();
+    const data=await speedBackup({queryStringParameters:Object.fromEntries(u.searchParams),httpMethod:q.method(),headers:q.headers(),body:body?.toString('base64'),isBase64Encoded:Boolean(body)});
+    await r.fulfill({status:data.statusCode,headers:data.headers,body:data.isBase64Encoded?Buffer.from(data.body,'base64'):data.body});
+  });
+  await p.goto(base+'/internet-speed-test',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+  await shot(p,'speed-test-ready-'+(fallback?'backup':'edge'));
+  await p.getByRole('button',{name:'Start speed test'}).click();
+  if(!fallback){await p.waitForTimeout(2500);await shot(p,'speed-test-in-progress');}
+  await p.locator('.fin-speed-insight').waitFor({state:'visible',timeout:80000});
+  const insight=await p.locator('.fin-speed-insight').innerText();
+  if(fallback?(!backupCalls||!insight.includes('FIN website endpoint')):(backupCalls||!insight.includes('Cloudflare edge')))throw Error('Unexpected measurement endpoint: '+insight);
+  await shot(p,'speed-test-results-'+(fallback?'backup':'edge'));
+  await p.getByTestId('speed-results-search-input').fill('45240');
+  await p.getByRole('button',{name:'See My Options',exact:true}).click();
+  await p.waitForURL(/\/zip\/45240(?:\?|$)/,{timeout:20000});
+  checks.push({label:'speed-test-direct-results',fallback,ok:true,backupCalls});
+ }catch(e){checks.push({label:'speed-test-direct-results',fallback,ok:false,error:String(e).slice(0,500)});await shot(p,'speed-test-failed-'+(fallback?'backup':'edge')).catch(()=>{});}
+ finally{await c.close();}
 }
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
