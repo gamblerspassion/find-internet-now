@@ -1,0 +1,66 @@
+name: FIN existing hero AVIF fidelity and transfer-size assessment
+on:
+  push:
+    branches: [fin-phase1-image-codec-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: frontend/public/images
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 numpy==2.2.6 scikit-image==0.25.2
+      - name: Test same-dimension AVIF and WebP with strict fidelity gates
+        run: |
+          mkdir -p image-evidence
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, features
+          from skimage.metrics import structural_similarity, peak_signal_noise_ratio
+          import numpy as np, json
+          assert features.check('avif'), 'AVIF encoder unavailable'
+          out=Path('image-evidence')
+          rows=[]
+          for src in sorted(Path('frontend/public/images').glob('national-network-hero*.webp')):
+              original=Image.open(src)
+              if 'A' in original.getbands() and original.getchannel('A').getextrema()!=(255,255): raise ValueError('Alpha requires separate fidelity check')
+              original=original.convert('RGB')
+              a=np.asarray(original)
+              tested=[]
+              for codec in ['AVIF','WEBP']:
+                  for quality in [65,70,75,80,85,90,95]:
+                      dst=out/(src.stem+f'-q{quality}.'+codec.lower())
+                      opts={'quality':quality}
+                      if codec=='AVIF': opts.update(speed=6,subsampling='4:4:4')
+                      else: opts.update(method=6,exact=True)
+                      original.save(dst,codec,**opts)
+                      with Image.open(dst) as img:
+                          assert img.size==original.size
+                          b=np.asarray(img.convert('RGB'))
+                      s=float(structural_similarity(a,b,channel_axis=2,data_range=255))
+                      p=float(peak_signal_noise_ratio(a,b,data_range=255))
+                      tested.append({'codec':codec,'quality':quality,'file':dst.name,'bytes':dst.stat().st_size,'ssim':round(s,6),'psnr':round(p,3),'savings_pct':round(100*(1-dst.stat().st_size/src.stat().st_size),2)})
+              qualified=[x for x in tested if x['ssim']>=0.985 and x['psnr']>=35 and x['savings_pct']>=10]
+              best=min(qualified,key=lambda x:x['bytes']) if qualified else None
+              if best:
+                  panel=Image.new('RGB',(original.width*2,original.height))
+                  panel.paste(original,(0,0));panel.paste(Image.open(out/best['file']).convert('RGB'),(original.width,0))
+                  panel.save(out/(src.stem+'-compare.png'))
+              rows.append({'asset':src.name,'originalBytes':src.stat().st_size,'size':original.size,'qualified':best,'tested':tested})
+          assert len(rows)==7
+          (out/'results.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps([{k:r[k] for k in ['asset','originalBytes','size','qualified']} for r in rows],indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-image-codec-evidence
+          path: image-evidence/
+          retention-days: 14
