@@ -25,3 +25,9 @@
 
 /* Audit: explicit contrast on dark tool/study hero, including overridden global heading styles. */
 .fin-national-hero.fin-tool-hero h1{color:#fff!important}.fin-tool-hero .fin-eyebrow,.fin-tool-hero nav a,.fin-tool-hero nav span{color:#b9e4de!important}
+
+.fin-tool-hero:not(.fin-speed-page-hero){padding-block:clamp(22px,3vw,40px)}
+.fin-tool-body .fin-tool-local{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;padding:16px;border-color:#c2ded4;background:#edf8f4}
+.fin-tool-body .fin-tool-local h2{font-size:clamp(19px,2vw,25px);line-height:1.2;margin:0 0 4px}
+.fin-tool-body .fin-tool-local p{margin:0;font-size:13px}
+@media(max-width:700px){.fin-tool-body .fin-tool-local{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}}
