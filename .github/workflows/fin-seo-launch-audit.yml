@@ -1,0 +1,69 @@
+name: FIN prelaunch SEO audit (no deployment)
+on:
+  push:
+    branches: [fin-seo-launch-audit-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: /data
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm --prefix frontend run build:shopping-index
+      - name: Regenerate authoritative current source review ledger
+        working-directory: frontend
+        run: |
+          mkdir -p seo-launch-audit
+          set -o pipefail
+          node scripts/build-current-release-ledger.mjs | tee seo-launch-audit/current-ledger-summary.json
+      - name: Generate state-spanning stratified route sample
+        working-directory: frontend
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const l=JSON.parse(fs.readFileSync('reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json'));
+          const groups=new Map(), selected=new Set();
+          for(const [p,r] of Object.entries(l.routes)){
+            if(!r.sourceQualified)continue;
+            const st=p.match(/^\/internet\/([a-z]{2})(?:\/|$)/)?.[1]||p.match(/^\/providers\/[^/]+\/([a-z]{2})$/)?.[1]||p.match(/^\/local-guides\/([a-z]{2})\//)?.[1]||p.match(/^\/zip\/(\d{2})/)?.[1]||'national';
+            const key=r.family+':'+st;
+            if(!groups.has(key))groups.set(key,[]);
+            groups.get(key).push(p);
+          }
+          for(const [key,paths] of groups){paths.sort();for(const i of [0,Math.floor(paths.length/2),paths.length-1])selected.add(paths[i]);}
+          fs.writeFileSync('seo-launch-audit/routes.txt',[...selected].sort().join('\n')+'\n');
+          console.log(JSON.stringify({sampleRoutes:selected.size,strata:groups.size,sourceQualified:l.sourceQualified,held:l.held}));
+          JS
+      - name: Initial HTML, titles, canonical, structured data, content and internal destination audit
+        working-directory: frontend
+        run: |
+          mapfile -t routes < seo-launch-audit/routes.txt
+          set +e
+          node scripts/audit-rendered-html.mjs "${routes[@]}" > seo-launch-audit/rendered.json 2> seo-launch-audit/rendered.stderr
+          result=$?
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('seo-launch-audit/rendered.json','utf8'));
+          console.log(JSON.stringify({routeCount:r.routeCount,passed:r.passed,invalidRouteNotFound:r.invalidRouteNotFound,quality:Object.fromEntries(Object.entries(r.quality).map(([k,v])=>[k,{count:v.length,examples:v.slice(0,8)}])),linkDestinations:{unique:r.linkDestinations.uniqueDestinations,passed:r.linkDestinations.passed,failures:r.linkDestinations.failures.slice(0,20)},failedRoutes:r.results.filter(x=>!x.ok).slice(0,30)},null,2));
+          JS
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-seo-launch-audit
+          path: |
+            frontend/seo-launch-audit/
+            frontend/reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json
+          retention-days: 14
