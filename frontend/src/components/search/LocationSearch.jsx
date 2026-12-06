@@ -13,7 +13,6 @@ import { shoppingSearchDestination } from "@/content/shoppingSearchDestination.m
 import { cityFirstZipMapDestination } from "@/content/cityFirstMapRouting.mjs";
 import { getDraftCitySuggestions } from "@/data/adapters/locationDiscoveryAdapter.mjs";
 import { rankLocationSuggestions, unambiguousLocation } from "@/content/locationDiscovery.mjs";
-import { retainedSearchSuggestions } from "@/content/retainedSearchSuggestions.mjs";
 import { namedAreaSearchSuggestions } from "@/data/adapters/namedAreaSearchAdapter.mjs";
 
 const approvedZipRedirects=new Set(approval.approvedZipRedirectPaths||[]);
@@ -56,12 +55,13 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   useEffect(() => {
     const id = ++reqId.current;
     if (!q.trim()) { setRes(null); setLoading(false); return undefined; }
+    setRes(null);
     setLoading(true);
     const controller=new AbortController();
     const streetQuery=looksLikeAddress(q);
     const t = setTimeout(() => {
       collectSuggestions(q,preferredState,controller.signal)
-        .then(result => {if(id === reqId.current){setRes(result);setActive(-1);}})
+        .then(result => {if(id === reqId.current)setRes(result);})
         .catch(() => id === reqId.current && setRes(lookupError(q)))
         .finally(() => id === reqId.current && setLoading(false));
     }, streetQuery ? 350 : 140);
@@ -131,7 +131,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (resolving || !q.trim()) return;
     setSubmitted(true);
     setOpen(true);
-    const highlighted=active>=0?suggestions[active]:null;
+    const highlighted=res?.query?.trim()===q.trim()&&active>=0?res.suggestions?.[active]:null;
     if(highlighted)return selectSuggestion(highlighted);
     if (looksLikeAddress(q)) {
       resolvedAddress.current = "";
@@ -195,7 +195,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   };
 
   const onKey = (e) => {
-    const n = suggestions.length;
+    const n = res?.suggestions?.length || 0;
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(n - 1, a + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(-1, a - 1)); }
     else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
@@ -206,7 +206,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   // typing hint, spinner row or help CTA in it, even after an unsuccessful submit.
   const pending = loading || resolving;
   const currentResult = res?.query?.trim() === q.trim() ? res : null;
-  const suggestions = currentResult?.suggestions || (loading && !resolving ? retainedSearchSuggestions(res?.suggestions,q) : []);
+  const suggestions = currentResult?.suggestions || [];
   const showPanel = Boolean(open && q.trim() && suggestions.length);
   const incompleteNumber = /^\d{1,4}$/.test(q.trim());
   const message = open && submitted && !pending && !suggestions.length
@@ -215,14 +215,14 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       : "No matching location. Check your address, city or ZIP code."
     : "";
   return (
-    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="suggestions-only-v3">
+    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="suggestions-only-v2">
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
           <input
             value={q}
-            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim())setRes(null); setQ(e.target.value); setOpen(true); setActive(-1); }}
+            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setRes(null); setQ(e.target.value); setOpen(true); setActive(-1); }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKey}
             autoFocus={autoFocus}
@@ -248,7 +248,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
             {suggestions.map((s, i) => {
               const Icon = ICONS[s.kind] || MapPin;
               return (
-                <li key={s.kind === "address" ? s.label : s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
+                <li key={s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
                   <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
