@@ -808,3 +808,12 @@
  .fin-sales-plans .fin-profile-plan-card .fin-premium-plan-price{font-size:29px;letter-spacing:-.045em}
  .fin-sales-plans .fin-profile-plan-card .fin-btn-primary{margin:0;min-height:44px}
 }
+
+/* T-Mobile Fiber uses the T brand on the approved national sales layout.
+   Keep local map geometry, neutral shopping surfaces and card spacing intact. */
+.fin-provider-sales-hero[data-brand="metronet"][data-tone="dark"] .fin-profile-primary{background:#d60069;border-color:#d60069;color:#fff}
+.fin-provider-sales-hero[data-brand="metronet"][data-tone="dark"] .fin-profile-primary:hover{background:#bd005c;border-color:#bd005c;color:#fff}
+.fin-provider-sales-hero[data-brand="metronet"][data-tone="dark"] [data-testid="provider-hero-price"] strong{color:#ffb5d8!important}
+.fin-provider-sales-hero[data-brand="metronet"] .fin-sales-disclosure a{color:#ffb5d8}
+.fin-profile-plan-card[style*="#d60069"] .fin-btn-primary{background:#d60069;border-color:#d60069;color:#fff}
+.fin-profile-plan-card[style*="#d60069"] .fin-btn-primary:hover{background:#bd005c;border-color:#bd005c;color:#fff}
