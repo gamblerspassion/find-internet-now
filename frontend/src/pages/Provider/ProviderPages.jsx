@@ -1,3 +1,4 @@
+import { usePromotion } from "@/components/providers/PromotionTerms";
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {expansionDirectoryPath,serviceLinks,BRAND_EXPANSION_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
 import { DIRECTORY_FACETS } from "@/content/providerDirectoryFacets.mjs";
@@ -190,6 +191,7 @@ export function ProviderPage() {
   const [citySearch, setCitySearch] = useState("");
   const [request, setRequest] = useState({ open:false, planId:"" });
   const res = useResource(loaders.provider(providerId));
+  const starlinkPromo=usePromotion({programId:providerId==="starlink"?"starlink":"",providerLevel:true});
   if (res.status !== "success") return <Loading />;
   const { profile, markets, fullMarket, providerInsight, localCities = [], stateGuideCodes = [], consumerComparisons = [] } = res.data;
   const editorialCities = localCities.filter(c => c.seo_eligible === true);
@@ -218,7 +220,7 @@ export function ProviderPage() {
         <div className="fin-container fin-profile-wrap">
           <div className="fin-profile-breadcrumb"><Breadcrumbs items={crumbs} /></div>
           <div className="fin-sales-hero-row">
-            <div className="fin-sales-brand"><div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/>{profile.isFixture&&<DemoBadge/>}</div><div><h1>{profile.name} Internet Plans &amp; Prices</h1><p className="fin-profile-shopping-intro">Choose your plan and request service online.</p></div></div>
+            <div className="fin-sales-brand"><div className="fin-profile-identity"><ProviderMark profile={profile} size="hero"/>{profile.isFixture&&<DemoBadge/>}</div><div><h1>{profile.name} Internet Plans &amp; Prices</h1><p className="fin-profile-shopping-intro">{starlinkPromo?`${starlinkPromo.label} — eligible residential addresses.`:"Choose your plan and request service online."}</p></div></div>
             <div className="fin-sales-hero-action">
               <div className="fin-sales-starting-price" data-testid="provider-hero-price">{priceHeadline?<><span>Advertised plans from </span><strong>${priceHeadline.from.toFixed(2)}<small>/mo</small></strong></>:<span>Request current pricing</span>}</div>
               {partnerProgram?.id==='starlink'?<PartnerCheckoutLink program={partnerProgram} className="fin-profile-primary">Order Starlink</PartnerCheckoutLink>:<button type="button" className="fin-profile-primary" onClick={()=>choose()} data-testid="provider-hero-request">Get Connected <ArrowRight size={18}/></button>}
