@@ -1,0 +1,31 @@
+name: FIN Vercel isolated read-only benchmark compatibility
+on:
+  push:
+    branches: [fin-phase3-vercel-benchmark-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm ci --no-audit --no-fund && npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Build isolated comparison package
+        run: npm run benchmark:vercel
+      - name: Prove identical actual HTML on representative routes, no write access
+        run: node audit/verify-vercel-readonly.mjs
+      - name: Archive prebuilt preview without deploying
+        run: tar -czf fin-vercel-readonly-prebuilt.tar.gz .vercel/output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fin-vercel-readonly-prebuilt
+          path: fin-vercel-readonly-prebuilt.tar.gz
+          retention-days: 14

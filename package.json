@@ -1,8 +1,17 @@
 {
   "name": "find-internet-now-functions",
   "private": true,
-  "engines": {"node": ">=22.16.0 <23", "npm": ">=10.9.2 <11"},
+  "engines": {
+    "node": ">=22.16.0 <23",
+    "npm": ">=10.9.2 <11"
+  },
   "packageManager": "npm@10.9.2",
-  "scripts": {"test": "node --test tests/*.test.mjs", "install:frontend": "npm --prefix frontend ci"},
-  "dependencies": {"@netlify/blobs": "11.1.9"}
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "install:frontend": "npm --prefix frontend ci",
+    "benchmark:vercel": "FIN_VERCEL_READONLY_BENCHMARK=1 REACT_APP_SEO_INDEX_MODE=staging REACT_APP_SITE_URL=https://findinternetnow.com REACT_APP_MARKET_DATA_BASE_URL=https://find-internet-now-public-data.gamblerspassion.workers.dev/data FIN_PUBLIC_DATA_ORIGIN=https://find-internet-now-public-data.gamblerspassion.workers.dev FIN_STATIC_DELIVERY=0 CI=false GENERATE_SOURCEMAP=false sh -c 'npm --prefix frontend run build:national && node audit/package-vercel-readonly.mjs'"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  }
 }
