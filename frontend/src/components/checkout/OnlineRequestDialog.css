@@ -187,3 +187,7 @@
 .fin-request-branded .fin-request-actions .fin-btn-primary:not(:disabled):hover{filter:brightness(1.1);background:var(--request-accent);border-color:var(--request-accent);color:var(--request-action-ink)}
 .fin-request-branded label[hidden]{display:none!important}
 @media(max-width:639px){.fin-request-branded .fin-request-brandbar{margin-inline:-15px;padding:8px 40px 8px 15px;min-height:56px}.fin-request-branded .fin-request-brandbar img{max-width:112px;max-height:38px}.fin-request-branded>button:last-child{top:14px}.fin-request-branded .fin-request-plan-summary{grid-template-columns:minmax(0,1fr) auto;gap:8px}.fin-request-branded .fin-request-plan-price{grid-column:auto}}
+
+/* Readiness must change immediately, not after a transition. */
+.fin-request-dialog .fin-request-actions .fin-btn-primary{transition:box-shadow .12s ease,transform .12s ease;}
+.fin-request-dialog .fin-request-actions .fin-btn-primary:disabled{background:#34485b!important;color:#c0ccd7!important;border-color:#52677a!important;}
