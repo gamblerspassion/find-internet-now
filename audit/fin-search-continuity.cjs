@@ -23,12 +23,12 @@ async function run(browser,width,path){
  const input=path.startsWith('/zip/')?page.getByTestId('zip-search-input'):page.locator('[role=combobox]:visible').first();
  await input.waitFor({state:'visible',timeout:30000});
  const root=input.locator('xpath=ancestor::*[@data-search-ui][1]');
- assert.equal(await root.getAttribute('data-search-ui'),'stable-suggestions-v4');
+ assert.equal(await root.getAttribute('data-search-ui'),'atomic-suggestions-v5');
  const panel=root.locator('[data-testid$="-panel"]'),options=panel.getByRole('option');
  const noClutter=async()=>{assert.equal(await root.getByText('Help me find internet',{exact:true}).count(),0);assert.equal(await root.locator('[data-testid$="-submit-feedback"]').count(),0);};
  await input.fill('4524');
  await options.filter({hasText:'45240'}).first().waitFor({timeout:20000});
- await panel.evaluate(el=>{window.__finOriginalPanel=el;window.__finPanelGaps=0;window.__finPanelMonitor=setInterval(()=>{if(!el.isConnected||el.getBoundingClientRect().height===0||getComputedStyle(el).visibility==='hidden'||getComputedStyle(el).opacity==='0')window.__finPanelGaps++;},10);});
+ await panel.evaluate(el=>{window.__finOriginalPanel=el;window.__finPanelGaps=0;window.__finPanelHeight=el.getBoundingClientRect().height;window.__finPanelMonitor=setInterval(()=>{if(!el.isConnected||Math.abs(el.getBoundingClientRect().height-window.__finPanelHeight)>1||getComputedStyle(el).visibility==='hidden'||getComputedStyle(el).opacity==='0')window.__finPanelGaps++;},10);});
  const samePanel=async()=>{assert.ok(await panel.isVisible(),'Dropdown closed');assert.ok(await panel.evaluate(el=>el===window.__finOriginalPanel),'Dropdown remounted');};
  await input.press('End');await input.press('0');
  await samePanel();
@@ -47,11 +47,11 @@ async function run(browser,width,path){
  await options.filter({hasText:'1494 Maple Avenue'}).first().waitFor({timeout:20000});
  await input.press('End');await input.pressSequentially('in',{delay:180});
  await samePanel();
- for(let i=0;i<10;i++){assert.ok(await panel.isVisible(),'Street dropdown disappeared while lookup pending');assert.ok(await options.filter({hasText:'1494 Main Street'}).count());assert.equal(await options.filter({hasText:'1494 Maple Avenue'}).count(),0,'Incompatible address persisted');await noClutter();await sleep(100);}
+ for(let i=0;i<10;i++){assert.ok(await panel.isVisible(),'Street dropdown disappeared while lookup pending');assert.ok(await options.filter({hasText:'1494 Main Street'}).count());assert.equal(await options.filter({hasText:'1494 Maple Avenue'}).locator('button:enabled').count(),0,'Incompatible address selectable');await noClutter();await sleep(100);}
  await input.fill('1494 Oak');await samePanel();
  assert.ok(await options.count(),'Previous rows vanished while waiting for replacement');
  assert.equal(await options.locator('button:enabled').count(),0,'Incompatible pending rows must not be selectable');
- await panel.getByText('No matches yet',{exact:true}).waitFor({timeout:10000});
+ await panel.getByText('No matches',{exact:true}).waitFor({timeout:10000});
  await samePanel();assert.equal(await options.count(),0,'Unmatched rows must be removed after response');
  await noClutter();
  await input.fill('1494 Ma');
