@@ -56,7 +56,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
       {currentPrice ? <>
         <span className="fin-results-metric-eyebrow">{currentPrice.informationalOnly ? "Research example" : "Starting at"}</span>
         <strong data-testid={`${key}-visible-price`}>${Number(currentPrice.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}<small>/mo</small></strong>
-        {!dslBenefit && currentPrice.terms && <PromotionTerms programId={option.partnerProgram?.id} state={state} providerLevel eligible={eligible&&!currentPrice.informationalOnly} terms={currentPrice.terms}/>}
+        {!dslBenefit && currentPrice.terms && <PromotionTerms programId={option.partnerProgram?.id} state={state} providerLevel eligible={eligible&&!currentPrice.informationalOnly&&(option.partnerProgram?.id!=="starlink"||Boolean(option.checkoutHref))} terms={currentPrice.terms}/>}
       </> : <>
         <span className="fin-results-metric-eyebrow">{eligible ? "Plans" : "Service"}</span>
         <strong className="fin-results-provider-no-price">{eligible ? "Request pricing" : "Explore coverage"}</strong>
