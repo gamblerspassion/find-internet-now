@@ -1,0 +1,83 @@
+name: National launch inventory and production performance audit
+on:
+  push:
+    branches: [fin-launch-readiness-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact current crawl and release inventory
+        working-directory: frontend
+        run: |
+          node --experimental-strip-types scripts/audit-crawl-inventory.mjs
+          node --experimental-strip-types scripts/build-current-release-ledger.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-ledger
+          path: frontend/reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json
+  production_speed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, zip]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-lh --no-package-lock --no-audit --no-fund lighthouse@12.8.2
+      - name: Inspect public deployment scripts, robots, sitemap and canonical
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          node --input-type=module <<'JS'
+          const path=process.env.PAGE==='home'?'/':'/zip/45240';
+          for(const origin of ['https://6b15d70276092f4d70817d59--findinternetnow.netlify.app','https://6b15d9a982ca576f8b3afd1c--findinternetnow.netlify.app','https://6b15e1576a1ba7268b19f3a8--findinternetnow.netlify.app','https://findinternetnow.netlify.app']){
+            const r=await fetch(origin+path);const html=await r.text();
+            console.log('HTML',origin,path,r.status,'length',html.length,'marker',html.match(/data-search-ui="([^"]+)"/)?.[1],'scripts',[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]),'canonical',html.match(/<link[^>]+rel="canonical"[^>]*>/)?.[0],'robots',html.match(/<meta[^>]+name="robots"[^>]*>/)?.[0]);
+            if(process.env.PAGE==='home'){
+              for(const f of ['/robots.txt','/sitemap.xml']){const s=await fetch(origin+f);console.log('CRAWLER',origin,f,s.status,(await s.text()).slice(0,200));}
+            }
+          }
+          JS
+      - name: Compare exact previous and current production mobile runs
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fin-lh-results"
+          export RESULTS="$RUNNER_TEMP/fin-lh-results"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const origins={baseline:'https://6b15d70276092f4d70817d59--findinternetnow.netlify.app',production:'https://findinternetnow.netlify.app'};
+          const path=process.env.PAGE==='zip'?'/zip/45240':'/';
+          const metrics=[];
+          for(let i=0;i<3;i++)for(const variant of i%2?['production','baseline']:['baseline','production']){
+            const file=process.env.RESULTS+'/'+process.env.PAGE+'-'+variant+'-'+i+'.json';
+            const r=spawnSync('/tmp/fin-lh/node_modules/.bin/lighthouse',[origins[variant]+path,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--output=json','--output-path='+file,'--quiet'],{encoding:'utf8',timeout:120000});
+            if(r.status!==0)throw Error(r.stderr||r.error||'Lighthouse failed');
+            const l=JSON.parse(fs.readFileSync(file,'utf8'));if(l.runtimeError)throw Error(JSON.stringify(l.runtimeError));
+            const a=l.audits,get=k=>a[k]?.numericValue;
+            const row={variant,run:i+1,score:l.categories.performance.score*100,lcp:get('largest-contentful-paint'),fcp:get('first-contentful-paint'),tbt:get('total-blocking-time'),cls:get('cumulative-layout-shift'),bytes:get('total-byte-weight'),jsBytes:a['resource-summary']?.details?.items?.find(x=>x.resourceType==='script')?.transferSize};
+            console.log('MEASURED',JSON.stringify(row));metrics.push(row);
+            console.log('TOP_RESOURCES',variant,JSON.stringify((a['network-requests']?.details?.items||[]).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(x=>({url:x.url,bytes:x.transferSize,type:x.resourceType}))));
+          }
+          for(const variant of Object.keys(origins)){const group=metrics.filter(x=>x.variant===variant);console.log('MEDIAN',process.env.PAGE,variant,JSON.stringify(Object.fromEntries(Object.keys(group[0]).filter(k=>typeof group[0][k]==='number'&&k!=='run').map(k=>[k,group.map(x=>x[k]).sort((a,b)=>a-b)[1]]))));}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-speed-${{ matrix.page }}
+          path: ${{ runner.temp }}/fin-lh-results
