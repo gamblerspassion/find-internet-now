@@ -1,0 +1,105 @@
+name: FIN homepage JavaScript dependency acceptance
+on:
+  push:
+    branches: [fin-home-js-catalog-pilot-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+      BASE_SHA: 20bf5232972c863bb5d983da1671fd5acbc492f7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm install --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0 pngjs@7.0.0 lighthouse@13.6.0
+      - name: Build candidate and baseline with real national data; verify image identity and browser parity
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome)"
+          export EVIDENCE="$RUNNER_TEMP/fin-home-js-evidence"
+          mkdir -p "$EVIDENCE"
+          cp audit/fin-home-js-browser.cjs "$RUNNER_TEMP/fin-home-js-browser.cjs"
+          for version in baseline candidate; do
+            if [ "$version" = baseline ]; then git checkout --detach "$BASE_SHA"; else git checkout --detach "$GITHUB_SHA"; fi
+            if [ "$version" = candidate ]; then
+              npm --prefix frontend run build:shopping-index >"$EVIDENCE/shopping-index.log" 2>&1 || { tail -n 100 "$EVIDENCE/shopping-index.log"; exit 1; }
+              npm --prefix frontend test >"$EVIDENCE/regression.log" 2>&1 || { tail -n 100 "$EVIDENCE/regression.log"; exit 1; }
+              tail -n 15 "$EVIDENCE/regression.log"
+            fi
+            FIN_PERFORMANCE_STATS_FILE="$EVIDENCE/$version-webpack.json" npm --prefix frontend run build:national >"$EVIDENCE/$version-build.log" 2>&1 || { tail -n 100 "$EVIDENCE/$version-build.log"; exit 1; }
+            grep 'Generated shell catalog:' "$EVIDENCE/$version-build.log" || true
+            (cd frontend/build && sha256sum images/national-network-hero*.webp) >"$EVIDENCE/$version-hero.sha256"
+            if [ "$version" = candidate ]; then
+              diff "$EVIDENCE/baseline-hero.sha256" "$EVIDENCE/candidate-hero.sha256"
+            fi
+            node audit/fin-exact-ssr-server.mjs >"$EVIDENCE/$version-server.log" 2>&1 &
+            pid=$!
+            trap 'kill "$pid" 2>/dev/null || true' EXIT
+            for i in $(seq 1 40); do
+              if curl -fsS http://127.0.0.1:4175/robots.txt -o /dev/null; then break; fi
+              kill -0 "$pid"; sleep 1
+            done
+            for pair in 'home /' 'zip /zip/45240' 'city /internet/oh/cincinnati' 'state /internet/oh' 'provider /providers/frontier'; do
+              read -r label route <<< "$pair"
+              curl -fsS "http://127.0.0.1:4175$route" -o "$EVIDENCE/$label-$version.html"
+              if [ "$label" = home ]; then reps=5; else reps=1; fi
+              for device in mobile desktop; do
+                args=(); if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+                for rep in $(seq 1 "$reps"); do
+                  /tmp/fin-browser/node_modules/.bin/lighthouse "http://127.0.0.1:4175$route" "${args[@]}" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$EVIDENCE/lh-$label-$version-$device-$rep.json"
+                done
+              done
+            done
+            node "$RUNNER_TEMP/fin-home-js-browser.cjs" "$version"
+            kill "$pid"; wait "$pid" || true; trap - EXIT
+          done
+      - name: Measure actual JavaScript savings and enforce preview eligibility (not production release)
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const dir=process.env.RUNNER_TEMP+'/fin-home-js-evidence';
+          const rows=fs.readdirSync(dir).filter(f=>f.startsWith('lh-')&&f.endsWith('.json')).map(f=>{
+            const r=JSON.parse(fs.readFileSync(dir+'/'+f)),a=r.audits;assert.ok(!r.runtimeError);
+            const [label,version,device,rep]=f.slice(3,-5).split('-');
+            return {label,version,device,rep,score:Math.round(r.categories.performance.score*100),accessibility:r.categories.accessibility.score,bestPractices:r.categories['best-practices'].score,seo:r.categories.seo.score,lcp:a['largest-contentful-paint'].numericValue,fcp:a['first-contentful-paint'].numericValue,tbt:a['total-blocking-time'].numericValue,cls:a['cumulative-layout-shift'].numericValue,unusedCss:a['unused-css-rules']?.details?.overallSavingsBytes,unusedJs:a['unused-javascript']?.details?.overallSavingsBytes,renderBlocking:a['render-blocking-insight']?.displayValue,scriptBytes:(a['network-requests']?.details?.items||[]).filter(x=>x.resourceType==='Script').reduce((n,x)=>n+(x.transferSize||0),0)};
+          });
+          console.log(JSON.stringify(rows,null,2));fs.writeFileSync(dir+'/summary.json',JSON.stringify(rows,null,2));
+          assert.equal(rows.length,36,'Incomplete measurements');
+          const home=rows.filter(r=>r.label==='home'&&r.device==='mobile');
+          const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
+          const base=home.filter(r=>r.version==='baseline'),candidate=home.filter(r=>r.version==='candidate');
+          const bbytes=median(base.map(r=>r.scriptBytes)),cbytes=median(candidate.map(r=>r.scriptBytes));
+          console.log(JSON.stringify({baselineJsBytes:bbytes,candidateJsBytes:cbytes,savingsBytes:bbytes-cbytes,savingsPercent:100*(bbytes-cbytes)/bbytes,baselineMobile:base.map(r=>r.score),candidateMobile:candidate.map(r=>r.score)}));
+          assert.ok(bbytes>0&&cbytes<=bbytes*0.90,'Less than 10% initial JavaScript transfer reduction');
+          assert.ok(median(candidate.map(r=>r.score))>=median(base.map(r=>r.score)),'Homepage median regressed');
+          for(const r of rows.filter(r=>r.version==='candidate')){
+            const b=rows.find(x=>x.label===r.label&&x.version==='baseline'&&x.device===r.device&&x.rep===r.rep);assert.ok(b);
+            assert.ok(r.accessibility>=b.accessibility&&r.bestPractices>=b.bestPractices&&r.seo>=b.seo,'Non-performance category regressed');
+            assert.ok(r.cls<=Math.max(0.1,b.cls+0.005),'Layout shift exceeds baseline budget');
+            if(r.label==='home')assert.ok(r.score>=b.score-5,'Homepage score regression: '+JSON.stringify(r));
+            else assert.ok(r.score>=b.score-5,'Secondary performance regression: '+JSON.stringify(r));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-home-js-evidence
+          path: ${{ runner.temp }}/fin-home-js-evidence/
+          retention-days: 14
