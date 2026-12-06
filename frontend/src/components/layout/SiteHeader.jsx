@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Search, MapPin, ChevronDown, ArrowRight } from "lucide-react";
 import "./CommercialNav.css";
 import { GROUPED_PRIMARY_NAV } from "@/content/primaryNavigation.mjs";
-import { COMMERCIAL_LANDINGS } from "@/content/commercialLandingPages.mjs";
+import { COMMERCIAL_SLUGS } from "@/content/generatedShellCatalog.mjs";
 import { US_STATES } from "@/config/states";
 import { Logo } from "./Logo";
 import { LocationSearch } from "@/components/search/LocationSearch";
@@ -14,7 +14,7 @@ function searchPresentation(path){
  const p=path.split('/').filter(Boolean);
  if(p[0]==='zip'&&p.length===2)return {mode:"page"};
  if(p[0]==='internet'&&p.length>=2&&p.length<=3&&US_STATES[p[1].toUpperCase()])return {mode:"page"};
- if(!p.length||path==='/providers'||['find','explore','moving','lower-bill','disconnected'].includes(p[0])||Object.hasOwn(COMMERCIAL_LANDINGS,p[0]))return {mode:"page"};
+ if(!p.length||path==='/providers'||['find','explore','moving','lower-bill','disconnected'].includes(p[0])||COMMERCIAL_SLUGS.includes(p[0]))return {mode:"page"};
  // Regional/provider search carries provider preference and must not be replaced by generic search.
  if((p[0]==='providers'&&p.length>1)||(p[0]==='internet'&&p.length>3)||p[0]==='local-guides')return {mode:"page"};
  return {mode:"global",label:"Find Plans"};
