@@ -1,0 +1,83 @@
+name: FIN nationwide deployed performance readback
+on:
+  push:
+    branches: [fin-phase1-live-benchmark-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: home
+            routes: "/ /find"
+          - group: zip
+            routes: "/zip/45240 /zip/43230 /zip/40517"
+          - group: local
+            routes: "/internet/oh/cincinnati /internet/oh/cincinnati/areas/avondale"
+          - group: state
+            routes: "/internet/oh /providers/att/oh"
+          - group: provider
+            routes: "/providers/frontier /internet/oh/cincinnati/spectrum"
+          - group: editorial
+            routes: "/compare/att-vs-xfinity /research /cheap-internet"
+          - group: explore
+            routes: "/explore /providers"
+    env:
+      OLD: https://6b1557ba1a3217c221c04a4b--findinternetnow.netlify.app
+      NEW: https://6b1578ced244bec391770e69--findinternetnow.netlify.app
+      ROUTES: ${{ matrix.routes }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-lighthouse --no-package-lock --no-audit --no-fund lighthouse@13.6.0
+      - name: Inspect exact immutable production deployments on each page family
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          export CHROME_PATH="$(command -v google-chrome)"
+          google-chrome --version
+          for route in $ROUTES; do
+            name="$(printf '%s' "$route" | sed 's,^/,,' | tr / -)"
+            name="${name:-home}"
+            for release in old new; do
+              if [ "$release" = old ]; then origin="$OLD"; else origin="$NEW"; fi
+              for rep in 1 2 3; do
+                curl -fsS -D "evidence/$name-$release-$rep.headers" -o /dev/null -w '%{http_code} %{time_starttransfer} %{size_download}\n' "$origin$route" >> "evidence/$name-$release-ttfb.txt"
+              done
+              curl -fsS "$origin$route" -o "evidence/$name-$release.html"
+              for device in mobile desktop; do
+                args=()
+                if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+                for rep in 1 2; do
+                  /tmp/fin-lighthouse/node_modules/.bin/lighthouse "$origin$route" "${args[@]}" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="evidence/$name-$release-$device-$rep.json"
+                done
+              done
+            done
+          done
+      - name: Extract verified per-page performance and resource evidence
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const rows=[];
+          for(const f of fs.readdirSync('evidence').filter(x=>x.endsWith('.json'))){
+            const r=JSON.parse(fs.readFileSync('evidence/'+f)),a=r.audits;
+            const net=a['network-requests']?.details?.items||[];
+            const sum=x=>x.reduce((n,i)=>n+(i.transferSize>0?i.transferSize:0),0);
+            rows.push({run:f,url:r.finalDisplayedUrl,error:r.runtimeError||null,performance:r.categories?.performance?.score,accessibility:r.categories?.accessibility?.score,bestPractices:r.categories?.['best-practices']?.score,seo:r.categories?.seo?.score,lcp:a['largest-contentful-paint']?.numericValue,fcp:a['first-contentful-paint']?.numericValue,tbt:a['total-blocking-time']?.numericValue,cls:a['cumulative-layout-shift']?.numericValue,scriptBytes:sum(net.filter(i=>i.resourceType==='Script')),analyticsBytes:sum(net.filter(i=>/posthog|ap\.emergent\.sh|assets\.emergent\.sh/.test(i.url))),fontBytes:sum(net.filter(i=>i.resourceType==='Font')),imageBytes:sum(net.filter(i=>i.resourceType==='Image')),unusedJs:a['unused-javascript']?.details?.items?.slice(0,10),lcpDetails:a['lcp-breakdown-insight']?.details,renderBlocking:a['render-blocking-insight']?.details});
+          }
+          fs.writeFileSync('evidence/summary.json',JSON.stringify(rows,null,2));
+          console.log(JSON.stringify(rows.map(({run,performance,lcp,tbt,analyticsBytes,scriptBytes,error})=>({run,performance,lcp,tbt,analyticsBytes,scriptBytes,error})),null,2));
+          if(!rows.length||rows.some(r=>r.error||r.run.includes('-new-')&&r.analyticsBytes>0))process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-live-benchmark-${{ matrix.group }}
+          path: evidence/
+          retention-days: 14
