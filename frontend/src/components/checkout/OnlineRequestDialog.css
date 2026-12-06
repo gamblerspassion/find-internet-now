@@ -137,3 +137,5 @@
  .fin-request-clean [data-testid=request-step-person] .fin-input{min-height:44px}
  .fin-request-clean [data-testid=request-step-person]>div.grid:has(input[autocomplete=email]){grid-template-columns:minmax(0,1fr)}
 }
+
+.fin-request-clean .fin-request-promo{color:#075d4e;font-weight:800}
