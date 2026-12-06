@@ -1,0 +1,135 @@
+name: FIN hosted homepage decoding verification
+on:
+  push:
+    branches: [fin-home-hosted-measurement-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      BASE: https://6b1580a09ee6216431d299f9--findinternetnow.netlify.app
+      AUTO: https://6b15af5830b2c55e3c295979--findinternetnow.netlify.app
+      SYNC: https://6b15af5d7311287debeb5db0--findinternetnow.netlify.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0 pngjs@7.0.0 lighthouse@13.6.0
+      - name: Verify exact deployed HTML and unchanged images
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fin-hosted"
+          export EVIDENCE="$RUNNER_TEMP/fin-hosted"
+          for variant in baseline auto sync; do
+            case "$variant" in baseline) url="$BASE"; decode=async;; auto) url="$AUTO"; decode=auto;; sync) url="$SYNC"; decode=sync;; esac
+            for i in $(seq 1 120); do
+              if curl -fsS --max-time 20 -D "$EVIDENCE/$variant.headers" "$url/" -o "$EVIDENCE/$variant.html" && grep -q "decoding=\"$decode\"" "$EVIDENCE/$variant.html" && grep -q 'home-static-map-image' "$EVIDENCE/$variant.html"; then break; fi
+              sleep 10
+            done
+            python3 - "$EVIDENCE/$variant.html" "$decode" <<'PY'
+          import re,sys
+          html=open(sys.argv[1]).read()
+          hero=[m.group(0) for m in re.finditer(r'<img\b[^>]*>',html) if 'data-testid="home-static-map-image"' in m.group(0)]
+          assert len(hero)==1 and 'decoding="'+sys.argv[2]+'"' in hero[0],hero
+          PY
+            for image in national-network-hero-mobile-480.webp national-network-hero-mobile-768.webp national-network-hero-mobile-960.webp national-network-hero-mobile.webp national-network-hero.webp national-network-hero-1120.webp national-network-hero-1440.webp; do
+              curl -fsS --max-time 30 "$url/images/$image" -o "$EVIDENCE/$variant-$image"
+              if [ "$variant" != baseline ]; then cmp "$EVIDENCE/baseline-$image" "$EVIDENCE/$variant-$image"; fi
+            done
+          done
+      - name: Measure current hosted rendering and JavaScript coverage
+        run: |
+          export EVIDENCE="$RUNNER_TEMP/fin-hosted"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node <<'JS'
+          const {chromium}=require('/tmp/fin-browser/node_modules/playwright');
+          const fs=require('fs');
+          (async()=>{
+           const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
+           const rows=[];
+           for(const width of [320,360,390,412,430,768,1024,1440]){
+            const page=await browser.newPage({viewport:{width,height:823},deviceScaleFactor:width<500?2.625:1});
+            await page.coverage.startJSCoverage();
+            await page.goto(process.env.BASE+'/',{waitUntil:'networkidle'});
+            await page.evaluate(()=>document.fonts.ready);
+            const coverage=await page.coverage.stopJSCoverage();
+            rows.push({width,sections:await page.evaluate(()=>Array.from(document.querySelectorAll('main section[id]')).map(e=>({id:e.id,y:e.getBoundingClientRect().top,height:e.getBoundingClientRect().height}))),coverage:coverage.map(x=>({url:x.url,characters:x.text.length,used:x.ranges.reduce((n,r)=>n+r.end-r.start,0)})),resources:await page.evaluate(()=>performance.getEntriesByType('resource').map(x=>({name:x.name,initiator:x.initiatorType,transferSize:x.transferSize,encodedBodySize:x.encodedBodySize,startTime:x.startTime,responseEnd:x.responseEnd})))});
+            await page.close();
+           }
+           await browser.close();fs.writeFileSync(process.env.EVIDENCE+'/production-render-profile.json',JSON.stringify(rows,null,2));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Run interleaved hosted Lighthouse tests
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$RUNNER_TEMP/fin-hosted"
+          export CHROME_PATH="$(command -v google-chrome)"
+          for device in mobile desktop; do
+            args=(); reps=5
+            if [ "$device" = desktop ]; then args+=(--preset=desktop); reps=2; fi
+            for rep in $(seq 1 "$reps"); do
+              for variant in baseline auto sync; do
+                case "$variant" in baseline) url="$BASE";; auto) url="$AUTO";; sync) url="$SYNC";; esac
+                /tmp/fin-browser/node_modules/.bin/lighthouse "$url/" "${args[@]}" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$EVIDENCE/lh-$variant-$device-$rep.json"
+              done
+            done
+          done
+      - name: Compare hosted page appearance and customer interactions
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$RUNNER_TEMP/fin-hosted"
+          export CHROME_PATH="$(command -v google-chrome)"
+          for variant in baseline auto sync; do
+            case "$variant" in baseline) export FIN_AUDIT_ORIGIN="$BASE";; auto) export FIN_AUDIT_ORIGIN="$AUTO";; sync) export FIN_AUDIT_ORIGIN="$SYNC";; esac
+            if node audit/fin-home-hosted-browser.cjs "$variant"; then echo passed >"$EVIDENCE/$variant-functional-status.txt"; else echo failed >"$EVIDENCE/$variant-functional-status.txt"; fi
+          done
+      - name: Independent Google PageSpeed Insights API comparison (quota permitting)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$RUNNER_TEMP/fin-hosted"
+          for rep in 1 2 3 4 5; do
+            for variant in baseline auto sync; do
+              case "$variant" in baseline) url="$BASE";; auto) url="$AUTO";; sync) url="$SYNC";; esac
+              code=$(curl -sS --max-time 150 --get 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed' --data-urlencode "url=$url/" --data-urlencode 'strategy=mobile' --data-urlencode 'category=performance' -o "$EVIDENCE/psi-$variant-$rep.json" -w '%{http_code}')
+              echo "$variant run $rep HTTP $code"
+              if [ "$code" != 200 ]; then echo 'PSI unavailable; do not substitute local Lighthouse as PSI'; exit 1; fi
+            done
+          done
+      - name: Report evidence and enforce acceptance
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const dir=process.env.RUNNER_TEMP+'/fin-hosted';
+          const rows=['baseline','auto','sync'].map(variant=>{
+            const files=fs.readdirSync(dir);
+            const runs=files.filter(f=>(f.startsWith('lh-'+variant+'-')||f.startsWith('psi-'+variant+'-'))&&f.endsWith('.json')).map(f=>{
+              const raw=JSON.parse(fs.readFileSync(dir+'/'+f));const r=raw.lighthouseResult||raw;
+              if(!r.categories?.performance)return {file:f,error:raw.error||'missing results'};
+              const a=r.audits;
+              return {file:f,url:r.finalDisplayedUrl||r.finalUrl,score:Math.round(r.categories.performance.score*100),lcp:a['largest-contentful-paint'].numericValue,cls:a['cumulative-layout-shift'].numericValue,tbt:a['total-blocking-time'].numericValue,fcp:a['first-contentful-paint'].numericValue,accessibility:r.categories.accessibility?.score,bestPractices:r.categories['best-practices']?.score,seo:r.categories.seo?.score,error:r.runtimeError||null};
+            });
+            const functional=files.includes(variant+'-functional-status.txt')&&fs.readFileSync(dir+'/'+variant+'-functional-status.txt','utf8').trim()==='passed';
+            return {variant,functional,runs};
+          });
+          const scores=(row,prefix)=>row.runs.filter(x=>x.file.startsWith(prefix)&&!x.error).map(x=>x.score);
+          const med=x=>[...x].sort((a,b)=>a-b)[Math.floor(x.length/2)];
+          const baseline=rows[0],basePsi=scores(baseline,'psi-');
+          const qualified=rows.slice(1).filter(x=>{
+            const psi=scores(x,'psi-'),mobile=scores(x,'lh-'+x.variant+'-mobile'),desktop=scores(x,'lh-'+x.variant+'-desktop');
+            return baseline.functional&&x.functional&&basePsi.length===5&&psi.length===5&&psi.every(s=>s>=90)&&med(psi)>med(basePsi)&&mobile.length===5&&mobile.every(s=>s>=90)&&desktop.length===2&&desktop.every(s=>s>=99)&&x.runs.filter(r=>r.file.startsWith('lh-')).every(r=>!r.error&&r.accessibility===1&&r.bestPractices===1&&r.cls<=0.1);
+          });
+          const report={rows,qualified:qualified.map(x=>x.variant)};
+          console.log(JSON.stringify(report,null,2));fs.writeFileSync(dir+'/summary.json',JSON.stringify(report,null,2));
+          assert.ok(qualified.length,'No release-qualified hosted result; production unchanged');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-hosted-decoding-evidence
+          path: ${{ runner.temp }}/fin-hosted/
+          retention-days: 14
