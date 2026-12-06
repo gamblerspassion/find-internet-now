@@ -35,8 +35,9 @@ test('route loaders coalesce concurrent work and permit retry on failure',async(
  await assert.rejects(loadRouteOnce('retry',()=>{throw new Error('offline');}));assert.equal(await loadRouteOnce('retry',()=>42),42);assert.equal(cacheableRouteResult({market:{status:'error'}}),false);assert.equal(cacheableRouteResult({market:{status:'partial'}}),true);
 });
 test('closed order forms are not eagerly imported by any page or search component',()=>{
- const files=['components/search/LocationSearch.jsx','pages/Zip/ZipPage.jsx','pages/Area/AreaPages.jsx','pages/Area/NamedLocalAreaPage.jsx','pages/ProviderCity/ProviderCityPage.jsx','pages/ProviderState/ProviderStatePage.jsx','pages/Compare/ComparePage.jsx','pages/Provider/ProviderPages.jsx'];
+ const files=['pages/Zip/ZipPage.jsx','pages/Area/AreaPages.jsx','pages/Area/NamedLocalAreaPage.jsx','pages/ProviderCity/ProviderCityPage.jsx','pages/ProviderState/ProviderStatePage.jsx','pages/Compare/ComparePage.jsx','pages/Provider/ProviderPages.jsx'];
  for(const file of files){assert.match(source('src/'+file),/checkout\/DeferredRequestDialog/);assert.doesNotMatch(source('src/'+file),/checkout\/OnlineRequestDialog/);}
+ const search=source('src/components/search/LocationSearch.jsx');assert.doesNotMatch(search,/checkout\/(?:DeferredRequestDialog|OnlineRequestDialog)/); // Search is suggestions only; ordering remains on provider/results pages.
  const wrapper=source('src/components/checkout/DeferredRequestDialog.jsx');assert.match(wrapper,/import\("\.\/OnlineRequestDialog"\)/);assert.match(wrapper,/if \(!open \|\| Form\) return/);assert.match(wrapper,/<Form \{\.\.\.props\} \/>/);assert.match(wrapper,/Try again/);
 });
 
