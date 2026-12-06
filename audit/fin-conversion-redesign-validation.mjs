@@ -284,6 +284,32 @@ for(const width of [320,390,1440]){
  }catch(e){checks.push({label:'clean-checkout',width,ok:false,error:String(e)});await shot(p,'clean-checkout-failed-'+width).catch(()=>{});}
  finally{await c.close();}
 }
+// Compare the same actual rendered cards with the verified feed enabled and disabled.
+const promoSeed=JSON.parse(await fs.readFile('frontend/src/data/commercial/activePromotions.json','utf8'));
+for(const [route,selector] of [['/providers/metronet','#plans .fin-profile-plan-card'],['/zip/45240','.fin-premium-card.is-orderable'],['/zip/40517','.fin-premium-card.is-orderable'],['/internet/oh/cincinnati','.fin-city-hero-offer'],['/internet/oh/cincinnati/metronet','.fin-regional-plan'],['/internet-deals','.fin-guide-plan']]){
+ for(const width of [390,1440]){
+  const dimensions=[];let matched=0;
+  try{
+   for(const active of [false,true]){
+    const c=await context(width,900);const p=await c.newPage();
+    try{
+     const feed=active?{...promoSeed,offers:promoSeed.offers.map(o=>({...o,verifiedAt:new Date(Date.now()-1000).toISOString(),expiresAt:new Date(Date.now()+86400000).toISOString()}))}:{...promoSeed,offers:[]};
+     await c.route('**/promotions/current.json',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(feed),headers:{'Access-Control-Allow-Origin':'*'}}));
+     await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
+     await p.locator(selector).first().waitFor({state:'visible',timeout:8000});await p.waitForTimeout(800);
+     const cards=await p.locator(selector+':visible').evaluateAll(es=>es.map(e=>({height:e.getBoundingClientRect().height,top:e.getBoundingClientRect().top,labels:[...e.querySelectorAll('.fin-promo-inline summary')].map(x=>({text:x.textContent,clipped:x.scrollWidth>x.clientWidth+1}))})));
+     if(active){matched=cards.reduce((n,x)=>n+x.labels.length,0);if(cards.some(x=>x.labels.some(y=>y.clipped)))throw Error('Promotion label clipped');}
+     dimensions.push(cards);
+     await shot(p,'promotion-'+(active?'active-':'off-')+name(route,width));
+    }finally{await c.close();}
+   }
+   const [off,on]=dimensions;
+   if(off.length!==on.length||off.some((x,j)=>on[j].height>x.height+2||on[j].top>x.top+3))throw Error('Promotion pushes cards down');
+   if(route==='/providers/metronet'&&matched<2)throw Error('1 Gig and 2 Gig promotions missing');
+   checks.push({label:'inline-promotion-layout',route,width,ok:true,matched});
+  }catch(e){checks.push({label:'inline-promotion-layout',route,width,ok:false,error:String(e)});}
+ }
+}
 await fs.writeFile(output+'/redesign-checks.json',JSON.stringify(checks,null,2));
 await fs.writeFile(output+'/report.json',JSON.stringify({base,results,flows,checks},null,2));
 console.log('REDESIGN CHECKS '+JSON.stringify(checks));
