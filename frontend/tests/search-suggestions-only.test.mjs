@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source=fs.readFileSync(new URL('../src/components/search/LocationSearch.jsx',import.meta.url),'utf8');
-test('shared search dropdown can contain only actual selectable suggestions',()=>{
- assert.match(source,/data-search-ui="suggestions-only-v3"/);
- assert.match(source,/const showPanel = Boolean\(open && q\.trim\(\) && suggestions\.length\)/);
- assert.match(source,/suggestions\.map\(/);
+test('shared search dropdown stays mounted and contains no warning or assistance CTA',()=>{
+ assert.match(source,/data-search-ui="stable-suggestions-v4"/);
+ assert.match(source,/const showPanel = Boolean\(open && q\.trim\(\) && \(panelStarted \|\| suggestions\.length\)\)/);
+ assert.match(source,/displayedSuggestions\.map\(/);
+ assert.match(source,/disabled=\{awaitingReplacement\}/);
+ assert.doesNotMatch(source,/shadow-float animate-rise/);
  assert.doesNotMatch(source,/Help me find internet|Want help finding an internet plan|bg-flare-wash|typingHint|OnlineRequestDialog/);
  assert.match(source,/setSubmitted\(false\)/);
  assert.match(source,/open && submitted && !pending && !suggestions\.length/);
@@ -29,10 +31,10 @@ test('compatible ZIP, city and address results remain during refresh; incompatib
  assert.deepEqual(retainedSearchSuggestions(rows,''),[]);
 });
 test('typing keeps prior results, new request replaces them, clearing resets them',()=>{
- assert.match(source,/loading && !resolving \? retainedSearchSuggestions\(res\?\.suggestions,q\)/);
- assert.match(source,/if\(!e\.target\.value\.trim\(\)\)setRes\(null\)/);
+ assert.match(source,/loading && !resolving \? retainedSearchSuggestions\(lastMatches,q\)/);
+ assert.match(source,/if\(!e\.target\.value\.trim\(\)\)\{setRes\(null\);setLastMatches\(\[\]\);setPanelStarted\(false\);\}/);
  assert.doesNotMatch(source,/setRes\(null\);\s*setLoading\(true\)/);
- assert.match(source,/if\(id === reqId\.current\)\{setRes\(result\);setActive\(-1\);\}/);
+ assert.match(source,/if\(id === reqId\.current\)\{setRes\(result\);setActive\(-1\);if\(result\.suggestions\?\.length\)\{setLastMatches\(result\.suggestions\);setPanelStarted\(true\);\}\}/);
 });
 
 // Production acceptance: continuous suggestions verified on homepage and ZIP pages at mobile and desktop widths.
