@@ -1,3 +1,4 @@
+import { PromotionTerms } from './PromotionTerms';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, GitCompare } from 'lucide-react';
@@ -35,7 +36,7 @@ export function ProviderPlanCards({ profile, plans = [], program = null, onChoos
           <div className="mt-3 flex items-baseline gap-1"><span className="fin-premium-plan-price font-display text-3xl font-extrabold text-ink">${Number(p.priceMonthly).toFixed(2)}</span><span className="text-sm text-slate">/mo</span></div>
           <p className="mt-2 text-sm font-semibold text-electric-deep">{speedLabel(p.downloadMbps)} advertised download speed</p>
           <div className="mt-3 flex-1 border-t border-line pt-3">
-            {(p.terms||p.sourceUrl)&&<details className="fin-provider-offer-terms"><summary>Offer terms</summary>{p.terms&&<p>{p.terms}</p>}{p.sourceUrl&&<a href={p.sourceUrl}>Provider price source</a>}</details>}
+            {(p.terms||p.sourceUrl)&&<PromotionTerms className="fin-provider-offer-terms" programId={p.programId} speed={p.downloadMbps} eligible={!p.isHistoricalExample&&!p.isDemo&&p.programId!=="starlink"} terms={p.terms} sourceUrl={p.sourceUrl}/>}
 
           </div>
           <button type="button" onClick={() => { shopEvent('provider_plan_selected',{providerId:profile.id,programId:p.programId,planId:p.planId});onChoose(p.planId); }} className="fin-btn-primary mt-5 flex min-h-11 w-full items-center justify-center gap-2" data-testid={`provider-plan-request-${p.planId}`}>{sales?"Get Connected":"Request This Plan"} <ArrowRight className="h-4 w-4" /></button>
