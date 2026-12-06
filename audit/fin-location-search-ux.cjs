@@ -10,10 +10,11 @@ async function run(browser,viewport,route){
  page.on('pageerror',e=>errors.push(e.message));
  // Synthetic street only. No actual customer address, no paid autocomplete requests,
  // no real order or lead submissions. ZIP/city/state inventory is the real national data.
- await page.route('**/.netlify/functions/location-suggest',async r=>{
-  suggestions++;const q=r.request().postDataJSON().query;
+ await page.route('**/.netlify/functions/location-suggest-context',async r=>{
+  suggestions++;const payload=r.request().postDataJSON();const q=payload.query;
+  if(route.startsWith('/zip/')&&q.includes('Test Street'))assert.ok(Array.isArray(payload.proximity)&&payload.proximity.length===2&&Math.abs(payload.proximity[0]+84.5)<1&&Math.abs(payload.proximity[1]-39.3)<1,'ZIP context not sent');
   if(q.includes('Delayed'))await sleep(900);
-  await r.fulfill({status:200,json:{suggestions:q.includes('Test Street')?[addr]:[]}});
+  await r.fulfill({status:200,json:{suggestions:q.includes('Test Street')?[addr]:[]}}).catch(e=>{if(!q.includes('Delayed'))throw e});
  });
  await page.route('**/api/location-resolve',async r=>{
   geocodes++;const q=r.request().postDataJSON().address;
@@ -30,10 +31,11 @@ async function run(browser,viewport,route){
   await page.goto(origin+path,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__FIN_PILOT_HYDRATED__===true,{},{timeout:30000});
   if(path.startsWith('/zip/')){
-   const change=page.getByRole('button',{name:/Change location/i}).first();
-   if(await change.isVisible())await change.click();
+   const change=page.getByTestId('zip-mobile-change-location').locator('summary');
+   await change.waitFor({state:'visible',timeout:30000});
+   await change.click();
   }
-  const input=page.locator('[role=combobox]:visible').first();
+  const input=path.startsWith('/zip/')?page.getByTestId('zip-search-input'):page.locator('[role=combobox]:visible').first();
   await input.waitFor({state:'visible',timeout:30000});
   const root=input.locator('xpath=ancestor::*[contains(@data-testid,"-root")][1]');
   const prefix=(await root.getAttribute('data-testid')).replace(/-root$/,'');
@@ -51,6 +53,10 @@ async function run(browser,viewport,route){
  assert.ok(geocodes>before,'Selecting address did not resolve geographic ZIP');
  console.log(route,viewport.width,'progressive street typing and selection PASS');
  c=await load();
+ await type(c,'3310');
+ assert.ok(await c.options.count(),'Out-of-area ZIP prefix suggestions missing');
+ await type(c,'33101');
+ assert.ok(await c.options.filter({hasText:'33101'}).count(),'Out-of-area full ZIP missing');
  await type(c,'4524');
  assert.ok(await c.options.count(),'ZIP prefix suggestions missing');
  await type(c,zip);
@@ -61,6 +67,8 @@ async function run(browser,viewport,route){
  c=await load();
  await type(c,'Cinc');
  assert.ok(await c.options.filter({hasText:'Cincinnati'}).count(),'City prefix suggestions missing');
+ await type(c,'Miami');
+ assert.ok(await c.options.filter({hasText:'Miami'}).count(),'Out-of-area city suggestions missing');
  await c.input.fill('Cincinnati, OH');await c.input.press('Enter');
  await page.waitForURL(u=>u.pathname==='/internet/oh/cincinnati',{timeout:30000});
  console.log(route,viewport.width,'city autocomplete and immediate Enter PASS');
@@ -68,7 +76,7 @@ async function run(browser,viewport,route){
  await type(c,'Ohio');
  assert.ok(await c.options.filter({hasText:'Ohio'}).count(),'State suggestions missing');
  await c.input.press('Enter');
- await page.waitForURL(u=>u.pathname==='/internet/oh',{timeout:30000});
+ await page.waitForURL(u=>u.pathname==='/internet/oh',{timeout:30000,waitUntil:'domcontentloaded'});
  console.log(route,viewport.width,'state autocomplete and submission PASS');
  c=await load();
  await type(c,'1494');
@@ -84,7 +92,8 @@ async function run(browser,viewport,route){
  await until(()=>c.help.isVisible(),'Unmatched address help CTA missing after submit');
  assert.ok(await c.warning.isVisible(),'Unmatched address message missing');
  await c.help.click();
- await page.getByTestId('online-request-form').waitFor({timeout:30000});
+ await page.getByRole('dialog').waitFor({timeout:30000});
+ await until(async()=>!(await page.getByText('Loading your order form…').isVisible()),'Help form did not load');
  console.log(route,viewport.width,'unmatched submitted address and help form PASS');
  c=await load();
  await type(c,'zzzzzzzzzznomatch');
