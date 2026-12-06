@@ -107,7 +107,14 @@ export async function searchRouteContext(pathname: string): Promise<{center?: [n
  if(!zip&&!city)return state?{state}:{};
  try {
   const idx=await getLookupIndex();
-  if(zip){const row=locationSearchIndex(idx.zips).byZip.get(zip);return row?{center:row.center||undefined,state:row.state}:{};}
+  if(zip){
+   const row=locationSearchIndex(idx.zips).byZip.get(zip);
+   const valid=(v:unknown):v is [number,number]=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&v[0]>=-180&&v[0]<=180&&v[1]>=-90&&v[1]<=90;
+   if(valid(row?.center))return {center:row.center,state:row?.state};
+   // The ZIP page already loads this market; reuse its map camera if postal center is unavailable.
+   const market=marketData(await getMarketByZip(zip));
+   return {center:valid(market?.camera?.center)?market.camera.center:undefined,state:row?.state||market?.state};
+  }
   const rows=idx.zips.filter(z=>z.state===state&&slugify(z.city)===city?.[2]&&z.center);
   if(rows.length){const center:[number,number]=[rows.reduce((n,z)=>n+z.center![0],0)/rows.length,rows.reduce((n,z)=>n+z.center![1],0)/rows.length];return {center,state};}
  }catch{}
