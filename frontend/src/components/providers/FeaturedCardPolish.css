@@ -20,3 +20,10 @@
  .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-results-provider-price strong small,.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-city-price-value small{font-size:11px}
 }
 @media(max-width:374px){.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(25px,8vw,30px)}}
+
+/* Optical balance for the supplied logos on phones. Preserve the shared slot and aspect ratios. */
+@media(max-width:639px){
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo img[src$="/spectrum-logo.webp"]{width:min(100%,120px);max-width:120px;object-fit:contain;object-position:left center}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo img[src$="/att-air-logo.webp"]{width:min(100%,180px);max-width:180px;object-fit:contain;object-position:left center}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo img[src$="/starlink-logo-landscape.webp"]{width:min(100%,112px);max-width:112px;object-fit:contain;object-position:left center}
+}
