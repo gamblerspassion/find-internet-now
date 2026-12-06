@@ -1,0 +1,54 @@
+name: FIN continuous suggestions acceptance
+on:
+  push:
+    branches: [fin-search-continuous-suggestions-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.netlify.app
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --cache "$RUNNER_TEMP/fin-npm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --legacy-peer-deps --no-audit --no-fund
+      - run: npm install --cache "$RUNNER_TEMP/fin-playwright-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - name: Test autocomplete retention rules
+        run: node --test frontend/tests/search-suggestions-only.test.mjs
+      - name: Run national regression suite and real production build
+        run: |
+          set -euo pipefail
+          npm --prefix frontend run build:shopping-index
+          npm --prefix frontend test
+          npm --prefix frontend run build:national
+      - name: Verify rendered user search journeys in Chromium
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome)"
+          node audit/fin-exact-ssr-server.mjs >"$RUNNER_TEMP/fin-search-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4175/robots.txt -o /dev/null; then break; fi
+            kill -0 "$pid"; sleep 1
+          done
+          node audit/fin-search-continuity.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-server-log
+          path: ${{ runner.temp }}/fin-search-server.log
+          if-no-files-found: ignore
