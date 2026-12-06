@@ -23,11 +23,13 @@ export async function handler(event){
  if(!event.body||event.body.length>1000)return json(400,{suggestions:[]});
  let input;try{input=JSON.parse(event.body);}catch{return json(400,{suggestions:[]});}
  const q=typeof input?.query==='string'?input.query.trim():'';
- if(q.length<7||q.length>200||!/^\d{1,8}\s+[^,]*[a-z]{2}/i.test(q)||/[\x00-\x1f]/.test(q))return json(200,{suggestions:[]});
+ if(q.length>200||!/^\d{1,8}\s+[^,]*[a-z]/i.test(q)||/[\x00-\x1f]/.test(q))return json(200,{suggestions:[]});
  const token=process.env.FIN_MAPBOX_PUBLIC_TOKEN||"pk.eyJ1Ijoic3RhbmNlLW1hcmtldGluZyIsImEiOiJjbW44MjFla2UwNnNyMm9va2U5YnR3OXY3In0.7ZnJGh1XAcyt6FRa35XQTA"; // Existing I4A public token; server-side fallback only.
  if(!token.startsWith('pk.'))return json(503,{suggestions:[]});
  const url=new URL('https://api.mapbox.com/search/geocode/v6/forward');
  for(const [k,v] of Object.entries({q,country:'us',types:'address',autocomplete:'true',limit:'6',language:'en',access_token:token}))url.searchParams.set(k,v);
+ const p=input?.proximity;
+ if(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90)url.searchParams.set('proximity',p.map(n=>Math.round(n*100)/100).join(','));
  try{
   const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4500),redirect:'error'});
   if(!r.ok)return json(r.status===429?429:503,{suggestions:[]});

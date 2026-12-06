@@ -13,17 +13,18 @@ import { shoppingSearchDestination } from "@/content/shoppingSearchDestination.m
 import { cityFirstZipMapDestination } from "@/content/cityFirstMapRouting.mjs";
 import { getDraftCitySuggestions } from "@/data/adapters/locationDiscoveryAdapter.mjs";
 import { rankLocationSuggestions, unambiguousLocation } from "@/content/locationDiscovery.mjs";
+import { createSuggestionScheduler, compatibleSuggestions } from "@/content/progressiveAutocomplete.mjs";
 import { namedAreaSearchSuggestions } from "@/data/adapters/namedAreaSearchAdapter.mjs";
 
 const approvedZipRedirects=new Set(approval.approvedZipRedirectPaths||[]);
 const ICONS = { zip: MapPin, city: Building2, state: MapIcon, address: MapPin, area: MapPin };
 
 // Keep the same lookup sources and ranking for both typing and explicit submission.
-async function collectSuggestions(q, preferredState, signal) {
+async function collectSuggestions(q, preferredState, signal, proximity) {
   const [r, areas, cities, addresses] = await Promise.all([
     searchLocations(q), namedAreaSearchSuggestions(q).catch(()=>[]),
     getDraftCitySuggestions(q).catch(()=>[]),
-    looksLikeAddress(q) ? suggestStreetAddresses(q, signal) : Promise.resolve([])
+    looksLikeAddress(q) ? suggestStreetAddresses(q, signal, proximity) : Promise.resolve([])
   ]);
   const local = rankLocationSuggestions(q,[...(r?.suggestions||[]),...cities,...areas],preferredState);
   const suggestions = [...addresses,...local];
@@ -32,9 +33,11 @@ async function collectSuggestions(q, preferredState, signal) {
 const lookupError = q => ({query:q.trim(),status:"error",suggestions:[],message:"Location search is temporarily unavailable."});
 
 /** Address / ZIP / city / state search with a structured suggestion panel. */
-export function LocationSearch({ variant = "hero", placeholder = "Enter your address or ZIP code", buttonLabel = "Find Internet", onSelect, autoFocus = false, testPrefix = "search", defaultValue = "", preferredProvider = "", preferredProviderName = "", preferredState = "" }) {
+export function LocationSearch({ variant = "hero", placeholder = "Enter your address or ZIP code", buttonLabel = "Find Internet", onSelect, autoFocus = false, testPrefix = "search", defaultValue = "", preferredProvider = "", preferredProviderName = "", preferredState = "", preferredCenter = null }) {
   const [q, setQ] = useState(defaultValue);
   const [res, setRes] = useState(null);
+  const [displayedRows, setDisplayedRows] = useState([]);
+  const [hasShown, setHasShown] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [resolving, setResolving] = useState(false);
@@ -46,37 +49,63 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const wrap = useRef(null);
   const reqId = useRef(0);
   const selectionEpoch = useRef(0);
+  const schedulerRef = useRef(null);
+  const typedQuery = useRef(defaultValue);
+  const centerKey = Array.isArray(preferredCenter) && preferredCenter.length===2 && preferredCenter.every(Number.isFinite) ? preferredCenter.join(",") : "";
   // Invalidate the latest asynchronous requests on unmount, not the epoch captured at mount.
   const invalidateRequests = useCallback(() => { ++selectionEpoch.current; ++reqId.current; }, []);
   useEffect(() => invalidateRequests, [invalidateRequests]);
   const resolvedAddress = useRef("");
-  const invalidateSuggestionRequest = useCallback((id) => { if (reqId.current === id) ++reqId.current; }, []);
-
+  // Publish a complete result atomically; older responses may only contribute
+  // rows still compatible with the current text. Never reset the dropdown on edit.
+  const publishResult = useCallback((result,query,latest) => {
+    const rows = result?.suggestions || [];
+    if(query===latest){
+      setRes({...result,query,suggestions:rows});
+      setDisplayedRows(rows);
+      if(rows.length)setHasShown(true);
+      setActive(-1);
+      setLoading(false);
+    }else{
+      const compatible=compatibleSuggestions(rows,latest);
+      if(compatible.length){
+        setDisplayedRows(compatible);
+        setHasShown(true);
+        setActive(-1);
+      }
+    }
+  }, []);
   useEffect(() => {
-    const id = ++reqId.current;
-    if (!q.trim()) { setRes(null); setLoading(false); return undefined; }
-    setRes(null);
-    setLoading(true);
-    const controller=new AbortController();
-    const streetQuery=looksLikeAddress(q);
-    const t = setTimeout(() => {
-      collectSuggestions(q,preferredState,controller.signal)
-        .then(result => {if(id === reqId.current)setRes(result);})
-        .catch(() => id === reqId.current && setRes(lookupError(q)))
-        .finally(() => id === reqId.current && setLoading(false));
-    }, streetQuery ? 350 : 140);
-    return () => {clearTimeout(t); controller.abort(); invalidateSuggestionRequest(id);};
-  }, [q,preferredState,invalidateSuggestionRequest]);
-
+    const proximity=centerKey ? centerKey.split(",").map(Number) : null;
+    const scheduler=createSuggestionScheduler({
+      request:(query,signal)=>collectSuggestions(query,preferredState,signal,proximity),
+      interval:query=>looksLikeAddress(query)?300:80,
+      onPending:()=>setLoading(true),
+      onResult:publishResult,
+      onError:(_error,query,latest)=>{if(query===latest)publishResult(lookupError(query),query,latest);}
+    });
+    schedulerRef.current=scheduler;
+    if(typedQuery.current.trim())scheduler.enqueue(typedQuery.current);
+    return ()=>{scheduler.cancel();if(schedulerRef.current===scheduler)schedulerRef.current=null;};
+  }, [preferredState,centerKey,publishResult]);
+  const closeDropdown = () => {
+    schedulerRef.current?.cancel();
+    setLoading(false);setOpen(false);setHasShown(false);setActive(-1);
+  };
   useEffect(() => {
-    const close = (e) => wrap.current && !wrap.current.contains(e.target) && setOpen(false);
+    const close = (e) => {
+      if(wrap.current && !wrap.current.contains(e.target)){
+        schedulerRef.current?.cancel();
+        setLoading(false);setOpen(false);setHasShown(false);setActive(-1);
+      }
+    };
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
   const choose = async (s) => {
     const chosen = ++selectionEpoch.current;
-    ++reqId.current; setResolving(false); setLoading(false);
+    ++reqId.current; schedulerRef.current?.cancel(); setResolving(false); setLoading(false);
     const fromAddressEntry = Boolean(resolvedAddress.current && s.zip);
     // A multi-match address suggestion must retain its original typed address.
     // The choice is ZIP-bound and held only in memory for the existing request form.
@@ -84,8 +113,9 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (fromAddressEntry || s.kind === "address") rememberAddressMapPin(s); else clearAddressMapPin();
     resolvedAddress.current = "";
     setOpen(false);
+    setHasShown(false);setDisplayedRows([]);setRes(null);setActive(-1);
     setSubmitted(false);
-    setQ(s.kind === "zip" ? s.label : s.label);
+    typedQuery.current=s.label;setQ(s.label);
     const sourceParams = new URLSearchParams(location.search);
     const intent = sourceParams.get("intent") || (["moving","lower-bill","disconnected"].includes(location.pathname.slice(1)) ? location.pathname.slice(1) : "");
     if (onSelect) onSelect(fromAddressEntry ? {...s, addressSearch:true} : s);
@@ -109,7 +139,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const selectSuggestion = async (s) => {
     if(s.autocompleteSource!=="mapbox")return choose(s);
     const id=++reqId.current;
-    setLoading(false);setResolving(true);setOpen(false);
+    schedulerRef.current?.cancel();setLoading(false);setResolving(true);setOpen(false);
     try{
       // A user-selected address is resolved independently; Mapbox results never
       // become FCC availability evidence or replace the existing map/geocoder.
@@ -131,16 +161,17 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (resolving || !q.trim()) return;
     setSubmitted(true);
     setOpen(true);
-    const highlighted=res?.query?.trim()===q.trim()&&active>=0?res.suggestions?.[active]:null;
+    const highlighted=active>=0&&isSelectable(displayedRows[active])?displayedRows[active]:null;
     if(highlighted)return selectSuggestion(highlighted);
     if (looksLikeAddress(q)) {
+      schedulerRef.current?.cancel();
       resolvedAddress.current = "";
       const addressRequestId=++reqId.current; setLoading(false);
       setResolving(true);
       try {
         const result = await resolveAddressToZip(q);
         if(addressRequestId!==reqId.current)return;
-        setRes(result); setOpen(true); setActive(-1);
+        setRes(result);setDisplayedRows(result.suggestions||[]);if(result.suggestions?.length)setHasShown(true); setOpen(true); setActive(-1);
         if (result.status === "matches" && result.suggestions?.length) resolvedAddress.current = q.trim();
         // If the geocoder is unavailable, an explicitly entered ZIP can still
         // lead to that ZIP's results while retaining the visitor's address.
@@ -154,7 +185,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
         }
       } catch {
         if(addressRequestId!==reqId.current)return;
-        setRes({ query:q, status:"address_needs_geocoder", suggestions:[], message:"We could not match this address. Enter your ZIP or city to browse nearby networks." });
+        setRes({ query:q.trim(), status:"address_needs_geocoder", suggestions:[] });setDisplayedRows([]);
         setOpen(true);
       } finally { if(addressRequestId===reqId.current)setResolving(false); }
       return;
@@ -172,16 +203,16 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     let result = current;
     if (!result || loading) {
       const submitId = ++reqId.current;
-      setLoading(false);
+      schedulerRef.current?.cancel();setLoading(false);
       setResolving(true);
       try {
-        result = await collectSuggestions(q,preferredState);
+        result = await collectSuggestions(q,preferredState,undefined,centerKey?centerKey.split(",").map(Number):null);
         if(submitId !== reqId.current)return;
-        setRes(result);
+        setRes(result);setDisplayedRows(result.suggestions||[]);if(result.suggestions?.length)setHasShown(true);
       } catch {
         if(submitId !== reqId.current)return;
         result = lookupError(q);
-        setRes(result);
+        setRes(result);setDisplayedRows([]);
       } finally {
         if(submitId === reqId.current)setResolving(false);
       }
@@ -194,36 +225,40 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (list.length===1) return choose(list[0]);
   };
 
-  const onKey = (e) => {
-    const n = res?.suggestions?.length || 0;
-    if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(n - 1, a + 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(-1, a - 1)); }
-    else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
-  };
-
   const hero = variant === "hero";
-  // The dropdown contains selectable suggestions ONLY. Never render a warning,
-  // typing hint, spinner row or help CTA in it, even after an unsuccessful submit.
   const pending = loading || resolving;
   const currentResult = res?.query?.trim() === q.trim() ? res : null;
-  const suggestions = currentResult?.suggestions || [];
-  const showPanel = Boolean(open && q.trim() && suggestions.length);
+  // A previous result list stays visible while a newer query is outstanding.
+  // Only rows that match the current input can be selected during that interval.
+  const compatible = currentResult ? null : new Set(compatibleSuggestions(displayedRows,q));
+  const isSelectable = row => Boolean(row && !resolving && (!compatible || compatible.has(row)));
+  const suggestions = displayedRows.filter(isSelectable);
+  const showPanel = Boolean(open && q.trim() && (hasShown || displayedRows.length));
+  const onKey = (e) => {
+    const indices=displayedRows.map((row,index)=>isSelectable(row)?index:-1).filter(index=>index>=0);
+    if(e.key==="ArrowDown"){e.preventDefault();setOpen(true);setActive(a=>indices.find(i=>i>a)??a);}
+    else if(e.key==="ArrowUp"){e.preventDefault();setActive(a=>[...indices].reverse().find(i=>i<a)??-1);}
+    else if(e.key==="Escape"&&open&&q.trim()){e.preventDefault();e.stopPropagation();closeDropdown();}
+  };
   const incompleteNumber = /^\d{1,4}$/.test(q.trim());
-  const message = open && submitted && !pending && !suggestions.length
+  const message = open && submitted && !pending && !suggestions.length && !showPanel
     ? incompleteNumber ? "Enter a complete ZIP code or street address."
       : currentResult?.status === "error" ? "Search is temporarily unavailable. Please try again."
       : "No matching location. Check your address, city or ZIP code."
     : "";
   return (
-    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="suggestions-only-v2">
+    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="adaptive-session-v7">
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
           <input
             value={q}
-            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setRes(null); setQ(e.target.value); setOpen(true); setActive(-1); }}
-            onFocus={() => setOpen(true)}
+            onChange={(e) => { ++selectionEpoch.current; reqId.current++; const value=e.target.value;typedQuery.current=value;setResolving(false);setSubmitted(false);resolvedAddress.current="";setQ(value);setActive(-1);
+              if(!value.trim()){schedulerRef.current?.cancel();setRes(null);setDisplayedRows([]);setHasShown(false);setLoading(false);setOpen(false);}
+              else{setOpen(true);if(showPanel)setHasShown(true);schedulerRef.current?.enqueue(value);}
+            }}
+            onFocus={() => {setOpen(true);if(displayedRows.length)setHasShown(true);if(q.trim()&&!currentResult)schedulerRef.current?.enqueue(q);}}
             onKeyDown={onKey}
             autoFocus={autoFocus}
             placeholder={placeholder}
@@ -232,24 +267,24 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
             aria-expanded={Boolean(showPanel)}
             aria-controls={showPanel ? listId : undefined}
             aria-autocomplete="list"
-            aria-activedescendant={showPanel && active>=0 && active<suggestions.length ? `${listId}-option-${active}` : undefined}
+            aria-activedescendant={showPanel && active>=0 && isSelectable(displayedRows[active]) ? `${listId}-option-${active}` : undefined}
             autoComplete="off"
             data-testid={`${testPrefix}-input`}
           />
-          {(loading || resolving) && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-electric" aria-label="Searching" data-testid={`${testPrefix}-loading`} />}
+          {resolving && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-electric" aria-label="Searching" data-testid={`${testPrefix}-loading`} />}
         </label>
         <button type="submit" disabled={resolving} className={`fin-btn-primary w-full shrink-0 sm:w-auto ${hero ? "fin-btn-lg" : ""}`} data-testid={`${testPrefix}-submit`}>
           {resolving ? "Locating…" : buttonLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>
       {showPanel && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float animate-rise" data-testid={`${testPrefix}-panel`}>
-          <ul id={listId} role="listbox" className="max-h-80 overflow-auto py-1">
-            {suggestions.map((s, i) => {
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float" data-testid={`${testPrefix}-panel`}>
+          <ul id={listId} role="listbox" aria-busy={pending} className="h-56 max-h-[40vh] overflow-y-auto overscroll-contain py-1">
+            {displayedRows.map((s, i) => {
               const Icon = ICONS[s.kind] || MapPin;
               return (
-                <li key={s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
-                  <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
+                <li key={s.kind==="address"?s.label:s.id} id={`${listId}-option-${i}`} role="option" aria-disabled={!isSelectable(s)||undefined} aria-selected={isSelectable(s)&&i===active}>
+                  <button type="button" onMouseDown={(e) => e.preventDefault()} disabled={!isSelectable(s)} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block break-words font-semibold text-ink">{customerFacingText(s.label)}</span>
@@ -260,6 +295,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
                 </li>
               );
             })}
+            {!displayedRows.length&&!pending&&<li role="presentation" className="px-4 py-3 text-sm text-slate">No matches</li>}
           </ul>
         </div>
       )}

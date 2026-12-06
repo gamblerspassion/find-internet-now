@@ -47,7 +47,7 @@ export function ZipHero({ market, offers, options, crumbs, onCheck, commercialCa
         <p>Tell us where you need service. We can help you start an internet order request.</p>
         <button type="button" className="fin-results-order-button" onClick={() => onCheck?.("")}>Request Service</button>
       </div>}
-      <ProviderList options={options} onCheck={onCheck} locationControl={<div className="fin-inline-location" data-testid="shopping-location-row"><MapHeroLocationSearch testId="zip-mobile-change-location" label="Change location"><LocationSearch variant="compact" placeholder="Enter address or ZIP code" buttonLabel="Find plans" testPrefix="zip-search" /></MapHeroLocationSearch></div>} scope="panel" initialLimit={6} zip={market.zip} state={market.state}
+      <ProviderList options={options} onCheck={onCheck} locationControl={<div className="fin-inline-location" data-testid="shopping-location-row"><MapHeroLocationSearch testId="zip-mobile-change-location" label="Change location"><LocationSearch variant="compact" placeholder="Enter address or ZIP code" buttonLabel="Find plans" testPrefix="zip-search" preferredState={market.state} preferredCenter={market.camera?.center} /></MapHeroLocationSearch></div>} scope="panel" initialLimit={6} zip={market.zip} state={market.state}
         intent={intent} />
       {geographicLookup && !searchedAddress && <p role="status" className="fin-results-small-note" data-testid="geographic-zip-notice">
         {geographicLookup.nearby ? "Showing nearby ZIP options. Confirm service for your address." : "Select a provider to check the available plans at your address."}
