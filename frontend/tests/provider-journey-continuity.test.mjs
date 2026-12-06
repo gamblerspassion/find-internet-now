@@ -16,7 +16,7 @@ test('regional searches retain brand and national provider sales open direct bra
   const search=read('src/components/search/LocationSearch.jsx');
   assert.match(search,/preferredProvider \|\| sourceParams\.get\("provider"\)/);
   assert.match(search,/shoppingSearchDestination\(s\.href, \{ providerId: brand, intent \}\)/);
-  assert.match(search,/providerId=\{preferredProvider\}/);
+  assert.doesNotMatch(search,/Help me find internet|checkout\/DeferredRequestDialog/); // Branded search navigation remains; the removed help form is not a provider order.
   const city=read('src/pages/ProviderCity/ProviderCityPage.jsx');
   const state=read('src/pages/ProviderState/ProviderStatePage.jsx');
   const profile=read('src/pages/Provider/ProviderPages.jsx');
