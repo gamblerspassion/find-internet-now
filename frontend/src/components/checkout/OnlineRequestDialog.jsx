@@ -191,6 +191,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <label className="block text-sm font-semibold text-ink">Preferred install date <span className="font-normal text-dim">(optional)</span><input type="date" value={form.installDate} onChange={set("installDate")} min={new Date().toISOString().slice(0,10)} className={field} /></label>
           </div>
           
+          {verificationNote&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity verification</strong><p>{verificationNote}</p><p>For your security, complete any required identity checks or service PIN setup through the provider’s authorized process. Do not enter your Social Security number or PIN in this request.</p></section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}

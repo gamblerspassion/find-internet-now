@@ -1,4 +1,6 @@
 import {randomBytes} from 'node:crypto';
+// The existing fallback uses at most 21 requests per completed test. Allow two full tests per minute per IP/domain.
+export const config={rateLimit:{windowLimit:45,windowSize:60,aggregateBy:['ip','domain']}};
 const downloadBytes=3*1024*1024,uploadProbeBytes=512*1024;
 const headers={'Cache-Control':'no-store, no-cache, max-age=0','Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'};
 const reply=(statusCode,body,extra={})=>({statusCode,headers:{...headers,...extra},body});
