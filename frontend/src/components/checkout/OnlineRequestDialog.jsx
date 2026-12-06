@@ -118,7 +118,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     finally{submitting.current=false;setBusy(false);}
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
-    <DialogContent className="fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
+    <DialogContent className="fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white" data-testid="online-request-dialog">
       <DialogHeader>
         <DialogTitle className="font-display text-2xl font-bold text-ink">{selectedProviderId ? `Request service — ${selectedProviderName}` : 'Request internet service'}</DialogTitle>
         <DialogDescription>Complete your service request below.</DialogDescription>
@@ -137,15 +137,15 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         </ol>
         {step===1&&<div className="space-y-3" data-testid="request-step-provider">
           
-          <div className="fin-request-choice fin-request-choice-quiet" role="group" aria-label="How would you like to choose?"><button type="button" aria-pressed={!guided} onClick={()=>setGuided(false)}><span className="fin-choice-radio" aria-hidden="true"/>Choose a provider</button><button type="button" aria-pressed={guided} onClick={()=>{setGuided(true);setForm(f=>({...f,providerId:"",planId:"",consent:false}));}}><span className="fin-choice-radio" aria-hidden="true"/>Help me choose</button></div>
-          {!guided&&<label className="block text-sm font-semibold text-ink">Preferred provider
-            <select className={field} value={selectedProviderId} onChange={e=>setForm(f=>({...f,providerId:e.target.value,planId:"",consent:false}))} data-testid="request-provider">
+          <label className="block text-sm font-semibold text-ink">Preferred provider
+            <select className={field} value={guided?"__guided__":selectedProviderId} onChange={e=>{const value=e.target.value;const help=value==="__guided__";setGuided(help);setForm(f=>({...f,providerId:help?"":value,planId:"",consent:false}));}} data-testid="request-provider">
               <option value="">Select a provider</option>
+              <option value="__guided__">Not sure — help me choose</option>
               {selectedProviderId&&offers.every(x=>x.providerId!==selectedProviderId)&&preferences.every(x=>x.providerId!==selectedProviderId)&&<option value={selectedProviderId}>{selectedProviderName}</option>}
               {offers.length>0&&<optgroup label="Local or requested options">{offers.map(x=><option key={x.providerId} value={x.providerId}>{x.providerName||x.providerId}</option>)}</optgroup>}
               {preferences.length>0&&<optgroup label="Other preferences — address check required">{preferences.map(x=><option key={x.providerId} value={x.providerId}>{x.providerName}</option>)}</optgroup>}
             </select>
-          </label>}
+          </label>
           {guided&&<p className="fin-request-guided-note">Tell us where you need service. We’ll help narrow down providers and plans.</p>}
           {!guided&&selectedProviderId&&!activeOffer&&<p className="fin-request-guided-note">Check your address for available plans and offers. We’ll confirm whether your preferred provider serves it.</p>}
           {loading&&<p className="text-xs text-slate" role="status">Finding internet plan options for ZIP {form.zip}…</p>}
