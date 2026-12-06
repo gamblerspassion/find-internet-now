@@ -143,7 +143,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       try {
         const result = await resolveAddressToZip(q);
         if(addressRequestId!==reqId.current)return;
-        setRes(result); setOpen(true); setActive(-1);
+        setRes(result); setOpen(true); setActive(-1); if(result.suggestions?.length){setLastMatches(result.suggestions);setPanelStarted(true);}
         if (result.status === "matches" && result.suggestions?.length) resolvedAddress.current = q.trim();
         // If the geocoder is unavailable, an explicitly entered ZIP can still
         // lead to that ZIP's results while retaining the visitor's address.
@@ -181,6 +181,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
         result = await collectSuggestions(q,preferredState);
         if(submitId !== reqId.current)return;
         setRes(result);
+        if(result.suggestions?.length){setLastMatches(result.suggestions);setPanelStarted(true);}
       } catch {
         if(submitId !== reqId.current)return;
         result = lookupError(q);
@@ -211,8 +212,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const pending = loading || resolving;
   const currentResult = res?.query?.trim() === q.trim() ? res : null;
   const suggestions = currentResult?.suggestions || (loading && !resolving ? retainedSearchSuggestions(lastMatches,q) : []);
-  const awaitingReplacement = loading && !resolving && !currentResult && !suggestions.length;
-  const displayedSuggestions = awaitingReplacement ? lastMatches : suggestions;
+  const awaitingReplacement = loading && !resolving && !currentResult && !suggestions.length && Boolean(res?.suggestions?.length);
+  const displayedSuggestions = awaitingReplacement ? res.suggestions : suggestions;
   const showPanel = Boolean(open && q.trim() && (panelStarted || suggestions.length));
   const showEmpty = showPanel && !displayedSuggestions.length;
 
@@ -230,8 +231,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
           <input
             value={q}
-            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim()){setRes(null);setLastMatches([]);setPanelStarted(false);} setQ(e.target.value); setOpen(true); setActive(-1); }}
-            onFocus={() => setOpen(true)}
+            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim()){setRes(null);setLastMatches([]);setPanelStarted(false);} setQ(e.target.value); if(e.target.value.trim() && showPanel)setPanelStarted(true); setOpen(true); setActive(-1); }}
+            onFocus={() => {setOpen(true);if(suggestions.length)setPanelStarted(true);}}
             onKeyDown={onKey}
             autoFocus={autoFocus}
             placeholder={placeholder}
