@@ -1,0 +1,38 @@
+name: Verify suggestions-only hosted preview
+on:
+  push:
+    branches: [fin-search-hosted-proof-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FIN_SEARCH_TEST_ORIGIN: https://6b15ca444fb759b56465badd--findinternetnow.netlify.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-browser --cache "$RUNNER_TEMP/fin-hosted-npm" --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - name: Confirm exact preview version before browser tests
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 80); do
+            if curl -fsS --max-time 15 "$FIN_SEARCH_TEST_ORIGIN/zip/45240" -o "$RUNNER_TEMP/zip.html" && grep -q 'data-search-ui="suggestions-only-v2"' "$RUNNER_TEMP/zip.html"; then break; fi
+            sleep 5
+          done
+          grep -q 'data-search-ui="suggestions-only-v2"' "$RUNNER_TEMP/zip.html"
+          ! grep -q 'Want help finding an internet plan for your address?' "$RUNNER_TEMP/zip.html"
+      - name: Exercise the actual deployed search component on desktop and mobile
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome)"
+          node audit/fin-location-search-ux.cjs
+      - name: Check real location autocomplete endpoint with a public civic address
+        if: always()
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 20 -H 'Content-Type: application/json' -H "Origin: $FIN_SEARCH_TEST_ORIGIN" --data '{"query":"801 Plum Street Cincinnati OH","proximity":[-84.53,39.29]}' "$FIN_SEARCH_TEST_ORIGIN/.netlify/functions/location-suggest-context" > "$RUNNER_TEMP/address.json"
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/address.json")); if(!Array.isArray(p.suggestions))throw Error("Invalid live response"); console.log("Public civic address live suggestion count:",p.suggestions.length); if(!p.suggestions.some(s=>s.state==="OH"&&s.city.toLowerCase()==="cincinnati"))throw Error("Cincinnati public address suggestion missing")'
