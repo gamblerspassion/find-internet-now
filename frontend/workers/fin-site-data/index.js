@@ -10,6 +10,16 @@ export default {
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
     if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers});
     const pathname=new URL(request.url).pathname;
+    // Mutable promotions are deliberately outside the immutable national release.
+    if(pathname==='/data/promotions/current.json'){
+      if(!env.FIN_SITE_R2)return new Response('Promotion feed unavailable',{status:503,headers});
+      const object=await env.FIN_SITE_R2.get('site/fin-data/promotions/current.json');
+      if(!object)return new Response('Promotion feed not yet published',{status:404,headers});
+      headers['Content-Type']='application/json; charset=utf-8';
+      headers['Cache-Control']='public, max-age=60, s-maxage=300';
+      if(object.httpEtag)headers.ETag=object.httpEtag;
+      return new Response(request.method==='HEAD'?null:object.body,{status:200,headers});
+    }
     if(!ALLOWED.test(pathname))return new Response('Not found',{status:404,headers});
     const prefix=(env.FIN_SITE_RELEASE_PREFIX||'').replace(/^\/+|\/+$/g,'');
     if(!env.FIN_SITE_R2 || !/^site\/fin-data\/releases\/[a-zA-Z0-9._-]+\/data$/.test(prefix))return new Response('Data release not configured',{status:503,headers});
