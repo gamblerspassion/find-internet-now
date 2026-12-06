@@ -118,3 +118,22 @@
  .fin-request-clean .fin-request-plan-summary div>strong{font-size:13px}
  .fin-request-clean .fin-request-actions{padding-top:10px}
 }
+
+/* Contrast pass after visual inspection: clear fields and a single persistent action. */
+.fin-request-clean .fin-input{background-color:#f3f6f9;border-color:#8295a5;color:#10283e}
+.fin-request-clean .fin-input:focus{background-color:#fff;border-color:#087c67;outline:2px solid #087c67;outline-offset:1px}
+.fin-request-clean label{color:#172f43;font-weight:700}
+.fin-request-clean .fin-request-plan-summary{background:#f4f8fa;padding:10px 8px;border-block:1px solid #dce6ed}
+.fin-request-clean .fin-request-plan-summary .fin-request-logo-tile{border-radius:3px}
+.fin-request-clean .fin-request-step-title{color:#10283e}
+.fin-request-clean .fin-request-progress li[aria-current=step]{border-bottom-width:3px}
+.fin-request-clean .fin-request-actions{position:sticky;bottom:0;z-index:2;background:#fff;padding:12px 0 4px;box-shadow:0 -7px 12px #fff}
+.fin-request-clean .fin-request-actions .fin-btn-primary:not(:disabled){background:#075d4e;border-color:#075d4e;color:#fff}
+.fin-request-clean .fin-request-review{background:#f3f6f9;border:1px solid #d7e1e8;border-radius:7px;padding:12px}
+.fin-request-clean .fin-request-consent{color:#243d50}
+@media(max-width:639px){
+ .fin-request-clean .fin-request-actions{padding-top:8px}
+ .fin-request-clean [data-testid=request-step-person]>div.grid{gap:8px}
+ .fin-request-clean [data-testid=request-step-person] .fin-input{min-height:44px}
+ .fin-request-clean [data-testid=request-step-person]>div.grid:has(input[autocomplete=email]){grid-template-columns:minmax(0,1fr)}
+}
