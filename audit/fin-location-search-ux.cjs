@@ -53,10 +53,10 @@ async function run(browser,viewport,route){
  assert.ok(geocodes>before,'Selecting address did not resolve geographic ZIP');
  console.log(route,viewport.width,'progressive street typing and selection PASS');
  c=await load();
- await type(c,'3310');
+ await type(c,'3312');
  assert.ok(await c.options.count(),'Out-of-area ZIP prefix suggestions missing');
- await type(c,'33101');
- assert.ok(await c.options.filter({hasText:'33101'}).count(),'Out-of-area full ZIP missing');
+ await type(c,'33125');
+ assert.ok(await c.options.filter({hasText:'33125'}).count(),'Out-of-area full ZIP missing');
  await type(c,'4524');
  assert.ok(await c.options.count(),'ZIP prefix suggestions missing');
  await type(c,zip);
