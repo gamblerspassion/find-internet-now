@@ -11,6 +11,9 @@ import { getPartnerPublishedSpeedMbps, getPartnerCardHeadline } from "@/data/com
 
 import { providerCardTechnology, providerCardTechnologyLabel } from "@/content/providerCardTechnology.mjs";
 import { coverageLabel } from "@/content/featuredCoverage.mjs";
+import { featuredSpeedOverride } from "@/content/featuredSpeedLabel.mjs";
+import "./FeaturedCardPolish.css";
+import { reportedProviderOrderUrl } from "@/content/reportedProviderOrderUrl.mjs";
 
 /** Source-backed shopping row. FCC-only records are research, not orderable offers. */
 export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel", zip = "", state = "", intent = "", researchOnly = false, leading = false, collapsed = false }) {
@@ -25,7 +28,9 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
   const currentPrice = price && !price.historical && (!researchOnly || price.informationalOnly) ? price : null;
   const wirelessBenefit = !researchOnly ? wirelessPartnerMerchandising(option.partnerProgram?.id) : null;
   const dslBenefit = !researchOnly && providerCardTechnology(option,researchOnly) === "dsl" ? getPartnerCardHeadline(option.partnerProgram?.id,"dsl",null) : null;
+  const speedOverride = !researchOnly && !wirelessBenefit && !dslBenefit ? featuredSpeedOverride(option.partnerProgram?.id,state) : null;
   const eligible = !researchOnly && Boolean(option.partnerCandidate || option.offer?.sellable === true || option.checkoutHref);
+  const outsideOrderUrl=eligible?null:reportedProviderOrderUrl(option);
   const coverage=eligible?coverageLabel(option.commercialReportedCoveragePct):"";
   const choose = () => {
     if (!option.candidateOnly) onSelect?.(id, true);
@@ -45,9 +50,11 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
         {eligible && leading && <span className="fin-results-provider-featured"><CheckCircle2 size={12} aria-hidden="true" /> Featured</span>}
       </span>
     </button>
-    <div className={`fin-results-provider-speed ${wirelessBenefit ? "is-value-led" : ""}`}>
+    <div className={`fin-results-provider-speed ${wirelessBenefit ? "is-value-led" : ""} ${!researchOnly ? "fin-approved-card-speed" : ""}`}>
       <span className="fin-results-metric-eyebrow">{dslBenefit ? "Home internet" : wirelessBenefit ? wirelessBenefit.eyebrow : (published!=null ? "Advertised plans up to" : "Reported speeds up to")}</span>
-      <strong>{dslBenefit || (wirelessBenefit ? wirelessBenefit.benefit : (published!=null ? fmtMbps(published) : down === "—" ? "See available speeds" : down))}</strong>
+      <strong>{speedOverride?.label || <>{!researchOnly&&!dslBenefit&&!wirelessBenefit&&(published!=null||down!=="—")?"Up to ":""}{dslBenefit || (wirelessBenefit ? wirelessBenefit.benefit : (published!=null ? fmtMbps(published) : down === "—" ? "See available speeds" : down))}</>}</strong>
+      {speedOverride?.note&&<span className="fin-featured-speed-note">{speedOverride.note}</span>}
+      {!researchOnly&&!wirelessBenefit&&!dslBenefit&&!speedOverride&&published==null&&down!=="—"&&<span className="fin-featured-speed-note">Reported network speed</span>}
     </div>
     {coverage&&<span className="fin-compact-card-coverage">{coverage}</span>}
     </div>
@@ -64,7 +71,7 @@ export function ProviderCard({ option, active, onSelect, onCheck, scope = "panel
     </div>
     <div className="fin-results-provider-action">
       {eligible ? <ProviderAction option={option} onCheck={pid => { choose(); onCheck?.(pid); }} zip={zip} state={state} page="zip-results" intent={intent}
-        className="fin-results-order-button" testId={`${key}-order`} /> : <a className="fin-results-research-link" href="#intelligence" onClick={choose}>View coverage <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        className="fin-results-order-button" testId={`${key}-order`} /> : outsideOrderUrl ? <a className="fin-results-research-link" href={outsideOrderUrl} target="_blank" rel="noopener noreferrer" aria-label={`Order internet from ${name} (opens in a new tab)`}>Order Now <ArrowUpRight size={15} aria-hidden="true" /></a> : <a className="fin-results-research-link" href="#intelligence" onClick={choose}>View coverage <ArrowUpRight size={15} aria-hidden="true" /></a>}
     </div>
     </div>
     {eligible && !currentPrice && <span className="sr-only" data-testid={`${key}-check-current-price`}>Plan prices will be confirmed for the service address.</span>}

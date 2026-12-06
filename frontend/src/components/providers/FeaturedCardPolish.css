@@ -1,0 +1,22 @@
+/* Approved final card polish; scope to commercial shopping rows. */
+.fin-map-hero .fin-premium-card.is-orderable .fin-approved-card-speed .fin-results-metric-eyebrow{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fin-map-hero .fin-premium-card.is-orderable .fin-approved-card-speed strong{font-size:17px;font-weight:800;line-height:1.18;color:#10283e;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.fin-map-hero .fin-premium-card.is-orderable .fin-featured-speed-note{display:block;font-size:10px;line-height:1.25;font-weight:500;color:#526777;margin-top:2px}
+.fin-map-hero .fin-inline-location .fin-map-hero-search>summary{color:#06469a;font-weight:800}
+.fin-map-hero .fin-p1-utility.fin-compact-disclosure{background:transparent;border:0;padding:0;margin:-3px 0 7px}
+.fin-map-hero .fin-p1-utility.fin-compact-disclosure .fin-commission-note{font-size:11px;line-height:1.35;color:#40566b}
+.fin-map-hero .fin-p1-utility.fin-compact-disclosure .fin-commission-note a{color:#06469a;text-decoration:underline}
+@media(min-width:1024px){
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo{flex-basis:clamp(112px,20cqw,150px);width:clamp(112px,20cqw,150px);max-width:65%;min-width:0}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo img{width:100%;height:58px;max-height:58px;object-fit:contain}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(28px,5cqw,38px);line-height:1.05}
+}
+@media(max-width:639px){
+ .fin-map-hero .fin-premium-card.is-orderable:has(.fin-compact-card-info){grid-template-columns:minmax(0,1fr) minmax(108px,42%);gap:8px}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo{width:100%;max-width:100%;height:48px;min-height:0}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-premium-logo img{width:100%;height:48px;max-height:48px;object-fit:contain;object-position:left center}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-info .fin-approved-card-speed strong{font-size:clamp(15px,4.2vw,18px);font-weight:800;color:#10283e;line-height:1.2}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(29px,9vw,40px);letter-spacing:-.055em;line-height:1.05;white-space:nowrap}
+ .fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-results-provider-price strong small,.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-city-price-value small{font-size:11px}
+}
+@media(max-width:374px){.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-results-provider-price strong:not(.fin-results-provider-no-price),.fin-map-hero .fin-premium-card.is-orderable .fin-compact-card-shop .fin-city-price-value strong{font-size:clamp(25px,8vw,30px)}}
