@@ -1,7 +1,7 @@
-name: FIN continuous suggestions acceptance
+name: FIN stable dropdown acceptance
 on:
   push:
-    branches: [fin-search-continuous-suggestions-2026-12-06]
+    branches: [fin-search-stable-panel-2026-12-06]
 permissions:
   contents: read
 jobs:
