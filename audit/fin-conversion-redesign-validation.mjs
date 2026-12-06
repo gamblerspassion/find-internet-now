@@ -33,7 +33,7 @@ await Promise.all(Array.from({length:4},worker));
 const flows=[];
 async function flow(label,route,fn,width=390){const c=await context(width,844);const p=await c.newPage();const events=[];p.on('response',async r=>{const u=new URL(r.url());if(/location-resolve|\/api\/location|geocod|mapbox/i.test(u.pathname+' '+u.hostname)){let body;try{const j=await r.json();body={status:j.status,source:j.source,precision:j.precision,message:j.message,zip:j.zip};}catch{}events.push({host:u.hostname,path:u.pathname,status:r.status(),body});}});try{await p.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});await ready(p);await fn(p,label);flows.push({label,width,route,events});}catch(e){flows.push({label,width,route,error:String(e).slice(0,500),events});await shot(p,label+'-error').catch(()=>{});}finally{await c.close();}}
 async function capture(p,label){await shot(p,label);flows.push({label,metrics:await measure(p)});}
-async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value)){await list.selectOption(options.find(o=>o.value).value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value)){const gig=opts.find(o=>/1 Gig|1000 Mbps/i.test(o.label));await plan.selectOption((gig||opts.find(o=>o.value)).value);const summary=p.getByTestId('request-selected-plan-summary');await summary.waitFor();if(await summary.locator('.fin-request-plan-terms').count())throw Error('Expanded terms remain in selected plan');const logo=summary.locator('.fin-request-logo-tile');if(await logo.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(255, 255, 255)')throw Error('Logo tile lacks white background');}await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
+async function checkout(p,label,select){const d=p.getByTestId('online-request-dialog');if(!await d.isVisible()){const exact=p.getByTestId('provider-hero-request');if(await exact.count())await exact.click();else await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:8000});}await d.waitFor({state:'visible',timeout:8000});const list=p.getByTestId('request-provider');await capture(p,label+'-initial');const options=await list.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-provider-options',options,selected:await list.inputValue()});if(select&&options.some(o=>o.value&&o.value!=='__guided__')){await list.selectOption(options.find(o=>o.value&&o.value!=='__guided__').value);await p.waitForTimeout(500);}const plan=p.getByTestId('request-plan');if(await plan.count()){const opts=await plan.locator('option').evaluateAll(es=>es.map(e=>({value:e.value,label:e.textContent})));flows.push({label:label+'-plan-options',options:opts});if(opts.some(o=>o.value)){const gig=opts.find(o=>/1 Gig|1000 Mbps/i.test(o.label));await plan.selectOption((gig||opts.find(o=>o.value)).value);const summary=p.getByTestId('request-selected-plan-summary');await summary.waitFor();if(await summary.locator('.fin-request-plan-terms').count())throw Error('Expanded terms remain in selected plan');const logo=summary.locator('.fin-request-logo-tile');if(await logo.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(255, 255, 255)')throw Error('Logo tile lacks white background');}await capture(p,label+'-selected-plan');}await p.getByTestId('request-next').click();await capture(p,label+'-details');}
 for(const width of [320,390,1440]){await flow('checkout-provider-'+width,'/providers/metronet',(p,l)=>checkout(p,l,true),width);await flow('checkout-local-'+width,'/internet/oh/bridgetown',(p,l)=>checkout(p,l,true),width);}
 await flow('checkout-zip-390','/zip/45240',(p,l)=>checkout(p,l,true));
 await flow('navigation-390','/internet/oh',async(p,l)=>{const toggle=p.getByRole('button',{name:/menu|navigation/i}).first();await toggle.click();await capture(p,l+'-open');const cat=p.locator('#mobile-nav .fin-mobile-menu-trigger').filter({hasText:/^Internet$/}).first();await cat.click();await capture(p,l+'-internet-expanded');});
@@ -50,11 +50,14 @@ for(const width of [320,390,1440]){
   await p.getByRole('button',{name:/request service|get connected|request internet service/i}).first().click({timeout:10000});
   const d=p.getByTestId('online-request-dialog');await d.waitFor();
   const provider=p.getByTestId('request-provider'),next=p.getByTestId('request-next');
-  const choices=await provider.locator('option').evaluateAll(es=>es.filter(e=>e.value).map(e=>e.value));
+  const choices=await provider.locator('option').evaluateAll(es=>es.filter(e=>e.value&&e.value!=='__guided__').map(e=>e.value));
   if(choices.length<2)throw Error('Generic checkout must expose real provider preferences');
   if(await next.isEnabled())throw Error('An unselected generic request must require a choice');
-  await d.getByRole('button',{name:'Help me choose',exact:true}).click();
+  const disabledColor=await next.evaluate(e=>getComputedStyle(e).backgroundColor);
+  await capture(p,'dark-checkout-inactive-'+width);
+  await provider.selectOption('__guided__');
   if(!await next.isEnabled())throw Error('Guided choice must permit continuation');
+  if(await next.evaluate(e=>getComputedStyle(e).backgroundColor)===disabledColor)throw Error('Enabled Continue is not visually distinct');
   await capture(p,'guided-choice-'+width);
   await next.click();await p.getByTestId('request-step-person').waitFor();
   await capture(p,'guided-details-'+width);
@@ -74,7 +77,6 @@ for(const width of [320,390,1440]){
   await capture(p,'guided-review-'+width);
   await d.getByRole('button',{name:'Back',exact:true}).click();
   const back=p.getByRole('button',{name:'Back',exact:true});await back.click();
-  await d.getByRole('button',{name:'Choose a provider',exact:true}).click();
   await provider.selectOption(choices[0]);await capture(p,'explicit-provider-'+width);
   const dims=await d.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:document.documentElement.clientWidth}));
   if(dims.scrollWidth>dims.width+3||dims.left< -2||dims.right>dims.viewport+2)throw Error('Checkout still overflows '+JSON.stringify(dims));
@@ -269,8 +271,9 @@ for(const width of [320,390,1440]){
   await p.goto(base+'/providers/metronet',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
   await p.locator('#plans .fin-profile-plan-card:visible button').first().click();
   const d=p.getByTestId('online-request-dialog');await d.waitFor();
-  const style=await d.locator('.fin-request-choice button').evaluateAll(es=>es.map(e=>({background:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderTopWidth})));
-  if(style.some(x=>x.background!=='rgba(0, 0, 0, 0)'||x.border!=='0px'))throw Error('Choice controls still look like action buttons');
+  if(await d.locator('.fin-request-choice button').count())throw Error('Redundant choice controls remain');
+  if(!await d.locator('select[data-testid=request-provider] option[value=__guided__]').count())throw Error('Guided option missing');
+  if(await d.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(13, 27, 43)')throw Error('Dark checkout surface missing');
   if(await d.locator('ol li').evaluateAll(es=>es.some(e=>getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)')))throw Error('Progress looks like buttons');
   const plan=p.getByTestId('request-plan');const id=await plan.inputValue();if(!id)throw Error('Selected plan missing');
   await shot(p,'clean-checkout-plan-'+width);
