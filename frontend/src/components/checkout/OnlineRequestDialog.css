@@ -139,3 +139,32 @@
 }
 
 .fin-request-clean .fin-request-promo{color:#075d4e;font-weight:800}
+
+/* Final dark checkout: layered surfaces, recognizable fields, one clear action. */
+.fin-request-dialog.fin-request-night{color-scheme:dark;background:#0d1b2b;color:#f4f8fc;border-color:#3d5265;box-shadow:0 24px 75px #000a;scrollbar-color:#71879b #0d1b2b}
+.fin-request-night .text-ink,.fin-request-night .text-electric-deep,.fin-request-night h2,.fin-request-night .fin-request-step-title{color:#f4f8fc}
+.fin-request-night .text-slate,.fin-request-night .text-dim,.fin-request-night .text-muted-foreground{color:#bdcbd8}
+.fin-request-night label,.fin-request-night .fin-request-consent,.fin-request-night [data-testid=optional-services] label{color:#e5edf5}
+.fin-request-night .fin-request-progress li{background:transparent;color:#a9bbcb;border-bottom-color:#415365}
+.fin-request-night .fin-request-progress li[aria-current=step]{background:transparent;color:#a8f1d4;border-bottom-color:#6de2b7}
+.fin-request-night .fin-input,.fin-request-night select option{background-color:#24394e;color:#f7faff;border-color:#7890a6}
+.fin-request-night select.fin-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5e4ef' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.fin-request-night .fin-input:focus{background-color:#2b435a;border-color:#a8f1d4;outline:2px solid #a8f1d4}
+.fin-request-night .fin-input::placeholder{color:#b6c5d3}
+.fin-request-night .fin-request-plan-summary{background:#172c3e;border-block:1px solid #41586c;color:#f4f8fc}
+.fin-request-night .fin-request-plan-price{color:#a8f1d4}
+.fin-request-night .fin-request-plan-kicker,.fin-request-night .fin-request-plan-note{color:#bdcbd8}
+.fin-request-night .fin-request-promo{color:#a8f1d4}
+.fin-request-night .fin-request-guided-note,.fin-request-night .fin-request-verification-note{color:#bdcbd8}
+.fin-request-night .fin-request-actions{background:#0d1b2b;border-top-color:#415365;box-shadow:0 -7px 12px #0d1b2b}
+.fin-request-night .fin-request-actions .fin-btn-primary:disabled{background:#34485b;border:1px solid #52677a;color:#c0ccd7;opacity:1;box-shadow:none;cursor:not-allowed}
+.fin-request-night .fin-request-actions .fin-btn-primary:not(:disabled){background:#a8f1d4;border:1px solid #a8f1d4;color:#102d26;box-shadow:0 0 0 1px #a8f1d425;font-weight:800}
+.fin-request-night .fin-request-actions .fin-btn-primary:not(:disabled):hover{background:#d0ffe9;border-color:#d0ffe9;color:#102d26}
+.fin-request-night .fin-request-back,.fin-request-night .fin-request-external{color:#d7e4ef}
+.fin-request-night .fin-request-review,.fin-request-night .bg-ice,.fin-request-night .bg-mist,.fin-request-night .bg-white{background:#172c3e;color:#d7e4ef;border-color:#41586c}
+.fin-request-night [data-testid=optional-services]{background:transparent;border-color:#41586c}
+.fin-request-night .fin-request-logo-tile,.fin-request-night .fin-request-logo-tile.bg-white{background:#fff}
+.fin-request-night input[type=checkbox]{accent-color:#a8f1d4}
+.fin-request-night>button:last-child{background:transparent;color:#d7e4ef}
+.fin-request-night :is(button,a,input,select):focus-visible{outline-color:#a8f1d4}
+.fin-request-night [data-testid=request-error]{background:#42252e;color:#ffe2e7;border-color:#f29ba7}
