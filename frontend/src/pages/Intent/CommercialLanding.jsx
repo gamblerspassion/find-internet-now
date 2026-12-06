@@ -1,3 +1,4 @@
+import { usePromotion } from "@/components/providers/PromotionTerms";
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {LOCAL_GUIDE_PILOT} from '@/content/localGuidePilot.mjs';
 import {ShoppingDecisionLab} from './ShoppingDecisionLab';
@@ -25,11 +26,11 @@ const relatedName=p=>COMMERCIAL_LANDINGS[p.replace(/^\//,'')]?.title||({'/techno
 const formatDate=d=>new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 function Brand({p}){return <ProviderMark profile={{id:p.id,name:p.programName,logoUrl:cityProgramLogo({id:p.programId})}} size="hero"/>;}
 function CheckButton({p,onCheck}){return <button type="button" className="fin-guide-button" onClick={()=>onCheck(p)} aria-label={`Find ${p.programName} plans at your address`}>Find Plans <ArrowRight size={17} aria-hidden="true"/></button>;}
-function PlanCard({p,evidence,onCheck}){return <article className="fin-guide-plan" style={providerBrandCssVars(p.id)} data-testid={`guide-plan-${p.programId}`}>
+function PlanCard({p,evidence,onCheck}){const promo=usePromotion({programId:p.programId,speed:p.downloadMbps,eligible:p.programId!=="starlink"});return <article className="fin-guide-plan" style={providerBrandCssVars(p.id)} data-testid={`guide-plan-${p.programId}`}>
  <div className="fin-guide-brand"><Brand p={p}/><div><h3>{p.programName}</h3><p>{connectionLabel(p.connection)}</p></div></div>
  <div className="fin-guide-plan-metrics"><div><span>Published monthly price</span><strong>{currency(p.priceMonthly)}<small>/mo</small></strong></div><div><span>Advertised download</span><strong>{p.downloadMbps>0?fmtMbps(p.downloadMbps):'Varies'}</strong></div></div>
  <p className="fin-guide-plan-name">{p.shortName}</p><p className="fin-guide-price-context">{p.terms?.match(/auto\s*pay/i)?"AutoPay pricing · ":""}Eligible locations · {formatDate(p.checkedOn)}</p>{evidence&&<p className="fin-guide-verified"><Check size={16} aria-hidden="true"/>{evidence.headline}</p>}
- <details className="fin-guide-terms"><summary>Price &amp; offer terms <ChevronDown size={16} aria-hidden="true"/></summary><p>{p.terms}</p>{p.marketScope&&<p>{p.marketScope}</p>}{evidence&&<p>{evidence.conditions} <a href={evidence.sourceUrl}>Provider terms</a></p>}<a href={p.sourceUrl}>Price source · {formatDate(p.checkedOn)}</a></details>
+ <details className={`fin-guide-terms${promo?" fin-promo-inline":""}`}><summary>{promo?promo.label:"Price & offer terms"} <ChevronDown size={16} aria-hidden="true"/></summary><p>{p.terms}</p>{promo&&<p>{promo.terms} <a href={promo.sourceUrl}>Promotion terms</a></p>}{p.marketScope&&<p>{p.marketScope}</p>}{evidence&&<p>{evidence.conditions} <a href={evidence.sourceUrl}>Provider terms</a></p>}<a href={p.sourceUrl}>Price source · {formatDate(p.checkedOn)}</a></details>
  <div className="fin-guide-card-actions"><CheckButton p={p} onCheck={onCheck}/><Link to={`/providers/${p.id}`}>View provider</Link></div></article>;}
 function EvidenceCard({p,onCheck}){return <article className="fin-guide-plan fin-guide-evidence" style={providerBrandCssVars(p.id)} data-testid={`guide-evidence-${p.programId}`}><div className="fin-guide-brand"><Brand p={p}/><div><h3>{p.programName}</h3><p>{connectionLabel(p.connection)}</p></div></div><h4>{p.headline}</h4><p>{p.conditions}</p><a className="fin-guide-source" href={p.sourceUrl}>Provider terms · {formatDate(p.reviewedOn)}</a><div className="fin-guide-card-actions"><CheckButton p={p} onCheck={onCheck}/><Link to={`/providers/${p.id}`}>View provider</Link></div></article>;}
 function ResearchPanel({guide,heading}){
