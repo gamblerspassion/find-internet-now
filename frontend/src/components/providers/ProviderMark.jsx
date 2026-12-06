@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { TECH_META } from "@/config/technologies";
 import { providerLogoSources } from "@/data/providers/logoDev.mjs";
 
-export function ProviderMark({ profile, name, size = "md" }) {
+export function ProviderMark({ profile, name, size = "md", loading }) {
   const label = profile?.name || name || "?";
   const initials = label.replace(/[^A-Za-z0-9& ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
   const dim = size === "hero" ? "h-[60px] w-[104px] text-2xl" : size === "lg" ? "h-12 w-12 text-base" : size === "sm" ? "h-8 w-8 text-[11px]" : "h-10 w-10 text-sm";
@@ -18,7 +18,7 @@ export function ProviderMark({ profile, name, size = "md" }) {
   useEffect(()=>{const img=imageRef.current;if(src&&img?.complete&&img.naturalWidth===0)markFailed();},[key,src]); // eslint-disable-line react-hooks/exhaustive-deps
   if (src) return <img key={src} ref={imageRef} src={src} alt={`${label} logo`}
     className={`${dim} shrink-0 rounded-md border border-line bg-white object-contain p-0.5`}
-    loading={size === "hero" ? "eager" : "lazy"} decoding="async" referrerPolicy="strict-origin-when-cross-origin"
+    loading={loading || (size === "hero" ? "eager" : "lazy")} decoding="async" referrerPolicy="strict-origin-when-cross-origin"
     onError={markFailed}
     data-testid="provider-brand-logo" />;
   return (

@@ -1,0 +1,121 @@
+name: FIN isolated performance optimization
+on:
+  push:
+    branches: [fin-performance-audit-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      FIN_STATIC_DELIVERY: '0'
+      CONTEXT: deploy-preview
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+      BASE_SHA: 8a197ae75d9f53de2d9d54197c614f74a5767aa8
+      LIVE_URL: https://6b1557ba1a3217c221c04a4b--findinternetnow.netlify.app/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Lighthouse and browser
+        run: |
+          mkdir -p performance-evidence
+          npm install --prefix /tmp/fin-lighthouse --no-package-lock --no-audit --no-fund lighthouse@13.6.0
+          google-chrome --version
+          cat > /tmp/fin-lighthouse-run.sh <<'SH'
+          set -euo pipefail
+          label="$1"; url="$2"; repeats="$3"
+          export CHROME_PATH="$(command -v google-chrome)"
+          for device in mobile desktop; do
+            args=()
+            if [[ "$device" == desktop ]]; then args+=(--preset=desktop); fi
+            for i in $(seq 1 "$repeats"); do
+              /tmp/fin-lighthouse/node_modules/.bin/lighthouse "$url" "${args[@]}" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$PWD/performance-evidence/$label-$device-$i.json"
+            done
+          done
+          SH
+      - name: Baseline current deployed homepage
+        continue-on-error: true
+        run: |
+          curl -fsSL -D performance-evidence/live-document-headers.txt "$LIVE_URL" -o performance-evidence/live-document.html
+          bash /tmp/fin-lighthouse-run.sh live "$LIVE_URL" 2
+      - name: Install reproducible app dependencies
+        run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Build and measure unchanged production source on local pilot
+        run: |
+          git checkout "$BASE_SHA" -- frontend/scripts/install-static-hosting.mjs frontend/src/components/providers/ProviderMark.jsx frontend/src/pages/Home/Home.jsx
+          npm --prefix frontend run build:national > performance-evidence/baseline-build.log 2>&1
+          (cd frontend && exec node scripts/static-delivery-pilot.mjs --serve) > performance-evidence/baseline-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 120); do if curl -fsS http://127.0.0.1:4173/ -o /dev/null; then break; fi; kill -0 "$pid"; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ -o /dev/null
+          bash /tmp/fin-lighthouse-run.sh baseline http://127.0.0.1:4173/ 3
+      - name: Restore candidate and validate entire regression suite
+        run: |
+          git checkout "$GITHUB_SHA" -- frontend/scripts/install-static-hosting.mjs frontend/src/components/providers/ProviderMark.jsx frontend/src/pages/Home/Home.jsx
+          npm --prefix frontend test > performance-evidence/regression.log 2>&1 || { tail -n 50 performance-evidence/regression.log; exit 1; }
+          tail -n 10 performance-evidence/regression.log
+      - name: Build candidate, validate cache policy and compare identical local pilot
+        run: |
+          npm --prefix frontend run build:national > performance-evidence/candidate-build.log 2>&1
+          test -s frontend/build/_headers
+          cp frontend/build/_headers performance-evidence/candidate-headers.txt
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const lines=fs.readFileSync('frontend/build/_headers','utf8').trimEnd().split('\n');
+          assert.ok(lines.length>0&&lines.length%2===0);
+          for(let i=0;i<lines.length;i+=2){
+            assert.match(lines[i],/^\/static\/.*\.[a-f0-9]{8,}(?:\.chunk)?\.(?:js|css|woff2?|png|webp|jpg|svg)$/i);
+            assert.equal(lines[i+1],'  Cache-Control: public, max-age=31536000, immutable');
+            assert.ok(fs.existsSync('frontend/build'+lines[i]));
+          }
+          console.log('Validated fingerprint-only cache headers:',lines.length/2);
+          JS
+          (cd frontend && exec node scripts/static-delivery-pilot.mjs --serve) > performance-evidence/candidate-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 120); do if curl -fsS http://127.0.0.1:4173/ -o /dev/null; then break; fi; kill -0 "$pid"; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ -o /dev/null
+          bash /tmp/fin-lighthouse-run.sh candidate http://127.0.0.1:4173/ 3
+          npm install --prefix audit --no-package-lock --no-audit --no-fund playwright@1.58.2
+          (cd audit && npx playwright install --with-deps chromium)
+          node audit/fin-conversion-redesign-validation.mjs > performance-evidence/browser.log 2>&1 || { tail -n 80 performance-evidence/browser.log; exit 1; }
+      - name: Summarize exact measured diagnostics and comparable medians
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const dir='performance-evidence',rows=[];
+          for(const name of fs.readdirSync(dir).filter(x=>/^(live|baseline|candidate)-.*\.json$/.test(x))){
+            const r=JSON.parse(fs.readFileSync(dir+'/'+name)),a=r.audits;
+            const row={run:name,version:r.lighthouseVersion,url:r.finalDisplayedUrl,error:r.runtimeError||null,performance:r.categories?.performance?.score,accessibility:r.categories?.accessibility?.score,bestPractices:r.categories?.['best-practices']?.score,seo:r.categories?.seo?.score,metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>[k,a[k]?.numericValue])),diagnostics:Object.fromEntries(Object.entries(a).filter(([k])=>/lcp|unused-javascript|cache|image-delivery|render-block|long-tasks|duplicated-javascript/.test(k)).map(([k,v])=>[k,{displayValue:v.displayValue,score:v.score,details:v.details?.items?.slice(0,5)}]))};
+            rows.push(row);
+          }
+          const median=x=>x.length?x.sort((a,b)=>a-b)[Math.floor(x.length/2)]:null;
+          const summary={rows,medians:{}};
+          for(const group of ['live-mobile','live-desktop','baseline-mobile','baseline-desktop','candidate-mobile','candidate-desktop']){
+            const subset=rows.filter(x=>x.run.startsWith(group)&&!x.error);
+            summary.medians[group]={runs:subset.length,performance:median(subset.map(x=>x.performance).filter(Number.isFinite)),...Object.fromEntries(['largest-contentful-paint','total-blocking-time','cumulative-layout-shift','first-contentful-paint','speed-index'].map(k=>[k,median(subset.map(x=>x.metrics[k]).filter(Number.isFinite))]))};
+          }
+          fs.writeFileSync(dir+'/summary.json',JSON.stringify(summary,null,2));
+          console.log(JSON.stringify(summary.medians,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-performance-evidence
+          path: performance-evidence/
+          retention-days: 14
