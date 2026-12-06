@@ -64,9 +64,9 @@
   },
   "scripts": {
     "build:shopping-index": "node --experimental-strip-types scripts/build-local-shopping-index.mjs",
-    "prestart": "npm run build:shopping-index",
-    "prebuild": "node scripts/generate-favicons.mjs && npm run build:shopping-index",
-    "prebuild:spa": "node scripts/generate-favicons.mjs && node --experimental-strip-types scripts/build-local-shopping-index.mjs --allow-stash",
+    "prestart": "npm run build:shell-catalog && npm run build:shopping-index",
+    "prebuild": "npm run build:shell-catalog && node scripts/generate-favicons.mjs && npm run build:shopping-index",
+    "prebuild:spa": "npm run build:shell-catalog && node scripts/generate-favicons.mjs && node --experimental-strip-types scripts/build-local-shopping-index.mjs --allow-stash",
     "start": "craco start",
     "build": "craco build && node scripts/prerender.mjs",
     "build:spa": "craco build",
@@ -82,7 +82,11 @@
     "test:ui": "craco test",
     "audit:html": "node scripts/audit-rendered-html.mjs",
     "audit:crawl-inventory": "node scripts/audit-crawl-inventory.mjs",
-    "audit:release-ledger": "node scripts/build-current-release-ledger.mjs"
+    "audit:release-ledger": "node scripts/build-current-release-ledger.mjs",
+    "build:shell-catalog": "node --experimental-strip-types scripts/build-shell-catalog.mjs",
+    "prebuild:server": "npm run build:shell-catalog",
+    "pretest": "npm run build:shell-catalog",
+    "pretest:ui": "npm run build:shell-catalog"
   },
   "browserslist": {
     "production": [
