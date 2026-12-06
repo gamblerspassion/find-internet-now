@@ -1,3 +1,4 @@
+import { usePromotion } from "@/components/providers/PromotionTerms";
 import "./OnlineRequestDialog.css";
 import { verificationFollowUp } from "@/content/requestVerificationRequirements.mjs";
 import { ProviderMark } from "@/components/providers/ProviderMark";
@@ -78,6 +79,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     ]),selectedTechnology);
   },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology]);
   const selected=plans.find(p=>p.planId===form.planId)||null;
+  const selectedPromo=usePromotion({programId:selected?.programId,speed:selected?.downloadMbps,state:form.state,eligible:Boolean(selected&&!selected.isHistoricalExample&&!selected.isDemo&&selected.programId!=="starlink")});
   // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
   const verificationNote=verificationFollowUp(selected?.programId||initialProgram,selectedProviderId);
@@ -153,7 +155,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
               {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.isHistoricalExample ? ` — previously advertised ${customerPlanPrice(p.priceMonthly)}` : p.marketSpecificPromotion ? ` — select-market offer ${customerPlanPrice(p.priceMonthly)}` : ` — ${customerPlanPrice(p.priceMonthly)}`}</option>)}
             </select>
           </label>:null}
-          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><div className="fin-request-logo-tile"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><div><span className="fin-request-plan-kicker">Selected plan</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong></div>}
+          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary"><div className="fin-request-logo-tile"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><div><span className={`fin-request-plan-kicker${selectedPromo?" fin-request-promo":""}`}>{selectedPromo?.label||"Selected plan"}</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong></div>}
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
@@ -188,6 +190,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <p><strong>Provider:</strong> {selectedProviderName}</p>
             <p><strong>Plan:</strong> {selected?.name||"Request a recommendation"}</p>
             {selected && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>{selected.isHistoricalExample?"Previously advertised price:":"Plan price:"}</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
+            {selectedPromo&&<p className="text-xs leading-relaxed"><strong>{selectedPromo.headline}:</strong> {selectedPromo.terms}</p>}
             {selected && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
             <p><strong>Name:</strong> {contactName}</p>
             <p><strong>Contact:</strong> {form.phone} · {form.email}</p>
