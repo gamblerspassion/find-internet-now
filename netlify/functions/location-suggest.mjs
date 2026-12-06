@@ -16,7 +16,14 @@ export function normalizeAddressFeatures(features,query=''){
  }
  return rows;
 }
-export async function handler(event){
+/** Ranking hint only; never use a bounding box or the server's IP. */
+export function addressProximity(input,geo){
+ const valid=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&Math.abs(v[0])<=180&&Math.abs(v[1])<=90;
+ if(valid(input?.proximity))return input.proximity.map(n=>Math.round(n*100)/100).join(',');
+ if(geo?.country?.code==='US'&&valid([geo.longitude,geo.latitude]))return [geo.longitude,geo.latitude].map(n=>Math.round(n*10)/10).join(',');
+ return null;
+}
+export async function handler(event,context={}){
  if(event.httpMethod!=='POST')return json(405,{suggestions:[]});
  const origin=event.headers?.origin||event.headers?.Origin||'',host=event.headers?.host||event.headers?.Host||'';
  if(origin&&host){try{if(new URL(origin).host.toLowerCase()!==host.toLowerCase())return json(403,{suggestions:[]});}catch{return json(403,{suggestions:[]});}}
@@ -28,6 +35,8 @@ export async function handler(event){
  if(!token.startsWith('pk.'))return json(503,{suggestions:[]});
  const url=new URL('https://api.mapbox.com/search/geocode/v6/forward');
  for(const [k,v] of Object.entries({q,country:'us',types:'address',autocomplete:'true',limit:'6',language:'en',access_token:token}))url.searchParams.set(k,v);
+ const proximity=addressProximity(input,context.geo);
+ if(proximity)url.searchParams.set('proximity',proximity);
  try{
   const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4500),redirect:'error'});
   if(!r.ok)return json(r.status===429?429:503,{suggestions:[]});
