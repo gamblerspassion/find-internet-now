@@ -1,0 +1,35 @@
+name: Inspect actual autocomplete deployment endpoints
+on:
+  push:
+    branches: [fin-autocomplete-live-diagnostics-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe production and exact preview endpoint
+        run: |
+          node --input-type=module <<'JS'
+          const origins=['https://findinternetnow.netlify.app','https://deploy-preview-7--findinternetnow.netlify.app','https://6b15d9a982ca576f8b3afd1c--findinternetnow.netlify.app'];
+          for(const origin of origins){
+            const html=await fetch(origin+'/zip/45240');const text=await html.text();console.log(origin,'HTML',html.status,text.match(/data-search-ui="([^"]+)"/)?.[1]);
+            for(const query of ['801 P','801 Pl','801 Plu','801 Plum Street']){
+              try{
+                const start=Date.now();
+                const r=await fetch(origin+'/.netlify/functions/location-suggest',{method:'POST',headers:{'Content-Type':'application/json','Origin':origin},body:JSON.stringify({query,proximity:[-84.51,39.1]}),signal:AbortSignal.timeout(10000)});
+                const raw=await r.text();let body;try{body=JSON.parse(raw)}catch{}
+                console.log(origin,query,'HTTP',r.status,'ms',Date.now()-start,'count',body?.suggestions?.length??'non-JSON','sample',body?.suggestions?.slice(0,2).map(v=>v.label).join(' | ')||raw.slice(0,100));
+              }catch(e){console.log(origin,query,String(e))}
+            }
+          }
+          JS
+      - run: npm install --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - run: /tmp/fin-browser/node_modules/.bin/playwright install --with-deps firefox
+      - name: Test exact published preview with real browser and API
+        run: |
+          export FIN_SEARCH_TEST_ORIGIN=https://6b15d9a982ca576f8b3afd1c--findinternetnow.netlify.app
+          export CHROME_PATH="$(command -v google-chrome)"
+          node audit/fin-adaptive-autocomplete.cjs
