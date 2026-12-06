@@ -13,6 +13,7 @@ import { shoppingSearchDestination } from "@/content/shoppingSearchDestination.m
 import { cityFirstZipMapDestination } from "@/content/cityFirstMapRouting.mjs";
 import { getDraftCitySuggestions } from "@/data/adapters/locationDiscoveryAdapter.mjs";
 import { rankLocationSuggestions, unambiguousLocation } from "@/content/locationDiscovery.mjs";
+import { createAddressSuggestionQueue, eligibleAddressPrefix } from "@/content/addressSuggestionQueue.mjs";
 import { retainedSearchSuggestions } from "@/content/retainedSearchSuggestions.mjs";
 import { namedAreaSearchSuggestions } from "@/data/adapters/namedAreaSearchAdapter.mjs";
 
@@ -33,7 +34,7 @@ async function collectSuggestions(q, preferredState, signal) {
 const lookupError = q => ({query:q.trim(),status:"error",suggestions:[],message:"Location search is temporarily unavailable."});
 
 /** Address / ZIP / city / state search with a structured suggestion panel. */
-export function LocationSearch({ variant = "hero", placeholder = "Enter your address or ZIP code", buttonLabel = "Find Internet", onSelect, autoFocus = false, testPrefix = "search", defaultValue = "", preferredProvider = "", preferredProviderName = "", preferredState = "" }) {
+export function LocationSearch({ variant = "hero", placeholder = "Enter your address or ZIP code", buttonLabel = "Find Internet", onSelect, autoFocus = false, testPrefix = "search", defaultValue = "", preferredProvider = "", preferredProviderName = "", preferredState = "", preferredCenter = null }) {
   const [q, setQ] = useState(defaultValue);
   const [res, setRes] = useState(null);
   const [submitted, setSubmitted] = useState(false);
@@ -49,36 +50,70 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const wrap = useRef(null);
   const reqId = useRef(0);
   const selectionEpoch = useRef(0);
+  const typedQuery = useRef(defaultValue);
+  const addressQueue = useRef(null);
+  const centerKey = Array.isArray(preferredCenter) && preferredCenter.length===2 && preferredCenter.every(Number.isFinite) ? preferredCenter.join(",") : "";
   // Invalidate the latest asynchronous requests on unmount, not the epoch captured at mount.
   const invalidateRequests = useCallback(() => { ++selectionEpoch.current; ++reqId.current; }, []);
   useEffect(() => invalidateRequests, [invalidateRequests]);
   const resolvedAddress = useRef("");
   const invalidateSuggestionRequest = useCallback((id) => { if (reqId.current === id) ++reqId.current; }, []);
 
+  // Independent address pipeline: first street letter starts immediately, then
+  // intermediate responses can appear while the visitor is still typing.
+  useEffect(() => {
+    const proximity = centerKey ? centerKey.split(",").map(Number) : null;
+    const queue = createAddressSuggestionQueue({
+      request: async (query,signal) => {
+        const [addresses,local] = await Promise.all([
+          suggestStreetAddresses(query,signal,proximity),
+          extractSearchZip(query) ? searchLocations(query).catch(()=>null) : Promise.resolve(null)
+        ]);
+        return [...addresses,...(local?.suggestions||[])];
+      },
+      onResult: (query,_latest,rows) => {
+        const current = typedQuery.current.trim();
+        if(!eligibleAddressPrefix(current))return;
+        if(query===current){
+          setRes({query,status:rows.length?"matches":"no_match",suggestions:rows});
+          setActive(-1);
+          if(rows.length){setLastMatches(rows);setPanelStarted(true);}
+          setLoading(false);
+        }else if(current.toLowerCase().startsWith(query.toLowerCase())){
+          const compatible=retainedSearchSuggestions(rows,current);
+          if(compatible.length){setLastMatches(compatible);setPanelStarted(true);setActive(-1);}
+        }
+      }
+    });
+    addressQueue.current=queue;
+    return ()=>{queue.cancel();if(addressQueue.current===queue)addressQueue.current=null;};
+  }, [centerKey, location.pathname]);
+
   useEffect(() => {
     const id = ++reqId.current;
-    if (!q.trim()) { setRes(null); setLastMatches([]); setPanelStarted(false); setLoading(false); return undefined; }
+    if (!q.trim()) { addressQueue.current?.cancel(); setRes(null); setLastMatches([]); setPanelStarted(false); setLoading(false); return undefined; }
     setLoading(true);
+    if(eligibleAddressPrefix(q)){addressQueue.current?.enqueue(q.trim());return undefined;}
+    addressQueue.current?.cancel();
     const controller=new AbortController();
-    const streetQuery=looksLikeAddress(q);
     const t = setTimeout(() => {
       collectSuggestions(q,preferredState,controller.signal)
         .then(result => {if(id === reqId.current){setRes(result);setActive(-1);if(result.suggestions?.length){setLastMatches(result.suggestions);setPanelStarted(true);}}})
         .catch(() => id === reqId.current && setRes(lookupError(q)))
         .finally(() => id === reqId.current && setLoading(false));
-    }, streetQuery ? 350 : 140);
+    }, 80);
     return () => {clearTimeout(t); controller.abort(); invalidateSuggestionRequest(id);};
   }, [q,preferredState,invalidateSuggestionRequest]);
 
   useEffect(() => {
-    const close = (e) => {if(wrap.current && !wrap.current.contains(e.target)){setOpen(false);setPanelStarted(false);setActive(-1);}};
+    const close = (e) => {if(wrap.current && !wrap.current.contains(e.target)){addressQueue.current?.cancel();setLoading(false);setOpen(false);setPanelStarted(false);setActive(-1);}};
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
   const choose = async (s) => {
     const chosen = ++selectionEpoch.current;
-    ++reqId.current; setResolving(false); setLoading(false);
+    ++reqId.current; addressQueue.current?.cancel(); setResolving(false); setLoading(false);
     const fromAddressEntry = Boolean(resolvedAddress.current && s.zip);
     // A multi-match address suggestion must retain its original typed address.
     // The choice is ZIP-bound and held only in memory for the existing request form.
@@ -88,7 +123,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     setOpen(false);
     setPanelStarted(false); setLastMatches([]);
     setSubmitted(false);
-    setQ(s.kind === "zip" ? s.label : s.label);
+    typedQuery.current=s.label; setQ(s.label);
     const sourceParams = new URLSearchParams(location.search);
     const intent = sourceParams.get("intent") || (["moving","lower-bill","disconnected"].includes(location.pathname.slice(1)) ? location.pathname.slice(1) : "");
     if (onSelect) onSelect(fromAddressEntry ? {...s, addressSearch:true} : s);
@@ -112,7 +147,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const selectSuggestion = async (s) => {
     if(s.autocompleteSource!=="mapbox")return choose(s);
     const id=++reqId.current;
-    setLoading(false);setResolving(true);setOpen(false);
+    addressQueue.current?.cancel();setLoading(false);setResolving(true);setOpen(false);
     try{
       // A user-selected address is resolved independently; Mapbox results never
       // become FCC availability evidence or replace the existing map/geocoder.
@@ -137,6 +172,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     const highlighted=active>=0&&displayedSuggestions[active]&&isSelectable(displayedSuggestions[active])?displayedSuggestions[active]:null;
     if(highlighted)return selectSuggestion(highlighted);
     if (looksLikeAddress(q)) {
+      addressQueue.current?.cancel();
       resolvedAddress.current = "";
       const addressRequestId=++reqId.current; setLoading(false);
       setResolving(true);
@@ -202,7 +238,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     const selectable = displayedSuggestions.map((s,i)=>isSelectable(s)?i:-1).filter(i=>i>=0);
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive(a=>selectable.find(i=>i>a) ?? a); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive(a=>[...selectable].reverse().find(i=>i<a) ?? -1); }
-    else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false);setPanelStarted(false);setActive(-1); }
+    else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); addressQueue.current?.cancel();setLoading(false);setOpen(false);setPanelStarted(false);setActive(-1); }
   };
 
   const hero = variant === "hero";
@@ -226,15 +262,15 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       : "No matching location. Check your address, city or ZIP code."
     : "";
   return (
-    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="atomic-suggestions-v5">
+    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="progressive-suggestions-v6">
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
           <input
             value={q}
-            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim()){setRes(null);setLastMatches([]);setPanelStarted(false);} setQ(e.target.value); if(e.target.value.trim() && showPanel)setPanelStarted(true); setOpen(true); setActive(-1); }}
-            onFocus={() => {setOpen(true);if(suggestions.length)setPanelStarted(true);}}
+            onChange={(e) => { typedQuery.current=e.target.value; ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim()){setRes(null);setLastMatches([]);setPanelStarted(false);} setQ(e.target.value); if(e.target.value.trim() && showPanel)setPanelStarted(true); setOpen(true); setActive(-1); }}
+            onFocus={() => {setOpen(true);if(suggestions.length)setPanelStarted(true);if(eligibleAddressPrefix(q)&&!currentResult){setLoading(true);addressQueue.current?.enqueue(q.trim());}}}
             onKeyDown={onKey}
             autoFocus={autoFocus}
             placeholder={placeholder}
