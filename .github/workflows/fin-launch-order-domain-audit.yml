@@ -1,0 +1,51 @@
+name: Phase 1 order safety and Phase 2 domain preflight
+on:
+  push:
+    branches: [fin-launch-order-domain-audit-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  live_readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: DNS and HTTPS readback
+        run: |
+          for host in findinternetnow.com www.findinternetnow.com; do
+            echo "DNS $host"
+            getent ahostsv4 "$host" || true
+            for path in / /zip/45240 /robots.txt; do
+              echo "URL https://$host$path"
+              curl -sSL --max-time 15 -D /tmp/headers -o /tmp/body -w '%{http_code} %{url_effective} SSL:%{ssl_verify_result}\n' "https://$host$path" || continue
+              grep -iE '^(server:|x-nf-request-id:|x-robots-tag:|location:)' /tmp/headers || true
+              if [[ "$path" == /robots.txt ]]; then head -c 200 /tmp/body; echo; else grep -oE 'data-search-ui="[^"]*"|<link rel="canonical"[^>]*>|<meta name="robots"[^>]*>' /tmp/body | sort -u | head -8 || true; fi
+            done
+          done
+      - name: Verify actual production order and inquiry rejection contracts without sending a lead
+        run: |
+          node --input-type=module <<'JS'
+          const origin='https://findinternetnow.netlify.app';
+          for(const endpoint of ['/api/order-request','/.netlify/functions/order-request','/api/internet-inquiry','/.netlify/functions/internet-inquiry']){
+            for(const [name,method,headers,body,expected] of [
+              ['wrong-method','GET',{},undefined,405],
+              ['wrong-origin','POST',{'Origin':'https://invalid.example','Content-Type':'application/json'},'{}',403],
+              ['invalid-empty-payload','POST',{'Origin':origin,'Content-Type':'application/json'},'{}',400],
+              ['honeypot','POST',{'Origin':origin,'Content-Type':'application/json'},JSON.stringify({website:'audit-rejection-check'}),400]
+            ]){
+              const r=await fetch(origin+endpoint,{method,headers,body,redirect:'manual',signal:AbortSignal.timeout(15000)});
+              console.log('ORDER_SAFETY',endpoint,name,r.status,'expected',expected);
+              if(r.status!==expected)throw Error('Unexpected rejection result '+endpoint+' '+name);
+            }
+          }
+          JS
+  local_order_contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Controlled order handler and optional service contracts
+        working-directory: frontend
+        run: node --experimental-strip-types --test tests/order-request.test.mjs tests/optional-service-order-flow.test.mjs
