@@ -1,0 +1,63 @@
+name: FIN hero artwork compression evidence (no deployment)
+on:
+  push:
+    branches: [fin-hero-compression-study-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: frontend/public/images
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 numpy==2.2.6 scikit-image==0.25.2
+      - name: Compare existing art against same-size WebP candidates
+        run: |
+          mkdir -p hero-evidence
+          python - <<'PY'
+          from PIL import Image, ImageChops
+          from skimage.metrics import structural_similarity, peak_signal_noise_ratio
+          from pathlib import Path
+          import numpy as np, json, hashlib
+          root=Path('frontend/public/images')
+          out=Path('hero-evidence')
+          rows=[]
+          for src in sorted(root.glob('national-network-hero*.webp')):
+              original=Image.open(src).convert('RGB')
+              original.save(out/(src.stem+'-original.png'))
+              a=np.array(original)
+              tested=[]
+              for quality in [90,85,80,75,70,65,60]:
+                  dst=out/(src.stem+f'-q{quality}.webp')
+                  original.save(dst,'WEBP',quality=quality,method=6,exact=True)
+                  with Image.open(dst) as im:
+                      assert im.size==original.size
+                      b=np.array(im.convert('RGB'))
+                  s=float(structural_similarity(a,b,channel_axis=2,data_range=255))
+                  psnr=float(peak_signal_noise_ratio(a,b,data_range=255))
+                  row={'quality':quality,'bytes':dst.stat().st_size,'ssim':round(s,6),'psnr':round(psnr,3),'savings_pct':round(100*(1-dst.stat().st_size/src.stat().st_size),2)}
+                  tested.append(row)
+              qualified=[r for r in tested if r['ssim']>=0.985 and r['psnr']>=35 and r['savings_pct']>=10]
+              chosen=min(qualified,key=lambda r:r['bytes']) if qualified else None
+              rows.append({'asset':src.name,'size':original.size,'original_bytes':src.stat().st_size,'sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'candidates':tested,'suggested':chosen})
+              if chosen:
+                  candidate=Image.open(out/(src.stem+f"-q{chosen['quality']}.webp")).convert('RGB')
+                  panel=Image.new('RGB',(original.width*2,original.height))
+                  panel.paste(original,(0,0));panel.paste(candidate,(original.width,0))
+                  panel.save(out/(src.stem+'-side-by-side.png'))
+          assert len(rows)==7, f'Unexpected hero variant inventory: {len(rows)}'
+          (out/'comparison.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps([{k:r[k] for k in ['asset','size','original_bytes','suggested']} for r in rows],indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-hero-compression-evidence
+          path: hero-evidence/
+          retention-days: 14
