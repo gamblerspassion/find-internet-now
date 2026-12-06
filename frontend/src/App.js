@@ -1,11 +1,7 @@
-import {TOOL_PATHS} from "@/content/consumerTools.mjs";
-import {STUDY_PATHS} from "@/content/originalBroadbandStudies.mjs";
+import {TOOL_PATHS,STUDY_PATHS,COMMERCIAL_SLUGS,PROVIDER_EXPANSION_PATHS,INFO_SLUGS} from "@/content/generatedShellCatalog.mjs";
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { MainLayout } from "@/layouts/MainLayout";
-import { COMMERCIAL_LANDINGS } from "@/content/commercialLandingPages.mjs";
-import {PROVIDER_EXPANSION_PATHS} from "@/content/providerExpansion.mjs";
-import { INFO_PAGES } from "@/content/editorial";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -23,7 +19,7 @@ export default function App({ pages }) {
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="find" element={<ExplorePage mode="find" />} />
-          {Object.keys(COMMERCIAL_LANDINGS).map(intent=><Route key={intent} path={intent} element={<IntentPage intent={intent}/>}/>)}
+          {COMMERCIAL_SLUGS.map(intent=><Route key={intent} path={intent} element={<IntentPage intent={intent}/>}/>)}
           <Route path="moving" element={<IntentPage intent="moving" />} />
           <Route path="lower-bill" element={<IntentPage intent="lower-bill" />} />
           <Route path="disconnected" element={<IntentPage intent="disconnected" />} />
@@ -45,7 +41,7 @@ export default function App({ pages }) {
           <Route path="research/:slug" element={<ResearchArticle />} />
           <Route path="technology" element={<TechIndex />} />
           <Route path="technology/:tech" element={<TechGuide />} />
-          {Object.keys(INFO_PAGES).map((slug) => <Route key={slug} path={slug} element={<InfoPage slug={slug} />} />)}
+          {INFO_SLUGS.map((slug) => <Route key={slug} path={slug} element={<InfoPage slug={slug} />} />)}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
