@@ -1,0 +1,25 @@
+name: Custom domain launch readback
+on:
+  push:
+    branches: [fin-launch-readiness-2026-12-06]
+    paths: [.github/workflows/fin-custom-domain-readback.yml]
+permissions:
+  contents: read
+jobs:
+  domain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify DNS, HTTPS, canonical URLs and crawl protection
+        run: |
+          for host in findinternetnow.com www.findinternetnow.com; do
+            echo "DNS $host"
+            getent ahostsv4 "$host" || true
+            for path in / /zip/45240 /robots.txt /sitemap.xml; do
+              url="https://$host$path"
+              echo "URL $url"
+              curl -sSL --max-time 20 -D /tmp/headers -o /tmp/body -w '%{http_code} %{url_effective} SSL:%{ssl_verify_result}\n' "$url" || continue
+              grep -iE '^(server:|x-nf-request-id:|x-robots-tag:|location:)' /tmp/headers || true
+              if [[ "$path" == /robots.txt ]]; then head -c 300 /tmp/body; echo; else grep -oE 'data-search-ui="[^"]*"|<link rel="canonical"[^>]*>|<meta name="robots"[^>]*>' /tmp/body | sort -u | head -8 || true; fi
+            done
+          done
