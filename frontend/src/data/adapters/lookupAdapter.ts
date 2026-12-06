@@ -99,11 +99,25 @@ export async function resolveAddressToZip(raw: string): Promise<SearchResult> {
 }
 
 /** Street-only autocomplete, with the local postal inventory as the routing authority. */
-export async function suggestStreetAddresses(raw: string, signal?: AbortSignal): Promise<LocationSuggestion[]> {
+/** Reuse the existing national inventory; do not fetch location on page load. */
+export async function searchRouteContext(pathname: string): Promise<{center?: [number,number],state?:string}> {
+ const zip=pathname.match(/^\/zip\/(\d{5})(?:\/|$)/)?.[1];
+ const city=pathname.match(/^\/internet\/([a-z]{2})\/([^/]+)(?:\/|$)/i);
+ const state=pathname.match(/^\/internet\/([a-z]{2})(?:\/|$)/i)?.[1]?.toUpperCase();
+ if(!zip&&!city)return state?{state}:{};
+ try {
+  const idx=await getLookupIndex();
+  if(zip){const row=locationSearchIndex(idx.zips).byZip.get(zip);return row?{center:row.center||undefined,state:row.state}:{};}
+  const rows=idx.zips.filter(z=>z.state===state&&slugify(z.city)===city?.[2]&&z.center);
+  if(rows.length){const center:[number,number]=[rows.reduce((n,z)=>n+z.center![0],0)/rows.length,rows.reduce((n,z)=>n+z.center![1],0)/rows.length];return {center,state};}
+ }catch{}
+ return state?{state}:{};
+}
+export async function suggestStreetAddresses(raw: string, signal?: AbortSignal, center?: [number,number]): Promise<LocationSuggestion[]> {
  const query=raw.trim();
  if(query.length<7||!looksLikeAddress(query))return [];
  try{
-  const r=await fetch('/.netlify/functions/location-suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query}),signal:signal||AbortSignal.timeout(6000),cache:'no-store'});
+  const r=await fetch('/.netlify/functions/location-suggest-context',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query, ...(center?{proximity:center}:{})}),signal:signal||AbortSignal.timeout(6000),cache:'no-store'});
   if(!r.ok)return [];
   const body=await r.json();
   const lookup=await getLookupIndex();
