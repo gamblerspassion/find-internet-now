@@ -15,7 +15,7 @@ import { cityProgramLogo, cityPriceParts } from '@/content/cityOfferBranding.mjs
 /** Displays actual city commercial programs, including single-program markets,
  * separate AT&T Fiber vs Internet Air, and Starlink's tracked handoff.
  */
-export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId, locationControl = null, disclosure = null }) {
+export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId, locationControl = null }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const filters = availableCityOfferFilters(programs);
   const activeCategory = filters.some(f => f.id === activeFilter) ? activeFilter : 'all';
@@ -30,7 +30,6 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
       </div>
       {locationControl}
     </div>
-    {disclosure}
     {showFilters && filters.length > 0 && <div className="fin-city-offer-filters" role="group" aria-label="Filter internet options by connection type" data-testid="city-hero-tech-filters">
       {filters.map(filter => <button type="button" key={filter.id}
         onClick={() => { setActiveFilter(filter.id); shopEvent('city_offer_filter', {category: filter.id, page:'city-hero'}); }} aria-pressed={activeCategory === filter.id}
