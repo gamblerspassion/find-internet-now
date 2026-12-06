@@ -1,3 +1,4 @@
+import { providerShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { usePromotion } from "@/components/providers/PromotionTerms";
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {expansionDirectoryPath,serviceLinks,BRAND_EXPANSION_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
@@ -215,7 +216,7 @@ export function ProviderPage() {
   ]];
   return (
     <>
-      <Seo title={`${profile.name} Internet Plans, Prices & Availability`} description={providerEvidenceMeta(profile,fullMarket,providerInsight)} path={`/providers/${profile.id}`} jsonLd={[ld.breadcrumbs(crumbs), ld.faq(faqs.map(([q,a]) => ({q,a})))]} noindex={!isConsumerProviderIndexEligible(profile)} />
+      <Seo shopping={partnerProgram?.featuredInSearch?providerShoppingMeta(profile.name,currentExamples):null} title={`${profile.name} Internet Plans, Prices & Availability`} description={providerEvidenceMeta(profile,fullMarket,providerInsight)} path={`/providers/${profile.id}`} jsonLd={[ld.breadcrumbs(crumbs), ld.faq(faqs.map(([q,a]) => ({q,a})))]} noindex={!isConsumerProviderIndexEligible(profile)} />
       <section className="fin-provider-hero fin-provider-profile-hero fin-provider-sales-hero" style={presentation.style} data-brand={profile.id} data-tone={presentation.mode} data-testid="provider-hero">
         <div className="fin-container fin-profile-wrap">
           <div className="fin-profile-breadcrumb"><Breadcrumbs items={crumbs} /></div>

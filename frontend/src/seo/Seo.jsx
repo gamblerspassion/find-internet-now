@@ -18,7 +18,7 @@ function setMeta(attr, key, content) {
   el.setAttribute("content", content);
 }
 
-export function Seo({ title, description, path, jsonLd = [], noindex = false }) {
+export function Seo({ title, description, path, jsonLd = [], noindex = false, shopping = null }) {
   const collector = useContext(HeadContext);
   const decision = publicationPolicy(path || "/", noindex);
   const origin = canonicalOrigin(siteConfig.siteUrl);
@@ -26,7 +26,8 @@ export function Seo({ title, description, path, jsonLd = [], noindex = false }) 
   // A new domain is not an index-approved production release until the owner
   // sets a real canonical origin AND explicitly promotes the editorial pilot.
   const blocked = noindex || !canonical || siteConfig.seoIndexMode !== "public" || decision.noindex;
-  const fullTitle = title.includes("Find Internet Now") ? title : `${title} | Find Internet Now`;
+  const fullTitle = shopping?.title || (title.includes("Find Internet Now") ? title : `${title} | Find Internet Now`);
+  description = shopping?.description || description;
   if (collector) Object.assign(collector, { title: fullTitle, description, canonical, noindex: blocked });
 
   useEffect(() => {

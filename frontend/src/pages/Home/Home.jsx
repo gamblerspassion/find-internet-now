@@ -1,3 +1,4 @@
+import { nationalShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, ArrowRight, Layers3, MapPinned, ShieldCheck, Wifi, Zap, Tag, Globe, Home as HomeIcon, Smartphone } from "lucide-react";
@@ -139,7 +140,7 @@ export default function Home() {
   const articles = data.articles || [];
   return (
     <>
-      <Seo title="Internet Providers Near Me | Compare Home Internet & WiFi" description="Compare home internet and WiFi providers near you. Search by address or ZIP code, compare plans and prices, and request service." path="/" jsonLd={[ld.website(), ld.faq(HOME_FAQS)]} />
+      <Seo shopping={nationalShoppingMeta()} title="Internet Providers Near Me | Compare Home Internet & WiFi" description="Compare home internet and WiFi providers near you. Search by address or ZIP code, compare plans and prices, and request service." path="/" jsonLd={[ld.website(), ld.faq(HOME_FAQS)]} />
       <HomeHero />
       <IntentStrip />
       <Section id="providers" eyebrow="01 · Internet providers" title="Explore internet providers" lede="Choose a provider or search your address to see local options." className="!py-9 sm:!py-16" aside={<Link to="/providers" className="fin-btn-secondary" data-testid="home-all-providers">All providers</Link>}>

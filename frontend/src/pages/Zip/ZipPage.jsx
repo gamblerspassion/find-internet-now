@@ -1,3 +1,4 @@
+import { zipShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { LocalProviderCompare,LocalShoppingSummary } from "@/components/providers/LocalShoppingControls";
 import { phase4DestinationLinks } from "@/content/phase4ZipTransfer.mjs";
 import { GeographicDestinationLinks } from "@/components/research/GeographicDestinationLinks";
@@ -99,7 +100,7 @@ function MarketView({ market, offers, registry, blueprint, commercialCandidates,
   };
   return (
     <SelectionProvider zip={market.zip} initialProviderId={preselected?.providerId} routeKey={`${market.zip}:${requestedBrand}`} explicitSelection={Boolean(matchingRequested)}>
-      <Seo title={market.seo.title} description={evidenceDescription} path={market.seo.canonicalPath} jsonLd={[ld.breadcrumbs(crumbs), ld.faq([...market.research.faqs, ...marketFAQs(blueprint, market)])]} noindex={zipDisposition?.seoRole !== "INDEPENDENT_ZIP_DETAIL" || !isZipIndexEligible(market, shoppingIntelligence, editorialDecision)} />
+      <Seo shopping={zipShoppingMeta(market,options)} title={market.seo.title} description={evidenceDescription} path={market.seo.canonicalPath} jsonLd={[ld.breadcrumbs(crumbs), ld.faq([...market.research.faqs, ...marketFAQs(blueprint, market)])]} noindex={zipDisposition?.seoRole !== "INDEPENDENT_ZIP_DETAIL" || !isZipIndexEligible(market, shoppingIntelligence, editorialDecision)} />
       <ZipHero market={market} offers={offers} options={options} geographicLookup={geographicLookup} featured={featured} crumbs={crumbs} onCheck={onCheck} commercialCandidates={commercialCandidates} onInquiry={onCandidateCheck} localInsight={editorialIntro} requestedBrand={needsRequestedAction ? scopedBrand : ""} requestedProviderName={requestedProviderName} requestedProviderActionId={matchingRequested?.providerId || scopedBrand} />
       <LocalShoppingSummary options={options} place={market.areaLabel}/>
       <LocalProviderCompare key={market.zip} options={options} place={market.areaLabel} zip={market.zip} state={market.state} intent={requestedIntent} onCheck={onCheck}/>

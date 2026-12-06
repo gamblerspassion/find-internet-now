@@ -1,3 +1,4 @@
+import { comparisonShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {PRODUCT_COMPARISON_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
 import { planComparisonFacts } from "@/content/providerCommercePresentation.mjs";
@@ -216,7 +217,7 @@ export default function ComparePage() {
   const requestOffer=choice?providerPageRequestOffer(choice.id,choice.name,choicePlans):null;
   const crumbs=[{label:'Home',href:'/'},{label:'Compare',href:'/compare'},...(pa&&pb?[{label:title,href:canonical}]:[])];
   return <>
-    <Seo title={pa&&pb?`${pa.name} vs ${pb.name}: Plans, Prices & Availability`:'Compare Internet Providers'}
+    <Seo shopping={comparisonShoppingMeta(pa?.name,pb?.name,aPlans,bPlans)} title={pa&&pb?`${pa.name} vs ${pb.name}: Plans, Prices & Availability`:'Compare Internet Providers'}
       description={pa&&pb?comparisonEvidenceMeta(pa,pb,sharedCount):'Compare popular home internet providers side by side. Review plans, starting prices, technology and options near your address.'}
       path={canonical} noindex={!indexEligible}
       jsonLd={[ld.breadcrumbs(crumbs),ld.faq(faqs.map(([q,a])=>({q,a})))]} />

@@ -1,3 +1,4 @@
+import { providerAreaShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -60,7 +61,7 @@ export default function ProviderCityPage() {
   const offer=regionalRequestOffer(r.brand_id,r.brand_name,displayPlans,{programIds:localPrograms.map(p=>p.id),technologies:types,zips});
   const faqs=localShoppingFaqData(area,r.brand_name);
   return <>
-    <Seo title={`${r.brand_name} Internet in ${area} — Coverage & Availability`}
+    <Seo shopping={localPrograms.length?providerAreaShoppingMeta(r.brand_name,area,localPrograms,r.state):null} title={`${r.brand_name} Internet in ${area} — Coverage & Availability`}
       description={localProviderMetaDescription(displayRecord)}
       path={path} noindex={!isProviderCityIndexEligible(r)} jsonLd={[ld.breadcrumbs(crumbs),ld.faq(faqs)]} />
     <section className="fin-provider-city-hero fin-map-hero fin-regional-buy-first" style={providerBrandCssVars(r.brand_id)} data-testid="provider-city-hero">

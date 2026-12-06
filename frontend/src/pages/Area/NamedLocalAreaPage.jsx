@@ -1,3 +1,4 @@
+import { areaShoppingMeta } from '@/content/commercialMetadata.mjs';
 import {LocalShoppingSeo} from '@/components/providers/LocalShoppingSeo';
 import {exactTechnologyPrograms} from '@/content/localShoppingSeo.mjs';
 import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
@@ -77,7 +78,7 @@ export default function NamedLocalAreaPage() {
   const selected=request.program;
   const offer=selected?regionalRequestOffer(selected.id,selected.name,getProviderPlanExamples(selected.id,a.state,selected.technology).filter(p=>p.programId===selected.programId),{programIds:[selected.programId],technologies:[selected.technology].filter(Boolean),zips:selected.matchedZips||(scopedZip?[scopedZip]:areaZips)}):null;
   return <>
-    <Seo title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
+    <Seo shopping={areaShoppingMeta((!outsideParentCity&&!separateCensusPlace?a.name+", "+a.parentCity:a.name)+", "+a.state,(outsideParentCity||separateCensusPlace||historicMergedCommunity)?[]:selectCityPartnerPrograms(res.data.partnerCityEvidence,areaZips.map(zip=>({zip})),a.state,res.data.localNetworkRows||[]),a.state,outsideParentCity)} title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}
       path={path} noindex={!namedFirstSourceEvidence(originalArea)} jsonLd={[ld.breadcrumbs(crumbs)]}/>
     <section className="fin-area-hero fin-city-shopping-hero fin-map-hero" data-testid="named-area-hero">
