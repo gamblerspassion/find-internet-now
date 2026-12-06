@@ -10,7 +10,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       REACT_APP_SEO_INDEX_MODE: staging
       REACT_APP_SITE_URL: https://findinternetnow.com
@@ -55,6 +55,14 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/ -o /dev/null
           node audit/fin-conversion-redesign-validation.mjs 2>&1 | tee validation-output/browser.log
+      - name: Validate exact national production build (staging SEO only)
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        env:
+          REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+          FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+        run: |
+          set -o pipefail
+          npm --prefix frontend run build:national 2>&1 | tee validation-output/national-build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
