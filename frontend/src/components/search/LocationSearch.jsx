@@ -134,7 +134,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (resolving || !q.trim()) return;
     setSubmitted(true);
     setOpen(true);
-    const highlighted=active>=0?suggestions[active]:null;
+    const highlighted=active>=0&&displayedSuggestions[active]&&isSelectable(displayedSuggestions[active])?displayedSuggestions[active]:null;
     if(highlighted)return selectSuggestion(highlighted);
     if (looksLikeAddress(q)) {
       resolvedAddress.current = "";
@@ -199,22 +199,24 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   };
 
   const onKey = (e) => {
-    const n = suggestions.length;
-    if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(n - 1, a + 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(-1, a - 1)); }
+    const selectable = displayedSuggestions.map((s,i)=>isSelectable(s)?i:-1).filter(i=>i>=0);
+    if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive(a=>selectable.find(i=>i>a) ?? a); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(a=>[...selectable].reverse().find(i=>i<a) ?? -1); }
     else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false);setPanelStarted(false);setActive(-1); }
   };
 
   const hero = variant === "hero";
-  // Keep the same dropdown DOM node for the entire active typing session.
-  // While a lookup runs, compatible previous rows remain selectable. If none
-  // match, retain the previous display briefly but disable those rows.
+  // Keep the last complete result list unchanged until the next response is ready.
+  // Only compatible rows are actionable during a refresh; do not filter the visible
+  // list on each keypress or resize/reanimate the dropdown on partial responses.
   const pending = loading || resolving;
   const currentResult = res?.query?.trim() === q.trim() ? res : null;
-  const suggestions = currentResult?.suggestions || (loading && !resolving ? retainedSearchSuggestions(lastMatches,q) : []);
-  const awaitingReplacement = loading && !resolving && !currentResult && !suggestions.length && Boolean(res?.suggestions?.length);
-  const displayedSuggestions = awaitingReplacement ? res.suggestions : suggestions;
-  const showPanel = Boolean(open && q.trim() && (panelStarted || suggestions.length));
+  const awaitingReplacement = loading && !resolving && !currentResult;
+  const displayedSuggestions = awaitingReplacement ? lastMatches : (currentResult?.suggestions || []);
+  const compatible = awaitingReplacement ? new Set(retainedSearchSuggestions(displayedSuggestions,q)) : null;
+  const isSelectable = s => !resolving && (!compatible || compatible.has(s));
+  const suggestions = displayedSuggestions.filter(isSelectable);
+  const showPanel = Boolean(open && q.trim() && (panelStarted || displayedSuggestions.length));
   const showEmpty = showPanel && !displayedSuggestions.length;
 
   const incompleteNumber = /^\d{1,4}$/.test(q.trim());
@@ -224,7 +226,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       : "No matching location. Check your address, city or ZIP code."
     : "";
   return (
-    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="stable-suggestions-v4">
+    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="atomic-suggestions-v5">
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
@@ -241,11 +243,11 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
             aria-expanded={Boolean(showPanel)}
             aria-controls={showPanel ? listId : undefined}
             aria-autocomplete="list"
-            aria-activedescendant={showPanel && active>=0 && active<suggestions.length ? `${listId}-option-${active}` : undefined}
+            aria-activedescendant={showPanel && active>=0 && displayedSuggestions[active] && isSelectable(displayedSuggestions[active]) ? `${listId}-option-${active}` : undefined}
             autoComplete="off"
             data-testid={`${testPrefix}-input`}
           />
-          {(loading || resolving) && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-electric" aria-label="Searching" data-testid={`${testPrefix}-loading`} />}
+          {resolving && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-electric" aria-label="Searching" data-testid={`${testPrefix}-loading`} />}
         </label>
         <button type="submit" disabled={resolving} className={`fin-btn-primary w-full shrink-0 sm:w-auto ${hero ? "fin-btn-lg" : ""}`} data-testid={`${testPrefix}-submit`}>
           {resolving ? "Locating…" : buttonLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -253,12 +255,12 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       </form>
       {showPanel && (
         <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float" data-testid={`${testPrefix}-panel`}>
-          <ul id={listId} role="listbox" aria-busy={loading || resolving} className="max-h-80 overflow-auto py-1">
+          <ul id={listId} role="listbox" aria-busy={loading || resolving} className="h-64 max-h-[40vh] overflow-y-auto overscroll-contain py-1">
             {displayedSuggestions.map((s, i) => {
               const Icon = ICONS[s.kind] || MapPin;
               return (
-                <li key={s.kind === "address" ? s.label : s.id} id={`${listId}-option-${i}`} role="option" aria-disabled={awaitingReplacement || undefined} aria-selected={!awaitingReplacement && i === active}>
-                  <button type="button" onMouseDown={(e) => e.preventDefault()} disabled={awaitingReplacement} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
+                <li key={s.kind === "address" ? s.label : s.id} id={`${listId}-option-${i}`} role="option" aria-disabled={!isSelectable(s) || undefined} aria-selected={isSelectable(s) && i === active}>
+                  <button type="button" onMouseDown={(e) => e.preventDefault()} disabled={!isSelectable(s)} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block break-words font-semibold text-ink">{customerFacingText(s.label)}</span>
@@ -269,8 +271,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
                 </li>
               );
             })}
+            {showEmpty && !pending && <li role="presentation" className="px-4 py-3 text-sm text-slate">No matches</li>}
           </ul>
-          {showEmpty && <div role="status" className="min-h-12 px-4 py-3 text-sm text-slate">{pending ? "Searching…" : "No matches yet"}</div>}
         </div>
       )}
       {message && <p role="status" className="mt-1 text-xs text-slate" data-testid={`${testPrefix}-submit-feedback`}>{message}</p>}
