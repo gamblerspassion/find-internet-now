@@ -1,0 +1,98 @@
+name: FIN Phase 1 full national publication audit
+on:
+  push:
+    branches: [fin-phase1-publication-audit-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  inventory_and_contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Exact source eligibility, crawl inventory, release ledger and regression contracts
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          npm run build:shopping-index
+          npm run audit:crawl-inventory
+          npm run audit:release-ledger
+          npm test
+      - name: Build production-equivalent staging site and verify immutable R2 package
+        run: npm --prefix frontend run build:national
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-inventory-ledger
+          path: frontend/reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json
+          if-no-files-found: error
+  rendered_pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+      FIN_AUDIT_SHARD: ${{ matrix.shard }}
+      FIN_AUDIT_SHARDS: '12'
+      FIN_AUDIT_OUT: ${{ runner.temp }}/phase1-output
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm --prefix frontend run build:shopping-index
+      - name: Render and audit every assigned qualified route
+        working-directory: frontend
+        run: node --experimental-strip-types scripts/audit-phase1-national-shard.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-rendered-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/phase1-output
+          if-no-files-found: error
+  national_result:
+    if: always()
+    needs: [rendered_pages, inventory_and_contracts]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase1-rendered-shard-*
+          path: ${{ runner.temp }}/phase1-shards
+      - name: Verify exact coverage and detect global duplicates and internal link defects
+        run: node --experimental-strip-types frontend/scripts/aggregate-phase1-national-audit.mjs "$RUNNER_TEMP/phase1-shards" "$RUNNER_TEMP/phase1-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-national-results
+          path: ${{ runner.temp }}/phase1-results
+      - name: Enforce regression gate
+        if: always()
+        run: test "${{ needs.inventory_and_contracts.result }}" = success
