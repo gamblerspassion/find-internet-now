@@ -1,0 +1,106 @@
+name: FIN homepage loading sequence pilot
+on:
+  push:
+    branches: [fin-home-loading-pilot-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm install --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0 pngjs@7.0.0 lighthouse@13.6.0
+      - name: Validate and build existing React website without publication
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fin-loading"
+          npm --prefix frontend test >"$RUNNER_TEMP/fin-loading/regression.log" 2>&1 || { tail -n 100 "$RUNNER_TEMP/fin-loading/regression.log"; exit 1; }
+          tail -n 15 "$RUNNER_TEMP/fin-loading/regression.log"
+          npm --prefix frontend run build:national >"$RUNNER_TEMP/fin-loading/build.log" 2>&1 || { tail -n 100 "$RUNNER_TEMP/fin-loading/build.log"; exit 1; }
+          (cd frontend/build && sha256sum images/national-network-hero*.webp) >"$RUNNER_TEMP/fin-loading/hero.sha256"
+      - name: Test five configurations on identical build and runner
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$RUNNER_TEMP/fin-loading"
+          export CHROME_PATH="$(command -v google-chrome)"
+          cat >"$RUNNER_TEMP/fin-test-one.sh" <<'SH'
+          set -euo pipefail
+          variant="$1"
+          FIN_HOME_LOADING_VARIANT="$variant" node audit/fin-home-loading-server.mjs >"$EVIDENCE/$variant-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4175/robots.txt -o /dev/null; then break; fi
+            kill -0 "$pid"; sleep 1
+          done
+          curl -fsS http://127.0.0.1:4175/ -o "$EVIDENCE/home-$variant.html"
+          for pair in 'zip /zip/45240' 'city /internet/oh/cincinnati' 'state /internet/oh' 'provider /providers/frontier' 'intent /?intent=moving'; do
+            read -r label route <<< "$pair"
+            curl -fsS "http://127.0.0.1:4175$route" -o "$EVIDENCE/$label-$variant.html"
+            if [ "$variant" != baseline ]; then cmp "$EVIDENCE/$label-baseline.html" "$EVIDENCE/$label-$variant.html"; fi
+          done
+          for device in mobile desktop; do
+            args=(); reps=5
+            if [ "$device" = desktop ]; then args+=(--preset=desktop); reps=2; fi
+            for rep in $(seq 1 "$reps"); do
+              /tmp/fin-browser/node_modules/.bin/lighthouse http://127.0.0.1:4175/ "${args[@]}" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$EVIDENCE/lh-$variant-$device-$rep.json"
+            done
+          done
+          node audit/fin-home-loading-browser.cjs "$variant"
+          echo passed >"$EVIDENCE/$variant-functional-status.txt"
+          SH
+          for variant in baseline priority fonts css combined; do
+            if bash "$RUNNER_TEMP/fin-test-one.sh" "$variant"; then
+              echo "$variant: complete"
+            else
+              echo "$variant: failed; see evidence"
+              echo failed >"$EVIDENCE/$variant-functional-status.txt"
+              if [ "$variant" = baseline ]; then exit 1; fi
+            fi
+          done
+      - name: Select only a visually identical candidate that achieves five consecutive 90+ scores
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const dir=process.env.RUNNER_TEMP+'/fin-loading';
+          const variants=['baseline','priority','fonts','css','combined'];
+          const median=a=>a.sort((x,y)=>x-y)[Math.floor(a.length/2)];
+          const rows=variants.map(variant=>{
+            const runs=fs.readdirSync(dir).filter(f=>f.startsWith('lh-'+variant+'-')&&f.endsWith('.json')).map(f=>{
+              const r=JSON.parse(fs.readFileSync(dir+'/'+f)),a=r.audits;
+              return {file:f,device:f.includes('-mobile-')?'mobile':'desktop',score:Math.round(r.categories.performance.score*100),accessibility:r.categories.accessibility.score,bestPractices:r.categories['best-practices'].score,seo:r.categories.seo.score,lcp:a['largest-contentful-paint'].numericValue,fcp:a['first-contentful-paint'].numericValue,tbt:a['total-blocking-time'].numericValue,cls:a['cumulative-layout-shift'].numericValue,renderBlocking:a['render-blocking-insight']?.displayValue,error:r.runtimeError||null};
+            });
+            const mobile=runs.filter(x=>x.device==='mobile'),desktop=runs.filter(x=>x.device==='desktop');
+            const functional=fs.existsSync(dir+'/'+variant+'-functional-status.txt')&&fs.readFileSync(dir+'/'+variant+'-functional-status.txt','utf8').trim()==='passed';
+            return {variant,functional,mobileScores:mobile.map(x=>x.score),desktopScores:desktop.map(x=>x.score),medianMobile:mobile.length?median(mobile.map(x=>x.score)):null,medianLcp:mobile.length?median(mobile.map(x=>x.lcp)):null,runs};
+          });
+          const baseline=rows[0];
+          const qualified=rows.slice(1).filter(x=>x.functional&&x.mobileScores.length===5&&x.desktopScores.length===2&&x.mobileScores.every(s=>s>=90)&&x.desktopScores.every(s=>s>=99)&&x.runs.every(r=>!r.error&&r.accessibility===1&&r.bestPractices===1&&r.seo>=Math.min(...baseline.runs.map(x=>x.seo))&&r.cls<=Math.max(0.05,...baseline.runs.filter(b=>b.device===r.device).map(b=>b.cls)))&&x.medianMobile>=baseline.medianMobile);
+          console.log(JSON.stringify({rows,qualified:qualified.map(x=>x.variant)},null,2));
+          fs.writeFileSync(dir+'/summary.json',JSON.stringify({rows,qualified:qualified.map(x=>x.variant)},null,2));
+          assert.ok(baseline.functional,'Baseline interaction check failed');
+          assert.ok(qualified.length,'No candidate qualified for release; production remains unchanged');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-home-loading-pilot-evidence
+          path: ${{ runner.temp }}/fin-loading/
+          retention-days: 14
