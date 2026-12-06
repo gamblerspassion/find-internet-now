@@ -1,3 +1,4 @@
+import { PromotionTerms } from './PromotionTerms';
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { shopEvent } from '@/analytics/shopEvents.mjs';
@@ -64,7 +65,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
             {price ? <><span className="fin-results-metric-eyebrow">Starting at</span>
               <div className="fin-city-price-value" aria-label={`Starting at $${display.price.amount.toFixed(2)} per month`}>
                 <strong>${price.whole}{price.cents}<small>/mo</small></strong>
-              </div><details className="fin-offer-terms"><summary>Offer terms</summary><span>{display.price.terms}</span></details></> : <><span className="fin-results-metric-eyebrow">Plans</span><strong className="fin-results-provider-no-price">See available prices</strong></>}
+              </div><PromotionTerms programId={program.id} state={state} providerLevel terms={display.price.terms}/></> : <><span className="fin-results-metric-eyebrow">Plans</span><strong className="fin-results-provider-no-price">See available prices</strong></>}
           </div>
           <div className="fin-results-provider-action">
           {program.checkoutHref ? <a href={program.checkoutHref} rel="noopener noreferrer sponsored" target="_blank" className="fin-results-order-button fin-city-offer-cta"
