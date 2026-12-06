@@ -52,3 +52,28 @@ jobs:
           name: search-server-log
           path: ${{ runner.temp }}/fin-search-server.log
           if-no-files-found: ignore
+
+  hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FIN_SEARCH_TEST_ORIGIN: https://deploy-preview-6--findinternetnow.netlify.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-browser --cache "$RUNNER_TEMP/fin-live-npm" --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - run: /tmp/fin-browser/node_modules/.bin/playwright install --with-deps firefox
+      - name: Confirm new preview HTML revision
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 100); do
+            if curl -fsS --max-time 15 "$FIN_SEARCH_TEST_ORIGIN/zip/45240" -o "$RUNNER_TEMP/fin-zip.html" && grep -q 'data-search-ui="atomic-suggestions-v5"' "$RUNNER_TEMP/fin-zip.html"; then break; fi
+            sleep 5
+          done
+          grep -q 'data-search-ui="atomic-suggestions-v5"' "$RUNNER_TEMP/fin-zip.html"
+      - name: Real hosted street and ZIP autocomplete continuity
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          node audit/fin-search-live-continuity.cjs
