@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
-      - run: npm install --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - run: npm --prefix frontend ci --cache "$RUNNER_TEMP/fin-npm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --legacy-peer-deps --no-audit --no-fund
+      - run: npm install --cache "$RUNNER_TEMP/fin-playwright-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --prefix /tmp/fin-browser --no-package-lock --no-audit --no-fund playwright@1.55.0
       - name: Run national regression suite and real production build
         run: |
           set -euo pipefail
