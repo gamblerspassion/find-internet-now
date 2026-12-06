@@ -3,7 +3,7 @@ const COLORS = Object.freeze({
  att: ["#00a8e0","#005e92","#eaf8fd"], attfiber:["#0879cf","#073e6a","#eff8ff"],
  spectrum:["#246bce","#0b3565","#edf6ff"], xfinity:["#7545d9","#4e268a","#f6efff"],
  frontier:["#e2231a","#85371f","#fff4ed"], brightspeed:["#f6c600","#615006","#fff9dc"],
- tmobile:["#e20074","#71104f","#fff0f9"], metronet:["#00b43c","#6332a6","#f2fff3"],
+ tmobile:["#e20074","#71104f","#fff0f9"], metronet:["#d60069","#bd005c","#fff0f7"],
  verizon:["#ee0000","#a60000","#fff4eb"], optimum:["#ff7900","#242424","#fff4e9"],
  kinetic:["#0f9c78","#22204d","#eefaf7"], centurylink:["#147650","#185238","#eaf9f0"],
  starlink:["#475569","#1e293b","#eef2f6"], googlefiber:["#1261b0","#124f91","#f2f8ff"],
@@ -23,7 +23,7 @@ const PROFILE_SURFACES=Object.freeze({
  xfinity:['#180e30','#3f226c','#b9a0ff'], verizon:['#1c111a','#481b22','#ff686b'],
  frontier:['#220e19','#55172c','#ff6a79'], brightspeed:['#1b201e','#3d3d1b','#f6c600'],
  optimum:['#1c1920','#4a2b21','#ff9952'], kinetic:['#111a30','#203d43','#47d4ad'],
- metronet:['#131b2c','#35234f','#5ce395'], altafiber:['#0b1c32','#18426a','#69b7ff'],
+ metronet:['#1b1720','#382436','#ff83bd'], altafiber:['#0b1c32','#18426a','#69b7ff'],
  tmobile:['#241126','#4d1941','#ff70b4'], starlink:['#111214','#303238','#cbd5e1'],
  hughesnet:['#071c31','#154265','#39c5f4'], viasat:['#10252b','#244649','#b4d930'],
 });
