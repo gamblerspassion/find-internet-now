@@ -1,0 +1,29 @@
+name: Phase 1 focused metadata and directory verification
+on:
+  push:
+    branches: [fin-phase1-metadata-identity-review-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm --prefix frontend run build:shopping-index
+      - name: Regression and focused actual HTML checks
+        working-directory: frontend
+        run: |
+          node --experimental-strip-types --test tests/phase1-guide-metadata.test.mjs tests/phase1-shared-root-corrections.test.mjs
+          node --experimental-strip-types scripts/audit-rendered-html.mjs /fastest-internet /gigabit-internet /find /explore > /tmp/fin-focused-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-focused-audit
+          path: /tmp/fin-focused-audit.json

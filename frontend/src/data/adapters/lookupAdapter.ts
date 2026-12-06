@@ -133,7 +133,7 @@ export async function searchLocations(raw: string): Promise<SearchResult> {
       out.push({ kind: "city", id: `city-${key}`, label: `${city}, ${st}`, sublabel: `${count} ZIP market${count > 1 ? "s" : ""}`, href: `/internet/${st.toLowerCase()}/${slugify(city)}`, state: st, center });
     });
     Object.entries(US_STATES)
-      .filter(([code, name]) => name.toLowerCase().startsWith(q) || code.toLowerCase() === q)
+      .filter(([code, name]) => code!=='AS' && (name.toLowerCase().startsWith(q) || code.toLowerCase() === q))
       .slice(0, 3)
       .forEach(([code, name]) => out.push({ kind: "state", id: `state-${code}`, label: name, sublabel: "Statewide internet overview", href: `/internet/${code.toLowerCase()}`, state: code }));
   }

@@ -67,7 +67,7 @@ export function guideShoppingMeta(d,plans=[]){
   if(!GUIDE_KEYWORDS[d.mode])return null;
   const type=d.mode==='fast'||d.mode==='gig'?'speed':'price';
   const keyword=GUIDE_KEYWORDS[d.mode];
-  const desc=type==='speed'?'Compare high-speed internet providers and multi-gig internet offers. Explore available plans in your area.':
+  const desc=d.mode==='gig'?'Compare 1 Gig and multi-gig internet plans. Check prices, equipment requirements and gigabit availability at your address.':d.mode==='fast'?'Compare high-speed internet providers and the fastest advertised multi-gig tiers. Check upload speeds and availability at your address.':
     d.mode==='cheap'?'Shop affordable internet service, discounted plans and new customer offers from leading providers.':
     d.mode==='fiber'?'Shop fiber internet deals and new customer offers from leading providers. Compare availability in your area.':
     d.mode==='deals'?'Shop new customer internet specials, discounted plans and current provider offers.':
