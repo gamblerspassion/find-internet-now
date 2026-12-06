@@ -86,7 +86,13 @@
     "build:shell-catalog": "node --experimental-strip-types scripts/build-shell-catalog.mjs",
     "prebuild:server": "npm run build:shell-catalog",
     "pretest": "npm run build:shell-catalog",
-    "pretest:ui": "npm run build:shell-catalog"
+    "pretest:ui": "npm run build:shell-catalog",
+    "prebuild:national": "npm run build:shell-catalog",
+    "preprerender": "npm run build:shell-catalog",
+    "preaudit:html": "npm run build:shell-catalog",
+    "preaudit:crawl-inventory": "npm run build:shell-catalog",
+    "preaudit:release-ledger": "npm run build:shell-catalog",
+    "preaudit:publication": "npm run build:shell-catalog"
   },
   "browserslist": {
     "production": [
