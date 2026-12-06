@@ -13,7 +13,12 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),build
 const edge=path.join(root,'../netlify/edge-functions/fin-static-guard.js');
 export function clearGeneratedGuard(){fs.rmSync(edge,{force:true});}
 export function installHosting(){
- if(process.env.FIN_STATIC_DELIVERY!=='1'){atomicWrite(path.join(build,'_redirects'),routingRules());return;}
+ if(process.env.FIN_STATIC_DELIVERY!=='1'){atomicWrite(path.join(build,'_redirects'),routingRules());
+  const headers=hashedAssetHeaders(build);
+  if(fs.existsSync(path.join(build,'_headers')))throw Error('Existing headers require explicit merge');
+  if(headers)atomicWrite(path.join(build,'_headers'),headers);
+  return;
+ }
  if(process.env.CONTEXT==='production')throw Error('Static production rollout blocked until P4.10 acceptance');
  const mode=process.env.REACT_APP_SEO_INDEX_MODE||'staging';
  if(!['staging','public'].includes(mode))throw Error('Invalid SEO mode');

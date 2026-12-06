@@ -1,0 +1,111 @@
+name: FIN phase one delivery optimization and national validation
+on:
+  push:
+    branches: [fin-phase1-speed-complete-2026-12-06]
+permissions:
+  contents: read
+concurrency:
+  group: fin-phase1-speed-complete
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.snapshot.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze exact existing font payloads
+        id: snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = fin-phase1-speed-complete-2026-12-06
+          if [ ! -f frontend/public/font-licenses/manifest.json ]; then
+            python frontend/scripts/snapshot-existing-fonts.py
+            git add frontend/public/index.html frontend/public/static/fonts frontend/public/font-licenses
+            git diff --cached --stat
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Vendor exact existing Google font payloads and OFL notices [skip netlify]"
+            git push origin HEAD:fin-phase1-speed-complete-2026-12-06
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  validate:
+    needs: snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: /data
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.sha }}
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm --prefix frontend run build:shopping-index
+      - name: Full regression suite
+        run: |
+          mkdir -p validation-output
+          set -o pipefail
+          npm --prefix frontend test 2>&1 | tee validation-output/regression.log
+      - name: Compile staging website and capture actual module graph
+        run: |
+          set -o pipefail
+          FIN_PERFORMANCE_STATS_FILE="$PWD/validation-output/webpack-stats.json" npm --prefix frontend run build:spa 2>&1 | tee validation-output/build.log
+      - name: Install Chromium
+        run: |
+          npm install --prefix audit --no-package-lock --no-audit --no-fund playwright@1.58.2
+          cd audit && npx playwright install --with-deps chromium
+      - name: Inspect real browser rendering and checkout flows
+        run: |
+          set -o pipefail
+          (cd frontend && node scripts/static-delivery-pilot.mjs --serve) > validation-output/server.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:4173/ -o /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:4173/ -o /dev/null
+          node audit/fin-conversion-redesign-validation.mjs 2>&1 | tee validation-output/browser.log
+      - name: Validate exact national production build
+        env:
+          REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+          FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+        run: |
+          set -o pipefail
+          npm --prefix frontend run build:national 2>&1 | tee validation-output/national-build.log
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const lines=fs.readFileSync('frontend/build/_headers','utf8').split('\n').filter(x=>x.trim());
+          assert.ok(lines.length>0&&lines.length%2===0);
+          for(let i=0;i<lines.length;i+=2){
+            assert.match(lines[i],/^\/static\/.*\.[a-f0-9]{8,}(?:\.chunk)?\.(?:js|css|woff2?|png|webp|jpg|svg)$/);
+            assert.equal(lines[i+1],'  Cache-Control: public, max-age=31536000, immutable');
+            assert.ok(fs.existsSync('frontend/build'+lines[i]));
+          }
+          assert.ok(fs.readFileSync('frontend/build/robots.txt','utf8').includes('Disallow: /'));
+          assert.ok(!fs.existsSync('frontend/build/data'));
+          fs.copyFileSync('frontend/build/_headers','validation-output/cache-headers.txt');
+          console.log('Verified '+lines.length/2+' content-addressed cache entries');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-phase1-speed-validation
+          path: |
+            validation-output/
+            fin-browser-audit/
+          retention-days: 14
