@@ -9,8 +9,8 @@ export function createAddressSuggestionQueue({request,onResult,minInterval=250})
   const wait=Math.max(0,minInterval-(Date.now()-lastStart));
   if(wait){timer=setTimeout(()=>{timer=null;schedule()},wait);return}
   const query=latest,version=epoch;
-  running=true;lastStart=Date.now();controller=new AbortController();
-  Promise.resolve().then(()=>request(query,controller.signal)).catch(()=>[]).then(rows=>{
+  running=true;lastStart=Date.now();controller=new AbortController();const signal=controller.signal;
+  Promise.resolve().then(()=>signal.aborted?[]:request(query,signal)).catch(()=>[]).then(rows=>{
    if(version===epoch)onResult(query,latest,rows||[]);
   }).finally(()=>{
    if(version!==epoch)return;
