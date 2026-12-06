@@ -32,3 +32,9 @@ test('provider and comparison exclude historical and nonpartner offers',()=>{
  assert.equal(comparisonShoppingMeta('Spectrum','Other',[old],[]),null);
  assert.equal(guideShoppingMeta({mode:'bundle'},[]),null);
 });
+
+test('state metadata includes current eligible fiber plans without a catalog technology field',()=>{
+ const brands=[{brandId:'frontier',reportedZips:12,technologies:['fiber']},{brandId:'kinetic',reportedZips:5,technologies:['fiber']}];
+ assert.equal(stateShoppingMeta('Ohio','OH',brands).title,'Internet Providers in Ohio | From $24.99/mo');
+ assert.equal(stateShoppingMeta('California','CA',brands).title,'Internet Providers in California | From $29.99/mo');
+});

@@ -38,12 +38,17 @@ export function zipShoppingMeta(market,options=[]){
 export function areaShoppingMeta(place,programs=[],state='',near=false){
   return shoppingMeta('Internet Providers '+(near?'near ':'in ')+place,'Shop internet deals '+(near?'near ':'in ')+place+'. Compare local providers, new customer offers and availability.',programMetadataRows(programs,state));
 }
+// The retail catalog identifies programs by ID, not by a technology property.
+const STATE_PROGRAM_TECHNOLOGIES={
+  't-mobile-fiber':['fiber'],frontier:['fiber','dsl'],kinetic:['fiber','dsl'],brightspeed:['fiber','dsl'],
+  'att-fiber':['fiber'],'verizon-fios':['fiber'],xfinity:['fiber','cable'],optimum:['fiber','cable'],
+  't-mobile-home-internet':['fixed_wireless'],'att-internet-air':['fixed_wireless'],starlink:['satellite'],
+};
 export function stateShoppingMeta(place,state,brands=[]){
   const programs=brands.flatMap(b=>{
     if(!(b.reportedZips>0)||b.brandId==='spectrum')return [];
     return PARTNER_PROGRAMS.filter(p=>p.featuredInSearch&&p.brandId===b.brandId).flatMap(p=>
-      (b.technologies||[]).filter(t=>t===p.technology||(['xfinity','optimum'].includes(p.id)&&['fiber','cable'].includes(t))||
-      (t==='dsl'&&['frontier','kinetic','brightspeed'].includes(p.id))).map(technology=>({id:p.id,technology})));
+      (b.technologies||[]).filter(t=>STATE_PROGRAM_TECHNOLOGIES[p.id]?.includes(t)).map(technology=>({id:p.id,technology})));
   });
   return areaShoppingMeta(place,programs,state);
 }
