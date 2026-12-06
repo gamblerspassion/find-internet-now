@@ -40,6 +40,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const [loading, setLoading] = useState(false);
   const [resolving, setResolving] = useState(false);
   const [open, setOpen] = useState(false);
+  const [panelStarted, setPanelStarted] = useState(false);
+  const [lastMatches, setLastMatches] = useState([]);
   const [active, setActive] = useState(-1);
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,13 +57,13 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
 
   useEffect(() => {
     const id = ++reqId.current;
-    if (!q.trim()) { setRes(null); setLoading(false); return undefined; }
+    if (!q.trim()) { setRes(null); setLastMatches([]); setPanelStarted(false); setLoading(false); return undefined; }
     setLoading(true);
     const controller=new AbortController();
     const streetQuery=looksLikeAddress(q);
     const t = setTimeout(() => {
       collectSuggestions(q,preferredState,controller.signal)
-        .then(result => {if(id === reqId.current){setRes(result);setActive(-1);}})
+        .then(result => {if(id === reqId.current){setRes(result);setActive(-1);if(result.suggestions?.length){setLastMatches(result.suggestions);setPanelStarted(true);}}})
         .catch(() => id === reqId.current && setRes(lookupError(q)))
         .finally(() => id === reqId.current && setLoading(false));
     }, streetQuery ? 350 : 140);
@@ -69,7 +71,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   }, [q,preferredState,invalidateSuggestionRequest]);
 
   useEffect(() => {
-    const close = (e) => wrap.current && !wrap.current.contains(e.target) && setOpen(false);
+    const close = (e) => {if(wrap.current && !wrap.current.contains(e.target)){setOpen(false);setPanelStarted(false);setActive(-1);}};
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, []);
@@ -84,6 +86,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     if (fromAddressEntry || s.kind === "address") rememberAddressMapPin(s); else clearAddressMapPin();
     resolvedAddress.current = "";
     setOpen(false);
+    setPanelStarted(false); setLastMatches([]);
     setSubmitted(false);
     setQ(s.kind === "zip" ? s.label : s.label);
     const sourceParams = new URLSearchParams(location.search);
@@ -198,31 +201,36 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     const n = suggestions.length;
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(n - 1, a + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(-1, a - 1)); }
-    else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
+    else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false);setPanelStarted(false);setActive(-1); }
   };
 
   const hero = variant === "hero";
-  // The dropdown contains selectable suggestions ONLY. Never render a warning,
-  // typing hint, spinner row or help CTA in it, even after an unsuccessful submit.
+  // Keep the same dropdown DOM node for the entire active typing session.
+  // While a lookup runs, compatible previous rows remain selectable. If none
+  // match, retain the previous display briefly but disable those rows.
   const pending = loading || resolving;
   const currentResult = res?.query?.trim() === q.trim() ? res : null;
-  const suggestions = currentResult?.suggestions || (loading && !resolving ? retainedSearchSuggestions(res?.suggestions,q) : []);
-  const showPanel = Boolean(open && q.trim() && suggestions.length);
+  const suggestions = currentResult?.suggestions || (loading && !resolving ? retainedSearchSuggestions(lastMatches,q) : []);
+  const awaitingReplacement = loading && !resolving && !currentResult && !suggestions.length;
+  const displayedSuggestions = awaitingReplacement ? lastMatches : suggestions;
+  const showPanel = Boolean(open && q.trim() && (panelStarted || suggestions.length));
+  const showEmpty = showPanel && !displayedSuggestions.length;
+
   const incompleteNumber = /^\d{1,4}$/.test(q.trim());
-  const message = open && submitted && !pending && !suggestions.length
+  const message = open && submitted && !pending && !suggestions.length && !showPanel
     ? incompleteNumber ? "Enter a complete ZIP code or street address."
       : currentResult?.status === "error" ? "Search is temporarily unavailable. Please try again."
       : "No matching location. Check your address, city or ZIP code."
     : "";
   return (
-    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="suggestions-only-v3">
+    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="stable-suggestions-v4">
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
           <input
             value={q}
-            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim())setRes(null); setQ(e.target.value); setOpen(true); setActive(-1); }}
+            onChange={(e) => { ++selectionEpoch.current; reqId.current++; setResolving(false); setSubmitted(false); resolvedAddress.current = ""; setLoading(Boolean(e.target.value.trim())); if(!e.target.value.trim()){setRes(null);setLastMatches([]);setPanelStarted(false);} setQ(e.target.value); setOpen(true); setActive(-1); }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKey}
             autoFocus={autoFocus}
@@ -243,13 +251,13 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
         </button>
       </form>
       {showPanel && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float animate-rise" data-testid={`${testPrefix}-panel`}>
-          <ul id={listId} role="listbox" className="max-h-80 overflow-auto py-1">
-            {suggestions.map((s, i) => {
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float" data-testid={`${testPrefix}-panel`}>
+          <ul id={listId} role="listbox" aria-busy={loading || resolving} className="max-h-80 overflow-auto py-1">
+            {displayedSuggestions.map((s, i) => {
               const Icon = ICONS[s.kind] || MapPin;
               return (
-                <li key={s.kind === "address" ? s.label : s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
-                  <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
+                <li key={s.kind === "address" ? s.label : s.id} id={`${listId}-option-${i}`} role="option" aria-disabled={awaitingReplacement || undefined} aria-selected={!awaitingReplacement && i === active}>
+                  <button type="button" onMouseDown={(e) => e.preventDefault()} disabled={awaitingReplacement} onClick={() => selectSuggestion(s)} className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${i === active ? "bg-ice" : "hover:bg-mist"}`} data-testid={`${testPrefix}-suggestion-${s.id}`}>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block break-words font-semibold text-ink">{customerFacingText(s.label)}</span>
@@ -261,6 +269,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
               );
             })}
           </ul>
+          {showEmpty && <div role="status" className="min-h-12 px-4 py-3 text-sm text-slate">{pending ? "Searching…" : "No matches yet"}</div>}
         </div>
       )}
       {message && <p role="status" className="mt-1 text-xs text-slate" data-testid={`${testPrefix}-submit-feedback`}>{message}</p>}
