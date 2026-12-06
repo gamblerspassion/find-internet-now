@@ -53,7 +53,7 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=6144
       FIN_AUDIT_SHARD: ${{ matrix.shard }}
       FIN_AUDIT_SHARDS: '12'
-      FIN_AUDIT_OUT: ${{ runner.temp }}/phase1-output
+      FIN_AUDIT_OUT: phase1-output
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,7 +70,7 @@ jobs:
         if: always()
         with:
           name: phase1-rendered-shard-${{ matrix.shard }}
-          path: ${{ runner.temp }}/phase1-output
+          path: frontend/phase1-output
           if-no-files-found: error
   national_result:
     if: always()
