@@ -279,6 +279,12 @@ for(const width of [320,390,1440]){
   if(await d.getByTestId('request-provider').isVisible())throw Error('Preselected provider must not require repeated choice');
   if(await d.locator('ol li').evaluateAll(es=>es.some(e=>getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)')))throw Error('Progress looks like buttons');
   const plan=p.getByTestId('request-plan');const id=await plan.inputValue();if(!id)throw Error('Selected plan missing');
+  const brandLogo=d.locator('.fin-request-brand-logo img');
+  await brandLogo.waitFor({state:'visible'});
+  const logoGeometry=await brandLogo.evaluate(e=>({background:getComputedStyle(e).backgroundColor,fit:getComputedStyle(e).objectFit,w:e.clientWidth,h:e.clientHeight,loaded:e.complete&&e.naturalWidth>0,right:e.getBoundingClientRect().right,parentRight:e.parentElement.getBoundingClientRect().right}));
+  if(logoGeometry.background!=='rgb(255, 255, 255)'||logoGeometry.fit!=='contain'||!logoGeometry.loaded||logoGeometry.w<100||logoGeometry.right>logoGeometry.parentRight+1)throw Error('Checkout wordmark contrast or fit failed '+JSON.stringify(logoGeometry));
+  if(await d.locator('.fin-request-plan-summary:visible').count())throw Error('Duplicate plan price summary remains');
+  if(await d.locator('.fin-request-plan-picker select:visible').count()!==1)throw Error('Expected one plan selector');
   await shot(p,'clean-checkout-plan-'+width);
   await p.getByTestId('request-next').click();await p.getByTestId('request-step-person').waitFor();
   const expected=['request-first-name','request-last-name','request-email','request-phone','request-street','request-zip'];
