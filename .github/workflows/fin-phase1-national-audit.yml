@@ -29,9 +29,17 @@ jobs:
         working-directory: frontend
         run: |
           set -euo pipefail
+          npm run audit:release-ledger
+          cp reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json reports/phase1-before-shopping-regeneration.json
           npm run build:shopping-index
           npm run audit:crawl-inventory
           npm run audit:release-ledger
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const a=JSON.parse(fs.readFileSync('reports/phase1-before-shopping-regeneration.json')),b=JSON.parse(fs.readFileSync('reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json'));
+          console.log('INVENTORY_RECONCILIATION',JSON.stringify({before:a.sourceQualified,after:b.sourceQualified,beforeCounts:a.sourceReviewCounts,afterCounts:b.sourceReviewCounts,sampleRoute:b.routes[0],hash:b.sourceEligibleHash}));
+          if(b.sourceQualified!==54238||b.sourceEligibleHash!=='b7e0af1c99cd5b4a83514328dfe6a51ca30d38f8dbfb25a9d87ada19be57b1eb')throw Error('Regenerated inventory changed');
+          JS
           npm test
       - name: Build production-equivalent staging site and verify immutable R2 package
         run: npm --prefix frontend run build:national
@@ -39,7 +47,9 @@ jobs:
         if: always()
         with:
           name: phase1-inventory-ledger
-          path: frontend/reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json
+          path: |
+            frontend/reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json
+            frontend/reports/phase1-before-shopping-regeneration.json
           if-no-files-found: error
   rendered_pages:
     runs-on: ubuntu-24.04

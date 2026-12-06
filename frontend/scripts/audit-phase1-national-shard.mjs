@@ -42,8 +42,9 @@ const dataCache=new Map(),readData=p=>{if(!dataCache.has(p)){const f=path.join(p
 const expanded=expansionPublicationPlan(evaluateCurrentSourceReview(structuredClone(plan),readData).manifest,readData);
 const eligible=[...expanded.sourceReviewEligiblePaths].sort();
 const shard=Number(process.env.FIN_AUDIT_SHARD),shards=Number(process.env.FIN_AUDIT_SHARDS);
-if(eligible.length!==54199||!Number.isInteger(shard)||shard<0||shard>=shards||!Number.isInteger(shards))throw Error('Exact launch inventory or shard configuration changed');
+if(eligible.length!==54238||!Number.isInteger(shard)||shard<0||shard>=shards||!Number.isInteger(shards))throw Error('Exact launch inventory or shard configuration changed');
 const expectedHash=shortlistHash(eligible);
+if(expectedHash!=='b7e0af1c99cd5b4a83514328dfe6a51ca30d38f8dbfb25a9d87ada19be57b1eb')throw Error('Regenerated cohort hash differs: '+expectedHash);
 const paths=new Set(eligible.slice(Math.floor(eligible.length*shard/shards),Math.floor(eligible.length*(shard+1)/shards)));
 dataCache.clear();
 console.log(JSON.stringify({shard,shards,expectedHash,total:eligible.length,assigned:paths.size,first:[...paths][0],last:[...paths].at(-1)}));
