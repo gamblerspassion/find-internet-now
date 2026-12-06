@@ -1,9 +1,8 @@
-import { nationalShoppingMeta } from '@/content/commercialMetadata.mjs';
+import { nationalShoppingMeta } from '@/content/generatedShellCatalog.mjs';
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, ArrowRight, Layers3, MapPinned, ShieldCheck, Wifi, Zap, Tag, Globe, Home as HomeIcon, Smartphone } from "lucide-react";
 import { useResource } from "@/hooks/useResource";
-import { loaders } from "@/data/routeLoaders";
 import { Section } from "@/components/layout/Primitives";
 import { ProviderMark, TechTag } from "@/components/providers/ProviderMark";
 import { FaqList } from "@/components/research/Research";
@@ -135,7 +134,7 @@ function PopularComparisons(){return <Section id="popular-comparisons" eyebrow="
 function ResearchHighlights(){const total=research.total;return <div className="fin-home-research-band" data-testid="home-research-highlights"><div><p className="fin-home-light-kicker">Original national broadband research</p><h3>More than a provider list.</h3><p>Explore the networks reported near your home.</p><Link to="/methodology">How we research internet coverage <ArrowRight size={17} aria-hidden="true"/></Link></div><div className="fin-home-research-metrics">{[[research.sourceZipRecords,"ZIP records analyzed"],[total.fiber,"ZIP areas reporting fiber"],[total.gig,"ZIP areas with wired gigabit tiers"]].map(([n,label])=><div key={label}><strong>{n.toLocaleString('en-US')}</strong><span>{label}</span></div>)}<small>FCC December 2025 reporting. Area-level network evidence, not an address-level guarantee.</small></div></div>;}
 
 export default function Home() {
-  const res = useResource(loaders.home());
+  const res = useResource({key:"home",load:async()=>{const {loaders}=await import(/* webpackChunkName: "fin-home-data-fallback" */ "@/data/routeLoaders");return loaders.home().load();}});
   const data = res.data || {};
   const articles = data.articles || [];
   return (
