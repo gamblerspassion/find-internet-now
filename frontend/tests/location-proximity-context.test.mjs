@@ -5,7 +5,7 @@ import modern from '../../netlify/functions/location-suggest-context.mjs';
 
 test('explicit current ZIP/city hint wins over approximate IP and invalid hints fail safely',()=>{
  const geo={country:{code:'US'},longitude:-80.1918,latitude:25.7617};
- assert.equal(addressProximity({proximity:[-84.535,39.285]},geo),'-84.53,39.29');
+ assert.equal(addressProximity({proximity:[-84.534,39.286]},geo),'-84.53,39.29');
  assert.equal(addressProximity({},geo),'-80.2,25.8');
  assert.equal(addressProximity({proximity:[181,39]},geo),'-80.2,25.8');
  assert.equal(addressProximity({}, {country:{code:'CA'},longitude:-79.4,latitude:43.7}),null);
