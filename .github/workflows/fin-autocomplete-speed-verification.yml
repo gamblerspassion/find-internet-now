@@ -1,0 +1,55 @@
+name: Approved autocomplete mobile speed comparison
+on:
+  push:
+    branches: [fin-autocomplete-speed-verification-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, zip]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-lh --no-package-lock --no-audit --no-fund lighthouse@12.8.2
+      - name: Compare mobile performance using alternating immutable deployments
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fin-lh-results"
+          export RESULTS="$RUNNER_TEMP/fin-lh-results"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const origins={baseline:'https://6b15d70276092f4d70817d59--findinternetnow.netlify.app',candidate:'https://6b15d9a982ca576f8b3afd1c--findinternetnow.netlify.app'};
+          const path=process.env.PAGE==='zip'?'/zip/45240':'/';
+          const metrics=[];
+          for(let i=0;i<3;i++){
+            for(const variant of i%2?['candidate','baseline']:['baseline','candidate']){
+              const url=origins[variant]+path;
+              const file=process.env.RESULTS+'/'+process.env.PAGE+'-'+variant+'-'+i+'.json';
+              const r=spawnSync('/tmp/fin-lh/node_modules/.bin/lighthouse',[url,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--output=json','--output-path='+file,'--quiet'],{encoding:'utf8',timeout:120000});
+              if(r.status!==0)throw Error(r.stderr||r.error||'Lighthouse failed');
+              const l=JSON.parse(fs.readFileSync(file,'utf8'));
+              if(l.runtimeError||new URL(l.finalDisplayedUrl||l.finalUrl).pathname!==path)throw Error(JSON.stringify(l.runtimeError||l.finalUrl));
+              const a=l.audits, get=k=>a[k]?.numericValue;
+              const resource=a['resource-summary']?.details?.items?.find(x=>x.resourceType==='script');
+              const row={variant,run:i+1,score:l.categories.performance.score*100,lcp:get('largest-contentful-paint'),fcp:get('first-contentful-paint'),tbt:get('total-blocking-time'),cls:get('cumulative-layout-shift'),speedIndex:get('speed-index'),bytes:get('total-byte-weight'),jsBytes:resource?.transferSize,version:l.lighthouseVersion};
+              console.log('MEASURED',JSON.stringify(row));metrics.push(row);
+            }
+          }
+          const median=x=>x.sort((a,b)=>a-b)[1];
+          for(const variant of Object.keys(origins)){const group=metrics.filter(x=>x.variant===variant);const row=Object.fromEntries(Object.keys(group[0]).filter(k=>typeof group[0][k]==='number'&&k!=='run').map(k=>[k,median(group.map(x=>x[k]))]));console.log('MEDIAN',process.env.PAGE,variant,JSON.stringify(row));}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.page }}
+          path: ${{ runner.temp }}/fin-lh-results
