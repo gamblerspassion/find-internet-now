@@ -12,7 +12,7 @@ async function run(browser,width,path){
  const input=path.startsWith('/zip/')?page.getByTestId('zip-search-input'):page.locator('[role=combobox]:visible').first();
  await input.waitFor({state:'visible',timeout:30000});
  const root=input.locator('xpath=ancestor::*[@data-search-ui][1]');
- assert.equal(await root.getAttribute('data-search-ui'),'atomic-suggestions-v5','Wrong preview revision');
+ assert.equal(await root.getAttribute('data-search-ui'),'progressive-suggestions-v6','Wrong preview revision');
  const panel=root.locator('[data-testid$="-panel"]'),options=panel.getByRole('option');
  await input.fill('4524');await options.filter({hasText:'45240'}).first().waitFor({timeout:20000});
  await panel.evaluate(el=>{
@@ -23,7 +23,10 @@ async function run(browser,width,path){
  await input.fill('Cinc');await options.filter({hasText:'Cincinnati'}).first().waitFor({timeout:20000});
  await input.press('End');await input.pressSequentially('innati',{delay:180});await sleep(650);
  // 801 Plum Street is Cincinnati City Hall, not a private customer address.
- await input.fill('801 Pl');await input.press('End');await input.pressSequentially('um Street Cincinnati OH',{delay:180});
+ await input.fill('801 P');
+ await options.filter({hasText:/801 /i}).first().waitFor({timeout:20000});
+ console.log(browser.browserType().name(),path,width,'EARLY 801 P results:',await options.count());
+ await input.press('End');await input.pressSequentially('lum Street Cincinnati OH',{delay:180});
  await options.filter({hasText:/801 Plum Street/i}).filter({hasText:/Cincinnati/i}).first().waitFor({timeout:25000});
  await sleep(1000);
  assert.equal(await root.getByText('Help me find internet',{exact:true}).count(),0);
