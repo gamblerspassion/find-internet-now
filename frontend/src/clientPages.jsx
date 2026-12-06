@@ -18,9 +18,23 @@ const groups = {
   intent: {names:['IntentPage'], load:()=>import(/* webpackChunkName: 'fin-route-intent' */ './pages/Intent/IntentPage').then(m=>({IntentPage:m.default}))},
 };
 const loaded = new Map(), pending = new Map();
+let fullStylesPending;
+function ensureFullRouteStyles(){
+  const partial=document.querySelector('link[data-fin-full-css]');
+  if(!partial)return Promise.resolve();
+  if(!fullStylesPending)fullStylesPending=new Promise((resolve,reject)=>{
+    const full=document.createElement('link');
+    full.rel='stylesheet';
+    full.addEventListener('load',()=>{partial.remove();resolve();},{once:true});
+    full.addEventListener('error',()=>{full.remove();fullStylesPending=undefined;reject(new Error('Page stylesheet could not load'));},{once:true});
+    full.href=partial.dataset.finFullCss;
+    partial.after(full);
+  });
+  return fullStylesPending;
+}
 function loadGroup(group) {
   if(loaded.has(group))return Promise.resolve(loaded.get(group));
-  if(!pending.has(group))pending.set(group, groups[group].load().then(module=>{
+  if(!pending.has(group))pending.set(group, Promise.all([group==='home'?Promise.resolve():ensureFullRouteStyles(),groups[group].load()]).then(([,module])=>{
     const pages=Object.fromEntries(groups[group].names.map(name=>[name,module[name]]));
     if(Object.values(pages).some(page=>!page))throw new Error('Missing page component');
     loaded.set(group,pages);return pages;
