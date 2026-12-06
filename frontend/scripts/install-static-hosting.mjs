@@ -13,8 +13,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),build
 const edge=path.join(root,'../netlify/edge-functions/fin-static-guard.js');
 export function clearGeneratedGuard(){fs.rmSync(edge,{force:true});}
 export function installHosting(){
- if(process.env.FIN_STATIC_DELIVERY!=='1'){
-  atomicWrite(path.join(build,'_redirects'),routingRules());
+ if(process.env.FIN_STATIC_DELIVERY!=='1'){atomicWrite(path.join(build,'_redirects'),routingRules());
   // Same reviewed fingerprint-only cache policy used by the static pilot.
   // Do not cache HTML, data, APIs, or mutable image/logo filenames.
   const headers=hashedAssetHeaders(build);
