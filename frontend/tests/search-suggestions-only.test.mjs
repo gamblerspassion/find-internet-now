@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source=fs.readFileSync(new URL('../src/components/search/LocationSearch.jsx',import.meta.url),'utf8');
 test('shared search dropdown stays mounted and contains no warning or assistance CTA',()=>{
- assert.match(source,/data-search-ui="stable-suggestions-v4"/);
- assert.match(source,/const showPanel = Boolean\(open && q\.trim\(\) && \(panelStarted \|\| suggestions\.length\)\)/);
+ assert.match(source,/data-search-ui="atomic-suggestions-v5"/);
+ assert.match(source,/const showPanel = Boolean\(open && q\.trim\(\) && \(panelStarted \|\| displayedSuggestions\.length\)\)/);
  assert.match(source,/displayedSuggestions\.map\(/);
- assert.match(source,/disabled=\{awaitingReplacement\}/);
+ assert.match(source,/awaitingReplacement \? lastMatches : \(currentResult\?\.suggestions \|\| \[\]\)/);
+ assert.match(source,/h-64 max-h-\[40vh\]/);
+ assert.match(source,/disabled=\{!isSelectable\(s\)\}/);
  assert.doesNotMatch(source,/shadow-float animate-rise/);
  assert.doesNotMatch(source,/Help me find internet|Want help finding an internet plan|bg-flare-wash|typingHint|OnlineRequestDialog/);
  assert.match(source,/setSubmitted\(false\)/);
@@ -31,7 +33,7 @@ test('compatible ZIP, city and address results remain during refresh; incompatib
  assert.deepEqual(retainedSearchSuggestions(rows,''),[]);
 });
 test('typing keeps prior results, new request replaces them, clearing resets them',()=>{
- assert.match(source,/loading && !resolving \? retainedSearchSuggestions\(lastMatches,q\)/);
+ assert.match(source,/awaitingReplacement \? new Set\(retainedSearchSuggestions\(displayedSuggestions,q\)\)/);
  assert.match(source,/if\(!e\.target\.value\.trim\(\)\)\{setRes\(null\);setLastMatches\(\[\]\);setPanelStarted\(false\);\}/);
  assert.doesNotMatch(source,/setRes\(null\);\s*setLoading\(true\)/);
  assert.match(source,/if\(id === reqId\.current\)\{setRes\(result\);setActive\(-1\);if\(result\.suggestions\?\.length\)\{setLastMatches\(result\.suggestions\);setPanelStarted\(true\);\}\}/);
