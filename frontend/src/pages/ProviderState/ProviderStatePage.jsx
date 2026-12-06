@@ -56,7 +56,7 @@ export default function ProviderStatePage() {
         </div>
         <div className="fin-map-hero-shopping min-w-0">
           <CommissionDisclosure/>
-          <RegionalProviderPlans compact profile={profile} place={area} plans={displayPlans} onChoose={choose} id="state-plan-options"/>
+          <RegionalProviderPlans compact state={record.state} profile={profile} place={area} plans={displayPlans} onChoose={choose} id="state-plan-options"/>
           <RegionalProviderMetrics plans={displayPlans} zipCount={record.reported_zip_count} technologies={record.technologies} priceTestId="provider-state-starting-price"/>
           <div className="mt-4" data-testid="provider-state-address-search"><button type="button" className="fin-btn-primary" onClick={()=>choose(null,'')}>Request {provider} Service</button></div>
           {isIndexCandidate && reliableZipVariations[0] && <div className="mt-3 rounded-md border-l-4 border-electric bg-white px-4 py-3 text-sm" data-testid="provider-state-evidence-above-fold">
