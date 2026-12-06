@@ -30,6 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/fin-loading"
+          npm --prefix frontend run build:shopping-index >"$RUNNER_TEMP/fin-loading/shopping-index.log" 2>&1 || { tail -n 100 "$RUNNER_TEMP/fin-loading/shopping-index.log"; exit 1; }
           npm --prefix frontend test >"$RUNNER_TEMP/fin-loading/regression.log" 2>&1 || { tail -n 100 "$RUNNER_TEMP/fin-loading/regression.log"; exit 1; }
           tail -n 15 "$RUNNER_TEMP/fin-loading/regression.log"
           npm --prefix frontend run build:national >"$RUNNER_TEMP/fin-loading/build.log" 2>&1 || { tail -n 100 "$RUNNER_TEMP/fin-loading/build.log"; exit 1; }
