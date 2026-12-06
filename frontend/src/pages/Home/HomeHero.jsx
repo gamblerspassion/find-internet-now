@@ -26,7 +26,7 @@ export function HomeHero() {
               height="941"
               loading="eager"
               fetchPriority="high"
-              decoding="async"
+              decoding="auto"
               className="fin-home-desktop-map absolute inset-0 h-full w-full object-cover object-center lg:inset-auto lg:right-[-3%] lg:top-1/2 lg:h-auto lg:w-[80vw] lg:max-w-none lg:-translate-y-1/2 lg:object-contain"
               data-testid="home-static-map-image"
             />
