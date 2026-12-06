@@ -191,3 +191,15 @@
 /* Readiness must change immediately, not after a transition. */
 .fin-request-dialog .fin-request-actions .fin-btn-primary{transition:box-shadow .12s ease,transform .12s ease;}
 .fin-request-dialog .fin-request-actions .fin-btn-primary:disabled{background:#34485b!important;color:#c0ccd7!important;border-color:#52677a!important;}
+
+/* Checkout-only polish: keep the full wordmark legible, and render plan/price once. */
+.fin-request-branded .fin-request-brandbar{min-height:68px;gap:12px;padding-block:8px;align-items:center}
+.fin-request-branded .fin-request-brand-logo{display:flex;align-items:center;min-width:0;flex:1 1 auto;background:#fff}
+.fin-request-branded .fin-request-brand-logo img{display:block;width:176px;height:48px;max-width:100%;max-height:none;object-fit:contain;object-position:left center;background:#fff!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.fin-request-branded .fin-request-brand-label{flex:0 0 auto;white-space:nowrap;font-size:9px;letter-spacing:.04em}
+.fin-request-branded .fin-request-plan-picker{min-width:0}
+.fin-request-branded .fin-request-plan-picker select{width:100%;min-width:0;border-left:3px solid var(--request-accent)}
+.fin-request-branded .fin-request-plan-picker-note{font-size:12px;line-height:1.4;margin:7px 0 0;color:#e5edf5}
+.fin-request-branded .fin-request-plan-picker-note strong{color:#f5d4e4}
+.fin-request-branded .fin-request-step-title{margin:0}
+@media(max-width:639px){.fin-request-branded .fin-request-brandbar{min-height:64px;padding-right:42px}.fin-request-branded .fin-request-brand-logo img{width:150px;height:44px;max-width:100%;max-height:none}.fin-request-branded .fin-request-brand-label{font-size:9px}.fin-request-branded>button:last-child{top:22px}}
