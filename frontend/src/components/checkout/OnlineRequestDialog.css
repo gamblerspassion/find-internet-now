@@ -168,3 +168,22 @@
 .fin-request-night>button:last-child{background:transparent;color:#d7e4ef}
 .fin-request-night :is(button,a,input,select):focus-visible{outline-color:#a8f1d4}
 .fin-request-night [data-testid=request-error]{background:#42252e;color:#ffe2e7;border-color:#f29ba7}
+
+/* Approved provider-specific signup treatment; FIN remains identified as the request channel. */
+.fin-request-dialog.fin-request-branded{background:var(--fin-profile-surface,#101d2b);border:1px solid #657482;border-top:5px solid var(--request-accent);padding-top:0;overflow-x:hidden}
+.fin-request-branded .fin-request-brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -24px 5px;padding:10px 48px 10px 24px;background:#fff;color:#354052;min-height:60px}
+.fin-request-branded .fin-request-brandbar img{max-width:140px;max-height:44px;object-fit:contain}
+.fin-request-branded .fin-request-brandbar span{font-size:10px;font-weight:700;letter-spacing:.03em}
+.fin-request-branded>button:last-child{color:#263746;background:transparent;top:18px}
+.fin-request-branded .fin-input{background:color-mix(in srgb,var(--fin-profile-surface) 86%,white);border-color:#8794a0}
+.fin-request-branded .fin-request-progress li[aria-current=step]{color:#fff;border-bottom-color:var(--request-accent)}
+.fin-request-branded .fin-request-plan-summary{grid-template-columns:minmax(0,1fr) auto;background:color-mix(in srgb,var(--fin-profile-surface) 90%,white);border:0;border-left:3px solid var(--request-accent);padding:12px;border-radius:3px}
+.fin-request-branded .fin-request-plan-price{color:#fff}
+.fin-request-branded .fin-request-promo{color:#f5d4e4}
+.fin-request-branded .fin-request-change-provider{color:#e1e6ee;text-decoration:underline;font-size:13px;min-height:32px;text-align:left}
+.fin-request-branded .fin-request-brand-disclosure{font-size:11px;color:#c5ced8;line-height:1.45}
+.fin-request-branded .fin-request-actions{background:var(--fin-profile-surface);box-shadow:0 -7px 12px var(--fin-profile-surface)}
+.fin-request-branded .fin-request-actions .fin-btn-primary:not(:disabled){background:var(--request-accent);border-color:var(--request-accent);color:var(--request-action-ink);box-shadow:none}
+.fin-request-branded .fin-request-actions .fin-btn-primary:not(:disabled):hover{filter:brightness(1.1);background:var(--request-accent);border-color:var(--request-accent);color:var(--request-action-ink)}
+.fin-request-branded label[hidden]{display:none!important}
+@media(max-width:639px){.fin-request-branded .fin-request-brandbar{margin-inline:-15px;padding:8px 40px 8px 15px;min-height:56px}.fin-request-branded .fin-request-brandbar img{max-width:112px;max-height:38px}.fin-request-branded>button:last-child{top:14px}.fin-request-branded .fin-request-plan-summary{grid-template-columns:minmax(0,1fr) auto;gap:8px}.fin-request-branded .fin-request-plan-price{grid-column:auto}}
