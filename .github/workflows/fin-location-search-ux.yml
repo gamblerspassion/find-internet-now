@@ -1,4 +1,4 @@
-name: FIN adaptive location search UX regression
+name: FIN suggestions-only location search acceptance
 on:
   push:
     branches: [fin-search-input-ux-2026-12-06]
