@@ -99,11 +99,11 @@ export async function resolveAddressToZip(raw: string): Promise<SearchResult> {
 }
 
 /** Street-only autocomplete, with the local postal inventory as the routing authority. */
-export async function suggestStreetAddresses(raw: string, signal?: AbortSignal): Promise<LocationSuggestion[]> {
+export async function suggestStreetAddresses(raw: string, signal?: AbortSignal, proximity?: [number,number] | null): Promise<LocationSuggestion[]> {
  const query=raw.trim();
- if(query.length<7||!looksLikeAddress(query))return [];
+ if(!looksLikeAddress(query))return [];
  try{
-  const r=await fetch('/.netlify/functions/location-suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query}),signal:signal||AbortSignal.timeout(6000),cache:'no-store'});
+  const r=await fetch('/.netlify/functions/location-suggest-context',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,...(proximity?{proximity}:{})}),signal:signal?AbortSignal.any([signal,AbortSignal.timeout(6000)]):AbortSignal.timeout(6000),cache:'no-store'});
   if(!r.ok)return [];
   const body=await r.json();
   const lookup=await getLookupIndex();
