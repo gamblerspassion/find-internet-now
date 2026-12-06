@@ -4,7 +4,7 @@ import {protectZipLookup} from '@/seo/zipMigrationPolicy.mjs';
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
-import { Search, MapPin, Building2, Map as MapIcon, Loader2, Info, ArrowRight } from "lucide-react";
+import { Search, MapPin, Building2, Map as MapIcon, Loader2, ArrowRight } from "lucide-react";
 import { searchLocations } from "@/data";
 import { looksLikeAddress, resolveAddressToZip, extractSearchZip, suggestStreetAddresses, searchRouteContext } from "@/data/adapters/lookupAdapter";
 import { rememberAddressMapPin, clearAddressMapPin } from "@/data/client/addressMapPin.mjs";
@@ -14,7 +14,6 @@ import { cityFirstZipMapDestination } from "@/content/cityFirstMapRouting.mjs";
 import { getDraftCitySuggestions } from "@/data/adapters/locationDiscoveryAdapter.mjs";
 import { rankLocationSuggestions, unambiguousLocation } from "@/content/locationDiscovery.mjs";
 import { namedAreaSearchSuggestions } from "@/data/adapters/namedAreaSearchAdapter.mjs";
-import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 
 const approvedZipRedirects=new Set(approval.approvedZipRedirectPaths||[]);
 const ICONS = { zip: MapPin, city: Building2, state: MapIcon, address: MapPin, area: MapPin };
@@ -40,7 +39,6 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [resolving, setResolving] = useState(false);
-  const [helpOpen,setHelpOpen]=useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const navigate = useNavigate();
@@ -204,24 +202,21 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     else if (e.key === "Escape" && open && q.trim()) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
   };
 
-  const requestHelp=()=>{
-    const zip=extractSearchZip(q) || "";
-    if (zip && looksLikeAddress(q)) rememberAddressDraft(q,zip);
-    setOpen(false);
-    setHelpOpen(true);
-  };
   const hero = variant === "hero";
-  // Autocomplete is not validation. Only display fallback guidance after explicit submit.
+  // The dropdown contains selectable suggestions ONLY. Never render a warning,
+  // typing hint, spinner row or help CTA in it, even after an unsuccessful submit.
   const pending = loading || resolving;
+  const currentResult = res?.query?.trim() === q.trim() ? res : null;
+  const suggestions = currentResult?.suggestions || [];
+  const showPanel = Boolean(open && q.trim() && suggestions.length);
   const incompleteNumber = /^\d{1,4}$/.test(q.trim());
-  const message = submitted && !pending
-    ? incompleteNumber ? "Enter a 5-digit ZIP code or continue typing your street address." : res?.message
+  const message = open && submitted && !pending && !suggestions.length
+    ? incompleteNumber ? "Enter a complete ZIP code or street address."
+      : currentResult?.status === "error" ? "Search is temporarily unavailable. Please try again."
+      : "No matching location. Check your address, city or ZIP code."
     : "";
-  const showHelp = submitted && !pending && !incompleteNumber && Boolean(res) && !res.suggestions?.length;
-  const typingHint = !submitted && !pending && !res?.suggestions?.length && (incompleteNumber || looksLikeAddress(q)) ? (incompleteNumber ? "Continue with your street name or complete your ZIP code." : "Keep typing your street address, including city or ZIP if needed.") : "";
-  const showPanel = Boolean(open && q.trim() && (pending || res?.suggestions?.length || message || showHelp || typingHint));
   return (
-    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`}>
+    <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="suggestions-only-v2">
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
@@ -236,9 +231,9 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
             className={`fin-input ${hero ? "h-14 pl-12 text-[17px]" : "h-11 pl-10"}`}
             role="combobox"
             aria-expanded={Boolean(showPanel)}
-            aria-controls={listId}
+            aria-controls={showPanel ? listId : undefined}
             aria-autocomplete="list"
-            aria-activedescendant={active>=0 ? `${listId}-option-${active}` : undefined}
+            aria-activedescendant={showPanel && active>=0 && active<suggestions.length ? `${listId}-option-${active}` : undefined}
             autoComplete="off"
             data-testid={`${testPrefix}-input`}
           />
@@ -250,15 +245,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       </form>
       {showPanel && (
         <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float animate-rise" data-testid={`${testPrefix}-panel`}>
-          {typingHint && <p role="status" className="px-4 py-3 text-sm text-slate">{typingHint}</p>}
-          {message && (
-            <p className="flex items-start gap-2 border-b border-line bg-flare-wash px-4 py-3 text-sm font-medium text-ink" data-testid={`${testPrefix}-status-${res?.status || "incomplete"}`}>
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-flare-ink" aria-hidden="true" /> {customerFacingText(message)}
-            </p>
-          )}
-          {pending && <p role="status" className="px-4 py-3 text-sm text-slate">{resolving ? "Finding your location…" : looksLikeAddress(q) ? "Finding addresses…" : "Finding locations…"}</p>}
           <ul id={listId} role="listbox" className="max-h-80 overflow-auto py-1">
-            {(res?.suggestions || []).map((s, i) => {
+            {suggestions.map((s, i) => {
               const Icon = ICONS[s.kind] || MapPin;
               return (
                 <li key={s.id} id={`${listId}-option-${i}`} role="option" aria-selected={i === active}>
@@ -274,14 +262,9 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
               );
             })}
           </ul>
-          {showHelp && <div className="border-t border-line bg-ice p-3">
-            <p className="mb-2 text-sm text-ink">Want help finding an internet plan for your address?</p>
-            <button type="button" className="fin-btn-primary min-h-11 w-full" onClick={requestHelp} data-testid={`${testPrefix}-help-request`}>Help me find internet <ArrowRight className="ml-2 inline h-4 w-4" /></button>
-          </div>}
         </div>
       )}
-      <OnlineRequestDialog open={helpOpen} onOpenChange={setHelpOpen} zip={extractSearchZip(q) || ""} state={preferredState} providerId={preferredProvider} provider={preferredProviderName} initialGuided={!preferredProvider} initialStreet={!extractSearchZip(q)&&looksLikeAddress(q)?q.trim():""}
-        intent={new URLSearchParams(location.search).get("intent") || (["moving","lower-bill","disconnected"].includes(location.pathname.slice(1)) ? location.pathname.slice(1) : "")} />
+      {message && <p role="status" className="mt-1 text-xs text-slate" data-testid={`${testPrefix}-submit-feedback`}>{message}</p>}
     </div>
   );
 }
