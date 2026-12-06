@@ -1,0 +1,101 @@
+name: FIN production performance acceptance readback
+on:
+  push:
+    branches: [fin-production-performance-readback-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - route: /
+            label: home
+          - route: /zip/45240
+            label: zip
+          - route: /internet/oh
+            label: state
+          - route: /internet/oh/cincinnati
+            label: city
+          - route: /providers/frontier
+            label: provider
+    env:
+      BASELINE: https://6b157bcedf1c4ea10ece3736--findinternetnow.netlify.app
+      RELEASE: https://6b1580a09ee6216431d299f9--findinternetnow.netlify.app
+      LIVE: https://findinternetnow.com
+      ROUTE: ${{ matrix.route }}
+      LABEL: ${{ matrix.label }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --prefix /tmp/fin-lighthouse --no-package-lock --no-audit --no-fund lighthouse@13.6.0
+      - name: Verify public responses and unchanged hero asset bytes
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          for origin in BASELINE RELEASE LIVE; do
+            curl --retry 2 -fsSL -D "evidence/$origin.headers" "${!origin}$ROUTE" -o "evidence/$origin.html"
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const origins=['BASELINE','RELEASE','LIVE'];
+          const rows=[];
+          for (const name of origins) {
+            const html=fs.readFileSync('evidence/'+name+'.html','utf8');
+            assert.ok(html.includes('id="root"'));
+            if(process.env.LABEL!=='home')continue;
+            const images=[...new Set(html.match(/\/images\/national-network-hero[^"'\s,<>]+\.webp/g)||[])].sort();
+            assert.ok(images.length>0,'No hero assets found');
+            for (const path of images) {
+              const r=await fetch(process.env[name]+path);assert.ok(r.ok);
+              rows.push({name,path,sha256:hash(Buffer.from(await r.arrayBuffer()))});
+            }
+          }
+          if(process.env.LABEL==='home'){
+            const map=name=>Object.fromEntries(rows.filter(r=>r.name===name).map(r=>[r.path,r.sha256]));
+            assert.deepEqual(map('RELEASE'),map('BASELINE'),'Hero artwork changed in release');
+            assert.deepEqual(map('LIVE'),map('RELEASE'),'Live hero artwork differs from release');
+          }
+          fs.writeFileSync('evidence/image-hashes.json',JSON.stringify(rows,null,2));
+          console.log('Public routes reachable; homepage hero files byte-identical when applicable');
+          JS
+      - name: Measure production on repeated cold browser runs
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome)"
+          for device in mobile desktop; do
+            args=(); if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+            for rep in 1 2 3; do
+              /tmp/fin-lighthouse/node_modules/.bin/lighthouse "$LIVE$ROUTE" "${args[@]}" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="evidence/live-$device-$rep.json"
+            done
+          done
+      - name: Report measurements and enforce homepage acceptance target
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const rows=fs.existsSync('evidence')?fs.readdirSync('evidence').filter(f=>/^live-.*\.json$/.test(f)).map(f=>{
+            const r=JSON.parse(fs.readFileSync('evidence/'+f)),a=r.audits;
+            assert.ok(!r.runtimeError,JSON.stringify(r.runtimeError));
+            return {run:f,score:Math.round(r.categories.performance.score*100),lcp:a['largest-contentful-paint'].numericValue,fcp:a['first-contentful-paint'].numericValue,tbt:a['total-blocking-time'].numericValue,cls:a['cumulative-layout-shift'].numericValue,unusedCss:a['unused-css-rules']?.details?.overallSavingsBytes,unusedJs:a['unused-javascript']?.details?.overallSavingsBytes,renderBlocking:a['render-blocking-insight']?.displayValue};
+          }):[];
+          console.log(JSON.stringify(rows,null,2));fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/summary.json',JSON.stringify(rows,null,2));
+          assert.equal(rows.length,6,'Incomplete Lighthouse measurements');
+          if(process.env.LABEL==='home'){
+            assert.ok(rows.filter(r=>r.run.includes('mobile')).every(r=>r.score>=95),'At least one homepage mobile run below 95');
+            assert.ok(rows.filter(r=>r.run.includes('desktop')).every(r=>r.score>=99),'At least one homepage desktop run below 99');
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-production-readback-${{ matrix.label }}
+          path: evidence/
+          retention-days: 14
