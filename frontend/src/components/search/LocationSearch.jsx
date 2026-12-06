@@ -6,7 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 import { Search, MapPin, Building2, Map as MapIcon, Loader2, Info, ArrowRight } from "lucide-react";
 import { searchLocations } from "@/data";
-import { looksLikeAddress, resolveAddressToZip, extractSearchZip, suggestStreetAddresses } from "@/data/adapters/lookupAdapter";
+import { looksLikeAddress, resolveAddressToZip, extractSearchZip, suggestStreetAddresses, searchRouteContext } from "@/data/adapters/lookupAdapter";
 import { rememberAddressMapPin, clearAddressMapPin } from "@/data/client/addressMapPin.mjs";
 import { rememberAddressDraft, rememberSelectedAddressDraft } from "@/data/client/addressDraft.mjs";
 import { shoppingSearchDestination } from "@/content/shoppingSearchDestination.mjs";
@@ -20,13 +20,14 @@ const approvedZipRedirects=new Set(approval.approvedZipRedirectPaths||[]);
 const ICONS = { zip: MapPin, city: Building2, state: MapIcon, address: MapPin, area: MapPin };
 
 // Keep the same lookup sources and ranking for both typing and explicit submission.
-async function collectSuggestions(q, preferredState, signal) {
+async function collectSuggestions(q, preferredState, pathname, signal) {
+  const context = await searchRouteContext(pathname);
   const [r, areas, cities, addresses] = await Promise.all([
     searchLocations(q), namedAreaSearchSuggestions(q).catch(()=>[]),
     getDraftCitySuggestions(q).catch(()=>[]),
-    looksLikeAddress(q) ? suggestStreetAddresses(q, signal) : Promise.resolve([])
+    looksLikeAddress(q) ? suggestStreetAddresses(q, signal, context.center) : Promise.resolve([])
   ]);
-  const local = rankLocationSuggestions(q,[...(r?.suggestions||[]),...cities,...areas],preferredState);
+  const local = rankLocationSuggestions(q,[...(r?.suggestions||[]),...cities,...areas],preferredState || context.state || '');
   const suggestions = [...addresses,...local];
   return {...r, query:q.trim(), suggestions, ...(addresses.length ? {status:"matches",message:""} : suggestions.length && r.status!=="address_needs_geocoder" ? {status:"matches",message:""} : {})};
 }
@@ -62,13 +63,13 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     const controller=new AbortController();
     const streetQuery=looksLikeAddress(q);
     const t = setTimeout(() => {
-      collectSuggestions(q,preferredState,controller.signal)
+      collectSuggestions(q,preferredState,location.pathname,controller.signal)
         .then(result => {if(id === reqId.current)setRes(result);})
         .catch(() => id === reqId.current && setRes(lookupError(q)))
         .finally(() => id === reqId.current && setLoading(false));
     }, streetQuery ? 350 : 140);
     return () => {clearTimeout(t); controller.abort(); invalidateSuggestionRequest(id);};
-  }, [q,preferredState,invalidateSuggestionRequest]);
+  }, [q,preferredState,location.pathname,invalidateSuggestionRequest]);
 
   useEffect(() => {
     const close = (e) => wrap.current && !wrap.current.contains(e.target) && setOpen(false);
@@ -177,7 +178,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       setLoading(false);
       setResolving(true);
       try {
-        result = await collectSuggestions(q,preferredState);
+        result = await collectSuggestions(q,preferredState,location.pathname);
         if(submitId !== reqId.current)return;
         setRes(result);
       } catch {
@@ -189,6 +190,8 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       }
     }
     const list = result?.suggestions || [];
+    const exactState = list.find(s=>s.kind==='state' && (s.label.toLowerCase()===q.trim().toLowerCase() || s.id.toLowerCase()===('state-'+q.trim().toLowerCase())));
+    if(exactState)return choose(exactState);
     const exact = unambiguousLocation(q,list);
     if (exact) return choose(exact);
     if (list.length===1) return choose(list[0]);
@@ -214,8 +217,9 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const message = submitted && !pending
     ? incompleteNumber ? "Enter a 5-digit ZIP code or continue typing your street address." : res?.message
     : "";
-  const showHelp = submitted && !pending && Boolean(res) && !res.suggestions?.length;
-  const showPanel = Boolean(open && q.trim() && (pending || res?.suggestions?.length || message || showHelp));
+  const showHelp = submitted && !pending && !incompleteNumber && Boolean(res) && !res.suggestions?.length;
+  const typingHint = !submitted && !pending && !res?.suggestions?.length && (incompleteNumber || looksLikeAddress(q)) ? (incompleteNumber ? "Continue with your street name or complete your ZIP code." : "Keep typing your street address, including city or ZIP if needed.") : "";
+  const showPanel = Boolean(open && q.trim() && (pending || res?.suggestions?.length || message || showHelp || typingHint));
   return (
     <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`}>
       <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
@@ -246,6 +250,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
       </form>
       {showPanel && (
         <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float animate-rise" data-testid={`${testPrefix}-panel`}>
+          {typingHint && <p role="status" className="px-4 py-3 text-sm text-slate">{typingHint}</p>}
           {message && (
             <p className="flex items-start gap-2 border-b border-line bg-flare-wash px-4 py-3 text-sm font-medium text-ink" data-testid={`${testPrefix}-status-${res?.status || "incomplete"}`}>
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-flare-ink" aria-hidden="true" /> {customerFacingText(message)}
