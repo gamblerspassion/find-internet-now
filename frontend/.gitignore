@@ -23,3 +23,6 @@ yarn-debug.log*
 yarn-error.log*
 
 /build-ssr
+
+# Build-derived shell routing/metadata catalog (source remains authoritative)
+/src/content/generatedShellCatalog.mjs
