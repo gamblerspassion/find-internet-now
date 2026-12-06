@@ -45,14 +45,14 @@ test('one-match and multi-match address choices prefill only the selected ZIP, n
  assert.doesNotMatch(search,/navigate\(.*address=\$\{/);
 });
 
-test('intent never becomes new-service in selected provider, empty ZIP or help flows',()=>{
+test('intent never becomes new-service in selected provider, empty ZIP or search flows',()=>{
  for(const [key,expected] of [['moving','moving'],['lower-bill','cheaper'],['disconnected','no-service']])assert.equal(needForIntent(key),expected);
  const zip=source('src/pages/Zip/ZipPage.jsx');
  const checkout=source('src/components/checkout/OnlineRequestDialog.jsx');
  const search=source('src/components/search/LocationSearch.jsx');
  assert.match(zip,/offer=\{inquiry\.offer\} intent=\{requestedIntent\}/);
  assert.match(zip,/offer=\{offer\} intent=\{requestedIntent\}/);
- assert.match(search,/intent=\{new URLSearchParams\(location\.search\)\.get\("intent"\)/);
+ assert.match(search,/sourceParams\.get\("intent"\)/);assert.match(search,/shoppingSearchDestination\(s\.href, \{ providerId: brand, intent \}\)/);
  assert.match(checkout,/need:needForIntent\(intent\)/);
  assert.match(checkout,/\[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet\]/);
 });
