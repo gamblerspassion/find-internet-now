@@ -1,7 +1,4 @@
-import {TOOL_PATHS} from "./content/consumerTools.mjs";
-import {STUDY_PATHS} from "./content/originalBroadbandStudies.mjs";
-import {PROVIDER_EXPANSION_PATHS} from "./content/providerExpansion.mjs";
-import { COMMERCIAL_LANDINGS } from "./content/commercialLandingPages.mjs";
+import {TOOL_PATHS,STUDY_PATHS,PROVIDER_EXPANSION_PATHS,COMMERCIAL_SLUGS} from "./content/generatedShellCatalog.mjs";
 /** Select the initial browser chunk using the same page families as App's route table. */
 export function pageGroupForPath(pathname) {
   if([...TOOL_PATHS,...STUDY_PATHS].includes(String(pathname).replace(/\/+$/,'')))return 'toolsStudies';
@@ -10,7 +7,7 @@ export function pageGroupForPath(pathname) {
   const [first,,,fourth]=segments, n=segments.length;
   if(!n)return 'home';
   if(n===1&&['find','explore'].includes(first))return 'explore';
-  if(n===1&&(['moving','lower-bill','disconnected'].includes(first)||Object.hasOwn(COMMERCIAL_LANDINGS,first)))return 'intent';
+  if(n===1&&(['moving','lower-bill','disconnected'].includes(first)||COMMERCIAL_SLUGS.includes(first)))return 'intent';
   if(first==='zip'&&n===2)return 'zip';
   if(first==='local-guides'&&n===4)return 'area';
   if(first==='internet'){
