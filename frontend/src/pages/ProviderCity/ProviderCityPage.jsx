@@ -73,7 +73,7 @@ export default function ProviderCityPage() {
         </div>
           <div className="fin-map-hero-shopping min-w-0" data-testid="provider-city-shopping-panel">
           <CommissionDisclosure/>
-          <RegionalProviderPlans compact profile={profile||{id:r.brand_id,name:r.brand_name}} place={area} plans={displayPlans} onChoose={choose} id="city-provider-plans" program={partnerProgram} directCheckout={localCandidateZips.length>0}/>
+          <RegionalProviderPlans compact state={r.state} profile={profile||{id:r.brand_id,name:r.brand_name}} place={area} plans={displayPlans} onChoose={choose} id="city-provider-plans" program={partnerProgram} directCheckout={localCandidateZips.length>0}/>
           <RegionalProviderMetrics plans={displayPlans} zipCount={r.reported_zip_count} technologies={types} priceTestId="provider-city-starting-price"/>
           <div className="mt-4 flex flex-wrap gap-2">
             {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary fin-btn-lg">Order Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary fin-btn-lg" onClick={() => choose(null,'')} data-testid="provider-city-check">Request {r.brand_name} Service <ArrowRight className="h-4 w-4" /></button>}
