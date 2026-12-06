@@ -1,0 +1,55 @@
+name: FIN state hydration reduction exact parity
+on:
+  push:
+    branches: [fin-phase2-state-delivery-review-2026-12-06]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: /data
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+      BASE_SHA: baaa2d1920436c5296f6df2883bfa104496cf9e4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm --prefix frontend run build:shopping-index
+      - name: Compare all state and territory pages against unchanged state loader
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git checkout "$BASE_SHA" -- frontend/src/data/routeLoaders.js
+          (cd frontend && node scripts/audit-state-hydration-parity.mjs baseline "$GITHUB_WORKSPACE/evidence")
+          git checkout "$GITHUB_SHA" -- frontend/src/data/routeLoaders.js
+          (cd frontend && node scripts/audit-state-hydration-parity.mjs candidate "$GITHUB_WORKSPACE/evidence")
+          node audit/fin-compare-state-hydration.mjs
+      - name: Full regression suite
+        run: |
+          set -o pipefail
+          npm --prefix frontend test 2>&1 | tee evidence/regression.log
+      - name: Verify national staging build
+        env:
+          REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+          FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+        run: |
+          set -o pipefail
+          npm --prefix frontend run build:national 2>&1 | tee evidence/national-build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-state-hydration-parity
+          path: evidence/
+          retention-days: 14

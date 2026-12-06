@@ -34,6 +34,7 @@ import { getJson } from "./client/http";
 import {retryData} from "./client/retryData.mjs";
 import {projectZipConsumerBrands} from './client/zipBrandProjection.mjs';
 import {projectHomeCards} from './client/homeCardProjection.mjs';
+import {projectStateRegistry} from './client/stateRegistryProjection.mjs';
 import { joinUrl, siteConfig } from "../config/site";
 import { getMarketByZip, getMarketOffers, getProviderRegistry, getLookupIndex, listProviders, listResearchArticles, getResearchArticle, getStateOverview, getCityOverview, getProvider, marketData } from "../data";
 
@@ -113,7 +114,8 @@ export const loaders = {
           marketZipCount:new Set(ops.flatMap(op=>scopedIndex.providers[op].zips || [])).size};
         return (id!=="spectrum" || st==="OH") && isProviderStateIndexEligible(stateGuides.providers?.[id],profile);
       });
-    return { overview:scopeAreaOverview(overview,"state"), registry, consumerBrands, stateBrandZipCounts:stateBrandCounts, approvedCitySlugs: approvedCities?.slugs || [], stateCityDirectory, approvedProviderStateBrands };
+    const scopedOverview=scopeAreaOverview(overview,"state");
+    return { overview:scopedOverview, registry:projectStateRegistry(scopedOverview,registry), consumerBrands, stateBrandZipCounts:stateBrandCounts, approvedCitySlugs: approvedCities?.slugs || [], stateCityDirectory, approvedProviderStateBrands };
   } }),
   city: (st, slug) => ({ key: `city:${st}:${slug}`, load: async () => {
     const [overview, registry, providerCityIndex, partnerCityEvidence, cityContent, censusGuide, citySupplement] = await Promise.all([getCityOverview(st, slug), getProviderRegistry(), getProviderCityIndexForState(st), getPartnerCityEvidence(st, slug), getCityResearch(st, slug), getPhase2CensusCity(st, slug), getPhase2CitySupplement(st, slug)]);
