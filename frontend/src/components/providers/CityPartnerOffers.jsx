@@ -8,12 +8,14 @@ import { ProviderMark, fmtMbps } from '@/components/providers/ProviderMark';
 import { providerBrandCssVars } from '@/content/providerVisualTheme.mjs';
 import { getProviderPlanExamples } from '@/content/providerPlans.mjs';
 import { featuredOfferPresentation } from "@/content/featuredOfferPresentation.mjs";
+import { featuredSpeedOverride } from "@/content/featuredSpeedLabel.mjs";
+import "./FeaturedCardPolish.css";
 import { cityProgramLogo, cityPriceParts } from '@/content/cityOfferBranding.mjs';
 
 /** Displays actual city commercial programs, including single-program markets,
  * separate AT&T Fiber vs Internet Air, and Starlink's tracked handoff.
  */
-export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId, locationControl = null }) {
+export function CityPartnerOffers({ place, state, programs = [], onChoose, compact = false, selectedZip = null, onClearZip, showFilters = true, leadingProgramId, locationControl = null, disclosure = null }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const filters = availableCityOfferFilters(programs);
   const activeCategory = filters.some(f => f.id === activeFilter) ? activeFilter : 'all';
@@ -28,6 +30,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
       </div>
       {locationControl}
     </div>
+    {disclosure}
     {showFilters && filters.length > 0 && <div className="fin-city-offer-filters" role="group" aria-label="Filter internet options by connection type" data-testid="city-hero-tech-filters">
       {filters.map(filter => <button type="button" key={filter.id}
         onClick={() => { setActiveFilter(filter.id); shopEvent('city_offer_filter', {category: filter.id, page:'city-hero'}); }} aria-pressed={activeCategory === filter.id}
@@ -42,6 +45,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
         const featured = program.id === (leadingProgramId||programs[0]?.id);
         const display = featuredOfferPresentation(program, state, plans);
         const price = cityPriceParts(display.price?.amount);
+        const speedOverride = !display.benefit ? featuredSpeedOverride(program.id,state) : null;
         return <article key={program.id}
           className={`fin-city-hero-offer fin-results-provider-card fin-premium-card is-orderable ${featured ? 'is-featured is-leading-offer' : ''}`}
           style={providerBrandCssVars(program.brandId)} data-testid={`city-program-${program.id}`}>
@@ -57,7 +61,7 @@ export function CityPartnerOffers({ place, state, programs = [], onChoose, compa
               
             </div>
           </div>
-          <div className="fin-results-provider-speed"><span className="fin-results-metric-eyebrow">{display.eyebrow}</span><strong>{display.benefit || (display.maxDown ? fmtMbps(display.maxDown) : 'See available speeds')}</strong></div>
+          <div className="fin-results-provider-speed fin-approved-card-speed"><span className="fin-results-metric-eyebrow">{display.eyebrow}</span><strong>{speedOverride?.label || display.benefit || (display.maxDown ? `Up to ${fmtMbps(display.maxDown)}` : 'See available speeds')}</strong>{speedOverride?.note&&<span className="fin-featured-speed-note">{speedOverride.note}</span>}</div>
           {program.coverageText&&<span className="fin-compact-card-coverage">{program.coverageText}</span>}
           </div>
           <div className="fin-compact-card-shop">
