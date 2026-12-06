@@ -10,9 +10,9 @@ async function run(browser,width,path){
  const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'no-preference'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/api/**',r=>r.request().method()==='GET'?r.continue():r.fulfill({status:405}));
- await page.route('**/.netlify/functions/location-suggest',async r=>{
+ await page.route('**/.netlify/functions/location-suggest-context',async r=>{
    const q=r.request().postDataJSON().query;
-   const wait=q==='1494 Main'||q==='1494 Oak'||q==='1494 Mai'?950:100;
+   const wait=q==='1494 Main'||q==='1494 Oak'||q==='1494 Mai'||q==='1494 M'?950:100;
    await sleep(wait);
    const suggestions=addresses.filter(a=>a.label.toLowerCase().startsWith(q.toLowerCase()));
    await r.fulfill({status:200,json:{suggestions}}).catch(()=>{});
@@ -23,7 +23,7 @@ async function run(browser,width,path){
  const input=path.startsWith('/zip/')?page.getByTestId('zip-search-input'):page.locator('[role=combobox]:visible').first();
  await input.waitFor({state:'visible',timeout:30000});
  const root=input.locator('xpath=ancestor::*[@data-search-ui][1]');
- assert.equal(await root.getAttribute('data-search-ui'),'atomic-suggestions-v5');
+ assert.equal(await root.getAttribute('data-search-ui'),'progressive-suggestions-v6');
  const panel=root.locator('[data-testid$="-panel"]'),options=panel.getByRole('option');
  const noClutter=async()=>{assert.equal(await root.getByText('Help me find internet',{exact:true}).count(),0);assert.equal(await root.locator('[data-testid$="-submit-feedback"]').count(),0);};
  await input.fill('4524');
@@ -42,7 +42,7 @@ async function run(browser,width,path){
  assert.ok(await panel.isVisible(),'City dropdown disappeared on next letter');
  assert.ok(await options.filter({hasText:'Cincinnati'}).count());
  await noClutter();
- await input.fill('1494 Ma');
+ await input.fill('1494 M');await sleep(100);await input.press('End');await input.press('a');
  await options.filter({hasText:'1494 Main Street'}).first().waitFor({timeout:20000});
  await options.filter({hasText:'1494 Maple Avenue'}).first().waitFor({timeout:20000});
  await input.press('End');await input.pressSequentially('in',{delay:180});
@@ -58,7 +58,7 @@ async function run(browser,width,path){
  await options.filter({hasText:'1494 Main Street'}).first().waitFor({timeout:20000});
  await samePanel();
  await input.fill('45240');await samePanel();
- await options.filter({hasText:'45240'}).first().waitFor({timeout:20000});
+ await root.getByTestId(path.startsWith('/zip/')?'zip-search-suggestion-zip-45240':(await root.getAttribute('data-testid')).replace(/-root$/,'')+'-suggestion-zip-45240').waitFor({timeout:20000});
  assert.equal(await options.filter({hasText:'1494 Main Street'}).count(),0,'Stale street row after switching to ZIP');
  await samePanel();assert.equal(await page.evaluate(()=>{clearInterval(window.__finPanelMonitor);return window.__finPanelGaps}),0,'Panel disappeared between keystrokes');
  await input.fill('');assert.equal(await panel.count(),0);await noClutter();
