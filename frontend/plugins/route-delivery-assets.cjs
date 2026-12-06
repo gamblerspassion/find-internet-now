@@ -13,7 +13,9 @@ class RouteDeliveryAssetsPlugin {
    for(const group of GROUPS){const g=compilation.namedChunkGroups.get('fin-route-'+group);if(!g)continue;
     groups[group]=[...new Set(g.getFiles().filter(f=>/^static\/(?:js|css)\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(f)&&compilation.getAsset(f)).map(f=>base+f))];}
    if(process.env.FIN_PERFORMANCE_STATS_FILE){const fs=require('node:fs');fs.writeFileSync(process.env.FIN_PERFORMANCE_STATS_FILE,JSON.stringify(compilation.getStats().toJson({all:false,assets:true,chunks:true,chunkModules:true,modules:true,ids:true,chunkGroups:true,reasons:true,providedExports:true,usedExports:true})));}
-   const marker='<!--FIN_ROUTE_ASSETS:'+JSON.stringify(groups)+'-->';
+   const home=require('./home-critical-css.cjs').homeStyleAsset(compilation,html,base);
+   if(home)console.log('FIN homepage CSS:',JSON.stringify(home));
+   const marker='<!--FIN_ROUTE_ASSETS:'+JSON.stringify(groups)+'-->'+(home?'<!--FIN_HOME_CSS:'+JSON.stringify(home)+'-->':'');
    compilation.updateAsset('index.html',new compiler.webpack.sources.RawSource(html.replace(/<\/head>/i,()=>marker+'</head>')));
   });
  });}
