@@ -1,0 +1,7 @@
+/* Reuse the existing offer-terms line. No new badges, rows or card padding. */
+.fin-promo-inline>summary{color:#075d4e!important;font-weight:800!important;white-space:nowrap;letter-spacing:-.025em;font-size:10px!important;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;list-style:none}
+.fin-promo-inline>summary::-webkit-details-marker{display:none}
+.fin-promo-inline>summary::marker{content:""}
+.fin-promo-inline[open]>span{overflow-wrap:anywhere;white-space:normal;font-weight:400}
+.fin-promo-inline[open]>span a{text-decoration:underline}
+.fin-profile-plan-card .fin-promo-inline>summary,.fin-regional-plan .fin-promo-inline>summary{font-size:12px!important}
