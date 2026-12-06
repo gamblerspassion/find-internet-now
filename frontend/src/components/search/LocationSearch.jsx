@@ -230,7 +230,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
   const currentResult = res?.query?.trim() === q.trim() ? res : null;
   // A previous result list stays visible while a newer query is outstanding.
   // Only rows that match the current input can be selected during that interval.
-  const compatible = currentResult ? null : new Set(compatibleSuggestions(displayedRows,q));
+  const compatible = currentResult && !loading ? null : new Set(compatibleSuggestions(displayedRows,q));
   const isSelectable = row => Boolean(row && !resolving && (!compatible || compatible.has(row)));
   const suggestions = displayedRows.filter(isSelectable);
   const showPanel = Boolean(open && q.trim() && (hasShown || displayedRows.length));
