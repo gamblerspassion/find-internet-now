@@ -125,10 +125,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
     <DialogContent className={`fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night${branded?" fin-request-branded":""} max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white`} style={branded?{...palette,"--request-accent":brandAction,"--request-action-ink":brandInk}:undefined} data-brand={branded?selectedProviderId:undefined} data-testid="online-request-dialog">
-      {branded&&<div className="fin-request-brandbar" data-testid="request-brand-header"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/><span>SERVICE REQUEST</span></div>}
+      {branded&&<div className="fin-request-brandbar" data-testid="request-brand-header"><div className="fin-request-brand-logo"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><span className="fin-request-brand-label">SERVICE REQUEST</span></div>}
       <DialogHeader>
-        <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
-        <DialogDescription>{branded?["Choose a plan to get started.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
+        <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
+        <DialogDescription>{branded?["Select your preferred plan.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
       </DialogHeader>
       {result?.ok?<div role="status" className="rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
@@ -143,7 +143,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {[[1,"Provider & plan"],[2,"Your details"],[3,"Confirm"]].map(([n,label])=><li key={n} aria-current={step===n?"step":undefined} className={`rounded px-1.5 py-2 ${step>=n?"bg-ice text-electric-deep":"bg-mist text-slate"}`}>{n}. {label}</li>)}
         </ol>
         {step===1&&<div className="space-y-3" data-testid="request-step-provider">
-          {selected&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary">{!branded&&<div className="fin-request-logo-tile"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div>}<div><span className={`fin-request-plan-kicker${selectedPromo?" fin-request-promo":""}`}>{selectedPromo?.label||"Selected plan"}</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong></div>}
+          {selected&&!branded&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary">{!branded&&<div className="fin-request-logo-tile"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div>}<div><span className={`fin-request-plan-kicker${selectedPromo?" fin-request-promo":""}`}>{selectedPromo?.label||"Selected plan"}</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong></div>}
           
           <label hidden={branded&&!editProvider} className="block text-sm font-semibold text-ink">Preferred provider
             <select className={field} value={guided?"__guided__":selectedProviderId} onChange={e=>{const value=e.target.value;const help=value==="__guided__";setGuided(help);setEditProvider(false);setForm(f=>({...f,providerId:help?"":value,planId:"",consent:false}));}} data-testid="request-provider">
@@ -157,12 +157,12 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {guided&&<p className="fin-request-guided-note">Tell us where you need service. We’ll help narrow down providers and plans.</p>}
           {!guided&&selectedProviderId&&!activeOffer&&<p className="fin-request-guided-note">Check your address for available plans and offers. We’ll confirm whether your preferred provider serves it.</p>}
           {loading&&<p className="text-xs text-slate" role="status">Finding internet plan options for ZIP {form.zip}…</p>}
-          {plans.length>0?<label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
+          {plans.length>0?<div className={branded?"fin-request-plan-picker":undefined} data-testid={branded&&selected?"request-selected-plan-summary":undefined}><label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
             <select className={field} value={form.planId} onChange={e=>setForm(f=>({...f,planId:e.target.value,consent:false}))} data-testid="request-plan">
               <option value="">Please recommend a plan</option>
               {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.isHistoricalExample ? ` — previously advertised ${customerPlanPrice(p.priceMonthly)}` : p.marketSpecificPromotion ? ` — select-market offer ${customerPlanPrice(p.priceMonthly)}` : ` — ${customerPlanPrice(p.priceMonthly)}`}</option>)}
             </select>
-          </label>:null}
+          </label>{branded&&selected&&(selectedPromo||selected.marketSpecificPromotion)&&<p className="fin-request-plan-picker-note">{selectedPromo&&<strong>{selectedPromo.label}</strong>}{selected.marketSpecificPromotion&&<span> Select-market offer — address verification required.</span>}</p>}</div>:null}
 
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
