@@ -48,7 +48,7 @@ export function SiteFooter() {
       <nav className="fin-footer-columns" aria-label="Footer navigation">{COLUMNS.map(column => <FooterColumn key={column.title} column={column}/>)}</nav>
       <details className="fin-footer-states" data-testid="footer-mobile-state-directory">
         <summary>Find internet by state <span aria-hidden="true" className="fin-footer-plus" /></summary>
-        <ul>{Object.entries(US_STATES).map(([code,name]) => <li key={code}><Link to={`/internet/${code.toLowerCase()}`}>{name}</Link></li>)}</ul>
+        <ul>{Object.entries(US_STATES).filter(([code])=>code!=='AS').map(([code,name]) => <li key={code}><Link to={`/internet/${code.toLowerCase()}`}>{name}</Link></li>)}</ul>
       </details>
       <div className="fin-footer-bottom"><p>Compare internet providers, plans and local network research by state, city or ZIP code.</p><div className="fin-footer-legal"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href="/methodology#advertising-disclosure">Advertising Disclosure</a><a href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logos provided by Logo.dev</a></div></div>
     </div>

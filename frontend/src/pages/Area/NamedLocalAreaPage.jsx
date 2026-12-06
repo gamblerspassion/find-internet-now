@@ -28,7 +28,8 @@ import { OnlineRequestDialog } from '@/components/checkout/DeferredRequestDialog
 import { regionalRequestOffer, getProviderPlanExamples } from '@/content/providerPlans.mjs';
 import { NeighborhoodGeographicContext } from '@/components/research/NeighborhoodGeographicContext';
 import { NeighborhoodNetworkResearch } from '@/components/research/NeighborhoodNetworkResearch';
-import { cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
+import { siteConfig } from '@/config/site';
+import { publishedCityEvidenceUrl, cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
 
 /** Staging page: ZIP facts remain ZIP-scoped and place identification requires
  * independent geometry confirmation. Never index historical association alone.
@@ -135,7 +136,7 @@ export default function NamedLocalAreaPage() {
           <p className="mt-3 text-sm leading-relaxed text-slate">{f.detail}</p>
           <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate">
             {f.period&&<span>Reporting: {readablePeriod(f.period)}</span>}
-            {cityEvidenceCitations(f.refs,2).map(r=><a href={r.url} key={r.ref} target="_blank" rel="noopener noreferrer" className="font-semibold text-electric-deep underline">{r.label}</a>)}
+            {cityEvidenceCitations(f.refs,2).map(r=><a href={publishedCityEvidenceUrl(r,siteConfig.marketDataBaseUrl)} key={r.ref} target="_blank" rel="noopener noreferrer" className="font-semibold text-electric-deep underline">{r.label}</a>)}
           </div>
         </article>)}
       </div>

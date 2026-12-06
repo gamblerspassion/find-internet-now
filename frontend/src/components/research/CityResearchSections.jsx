@@ -2,7 +2,8 @@ import retainedZipReports from '@/seo/locked-local-zip-reports.json';
 import { Link } from 'react-router-dom';
 import { Section } from '@/components/layout/Primitives';
 import { FaqList } from '@/components/research/Research';
-import { cityEvidenceCitations, FCC_FIXED_DOWNLOAD, FCC_MAP_HELP, CENSUS_ZCTA_PLACE, CENSUS_ZCTA_EXPLAINER, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
+import { siteConfig } from '@/config/site';
+import { publishedCityEvidenceUrl, cityEvidenceCitations, FCC_FIXED_DOWNLOAD, FCC_MAP_HELP, CENSUS_ZCTA_PLACE, CENSUS_ZCTA_EXPLAINER, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
 
 /** City-first research. Every claim originates in a current residential ZIP
  * source record. ZIP measurements are never relabeled as citywide percentages.
@@ -24,7 +25,7 @@ function FindingCard({ item, lead = false }) {
     <p className="mt-3 text-[15px] leading-relaxed text-slate">{item.detail}</p>
     {item.period && <p className="mt-3 text-xs font-semibold text-slate">Network reporting period: {readablePeriod(item.period)}</p>}
     {cityEvidenceCitations(item.refs, 3).length > 0 && <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs" data-testid="city-finding-source-links">
-      {cityEvidenceCitations(item.refs, 3).map(source => <a key={source.ref} href={source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-electric-deep underline underline-offset-2" title={source.detail}>{source.kind === 'fcc' ? `FCC data · ZIP ${source.ref.split(':').pop()}` : source.kind === 'census' ? 'Census ZIP geography' : 'Original ZIP research'}</a>)}
+      {cityEvidenceCitations(item.refs, 3).map(source => <a key={source.ref} href={publishedCityEvidenceUrl(source,siteConfig.marketDataBaseUrl)} target="_blank" rel="noopener noreferrer" className="font-semibold text-electric-deep underline underline-offset-2" title={source.detail}>{source.kind === 'fcc' ? `FCC data · ZIP ${source.ref.split(':').pop()}` : source.kind === 'census' ? 'Census ZIP geography' : 'Original ZIP research'}</a>)}
     </div>}
   </article>;
 }
@@ -88,7 +89,7 @@ function CityZipNetworkComparison({content,onSelectZip}) {
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate">A {c.difference_pp.toFixed(1)}-point difference in the reported {techName(c.technology).toLowerCase()} footprint means the choices worth comparing can change across {content.city}. Select either ZIP to explore the map and the providers above.</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold" data-testid="city-comparison-source-links">
-          {cityEvidenceCitations(c.source_refs, 3).map(source => <a key={source.ref} href={source.url} target="_blank" rel="noopener noreferrer" title={source.detail} className="text-electric-deep underline underline-offset-2">FCC source · {source.ref.split(':').pop()}</a>)}
+          {cityEvidenceCitations(c.source_refs, 3).map(source => <a key={source.ref} href={publishedCityEvidenceUrl(source,siteConfig.marketDataBaseUrl)} target="_blank" rel="noopener noreferrer" title={source.detail} className="text-electric-deep underline underline-offset-2">FCC source · {source.ref.split(':').pop()}</a>)}
           <span className="text-slate">{readablePeriod(c.period)}</span>
         </div>
       </article>)}
@@ -230,7 +231,7 @@ export function CityResearchSections({ content, stateName, programs = [], onSele
       {cityEvidenceCitations(refs, 16).length>0 && <div className="mt-5" data-testid="city-research-source-refs">
         <h3 className="font-display text-base font-bold text-ink">Sources for the findings on this page</h3>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {cityEvidenceCitations(refs, 16).map(ref=><li key={ref.ref} className="text-sm"><a href={ref.url} target="_blank" rel="noopener noreferrer" title={ref.detail} className="fin-link">{ref.label}</a></li>)}
+          {cityEvidenceCitations(refs, 16).map(ref=><li key={ref.ref} className="text-sm"><a href={publishedCityEvidenceUrl(ref,siteConfig.marketDataBaseUrl)} target="_blank" rel="noopener noreferrer" title={ref.detail} className="fin-link">{ref.label}</a></li>)}
         </ul>
       </div>}
       <div className="mt-5 flex flex-wrap gap-4 text-sm">

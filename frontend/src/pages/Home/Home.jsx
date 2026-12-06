@@ -160,13 +160,13 @@ export default function Home() {
             <details className="group sm:hidden" data-testid="home-mobile-state-directory">
               <summary className="flex min-h-11 cursor-pointer items-center justify-between rounded-lg border border-line px-4 text-sm font-bold text-electric-deep">Browse all states <span className="text-xl group-open:rotate-45">+</span></summary>
               <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 px-2 pb-3">
-                {Object.entries(US_STATES).map(([c, n]) => <li key={c}><Link to={`/internet/${c.toLowerCase()}`} className="text-sm font-medium text-slate hover:text-electric">{n}</Link></li>)}
+                {Object.entries(US_STATES).filter(([c])=>c!=='AS').map(([c, n]) => <li key={c}><Link to={`/internet/${c.toLowerCase()}`} className="text-sm font-medium text-slate hover:text-electric">{n}</Link></li>)}
               </ul>
             </details>
             <div className="hidden sm:block">
               <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink">All states</h3>
               <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3 md:grid-cols-4">
-                {Object.entries(US_STATES).map(([c, n]) => <li key={c}><Link to={`/internet/${c.toLowerCase()}`} className="text-[15px] font-medium text-slate hover:text-electric">{n}</Link></li>)}
+                {Object.entries(US_STATES).filter(([c])=>c!=='AS').map(([c, n]) => <li key={c}><Link to={`/internet/${c.toLowerCase()}`} className="text-[15px] font-medium text-slate hover:text-electric">{n}</Link></li>)}
               </ul>
             </div>
           </div>

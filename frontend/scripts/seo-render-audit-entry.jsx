@@ -26,7 +26,7 @@ export function expectedContent(route,page){
  if(key==='home'){
   for(const p of (d.providers||[]).slice(0,9)){ids.push(`home-provider-${p.id}`);links.push(`/providers/${p.id}`);}
   for(const a of d.articles||[])links.push(`/research/${a.slug}`);
-  for(const st of Object.keys(US_STATES))links.push(`/internet/${st.toLowerCase()}`);
+  for(const st of Object.keys(US_STATES).filter(st=>st!=='AS'))links.push(`/internet/${st.toLowerCase()}`);
   links.push('/providers','/research','/technology');
  }else if(key==='providers'){
   ids.push('national-provider-directory','provider-directory-list');

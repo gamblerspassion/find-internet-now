@@ -1,6 +1,7 @@
 import { zipResearchTradeoff, speedResearchPeriodLabel } from '@/content/zipResearchTradeoffs.mjs';
 import { Section } from '@/components/layout/Primitives';
-import { cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
+import { siteConfig } from '@/config/site';
+import { publishedCityEvidenceUrl, cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
 
 const TECH={fiber:'Fiber',cable:'Cable',fixed_wireless:'Fixed wireless',satellite:'Satellite',dsl:'DSL'};
 function ZipEvidence({record,onSelectZip,canSelectZip,actionLabel}) {
@@ -28,7 +29,7 @@ function ZipEvidence({record,onSelectZip,canSelectZip,actionLabel}) {
       <p className="mt-2 text-sm leading-relaxed text-slate">{f.detail}</p>
       <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate">
         {f.sourcePeriod && <span>Source period: {readablePeriod(f.sourcePeriod)}</span>}
-        {cityEvidenceCitations(f.refs,2).map(ref=><a href={ref.url} key={ref.ref} target="_blank" rel="noopener noreferrer" className="font-semibold text-electric-deep underline">{ref.label}</a>)}
+        {cityEvidenceCitations(f.refs,2).map(ref=><a href={publishedCityEvidenceUrl(ref,siteConfig.marketDataBaseUrl)} key={ref.ref} target="_blank" rel="noopener noreferrer" className="font-semibold text-electric-deep underline">{ref.label}</a>)}
       </div>
     </div>)}
 

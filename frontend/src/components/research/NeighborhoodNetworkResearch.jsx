@@ -3,7 +3,8 @@ import {SupplementalSpeedResearch} from '@/components/research/SupplementalSpeed
 import { Link } from 'react-router-dom';
 import { Section } from '@/components/layout/Primitives';
 import { spectrumZipIsInSalesMarket } from '@/content/territoryVisibility.mjs';
-import { cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
+import { siteConfig } from '@/config/site';
+import { publishedCityEvidenceUrl, cityEvidenceCitations, readablePeriod } from '@/content/cityEvidenceCitations.mjs';
 
 const labels={fiber:'Fiber',cable:'Cable',fixed_wireless:'Fixed wireless',dsl:'DSL',satellite:'Satellite'};
 const scopeLabels={MAPPED_NEIGHBORHOOD_ZCTA:'ZIP areas intersecting the mapped neighborhood',MAPPED_ASSOCIATION_ZCTA:'ZIP areas intersecting the association footprint',MAPPED_CENSUS_PLACE_ZCTA:'ZIP areas intersecting the Census place',VERIFIED_LOCALITY_POINT_ZCTA:'ZIP area containing the verified location point',HISTORICAL_ZIP_CONTEXT_ONLY:'Historically associated ZIP areas'};
@@ -30,7 +31,7 @@ export function NeighborhoodNetworkResearch({area,scopedZip='',shoppingZips=[],o
     </li>)}</ul>
     <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-slate">Each bar represents the largest single reported operator footprint for that connection type in the full ZIP area. Footprints overlap and must not be added together.</p>
     <div className="mt-4">{shopHere(p.zip)}</div>
-    <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate"><span>Reporting: {readablePeriod(p.period)}</span>{cityEvidenceCitations([p.ref],1).map(r=><a key={r.ref} href={r.url} className="font-semibold text-electric-deep underline" target="_blank" rel="noopener noreferrer">FCC source data</a>)}</div>
+    <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate"><span>Reporting: {readablePeriod(p.period)}</span>{cityEvidenceCitations([p.ref],1).map(r=><a key={r.ref} href={publishedCityEvidenceUrl(r,siteConfig.marketDataBaseUrl)} className="font-semibold text-electric-deep underline" target="_blank" rel="noopener noreferrer">FCC source data</a>)}</div>
   </article>;
   return <Section id="neighborhood-network-research" eyebrow="Neighborhood internet research" title={`Compare reported connection types near ${area.name}`} lede={`Compare connection types in the ZIP areas around ${area.name}, then explore the plans available at your address.`} tone="mist">
     <SupplementalSpeedResearch research={research.supplementalSpeedResearch} name={area.name}/>

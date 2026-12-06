@@ -8,7 +8,7 @@ const spectrum=v=>/\bspectrum\b/i.test(JSON.stringify(v??''));
 export function consolidatedZipResearch(raw,zip,city,existing={}){
  if(raw?.zip!==zip||!['2020_CENSUS_ZCTA','CENSUS_2020_ZCTA'].includes(raw.geo_basis))return null;
  const permitted=r=>spectrumZipIsInSalesMarket(zip)||!spectrum(r);
- const seen=new Set([existing.lead,...arr(existing.supporting)].filter(Boolean).map(f=>f.id||f.headline));
+ const seen=new Set([existing?.lead,...arr(existing?.supporting)].filter(Boolean).map(f=>f.id||f.headline));
  const findings=arr(raw.findings).filter(f=>permitted(f)&&f.headline_candidate&&f.consumer_explanation&&arr(f.evidence_refs).length&&
    (f.category!=='MULTIGIG_NETWORK_SOURCE_CONTEXT'||(Number(f.measurements?.max_mbps)<=10000&&Number(f.measurements?.reporting_locations_2000)>=10)))
   .filter(f=>!seen.has(f.finding_id||f.headline_candidate)).map(f=>({id:f.finding_id,headline:f.headline_candidate,detail:f.consumer_explanation,refs:f.evidence_refs,sourcePeriod:f.source_period}));

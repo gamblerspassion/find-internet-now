@@ -55,3 +55,9 @@ export function cityEvidenceCitations(refs, max=4) {
   return (Array.isArray(refs)?refs:[]).map(cityEvidenceCitation)
     .filter(x=>x && !seen.has(x.ref) && seen.add(x.ref)).slice(0,max);
 }
+
+/** UI-facing source URLs follow the configured data host; local audits use /data. */
+export function publishedCityEvidenceUrl(source,base='/data'){
+ const url=source?.url||'';
+ return source?.kind==='archive'&&/^\/data\/markets\/\d{3}\.json$/.test(url) ? String(base||'/data').replace(/\/+$/,'')+url.slice('/data'.length) : url;
+}

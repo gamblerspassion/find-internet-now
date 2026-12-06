@@ -15,7 +15,8 @@ export function pageSeoSignals(html,head={}){
  const inv=renderedContentInventory(html),main=html.match(/<main\b[^>]*>[\s\S]*?<\/main\s*>/i)?.[0],headings=main?renderedContentInventory(main).headings:inv.headings;const skipped=[];
  for(let i=1;i<headings.length;i++)if(headings[i].level>headings[i-1].level+1)skipped.push(headings[i].text);
  const internalLinks=[...inv.links].filter(l=>l.startsWith('/')&&!l.startsWith('//'));
- const invalidLinks=internalLinks.filter(l=>!validPublicPagePath(l.split(/[?#]/)[0]||'/')&&!validLocalDownload(l));
+ const validMarketSource=link=>{if(!/^\/data\/markets\/\d{3}\.json$/.test(link))return false;const file=path.resolve(publicDir,'.'+link);try{return fs.statSync(file).isFile()&&fs.realpathSync(file).startsWith(fs.realpathSync(publicDir)+path.sep);}catch{return false;}};
+ const invalidLinks=internalLinks.filter(l=>!validPublicPagePath(l.split(/[?#]/)[0]||'/')&&!validLocalDownload(l)&&!validMarketSource(l));
  const internalPageLinks=[...new Set(internalLinks.map(l=>(l.split(/[?#]/)[0]||'/').replace(/\/+$/,'')||'/').filter(validPublicPagePath))];
  return {title:normalized(head.title),description:normalized(head.description),canonical:head.canonical,mainHash:inv.mainText?createHash('sha256').update(normalized(inv.mainText)).digest('hex'):null,h1:headings.find(h=>h.level===1)?.text||'',headingSkips:skipped,invalidLinkPaths:invalidLinks,internalPageLinks};
 }
