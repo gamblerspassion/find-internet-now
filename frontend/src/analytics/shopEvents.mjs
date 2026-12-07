@@ -14,12 +14,12 @@ export function referralSourceLabel({referrer='',utmSource='',utmMedium='',gclid
   const known={google:'Google',bing:'Bing',chatgpt:'ChatGPT',openai:'ChatGPT',perplexity:'Perplexity',facebook:'Facebook',instagram:'Instagram',reddit:'Reddit',youtube:'YouTube',duckduckgo:'DuckDuckGo',yahoo:'Yahoo',email:'Email',newsletter:'Email',direct:'Direct',claude:'Claude',gemini:'Gemini'};
   if(source)return (known[source]||'Campaign: '+source)+' (campaign tag)';
   let host='';
-  try {const u=new URL(String(referrer||''));if(['http:','https:'].includes(u.protocol))host=u.hostname.toLowerCase().replace(/\\.$/,'');}catch{}
+  try {const u=new URL(String(referrer||''));if(['http:','https:'].includes(u.protocol))host=u.hostname.toLowerCase().replace(/\.$/,'');}catch{}
   if(host==='findinternetnow.com'||host==='www.findinternetnow.com')host='';
   if(host) {
     const site=host==='chatgpt.com'||host.endsWith('.chatgpt.com')||host==='chat.openai.com'?'ChatGPT':
       host==='perplexity.ai'||host.endsWith('.perplexity.ai')?'Perplexity':
-      /^([a-z0-9-]+\\.)*google\\.[a-z.]+$/.test(host)?'Google':
+      /^([a-z0-9-]+\.)*google\.[a-z.]+$/.test(host)?'Google':
       host==='bing.com'||host.endsWith('.bing.com')?'Bing':
       host==='yahoo.com'||host.endsWith('.yahoo.com')?'Yahoo':
       host==='duckduckgo.com'||host.endsWith('.duckduckgo.com')?'DuckDuckGo':

@@ -46,8 +46,8 @@ test('FIN lead puts a single referral line in existing sheet message without ext
   planName:'Test Plan',request_referral_source:'Google (referring website)',
   request_traffic_source:'organic'
  },{receipt:'FIN-12345678'});
- assert.match(lead.message,/Referred by: Google \\(referring website\\)/);
+ assert.match(lead.message,/Referred by: Google \(referring website\)/);
  assert.match(lead.message,/Traffic: organic/);
- assert.doesNotMatch(lead.message,/https:\\/\\/www.google.com\\/search/);
+ assert.doesNotMatch(lead.message,/https:\/\/www.google.com\/search/);
  assert.equal(lead.request_referral_source,undefined);
 });
