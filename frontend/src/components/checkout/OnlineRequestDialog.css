@@ -476,3 +476,32 @@
 @media(max-width:360px){
  .fin-request-dialog .fin-request-date-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Final date alignment: both independent fields now use the SAME 18px label
+ * and 44px control grid tracks. No text/asterisk can push either input down. */
+.fin-request-dialog [data-testid=request-step-person] .fin-request-date-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;
+}
+.fin-request-dialog .fin-request-date-grid>.fin-request-dob-field,
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker{
+ display:grid;grid-template-rows:18px 44px;row-gap:6px;
+ align-content:start;align-items:start;min-width:0;margin:0;
+}
+.fin-request-dialog [data-testid=request-step-person] .fin-request-date-grid .fin-request-date-caption{
+ grid-row:1;display:block;min-width:0;width:100%;height:18px;min-height:18px;
+ padding:0;margin:0;line-height:18px;white-space:nowrap;
+ font-size:12.5px;font-weight:600;
+}
+.fin-request-dialog .fin-request-date-grid>.fin-request-dob-field>.fin-input,
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker>.fin-install-trigger{
+ grid-row:2;display:flex;margin:0!important;padding:0 10px;
+ height:44px!important;min-height:44px!important;max-height:44px;
+ width:100%;min-width:0;align-self:start;box-sizing:border-box;
+}
+.fin-request-dialog .fin-request-date-grid>.fin-request-dob-field>.fin-input{display:block}
+@media(max-width:520px){
+ .fin-request-dialog [data-testid=request-step-person] .fin-request-date-grid{gap:8px}
+ .fin-request-dialog [data-testid=request-step-person] .fin-request-date-grid .fin-request-date-caption{font-size:12px}
+ .fin-request-dialog .fin-request-date-grid>.fin-request-dob-field>.fin-input,
+ .fin-request-dialog .fin-request-date-grid>.fin-install-picker>.fin-install-trigger{padding:0 8px}
+}

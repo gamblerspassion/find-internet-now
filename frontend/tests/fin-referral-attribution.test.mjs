@@ -68,8 +68,16 @@ test('DOB caption keeps required asterisk together and installation input aligns
  const fs=await import('node:fs');
  const jsx=fs.readFileSync(new URL('../src/components/checkout/OnlineRequestDialog.jsx',import.meta.url),'utf8');
  const css=fs.readFileSync(new URL('../src/components/checkout/OnlineRequestDialog.css',import.meta.url),'utf8');
- assert.ok(jsx.includes('className="fin-dob-label-line"'));
+ assert.ok(jsx.includes('className="fin-request-dob-field" data-testid="request-dob-field"'));
+ assert.ok(jsx.includes('htmlFor="fin-request-dob" className="fin-request-date-caption"'));
+ assert.ok(jsx.includes('id="fin-request-dob" type="text"'));
+ const install=fs.readFileSync(new URL('../src/components/checkout/PreferredInstallDate.jsx',import.meta.url),'utf8');
+ assert.ok(install.includes('className="fin-request-date-caption"'));
+ assert.ok(install.includes('data-testid="request-install-date"'));
  assert.ok(jsx.includes('plan_price_monthly:customerPlanPrice(selected?.priceMonthly)'));
- assert.ok(css.includes('.fin-dob-label-line'));
+ assert.ok(css.includes('.fin-request-date-grid>.fin-request-dob-field'));
+ assert.ok(css.includes('grid-template-rows:18px 44px'));
+ assert.ok(css.includes('height:44px!important'));
+ assert.ok(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
  assert.ok(css.includes('.fin-request-date-grid>.fin-install-picker .fin-install-trigger'));
 });
