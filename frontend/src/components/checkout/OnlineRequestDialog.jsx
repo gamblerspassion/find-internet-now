@@ -106,7 +106,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     try{
       const response=await fetch(siteConfig.orderRequestEndpoint||"/api/order-request",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-          ...form,dob:dobInputToIso(form.dob),name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,
+          ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
           planId:selected?.planId||null,planName:selected?.name||"",
           request_program_id:selected?.programId||initialProgram||"",
           install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
@@ -177,7 +177,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           <div className="fin-request-name-grid grid gap-3"><label className="block text-sm font-semibold text-ink">First name<input value={form.firstName} onChange={set("firstName")} required maxLength={49} autoComplete="given-name" className={field} data-testid="request-first-name" /></label><label className="block text-sm font-semibold text-ink">Last name<input value={form.lastName} onChange={set("lastName")} required maxLength={50} autoComplete="family-name" className={field} data-testid="request-last-name" /></label></div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">Email<input type="email" value={form.email} onChange={set("email")} required maxLength={150} autoComplete="email" className={field} data-testid="request-email" /></label>
-            <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={e=>setForm(f=>({...f,phone:formatRequestPhone(e.target.value)}))} required inputMode="tel" maxLength={18} autoComplete="tel-national" placeholder="(555) 123-4567" aria-invalid={Boolean(form.phone&&!validRequestPhone(form.phone))} className={field} data-testid="request-phone" />{form.phone&&!validRequestPhone(form.phone)&&<span className="fin-request-field-hint" role="status">Enter a valid 10-digit US phone number.</span>}</label>
+            <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={e=>setForm(f=>({...f,phone:formatRequestPhone(e.target.value)}))} required inputMode="tel" maxLength={18} autoComplete="tel-national" placeholder="(513) 555-0123" aria-invalid={Boolean(form.phone&&!validRequestPhone(form.phone))} className={field} data-testid="request-phone" />{form.phone&&!validRequestPhone(form.phone)&&<span className="fin-request-field-hint" role="status">Enter a valid 10-digit US phone number.</span>}</label>
           </div>
           <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
