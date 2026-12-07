@@ -2,7 +2,8 @@
  * This endpoint never creates a carrier order and never modifies Apps Script.
  */
 import {response,clean,emailOK,phoneOK,exactZip,exactState,safeContactFields,validateSource,ref,makeLead,submitToExistingInternet4allSheet} from './internet4all-sheet.mjs';
-import {validRequestPhone,validInstallDate,validIsoDate,requestToday} from '../../frontend/src/content/requestContactFields.mjs';
+import {validRequestPhone,validInstallDate} from '../../frontend/src/content/requestContactFields.mjs';
+import {adultSignupDob} from '../../frontend/src/content/i4aSignupContract.mjs';
 import {signupReceiverPayload,submitSignupReceiver} from './i4a-signup-receiver.mjs';
 import {independentReceiverEnabled,submitFinReceiver} from './fin-independent-receiver.mjs';
 // Provider-native abuse limit; staging must verify its enforcement on both routed URLs.
@@ -16,7 +17,7 @@ export async function handler(event) {
   if(name.length<2||!emailOK(email)||!validRequestPhone(phone)||street.length<5||city.length<2||!exactState(input.state)||!exactZip(input.zip)||input.consent!==true)
     return response(400,{status:'error',message:'Enter your name, email, phone, full service address, and consent.'});
   const dob=clean(input.dob,20),install=clean(input.install_date||input.installDate,25);
-  if(dob&&(!validIsoDate(dob)||dob>requestToday()||dob<'1900-01-01')||install&&!validInstallDate(install))return response(400,{status:'error',message:'Enter a valid birth date and choose an installation date within the available window.'});
+  if(!adultSignupDob(dob)||(install&&!validInstallDate(install)))return response(400,{status:'error',message:'Enter a valid birth date and choose an installation date within the available window.'});
   const lead=signupReceiverPayload(input);
   if(!lead)return response(400,{status:'error',message:'Complete the required signup details and provider-specific entry step.'});
   if(independentReceiverEnabled())return submitFinReceiver(lead);
