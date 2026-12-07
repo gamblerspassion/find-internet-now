@@ -1,30 +1,20 @@
-# FIN receiver — final two-email release acceptance
+# FIN Owner-Only Intake — December 7, 2026 correction
 
-The current deploy-ready Apps Script was delivered privately to the owner as `Find_Internet_Now_Apps_Script_COMPLETE.gs`, with the previously confirmed Resend key and actual FIN spreadsheet ID prefilled. **Never place that fully configured private copy in this public GitHub repository.** The tracked `Code.gs` remains a key-free historical template and **does not include customer confirmations**; do not deploy it instead of the private final file.
+**Customer confirmation emails are prohibited.** The user confirmed they only want ONE internal notification per unique lead, sent to the fixed owner mailbox. The previous two-email script must not remain deployed.
 
-## Source of truth and delivery
+The **complete, preconfigured, private** Apps Script is delivered as `FIN_Apps_Script_Owner_Only_Full_Fields.gs`. Do **not** publish that file to GitHub: it contains the confirmed Resend API key and the owner spreadsheet ID. The repository `Code.gs` is a historical, key-free template, not the corrected private version.
 
-The final private script uses `fin-receiver-v1` and retains the FIN signup contract: date of birth for every signup, full nine-digit identity entry where the provider requires it, matching `order_ref`, save-before-email, append missing headers, and deduplication by order reference. It writes internal and customer email states to different columns, and returns the saved Sheet row number.
+The corrected private Apps Script preserves the 30-column FIN Leads sheet schema, automatically appends missing headers, saves rows before email, blocks duplicate order references, requires adult DOB for all signups, requires nine-digit identity entries for designated provider families, and returns `customer_email_status: disabled`. **No customer confirmation path remains.**
 
-The latest Netlify branch code (`fin-mandatory-identity-dob-qa-2026-12-07`) expects a JSON response containing:
+The ONE owner email renders all 30 existing Google Sheet columns (including blanks) from the persisted row; it labels `geoLocation` **IP Location (Approximate City / Region)**. Real IP-derived city/region must be captured by the site; the Apps Script cannot invent it if the request omits it. The email shows “Unavailable (no IP geolocation returned)” for a missing value.
 
-- `status: ok`, `version: fin-receiver-v1`
-- `order_ref` equal to the submitted reference
-- `sheet_saved: true`, `sheet_row` an integer >= 2
-- `internal_email_status` (independent)
-- `customer_email_status`: one of `accepted`, `gmail_sent`, `uncertain`, `failed`, `not_applicable`
+## Deploying safely
 
-The server acknowledges a saved request even if notifications are marked failed; it does not falsely claim that inbox delivery succeeded. It refuses ambiguous, mismatching or old `customer_email_status: disabled` responses, since those are not the final two-email release contract.
+1. In the FIN Apps Script project, replace `Code.gs` with the corrected **private owner-only** file.
+2. Save and run `testEmail` once. Confirm one synthetic row, one internal notification, zero customer confirmations, and repeat-reference dedupe in the logs.
+3. For an existing Google Apps Script Web app `/exec`, choose **Deploy → Manage deployments → Edit → New version → Deploy**. Merely saving code does not update an already-deployed version. Keep the existing URL if editing the same deployment.
+4. The FIN Netlify deploy-preview must be built from branch `fin-mandatory-identity-dob-qa-2026-12-07` after its owner-only acknowledgment update and configured with the supplied `FIN_LEAD_WEBHOOK_URL` scoped to deploy previews.
+5. In the refreshed **nonproduction** `/diagnostics/fin-receiver-check.html`, check Frontier and Spectrum synthetic requests. Confirm exactly one owner email per new request, matching saved sheet row, `customer_email_status: disabled`, populated `geoLocation` when Netlify provides it, and replay without another email or row.
+6. Only after real Google Sheet row and owner notification are verified, promote checkout to production and change the production webhook to the same FIN Apps Script URL. Do not touch Internet for All or MetroConet.
 
-## Apps Script installation and verification
-
-1. Open the **FIND INTERNET NOW Order Form** Google Sheet, choose **Extensions → Apps Script**, and paste the **private final configured** code from the file delivered to the owner (not the repository template).
-2. Save and run `testEmail()` from the editor, authorizing the necessary Google scopes. The test writes a synthetic, clearly marked Spectrum signup, checks saved row and duplicate behavior, and attempts **both** an internal owner notification and a customer confirmation addressed to the **owner QA inbox**, not a real customer. It does not place a provider order.
-3. Inspect the Apps Script execution log for a `PASS` result and two separate `accepted` or `gmail_sent` statuses. Verify the `Leads` tab and both messages in the owner mailbox. `accepted` confirms an API handoff, not inbox delivery.
-4. Deploy the FIN Apps Script as a web app with **Execute as: Me** and **Who has access: Anyone**, keeping the URL private. When the owner supplies the `/exec` URL, configure `FIN_LEAD_WEBHOOK_URL` for the **preview** context before production.
-5. On a non-production preview built from this branch, open `/diagnostics/fin-receiver-check.html`. Submit synthetic Frontier and Spectrum test requests; the page checks matching receipt, saved row, two separate email statuses and replay deduplication. Confirm both notifications in the owner mailbox.
-6. Once the preview and actual Google Sheet/inbox are verified, promote the same branch to production and configure the **production** `FIN_LEAD_WEBHOOK_URL`. Check the live signup flow and the new matching Sheet row, but never send real customer PII as a test fixture.
-
-The private script falls back from Resend to GmailApp on **definite** Resend failures; uncertain sends are not retried automatically to avoid duplicate emails. Its customer confirmation never contains SSN or DOB, while the private sheet and internal notification contain the signup details.
-
-All production changes require an explicit deployment after the URL and tests are complete. Internet 4 ALL and MetroConet are separate and unchanged.
+Resend API acceptance is not proof of final mailbox delivery. The owner mailbox must be checked separately. No raw client IP or coordinates are stored: `geoLocation` is an approximate city/region string.

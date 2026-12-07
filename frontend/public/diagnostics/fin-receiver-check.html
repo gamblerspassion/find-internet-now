@@ -26,7 +26,7 @@ pre{background:#13273b;color:#e9f3ff;padding:15px;border-radius:10px;white-space
 <main>
 <h1>Find Internet Now — Receiver Verification</h1>
 <p class="muted">Standalone, same-origin QA page. Does not place a carrier order. Requires the updated FIN Apps Script and Netlify function on a <strong>non-production preview</strong>.</p>
-<p class="notice"><strong>Real test, synthetic information.</strong> This sends a marked QA submission into the configured Google Sheet and triggers internal and customer notification attempts (both directed to the owner QA mailbox). Do not enter real customer information. The email provider's acceptance is not proof of inbox delivery.</p>
+<p class="notice"><strong>Real test, synthetic information.</strong> This sends a marked QA submission into the configured Google Sheet and triggers exactly ONE internal notification to the owner QA mailbox. Customer email must remain disabled. Do not enter real customer information. The email provider's acceptance is not proof of inbox delivery.</p>
 <div class="controls">
 <label>Test provider
 <select id="provider"><option value="frontier">Frontier — no identity requirement</option><option value="spectrum">Spectrum — mandatory identity requirement</option></select>
@@ -43,7 +43,8 @@ pre{background:#13273b;color:#e9f3ff;padding:15px;border-radius:10px;white-space
 <div class="card"><small>HTTP + application status</small><strong id="api" class="pending">Not run</strong></div>
 <div class="card"><small>Matching receipt and saved row</small><strong id="sheet" class="pending">Not run</strong></div>
 <div class="card"><small>Internal email handoff</small><strong id="email" class="pending">Not run</strong></div>
-<div class="card"><small>Customer confirmation handoff</small><strong id="customer" class="pending">Not run</strong></div>
+<div class="card"><small>Customer confirmation (must be disabled)</small><strong id="customer" class="pending">Not run</strong></div>
+<div class="card"><small>IP location lookup</small><strong id="geo" class="pending">Not run</strong></div>
 <div class="card"><small>Duplicate prevention</small><strong id="duplicate" class="pending">Not run</strong></div>
 </div>
 <h2>Diagnostic output</h2>
@@ -84,6 +85,16 @@ async function request(replay=false){
  try{
   const url=new URL(endpoint,location.href);
   if(location.protocol==='file:'||url.origin!==location.origin)throw Error('Host this page on the same Netlify preview origin. Cross-origin/file:// tests cannot validate this endpoint.');
+  if(!replay){
+    // The original diagnostic skipped the location lookup entirely.
+    // Resolve it before POST so the saved Sheet and owner email can contain IP-derived city/region.
+    try{
+      const geoResponse=await fetch('/.netlify/functions/fin-visitor-location',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+      const geo=geoResponse.ok?await geoResponse.json():{};
+      savedPayload.geoLocation=typeof geo.geoLocation==='string'?geo.geoLocation.trim().slice(0,160):'';
+    }catch{savedPayload.geoLocation='';}
+    mark('geo',savedPayload.geoLocation||'Unavailable — lookup returned no city/region',Boolean(savedPayload.geoLocation));
+  }
   const response=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(savedPayload),cache:'no-store'});
   const data=await response.json().catch(()=>({status:'invalid_json'}));
   const valid=response.status===202&&data.status==='request_received'&&data.receipt===savedPayload.order_ref&&data.sheet_write_confirmed===true&&Number.isInteger(data.sheet_row)&&data.sheet_row>=2;
@@ -93,13 +104,13 @@ async function request(replay=false){
   const mailOK=['accepted','gmail_sent'].includes(mail);
   mark('email',mailOK?'ACCEPTED: '+mail:'NOT CONFIRMED: '+mail,mailOK);
   const customer=String(data.customer_email_status||'unavailable');
-  const customerOK=['accepted','gmail_sent'].includes(customer);
-  mark('customer',customerOK?'ACCEPTED: '+customer:'NOT CONFIRMED: '+customer,customerOK);
+  const customerOK=customer==='disabled';
+  mark('customer',customerOK?'PASS: disabled':'FAIL: unexpected customer email status '+customer,customerOK);
   if(replay){
     const same=valid&&data.sheet_row===savedRow;
     mark('duplicate',same?'PASS: same row '+savedRow:'FAIL: row changed or request failed',same);
   }else if(valid){savedRow=data.sheet_row;$('replay').disabled=false;}
-  output.textContent=JSON.stringify({http:response.status,status:data.status,receiptMatches:data.receipt===savedPayload.order_ref,savedRow:data.sheet_row??null,savedConfirmed:data.sheet_write_confirmed===true,email:mail,customerEmail:customer,duplicateTest:replay?'replayed':'not yet'},null,2);
+  output.textContent=JSON.stringify({http:response.status,status:data.status,receiptMatches:data.receipt===savedPayload.order_ref,savedRow:data.sheet_row??null,savedConfirmed:data.sheet_write_confirmed===true,email:mail,customerEmail:customer,ipLocation:savedPayload.geoLocation||null,duplicateTest:replay?'replayed':'not yet'},null,2);
  }catch(error){
   mark('api','ERROR',false);mark('sheet','NOT CONFIRMED',false);mark('email','NOT CONFIRMED',false);mark('customer','NOT CONFIRMED',false);
   output.textContent=String(error.message||error);

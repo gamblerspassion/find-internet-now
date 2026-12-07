@@ -122,7 +122,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     const attribution=currentShopAttribution(form.zip);
     const session=currentShopSession();
     try{
-      const geoLocation=await awaitVisitorLocation(visitorLocation.current);
+      const geoLocation=(await awaitVisitorLocation(visitorLocation.current))||await startVisitorLocation();
       const response=await fetch(siteConfig.orderRequestEndpoint||"/api/order-request",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
           ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),

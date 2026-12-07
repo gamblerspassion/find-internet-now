@@ -4,7 +4,11 @@ export function visitorCityRegion(geo={}) {
  const subdivision=geo.subdivision||{};
  const region=label(subdivision.name||subdivision.code||(typeof subdivision==='string'?subdivision:''));
  const city=label(geo.city);
- return [...new Set([city,region].filter(Boolean))].join(', ');
+ const place=[...new Set([city,region].filter(Boolean))].join(', ');
+ if(place)return place;
+ // A country-level fallback is honest when Netlify does not resolve a city.
+ const country=geo.country||{};
+ return label(country.name||country.code||(typeof country==='string'?country:''));
 }
 export default async function handler(request,context) {
  if(request.method!=='GET')return new Response(null,{status:405});
