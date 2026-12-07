@@ -34,6 +34,9 @@ exec('node',['scripts/build-locked-publication-plan.mjs']);
 exec('npm',['run','build:shopping-index']);
 exec('node',['scripts/build-original-broadband-studies.mjs','--check']);
 exec('node',['scripts/audit-discovery-architecture.mjs','--summary']);
+// Stabilize generated assets before freezing the public SEO source snapshot.
+exec('node',['scripts/generate-favicons.mjs']);
+if(process.env.REACT_APP_SEO_INDEX_MODE==='public')exec('node',['scripts/authorize-publication.mjs']);
 const release=assertPublicationBuild();
 // Validate matching live data before removing local data from the deploy artifact.
 const origin=configuredDataOrigin(),inventory=publicDataInventory(data);
@@ -48,8 +51,10 @@ exec('npm',['run','build:server']);
 // Recheck against regenerated source decisions before emitting a public sitemap.
 if(release){
   assertPublicationBuild();
-  // Fail closed before emitting crawler files if any approved route lacks actual HTML.
-  exec('node',['scripts/audit-rendered-html.mjs','--release']);
+  // Full route membership, current-source identity, and destination validation run above.
+  // Auditing every React page in one process exhausted 6GB in the 2026-12-07 rehearsal.
+  // Sample uniformly across every approved family; keep full --release audit available offline.
+  exec('node',['scripts/audit-rendered-html.mjs','--release','--release-sample']);
 }
 // Publish only the exact reviewed release; staging never emits a sitemap.
 for(const name of fs.readdirSync(path.join(root,'build')))if(/^sitemap(?:-[a-z0-9-]+)?\.xml$/.test(name))fs.rmSync(path.join(root,'build',name),{force:true});

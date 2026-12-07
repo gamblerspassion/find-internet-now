@@ -66,7 +66,7 @@ test('anonymous organic landing session and receipt are joinable with existing S
     request_session_id:s.sessionId,request_traffic_source:s.trafficSource,request_landing_family:s.landingFamily
   },{receipt});
   assert.equal(lead.order_ref,receipt);
-  assert.match(lead.message,new RegExp(`Session: ${s.sessionId}; Traffic: organic; Landing: zip`));
+  assert.match(lead.message,new RegExp(`Session: ${s.sessionId}; Traffic: organic; Referred by: Unknown \\(not recorded\\); Landing: zip`));
   assert.equal(events[0].step,'results_viewed');
   assert.equal(events.at(-1).receipt,receipt);
   assert.ok(!JSON.stringify(events).includes('PRIVATE'));
@@ -81,6 +81,6 @@ test('anonymous organic landing session and receipt are joinable with existing S
 test('marketing attribution cannot put user-controlled markup or personal info in the Sheet message',()=>{
  const raw='x; Name: SENSITIVE';
  const lead=makeLead({provider:'Optimum',request_session_id:raw,request_traffic_source:raw,request_landing_family:raw},{receipt:'FIN-TEST1234'});
- assert.match(lead.message,/Session: untracked; Traffic: unknown; Landing: other/);
+ assert.match(lead.message,/Session: untracked; Traffic: unknown; Referred by: Unknown \\(not recorded\\); Landing: other/);
  assert.doesNotMatch(lead.message,/SENSITIVE/);
 });

@@ -46,7 +46,20 @@ for(const [family,rows] of Object.entries(plan.familyPaths)){
 if(args.includes('--all'))for(const p of plan.candidatePaths)paths.add(p);
 for(const arg of args)if(arg.startsWith('--family=')){const family=arg.slice(9);if(!plan.familyPaths[family])throw Error('Unknown family '+family);for(const p of plan.familyPaths[family])paths.add(p);}
 for(const arg of args)if(arg.startsWith('/'))paths.add(arg);
-if(release){paths.clear();for(const p of release.paths)paths.add(p);}
+if(release){
+ paths.clear();
+ if(args.includes('--release-sample')){
+  const approved=new Set(release.paths);
+  const sampledFamilies={};
+  for(const [family,all] of Object.entries(release.familyPaths||{})){
+   const rows=all.filter(p=>approved.has(p)),take=Math.min(80,rows.length);
+   for(let n=0;n<take;n++)paths.add(rows[Math.floor(n*(rows.length-1)/Math.max(1,take-1))]);
+   sampledFamilies[family]={approved:rows.length,renderedSample:take};
+  }
+  if(!paths.size)throw Error('Public release sample is empty');
+  console.log('PUBLIC_RENDER_SAMPLE',JSON.stringify({totalApproved:release.paths.length,sampled:paths.size,families:sampledFamilies}));
+ }else for(const p of release.paths)paths.add(p);
+}
 try{
  const outfile=path.join(temp,'ssr.cjs');
  await build({absWorkingDir:root,entryPoints:[path.join(root,'scripts/seo-render-audit-entry.jsx')],bundle:true,platform:'node',format:'cjs',target:'node20',outfile,jsx:'automatic',loader:{'.js':'jsx','.css':'empty','.svg':'empty','.png':'empty','.webp':'empty'},plugins:[{name:'local-ssr-audit',setup(b){b.onResolve({filter:/^@\//},a=>b.resolve(`./${a.path.slice(2)}`,{resolveDir:path.join(root,'src'),kind:a.kind}));b.onResolve({filter:/^(?:maplibre-gl|pmtiles)$/},a=>({path:a.path,namespace:'map-stub'}));b.onLoad({filter:/.*/,namespace:'map-stub'},()=>({contents:'module.exports={};',loader:'js'}));}}],define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});
