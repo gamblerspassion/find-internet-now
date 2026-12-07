@@ -14,7 +14,7 @@ test('phone and DOB completion hints are blur-only, suppressed on focus and keys
   assert.ok(checkout.includes('aria-invalid={fieldWarnings.'+key+'}'),'accessibility warning gated on blur: '+key);
   assert.ok(checkout.includes('onFocus={()=>setFieldWarnings(w=>({...w,'+key+':false}))}'),'focus clears hint: '+key);
   assert.ok(checkout.includes('setFieldWarnings(w=>({...w,'+key+':false}));'),'typing clears hint: '+key);
-  assert.ok(checkout.includes('onBlur={e=>setFieldWarnings(w=>({...w,'+key+':!!e.currentTarget.value&&!valid'),'blur shows invalid nonempty entry: '+key);
+  assert.ok(checkout.includes('onBlur={e=>setFieldWarnings(w=>({...w,'+key+':!valid'),'blur shows incomplete or invalid entry, including blank: '+key);
  }
  assert.ok(checkout.includes('setFieldWarnings({phone:false,dob:false})'),'closed/reopened dialogs reset warnings');
  assert.match(checkout,/const completeContact=Boolean\(/,'submit readiness still uses exact original validation');

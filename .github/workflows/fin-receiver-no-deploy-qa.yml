@@ -27,4 +27,5 @@ jobs:
             frontend/tests/i4a-signup-contract.test.mjs \
             frontend/tests/i4a-signup-receiver.test.mjs \
             frontend/tests/mandatory-identity-dob-checkout-2026-12-07.test.mjs \
-            frontend/tests/fin-inline-hints-contract.test.mjs
+            frontend/tests/fin-inline-hints-contract.test.mjs \
+            frontend/tests/fin-sitemap-partition.test.mjs

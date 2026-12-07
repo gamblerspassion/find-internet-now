@@ -19,3 +19,8 @@ jobs:
           node-version: '22.16.0'
       - name: GET live robots, sitemap, and page indexing directives (read only)
         run: node scripts/qa/fin-live-sitemap-audit.mjs
+      - name: Audit source candidate inventory and dry-run sitemap partition (no deploy)
+        run: |
+          cd frontend
+          node scripts/audit-crawl-inventory.mjs > ../fin-crawl-dry-run.json
+          node --input-type=module -e "import fs from 'node:fs';const d=JSON.parse(fs.readFileSync('../fin-crawl-dry-run.json','utf8'));console.log(JSON.stringify({scope:d.scope,lockedCandidatePaths:d.lockedCandidatePaths,lockedSourceReviewEligible:d.lockedSourceReviewEligible,lockedLookupOnly:d.lockedLookupOnly,candidatePaths:d.candidatePaths,effectiveSourceReviewEligible:d.effectiveSourceReviewEligible,approvedPublicPaths:d.approvedPublicPaths,dryRunSitemapFiles:d.dryRunSitemapFiles,dryRunSitemapUrls:d.dryRunSitemapUrls,dryRunCounts:d.dryRunCounts,newlyHeld:d.newlyHeld,newlyEligible:d.newlyEligible,errors:d.errors},null,2))"
