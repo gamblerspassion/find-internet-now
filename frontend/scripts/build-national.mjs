@@ -34,6 +34,9 @@ exec('node',['scripts/build-locked-publication-plan.mjs']);
 exec('npm',['run','build:shopping-index']);
 exec('node',['scripts/build-original-broadband-studies.mjs','--check']);
 exec('node',['scripts/audit-discovery-architecture.mjs','--summary']);
+// Generate the deterministic raster assets before binding approval to the source snapshot.
+// build:spa runs this same generator; the later snapshot check must see identical bytes.
+exec('node',['scripts/generate-favicons.mjs']);
 const release=assertPublicationBuild();
 // Validate matching live data before removing local data from the deploy artifact.
 const origin=configuredDataOrigin(),inventory=publicDataInventory(data);

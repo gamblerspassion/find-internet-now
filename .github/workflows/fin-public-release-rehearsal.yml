@@ -35,6 +35,7 @@ jobs:
           npm run build:shopping-index
           node scripts/build-original-broadband-studies.mjs --check
           node scripts/audit-discovery-architecture.mjs --summary
+          node scripts/generate-favicons.mjs
           npm run audit:release-ledger
           mkdir -p "$RUNNER_TEMP/fin-release-plan"
           node --input-type=module <<'JS'
@@ -77,7 +78,18 @@ jobs:
           JS
           export REACT_APP_SEO_INDEX_MODE=public
           node scripts/check-phase7-publication.mjs
-          npm run build:national > "$RUNNER_TEMP/fin-public-build.log" 2>&1 || { tail -c 25000 "$RUNNER_TEMP/fin-public-build.log"; exit 1; }
+          # Capture input-file checksums to diagnose any remaining post-build mutation.
+          snapshot_inputs() {
+            find src public scripts workers plugins ../netlify -type f ! -path 'src/seo/publication-approval.json' ! -path 'scripts/generated-ssr-template.mjs' ! -path '../netlify/functions/fin-render.js' ! -path '../netlify/edge-functions/fin-static-guard.js' -print0 | sort -z | xargs -0 sha256sum
+          }
+          snapshot_inputs > "$RUNNER_TEMP/snapshot-before.txt"
+          npm run build:national > "$RUNNER_TEMP/fin-public-build.log" 2>&1 || {
+            tail -c 25000 "$RUNNER_TEMP/fin-public-build.log"
+            snapshot_inputs > "$RUNNER_TEMP/snapshot-after.txt"
+            diff -u "$RUNNER_TEMP/snapshot-before.txt" "$RUNNER_TEMP/snapshot-after.txt" | head -100 || true
+            git status --short
+            exit 1
+          }
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const dir=process.env.RUNNER_TEMP+'/fin-release-plan';
