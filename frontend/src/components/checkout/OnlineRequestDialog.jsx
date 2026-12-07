@@ -127,6 +127,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
           ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
           planId:selected?.planId||null,planName:selected?.name||"",
+          plan_price_monthly:customerPlanPrice(selected?.priceMonthly),
           geoLocation,request_program_id:selected?.programId||initialProgram||"",
           order_ref:reference.current,identity_entry_complete:identityRequired?identityComplete:false,identity_verification_required:String(identityRequired),identity_verification_status:identityRequired?"provided":"not_required",...(identityRequired?{ssn:confirmedSsn.current}:{}),adult_confirmed:"true",consent_version:"fin-signup-v1",install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
           request_origin:attribution.entryPoint, map_assisted:attribution.mapAssisted, request_device:attribution.device,
@@ -211,7 +212,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <label className="block text-sm font-semibold text-ink">ZIP<input value={form.zip} onChange={e=>setForm(f=>({...f,zip:e.target.value.replace(/\D/g,"").slice(0,5),planId:planOnLocationEdit(f,f.state,e.target.value.replace(/\D/g,"").slice(0,5)),consent:false}))} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" className={field} data-testid="request-zip" /></label>
           </div>
           <div className="fin-request-date-grid">
-            <label className="block text-sm font-semibold text-ink">Date of birth <span aria-hidden="true">*</span><input type="text" inputMode="numeric" autoComplete="bday" placeholder="MM/DD/YYYY" maxLength={10} value={form.dob} onChange={e=>setForm(f=>({...f,dob:formatDobInput(e.target.value)}))} required aria-invalid={Boolean(form.dob&&!validAdultDobInput(form.dob))} className={field} data-testid="request-dob" />{form.dob&&!validAdultDobInput(form.dob)&&<span className="fin-request-field-hint" role="status">Enter a valid date of birth (18 or older).</span>}</label>
+            <label className="block text-sm font-semibold text-ink"><span className="fin-dob-label-line">Date of birth <span aria-hidden="true">*</span></span><input type="text" inputMode="numeric" autoComplete="bday" placeholder="MM/DD/YYYY" maxLength={10} value={form.dob} onChange={e=>setForm(f=>({...f,dob:formatDobInput(e.target.value)}))} required aria-invalid={Boolean(form.dob&&!validAdultDobInput(form.dob))} className={field} data-testid="request-dob" />{form.dob&&!validAdultDobInput(form.dob)&&<span className="fin-request-field-hint" role="status">Enter a valid date of birth (18 or older).</span>}</label>
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field} theme={identityStyle}/>
           </div>
           

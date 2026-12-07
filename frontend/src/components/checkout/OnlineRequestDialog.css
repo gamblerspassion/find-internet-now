@@ -458,3 +458,21 @@
   .fin-request-dialog.fin-request-confirming .fin-review-section p{font-size:15px!important}
   .fin-request-dialog.fin-request-confirming .fin-review-section{padding:5px 11px}
 }
+
+/* Align BOTH date input tops: the required asterisk is part of one caption,
+ * never a separate flex-row item. Keep the two date controls side by side. */
+.fin-request-dialog .fin-request-date-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.fin-request-dialog .fin-request-date-grid .fin-dob-label-line{
+ display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+ min-height:18px;line-height:18px;flex:0 0 18px
+}
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker>label{
+ display:block;white-space:nowrap;min-height:18px;line-height:18px;flex:0 0 18px
+}
+.fin-request-dialog .fin-request-date-grid>label>input,
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker .fin-install-trigger{
+ margin-top:6px!important;height:44px;min-height:44px;box-sizing:border-box;
+}
+@media(max-width:360px){
+ .fin-request-dialog .fin-request-date-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
