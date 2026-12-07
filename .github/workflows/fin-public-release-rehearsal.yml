@@ -1,0 +1,94 @@
+name: FIN exact public release rehearsal (no deployment)
+on:
+  push:
+    branches: [fin-phase3-public-release-rehearsal-2026-12-07]
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+      FIN_STATIC_DELIVERY: '0'
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Generate exact candidate list and crawler files without publication
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          node scripts/build-seo-publication.mjs --audit-only
+          node scripts/build-locked-source-review.mjs
+          node scripts/build-locked-publication-plan.mjs
+          npm run build:shopping-index
+          node scripts/build-original-broadband-studies.mjs --check
+          node scripts/audit-discovery-architecture.mjs --summary
+          npm run audit:release-ledger
+          mkdir -p "$RUNNER_TEMP/fin-release-plan"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {canonicalLaunchPaths,VERIFIED_GEOGRAPHIC_ALTERNATES} from './src/seo/verifiedGeographicAlternates.mjs';
+          import {expansionPublicationPlan} from './src/seo/expansionPublication.mjs';
+          import {shortlistHash,releaseCrawlerFiles} from './scripts/publication-release.mjs';
+          const ledger=JSON.parse(fs.readFileSync('reports/FIN_AUTHORITATIVE_CURRENT_RELEASE_LEDGER.json'));
+          const eligible=Object.entries(ledger.routes).filter(([,r])=>r.sourceQualified).map(([p])=>p).sort();
+          assert.equal(eligible.length,54238);
+          assert.equal(shortlistHash(eligible),'b7e0af1c99cd5b4a83514328dfe6a51ca30d38f8dbfb25a9d87ada19be57b1eb');
+          const paths=canonicalLaunchPaths(eligible);
+          assert.equal(paths.length,54231);
+          const plan=expansionPublicationPlan(JSON.parse(fs.readFileSync('public/data/seo/locked-city-first-manifest.json')));
+          const files=releaseCrawlerFiles({origin:process.env.REACT_APP_SITE_URL,paths,familyPaths:plan.familyPaths});
+          const out=process.env.RUNNER_TEMP+'/fin-release-plan';
+          const urls=Object.entries(files).filter(([k])=>k.endsWith('.xml')&&k!=='sitemap.xml').flatMap(([,v])=>[...v.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+          assert.equal(urls.length,54231);assert.equal(new Set(urls).size,54231);
+          assert.deepEqual(urls.map(u=>new URL(u).pathname).sort(),paths);
+          for(const [k,v] of Object.entries(files))fs.writeFileSync(out+'/'+k,v);
+          const summary={rehearsalOnly:true,productionApproved:false,sourceQualified:eligible.length,canonicalCandidates:paths.length,canonicalHash:shortlistHash(paths),candidateHash:shortlistHash(plan.candidatePaths),sourceSnapshot:ledger.snapshot,childSitemaps:Object.keys(files).filter(k=>k.endsWith('.xml')&&k!=='sitemap.xml').length,retainedAlternates:VERIFIED_GEOGRAPHIC_ALTERNATES,activeRedirects:0,actualLeadDeliveryVerified:false};
+          fs.writeFileSync(out+'/release-candidate.json',JSON.stringify({...summary,paths}));
+          console.log('PUBLIC_RELEASE_PLAN',JSON.stringify(summary));
+          JS
+      - name: Rehearse exact public-mode build with disposable synthetic approval (never deploy or commit)
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          cp src/seo/publication-approval.json "$RUNNER_TEMP/original-fin-approval.json"
+          trap 'cp "$RUNNER_TEMP/original-fin-approval.json" src/seo/publication-approval.json' EXIT
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {releaseSnapshot} from './scripts/release-snapshot.mjs';
+          const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/fin-release-plan/release-candidate.json'));
+          // This is an isolated test fixture to exercise the real public build path.
+          // It is not evidence of actual order delivery or authorization to publish.
+          const fixture={schema:'fin.publication-approval.v1',status:'APPROVED',publicPublicationAuthorized:true,siteOrigin:process.env.REACT_APP_SITE_URL,sourceShortlistSha256:p.candidateHash,approvedPaths:p.paths,renderedQaPassed:true,editorialQaPassed:true,orderQaPassed:true,releaseSnapshotSha256:releaseSnapshot().sha256,approvedZipRedirectPaths:[],zipMigrationQaPassed:false,zipMigrationSha256:null,rehearsalOnly:true};
+          fs.writeFileSync('src/seo/publication-approval.json',JSON.stringify(fixture));
+          JS
+          export REACT_APP_SEO_INDEX_MODE=public
+          node scripts/check-phase7-publication.mjs
+          npm run build:national > "$RUNNER_TEMP/fin-public-build.log" 2>&1 || { tail -c 25000 "$RUNNER_TEMP/fin-public-build.log"; exit 1; }
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const dir=process.env.RUNNER_TEMP+'/fin-release-plan';
+          for(const f of fs.readdirSync(dir).filter(x=>x==='robots.txt'||x.endsWith('.xml')))assert.equal(fs.readFileSync('build/'+f,'utf8'),fs.readFileSync(dir+'/'+f,'utf8'),f);
+          console.log('PUBLIC_REHEARSAL_PASS: exact generated public crawler files match planned 54,231 routes; no deployment.');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-public-release-rehearsal
+          path: |
+            ${{ runner.temp }}/fin-release-plan
+            ${{ runner.temp }}/fin-public-build.log
+          if-no-files-found: warn
