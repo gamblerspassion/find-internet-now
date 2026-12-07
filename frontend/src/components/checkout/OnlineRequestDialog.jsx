@@ -5,8 +5,8 @@ import {requiresI4aIdentity,validAdultDobInput,newI4aSignupReference} from "@/co
 import { verificationFollowUp } from "@/content/requestVerificationRequirements.mjs";
 import { ProviderMark } from "@/components/providers/ProviderMark";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Loader2, LockKeyhole } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { siteConfig } from "@/config/site";
 import { getMarketOffers } from "@/data";
 import { shopEvent, currentShopAttribution, currentShopSession } from "@/analytics/shopEvents.mjs";
@@ -97,13 +97,13 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const palette=branded?providerProfilePresentation(selectedProviderId).style:{};
   const brandAction=selectedProviderId==="att"?"#74d7ed":selectedProviderId==="metronet"?"#d60069":selectedProviderId==="spectrum"?"#176cc4":palette["--fin-brand-deep"]||"#176cc4";
   const brandInk=selectedProviderId==="att"?"#102b3b":"#fff";
-  const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;setStep(n=>Math.min(3,n+1));}
+  const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;if(step===2&&identityRequired){setIdentityOpen(true);return;}setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
   const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&validRequestPhone(form.phone)&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip)&&validAdultDobInput(form.dob)&&(!form.installDate||validInstallDate(form.installDate)));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
-    e.preventDefault();if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
+    e.preventDefault();if(identityRequired){setIdentityOpen(true);return;}if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
     submitting.current=true;
     if(!reference.current)reference.current=newI4aSignupReference();
     setBusy(true);setResult(null);
@@ -199,7 +199,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field}/>
           </div>
           
-          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity verification</strong><p>This provider requires identity verification to activate service.</p><button type="button" className="fin-btn-secondary fin-identity-trigger" aria-expanded={identityOpen} onClick={()=>setIdentityOpen(v=>!v)}>Verify identity →</button>{identityOpen&&<div className="fin-identity-panel" role="region" aria-label="Secure identity verification"><strong>Provider identity verification</strong><p>Complete your identity check through the provider’s authorized secure verification process. Do not enter your Social Security number here.</p>{validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer">Open provider checkout ↗</a>}<button type="button" onClick={()=>setIdentityOpen(false)}>Close</button></div>}</section>}
+          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity Verification <span aria-hidden="true">*</span></strong><Dialog open={identityOpen} onOpenChange={setIdentityOpen}><DialogTrigger asChild><button type="button" className="fin-btn-secondary fin-identity-trigger"><LockKeyhole size={16} aria-hidden="true"/> Verify Identity →</button></DialogTrigger><DialogContent className="fin-identity-modal" data-testid="request-identity-dialog"><DialogHeader><div className="fin-identity-lock"><LockKeyhole size={24} aria-hidden="true"/></div><DialogTitle>Identity Verification</DialogTitle><DialogDescription>Required by {selectedProviderName}</DialogDescription></DialogHeader>{validOrderHref?<a className="fin-identity-provider" href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer">Continue to secure provider checkout <ArrowUpRight size={16}/></a>:<p>Secure verification is not available for this provider in Find Internet Now yet.</p>}<DialogClose asChild><button type="button" className="fin-identity-cancel">Back</button></DialogClose></DialogContent></Dialog></section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}

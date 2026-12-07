@@ -10,7 +10,7 @@ import {makeLead, selectedAdditionalServices} from '../../netlify/functions/inte
 import {handler as order} from '../../netlify/functions/order-request.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const source=p=>fs.readFileSync(path.join(root,p),'utf8');
-const base={name:'Test Customer',email:'shopper@example.com',phone:'513-555-0123',street:'123 Example Lane',city:'Forest Park',state:'OH',zip:'45240',provider:'Frontier',providerId:'frontier',consent:true,website:''};
+const base={order_ref:'IA-1234567890ABCDEF1234567890ABCDEF',dob:'1990-01-01',name:'Test Customer',email:'shopper@example.com',phone:'513-555-0123',street:'123 Example Lane',city:'Forest Park',state:'OH',zip:'45240',provider:'Frontier',providerId:'frontier',consent:true,website:''};
 const add=(m=false,s=false)=>({mobile:{interested:m},security:{interested:s}});
 const event=input=>({httpMethod:'POST',headers:{origin:'https://findinternetnow.com',host:'findinternetnow.com'},body:JSON.stringify(input)});
 
@@ -56,7 +56,7 @@ test('the original order endpoint writes both opt-ins to same Sheet message',asy
  let calls=0, lead;
  process.env.FIN_INTERNET4ALL_WEBHOOK_URL='https://script.google.com/macros/s/ABC123/exec';
  try{
-   globalThis.fetch=async(_,opts)=>{calls++;lead=JSON.parse(opts.body);return{ok:true,text:async()=>'{"ok":true}'};};
+   globalThis.fetch=async(_,opts)=>{calls++;lead=JSON.parse(opts.body);return{ok:true,json:async()=>({status:'ok',version:'i4a-safe-v2',order_ref:lead.order_ref})};};
    const res=await order(event({...base,additionalServices:add(true,true)}));
    assert.equal(res.statusCode,202);
    assert.equal(JSON.parse(res.body).status,'request_received');

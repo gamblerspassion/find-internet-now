@@ -7,7 +7,7 @@ import { handler as order } from '../../netlify/functions/order-request.mjs';
 import { handler as inquiry } from '../../netlify/functions/internet-inquiry.mjs';
 import { makeLead } from '../../netlify/functions/internet4all-sheet.mjs';
 const saved=process.env.FIN_INTERNET4ALL_WEBHOOK_URL;
-const data={name:'Sample Shopper',email:'shopper@example.com',phone:'513-555-0100',street:'123 Example Road',unit:'Apt 2',city:'Dallas',state:'TX',zip:'75201',provider:'Xfinity',providerId:'xfinity',planId:'fiber-500',planName:'Fiber 500',consent:true,website:''};
+const data={order_ref:'IA-1234567890ABCDEF1234567890ABCDEF',dob:'1990-01-01',name:'Sample Shopper',email:'shopper@example.com',phone:'513-555-0100',street:'123 Example Road',unit:'Apt 2',city:'Dallas',state:'TX',zip:'75201',provider:'Xfinity',providerId:'xfinity',planId:'fiber-500',planName:'Fiber 500',consent:true,website:''};
 const event=(body=data)=>({httpMethod:'POST',headers:{origin:'https://findinternetnow.com',host:'findinternetnow.com'},body:JSON.stringify(body)});
 const parse=async(handler,e)=>{const r=await handler(e);return{code:r.statusCode,body:JSON.parse(r.body)}};
 test('order endpoint validates origin, required fields, consent and bot trap',async()=>{
@@ -28,11 +28,11 @@ test('original Internet4All field names, receipt prefix and FindInternetNow sour
   process.env.FIN_INTERNET4ALL_WEBHOOK_URL='https://script.google.com/macros/s/ABC123/exec';
   const old=globalThis.fetch;let call;
   try{
-    globalThis.fetch=async(url,opts)=>{call={url:String(url),opts,lead:JSON.parse(opts.body)};return{ok:true,text:async()=>JSON.stringify({status:'success',row:3})};};
+    globalThis.fetch=async(url,opts)=>{call={url:String(url),opts,lead:JSON.parse(opts.body)};return{ok:true,json:async()=>({status:'ok',version:'i4a-safe-v2',order_ref:call.lead.order_ref})};};
     const r=await parse(order,event());
     assert.equal(r.code,202);assert.equal(r.body.status,'request_received');
     assert.equal(r.body.destination,'existing_internet4all_sheet');assert.equal(r.body.sheet_write_confirmed,false);assert.equal(r.body.sheet_acknowledged,true);
-    assert.match(r.body.receipt,/^FIN-[A-Z0-9]{8}$/);assert.equal(r.body.order_status,'not_placed');
+    assert.match(r.body.receipt,/^IA-[A-F0-9]{32}$/);assert.equal(r.body.order_status,'not_placed');
     assert.match(call.url,/script\.google\.com\/macros\/s\/ABC123\/exec/);
     assert.match(call.opts.headers['Content-Type'],/text\/plain/);
     assert.equal(call.lead.form_type,'signup');assert.equal(call.lead.order_ref,r.body.receipt);
@@ -80,11 +80,11 @@ test('malformed ZIP or state cannot become a valid order; empty acknowledgement 
   assert.match(makeLead(data,{receipt:'FIN-TEST1234'}).message,/Plan ID: fiber-500/);
  }finally{globalThis.fetch=old;if(prev===undefined)delete process.env.FIN_INTERNET4ALL_WEBHOOK_URL;else process.env.FIN_INTERNET4ALL_WEBHOOK_URL=prev;}
 });
-test('concurrent and sequential repeats receive original receipt without duplicate Sheet forwarding',async()=>{
+test('concurrent and sequential repeats use the same receiver reference and write only one row',async()=>{
  const old=globalThis.fetch;process.env.FIN_INTERNET4ALL_WEBHOOK_URL='https://script.google.com/macros/s/ABC123/exec';let calls=0;
- try{globalThis.fetch=async()=>{calls++;await new Promise(r=>setTimeout(r,15));return {ok:true,text:async()=>'{"ok":true}'}};const [a,b]=await Promise.all([parse(order,event()),parse(order,event())]);const c=await parse(order,event());assert.equal(a.code,202);assert.equal(a.body.receipt,b.body.receipt);assert.equal(a.body.receipt,c.body.receipt);assert.equal(calls,1);assert.equal((await parse(order,event({...data,additionalServices:{mobile:{interested:true}}}))).code,202);assert.equal(calls,2);}finally{globalThis.fetch=old;}
+ try{const rows=new Map();globalThis.fetch=async(url,opts)=>{calls++;const payload=JSON.parse(opts.body);if(!rows.has(payload.order_ref))rows.set(payload.order_ref,payload);return {ok:true,json:async()=>({status:'ok',version:'i4a-safe-v2',order_ref:payload.order_ref})}};const [a,b]=await Promise.all([parse(order,event()),parse(order,event())]);const c=await parse(order,event());assert.equal(a.code,202);assert.equal(a.body.receipt,b.body.receipt);assert.equal(a.body.receipt,c.body.receipt);assert.equal(rows.size,1);assert.equal((await parse(order,event({...data,order_ref:'IA-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',additionalServices:{mobile:{interested:true}}}))).code,202);assert.equal(rows.size,2);assert.ok(calls>=2);}finally{globalThis.fetch=old;}
 });
-test('uncertain delivery is not automatically repeated; missing origin and formula inputs are rejected',async()=>{
+test('uncertain delivery retains the reference on an explicit retry; missing origin and formula inputs are rejected',async()=>{
  const old=globalThis.fetch;process.env.FIN_INTERNET4ALL_WEBHOOK_URL='https://script.google.com/macros/s/ABC123/exec';let calls=0;
- try{globalThis.fetch=async()=>{calls++;throw Error('timeout')};assert.equal((await parse(order,{...event(),headers:{}})).code,403);assert.equal((await parse(order,event({...data,name:'=SUM(1,2)'}))).code,400);const a=await parse(order,event()),b=await parse(order,event());assert.equal(a.code,503);assert.equal(a.body.status,'delivery_unconfirmed');assert.equal(a.body.receipt,b.body.receipt);assert.equal(calls,1);}finally{globalThis.fetch=old;}
+ try{globalThis.fetch=async()=>{calls++;throw Error('timeout')};assert.equal((await parse(order,{...event(),headers:{}})).code,403);assert.equal((await parse(order,event({...data,name:'=SUM(1,2)'}))).code,400);const a=await parse(order,event()),b=await parse(order,event());assert.equal(a.code,503);assert.equal(a.body.status,'delivery_unconfirmed');assert.equal(a.body.receipt,b.body.receipt);assert.equal(a.body.receipt,data.order_ref);assert.equal(calls,2);}finally{globalThis.fetch=old;}
 });

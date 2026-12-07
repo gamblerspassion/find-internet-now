@@ -53,7 +53,7 @@ test('existing order intake remains provider-selected and does not claim confirm
   assert.match(zip, /<OnlineRequestDialog/);
   assert.match(form, /siteConfig.orderRequestEndpoint/);
   assert.match(form, /request_received/);
-  assert.match(form, /Your request was sent/);
+  assert.match(form, /Request received!/);
   assert.match(form, /Request service — \$\{selectedProviderName\}/);
 });
 
