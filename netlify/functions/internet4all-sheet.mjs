@@ -97,6 +97,8 @@ export function makeLead(input,{formType='signup',receipt}={}) {
     message:`Find Internet Now service request. ${selectedExtras.length?`Additional opt-in services: ${selectedExtras.join(' | ')}`:'Internet service only.'} \n\nSubmission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${programContext}${planContext}${verificationContext}${extrasMessage}`,
     page_url:safePage,
     source:'FindInternetNow',site_source:'FindInternetNow',
+    geoLocation:clean(input.geoLocation,160).replace(/[\r\n\x00-\x1f]/g,''),
+    additional_services:selectedExtras.join(' | '),
     consent:input.consent===true,
   };
 }

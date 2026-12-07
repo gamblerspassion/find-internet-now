@@ -1,0 +1,13 @@
+# Independent Find Internet Now lead receiver
+
+This is a staged cutover; the original Internet 4 ALL receiver remains live until explicitly switched. Do not deploy the new frontend/backend branch before the independent receiver is configured and tested.
+
+1. Create a **private FIN-only Google spreadsheet**. Do not share it publicly. Create a bound Apps Script project; paste `Code.gs`. The script creates **FIN Leads** (or a configured tab). It never rewrites a mismatched existing header.
+2. In Apps Script Project Settings -> Script properties add `SPREADSHEET_ID` (new sheet ID), `RESEND_API_KEY` (rotate the previously pasted key; use a replacement), `FIN_RECEIVER_SECRET` (random 32+ character secret), `NOTIFY_EMAIL` (owner), optionally `FROM_EMAIL` (verified Resend sender, defaults to Find Internet Now <support@stance-marketing.com>) and `SHEET_NAME`.
+3. Run `testEmail` and approve permissions. Confirm the synthetic row, owner inbox and Resend acceptance. Customer messages are never sent. Full SSNs/DOB are not emailed; any provider-required identity data is confined to the restricted lead sheet. Review access and retention before launch. 
+4. Deploy as web app, execute as owner, access Anyone (server-authenticated using FIN_RECEIVER_SECRET; only authenticated POSTs accepted). Copy the /exec URL. Verify the GET health response is fin-receiver-v1.
+5. Set Netlify function-scoped secrets `FIN_LEAD_WEBHOOK_URL`, `FIN_LEAD_WEBHOOK_SECRET` (same secret as Apps Script), and `FIN_RECEIVER_MODE=independent`. Do not remove original I4A config until cutover is verified. Independent mode fails closed and never falls back to I4A.
+6. Run the full regression, deploy branch, and verify real synthetic order and inquiry: matching reference, sheet row, owner email only, correct approximate visitor city/region, no customer email. Inspect Resend delivery, not just accepted status. Check privacy policy describes approximate IP-derived location.
+7. Use retryFailedNotifications for definite failures; review uncertain sends in Resend before manually retrying. Do not change the token without coordinating the fingerprint/retry behavior for existing references.
+
+MetroConet reference: NEW-Metroconet commit 76bd115, components/order-form.tsx uses ipwho.is / ipapi.co / GeoJS browser lookups and records city/region in geoLocation. FIN instead uses Netlify native context.geo through a same-origin function on dialog open, with bounded 3-second wait and no raw IP, GPS, postal code or coordinates saved. Approximate location may be missing or inaccurate (VPN, carrier NAT); service address remains independent. Browser-provided location is informational and not proof of residence.

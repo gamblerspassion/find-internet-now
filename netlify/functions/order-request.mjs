@@ -4,6 +4,7 @@
 import {response,clean,emailOK,phoneOK,exactZip,exactState,safeContactFields,validateSource,ref,makeLead,submitToExistingInternet4allSheet} from './internet4all-sheet.mjs';
 import {validRequestPhone,validInstallDate,validIsoDate,requestToday} from '../../frontend/src/content/requestContactFields.mjs';
 import {signupReceiverPayload,submitSignupReceiver} from './i4a-signup-receiver.mjs';
+import {independentReceiverEnabled,submitFinReceiver} from './fin-independent-receiver.mjs';
 // Provider-native abuse limit; staging must verify its enforcement on both routed URLs.
 export const config={rateLimit:{windowLimit:12,windowSize:60,aggregateBy:['ip','domain']}};
 export async function handler(event) {
@@ -18,5 +19,6 @@ export async function handler(event) {
   if(dob&&(!validIsoDate(dob)||dob>requestToday()||dob<'1900-01-01')||install&&!validInstallDate(install))return response(400,{status:'error',message:'Enter a valid birth date and choose an installation date within the available window.'});
   const lead=signupReceiverPayload(input);
   if(!lead)return response(400,{status:'error',message:'Complete the required signup details and provider-specific entry step.'});
+  if(independentReceiverEnabled())return submitFinReceiver(lead);
   return submitSignupReceiver(lead);
 }

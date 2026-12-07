@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {visitorCityRegion} from '../../netlify/functions/fin-visitor-location.mjs';import {independentReceiverEnabled,submitFinReceiver} from '../../netlify/functions/fin-independent-receiver.mjs';
+import {makeLead} from '../../netlify/functions/internet4all-sheet.mjs';
+import {startVisitorLocation,awaitVisitorLocation} from '../src/content/visitorLocation.mjs';
+test('approximate geo returns city and region only',()=>{assert.equal(visitorCityRegion({city:'Cincinnati',subdivision:{name:'Ohio'},latitude:1,longitude:2,postalCode:'45240',ip:'192.0.2.1'}),'Cincinnati, Ohio');assert.equal(visitorCityRegion({}),'');});
+test('geo timeout or unavailable lookup never prevents order',async()=>{assert.equal(await startVisitorLocation(async()=>{throw Error('unavailable')}),'');assert.equal(await awaitVisitorLocation(null),'');assert.equal(await awaitVisitorLocation(Promise.resolve('Cincinnati, Ohio')),'Cincinnati, Ohio');});
+test('independent mode never falls back and requires secret plus matching saved receipt',async()=>{const lead=makeLead({name:'QA Test',geoLocation:'Cincinnati, Ohio',additionalServices:{mobile:{interested:true}}},{receipt:'FIN-12345678',formType:'contact'});assert.equal(lead.geoLocation,'Cincinnati, Ohio');assert.match(lead.additional_services,/Wireless/);assert.equal(independentReceiverEnabled({FIN_RECEIVER_MODE:'independent'}),true);assert.equal(independentReceiverEnabled({}),false);
+ const endpoint='https://script.google.com/macros/s/EXAMPLE/exec',secret='synthetic-test-secret-not-a-real-key-123';
+ let seen;const reply=await submitFinReceiver(lead,{endpoint,secret,fetcher:async(_,o)=>{seen=JSON.parse(o.body);return {ok:true,text:async()=>JSON.stringify({status:'ok',version:'fin-receiver-v1',order_ref:lead.order_ref,sheet_saved:true,internal_email_status:'accepted',customer_email_status:'disabled'})};}});
+ assert.equal(reply.statusCode,202);assert.equal(seen.receiver_token,secret);assert.equal(JSON.parse(reply.body).customer_email_status,'disabled');assert.ok(!reply.body.includes(secret));
+ assert.equal((await submitFinReceiver(lead,{endpoint,secret:'bad'})).statusCode,503);
+ assert.equal((await submitFinReceiver(lead,{endpoint,secret,fetcher:async()=>({ok:true,text:async()=>JSON.stringify({status:'ok',order_ref:lead.order_ref})})})).statusCode,503);
+});

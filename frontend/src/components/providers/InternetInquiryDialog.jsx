@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import {startVisitorLocation,awaitVisitorLocation} from "@/content/visitorLocation.mjs";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { siteConfig } from "@/config/site";
 
 /** Request an actual callback; never claims to have qualified a home or placed an order. */
 export function InternetInquiryDialog({ open, onOpenChange, zip, provider }) {
+  const visitorLocation=useRef(null);
+  useEffect(()=>{if(open)visitorLocation.current=startVisitorLocation();else visitorLocation.current=null;},[open]);
   const [person, setPerson] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -19,10 +22,11 @@ export function InternetInquiryDialog({ open, onOpenChange, zip, provider }) {
     if (!siteConfig.leadEndpoint || busy) return;
     setBusy(true); setStatus("");setSuccess(false);
     try {
+      const geoLocation=await awaitVisitorLocation(visitorLocation.current);
       const res = await fetch(siteConfig.leadEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: person, email, phone, street, unit, zip, provider, consent, website: "" }),
+        body: JSON.stringify({ name: person, email, phone, street, unit, zip, provider, consent, geoLocation, website: "" }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.status !== "received") throw new Error(data.status==="delivery_unconfirmed"&&data.receipt?`${data.message} Reference: ${data.receipt}`:data.message || "We couldn't send your request. Please try again.");

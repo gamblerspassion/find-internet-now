@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Loader2, LockKeyhole } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { siteConfig } from "@/config/site";
+import {startVisitorLocation,awaitVisitorLocation} from "@/content/visitorLocation.mjs";
 import { getMarketOffers } from "@/data";
 import { shopEvent, currentShopAttribution, currentShopSession } from "@/analytics/shopEvents.mjs";
 import { getAddressDraft, forgetAddressDraft } from "@/data/client/addressDraft.mjs";
@@ -41,6 +42,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const [busy,setBusy]=useState(false);
   const submitting=useRef(false);
   const reference=useRef("");
+  const visitorLocation=useRef(null);
+  useEffect(()=>{if(open)visitorLocation.current=startVisitorLocation();else visitorLocation.current=null;},[open]);
   const confirmedSsn=useRef("");
   const [identityOpen,setIdentityOpen]=useState(false);
   const [identityComplete,setIdentityComplete]=useState(false);
@@ -120,9 +123,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     const attribution=currentShopAttribution(form.zip);
     const session=currentShopSession();
     try{
+      const geoLocation=await awaitVisitorLocation(visitorLocation.current);
       const response=await fetch(siteConfig.orderRequestEndpoint||"/api/order-request",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-          ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
+          ...form,name:contactName,additionalServices,geoLocation,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
           planId:selected?.planId||null,planName:selected?.name||"",
           request_program_id:selected?.programId||initialProgram||"",
           order_ref:reference.current,identity_entry_complete:identityRequired?identityComplete:false,identity_verification_required:String(identityRequired),identity_verification_status:identityRequired?"provided":"not_required",...(identityRequired?{ssn:confirmedSsn.current}:{}),adult_confirmed:"true",consent_version:"fin-signup-v1",install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
@@ -153,9 +157,9 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         <div className="fin-success-icon"><CheckCircle2 aria-hidden="true"/></div>
         <span className="fin-success-kicker">SERVICE REQUEST COMPLETE</span>
         <h3>Request received!</h3>
-        <p>Thank you, {form.firstName}. Your request is in. A specialist will contact you to confirm service at your address.</p>
+        <p>Thank you, {form.firstName}! Your service request has been successfully submitted. A representative will contact you shortly to finalize your service details and coordinate your installation.</p>
         <div className="fin-success-reference"><small>YOUR REFERENCE NUMBER</small><strong>{result.receipt}</strong></div>
-        <div className="fin-request-next-steps"><strong>What happens next</strong><ol><li>We review your service request.</li><li>We confirm your plan, price and installation options.</li><li>Your provider confirms activation.</li></ol></div>
+        <div className="fin-request-next-steps"><strong>What happens next</strong><ol><li>A representative will contact you.</li><li>Your service and installation details will be finalized.</li><li>You’ll receive your installation confirmation.</li></ol></div>
         {(result.mobile||result.security)&&<p className="fin-review-terms">Additional interest: {result.mobile&&result.security?"wireless phone plans and home security":result.mobile?"wireless phone plans":"home security"}.</p>}
         <DialogClose asChild><button type="button" className="fin-success-done">Done</button></DialogClose>
       </div>:<form className="mt-2 space-y-4" onSubmit={submit} data-testid="online-request-form">
