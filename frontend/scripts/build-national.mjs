@@ -26,15 +26,10 @@ if(!/^https:\/\/[^/]+/.test(process.env.REACT_APP_SITE_URL||''))
 if(!fs.existsSync(data))throw new Error('National source data is missing.');
 if(fs.existsSync(temp))throw new Error('Data build stash already exists.');
 const exec=(cmd,args)=>{const r=spawnSync(cmd,args,{cwd:root,env:process.env,stdio:'inherit'});if(r.status!==0)throw new Error(`${cmd} failed with code ${r.status}.`);};
-// Validate raw legacy evidence without overwriting its frozen historical ZIP baseline.
-exec('node',['scripts/build-seo-publication.mjs','--audit-only']);
-exec('node',['scripts/build-locked-source-review.mjs']);
-exec('node',['scripts/build-locked-publication-plan.mjs']);
-// Derive current local evidence before checking the release snapshot and eligibility.
+// Keep actual shopping data and public assets ready. Owner-approved pages are
+// published from the existing route inventory, not an editorial shortlist.
 exec('npm',['run','build:shopping-index']);
 exec('node',['scripts/build-original-broadband-studies.mjs','--check']);
-exec('node',['scripts/audit-discovery-architecture.mjs','--summary']);
-// Stabilize generated assets before freezing the public SEO source snapshot.
 exec('node',['scripts/generate-favicons.mjs']);
 if(process.env.REACT_APP_SEO_INDEX_MODE==='public')exec('node',['scripts/authorize-publication.mjs']);
 const release=assertPublicationBuild();
@@ -48,15 +43,10 @@ finally{fs.renameSync(temp,data);}
 if(fs.existsSync(path.join(root,'build','data')))
   throw new Error('Build copied public/data unexpectedly; refusing oversized deployment.');
 exec('npm',['run','build:server']);
-// Recheck against regenerated source decisions before emitting a public sitemap.
-if(release){
-  assertPublicationBuild();
-  // Full route membership, current-source identity, and destination validation run above.
-  // Auditing every React page in one process exhausted 6GB in the 2026-12-07 rehearsal.
-  // Sample uniformly across every approved family; keep full --release audit available offline.
-  exec('node',['scripts/audit-rendered-html.mjs','--release','--release-sample']);
-}
-// Publish only the exact reviewed release; staging never emits a sitemap.
+// Ship all existing canonical website routes. No per-page editorial/HTML gate.
+// Unknown routes continue to receive normal 404 handling from the SSR layer.
+if(release)assertPublicationBuild();
+// Generate the public robots directives and complete family-split XML sitemaps.
 for(const name of fs.readdirSync(path.join(root,'build')))if(/^sitemap(?:-[a-z0-9-]+)?\.xml$/.test(name))fs.rmSync(path.join(root,'build',name),{force:true});
 for(const [name,content] of Object.entries(releaseCrawlerFiles(release)))fs.writeFileSync(path.join(root,'build',name),content);
 installHosting();

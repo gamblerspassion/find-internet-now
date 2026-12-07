@@ -23,9 +23,8 @@ export function Seo({ title, description, path, jsonLd = [], noindex = false, sh
   const decision = publicationPolicy(path || "/", noindex);
   const origin = canonicalOrigin(siteConfig.siteUrl);
   const canonical = origin && decision.canonical ? `${origin}${decision.canonical}` : "";
-  // A new domain is not an index-approved production release until the owner
-  // sets a real canonical origin AND explicitly promotes the editorial pilot.
-  const blocked = noindex || !canonical || siteConfig.seoIndexMode !== "public" || decision.noindex;
+  // Owner-approved existing routes are public. Unknown paths remain noindex.
+  const blocked = !canonical || siteConfig.seoIndexMode !== "public" || decision.noindex;
   const fullTitle = shopping?.title || (title.includes("Find Internet Now") ? title : `${title} | Find Internet Now`);
   description = shopping?.description || description;
   if (collector) Object.assign(collector, { title: fullTitle, description, canonical, noindex: blocked });

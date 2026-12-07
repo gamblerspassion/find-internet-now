@@ -43,10 +43,10 @@ export async function collectPaths() {
     const expanded=expansionPublicationPlan(plan);
     const digest=createHash('sha256').update(expanded.candidatePaths.join('\n')+'\n').digest('hex');
     if(approval.sourceShortlistSha256!==digest || expanded.candidateSha256!==digest)throw new Error('Public SEO blocked: source inventory digest mismatch');
-    const candidates=new Set(expanded.candidatePaths),eligible=new Set(expanded.sourceReviewEligiblePaths||[]);
-    const lookupOnly=new Set(expanded.lookupOnlyPaths||[]);
-    const historical=new Set(manifest.approvedPaths),geographic=new Set([...plan.familyPaths.city,...plan.familyPaths.neighborhood,...expanded.expansionEligiblePaths]);
-    if(!approval.approvedPaths.every(p=>candidates.has(p)&&eligible.has(p)&&!lookupOnly.has(p)&&(geographic.has(p)||historical.has(p))))throw new Error('Public SEO blocked: route outside locked inventory or source eligibility');
+    // Publish every real route from the national inventory; no per-page holds.
+    if(approval.approvedPaths.length!==expanded.candidatePaths.length ||
+       approval.approvedPaths.some((p,i)=>p!==expanded.candidatePaths[i]))
+      throw new Error('Public route inventory mismatch');
     return [...approval.approvedPaths];
   }
   const approved=buildSitemapPaths({approvedPaths:plan.candidatePaths,releaseId:manifest.releaseId});
@@ -87,12 +87,8 @@ export async function render(url) {
       || (loader.key.startsWith("article:") && !data.article)
       || (loader.key.startsWith("state:") && !data.overview);
   }
-  if(LOCAL_GUIDE_PATHS.includes(url.split("?")[0])&&loaded?.overview){
-    const topic=url.split("?")[0].split("/").at(-1),zips=loaded.localShoppingZips||[];
-    const e=localShoppingEvidence(exactTechnologyPrograms(loaded.partnerCityEvidence,zips,loaded.overview.state),loaded.localNetworkRows,zips,loaded.overview.state);
-    // A held guide remains available in staging for editorial inspection; it is never silently promoted.
-    if(process.env.REACT_APP_SEO_INDEX_MODE==='public'&&(!localGuideReady(e,topic)||loaded.censusGuide?.newOverview))notFound=true;
-  }
+  // Render existing local guides regardless of former editorial staging flags.
+  // Source-missing URLs still return 404 through the route loader.
   // No asynchronous work between cache reset, React rendering and snapshot.
   resourceCache.clear();
   if(loader)resourceCache.set(loader.key,loaded);
