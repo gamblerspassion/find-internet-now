@@ -1,28 +1,30 @@
-# Find Internet Now — Apps Script intake receiver
+# FIN receiver — final two-email release acceptance
 
-This is the FIN-specific receiver. The working Internet for All script was used as a reference for the **save-before-email** sequence, automatic first-row headers, and **Resend → GmailApp** fallback. Do not paste the Internet for All broadband-qualification script in place of this one: that script accepts different field names and returns only `Success`.
+The current deploy-ready Apps Script was delivered privately to the owner as `Find_Internet_Now_Apps_Script_COMPLETE.gs`, with the previously confirmed Resend key and actual FIN spreadsheet ID prefilled. **Never place that fully configured private copy in this public GitHub repository.** The tracked `Code.gs` remains a key-free historical template and **does not include customer confirmations**; do not deploy it instead of the private final file.
 
-## Spreadsheet and notification acceptance test — no Netlify build
+## Source of truth and delivery
 
-1. Open the **FIN** Google Sheet (not Internet for All), choose **Extensions → Apps Script**, and replace the FIN receiver's code with `Code.gs`.
-2. Leave the Resend placeholder in the repository. For the private Apps Script copy only, insert your configured key if you want Resend first. Without a key, **GmailApp fallback** sends the notification, provided Apps Script Gmail permissions are authorized.
-3. Run the `testEmail` function **from the spreadsheet-bound script editor** and grant the requested permissions. It binds the spreadsheet automatically, creates the `Leads` sheet and headers if needed, writes one clearly labeled synthetic QA record, reads it back, repeats the same reference, confirms no extra row, and attempts an owner-only email.
-4. Inspect the Apps Script execution log. It must show `result: PASS`, `duplicate_prevented: true` and `internal_email_status: accepted` (Resend API accepted) or `gmail_sent` (GmailApp returned successfully). Inspect the actual FIN sheet row and the owner inbox. Resend's `accepted` status is **not** evidence of inbox delivery.
-5. Deploy the **FIN Apps Script** as a Web app with **Execute as: Me** and the documented public-access setting, after the bound-script test succeeds. Retain the exact new `/exec` URL; an edited Apps Script deployment must serve the new code version. Do not point FIN to the Internet for All script.
+The final private script uses `fin-receiver-v1` and retains the FIN signup contract: date of birth for every signup, full nine-digit identity entry where the provider requires it, matching `order_ref`, save-before-email, append missing headers, and deduplication by order reference. It writes internal and customer email states to different columns, and returns the saved Sheet row number.
 
-## Preview integration test — never assume HTTP 200 means saved
+The latest Netlify branch code (`fin-mandatory-identity-dob-qa-2026-12-07`) expects a JSON response containing:
 
-The Netlify independent receiver expects JSON containing the matching `order_ref`, `version: fin-receiver-v1`, `sheet_saved: true`, a numeric `sheet_row >= 2`, and `customer_email_status: disabled`. Anything else is **unconfirmed**. The response also reports `internal_email_status` independently; failed or uncertain emails do not erase a saved row.
+- `status: ok`, `version: fin-receiver-v1`
+- `order_ref` equal to the submitted reference
+- `sheet_saved: true`, `sheet_row` an integer >= 2
+- `internal_email_status` (independent)
+- `customer_email_status`: one of `accepted`, `gmail_sent`, `uncertain`, `failed`, `not_applicable`
 
-On a FIN **non-production preview** containing this branch, open `/diagnostics/fin-receiver-check.html` and run the synthetic request test. It posts to the same-origin `/api/order-request`, verifies the saved-row acknowledgment, and replays the same reference to confirm it maps to the same row. Select Spectrum for the required-identity contract or Frontier for the non-identity contract. Only synthetic QA data is used.
+The server acknowledges a saved request even if notifications are marked failed; it does not falsely claim that inbox delivery succeeded. It refuses ambiguous, mismatching or old `customer_email_status: disabled` responses, since those are not the final two-email release contract.
 
-The preview environment must point `FIN_LEAD_WEBHOOK_URL` to the **FIN** Apps Script `/exec` web app. The production environment must not be modified until the preview test, spreadsheet readback and notification check all pass. The QA page is `noindex`, but it submits real QA records when clicked.
+## Apps Script installation and verification
 
-## Operational rules
+1. Open the **FIND INTERNET NOW Order Form** Google Sheet, choose **Extensions → Apps Script**, and paste the **private final configured** code from the file delivered to the owner (not the repository template).
+2. Save and run `testEmail()` from the editor, authorizing the necessary Google scopes. The test writes a synthetic, clearly marked Spectrum signup, checks saved row and duplicate behavior, and attempts **both** an internal owner notification and a customer confirmation addressed to the **owner QA inbox**, not a real customer. It does not place a provider order.
+3. Inspect the Apps Script execution log for a `PASS` result and two separate `accepted` or `gmail_sent` statuses. Verify the `Leads` tab and both messages in the owner mailbox. `accepted` confirms an API handoff, not inbox delivery.
+4. Deploy the FIN Apps Script as a web app with **Execute as: Me** and **Who has access: Anyone**, keeping the URL private. When the owner supplies the `/exec` URL, configure `FIN_LEAD_WEBHOOK_URL` for the **preview** context before production.
+5. On a non-production preview built from this branch, open `/diagnostics/fin-receiver-check.html`. Submit synthetic Frontier and Spectrum test requests; the page checks matching receipt, saved row, two separate email statuses and replay deduplication. Confirm both notifications in the owner mailbox.
+6. Once the preview and actual Google Sheet/inbox are verified, promote the same branch to production and configure the **production** `FIN_LEAD_WEBHOOK_URL`. Check the live signup flow and the new matching Sheet row, but never send real customer PII as a test fixture.
 
-- All **signup** requests require valid adult DOB. Mandatory identity fields are enforced for Spectrum, Verizon, Kinetic, AT&T, and the applicable T-Mobile Home Internet plans; T-Mobile Fiber/Metronet does not inherit T-Mobile 5G identity requirements.
-- New valid requests are saved before attempting any email. The first valid submission creates headers automatically; existing compatible FIN columns are preserved and missing columns appended without shifting saved data.
-- Duplicate `order_ref` submissions return the same row, not a new row or a new notification. Changed data under an existing reference is rejected.
-- Resend 2xx means accepted, Gmail fallback means GmailApp submitted the notification. If Resend's status is uncertain after a timeout or server error, no immediate Gmail fallback is attempted to avoid potentially sending the same email twice.
-- Emails go only to the fixed owner mailbox. There is **no customer-facing email**.
-- Production FIN, Internet for All, and MetroConet remain unchanged until an explicit release decision.
+The private script falls back from Resend to GmailApp on **definite** Resend failures; uncertain sends are not retried automatically to avoid duplicate emails. Its customer confirmation never contains SSN or DOB, while the private sheet and internal notification contain the signup details.
+
+All production changes require an explicit deployment after the URL and tests are complete. Internet 4 ALL and MetroConet are separate and unchanged.
