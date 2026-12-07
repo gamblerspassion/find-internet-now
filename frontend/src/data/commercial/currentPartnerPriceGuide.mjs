@@ -203,6 +203,24 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "name": "Fiber 2 Gig",
         "downloadMbps": 2000,
         "monthlyUsd": 89.99
+      },
+      {
+        "name": "Fiber 5 Gig",
+        "downloadMbps": 5000,
+        "monthlyUsd": 89.99,
+        "marketSpecificPromotion": true,
+        "marketScope": "Select address offer",
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.brightspeed.com/internet/",
+        "terms": "Illustrative select-market price; confirm current plan price at address."
+      },
+      {
+        "name": "Fiber 8 Gig",
+        "downloadMbps": 8000,
+        "monthlyUsd": 119.99,
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.brightspeed.com/internet/",
+        "terms": "Advertised rate with qualifying AutoPay; address confirmation required."
       }
     ],
     "marketPromotionReferences": [
@@ -233,27 +251,9 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "monthlyUsd": 19.99,
         "sourceUrl": "https://go.brightspeed.com/lp/deals",
         "scope": "legacy Nov. 23 pricing feed; speed not specified, exclude from tier pricing until resolved"
-      },
-      {
-        "name": "Fiber 5 Gig",
-        "downloadMbps": 5000,
-        "monthlyUsd": 89.99,
-        "marketSpecificPromotion": true,
-        "marketScope": "Select address offer",
-        "verifiedOn": "2026-12-07",
-        "sourceUrl": "https://www.brightspeed.com/internet/",
-        "terms": "Illustrative select-market price; confirm current plan price at address."
-      },
-      {
-        "name": "Fiber 8 Gig",
-        "downloadMbps": 8000,
-        "monthlyUsd": 119.99,
-        "verifiedOn": "2026-12-07",
-        "sourceUrl": "https://www.brightspeed.com/internet/",
-        "terms": "Advertised rate with qualifying AutoPay; address confirmation required."
       }
     ]
-  },
+  }
   "verizon-fios": {
     "programId": "verizon-fios",
     "verifiedOn": "2026-11-23",
