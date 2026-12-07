@@ -35,7 +35,7 @@ function validate(d){
  if(slug==='tmobile')slug='t-mobile-home-internet';if(slug==='t-mobile-fiber')slug='metronet';
  var required=/^(?:verizon|fios|kinetic|windstream|spectrum|charter|att|at-t|t-?mobile-(?:5g|home-internet))(?:-|$)/.test(slug);
  if(d.identity_verification_required!==undefined&&String(d.identity_verification_required)!==String(required))return false;
- if(required){if(!/^\d{9}$/.test(str(d.ssn,11)))return false;}else d.ssn='';
+ if(required){if(d.identity_verification_required!=='true'||d.identity_verification_status!=='provided'||!/^\d{9}$/.test(str(d.ssn,11)))return false;}else d.ssn='';
  if(str(d.provider_slug,100)&&(!str(d.plan,120)||/recommend a plan|request a recommendation/i.test(d.plan)))return false;
  return true;
 }
@@ -152,7 +152,7 @@ function doPost(e){
    try{sh.getRange(row,col('internal_email_status',sh)).setValue('failed');}catch(ignore){}
  }
  return json({status:'ok',version:VERSION,order_ref:d.order_ref,sheet_saved:true,sheet_row:row,internal_email_status:status,customer_email_status:'disabled'});
- }catch(ignore){return resultError('receiver_error');}finally{if(locked)lock.releaseLock();}
+ }catch(err){var code=String(err&&err.message||'');Logger.log('FIN receiver error: '+code);return resultError(['unexpected_schema','duplicate_headers','spreadsheet_unavailable'].indexOf(code)>=0?code:'receiver_error');}finally{if(locked)lock.releaseLock();}
 }
 /** Owner-run retry of definite failures only. Uncertain/sending must be reconciled in Resend first. */
 function retryFailedNotifications(){
