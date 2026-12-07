@@ -1,12 +1,12 @@
 /**
- * FIN live preview acceptance, synthetic QA only. Runs inside GitHub Actions.
+ * FIN production acceptance, synthetic QA only. Runs inside GitHub Actions.
  * No customer email; no actual provider order. Never log a real person's PII.
- * Script URL and secrets remain server-side in the Netlify deploy-preview env.
+ * Script URL and secrets remain server-side in Netlify production env.
  */
 import {randomBytes} from 'node:crypto';
 
-const origin='https://deploy-preview-10--findinternetnow.netlify.app';
-const healthUrl=origin+'/.netlify/functions/fin-receiver-health';
+const origin='https://findinternetnow.com';
+const healthUrl=origin+'/.netlify/functions/fin-visitor-location';
 const submitUrl=origin+'/api/order-request';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -22,16 +22,16 @@ let health;
 for(let i=0;i<48;i++){
  try{
   health=await getJson(healthUrl);
-  if(health.status===200&&health.data.health===true&&health.data.category==='fin_ack')break;
-  console.log('Preview receiver not healthy yet: attempt '+(i+1)+'; HTTP '+health.status+'; category '+String(health.data.category||health.data.status||'unknown'));
+  if(health.status===200&&typeof health.data.geoLocation==='string')break;
+  console.log('Live receiver not healthy yet: attempt '+(i+1)+'; HTTP '+health.status+'; category '+String(health.data.category||health.data.status||'unknown'));
  }catch(e){console.log('Receiver health connection attempt '+(i+1)+' failed: '+String(e.name||'network'));}
  if(i<47)await sleep(5000);
 }
-if(!health||health.status!==200||health.data.health!==true||health.data.category!=='fin_ack'){
- console.error('FAIL: New Apps Script did not pass Netlify preview GET health test.');
+if(!health||health.status!==200||typeof health.data.geoLocation!=='string'){
+ console.error('FAIL: FIN production IP-location function not available.');
  process.exit(1);
 }
-console.log('PASS: Google Apps Script responds with fin-receiver-v1 through Netlify preview');
+console.log('PASS: FIN production IP-location function responds; live lead submission will verify Apps Script');
 
 let geo='';
 try{
