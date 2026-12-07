@@ -126,9 +126,9 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
       const geoLocation=await awaitVisitorLocation(visitorLocation.current);
       const response=await fetch(siteConfig.orderRequestEndpoint||"/api/order-request",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-          ...form,name:contactName,additionalServices,geoLocation,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
+          ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
           planId:selected?.planId||null,planName:selected?.name||"",
-          request_program_id:selected?.programId||initialProgram||"",
+          geoLocation,request_program_id:selected?.programId||initialProgram||"",
           order_ref:reference.current,identity_entry_complete:identityRequired?identityComplete:false,identity_verification_required:String(identityRequired),identity_verification_status:identityRequired?"provided":"not_required",...(identityRequired?{ssn:confirmedSsn.current}:{}),adult_confirmed:"true",consent_version:"fin-signup-v1",install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
           request_origin:attribution.entryPoint, map_assisted:attribution.mapAssisted, request_device:attribution.device,
           request_comparison_a:attribution.compareA||"", request_comparison_b:attribution.compareB||"",
