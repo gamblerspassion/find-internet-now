@@ -396,3 +396,10 @@
 .fin-request-confirming .fin-request-actions .fin-btn-primary{min-height:44px}
 .fin-request-dialog .fin-request-retry-notice{background:#3b3030;color:#fff2e3;border-color:#a57b57;font-size:13px;line-height:1.4}
 @media(max-width:639px){.fin-request-confirming.fin-request-branded .fin-request-brandbar{min-height:42px;padding-top:5px;padding-bottom:5px;margin-bottom:0}.fin-request-confirming .fin-request-brand-logo img{max-height:30px}.fin-request-confirming h2{font-size:19px;line-height:1.2}.fin-request-confirming .fin-request-actions{position:sticky;bottom:0}.fin-request-confirming .fin-review-section button{min-height:24px;padding:2px 0}}
+
+/* Checkout QA: center provider-required identity dialog and its numeric entry. */
+.fin-identity-modal.fin-identity-viewport{left:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;position:fixed!important;max-width:min(400px,calc(100vw - 24px));margin:0!important;}
+.fin-identity-modal .fin-identity-entry-label{text-align:center;}
+.fin-identity-modal .fin-identity-entry-label input{text-align:center;letter-spacing:.12em;}
+.fin-identity-modal .fin-identity-preview-note{text-align:center;}
+.fin-identity-modal .fin-identity-provider,.fin-identity-modal .fin-identity-cancel{width:100%;justify-content:center;text-align:center;}
