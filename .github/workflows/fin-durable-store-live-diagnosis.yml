@@ -1,0 +1,29 @@
+name: FIN checkout durable-store live diagnosis
+on:
+  push:
+    branches: [fin-durable-store-live-diagnosis-2026-12-07]
+permissions:
+  contents: read
+jobs:
+  diagnosis:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Exercise exact diagnostic deployment once, never retry POST
+        run: |
+          node --input-type=module <<'JS'
+          const origin='https://6b1617b561c2b0119d33b218--findinternetnow.netlify.app';
+          let ready=false;
+          for(let i=0;i<40;i++){
+            try{const r=await fetch(origin+'/api/order-request',{signal:AbortSignal.timeout(10000),redirect:'manual'});if(r.status===405){ready=true;break;}}catch{}
+            await new Promise(r=>setTimeout(r,10000));
+          }
+          if(!ready)throw Error('Exact deployment not ready; no POST attempted');
+          const marker='FIN-QA-DURABLE-20261207-02';
+          const input={name:'FIN QA TEST DO NOT PROCESS',first_name:'FIN QA TEST',last_name:'DO NOT PROCESS '+marker,phone:'5135550101',email:'gamblerspassion@gmail.com',street:'QA TEST - NO SERVICE REQUEST',city:'Cincinnati',state:'OH',zip:'45240',provider:'QA TEST ONLY - DO NOT PROCESS',plan:'NO ORDER - LAUNCH VERIFICATION',need:'QA TEST - NOT A CUSTOMER',consent:true,page_url:'https://findinternetnow.com/',request_origin:'qa-launch-verification',request_device:'desktop',request_traffic_source:'direct',source:'FindInternetNow',site_source:'FindInternetNow'};
+          const r=await fetch(origin+'/api/order-request',{method:'POST',headers:{'Origin':origin,'Content-Type':'application/json'},body:JSON.stringify(input),signal:AbortSignal.timeout(25000),redirect:'manual'});
+          const raw=await r.text();let body;try{body=JSON.parse(raw)}catch{body={status:'non-json response'};}
+          console.log('QA_DIAGNOSTIC_RECEIPT',JSON.stringify({marker,http:r.status,requestId:r.headers.get('x-nf-request-id'),status:body.status,receipt:body.receipt,order_status:body.order_status,sheet_acknowledged:body.sheet_acknowledged,message:body.message}));
+          if(r.status!==202||body.sheet_acknowledged!==true||body.order_status!=='not_placed')process.exitCode=1;
+          JS
