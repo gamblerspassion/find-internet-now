@@ -20,7 +20,15 @@ test('future explicit single-ZIP redirect preserves ZIP selection, never touches
 });
 test('eight offline family sitemaps equal the source-reviewed set; approved release emits exactly its approved subset',()=>{
  const base=dir+'offline-source-review-sitemaps/';const paths=fs.readdirSync(base).filter(p=>p!=='sitemap.xml').flatMap(p=>[...s(base+p).matchAll(/<loc>https:\/\/findinternetnow\.com([^<]*)<\/loc>/g)].map(m=>m[1]));assert.deepEqual(paths.sort(),[...plan.sourceReviewEligiblePaths].sort());
- const subset=Object.values(plan.familyPaths).flatMap(v=>v.filter(p=>plan.sourceReviewEligiblePaths.includes(p)).slice(0,2));const files=releaseCrawlerFiles({origin,paths:subset,familyPaths:plan.familyPaths});assert.match(files['sitemap.xml'],/sitemapindex/);const actual=Object.entries(files).filter(([k])=>k.startsWith('sitemap-')).flatMap(([,v])=>[...v.matchAll(/<loc>https:\/\/findinternetnow\.com([^<]*)<\/loc>/g)].map(m=>m[1]));assert.deepEqual(actual.sort(),subset.sort());assert.throws(()=>releaseCrawlerFiles({origin,paths:['/wrong'],familyPaths:plan.familyPaths}),/missing/);assert.equal(Object.keys(releaseCrawlerFiles(null)).length,1);assert.ok(!fs.existsSync('public/sitemap.xml'));
+ const subset=Object.values(plan.familyPaths).flatMap(v=>v.filter(p=>plan.sourceReviewEligiblePaths.includes(p)).slice(0,2));
+ const files=releaseCrawlerFiles({origin,paths:subset,familyPaths:plan.familyPaths});
+ assert.deepEqual(Object.keys(files).filter(k=>k.endsWith('.xml')),['sitemap-1.xml','sitemap-2.xml']);
+ assert.equal(files['sitemap.xml'],undefined);
+ const actual=Object.entries(files).filter(([k])=>/^sitemap-[12]\.xml$/.test(k)).flatMap(([,v])=>[...v.matchAll(/<loc>https:\/\/findinternetnow\.com([^<]*)<\/loc>/g)].map(m=>m[1]));
+ assert.deepEqual(actual.sort(),subset.sort());
+ assert.throws(()=>releaseCrawlerFiles({origin,paths:['/wrong?query']}),/Invalid, duplicate or missing canonical/);
+ assert.equal(Object.keys(releaseCrawlerFiles(null)).length,1);
+ assert.ok(!fs.existsSync('public/sitemap.xml'));
 });
 
 test('named-area parent graph uses the existing planned residential city for the four Ventura children',()=>{const cities=new Set(plan.familyPaths.city);const children=plan.familyPaths.neighborhood;const repaired=children.filter(p=>canonicalLocalParent(p.split('/areas/')[0])!==p.split('/areas/')[0]);assert.equal(repaired.length,4);assert.ok(children.every(p=>cities.has(canonicalLocalParent(p.split('/areas/')[0]))));assert.deepEqual(directoryParentSlugs('CA','san-buenaventura-ventura'),['san-buenaventura-ventura','ventura']);const d=j('public/data/phase3-neighborhoods/state-city-index/CA.json');assert.ok(repaired.every(p=>d.cities.ventura.some(a=>a.url===p)));assert.match(s('src/pages/Area/NamedLocalAreaPage.jsx'),/canonicalLocalParent\(confirmedLocationCityUrl\|\|a.parentCityUrl\)/);assert.match(s('src/data/adapters/namedLocalAreaAdapter.mjs'),/directoryParentSlugs\(st,citySlug\)/);});

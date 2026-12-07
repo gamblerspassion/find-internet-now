@@ -46,7 +46,7 @@ exec('npm',['run','build:server']);
 // Ship all existing canonical website routes. No per-page editorial/HTML gate.
 // Unknown routes continue to receive normal 404 handling from the SSR layer.
 if(release)assertPublicationBuild();
-// Generate the public robots directives and complete family-split XML sitemaps.
+// Generate two standalone public sitemaps and list both in robots.txt.
 for(const name of fs.readdirSync(path.join(root,'build')))if(/^sitemap(?:-[a-z0-9-]+)?\.xml$/.test(name))fs.rmSync(path.join(root,'build',name),{force:true});
 for(const [name,content] of Object.entries(releaseCrawlerFiles(release)))fs.writeFileSync(path.join(root,'build',name),content);
 installHosting();

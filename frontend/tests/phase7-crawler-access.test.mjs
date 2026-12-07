@@ -25,7 +25,11 @@ test('comments, inert templates, raw text and data attributes cannot impersonate
 test('public robots permits standard and AI crawlers and leaves render resources open, while staging is closed',()=>{
  const publicRules=releaseCrawlerFiles({origin:'https://fin-audit.invalid',paths:['/','/zip/45240']})['robots.txt'];
  assert.deepEqual(publicRules.match(/^User-agent:.*$/gm),['User-agent: *']);
- assert.match(publicRules,/^Allow: \/$/m);assert.match(publicRules,/^Sitemap: https:\/\/fin-audit.invalid\/sitemap.xml$/m);
+ assert.match(publicRules,/^Allow: \/$/m);
+ assert.deepEqual(publicRules.match(/^Sitemap: .*$/gm),[
+  'Sitemap: https://fin-audit.invalid/sitemap-1.xml',
+  'Sitemap: https://fin-audit.invalid/sitemap-2.xml'
+ ]);
  const blocked=publicRules.match(/^Disallow: (.*)$/gm).map(x=>x.slice(10));
  for(const path of ['/','/zip/45240','/internet/oh','/providers/verizon','/static/js/main.js','/static/css/main.css','/data/markets/452.json','/signal/style.json','/api/location-resolve'])assert.ok(!blocked.some(p=>path.startsWith(p)),path);
  for(const path of ['/api/order-request','/api/internet-inquiry','/.netlify/functions/order-request'])assert.ok(blocked.some(p=>path.startsWith(p)),path);
