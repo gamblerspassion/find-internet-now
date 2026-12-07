@@ -203,3 +203,33 @@
 .fin-request-branded .fin-request-plan-picker-note strong{color:#f5d4e4}
 .fin-request-branded .fin-request-step-title{margin:0}
 @media(max-width:639px){.fin-request-branded .fin-request-brandbar{min-height:64px;padding-right:42px}.fin-request-branded .fin-request-brand-logo img{width:150px;height:44px;max-width:100%;max-height:none}.fin-request-branded .fin-request-brand-label{font-size:9px}.fin-request-branded>button:last-child{top:22px}}
+
+/* Checkout input polish: same action hue while readiness changes. */
+.fin-request-dialog.fin-request-night .fin-request-actions .fin-btn-primary:disabled{background:#a8f1d4!important;color:#102d26!important;border-color:#a8f1d4!important;opacity:.75;cursor:not-allowed}
+.fin-request-dialog.fin-request-branded .fin-request-actions .fin-btn-primary:disabled{background:var(--request-accent)!important;border-color:var(--request-accent)!important;color:var(--request-action-ink)!important}
+.fin-request-dialog .fin-request-actions .fin-btn-primary:not(:disabled):hover{filter:none}
+.fin-request-field-hint{display:block;margin-top:4px;color:#ffc2c9;font-size:12px;font-weight:500}
+.fin-install-picker{min-width:0;position:relative}
+.fin-install-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px}
+.fin-install-calendar{position:relative;z-index:3;margin-top:8px;padding:10px;background:#172c3e;border:1px solid #7890a6;border-radius:9px;color:#f4f8fc}
+.fin-install-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}
+.fin-install-header button{display:grid;place-items:center;width:32px;height:32px;border:1px solid #7890a6;border-radius:5px}
+.fin-install-header button:disabled{opacity:.35}
+.fin-install-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.fin-install-weekday{font-size:11px;padding:4px 0;color:#cbd5e1}
+.fin-install-grid button{height:34px;min-width:0;padding:0;border-radius:4px;font-size:12px;font-weight:700}
+.fin-install-available{background:#c2f3d7;color:#07532f;border:1px solid #71c995}
+.fin-install-unavailable{background:#622f3a;color:#ffd5d9;border:1px solid #97565f;cursor:not-allowed}
+.fin-install-grid button[aria-pressed=true]{background:#138149;color:white;border:2px solid #d9ffe6}
+.fin-install-grid button:not(:disabled):hover{outline:2px solid #a8f1d4}
+.fin-install-legend{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0;font-size:11px}
+.fin-install-legend span{display:inline-flex;align-items:center;gap:4px}
+.fin-install-legend i{width:12px;height:12px;border-radius:3px}
+.fin-install-clear{font-size:12px;text-decoration:underline;margin-top:6px;color:#a8f1d4}
+@media(max-width:639px){.fin-install-grid button{height:39px;font-size:13px}}
+
+.fin-identity-trigger{display:block;margin-top:8px;min-height:44px;padding:8px 12px;border-radius:6px}
+.fin-identity-panel{padding:12px;margin-top:8px;background:#172c3e;border:1px solid #7890a6;border-radius:8px;color:#f4f8fc}
+.fin-identity-panel p{margin:8px 0}.fin-identity-panel a,.fin-identity-panel button{display:block;text-decoration:underline;margin-top:8px;color:#a8f1d4}
+.fin-request-success{text-align:center}.fin-request-success>svg{margin:0 auto;color:#a8f1d4;width:48px;height:48px}
+.fin-request-next-steps{text-align:left;margin-top:16px;border-top:1px solid #7890a6;padding-top:14px}.fin-request-next-steps ol{list-style:decimal;margin:8px 0 0 22px;line-height:1.7}

@@ -1,6 +1,7 @@
 import { usePromotion } from "@/components/providers/PromotionTerms";
 import "./OnlineRequestDialog.css";
 import {providerProfilePresentation} from "@/content/providerVisualTheme.mjs";
+import {requiresI4aIdentity,validAdultDobInput,newI4aSignupReference} from "@/content/i4aSignupContract.mjs";
 import { verificationFollowUp } from "@/content/requestVerificationRequirements.mjs";
 import { ProviderMark } from "@/components/providers/ProviderMark";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -15,6 +16,8 @@ import { PARTNER_PROGRAMS } from "@/data/commercial/partnerCatalog.mjs";
 import { requestPreferenceChoices, canChooseRequestPath, scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope } from "@/content/requestOfferScope.mjs";
 import { needForIntent } from "@/content/requestIntent.mjs";
 import { customerPlanTerms, customerPlanPrice } from "@/content/customerPlanPresentation.mjs";
+import PreferredInstallDate from "./PreferredInstallDate";
+import {formatRequestPhone,validRequestPhone,formatDobInput,dobInputToIso,validOptionalDob,validInstallDate,displayRequestDate} from "@/content/requestContactFields.mjs";
 import OptionalServiceInterests, { emptyAdditionalServices } from "./OptionalServiceInterests";
 
 const newForm=(city,state,zip,providerId,intent="") => ({
@@ -34,6 +37,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const [guided,setGuided]=useState(Boolean(initialGuided&&!providerId));
   const [busy,setBusy]=useState(false);
   const submitting=useRef(false);
+  const reference=useRef("");
+  const [identityOpen,setIdentityOpen]=useState(false);
   const stepHeading=useRef(null);
   const previousStep=useRef(1);
   useEffect(()=>{
@@ -50,7 +55,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(!open)return;
     const draft=getAddressDraft(zip);
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||initialStreet||"",city:draft?.city||city||"",state:draft?.state||state||""});
-    setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
+    reference.current="";setIdentityOpen(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet]);
   const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip,previousZip:f.zip,previousState:f.state});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
@@ -85,6 +90,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
   const verificationNote=verificationFollowUp(selected?.programId||initialProgram,selectedProviderId);
+  const identityRequired=requiresI4aIdentity(selected?.programId||initialProgram,selectedProviderId);
+  useEffect(()=>{setIdentityOpen(false);},[selectedProviderId,selected?.programId,initialProgram]);
   const selectedProviderName=guided?"Help me choose":requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer:activeOffer||preferences.find(p=>p.providerId===selectedProviderId)});
   const branded=Boolean(providerId&&selectedProviderId&&!guided);
   const palette=branded?providerProfilePresentation(selectedProviderId).style:{};
@@ -93,21 +100,22 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
-  const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&form.phone.replace(/\D/g,'').length>=10&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip));
+  const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&validRequestPhone(form.phone)&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip)&&validAdultDobInput(form.dob)&&(!form.installDate||validInstallDate(form.installDate)));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
     e.preventDefault();if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
     submitting.current=true;
+    if(!reference.current)reference.current=newI4aSignupReference();
     setBusy(true);setResult(null);
     const attribution=currentShopAttribution(form.zip);
     const session=currentShopSession();
     try{
       const response=await fetch(siteConfig.orderRequestEndpoint||"/api/order-request",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-          ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,
+          ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
           planId:selected?.planId||null,planName:selected?.name||"",
           request_program_id:selected?.programId||initialProgram||"",
-          install_date:form.installDate,source:"FindInternetNow",
+          order_ref:reference.current,adult_confirmed:"true",consent_version:"fin-signup-v1",install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
           request_origin:attribution.entryPoint, map_assisted:attribution.mapAssisted, request_device:attribution.device,
           request_comparison_a:attribution.compareA||"", request_comparison_b:attribution.compareB||"",
           request_session_id:session.sessionId, request_traffic_source:session.trafficSource, request_landing_family:session.landingFamily,
@@ -130,11 +138,11 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
         <DialogDescription>{branded?["Select your preferred plan.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
       </DialogHeader>
-      {result?.ok?<div role="status" className="rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
+      {result?.ok?<div role="status" className="fin-request-success rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
-        <h3 className="mt-2 font-display text-xl font-extrabold text-ink">Your request was sent</h3>
-        <p className="mt-2 text-sm text-slate">We’ll contact you to confirm your plan, price and installation.</p>
-        <p className="mt-3 text-sm font-semibold text-electric-deep">Reference: {result.receipt}</p>
+        <h3 className="mt-2 font-display text-xl font-extrabold text-ink">Request received!</h3>
+        <p className="mt-2 text-sm text-slate">Your service request has been received. A specialist will confirm availability, pricing and installation with you.</p>
+        <p className="mt-3 text-sm font-semibold text-electric-deep">Reference: {result.receipt}</p><div className="fin-request-next-steps"><strong>What happens next</strong><ol><li>We review your service request.</li><li>A specialist confirms your plan and installation.</li><li>Your provider confirms activation.</li></ol></div>
         {result.verificationNote&&<p className="fin-request-verification-note mt-3" data-testid="request-verification-received">{result.verificationNote}</p>}
         {(result.mobile||result.security)&&<p className="mt-2 text-sm text-slate">You also requested information about {result.mobile&&result.security ? "wireless phone plans and home security" : result.mobile ? "wireless phone plans" : "home security"}.</p>}
       </div>:<form className="mt-2 space-y-4" onSubmit={submit} data-testid="online-request-form">
@@ -175,7 +183,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           <div className="fin-request-name-grid grid gap-3"><label className="block text-sm font-semibold text-ink">First name<input value={form.firstName} onChange={set("firstName")} required maxLength={49} autoComplete="given-name" className={field} data-testid="request-first-name" /></label><label className="block text-sm font-semibold text-ink">Last name<input value={form.lastName} onChange={set("lastName")} required maxLength={50} autoComplete="family-name" className={field} data-testid="request-last-name" /></label></div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">Email<input type="email" value={form.email} onChange={set("email")} required maxLength={150} autoComplete="email" className={field} data-testid="request-email" /></label>
-            <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={set("phone")} required maxLength={25} autoComplete="tel" className={field} data-testid="request-phone" /></label>
+            <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={e=>setForm(f=>({...f,phone:formatRequestPhone(e.target.value)}))} required inputMode="tel" maxLength={18} autoComplete="tel-national" placeholder="(513) 555-0123" aria-invalid={Boolean(form.phone&&!validRequestPhone(form.phone))} className={field} data-testid="request-phone" />{form.phone&&!validRequestPhone(form.phone)&&<span className="fin-request-field-hint" role="status">Enter a valid 10-digit US phone number.</span>}</label>
           </div>
           <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -187,11 +195,11 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <label className="block text-sm font-semibold text-ink">State<input value={form.state} onChange={e=>setForm(f=>({...f,state:e.target.value.toUpperCase().slice(0,2),planId:planOnLocationEdit(f,e.target.value.toUpperCase().slice(0,2)),consent:false}))} required pattern="[A-Za-z]{2}" maxLength={2} autoComplete="address-level1" className={field} /></label>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="block text-sm font-semibold text-ink">Date of birth <span className="font-normal text-dim">(optional)</span><input type="date" value={form.dob} onChange={set("dob")} max={new Date().toISOString().slice(0,10)} className={field} /></label>
-            <label className="block text-sm font-semibold text-ink">Preferred install date <span className="font-normal text-dim">(optional)</span><input type="date" value={form.installDate} onChange={set("installDate")} min={new Date().toISOString().slice(0,10)} className={field} /></label>
+            <label className="block text-sm font-semibold text-ink">Date of birth <span aria-hidden="true">*</span><input type="text" inputMode="numeric" autoComplete="bday" placeholder="MM/DD/YYYY" maxLength={10} value={form.dob} onChange={e=>setForm(f=>({...f,dob:formatDobInput(e.target.value)}))} required aria-invalid={Boolean(form.dob&&!validAdultDobInput(form.dob))} className={field} data-testid="request-dob" />{form.dob&&!validAdultDobInput(form.dob)&&<span className="fin-request-field-hint" role="status">Enter a valid date of birth (18 or older).</span>}</label>
+            <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field}/>
           </div>
           
-          {verificationNote&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity verification</strong><p>{verificationNote}</p><p>For your security, complete any required identity checks or service PIN setup through the provider’s authorized process. Do not enter your Social Security number or PIN in this request.</p></section>}
+          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity verification</strong><p>This provider requires identity verification to activate service.</p><button type="button" className="fin-btn-secondary fin-identity-trigger" aria-expanded={identityOpen} onClick={()=>setIdentityOpen(v=>!v)}>Verify identity →</button>{identityOpen&&<div className="fin-identity-panel" role="region" aria-label="Secure identity verification"><strong>Provider identity verification</strong><p>Complete your identity check through the provider’s authorized secure verification process. Do not enter your Social Security number here.</p>{validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer">Open provider checkout ↗</a>}<button type="button" onClick={()=>setIdentityOpen(false)}>Close</button></div>}</section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
@@ -206,7 +214,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <p><strong>Name:</strong> {contactName}</p>
             <p><strong>Contact:</strong> {form.phone} · {form.email}</p>
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>
-            {form.installDate&&<p><strong>Preferred install:</strong> {form.installDate}</p>}
+            {form.installDate&&<p><strong>Preferred install:</strong> {displayRequestDate(form.installDate)}</p>}
           </div>
           {verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
           <OptionalServiceInterests value={additionalServices} onChange={setAdditionalServices} />
