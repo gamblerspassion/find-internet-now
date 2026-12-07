@@ -5,6 +5,7 @@ import path from 'node:path';
 import {validateRelease} from './publication-release.mjs';
 import {evaluateCurrentSourceReview} from './current-source-review.mjs';
 import {releaseSnapshot} from './release-snapshot.mjs';
+import {isVerifiedGeographicAlternate} from '../src/seo/verifiedGeographicAlternates.mjs';
 import {expansionPublicationPlan} from '../src/seo/expansionPublication.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -16,6 +17,7 @@ export function assertPublicationBuild(env=process.env){
  const shortlist=plan.candidatePaths;
  const approval=load('src/seo/publication-approval.json');
  const release=validateRelease(approval,env.REACT_APP_SITE_URL,shortlist);
+ if(release.paths.some(isVerifiedGeographicAlternate))throw new Error('Public SEO blocked: geographic alternate cannot be separately indexed.');
  if(approval.releaseSnapshotSha256!==releaseSnapshot().sha256)throw new Error('Public SEO blocked: approval is not bound to this exact source/data snapshot.');
  if(!fs.existsSync(path.join(root,'package-lock.json'))||!fs.existsSync(path.join(root,'../package-lock.json')))throw new Error('Public SEO blocked: reproducible dependency lockfiles missing.');
  const source=new Set(plan.sourceReviewEligiblePaths||[]);

@@ -9,3 +9,5 @@ Phase 5 — Search Console: verify domain ownership, submit sitemap index, valid
 Do not change approved autocomplete, provider rankings, design, R2 architecture, performance settings or other sites. No arbitrary release-size reduction. No false QA approval.
 
 Inventory reconciliation: initial audit before rebuilding local-shopping index had 54,199 qualified. After production-equivalent regeneration, 39 additional expansion candidates qualify (54,238 total; 1,679 held). Required exact regenerated cohort hash b7e0af1c99cd5b4a83514328dfe6a51ca30d38f8dbfb25a9d87ada19be57b1eb. Investigate exact route differences and preserve all previously qualified routes.
+
+Phase 1 identity decision for rehearsal: keep all 54,238 source-qualified routes operational; 7 verified same-place alternate research URLs excluded from independent index approval (54,231 distinct canonical launch candidates). No deleted routes, no redirects, no changed ZIP inventory. See the geographic identity review. Final public activation still requires exact release QA and domain verification.

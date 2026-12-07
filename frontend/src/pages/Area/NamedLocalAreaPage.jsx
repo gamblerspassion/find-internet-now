@@ -3,6 +3,7 @@ import {LocalShoppingSeo} from '@/components/providers/LocalShoppingSeo';
 import {exactTechnologyPrograms} from '@/content/localShoppingSeo.mjs';
 import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
 import { neighborhoodShoppingZips } from "@/content/localProviderVisibility.mjs";
+import {VERIFIED_GEOGRAPHIC_ALTERNATES} from '@/seo/verifiedGeographicAlternates.mjs';
 import {canonicalLocalParent} from '@/seo/localParentAliases.mjs';
 import {isNamedLocalityLabel} from '@/content/namedLocalityLabel.mjs';
 import { NamedAreaPeerComparison } from '@/components/research/NamedAreaPeerComparison';
@@ -81,7 +82,8 @@ export default function NamedLocalAreaPage() {
   return <>
     <Seo shopping={areaShoppingMeta((!outsideParentCity&&!separateCensusPlace?a.name+", "+a.parentCity:a.name)+", "+a.state,(outsideParentCity||separateCensusPlace||historicMergedCommunity)?[]:selectCityPartnerPrograms(res.data.partnerCityEvidence,areaZips.map(zip=>({zip})),a.state,res.data.localNetworkRows||[]),a.state,outsideParentCity)} title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}
-      path={path} noindex={!namedFirstSourceEvidence(originalArea)} jsonLd={[ld.breadcrumbs(crumbs)]}/>
+      path={path} noindex={Boolean(VERIFIED_GEOGRAPHIC_ALTERNATES[path])||!namedFirstSourceEvidence(originalArea)} jsonLd={[ld.breadcrumbs(crumbs)]}/>
+    {VERIFIED_GEOGRAPHIC_ALTERNATES[path]&&<div className="fin-container py-3 text-sm"><Link className="fin-link" to={VERIFIED_GEOGRAPHIC_ALTERNATES[path]}>View the primary local internet guide for {a.name} →</Link></div>}
     <section className="fin-area-hero fin-city-shopping-hero fin-map-hero" data-testid="named-area-hero">
       <div className="fin-map-hero-header min-w-0">
         <div className="fin-city-hero-heading-row fin-map-hero-heading-row"><Breadcrumbs items={crumbs}/><MapHeroLocationSearch id="named-area-address-check" testId="named-area-hero-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" preferredState={a.state} testPrefix="named-area-search"/></MapHeroLocationSearch></div>

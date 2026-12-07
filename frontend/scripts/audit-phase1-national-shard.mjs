@@ -21,6 +21,7 @@ import {pageSeoSignals,cohortSeoSignals,verifyRenderedDestinations} from './seo-
 import {assertPublicationBuild} from './check-phase7-publication.mjs';
 import {evaluateCurrentSourceReview} from './current-source-review.mjs';
 import {expansionPublicationPlan} from '../src/seo/expansionPublication.mjs';
+import {isVerifiedGeographicAlternate} from '../src/seo/verifiedGeographicAlternates.mjs';
 import {shortlistHash} from './publication-release.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const {build}=await import('esbuild');
@@ -84,7 +85,7 @@ try{
  }
  const invalid=await ssr.render('/this-route-does-not-exist');
  const good=results.filter(r=>r.ok);
- const quality=cohortSeoSignals(good);
+ const quality=cohortSeoSignals(good.filter(r=>!isVerifiedGeographicAlternate(r.route)));
  const linkDestinations=await verifyRenderedDestinations(good,ssr.auditRouteDestination);
  // Avoid duplicating thousands of links per page in the saved report.
  for(const r of good){r.seo.internalPageLinkCount=r.seo.internalPageLinks.length;delete r.seo.internalPageLinks;}
