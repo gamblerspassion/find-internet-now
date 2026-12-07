@@ -403,3 +403,38 @@
 .fin-identity-modal .fin-identity-entry-label input{text-align:center;letter-spacing:.12em;}
 .fin-identity-modal .fin-identity-preview-note{text-align:center;}
 .fin-identity-modal .fin-identity-provider,.fin-identity-modal .fin-identity-cancel{width:100%;justify-content:center;text-align:center;}
+
+/* Approved shared review treatment: bright order card on a dark provider-branded modal. */
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-refined{
+ background:#f8fafc!important;color:#102b4a!important;border:1px solid #c9d6e5!important;
+ box-shadow:0 6px 24px #071f3833!important;border-radius:12px;overflow:hidden;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-plan{
+ background:linear-gradient(110deg,#e6f0ff,#dceafa)!important;border-bottom:1px solid #c9d6e5!important;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-refined :is(h3,.fin-review-plan p,.fin-review-plan>strong,.fin-review-section p,.fin-review-section strong,.fin-review-terms,.fin-review-plan small){
+ color:#102b4a!important;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-refined .fin-review-section{
+ background:#fff!important;border-top:1px solid #d8e1eb!important;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-refined .fin-review-section button{
+ color:#075bc4!important;text-decoration:underline;text-underline-offset:2px;font-weight:700;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-refined .fin-review-terms{
+ background:#f8fafc!important;color:#354d65!important;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-plan>strong{
+ font-weight:800!important;font-size:20px!important;white-space:nowrap;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming [data-testid=optional-services]{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.fin-request-dialog.fin-request-themed.fin-request-confirming .fin-request-consent{
+ border-top:1px solid #4c6074;padding-top:8px!important;
+}
+@media(max-width:520px){
+ .fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-plan{padding:9px 12px}
+ .fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-section{padding:7px 12px}
+ .fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-plan>strong{font-size:18px!important}
+}
