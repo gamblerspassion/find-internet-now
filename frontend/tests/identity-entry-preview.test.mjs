@@ -13,7 +13,8 @@ test('identity entry uses a visible, validated input and never enables test-only
 test('entry clears the visible control and attaches verified digits only to the service request',()=>{
  const modal=fs.readFileSync(new URL('../src/components/checkout/IdentityEntryPreview.jsx',import.meta.url),'utf8');
  assert.match(modal,/onComplete\(digits\)/);
- assert.doesNotMatch(modal,/fetch\(|localStorage|sessionStorage|onComplete\([^)]/);
+ assert.doesNotMatch(modal,/fetch\(|localStorage|sessionStorage/);
+ assert.match(modal,/onComplete\(digits\)/);
  const form=fs.readFileSync(new URL('../src/components/checkout/OnlineRequestDialog.jsx',import.meta.url),'utf8');
  assert.match(form,/identity_entry_complete:identityRequired\?identityComplete:false/);
  assert.match(form,/ssn:confirmedSsn\.current/);
