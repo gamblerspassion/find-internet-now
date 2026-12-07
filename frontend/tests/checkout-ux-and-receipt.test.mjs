@@ -35,3 +35,5 @@ test('mobile refinement prevents keyboard auto-open, keeps valid selected plan, 
  assert.ok(f.includes('step===1&&stepOneReady'));assert.ok(!f.includes('Please recommend a plan'));assert.ok(!f.includes('(masked)'));assert.ok(!f.includes('(opt.)'));
  assert.ok(m.includes('window.visualViewport'));assert.ok(m.includes('onOpenAutoFocus'));assert.ok(c.includes('background:#baf0d1!important'));assert.ok(f.includes('fin-success-done'));assert.ok(f.includes('fin-review-refined'));
 });
+
+test('mobile review is compact, apartment field is blank, and raw delivery errors stay internal',()=>{const f=src('components/checkout/OnlineRequestDialog.jsx'),css=src('components/checkout/OnlineRequestDialog.css'),search=src('components/search/LocationSearch.jsx');assert.ok(!f.includes('placeholder="Apt 2"'));assert.ok(f.includes('fin-request-confirming'));assert.ok(css.includes('.fin-request-confirming .fin-request-consent'));assert.ok(!f.includes('err.message||"We could not send'));assert.ok(search.indexOf('{showPanel && (')<search.indexOf('<button type="submit" disabled={resolving}'));});

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {visitorCityRegion} from '../../netlify/functions/fin-visitor-location.mjs';import {independentReceiverEnabled,submitFinReceiver} from '../../netlify/functions/fin-independent-receiver.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {visitorCityRegion} from '../../netlify/functions/fin-visitor-location.mjs';import {independentReceiverEnabled,submitFinReceiver,classifyReceiverResponse,checkFinReceiver} from '../../netlify/functions/fin-independent-receiver.mjs';
 import {makeLead} from '../../netlify/functions/internet4all-sheet.mjs';
 import {startVisitorLocation,awaitVisitorLocation} from '../src/content/visitorLocation.mjs';
 test('approximate geo returns city and region only',()=>{assert.equal(visitorCityRegion({city:'Cincinnati',subdivision:{name:'Ohio'},latitude:1,longitude:2,postalCode:'45240',ip:'192.0.2.1'}),'Cincinnati, Ohio');assert.equal(visitorCityRegion({}),'');});
@@ -9,3 +9,5 @@ test('independent mode never falls back and requires matching saved receipt with
  assert.equal(reply.statusCode,202);assert.equal(seen.receiver_token,undefined);assert.equal(JSON.parse(reply.body).customer_email_status,'disabled');
  assert.equal((await submitFinReceiver(lead,{endpoint,fetcher:async()=>({ok:true,text:async()=>JSON.stringify({status:'ok',order_ref:lead.order_ref})})})).statusCode,503);
 });
+
+test('receiver diagnostics distinguish Google permissions, Apps Script exceptions and malformed acknowledgments without returning raw data',async()=>{assert.equal(classifyReceiverResponse(200,'<html>Sign in to Google</html>').category,'google_access_or_permission');assert.deepEqual(classifyReceiverResponse(200,'{"status":"error","version":"fin-receiver-v1","code":"receiver_error","secret":"do not expose"}'),{category:'receiver_error',httpStatus:200,code:'receiver_error'});const health=await checkFinReceiver({endpoint:'https://script.google.com/macros/s/EXAMPLE/exec',fetcher:async()=>({ok:true,status:200,text:async()=>'{"status":"ok","version":"fin-receiver-v1"}'})});assert.equal(health.health,true);assert.equal(health.category,'fin_ack');});

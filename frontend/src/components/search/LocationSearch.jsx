@@ -248,7 +248,7 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
     : "";
   return (
     <div ref={wrap} className="relative w-full" data-testid={`${testPrefix}-root`} data-search-ui="adaptive-session-v7">
-      <form onSubmit={submit} role="search" className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
+      <form onSubmit={submit} role="search" className="relative flex w-full min-w-0 flex-col gap-2 sm:flex-row">
         <label className="relative block w-full min-w-0 flex-1">
           <span className="sr-only">Address, ZIP code, city or state</span>
           <Search className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink ${hero ? "h-5 w-5" : "h-4 w-4"}`} aria-hidden="true" />
@@ -273,13 +273,9 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
           />
           {resolving && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-electric" aria-label="Searching" data-testid={`${testPrefix}-loading`} />}
         </label>
-        <button type="submit" disabled={resolving} className={`fin-btn-primary w-full shrink-0 sm:w-auto ${hero ? "fin-btn-lg" : ""}`} data-testid={`${testPrefix}-submit`}>
-          {resolving ? "Locating…" : buttonLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </form>
       {showPanel && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-float" data-testid={`${testPrefix}-panel`}>
-          <ul id={listId} role="listbox" aria-busy={pending} className="h-56 max-h-[40vh] overflow-y-auto overscroll-contain py-1">
+        <div className="relative z-40 w-full overflow-hidden sm:absolute sm:left-0 sm:right-0 sm:top-full sm:mt-2 rounded-lg border-2 border-ink bg-white shadow-float" data-testid={`${testPrefix}-panel`}>
+          <ul id={listId} role="listbox" aria-busy={pending} className="max-h-[min(36vh,14rem)] sm:h-56 sm:max-h-[40vh] overflow-y-auto overscroll-contain py-1">
             {displayedRows.map((s, i) => {
               const Icon = ICONS[s.kind] || MapPin;
               return (
@@ -299,6 +295,10 @@ export function LocationSearch({ variant = "hero", placeholder = "Enter your add
           </ul>
         </div>
       )}
+        <button type="submit" disabled={resolving} className={`fin-btn-primary w-full shrink-0 sm:w-auto ${hero ? "fin-btn-lg" : ""}`} data-testid={`${testPrefix}-submit`}>
+          {resolving ? "Locating…" : buttonLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </form>
       {message && <p role="status" className="mt-1 text-xs text-slate" data-testid={`${testPrefix}-submit-feedback`}>{message}</p>}
     </div>
   );

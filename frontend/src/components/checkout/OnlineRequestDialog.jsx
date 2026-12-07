@@ -136,21 +136,21 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         }),
       });
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||data.status!=="request_received"||!data.receipt)throw new Error(data.status==="delivery_unconfirmed"&&data.receipt?`${data.message} Reference: ${data.receipt}`:data.message||"We could not send your request. Please try again.");
+      if(!response.ok||data.status!=="request_received"||data.receipt!==reference.current){const failure=new Error("request_failed");failure.validation=response.status===400;throw failure;}
       setResult({ok:true,receipt:data.receipt,confirmed:data.sheet_acknowledged===true,
         mobile:additionalServices.mobile.interested, security:additionalServices.security.interested, verificationNote});
       confirmedSsn.current="";setIdentityComplete(false);
       forgetAddressDraft();
       shopEvent("request_received",{zip:form.zip,state:form.state,providerId:selectedProviderId,planId:selected?.planId||"",intent,receipt:data.receipt});
-    }catch(err){setResult({ok:false,message:err.message||"We could not send your request."});shopEvent("request_failed",{zip:form.zip,providerId:selectedProviderId,intent});}
+    }catch(err){setResult({ok:false,message:err.validation?"Please review your information and try again.":"We couldn’t confirm your request right now. Please try again.",retryable:!err.validation});shopEvent("request_failed",{zip:form.zip,providerId:selectedProviderId,intent});}
     finally{submitting.current=false;setBusy(false);}
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;if(!v){confirmedSsn.current="";setIdentityComplete(false);setResult(null);}onOpenChange(v);}}>
-    <DialogContent className={`fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night fin-request-themed${branded?" fin-request-branded":""} max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white`} style={palette} data-brand={selectedProviderId||undefined} data-testid="online-request-dialog">
+    <DialogContent className={`fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night fin-request-themed${branded?" fin-request-branded":""}${step===3&&!result?.ok?" fin-request-confirming":""} max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white`} style={palette} data-brand={selectedProviderId||undefined} data-testid="online-request-dialog">
       {branded&&<div className="fin-request-brandbar" data-testid="request-brand-header"><div className="fin-request-brand-logo"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><span className="fin-request-brand-label">SERVICE REQUEST</span></div>}
       <DialogHeader>
-        <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
-        <DialogDescription>{branded?["Select your preferred plan.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
+        <DialogTitle className="font-display text-2xl font-bold text-ink">{step===3&&!result?.ok?"Review and confirm":branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
+        <DialogDescription className={step===3&&!result?.ok?"sr-only":undefined}>{branded?["Select your preferred plan.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
       </DialogHeader>
       {result?.ok?<div role="status" className="fin-request-success fin-success-refined" data-testid="request-received">
         <div className="fin-success-icon"><CheckCircle2 aria-hidden="true"/></div>
@@ -162,7 +162,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         {(result.mobile||result.security)&&<p className="fin-review-terms">Additional interest: {result.mobile&&result.security?"wireless phone plans and home security":result.mobile?"wireless phone plans":"home security"}.</p>}
         <DialogClose asChild><button type="button" className="fin-success-done">Done</button></DialogClose>
       </div>:<form className="mt-2 space-y-4" onSubmit={submit} data-testid="online-request-form">
-        <h3 ref={stepHeading} tabIndex={-1} className="fin-request-step-title text-lg font-bold text-ink">{[branded?"Internet plan":"Choose your internet plan", "Your service details", "Review and confirm"][step-1]}</h3>
+        <h3 ref={stepHeading} tabIndex={-1} className={`fin-request-step-title text-lg font-bold text-ink${step===3?" sr-only":""}`}>{[branded?"Internet plan":"Choose your internet plan", "Your service details", "Review and confirm"][step-1]}</h3>
         <ol aria-label="Order request steps" className="fin-request-progress grid grid-cols-3 gap-1 text-center text-xs font-semibold">
           {[[1,"Provider & plan"],[2,"Your details"],[3,"Confirm"]].map(([n,label])=><li key={n} aria-current={step===n?"step":undefined} className={`rounded px-1.5 py-2 ${step>=n?"bg-ice text-electric-deep":"bg-mist text-slate"}`}>{n}. {label}</li>)}
         </ol>
@@ -202,7 +202,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           </div>
           <div className="fin-request-address-grid">
             <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
-            <label className="block text-sm font-semibold text-ink">Apt / unit<input value={form.unit} onChange={set("unit")} maxLength={50} placeholder="Apt 2" autoComplete="address-line2" className={field} /></label>
+            <label className="block text-sm font-semibold text-ink">Apt / unit<input value={form.unit} onChange={set("unit")} maxLength={50} autoComplete="address-line2" className={field} /></label>
           </div>
           <div className="fin-request-location-grid">
             <label className="block text-sm font-semibold text-ink">City<input value={form.city} onChange={set("city")} required maxLength={100} autoComplete="address-level2" className={field} /></label>
@@ -227,8 +227,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             {selected?.isHistoricalExample&&<p className="fin-review-terms">Previously advertised price: confirm current pricing at your address.</p>}
             {selectedPromo&&<p className="fin-review-terms"><strong>{selectedPromo.headline}:</strong> {selectedPromo.terms}</p>}
             {selected&&customerPlanTerms(selected.terms)&&<p className="fin-review-terms" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
-            <div className="fin-review-section"><div className="fin-review-section-title"><strong>Contact details</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p>{contactName}</p><p>{form.phone}</p><p>{form.email}</p></div>
-            <div className="fin-review-section"><div className="fin-review-section-title"><strong>Service address</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p>{form.street}{form.unit?`, ${form.unit}`:""}</p><p>{form.city}, {form.state} {form.zip}</p></div>
+            <div className="fin-review-section"><div className="fin-review-section-title"><strong>Contact details</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p className="fin-review-contact-line"><span>{contactName}</span><span>{form.phone}</span></p><p>{form.email}</p></div>
+            <div className="fin-review-section"><div className="fin-review-section-title"><strong>Service address</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p>{form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p></div>
             <div className="fin-review-section fin-review-install"><div><strong>Preferred installation</strong><p>{form.installDate?displayRequestDate(form.installDate):"To be arranged"}</p></div><button type="button" onClick={()=>setStep(2)}>Edit</button></div>
             <p className="fin-review-terms">Plan availability, pricing and installation are subject to address verification.</p>
           </div>
@@ -239,14 +239,13 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <span>By submitting, I agree that Find Internet Now and its service partners may contact me by phone, text, or email about my internet order and any optional services I select.</span>
           </label>
         </div>}
-        {result&&!result.ok&&<p role="alert" className="rounded border border-red-700 bg-red-50 px-3 py-2 text-sm text-ink" data-testid="request-error">{result.message}</p>}
+        {result&&!result.ok&&<p role="alert" className="fin-request-retry-notice rounded border px-3 py-2 text-sm" data-testid="request-error">{result.message}</p>}
         <div className="fin-request-actions flex gap-2">
           {step>1&&<button type="button" className="fin-btn-secondary fin-request-back flex min-h-11 items-center gap-1 px-4" onClick={back} disabled={busy}><ArrowLeft className="h-4 w-4"/> Back</button>}
           {step<3?<button type="button" onClick={next} disabled={(step===1&&!stepOneReady)||(step===2&&(!stepOneReady||!completeContact||(identityRequired&&!identityComplete)))} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${(step===1&&stepOneReady||step===2&&stepOneReady&&completeContact&&(!identityRequired||identityComplete))?" fin-request-submit-ready":""}`} data-testid="request-next">{step===1?"Continue":"Review request"}<ArrowRight className="h-4 w-4"/></button>
             :<button type="submit" disabled={busy||!stepOneReady||!form.consent||!completeContact||Boolean(identityRequired&&!identityComplete)} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${!busy&&form.consent&&completeContact&&stepOneReady&&(!identityRequired||identityComplete)?" fin-request-submit-ready":""}`} data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
         </div>
         {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-request-external flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
-        {step===3&&<p className="text-xs text-dim">Plans and prices vary by address.</p>}
       </form>}
     </DialogContent>
   </Dialog>;
