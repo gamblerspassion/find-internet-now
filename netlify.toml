@@ -5,6 +5,8 @@
   [build.environment]
     NODE_VERSION = "22.16.0"
     NPM_VERSION = "10.9.2"
+    # Preview and development builds are never search-indexable.
+    REACT_APP_SEO_INDEX_MODE = "staging"
 
 # build-national emits the exact legacy SSR rules by default. Only a verified
 # FIN_STATIC_DELIVERY=1 build emits non-forced document fallbacks; API rules
