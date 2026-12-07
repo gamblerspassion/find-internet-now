@@ -1,0 +1,28 @@
+name: FIN receiver - no deploy QA
+on:
+  push:
+    branches:
+      - fin-mandatory-identity-dob-qa-2026-12-07
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receiver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Test signup contract, storage, notification and duplicate prevention
+        run: |
+          node --test \
+            frontend/tests/fin-apps-script-contract.test.mjs \
+            frontend/tests/fin-apps-script-first-row-email-fallback.test.mjs \
+            frontend/tests/fin-independent-receiver.test.mjs \
+            frontend/tests/i4a-signup-contract.test.mjs \
+            frontend/tests/i4a-signup-receiver.test.mjs \
+            frontend/tests/mandatory-identity-dob-checkout-2026-12-07.test.mjs
