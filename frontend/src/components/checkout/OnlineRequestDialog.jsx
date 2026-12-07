@@ -1,6 +1,8 @@
 import { usePromotion } from "@/components/providers/PromotionTerms";
 import "./OnlineRequestDialog.css";
 import {providerProfilePresentation} from "@/content/providerVisualTheme.mjs";
+import IdentityEntryPreview from "./IdentityEntryPreview";
+import {identityEntryPreviewEnabled} from "@/content/identityEntryPreview.mjs";
 import {requiresI4aIdentity,validAdultDobInput,newI4aSignupReference} from "@/content/i4aSignupContract.mjs";
 import { verificationFollowUp } from "@/content/requestVerificationRequirements.mjs";
 import { ProviderMark } from "@/components/providers/ProviderMark";
@@ -39,6 +41,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const submitting=useRef(false);
   const reference=useRef("");
   const [identityOpen,setIdentityOpen]=useState(false);
+  const [identityComplete,setIdentityComplete]=useState(false);
+  const localIdentityPreview=identityEntryPreviewEnabled(process.env.REACT_APP_FIN_IDENTITY_PREVIEW,typeof window!=="undefined"?window.location.hostname:"");
   const stepHeading=useRef(null);
   const previousStep=useRef(1);
   useEffect(()=>{
@@ -55,7 +59,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(!open)return;
     const draft=getAddressDraft(zip);
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||initialStreet||"",city:draft?.city||city||"",state:draft?.state||state||""});
-    reference.current="";setIdentityOpen(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
+    reference.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet]);
   const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip,previousZip:f.zip,previousState:f.state});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
@@ -91,19 +95,20 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
   const verificationNote=verificationFollowUp(selected?.programId||initialProgram,selectedProviderId);
   const identityRequired=requiresI4aIdentity(selected?.programId||initialProgram,selectedProviderId);
-  useEffect(()=>{setIdentityOpen(false);},[selectedProviderId,selected?.programId,initialProgram]);
+  useEffect(()=>{setIdentityOpen(false);setIdentityComplete(false);},[selectedProviderId,selected?.programId,initialProgram]);
   const selectedProviderName=guided?"Help me choose":requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer:activeOffer||preferences.find(p=>p.providerId===selectedProviderId)});
   const branded=Boolean(providerId&&selectedProviderId&&!guided);
   const palette=branded?providerProfilePresentation(selectedProviderId).style:{};
   const brandAction=selectedProviderId==="att"?"#74d7ed":selectedProviderId==="metronet"?"#d60069":selectedProviderId==="spectrum"?"#176cc4":palette["--fin-brand-deep"]||"#176cc4";
   const brandInk=selectedProviderId==="att"?"#102b3b":"#fff";
-  const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;if(step===2&&identityRequired){setIdentityOpen(true);return;}setStep(n=>Math.min(3,n+1));}
+  const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;if(step===2&&identityRequired&&(!localIdentityPreview||!identityComplete)){setIdentityOpen(true);return;}setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
   const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&validRequestPhone(form.phone)&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip)&&validAdultDobInput(form.dob)&&(!form.installDate||validInstallDate(form.installDate)));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
-    e.preventDefault();if(identityRequired){setIdentityOpen(true);return;}if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
+    e.preventDefault();if(identityRequired&&(!localIdentityPreview||!identityComplete)){setIdentityOpen(true);return;}if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
+    if(localIdentityPreview){setResult({preview:true});return;}
     submitting.current=true;
     if(!reference.current)reference.current=newI4aSignupReference();
     setBusy(true);setResult(null);
@@ -138,7 +143,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
         <DialogDescription>{branded?["Select your preferred plan.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
       </DialogHeader>
-      {result?.ok?<div role="status" className="fin-request-success rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
+      {result?.preview?<div role="status" className="fin-request-success rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-preview-complete"><CheckCircle2 className="h-8 w-8" aria-hidden="true"/><h3 className="mt-2 font-display text-xl font-extrabold">Form complete</h3><p className="mt-2 text-sm">Test only — no order, spreadsheet entry, or email was sent.</p><button type="button" className="fin-btn-primary mt-4" onClick={()=>onOpenChange(false)}>Done</button></div>:result?.ok?<div role="status" className="fin-request-success rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
         <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
         <h3 className="mt-2 font-display text-xl font-extrabold text-ink">Request received!</h3>
         <p className="mt-2 text-sm text-slate">Your service request has been received. A specialist will confirm availability, pricing and installation with you.</p>
@@ -199,7 +204,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field}/>
           </div>
           
-          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity Verification <span aria-hidden="true">*</span></strong><Dialog open={identityOpen} onOpenChange={setIdentityOpen}><DialogTrigger asChild><button type="button" className="fin-btn-secondary fin-identity-trigger"><LockKeyhole size={16} aria-hidden="true"/> Verify Identity →</button></DialogTrigger><DialogContent className="fin-identity-modal" data-testid="request-identity-dialog"><DialogHeader><div className="fin-identity-lock"><LockKeyhole size={24} aria-hidden="true"/></div><DialogTitle>Identity Verification</DialogTitle><DialogDescription>Required by {selectedProviderName}</DialogDescription></DialogHeader>{validOrderHref?<a className="fin-identity-provider" href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer">Continue to secure provider checkout <ArrowUpRight size={16}/></a>:<p>Secure verification is not available for this provider in Find Internet Now yet.</p>}<DialogClose asChild><button type="button" className="fin-identity-cancel">Back</button></DialogClose></DialogContent></Dialog></section>}
+          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity verification" data-testid="request-identity-step"><strong>Identity Verification <span aria-hidden="true">*</span></strong>{localIdentityPreview?<IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} completed={identityComplete} onComplete={()=>setIdentityComplete(true)}/>:<Dialog open={identityOpen} onOpenChange={setIdentityOpen}><DialogTrigger asChild><button type="button" className="fin-btn-secondary fin-identity-trigger"><LockKeyhole size={16} aria-hidden="true"/> Verify Identity →</button></DialogTrigger><DialogContent className="fin-identity-modal" data-testid="request-identity-dialog"><DialogHeader><div className="fin-identity-lock"><LockKeyhole size={24} aria-hidden="true"/></div><DialogTitle>Identity Verification</DialogTitle><DialogDescription>Required by {selectedProviderName}</DialogDescription></DialogHeader>{validOrderHref?<a className="fin-identity-provider" href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer">Continue to secure provider checkout <ArrowUpRight size={16}/></a>:<p>Secure verification is not available for this provider in Find Internet Now yet.</p>}<DialogClose asChild><button type="button" className="fin-identity-cancel">Back</button></DialogClose></DialogContent></Dialog>}</section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
@@ -216,7 +221,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>
             {form.installDate&&<p><strong>Preferred install:</strong> {displayRequestDate(form.installDate)}</p>}
           </div>
-          {verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
+          {localIdentityPreview&&identityRequired&&identityComplete?<p className="fin-request-verification-note" data-testid="request-review-identity">Identity entry: •••-••-•••• (test only)</p>:verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
           <OptionalServiceInterests value={additionalServices} onChange={setAdditionalServices} />
           <label className="fin-request-consent flex items-start gap-3 text-sm text-slate">
             <input type="checkbox" className="mt-1" checked={form.consent} onChange={set("consent")} required data-testid="request-consent" />
