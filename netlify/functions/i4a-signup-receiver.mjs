@@ -8,9 +8,10 @@ export function signupReceiverPayload(input){
  if(!validI4aReference(input.order_ref)||!adultSignupDob(input.dob))return null;
  const brand=clean(input.providerId,100),program=knownRequestProgram(brand,input.request_program_id);
  // This intake does not collect identity numbers or claim completed verification.
- if(requiresI4aIdentity(program,brand)||input.ssn||input.pin||input.social_security_number)return null;
+ if(input.ssn||input.pin||input.social_security_number)return null;
+ const requiresVerification=requiresI4aIdentity(program,brand);
  const lead=makeLead(input,{formType:'signup',receipt:input.order_ref});
- return {...lead,provider:brand?lead.provider:'Other / Not sure yet',plan:lead.plan||(brand?'Please recommend a plan':''),requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:'false',identity_verification_status:'not_required'};
+ return {...lead,provider:brand?lead.provider:'Other / Not sure yet',plan:lead.plan||(brand?'Please recommend a plan':''),requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:requiresVerification?'true':'false',identity_verification_status:requiresVerification?'pending_provider':'not_required'};
 }
 export async function submitSignupReceiver(lead,{endpoint=process.env.FIN_INTERNET4ALL_WEBHOOK_URL,fetcher=globalThis.fetch}={}){
  let url;try{url=new URL(endpoint);if(url.protocol!=='https:'||url.hostname!=='script.google.com'||!/^\/macros\/s\/[^/]+\/exec$/.test(url.pathname))throw Error();}catch{return response(503,{status:'error',message:'The signup receiver is not configured.'});}
