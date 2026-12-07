@@ -58,7 +58,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   const planId=clean(input.planId,100);
   // Capture the same display price shown on review; do not infer an unlisted tier.
   const priceShown=clean(input.plan_price_monthly,24);
-  const priceContext=/^\$[0-9]{1,5}(?:\.[0-9]{1,2})?\/mo$/.test(priceShown)?\`; Monthly price: \${priceShown}\`:'';
+  const priceContext=/^\$[0-9]{1,5}(?:\.[0-9]{1,2})?\/mo$/.test(priceShown)?'; Monthly price: '+priceShown:'';
   const planContext=/^[a-zA-Z0-9._:-]{1,100}$/.test(planId)?`; Plan ID: ${planId}`:'';
   // Service family is non-sensitive request context, never proof of eligibility.
   const program=knownRequestProgram(input.providerId,input.request_program_id);
