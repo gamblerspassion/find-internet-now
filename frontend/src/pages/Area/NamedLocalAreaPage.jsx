@@ -82,7 +82,7 @@ export default function NamedLocalAreaPage() {
   return <>
     <Seo shopping={areaShoppingMeta((!outsideParentCity&&!separateCensusPlace?a.name+", "+a.parentCity:a.name)+", "+a.state,(outsideParentCity||separateCensusPlace||historicMergedCommunity)?[]:selectCityPartnerPrograms(res.data.partnerCityEvidence,areaZips.map(zip=>({zip})),a.state,res.data.localNetworkRows||[]),a.state,outsideParentCity)} title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}
-      path={path} noindex={Boolean(VERIFIED_GEOGRAPHIC_ALTERNATES[path])||!namedFirstSourceEvidence(originalArea)} jsonLd={[ld.breadcrumbs(crumbs)]}/>
+      path={path} noindex={!namedFirstSourceEvidence(originalArea)} jsonLd={[ld.breadcrumbs(crumbs)]}/>
     {VERIFIED_GEOGRAPHIC_ALTERNATES[path]&&<div className="fin-container py-3 text-sm"><Link className="fin-link" to={VERIFIED_GEOGRAPHIC_ALTERNATES[path]}>View the primary local internet guide for {a.name} →</Link></div>}
     <section className="fin-area-hero fin-city-shopping-hero fin-map-hero" data-testid="named-area-hero">
       <div className="fin-map-hero-header min-w-0">

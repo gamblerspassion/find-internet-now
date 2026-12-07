@@ -7,3 +7,12 @@ test('all seven alternate routes remain in locked source inventory, with an inde
  for(const [a,b] of Object.entries(VERIFIED_GEOGRAPHIC_ALTERNATES)){assert.ok(all.includes(a));assert.ok(after.includes(b));assert.ok(!after.includes(a));}
  assert.throws(()=>canonicalLaunchPaths(all.filter(p=>p!==Object.values(VERIFIED_GEOGRAPHIC_ALTERNATES)[0])));
 });
+
+import {makePublicationPolicy} from '../src/seo/publicationPolicy.mjs';
+test('central publication policy protects alternate URLs even if mistakenly included in a public approval',()=>{
+ const [alternate,preferred]=Object.entries(VERIFIED_GEOGRAPHIC_ALTERNATES)[0];
+ const origin='https://findinternetnow.com';
+ const approval={schema:'fin.publication-approval.v1',status:'APPROVED',publicPublicationAuthorized:true,renderedQaPassed:true,editorialQaPassed:true,orderQaPassed:true,siteOrigin:origin,sourceShortlistSha256:'a'.repeat(64),approvedPaths:[alternate,preferred]};
+ const policy=makePublicationPolicy(approval,origin,'public');
+ assert.equal(policy(alternate).noindex,true);assert.equal(policy(preferred).noindex,false);assert.equal(policy(preferred,true).noindex,true);
+});
