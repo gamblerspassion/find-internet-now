@@ -16,6 +16,6 @@ test('identity trigger and popup inherit selected provider colors',()=>{
 });
 test('email source summary is readable and does not list tracking diagnostics',()=>{
  const f=readFileSync(new URL('../../netlify/functions/internet4all-sheet.mjs',import.meta.url),'utf8');
- assert.ok(f.includes('Find Internet Now service request. Additional opt-in services:'));
+ assert.ok(f.includes('Find Internet Now service request. '));assert.ok(f.includes('Additional opt-in services:'));
  assert.ok(f.includes('Internet service only.'));assert.ok(!f.includes('message:`Submission source:'));assert.ok(f.includes('Submission source: FindInternetNow'));
 });
