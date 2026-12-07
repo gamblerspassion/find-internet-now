@@ -227,3 +227,9 @@
 .fin-install-legend i{width:12px;height:12px;border-radius:3px}
 .fin-install-clear{font-size:12px;text-decoration:underline;margin-top:6px;color:#a8f1d4}
 @media(max-width:639px){.fin-install-grid button{height:39px;font-size:13px}}
+
+.fin-identity-trigger{display:block;margin-top:8px;min-height:44px;padding:8px 12px;border-radius:6px}
+.fin-identity-panel{padding:12px;margin-top:8px;background:#172c3e;border:1px solid #7890a6;border-radius:8px;color:#f4f8fc}
+.fin-identity-panel p{margin:8px 0}.fin-identity-panel a,.fin-identity-panel button{display:block;text-decoration:underline;margin-top:8px;color:#a8f1d4}
+.fin-request-success{text-align:center}.fin-request-success>svg{margin:0 auto;color:#a8f1d4;width:48px;height:48px}
+.fin-request-next-steps{text-align:left;margin-top:16px;border-top:1px solid #7890a6;padding-top:14px}.fin-request-next-steps ol{list-style:decimal;margin:8px 0 0 22px;line-height:1.7}
