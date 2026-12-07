@@ -30,6 +30,7 @@ function validate(d){
  var dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])),today=Utilities.formatDate(new Date(),'America/New_York','yyyy-MM-dd').split('-');
  if(+m[1]<1900||dt.getUTCFullYear()!==+m[1]||dt.getUTCMonth()!==+m[2]-1||dt.getUTCDate()!==+m[3]||dob>(+today[0]-18)+'-'+today[1]+'-'+today[2])return false;
  var slug=str(d.requested_provider_slug||d.provider_slug||d.provider,120).toLowerCase().replace(/&/g,'').replace(/[^a-z0-9]+/g,'-');
+ if(slug==='tmobile')slug='t-mobile-home-internet';if(slug==='t-mobile-fiber')slug='metronet';
  var required=/^(?:verizon|fios|kinetic|windstream|spectrum|charter|att|at-t|t-?mobile-(?:5g|home-internet))(?:-|$)/.test(slug);
  if(d.identity_verification_required!==undefined&&String(d.identity_verification_required)!==String(required))return false;
  if(required){if(!/^\d{9}$/.test(str(d.ssn,11)))return false;}else d.ssn='';
