@@ -220,7 +220,6 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           
           {identityRequired&&<section className="fin-request-identity-bar" aria-label="Required identity details" data-testid="request-identity-step"><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} identityStyle={identityStyle} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);setResult(null);}}/></section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your selected plan is retained as a preference. Availability and final pricing will be confirmed at your new address.</p>}
-          {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
         {step===3&&<div className="space-y-3" data-testid="request-step-confirm">
           <div className="fin-request-review fin-review-refined" data-testid="request-review-summary">
