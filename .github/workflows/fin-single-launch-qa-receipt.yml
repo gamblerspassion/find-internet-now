@@ -1,0 +1,26 @@
+name: FIN one marked QA order request (not a carrier order)
+on:
+  push:
+    branches: [fin-launch-single-qa-receipt-2026-12-07]
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Single marked synthetic QA receipt, no retry
+        run: |
+          node --input-type=module <<'JS'
+          const origin='https://findinternetnow.com';
+          const marker='FIN-QA-20261207-01';
+          const input={name:'FIN QA TEST DO NOT PROCESS',first_name:'FIN QA TEST',last_name:'DO NOT PROCESS '+marker,phone:'5135550100',email:'gamblerspassion@gmail.com',street:'QA TEST - NO SERVICE REQUEST',city:'Cincinnati',state:'OH',zip:'45240',provider:'QA TEST ONLY - DO NOT PROCESS',plan:'NO ORDER - LAUNCH VERIFICATION',need:'QA TEST - NOT A CUSTOMER',consent:true,page_url:origin+'/',request_origin:'qa-launch-verification',request_device:'desktop',request_traffic_source:'direct'};
+          // No carrier is selected and no real consumer or identity credentials are provided.
+          // The endpoint is intake only. Never retry this submission, even on uncertainty.
+          const r=await fetch(origin+'/api/order-request',{method:'POST',headers:{'Origin':origin,'Content-Type':'application/json'},body:JSON.stringify(input),signal:AbortSignal.timeout(25000)});
+          const raw=await r.text();
+          let body;try{body=JSON.parse(raw)}catch{body={status:'non-json response'};}
+          console.log('QA_RECEIPT',JSON.stringify({marker,http:r.status,status:body.status,receipt:body.receipt,order_status:body.order_status,sheet_acknowledged:body.sheet_acknowledged,sheet_write_confirmed:body.sheet_write_confirmed,message:body.message}));
+          if(r.status!==202||body.sheet_acknowledged!==true||body.order_status!=='not_placed')process.exitCode=1;
+          JS
