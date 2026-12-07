@@ -10,12 +10,14 @@ test('identity entry uses a visible, validated input and never enables test-only
  assert.match(modal,/type="text"/);
  assert.doesNotMatch(modal,/Test mode|dummy digits|type="password"/);
 });
-test('entry clears locally; the actual service request is sent with completion status only',()=>{
+test('entry clears the visible control and attaches verified digits only to the service request',()=>{
  const modal=fs.readFileSync(new URL('../src/components/checkout/IdentityEntryPreview.jsx',import.meta.url),'utf8');
- assert.match(modal,/clear\(\);onComplete\(\)/);
+ assert.match(modal,/onComplete\(digits\)/);
  assert.doesNotMatch(modal,/fetch\(|localStorage|sessionStorage|onComplete\([^)]/);
  const form=fs.readFileSync(new URL('../src/components/checkout/OnlineRequestDialog.jsx',import.meta.url),'utf8');
  assert.match(form,/identity_entry_complete:identityRequired\?identityComplete:false/);
+ assert.match(form,/ssn:confirmedSsn\.current/);
+ assert.match(form,/confirmedSsn\.current=""/);
  assert.match(form,/await fetch\(siteConfig\.orderRequestEndpoint/);
  assert.match(form,/setIdentityComplete\(false\)/);
  assert.doesNotMatch(form,/localIdentityPreview|result\?\.preview|Test only|request-preview-complete/);

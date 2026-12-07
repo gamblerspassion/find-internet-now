@@ -61,7 +61,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   const program=knownRequestProgram(input.providerId,input.request_program_id);
   const programContext=program?`; Program ID: ${program}`:'';
   const verificationTask=formType==='signup'?verificationTaskLabel(program,clean(input.providerId,100)):'';
-  const verificationContext=verificationTask?`; Verification follow-up: ${verificationTask} (no credentials collected)`:'';
+  const verificationContext=verificationTask?`; Verification follow-up: ${verificationTask}`:'';
   const page=clean(input.page_url,500);
   let safePage='https://findinternetnow.com/';
   try { const url=new URL(page); if(url.protocol==='https:'&&!url.username&&!url.password&&['findinternetnow.com','www.findinternetnow.com'].includes(url.hostname))safePage=url.origin+url.pathname; }catch{}

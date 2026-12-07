@@ -28,7 +28,7 @@ const purposes=[['new-service','New internet service'],['switching','Switching p
 const field="fin-input mt-1";
 /** Internet4All's original provider -> customer info -> confirmation flow, restored in React.
  * Sends a REQUEST to the existing Internet4All Google Sheet, not a carrier order.
- * No sensitive identity credentials are collected in this browser form.
+ * Provider-required identity details are included in the authorized signup payload.
  */
 export function OnlineRequestDialog({open,onOpenChange,provider="",providerId="",city="",state="",zip="",eligibleZips=[],operatorIds=[],offer=null,initialPlanId="",intent="",initialGuided=false,initialStreet=""}) {
   const [form,setForm]=useState(()=>newForm(city,state,zip,providerId,intent));
@@ -39,6 +39,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const [busy,setBusy]=useState(false);
   const submitting=useRef(false);
   const reference=useRef("");
+  const confirmedSsn=useRef("");
   const [identityOpen,setIdentityOpen]=useState(false);
   const [identityComplete,setIdentityComplete]=useState(false);
   const stepHeading=useRef(null);
@@ -57,7 +58,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(!open)return;
     const draft=getAddressDraft(zip);
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||initialStreet||"",city:draft?.city||city||"",state:draft?.state||state||""});
-    reference.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
+    reference.current="";confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet]);
   const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip,previousZip:f.zip,previousState:f.state});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
@@ -93,7 +94,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
   const verificationNote=verificationFollowUp(selected?.programId||initialProgram,selectedProviderId);
   const identityRequired=requiresI4aIdentity(selected?.programId||initialProgram,selectedProviderId);
-  useEffect(()=>{setIdentityOpen(false);setIdentityComplete(false);},[selectedProviderId,selected?.programId,initialProgram]);
+  useEffect(()=>{confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);},[selectedProviderId,selected?.programId,initialProgram]);
   const selectedProviderName=guided?"Help me choose":requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer:activeOffer||preferences.find(p=>p.providerId===selectedProviderId)});
   const branded=Boolean(providerId&&selectedProviderId&&!guided);
   const palette=branded?providerProfilePresentation(selectedProviderId).style:{};
@@ -105,7 +106,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&validRequestPhone(form.phone)&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip)&&validAdultDobInput(form.dob)&&(!form.installDate||validInstallDate(form.installDate)));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
-    e.preventDefault();if(identityRequired&&!identityComplete){setIdentityOpen(true);return;}if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
+    e.preventDefault();if(identityRequired&&(!identityComplete||!/^[0-9]{9}$/.test(confirmedSsn.current))){setIdentityOpen(true);return;}if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
     submitting.current=true;
     if(!reference.current)reference.current=newI4aSignupReference();
     setBusy(true);setResult(null);
@@ -117,7 +118,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           ...form,name:contactName,additionalServices,provider:selectedProviderName,providerId:selectedProviderId,dob:dobInputToIso(form.dob),
           planId:selected?.planId||null,planName:selected?.name||"",
           request_program_id:selected?.programId||initialProgram||"",
-          order_ref:reference.current,identity_entry_complete:identityRequired?identityComplete:false,adult_confirmed:"true",consent_version:"fin-signup-v1",install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
+          order_ref:reference.current,identity_entry_complete:identityRequired?identityComplete:false,identity_verification_required:String(identityRequired),identity_verification_status:identityRequired?"provided":"not_required",...(identityRequired?{ssn:confirmedSsn.current}:{}),adult_confirmed:"true",consent_version:"fin-signup-v1",install_date:form.installDate,source:"FindInternetNow",site_source:"FindInternetNow",
           request_origin:attribution.entryPoint, map_assisted:attribution.mapAssisted, request_device:attribution.device,
           request_comparison_a:attribution.compareA||"", request_comparison_b:attribution.compareB||"",
           request_session_id:session.sessionId, request_traffic_source:session.trafficSource, request_landing_family:session.landingFamily,
@@ -128,12 +129,13 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
       if(!response.ok||data.status!=="request_received"||!data.receipt)throw new Error(data.status==="delivery_unconfirmed"&&data.receipt?`${data.message} Reference: ${data.receipt}`:data.message||"We could not send your request. Please try again.");
       setResult({ok:true,receipt:data.receipt,confirmed:data.sheet_acknowledged===true,
         mobile:additionalServices.mobile.interested, security:additionalServices.security.interested, verificationNote});
+      confirmedSsn.current="";setIdentityComplete(false);
       forgetAddressDraft();
       shopEvent("request_received",{zip:form.zip,state:form.state,providerId:selectedProviderId,planId:selected?.planId||"",intent,receipt:data.receipt});
     }catch(err){setResult({ok:false,message:err.message||"We could not send your request."});shopEvent("request_failed",{zip:form.zip,providerId:selectedProviderId,intent});}
     finally{submitting.current=false;setBusy(false);}
   }
-  return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;onOpenChange(v);if(!v)setResult(null);}}>
+  return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;if(!v){confirmedSsn.current="";setIdentityComplete(false);setResult(null);}onOpenChange(v);}}>
     <DialogContent className={`fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night${branded?" fin-request-branded":""} max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white`} style={branded?{...palette,"--request-accent":brandAction,"--request-action-ink":brandInk}:undefined} data-brand={branded?selectedProviderId:undefined} data-testid="online-request-dialog">
       {branded&&<div className="fin-request-brandbar" data-testid="request-brand-header"><div className="fin-request-brand-logo"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><span className="fin-request-brand-label">SERVICE REQUEST</span></div>}
       <DialogHeader>
@@ -201,7 +203,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field}/>
           </div>
           
-          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity details" data-testid="request-identity-step"><strong>Identity details <span aria-hidden="true">*</span></strong><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} completed={identityComplete} onComplete={()=>setIdentityComplete(true)}/></section>}
+          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity details" data-testid="request-identity-step"><strong>Identity details <span aria-hidden="true">*</span></strong><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);}}/></section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
@@ -218,7 +220,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>
             {form.installDate&&<p><strong>Preferred install:</strong> {displayRequestDate(form.installDate)}</p>}
           </div>
-          {identityRequired&&identityComplete?<p className="fin-request-verification-note" data-testid="request-review-identity">Identity details entered. The provider may request a separate secure identity check.</p>:verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
+          {identityRequired&&identityComplete?<p className="fin-request-verification-note" data-testid="request-review-identity">Identity information provided (masked).</p>:verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
           <OptionalServiceInterests value={additionalServices} onChange={setAdditionalServices} />
           <label className="fin-request-consent flex items-start gap-3 text-sm text-slate">
             <input type="checkbox" className="mt-1" checked={form.consent} onChange={set("consent")} required data-testid="request-consent" />
