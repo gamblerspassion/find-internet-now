@@ -438,3 +438,23 @@
  .fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-section{padding:7px 12px}
  .fin-request-dialog.fin-request-themed.fin-request-confirming .fin-review-plan>strong{font-size:18px!important}
 }
+
+/* FIN final checkout correction: same baseline for date controls; clear SSN entry; legible review data. */
+.fin-request-dialog .fin-request-date-grid{align-items:stretch}
+.fin-request-dialog .fin-request-date-grid>label,
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker{display:flex;flex-direction:column;min-width:0}
+.fin-request-dialog .fin-request-date-grid>label,
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker>label{line-height:18px;min-height:18px}
+.fin-request-dialog .fin-request-date-grid>.fin-install-picker>label{display:block;white-space:nowrap}
+.fin-request-dialog .fin-request-date-grid>label>input,
+.fin-request-dialog .fin-request-date-grid .fin-install-trigger{margin-top:6px!important;flex:0 0 auto}
+.fin-identity-modal.fin-identity-viewport .fin-identity-entry-label{text-align:left}
+.fin-identity-modal.fin-identity-viewport .fin-identity-entry-label input{text-align:left!important;letter-spacing:.03em!important;padding-left:14px;caret-color:#fff}
+.fin-identity-modal .fin-identity-entry-help{font-size:12px;line-height:1.35;color:#dbe7f3;margin:0;text-align:left}
+.fin-request-dialog.fin-request-confirming .fin-review-section p{font-size:15px!important;line-height:1.32;letter-spacing:0}
+.fin-request-dialog.fin-request-confirming .fin-review-section strong{font-size:13px;line-height:1.3}
+.fin-request-dialog.fin-request-confirming .fin-review-section{padding-block:5px}
+@media(max-width:520px){
+  .fin-request-dialog.fin-request-confirming .fin-review-section p{font-size:15px!important}
+  .fin-request-dialog.fin-request-confirming .fin-review-section{padding:5px 11px}
+}

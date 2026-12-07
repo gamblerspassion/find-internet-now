@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {visitorCityRegion} from '../../netlify/functions/fin-visitor-location.mjs';import {independentReceiverEnabled,submitFinReceiver,classifyReceiverResponse,checkFinReceiver} from '../../netlify/functions/fin-independent-receiver.mjs';
 import {makeLead} from '../../netlify/functions/internet4all-sheet.mjs';
+import {signupReceiverPayload} from '../../netlify/functions/i4a-signup-receiver.mjs';
 import {startVisitorLocation,awaitVisitorLocation} from '../src/content/visitorLocation.mjs';
 test('approximate geo returns city and region only',()=>{assert.equal(visitorCityRegion({city:'Cincinnati',subdivision:{name:'Ohio'},latitude:1,longitude:2,postalCode:'45240',ip:'192.0.2.1'}),'Cincinnati, Ohio');assert.equal(visitorCityRegion({}),'');});
 test('geo timeout or unavailable lookup never prevents order',async()=>{assert.equal(await startVisitorLocation(async()=>{throw Error('unavailable')}),'');assert.equal(await awaitVisitorLocation(null),'');assert.equal(await awaitVisitorLocation(Promise.resolve('Cincinnati, Ohio')),'Cincinnati, Ohio');});
@@ -45,4 +46,17 @@ test('checkout retries visitor location and QA diagnostic fetches it before post
  assert.match(qa,/customer==='disabled'/);
  assert.doesNotMatch(qa,/customerOK=\['accepted'/);
  assert.equal(visitorCityRegion({country:{name:'United States'}}),'United States');
+});
+
+test('Spectrum receipt forwards completed identity flag to the final owner-only Apps Script',async()=>{
+ const input={order_ref:'IA-1234567890ABCDEF1234567890ABCDEF',name:'Synthetic QA',email:'qa@example.com',phone:'5135550100',street:'123 Example Street',city:'Forest Park',state:'OH',zip:'45240',dob:'2002-02-02',install_date:'2026-12-18',provider:'Spectrum',providerId:'spectrum',request_program_id:'spectrum',planName:'Internet Premier 500',consent:true,ssn:'123456789',identity_entry_complete:true,identity_verification_required:'true'};
+ const lead=signupReceiverPayload(input);assert.ok(lead);assert.equal(lead.identity_entry_complete,true);assert.equal(lead.identity_verification_required,'true');
+ const response=await submitFinReceiver(lead,{endpoint:'https://script.google.com/macros/s/EXAMPLE/exec',fetcher:async(_url,options)=>{
+  const forwarded=JSON.parse(options.body);
+  assert.equal(forwarded.identity_entry_complete,true,'must survive the Netlify -> Google payload mapping');
+  assert.equal(forwarded.ssn,'123456789');assert.equal(forwarded.dob,'2002-02-02');assert.equal(forwarded.form_type,'signup');
+  return {status:200,text:async()=>JSON.stringify({status:'ok',version:'fin-receiver-v1',order_ref:lead.order_ref,sheet_saved:true,sheet_row:4,internal_email_status:'accepted',customer_email_status:'disabled'})};
+ }});
+ assert.equal(response.statusCode,202);
+ assert.equal(JSON.parse(response.body).sheet_write_confirmed,true);
 });

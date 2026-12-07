@@ -3,10 +3,10 @@ const ref='IA-1234567890ABCDEF1234567890ABCDEF';
 const input={order_ref:ref,name:'Example Test',dob:'1990-01-01',email:'test@example.com',phone:'5135550100',street:'Example Street',city:'Cincinnati',state:'OH',zip:'45240',provider:'Frontier',providerId:'frontier',planName:'Fiber',consent:true};
 const endpoint='https://script.google.com/macros/s/TEST_ONLY/exec';
 test('same receiver fields and provider-conditional required identity rules as Internet 4 ALL',()=>{
- const lead=signupReceiverPayload(input);assert.equal(lead.order_ref,ref);assert.equal(lead.form_type,'signup');assert.equal(lead.source,'FindInternetNow');assert.equal(lead.identity_verification_status,'not_required');assert.equal('ssn' in lead,false);
+ const lead=signupReceiverPayload(input);assert.equal(lead.order_ref,ref);assert.equal(lead.form_type,'signup');assert.equal(lead.source,'FindInternetNow');assert.equal(lead.identity_verification_status,'not_required');assert.equal(lead.identity_entry_complete,false);assert.equal('ssn' in lead,false);
  for(const providerId of ['verizon','kinetic','spectrum','att','tmobile']){
   const providerInput={...input,providerId,ssn:'123456789',identity_entry_complete:true,identity_verification_required:'true'};
-  const result=signupReceiverPayload(providerInput);assert.ok(result,providerId);assert.equal(result.ssn,'123456789');assert.equal(result.identity_verification_status,'provided');assert.equal(result.identity_verification_required,'true');
+  const result=signupReceiverPayload(providerInput);assert.ok(result,providerId);assert.equal(result.ssn,'123456789');assert.equal(result.identity_verification_status,'provided');assert.equal(result.identity_verification_required,'true');assert.equal(result.identity_entry_complete,true);
   assert.equal(signupReceiverPayload({...providerInput,ssn:'12345678'}),null);assert.equal(signupReceiverPayload({...providerInput,ssn:undefined}),null);
  }
  assert.equal(signupReceiverPayload({...input,ssn:'123456789'}),null);
@@ -16,7 +16,7 @@ test('same receiver fields and provider-conditional required identity rules as I
 test('receiver requires exact acknowledgement and reports internal/customer mail statuses',async()=>{
  const lead=signupReceiverPayload({...input,providerId:'verizon',ssn:'123456789',identity_entry_complete:true});let count=0;
  const result=await submitSignupReceiver(lead,{endpoint,fetcher:async(_url,opts)=>{
-  count++;const forwarded=JSON.parse(opts.body);assert.equal(forwarded.ssn,'123456789');assert.equal(forwarded.source,'FindInternetNow');assert.equal(forwarded.dob,'1990-01-01');assert.equal(forwarded.order_ref,ref);
+  count++;const forwarded=JSON.parse(opts.body);assert.equal(forwarded.ssn,'123456789');assert.equal(forwarded.identity_entry_complete,true);assert.equal(forwarded.source,'FindInternetNow');assert.equal(forwarded.dob,'1990-01-01');assert.equal(forwarded.order_ref,ref);
   for(const key of ['first_name','last_name','email','phone','address','city','state','zip','provider','plan','need','install_date','subject','message','identity_verification_required','identity_verification_status'])assert.ok(Object.hasOwn(forwarded,key),key);
   return {ok:true,json:async()=>({status:'ok',version:'i4a-safe-v2',order_ref:ref,internal_email_status:'accepted',customer_email_status:'accepted'})};
  }});

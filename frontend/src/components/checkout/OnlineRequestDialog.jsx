@@ -110,7 +110,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const branded=Boolean(providerId&&selectedProviderId);
   const {style:palette,identityStyle}=providerCheckoutPresentation(selectedProviderId);
   const next=()=>{if(step===1){if(!canChooseRequestPath(selectedProviderId)||!stepOneReady)return;if(selected)setPlanPreference({providerId:selectedProviderId,plan:selected});}if(step===2&&identityRequired&&!identityComplete){setIdentityOpen(true);return;}if(step===2&&!stepOneReady){setStep(1);return;}setStep(n=>Math.min(3,n+1));}
-  const back=()=>setStep(n=>Math.max(1,n-1));
+  const back=()=>{setResult(null);setStep(n=>Math.max(1,n-1));};
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
   const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&validRequestPhone(form.phone)&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip)&&validAdultDobInput(form.dob)&&(!form.installDate||validInstallDate(form.installDate)));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
@@ -215,7 +215,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field} theme={identityStyle}/>
           </div>
           
-          {identityRequired&&<section className="fin-request-identity-bar" aria-label="Required identity details" data-testid="request-identity-step"><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} identityStyle={identityStyle} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);}}/></section>}
+          {identityRequired&&<section className="fin-request-identity-bar" aria-label="Required identity details" data-testid="request-identity-step"><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} identityStyle={identityStyle} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);setResult(null);}}/></section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your selected plan is retained as a preference. Availability and final pricing will be confirmed at your new address.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
