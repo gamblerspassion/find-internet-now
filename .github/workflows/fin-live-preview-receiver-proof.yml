@@ -1,0 +1,29 @@
+name: FIN live receiver proof (preview only)
+on:
+  push:
+    branches:
+      - fin-mandatory-identity-dob-qa-2026-12-07
+    paths:
+      - scripts/qa/fin-live-receiver-proof.mjs
+      - .github/workflows/fin-live-preview-receiver-proof.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fin-live-preview-receiver-proof
+  cancel-in-progress: false
+jobs:
+  receiver-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout QA script
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify FIN preview endpoint and synthetic owner-only request
+        run: node scripts/qa/fin-live-receiver-proof.mjs
