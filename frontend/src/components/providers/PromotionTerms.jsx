@@ -16,7 +16,7 @@ async function refresh(){
  pending=fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(4500)})
   .then(async r=>{if(!r.ok)throw Error("unavailable");return r.json();})
   .then(remote=>{snapshot=mergePromotionFeeds(seed,remote);})
-  .catch(()=>{snapshot=seed;})
+  .catch(()=>{/* Keep last verified feed during a temporary network outage. */})
   .finally(()=>{pending=null;lastLoaded=Date.now();notify();});
  return pending;
 }
