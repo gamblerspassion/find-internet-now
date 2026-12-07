@@ -46,8 +46,8 @@ test('fiber and satellite current tier pricing does not use October legacy snaps
     ['t-mobile-fiber','metronet','OH',[35,55,70,90]],
     ['frontier','frontier','OH',[29.99,44.99,64.99,79.99,104.99,124.99]],
     ['kinetic','kinetic','TX',[24.99,39.99,59.99,79.99,89.99]],
-    ['att-fiber','att','OH',[35,50,60]],
-    ['xfinity','xfinity','IN',[45,50,60]],
+    ['att-fiber','att','OH',[35,50,60,93,100]],
+    ['xfinity','xfinity','IN',[45,50,60,85,90]],
     ['starlink','starlink','OH',[55,85,130]],
     ['verizon-5g-home','verizon','OH',[35,45,60]],
   ];

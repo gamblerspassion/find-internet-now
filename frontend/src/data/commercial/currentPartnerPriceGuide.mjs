@@ -150,6 +150,24 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "name": "Internet 1 Gig",
         "downloadMbps": 1000,
         "monthlyUsd": 60
+      },
+      {
+        "name": "Internet 2000",
+        "downloadMbps": 2000,
+        "monthlyUsd": 93,
+        "marketSpecificPromotion": true,
+        "marketScope": "Price varies by address",
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.att.com/internet/internet-service-plans/",
+        "terms": "Advertised promotional example with eligible AutoPay; final price confirmed at service address."
+      },
+      {
+        "name": "Internet 5000",
+        "downloadMbps": 5000,
+        "monthlyUsd": 100,
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.att.com/internet/fiber/",
+        "terms": "Introductory offer for 12 months for qualifying new customers with eligible discounts; taxes and fees extra."
       }
     ]
   },
@@ -215,6 +233,24 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "monthlyUsd": 19.99,
         "sourceUrl": "https://go.brightspeed.com/lp/deals",
         "scope": "legacy Nov. 23 pricing feed; speed not specified, exclude from tier pricing until resolved"
+      },
+      {
+        "name": "Fiber 5 Gig",
+        "downloadMbps": 5000,
+        "monthlyUsd": 89.99,
+        "marketSpecificPromotion": true,
+        "marketScope": "Select address offer",
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.brightspeed.com/internet/",
+        "terms": "Illustrative select-market price; confirm current plan price at address."
+      },
+      {
+        "name": "Fiber 8 Gig",
+        "downloadMbps": 8000,
+        "monthlyUsd": 119.99,
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.brightspeed.com/internet/",
+        "terms": "Advertised rate with qualifying AutoPay; address confirmation required."
       }
     ]
   },
@@ -275,6 +311,14 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "name": "Internet Gig",
         "downloadMbps": 1000,
         "monthlyUsd": 60
+      },
+      {
+        "name": "Internet 2 Gig",
+        "downloadMbps": 2000,
+        "monthlyUsd": 80,
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.spectrum.com/internet/plans/internet-gig/2-gig",
+        "terms": "Advertised introductory price for one year for eligible new customers; address qualification required."
       }
     ]
   },
@@ -300,6 +344,24 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "name": "Fiber 1 Gig",
         "downloadMbps": 1000,
         "monthlyUsd": 55
+      },
+      {
+        "name": "Fiber 2 Gig",
+        "downloadMbps": 2000,
+        "monthlyUsd": 65,
+        "marketSpecificPromotion": true,
+        "marketScope": "Select address offer",
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.optimum.com/internet/fiber",
+        "terms": "Select-market introductory price; verify eligible offer at address."
+      },
+      {
+        "name": "Fiber 8 Gig",
+        "downloadMbps": 8000,
+        "monthlyUsd": 90,
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.optimum.com/internet/fiber",
+        "terms": "Advertised price under eligible fiber rate offer; address qualification required."
       }
     ]
   },
@@ -325,6 +387,26 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "name": "1 Gig",
         "downloadMbps": 1000,
         "monthlyUsd": 60
+      },
+      {
+        "name": "1.2 Gig",
+        "downloadMbps": 1200,
+        "monthlyUsd": 85,
+        "marketSpecificPromotion": true,
+        "marketScope": "Select address offer",
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.xfinity.com/learn/internet-service",
+        "terms": "Select-market 1.2 Gig published price example; verify the local offer in checkout."
+      },
+      {
+        "name": "Gigabit x2 (2 Gig)",
+        "downloadMbps": 2000,
+        "monthlyUsd": 90,
+        "marketSpecificPromotion": true,
+        "marketScope": "Illustrative address-specific price",
+        "verifiedOn": "2026-12-07",
+        "sourceUrl": "https://www.xfinity.com/gaming",
+        "terms": "Approximate price example, not a national Xfinity rate. Verify available service and final price with customer before order."
       }
     ]
   },

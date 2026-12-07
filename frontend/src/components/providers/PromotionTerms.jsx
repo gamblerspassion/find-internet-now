@@ -1,22 +1,40 @@
-import {useEffect,useState} from "react";
+import {useSyncExternalStore} from "react";
 import {siteConfig} from "@/config/site";
 import seed from "@/data/commercial/activePromotions.json";
-import {selectPromotion} from "@/content/promotionDisplay.mjs";
+import {selectPromotion,mergePromotionFeeds} from "@/content/promotionDisplay.mjs";
 import "./PromotionTerms.css";
-let cached=null,pending=null,loadedAt=0;
-function load(){
- if(cached&&Date.now()-loadedAt<300000)return Promise.resolve(cached);
- if(!pending)pending=fetch(siteConfig.marketDataBaseUrl.replace(/\/$/,"")+"/promotions/current.json",{cache:"default",signal:AbortSignal.timeout(4500)})
- .then(async r=>{if(!r.ok)throw Error("unavailable");const v=await r.json();if(v.schema!=="fin-active-promotions-v1"||!Array.isArray(v.offers))throw Error("invalid feed");return v;})
- .catch(()=>seed).then(v=>{cached=v;loadedAt=Date.now();return v;}).finally(()=>{pending=null;});
+
+// One live shared feed and one timer for ALL cards, rather than N independent
+// timers/fetches. The R2 Worker serves this mutable key without site rebuilds.
+let snapshot=seed,pending=null,lastLoaded=0,timer=null;
+const listeners=new Set();
+function notify(){for(const listener of listeners)listener();}
+async function refresh(){
+ if(pending)return pending;
+ if(Date.now()-lastLoaded<300000)return;
+ const url=siteConfig.marketDataBaseUrl.replace(/\/$/,"")+"/promotions/current.json";
+ pending=fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(4500)})
+  .then(async r=>{if(!r.ok)throw Error("unavailable");return r.json();})
+  .then(remote=>{snapshot=mergePromotionFeeds(seed,remote);})
+  .catch(()=>{snapshot=seed;})
+  .finally(()=>{pending=null;lastLoaded=Date.now();notify();});
  return pending;
 }
+function subscribe(fn){
+ listeners.add(fn);
+ if(listeners.size===1&&typeof window!=="undefined"){
+  void refresh();
+  timer=window.setInterval(()=>{lastLoaded=0;void refresh();},300000);
+ }
+ return ()=>{listeners.delete(fn);if(!listeners.size&&timer!==null){clearInterval(timer);timer=null;}};
+}
+const getSnapshot=()=>snapshot;
+const getServerSnapshot=()=>seed;
 export function usePromotion(args){
- const [feed,setFeed]=useState(cached||seed);
- useEffect(()=>{let alive=true;const refresh=()=>load().then(v=>{if(alive)setFeed({...v});});refresh();const timer=setInterval(refresh,300000);return()=>{alive=false;clearInterval(timer);};},[]);
+ const feed=useSyncExternalStore(subscribe,getSnapshot,getServerSnapshot);
  return selectPromotion(feed,args);
 }
-export function PromotionTerms({programId,speed,state,providerLevel=false,eligible=true,terms,sourceUrl,className="fin-offer-terms"}){
- const promo=usePromotion({programId,speed,state,providerLevel,eligible});
+export function PromotionTerms({programId,speed,state,zip,planId,providerLevel=false,eligible=true,terms,sourceUrl,className="fin-offer-terms"}){
+ const promo=usePromotion({programId,speed,state,zip,planId,providerLevel,eligible});
  return <details className={className+(promo?" fin-promo-inline":"")}><summary data-testid={promo?"inline-promotion":undefined} title={promo?.terms} aria-label={promo?promo.label+" — offer terms":"Offer terms"}>{promo?promo.label:"Offer terms"}</summary><span>{terms}{promo&&<><br/><strong>{promo.headline}:</strong> {promo.terms} <a href={promo.sourceUrl} target="_blank" rel="noopener noreferrer">Promotion terms</a></>}{sourceUrl&&<> <a href={sourceUrl}>Provider price source</a></>}</span></details>;
 }

@@ -42,8 +42,8 @@ export function getProviderPlanExamples(brandId, state = "", technology = "") {
       if (p.downloadMbps) mainSpeeds.add(p.downloadMbps);
       plans.push({ planId:`published-${program.id}-${index}`, programId:program.id,
         programName:program.name, name:`${program.name} · ${p.name}`, shortName:p.name,
-        technology:program.technology || p.technology || null, downloadMbps:p.downloadMbps, priceMonthly:price, checkedOn:published.verifiedOn,
-        sourceUrl:p.sourceUrl || published.sourceUrl, terms:published.terms,
+        technology:program.technology || p.technology || null, downloadMbps:p.downloadMbps, priceMonthly:price, checkedOn:p.verifiedOn || published.verifiedOn,
+        sourceUrl:p.sourceUrl || published.sourceUrl, terms:p.terms || published.terms,
         marketSpecificPromotion:p.marketSpecificPromotion === true,
         marketScope:p.marketScope || '',
         sourceType:"PROVIDER_PUBLISHED_OFFER", isDemo:false, isHistoricalExample:false });

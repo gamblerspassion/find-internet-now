@@ -1,6 +1,23 @@
 {
   "schema": "fin-active-promotions-v1",
+  "verifiedAt": "2026-12-07T21:45:00Z",
   "offers": [
+    {
+      "id": "tmobile-fiber-5gig",
+      "programId": "t-mobile-fiber",
+      "speeds": [
+        5000
+      ],
+      "headline": "1st & 3rd months FREE",
+      "providerHeadline": "Up to 2 months FREE",
+      "terms": "Fiber 5 Gig: first and third months credited for eligible new customers. Up to $300 in virtual prepaid cards under qualifying offer terms. Normal monthly plan price remains unchanged.",
+      "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
+      "approval": "owner_confirmed",
+      "verifiedAt": "2026-12-07T21:45:00Z",
+      "expiresAt": "2026-12-22T00:00:00Z",
+      "reviewAfter": "2026-12-14T00:00:00Z",
+      "excludedStates": []
+    },
     {
       "id": "fiber-month-free",
       "programId": "t-mobile-fiber",
@@ -8,13 +25,34 @@
         1000,
         2000
       ],
-      "headline": "1 month free",
-      "providerHeadline": "1/2 Gig: 1 mo free",
-      "terms": "First month via bill credit on qualifying new 1 Gig or 2 Gig service. Confirm eligibility at service address.",
+      "headline": "1 month FREE",
+      "providerHeadline": "1 month FREE",
+      "terms": "Fiber 1 Gig and 2 Gig: first month by bill credit for qualifying new customers. Gift-card incentives differ by plan; confirm in provider checkout.",
       "sourceUrl": "https://www.t-mobile.com/home-internet/fiber",
       "approval": "owner_confirmed",
-      "verifiedAt": "2026-12-05T23:52:00Z",
-      "expiresAt": "2026-12-07T23:52:00Z",
+      "verifiedAt": "2026-12-07T21:45:00Z",
+      "expiresAt": "2026-12-22T00:00:00Z",
+      "reviewAfter": "2026-12-14T00:00:00Z",
+      "excludedStates": []
+    },
+    {
+      "id": "frontier-2-months",
+      "programId": "frontier",
+      "speeds": [
+        500,
+        1000,
+        2000,
+        5000,
+        7000
+      ],
+      "headline": "2 months on us",
+      "providerHeadline": "2 months on us",
+      "terms": "Qualifying new Frontier Fiber orders may receive two months of service credits; check plan and address eligibility before confirming.",
+      "sourceUrl": "https://go.frontier.com/fiber/internet",
+      "approval": "owner_confirmed",
+      "verifiedAt": "2026-12-07T21:45:00Z",
+      "expiresAt": "2026-12-22T00:00:00Z",
+      "reviewAfter": "2026-12-14T00:00:00Z",
       "excludedStates": []
     },
     {
@@ -23,11 +61,12 @@
       "speeds": [],
       "headline": "50% off for 6 mo",
       "providerHeadline": "50% off for 6 mo",
-      "terms": "New customers at qualifying addresses: eligible Residential 100 Mbps, 200 Mbps and Max plans, including rental options. Service only; standard rate resumes after six months. Not available in Alaska. Confirm discount in Starlink checkout.",
+      "terms": "New customers in eligible areas: 50% off Residential 100, 200 and Max monthly service for six months; hardware not discounted. Excludes Alaska. Regular service rate resumes after six months.",
       "sourceUrl": "https://starlink.com/support/article/dc3df3ec-0dd8-070f-5671-94d88e8bbf9e",
       "approval": "direct_checkout",
-      "verifiedAt": "2026-12-05T23:52:00Z",
+      "verifiedAt": "2026-12-07T21:45:00Z",
       "expiresAt": "2026-12-27T07:59:00Z",
+      "reviewAfter": "2026-12-18T00:00:00Z",
       "excludedStates": [
         "AK"
       ]

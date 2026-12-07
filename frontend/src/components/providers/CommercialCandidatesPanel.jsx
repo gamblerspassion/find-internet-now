@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PromotionTerms } from "./PromotionTerms";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { ProviderMark } from "./ProviderMark";
 import { getProgramByName, getPublicCheckoutHref } from "@/data/commercial/partnerCatalog.mjs";
@@ -41,7 +42,7 @@ export function CommercialCandidatesPanel({ market, data, onInquiry, coveredProv
           <div className="fin-results-provider-price" data-testid={`commercial-price-${program?.id || c.provider_id}`}>
             {publishedPrice ? <><span className="fin-results-metric-eyebrow">Starting at</span>
               <strong data-testid={`commercial-visible-price-${program?.id}`}>${publishedPrice.amount.toLocaleString("en-US", { maximumFractionDigits:2 })}<small>/mo</small></strong>
-              {!dslBenefit && <span className="fin-results-price-qualifier" title={publishedPrice.terms}>Select areas · confirm by address</span>}</>
+              {!dslBenefit && <PromotionTerms programId={program?.id} state={market?.state} zip={market?.zip} providerLevel eligible={program?.id!=='starlink'||Boolean(href)} terms={publishedPrice.terms}/>} </>
             : <><span className="fin-results-metric-eyebrow">Starting at</span><strong className="fin-results-provider-no-price">See available prices</strong></>}
           </div>
           <div className="fin-results-provider-action">
