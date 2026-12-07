@@ -94,7 +94,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
     requested_provider:provider ? `FindInternetNow | ${provider}`:'FindInternetNow',
     requested_provider_slug:clean(input.providerId,100),
     subject:'FindInternetNow internet service submission',
-    message:selectedExtras.length?`Find Internet Now service request. Additional opt-in services: ${selectedExtras.join(' | ')}`:'Find Internet Now service request. Internet service only.',
+    message:`Find Internet Now service request. ${selectedExtras.length?`Additional opt-in services: ${selectedExtras.join(' | ')}`:'Internet service only.'} \n\nSubmission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${programContext}${planContext}${verificationContext}${extrasMessage}`,
     page_url:safePage,
     source:'FindInternetNow',site_source:'FindInternetNow',
     consent:input.consent===true,

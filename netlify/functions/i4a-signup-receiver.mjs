@@ -33,7 +33,7 @@ export function parseSignupAcknowledgement(body,expectedRef){
  return {acknowledged:true,legacy:data.version!=='i4a-safe-v2',internal_email_status:data.internal_email_status??null,customer_email_status:data.customer_email_status??null};
 }
 export async function submitSignupReceiver(lead,{endpoint=process.env.FIN_INTERNET4ALL_WEBHOOK_URL,fetcher=globalThis.fetch}={}){
- let url;try{url=new URL(endpoint);if(url.protocol!=='https:'||url.hostname!=='script.google.com'||!/^\\/macros\\/s\\/[^/]+\\/exec$/.test(url.pathname))throw Error();}catch{return response(503,{status:'error',message:'The signup receiver is not configured.'});}
+ let url;try{url=new URL(endpoint);if(url.protocol!=='https:'||url.hostname!=='script.google.com'||!/^\/macros\/s\/[^/]+\/exec$/.test(url.pathname))throw Error();}catch{return response(503,{status:'error',message:'The signup receiver is not configured.'});}
  try{
   const r=await fetcher(url.href,{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:JSON.stringify(lead),redirect:'follow',signal:AbortSignal.timeout(25000)});
   if(!r.ok)return response(503,{status:'delivery_unconfirmed',receipt:lead.order_ref,message:'Delivery could not be confirmed. Please retain your reference and contact support before submitting again.'});
