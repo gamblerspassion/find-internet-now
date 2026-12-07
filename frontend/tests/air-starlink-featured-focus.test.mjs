@@ -23,6 +23,7 @@ test('AT&T Internet Air and Starlink have distinct, positive consumer propositio
  assert.match(air.benefit, /Unlimited data/i);
  assert.match(air.detail, /setup/i);
  assert.match(starlink.eyebrow, /Next-generation/i);
+ assert.equal(starlink.benefit, 'Up to 400+ Mbps');
  assert.match(starlink.detail, /SpaceX/i);
  assert.doesNotMatch(starlink.benefit + starlink.detail, /rural|outside traditional|remote area/i);
  assert.equal(wirelessPartnerMerchandising('t-mobile-home-internet'), null);

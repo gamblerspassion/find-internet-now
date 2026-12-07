@@ -13,7 +13,7 @@ export const WIRELESS_PARTNER_MERCHANDISING = Object.freeze({
   starlink: Object.freeze({
     serviceType: "Starlink satellite internet",
     eyebrow: "Next-generation internet",
-    benefit: "Internet from space",
+    benefit: "Up to 400+ Mbps",
     detail: "By SpaceX · No cable line needed",
     orderHint: "Discover Starlink's home internet plans.",
   }),

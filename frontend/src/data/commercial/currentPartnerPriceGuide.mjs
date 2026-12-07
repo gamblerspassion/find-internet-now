@@ -477,9 +477,49 @@ export function getPartnerStartingPrice(programId, state = '', technology = '') 
     historical:false, sourceKind:guide.sourceKind, label:'Published starting price' };
 }
 
+/** Provider-wide published residential speed ceilings, independent of prices.
+ * Keep rate examples in CURRENT_PARTNER_PRICE_GUIDE unchanged; these ceilings
+ * only adjust the existing up-to-speed headline, never checkout selection.
+ * Source verification: 2026-12-07. Review when providers change service tiers.
+ * T-Mobile Fiber: https://www.t-mobile.com/home-internet/fiber/availability
+ * AT&T Fiber: https://www.att.com/internet/fiber/
+ * Brightspeed: https://www.brightspeed.com/internet/
+ * Spectrum: https://www.spectrum.com/internet/plans/internet-gig/2-gig
+ * Optimum: https://www.optimum.com/internet/fiber/
+ * Xfinity: https://www.xfinity.com/learn
+ * Frontier: https://go.frontier.com/fiber/internet
+ * Kinetic: https://www.gokinetic.com/
+ * Fios: https://www.verizon.com/support/residential/internet/getting-started/5-gig-connection-faqs/
+ * Verizon 5G: https://www.verizon.com/support/important-plan-information/
+ * T-Mobile Home: https://www.t-mobile.com/home-internet/plans
+ * Starlink: https://starlink.com/us/support/article/886607c4-df3e-cdbd-4b3b-f998eda7ad98
+ */
+export const VERIFIED_PROVIDER_MAX_DOWNLOAD_MBPS = Object.freeze({
+  't-mobile-fiber': 5000,
+  'frontier': 7000,
+  'kinetic': 2000,
+  'att-fiber': 5000,
+  'brightspeed': 8000,
+  'verizon-fios': 5000,
+  'spectrum': 2000,
+  'optimum': 8000,
+  'xfinity': 2000,
+  't-mobile-home-internet': 498,
+  'starlink': 400,
+  'verizon-5g-home': 1000,
+});
 export function getPartnerPublishedSpeedMbps(programId, state = '', technology = '') {
   const guide = getPublishedPartnerGuide(programId, state, technology);
   if (!guide) return null;
-  const documented = guide.plans.map(plan => plan.downloadMbps).filter(v => Number.isFinite(v) && v > 0);
-  return documented.length ? Math.max(...documented) : null;
+  // Never substitute a fiber ceiling for the provider's copper/DSL product.
+  if (isCopper(technology)) {
+    const wired = guide.plans.map(p => p.downloadMbps).filter(v => Number.isFinite(v) && v > 0);
+    return wired.length ? Math.max(...wired) : null;
+  }
+  const documented = guide.plans.map(p => p.downloadMbps).filter(v => Number.isFinite(v) && v > 0);
+  const verified = VERIFIED_PROVIDER_MAX_DOWNLOAD_MBPS[programId] || 0;
+  // Wireless values represent the carrier-published upper typical-speed range;
+  // no address-specific availability or guaranteed rate is implied.
+  const maximum = Math.max(verified, ...documented, 0);
+  return maximum > 0 ? maximum : null;
 }
