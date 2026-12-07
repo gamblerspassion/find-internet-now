@@ -1,6 +1,6 @@
 import { usePromotion } from "@/components/providers/PromotionTerms";
 import "./OnlineRequestDialog.css";
-import {providerProfilePresentation} from "@/content/providerVisualTheme.mjs";
+import {providerCheckoutPresentation} from "@/content/providerCheckoutTheme.mjs";
 import IdentityEntryPreview from "./IdentityEntryPreview";
 import {requiresI4aIdentity,validAdultDobInput,newI4aSignupReference} from "@/content/i4aSignupContract.mjs";
 import { verificationFollowUp } from "@/content/requestVerificationRequirements.mjs";
@@ -106,15 +106,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);},[selectedProviderId,selected?.programId,initialProgram]);
   const selectedProviderName=guided?"Help me choose":requestProviderName({selectedId:selectedProviderId,initialId:providerId,initialName:provider,activeOffer:activeOffer||preferences.find(p=>p.providerId===selectedProviderId)});
   const branded=Boolean(providerId&&selectedProviderId&&!guided);
-  const palette=branded?providerProfilePresentation(selectedProviderId).style:{};
-  const brandAction=selectedProviderId==="att"?"#74d7ed":selectedProviderId==="metronet"?"#d60069":selectedProviderId==="spectrum"?"#176cc4":palette["--fin-brand-deep"]||"#176cc4";
-  const brandInk=selectedProviderId==="att"?"#102b3b":"#fff";
-  const identityPalette=providerProfilePresentation(selectedProviderId).style;
-  const identityStyle={
-   "--fin-identity-accent":identityPalette["--fin-brand"]||brandAction,
-   "--fin-identity-surface":identityPalette["--fin-profile-surface"]||"#172c3e",
-   "--fin-identity-ink":(["att","brightspeed"].includes(selectedProviderId)?"#10283e":"#fff"),
-  };
+  const {style:palette,identityStyle}=providerCheckoutPresentation(guided?"":selectedProviderId);
   const next=()=>{if(step===1){if(!canChooseRequestPath(selectedProviderId,guided)||!stepOneReady)return;if(selected)setPlanPreference({providerId:selectedProviderId,plan:selected});}if(step===2&&identityRequired&&!identityComplete){setIdentityOpen(true);return;}if(step===2&&!stepOneReady){setStep(1);return;}setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
@@ -151,7 +143,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
     finally{submitting.current=false;setBusy(false);}
   }
   return <Dialog open={open} onOpenChange={v=>{if(busy||submitting.current)return;if(!v){confirmedSsn.current="";setIdentityComplete(false);setResult(null);}onOpenChange(v);}}>
-    <DialogContent className={`fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night${branded?" fin-request-branded":""} max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white`} style={branded?{...palette,"--request-accent":brandAction,"--request-action-ink":brandInk}:undefined} data-brand={branded?selectedProviderId:undefined} data-testid="online-request-dialog">
+    <DialogContent className={`fin-request-dialog fin-request-dark fin-request-refresh fin-request-clean fin-request-night fin-request-themed${branded?" fin-request-branded":""} max-h-[94vh] max-w-xl overflow-y-auto border-2 border-ink bg-white`} style={palette} data-brand={selectedProviderId&&!guided?selectedProviderId:undefined} data-testid="online-request-dialog">
       {branded&&<div className="fin-request-brandbar" data-testid="request-brand-header"><div className="fin-request-brand-logo"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div><span className="fin-request-brand-label">SERVICE REQUEST</span></div>}
       <DialogHeader>
         <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
@@ -231,7 +223,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
               <div><small>YOUR INTERNET PLAN</small><h3>{selectedProviderName}</h3><p data-testid="request-review-plan-name">{selected?.shortName||selected?.name||"Help me choose a provider"}</p></div>
               {selected&&customerPlanPrice(selected.priceMonthly)&&<strong data-testid="request-review-plan-price">{customerPlanPrice(selected.priceMonthly)}</strong>}
             </div>
-            {selected?.isHistoricalExample&&<p className="fin-review-terms">Previously advertised price. Confirm current pricing at your address.</p>}
+            {selected?.isHistoricalExample&&<p className="fin-review-terms">Previously advertised price: confirm current pricing at your address.</p>}
             {selectedPromo&&<p className="fin-review-terms"><strong>{selectedPromo.headline}:</strong> {selectedPromo.terms}</p>}
             {selected&&customerPlanTerms(selected.terms)&&<p className="fin-review-terms" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
             <div className="fin-review-section"><div className="fin-review-section-title"><strong>Contact details</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p>{contactName}</p><p>{form.phone}</p><p>{form.email}</p></div>
