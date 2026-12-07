@@ -32,7 +32,7 @@ jobs:
           import {connectLambda,getStore} from '@netlify/blobs';
           assert.equal(typeof connectLambda,'function');
           // Synthetic Lambda event: never make a network request with this fixture.
-          const event={blobs:Buffer.from(JSON.stringify({siteID:'fin-qa-site',token:'synthetic-test-token',edgeURL:'https://example.invalid'})).toString('base64'),headers:{}};
+          const event={blobs:Buffer.from(JSON.stringify({siteID:'fin-qa-site',token:'synthetic-test-token',edgeURL:'https://example.invalid'})).toString('base64'),headers:{'x-nf-site-id':'fin-qa-site','x-nf-deploy-id':'fin-qa-deploy'}};
           connectLambda(event);
           const store=getStore({name:'fin-lead-receipts-v1',consistency:'strong'});
           assert.equal(typeof store.getWithMetadata,'function');
