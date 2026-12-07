@@ -9,3 +9,8 @@
 # build-national emits the exact legacy SSR rules by default. Only a verified
 # FIN_STATIC_DELIVERY=1 build emits non-forced document fallbacks; API rules
 # remain first and forced. Never add a forced document rule here.
+
+# Production SEO launch: only this context publishes vetted canonical pages.
+# Branch previews and development retain the staging noindex posture.
+[context.production.environment]
+  REACT_APP_SEO_INDEX_MODE = "public"
