@@ -1,0 +1,59 @@
+name: FIN Phase 2 deployed correction verification and DNS diagnosis
+on:
+  push:
+    branches: [fin-phase2-live-corrections-verification-2026-12-07]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify corrected production page responses, real R2 citations and staging controls
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://findinternetnow.netlify.app';
+          const paths=['/','/find','/zip/45240','/internet/ak/anchorage/verizon','/internet/ia/davenport/metronet','/internet/ca/burlingame','/internet/ct/groton','/internet/fl/seffner','/internet/md/kensington','/internet/mi/farmington','/internet/nj/haledon','/internet/pa/frackville','/internet/pa/north-wales','/fastest-internet','/gigabit-internet','/internet/ca/los-angeles/areas/baldwin-hillscrenshaw','/internet/ca/los-angeles/areas/baldwin-hills-crenshaw'];
+          const citations=new Set(),descs={};
+          for(const path of paths){
+            const r=await fetch(origin+path,{signal:AbortSignal.timeout(30000)});const h=await r.text();
+            const canonical=h.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1]||h.match(/<link[^>]+href="([^"]+)"[^>]+rel="canonical"/i)?.[1];
+            const robots=h.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i)?.[1];
+            assert.equal(r.status,200,path);assert.equal(canonical,'https://findinternetnow.com'+path,path);assert.match(robots||'',/noindex/,path);
+            assert.doesNotMatch(h,/<a[^>]+href="\/internet\/as"/i,path);
+            if(path.includes('/areas/baldwin-hillscrenshaw'))assert.match(h,/View the primary local internet guide/);
+            for(const m of h.matchAll(/href="(https:\/\/[^"]+\/data\/markets\/\d{3}\.json)"/g))citations.add(m[1]);
+            assert.doesNotMatch(h,/href="\/data\/markets\/\d{3}\.json"/,path);
+            descs[path]=h.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/i)?.[1];
+            console.log('LIVE_ROUTE',JSON.stringify({path,status:r.status,canonical,robots,bytes:h.length}));
+          }
+          assert.ok(descs['/fastest-internet']&&descs['/gigabit-internet']);assert.notEqual(descs['/fastest-internet'],descs['/gigabit-internet']);
+          assert.ok(citations.size>0,'No live archive citations found');
+          for(const url of [...citations].slice(0,12)){const r=await fetch(url,{signal:AbortSignal.timeout(30000)});assert.equal(r.status,200,url);const body=await r.json();assert.ok(body&&typeof body==='object');console.log('LIVE_CITATION',url,r.status);}
+          const robots=await fetch(origin+'/robots.txt');assert.equal(robots.status,200);assert.match(await robots.text(),/Disallow: \//);
+          const sitemap=await fetch(origin+'/sitemap.xml');assert.equal(sitemap.status,404);
+          console.log('LIVE_CORRECTIONS_PASS',paths.length,'routes',Math.min(citations.size,12),'source objects');
+          JS
+  domain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Authoritative DNS and public DNS checks
+        run: |
+          for host in findinternetnow.com www.findinternetnow.com; do
+            for resolver in 8.8.8.8 1.1.1.1; do
+              for record in A AAAA CNAME NS; do
+                echo "DNS $host $record @$resolver"
+                dig @"$resolver" "$host" "$record" +time=3 +tries=1 +noall +comments +answer +authority || true
+              done
+            done
+            echo "HTTPS $host"
+            curl -sSL --max-time 20 -D /tmp/headers -o /tmp/body -w '%{http_code} %{url_effective} SSL:%{ssl_verify_result}\n' "https://$host/" || true
+          done
+          echo "Authoritative delegation"
+          dig +trace findinternetnow.com NS +time=3 +tries=1 || true
+          getent ahostsv4 findinternetnow.com
+          getent ahostsv4 www.findinternetnow.com
+          curl -fsSL --max-time 20 https://findinternetnow.com/ -o /dev/null
+          curl -fsSL --max-time 20 https://www.findinternetnow.com/ -o /dev/null
