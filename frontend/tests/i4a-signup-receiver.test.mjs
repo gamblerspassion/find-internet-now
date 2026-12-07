@@ -37,8 +37,11 @@ test('empty, error, HTML, and mismatched receipt responses never show false conf
  }
 });
 
-test('provider-selected request requires an actual plan; guided request may omit it',()=>{
+test('every signup requires an actual provider and plan',()=>{
  assert.equal(signupReceiverPayload({...input,planName:''}),null);
  assert.equal(signupReceiverPayload({...input,planName:'Please recommend a plan'}),null);
- assert.ok(signupReceiverPayload({...input,providerId:'',provider:'',planName:''}));
+ assert.equal(signupReceiverPayload({...input,providerId:'',provider:'',planName:''}),null);
+ assert.equal(signupReceiverPayload({...input,providerId:'__guided__',provider:'Help me choose'}),null);
+ assert.equal(signupReceiverPayload({...input,provider:'Not sure'}),null);
+ assert.equal(signupReceiverPayload({...input,planName:'Help me choose a plan'}),null);
 });

@@ -13,8 +13,9 @@ export function signupReceiverPayload(input){
  if(input.identity_verification_required!==undefined&&input.identity_verification_required!==String(requiresVerification))return null;
  if(requiresVerification?!/^[0-9]{9}$/.test(input.ssn||'')||input.identity_entry_complete!==true:input.ssn!==undefined)return null;
  const lead=makeLead(input,{formType:'signup',receipt:input.order_ref});
- if(brand&&(!lead.plan||/^(please recommend a plan|request a recommendation|select a plan)$/i.test(lead.plan)))return null;
- return {...lead,provider:brand?lead.provider:'Other / Not sure yet',plan:lead.plan,requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:String(requiresVerification),identity_verification_status:requiresVerification?'provided':'not_required',...(requiresVerification?{ssn:input.ssn}:{})};
+ const placeholder=/^(?:__guided__|(?:please\s+)?recommend(?: me)?(?: a)? (?:plan|provider)|request a recommendation|select a (?:plan|provider)|not sure(?: yet)?|other\s*\/\s*not sure yet|help me choose(?: a provider| a plan)?)$/i;
+ if(!brand||placeholder.test(brand)||!lead.provider||placeholder.test(lead.provider)||!lead.plan||placeholder.test(lead.plan))return null;
+ return {...lead,provider:lead.provider,plan:lead.plan,requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:String(requiresVerification),identity_verification_status:requiresVerification?'provided':'not_required',...(requiresVerification?{ssn:input.ssn}:{})};
 }
 
 export function parseSignupAcknowledgement(body,expectedRef){

@@ -49,7 +49,7 @@ export function requestPreferenceChoices(programs=[],offers=[]){
  }
  return [...groups].map(([providerId,names])=>({providerId,providerName:names.join(' / ')}));
 }
-export function canChooseRequestPath(providerId,guided){return Boolean(providerId)||guided===true;}
+export function canChooseRequestPath(providerId){return typeof providerId==='string'&&Boolean(providerId.trim())&&providerId!=='__guided__';}
 /** Retain an explicit plan preference, never the original market's serviceability. */
 export function resolveRequestPlan(plans,planId,preference,providerId){return plans.find(p=>p.planId===planId)||(preference?.providerId===providerId?preference.plan:null)||null;}
-export function requestPlanReady(providerId,guided,plan){return guided===true&&!providerId||Boolean(providerId&&plan?.planId&&plan?.name&&!plan.isDemo);}
+export function requestPlanReady(providerId,guided,plan){return canChooseRequestPath(providerId)&&Boolean(plan?.planId&&plan?.name&&!plan.isDemo);}

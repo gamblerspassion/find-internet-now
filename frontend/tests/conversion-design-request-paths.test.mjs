@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {requestPreferenceChoices, canChooseRequestPath, scopedRequestOffers, requestProgramScope, requestProviderName} from '../src/content/requestOfferScope.mjs';
 import {PARTNER_PROGRAMS} from '../src/data/commercial/partnerCatalog.mjs';
-test('generic requests require a deliberate preference or guided choice',()=>{
+test('generic requests require an actual provider selection',()=>{
  assert.equal(canChooseRequestPath('',false),false);
- assert.equal(canChooseRequestPath('',true),true);
+ assert.equal(canChooseRequestPath('',true),false);
  assert.equal(canChooseRequestPath('att',false),true);
+ assert.equal(canChooseRequestPath('__guided__',true),false);
 });
 test('national preferences never create a local offer or duplicate a local choice',()=>{
  const choices=requestPreferenceChoices(PARTNER_PROGRAMS,[{providerId:'att'}]);
