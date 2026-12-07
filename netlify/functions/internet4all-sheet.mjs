@@ -81,7 +81,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   const session=/^[a-f0-9-]{16,36}$/i.test(rawSession)?rawSession:'';
   const traffic=['organic','paid','referral','direct','unknown'].includes(input.request_traffic_source)?input.request_traffic_source:'unknown';
   // No raw referrer URL, only a short first-touch source label, sanitized for the saved Sheet note.
-  const referredBy=clean(input.request_referral_source,100).replace(/[;\\r\\n\\x00-\\x1f]/g,'')||'Unknown (not recorded)';
+  const referredBy=clean(input.request_referral_source,100).replace(/[;\r\n\x00-\x1f]/g,'')||'Unknown (not recorded)';
   const family=safeLandingFamily(input.request_landing_family);
   return {
     form_type:formType,
