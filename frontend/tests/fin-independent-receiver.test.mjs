@@ -5,8 +5,8 @@ test('approximate geo returns city and region only',()=>{assert.equal(visitorCit
 test('geo timeout or unavailable lookup never prevents order',async()=>{assert.equal(await startVisitorLocation(async()=>{throw Error('unavailable')}),'');assert.equal(await awaitVisitorLocation(null),'');assert.equal(await awaitVisitorLocation(Promise.resolve('Cincinnati, Ohio')),'Cincinnati, Ohio');});
 test('independent mode never falls back and requires matching saved receipt without a receiver secret',async()=>{const lead=makeLead({name:'QA Test',geoLocation:'Cincinnati, Ohio',additionalServices:{mobile:{interested:true}}},{receipt:'FIN-12345678',formType:'contact'});assert.equal(lead.geoLocation,'Cincinnati, Ohio');assert.match(lead.additional_services,/Wireless/);assert.equal(independentReceiverEnabled({FIN_RECEIVER_MODE:'independent'}),true);assert.equal(independentReceiverEnabled({}),false);
  const endpoint='https://script.google.com/macros/s/EXAMPLE/exec';
- let seen;const reply=await submitFinReceiver(lead,{endpoint,fetcher:async(_,o)=>{seen=JSON.parse(o.body);return {ok:true,text:async()=>JSON.stringify({status:'ok',version:'fin-receiver-v1',order_ref:lead.order_ref,sheet_saved:true,internal_email_status:'accepted',customer_email_status:'disabled'})};}});
- assert.equal(reply.statusCode,202);assert.equal(seen.receiver_token,undefined);assert.equal(JSON.parse(reply.body).customer_email_status,'disabled');
+ let seen;const reply=await submitFinReceiver(lead,{endpoint,fetcher:async(_,o)=>{seen=JSON.parse(o.body);return {ok:true,text:async()=>JSON.stringify({status:'ok',version:'fin-receiver-v1',order_ref:lead.order_ref,sheet_saved:true,sheet_row:2,internal_email_status:'accepted',customer_email_status:'disabled'})};}});
+ assert.equal(reply.statusCode,202);assert.equal(JSON.parse(reply.body).sheet_row,2);assert.equal(seen.receiver_token,undefined);assert.equal(JSON.parse(reply.body).customer_email_status,'disabled');
  assert.equal((await submitFinReceiver(lead,{endpoint,fetcher:async()=>({ok:true,text:async()=>JSON.stringify({status:'ok',order_ref:lead.order_ref})})})).statusCode,503);
 });
 
