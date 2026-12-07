@@ -16,6 +16,14 @@ jobs:
         with:
           node-version: '22.16.0'
       - run: npm ci --no-audit --no-fund
+      - name: Inspect exact pinned runtime initialization contract
+        run: |
+          node --input-type=module <<'JS'
+          import {connectLambda,getStore} from '@netlify/blobs';
+          console.log('PINNED_CONNECT_LAMBDA',connectLambda.toString());
+          console.log('PINNED_GET_STORE',getStore.toString());
+          JS
+          grep -n -A 35 -B 8 -E 'function connectLambda|function getClientOptions|function getEnvironment|function setEnvironment' node_modules/@netlify/blobs/dist/*.js | head -180
       - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
       - name: Check pinned Blobs package Lambda initialization and all local request contracts
         run: |
