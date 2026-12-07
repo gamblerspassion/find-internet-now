@@ -52,24 +52,24 @@ test('FIN lead puts a single referral line in existing sheet message without ext
  assert.equal(lead.request_referral_source,undefined);
 });
 
-// Regression: the email price must use the selected plan's displayed monthly price,
-// not an inferred provider-wide price or a standalone fabricated offer.
-test('customer-selected price travels to the Sheet message alongside attribution',()=>{
+// Regression: preserve the price actually displayed to the user.
+test('customer-selected monthly price travels to the Sheet message alongside attribution',()=>{
  const lead=makeLead({name:'Synthetic QA',provider:'AT&T Internet Air',providerId:'att',
   planName:'AT&T Internet Air',plan_price_monthly:'$60/mo',
   request_referral_source:'ChatGPT (referring website)',request_traffic_source:'referral'
  },{receipt:'IA-1234567890ABCDEF1234567890ABCDEF'});
- assert.match(lead.message,/Plan: AT&T Internet Air; Monthly price: \\$60\\/mo; Entry:/);
- assert.match(lead.message,/Referred by: ChatGPT \\(referring website\\)/);
- const noPrice=makeLead({name:'Synthetic QA',provider:'Frontier',providerId:'frontier',planName:'Fiber',plan_price_monthly:'invalid-price'},{receipt:'FIN-12345678'});
- assert.doesNotMatch(noPrice.message,/Monthly price:/);
+ assert.ok(lead.message.includes('Plan: AT&T Internet Air; Monthly price: $60/mo; Entry:'));
+ assert.ok(lead.message.includes('Referred by: ChatGPT (referring website)'));
+ const noPrice=makeLead({name:'Synthetic QA',provider:'Frontier',providerId:'frontier',
+  planName:'Fiber',plan_price_monthly:'invalid-price'},{receipt:'FIN-12345678'});
+ assert.ok(!noPrice.message.includes('Monthly price:'));
 });
-test('DOB caption groups required star; separate install button receives matching input height',async()=>{
+test('DOB caption keeps required asterisk together and installation input aligns',async()=>{
  const fs=await import('node:fs');
  const jsx=fs.readFileSync(new URL('../src/components/checkout/OnlineRequestDialog.jsx',import.meta.url),'utf8');
  const css=fs.readFileSync(new URL('../src/components/checkout/OnlineRequestDialog.css',import.meta.url),'utf8');
- assert.match(jsx,/fin-dob-label-line.*Date of birth/);
- assert.match(jsx,/plan_price_monthly:customerPlanPrice\\(selected\\?\\.priceMonthly\\)/);
- assert.match(css,/\\.fin-dob-label-line/);
- assert.match(css,/\\.fin-request-date-grid>\\.fin-install-picker \\.fin-install-trigger/);
+ assert.ok(jsx.includes('className="fin-dob-label-line"'));
+ assert.ok(jsx.includes('plan_price_monthly:customerPlanPrice(selected?.priceMonthly)'));
+ assert.ok(css.includes('.fin-dob-label-line'));
+ assert.ok(css.includes('.fin-request-date-grid>.fin-install-picker .fin-install-trigger'));
 });
