@@ -253,7 +253,7 @@ export const CURRENT_PARTNER_PRICE_GUIDE = {
         "scope": "legacy Nov. 23 pricing feed; speed not specified, exclude from tier pricing until resolved"
       }
     ]
-  }
+  },
   "verizon-fios": {
     "programId": "verizon-fios",
     "verifiedOn": "2026-11-23",
