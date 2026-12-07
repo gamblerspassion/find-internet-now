@@ -34,6 +34,8 @@ const US_STATES=[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkans
  */
 export function OnlineRequestDialog({open,onOpenChange,provider="",providerId="",city="",state="",zip="",eligibleZips=[],operatorIds=[],offer=null,initialPlanId="",intent="",initialStreet=""}) {
   const [form,setForm]=useState(()=>newForm(city,state,zip,providerId,intent));
+  // Inline validation is intentionally blur-only: never show a completion warning while typing.
+  const [fieldWarnings,setFieldWarnings]=useState({phone:false,dob:false});
   const [additionalServices,setAdditionalServices]=useState(emptyAdditionalServices);
   const [step,setStep]=useState(1);
   const [planPreference,setPlanPreference]=useState(null);
@@ -62,7 +64,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(!open)return;
     const draft=getAddressDraft(zip);
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||initialStreet||"",city:draft?.city||city||"",state:draft?.state||state||""});
-    setPlanPreference(null);reference.current="";confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
+    setPlanPreference(null);setFieldWarnings({phone:false,dob:false});reference.current="";confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent,initialStreet]);
   const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip,previousZip:f.zip,previousState:f.state});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
@@ -200,7 +202,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           <div className="fin-request-name-grid grid gap-3"><label className="block text-sm font-semibold text-ink">First name<input value={form.firstName} onChange={set("firstName")} required maxLength={49} autoComplete="given-name" className={field} data-testid="request-first-name" /></label><label className="block text-sm font-semibold text-ink">Last name<input value={form.lastName} onChange={set("lastName")} required maxLength={50} autoComplete="family-name" className={field} data-testid="request-last-name" /></label></div>
           <div className="fin-request-contact-grid">
             <label className="block text-sm font-semibold text-ink">Email<input type="email" value={form.email} onChange={set("email")} required maxLength={150} autoComplete="email" className={field} data-testid="request-email" /></label>
-            <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={e=>setForm(f=>({...f,phone:formatRequestPhone(e.target.value)}))} required inputMode="tel" maxLength={18} autoComplete="tel-national" placeholder="(___) ___-____" aria-invalid={Boolean(form.phone&&!validRequestPhone(form.phone))} className={field} data-testid="request-phone" />{form.phone&&!validRequestPhone(form.phone)&&<span className="fin-request-field-hint" role="status">Enter a valid 10-digit US phone number.</span>}</label>
+            <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={e=>{setForm(f=>({...f,phone:formatRequestPhone(e.target.value)}));setFieldWarnings(w=>({...w,phone:false}));}} onFocus={()=>setFieldWarnings(w=>({...w,phone:false}))} onBlur={e=>setFieldWarnings(w=>({...w,phone:!!e.currentTarget.value&&!validRequestPhone(e.currentTarget.value)}))} required inputMode="tel" maxLength={18} autoComplete="tel-national" placeholder="(___) ___-____" aria-invalid={fieldWarnings.phone} className={field} data-testid="request-phone" />{fieldWarnings.phone&&<span className="fin-request-field-hint" role="status">Enter a valid 10-digit US phone number.</span>}</label>
           </div>
           <div className="fin-request-address-grid">
             <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
@@ -212,7 +214,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <label className="block text-sm font-semibold text-ink">ZIP<input value={form.zip} onChange={e=>setForm(f=>({...f,zip:e.target.value.replace(/\D/g,"").slice(0,5),planId:planOnLocationEdit(f,f.state,e.target.value.replace(/\D/g,"").slice(0,5)),consent:false}))} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" className={field} data-testid="request-zip" /></label>
           </div>
           <div className="fin-request-date-grid">
-            <div className="fin-request-dob-field" data-testid="request-dob-field"><label htmlFor="fin-request-dob" className="fin-request-date-caption">Date of birth <span aria-hidden="true">*</span></label><input id="fin-request-dob" type="text" inputMode="numeric" autoComplete="bday" placeholder="MM/DD/YYYY" maxLength={10} value={form.dob} onChange={e=>setForm(f=>({...f,dob:formatDobInput(e.target.value)}))} required aria-invalid={Boolean(form.dob&&!validAdultDobInput(form.dob))} className={field} data-testid="request-dob" />{form.dob&&!validAdultDobInput(form.dob)&&<span className="fin-request-field-hint" role="status">Enter a valid date of birth (18 or older).</span>}</div>
+            <div className="fin-request-dob-field" data-testid="request-dob-field"><label htmlFor="fin-request-dob" className="fin-request-date-caption">Date of birth <span aria-hidden="true">*</span></label><input id="fin-request-dob" type="text" inputMode="numeric" autoComplete="bday" placeholder="MM/DD/YYYY" maxLength={10} value={form.dob} onChange={e=>{setForm(f=>({...f,dob:formatDobInput(e.target.value)}));setFieldWarnings(w=>({...w,dob:false}));}} onFocus={()=>setFieldWarnings(w=>({...w,dob:false}))} onBlur={e=>setFieldWarnings(w=>({...w,dob:!!e.currentTarget.value&&!validAdultDobInput(e.currentTarget.value)}))} required aria-invalid={fieldWarnings.dob} className={field} data-testid="request-dob" />{fieldWarnings.dob&&<span className="fin-request-field-hint" role="status">Enter a valid date of birth (18 or older).</span>}</div>
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field} theme={identityStyle}/>
           </div>
           

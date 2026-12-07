@@ -1,0 +1,21 @@
+name: FIN public sitemap and robots HTTP audit (no deploy)
+on:
+  push:
+    branches:
+      - fin-mandatory-identity-dob-qa-2026-12-07
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sitemap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: GET live robots, sitemap, and page indexing directives (read only)
+        run: node scripts/qa/fin-live-sitemap-audit.mjs
