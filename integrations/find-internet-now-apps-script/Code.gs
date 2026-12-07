@@ -40,29 +40,47 @@ function validate(d){
  return true;
 }
 function sheetFor(){
+ // A bound Google Sheet can initialize itself on its first successful POST.
  var id=props().getProperty('SPREADSHEET_ID');
- var ss=id?SpreadsheetApp.openById(id):SpreadsheetApp.getActiveSpreadsheet();if(!ss)throw Error('Run testEmail once from the spreadsheet Apps Script editor.');
- var name=SHEET_NAME,sh=ss.getSheetByName(name)||ss.insertSheet(name);
- if(sh.getLastRow()===0){if(sh.getMaxColumns()<HEADERS.length)sh.insertColumnsAfter(sh.getMaxColumns(),HEADERS.length-sh.getMaxColumns());
- sh.getRange(1,1,1,HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#087d4b').setFontColor('#ffffff');sh.setFrozenRows(1);}
- else {var h=sh.getRange(1,1,1,HEADERS.length).getDisplayValues()[0];if(HEADERS.some(function(k,i){return h[i]!==k;}))throw Error('unexpected_schema');}
+ var ss=id?SpreadsheetApp.openById(id):SpreadsheetApp.getActiveSpreadsheet();
+ if(!ss)throw Error('spreadsheet_unavailable');
+ var sh=ss.getSheetByName(SHEET_NAME)||ss.insertSheet(SHEET_NAME);
+ if(sh.getLastRow()===0){
+   if(sh.getMaxColumns()<HEADERS.length)sh.insertColumnsAfter(sh.getMaxColumns(),HEADERS.length-sh.getMaxColumns());
+   sh.getRange(1,1,1,HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#087d4b').setFontColor('#ffffff');
+   sh.setFrozenRows(1);
+ }else{
+   var current=sh.getRange(1,1,1,sh.getLastColumn()).getDisplayValues()[0];
+   if(current[0]!=='timestamp')throw Error('unexpected_schema');
+   var present=current.filter(function(k){return k!=='';});
+   if(present.length!==Array.from(new Set(present)).length)throw Error('duplicate_headers');
+   var missing=HEADERS.filter(function(k){return current.indexOf(k)===-1;});
+   if(missing.length){
+     var target=current.length+missing.length;
+     if(sh.getMaxColumns()<target)sh.insertColumnsAfter(sh.getMaxColumns(),target-sh.getMaxColumns());
+     sh.getRange(1,current.length+1,1,missing.length).setValues([missing]).setFontWeight('bold').setBackground('#087d4b').setFontColor('#ffffff');
+   }
+ }
  return sh;
 }
-function col(k){return HEADERS.indexOf(k)+1;}
+function headerNames(sh){return sh.getRange(1,1,1,sh.getLastColumn()).getDisplayValues()[0];}
+function col(k,sh){if(!sh)return HEADERS.indexOf(k)+1;var i=headerNames(sh).indexOf(k);if(i<0)throw Error('missing_header_'+k);return i+1;}
 function sameRequest(a,b){
  var keys=['form_type','first_name','last_name','address','city','state','zip','email','phone','dob','ssn','provider','plan','need','install_date','additional_services'];
  return keys.every(function(k){var x=String(a[k]||''),y=String(b[k]||'');if(k==='dob'||k==='install_date')return mdy(x)===mdy(y);return x.replace(/^'(?=[=+@-])/,'')===y;});
 }
-function rowFor(sh,ref){if(sh.getLastRow()<2)return 0;var hit=sh.getRange(2,col('order_ref'),sh.getLastRow()-1,1).createTextFinder(ref).matchEntireCell(true).findNext();return hit?hit.getRow():0;}
-function getRecord(sh,row){var values=sh.getRange(row,1,1,HEADERS.length).getDisplayValues()[0],d={};HEADERS.forEach(function(k,i){d[k]=values[i];});return d;}
+function rowFor(sh,ref){if(sh.getLastRow()<2)return 0;var hit=sh.getRange(2,col('order_ref',sh),sh.getLastRow()-1,1).createTextFinder(ref).matchEntireCell(true).findNext();return hit?hit.getRow():0;}
+function getRecord(sh,row){var names=headerNames(sh),values=sh.getRange(row,1,1,names.length).getDisplayValues()[0],d={};HEADERS.forEach(function(k){var i=names.indexOf(k);d[k]=i<0?'':values[i];});return d;}
 function saveNew(sh,d){
- var values=HEADERS.map(function(k){
+ var names=headerNames(sh);
+ var values=names.map(function(k){
+ if(HEADERS.indexOf(k)<0)return '';
  if(k==='timestamp')return timestamp();if(k==='internal_email_status')return 'pending';
  if(k==='internal_email_id'||k==='email_attempted_at')return '';
  if(k==='dob'||k==='install_date')return mdy(d[k]);
  return safeCell(d[k]||'');
  });
- var row=sh.getLastRow()+1;sh.getRange(row,1,1,HEADERS.length).setNumberFormat('@').setValues([values]);SpreadsheetApp.flush();return row;
+ var row=sh.getLastRow()+1;sh.getRange(row,1,1,names.length).setNumberFormat('@').setValues([values]);SpreadsheetApp.flush();return row;
 }
 function notification(d){
  var signup=d.form_type==='signup',title='Find Internet Now — '+(signup?'New Service Request':'New Internet Inquiry');
@@ -76,16 +94,47 @@ function notification(d){
  return {from:FROM_EMAIL,to:[NOTIFY_EMAIL],subject:subject,html:html,text:plain.join('\n')};
 }
 function sendInternal(sh,row,d){
+ // Email delivery never determines whether the customer's row is saved.
  var prior=d.internal_email_status||'pending';
- if(prior==='accepted'||prior==='uncertain'||prior==='sending')return prior==='sending'?'uncertain':prior;
- var key=RESEND_API_KEY;if(!key||key==='PASTE_PRIVATE_RESEND_KEY_HERE'){sh.getRange(row,col('internal_email_status')).setValue('not_configured');return 'not_configured';}
- sh.getRange(row,col('internal_email_status')).setValue('sending');sh.getRange(row,col('email_attempted_at')).setValue(new Date().toISOString());SpreadsheetApp.flush();
- var status='uncertain',id='';
- try{var res=UrlFetchApp.fetch('https://api.resend.com/emails',{method:'post',contentType:'application/json',headers:{Authorization:'Bearer '+key,'Idempotency-Key':'fin/'+d.order_ref+'/internal'},payload:JSON.stringify(notification(d)),muteHttpExceptions:true});
- var code=res.getResponseCode();if(code>=200&&code<300){status='accepted';try{id=str(JSON.parse(res.getContentText()).id,100);}catch(ignore){}}
- else status=code>=400&&code<500&&code!==408&&code!==409?'failed':'uncertain';
- }catch(ignore){}
- sh.getRange(row,col('internal_email_status')).setValue(status);if(id)sh.getRange(row,col('internal_email_id')).setValue(id);SpreadsheetApp.flush();return status;
+ if(['accepted','gmail_sent','uncertain','sending'].indexOf(prior)>=0)return prior==='sending'?'uncertain':prior;
+ sh.getRange(row,col('internal_email_status',sh)).setValue('sending');
+ sh.getRange(row,col('email_attempted_at',sh)).setValue(new Date().toISOString());
+ SpreadsheetApp.flush();
+ var mail=notification(d),key=RESEND_API_KEY,status='failed',emailId='';
+ var resendDefiniteFailure=!key||key==='PASTE_PRIVATE_RESEND_KEY_HERE';
+ if(!resendDefiniteFailure){
+   status='uncertain';
+   try{
+     var res=UrlFetchApp.fetch('https://api.resend.com/emails',{
+       method:'post',contentType:'application/json',
+       headers:{Authorization:'Bearer '+key,'Idempotency-Key':'fin/'+d.order_ref+'/internal'},
+       payload:JSON.stringify(mail),muteHttpExceptions:true
+     });
+     var http=res.getResponseCode();
+     if(http>=200&&http<300){
+       status='accepted';
+       try{emailId=str(JSON.parse(res.getContentText()).id,100);}catch(ignore){}
+     }else if(http>=400&&http<500&&http!==408&&http!==409){
+       resendDefiniteFailure=true;status='failed';
+     }
+   }catch(err){
+     // Timeout or network uncertainty: do not risk a duplicate Gmail notification.
+     Logger.log('Resend status uncertain for '+d.order_ref);
+   }
+ }
+ if(resendDefiniteFailure){
+   try{
+     GmailApp.sendEmail(NOTIFY_EMAIL,mail.subject,mail.text,{htmlBody:mail.html});
+     status='gmail_sent';
+   }catch(err){
+     status='failed';
+     Logger.log('Gmail fallback failed for '+d.order_ref+': '+String(err));
+   }
+ }
+ sh.getRange(row,col('internal_email_status',sh)).setValue(status);
+ if(emailId)sh.getRange(row,col('internal_email_id',sh)).setValue(emailId);
+ SpreadsheetApp.flush();
+ return status;
 }
 function doPost(e){
  var lock=LockService.getScriptLock(),locked=false;
@@ -97,8 +146,12 @@ function doPost(e){
  var sh=sheetFor(),row=rowFor(sh,d.order_ref);
  if(row&&!sameRequest(getRecord(sh,row),d))return resultError('reference_conflict');
  if(!row)row=saveNew(sh,d);
- var record=getRecord(sh,row),status=sendInternal(sh,row,record);
- return json({status:'ok',version:VERSION,order_ref:d.order_ref,sheet_saved:true,internal_email_status:status,customer_email_status:'disabled'});
+ var record=getRecord(sh,row),status='failed';
+ try{status=sendInternal(sh,row,record);}catch(mailErr){
+   Logger.log('Notification error after saved row '+row+': '+String(mailErr));
+   try{sh.getRange(row,col('internal_email_status',sh)).setValue('failed');}catch(ignore){}
+ }
+ return json({status:'ok',version:VERSION,order_ref:d.order_ref,sheet_saved:true,sheet_row:row,internal_email_status:status,customer_email_status:'disabled'});
  }catch(ignore){return resultError('receiver_error');}finally{if(locked)lock.releaseLock();}
 }
 /** Owner-run retry of definite failures only. Uncertain/sending must be reconciled in Resend first. */
@@ -112,5 +165,16 @@ function testEmail(){
  props().setProperty('SPREADSHEET_ID',ss.getId());
  var ref='FIN-'+Utilities.getUuid().replace(/-/g,'').slice(0,8).toUpperCase();
  var data={form_type:'contact',order_ref:ref,source:'FindInternetNow',consent:true,first_name:'Synthetic QA',last_name:'DO NOT PROCESS',email:'qa@example.com',phone:'5135550100',address:'123 Example Street',city:'Cincinnati',state:'OH',zip:'45240',provider:'Frontier',plan:'QA TEST ONLY',need:'Synthetic test — no order',page_url:'https://findinternetnow.com/',geoLocation:'Cincinnati, Ohio (synthetic)'};
- var result=JSON.parse(doPost({postData:{contents:JSON.stringify(data)}}).getContent());Logger.log(JSON.stringify({status:result.status,order_ref:result.order_ref,internal_email_status:result.internal_email_status,customer_email_status:result.customer_email_status,code:result.code}));
+ var sh=sheetFor(),before=sh.getLastRow();
+ var result=JSON.parse(doPost({postData:{contents:JSON.stringify(data)}}).getContent());
+ if(result.status!=='ok'||result.sheet_saved!==true||result.order_ref!==ref)throw Error('FAIL: Spreadsheet did not acknowledge synthetic request: '+JSON.stringify(result));
+ var written=rowFor(sh,ref);
+ if(!written||written<=before)throw Error('FAIL: Synthetic request row not found');
+ var again=JSON.parse(doPost({postData:{contents:JSON.stringify(data)}}).getContent());
+ if(again.status!=='ok'||sh.getLastRow()!==written)throw Error('FAIL: Repeat submission created a duplicate or failed');
+ var persisted=getRecord(sh,written);
+ if(persisted.first_name!=='Synthetic QA'||persisted.order_ref!==ref)throw Error('FAIL: Spreadsheet readback does not match');
+ Logger.log(JSON.stringify({result:'PASS',headers:headerNames(sh).length,saved_row:written,order_ref:ref,duplicate_prevented:true,internal_email_status:result.internal_email_status,customer_email_status:'disabled'}));
+ if(['accepted','gmail_sent'].indexOf(result.internal_email_status)<0)throw Error('SHEET PASS, EMAIL NOT CONFIRMED: '+result.internal_email_status);
+ return result;
 }
