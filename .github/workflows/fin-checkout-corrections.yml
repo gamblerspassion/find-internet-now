@@ -1,0 +1,30 @@
+name: FIN checkout correction verification
+on:
+  push:
+    branches: [fin-checkout-corrections-2026-12-07]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CI: 'false'
+      GENERATE_SOURCEMAP: 'false'
+      REACT_APP_SITE_URL: https://findinternetnow.com
+      REACT_APP_SEO_INDEX_MODE: staging
+      REACT_APP_MARKET_DATA_BASE_URL: https://find-internet-now-public-data.gamblerspassion.workers.dev/data
+      FIN_PUBLIC_DATA_ORIGIN: https://find-internet-now-public-data.gamblerspassion.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm ci --no-audit --no-fund
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm --prefix frontend run build:shopping-index
+      - run: npm --prefix frontend test
+      - run: npm test
+      - run: npm --prefix frontend run build:national

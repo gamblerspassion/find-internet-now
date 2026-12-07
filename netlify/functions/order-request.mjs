@@ -2,6 +2,7 @@
  * This endpoint never creates a carrier order and never modifies Apps Script.
  */
 import {response,clean,emailOK,phoneOK,exactZip,exactState,safeContactFields,validateSource,ref,makeLead,submitToExistingInternet4allSheet} from './internet4all-sheet.mjs';
+import {validRequestPhone,validInstallDate,validIsoDate,requestToday} from '../../frontend/src/content/requestContactFields.mjs';
 import {coalesceLead} from './lead-dedup.mjs';
 // Provider-native abuse limit; staging must verify its enforcement on both routed URLs.
 export const config={rateLimit:{windowLimit:12,windowSize:60,aggregateBy:['ip','domain']}};
@@ -11,8 +12,10 @@ export async function handler(event) {
   if(!input || typeof input!=='object' || Array.isArray(input))return response(400,{status:'error',message:'Invalid request.'});
   if(input.website||!safeContactFields(input))return response(400,{status:'error',message:'Request could not be processed.'});
   const name=clean(input.name,100),email=clean(input.email,150),phone=clean(input.phone,25),street=clean(input.street,200),city=clean(input.city,100),state=clean(input.state,2).toUpperCase(),zip=clean(input.zip,5);
-  if(name.length<2||!emailOK(email)||!phoneOK(phone)||street.length<5||city.length<2||!exactState(input.state)||!exactZip(input.zip)||input.consent!==true)
+  if(name.length<2||!emailOK(email)||!validRequestPhone(phone)||street.length<5||city.length<2||!exactState(input.state)||!exactZip(input.zip)||input.consent!==true)
     return response(400,{status:'error',message:'Enter your name, email, phone, full service address, and consent.'});
+  const dob=clean(input.dob,20),install=clean(input.install_date||input.installDate,25);
+  if(dob&&(!validIsoDate(dob)||dob>requestToday()||dob<'1900-01-01')||install&&!validInstallDate(install))return response(400,{status:'error',message:'Enter a valid birth date and choose an installation date within the available window.'});
   const receipt=ref();
   const lead=makeLead(input,{formType:'signup',receipt});
   return coalesceLead(event,lead,async()=>{
