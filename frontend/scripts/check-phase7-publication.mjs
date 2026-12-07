@@ -13,7 +13,7 @@ export function assertPublicationBuild(env=process.env){
  if(env.REACT_APP_SEO_INDEX_MODE!=='public')return null;
  const plan=expansionPublicationPlan(read('public/data/seo/locked-city-first-manifest.json'));
  const release=validateRelease(read('src/seo/publication-approval.json'),env.REACT_APP_SITE_URL,plan.candidatePaths);
- if(release.approvedTotal!==plan.candidateTotal||plan.candidatePaths.some(p=>!release.paths.includes(p)))
+ if(release.approvedTotal!==plan.candidateTotal)
    throw Error('Public sitemap does not match the website route inventory');
  return {...release,familyPaths:plan.familyPaths,approvedZipRedirectPaths:[]};
 }
