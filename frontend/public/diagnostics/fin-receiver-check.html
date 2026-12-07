@@ -26,7 +26,7 @@ pre{background:#13273b;color:#e9f3ff;padding:15px;border-radius:10px;white-space
 <main>
 <h1>Find Internet Now — Receiver Verification</h1>
 <p class="muted">Standalone, same-origin QA page. Does not place a carrier order. Requires the updated FIN Apps Script and Netlify function on a <strong>non-production preview</strong>.</p>
-<p class="notice"><strong>Real test, synthetic information.</strong> This sends a marked QA submission into the configured Google Sheet and triggers an internal notification attempt. Do not enter real customer information. The email provider's acceptance is not proof of inbox delivery.</p>
+<p class="notice"><strong>Real test, synthetic information.</strong> This sends a marked QA submission into the configured Google Sheet and triggers internal and customer notification attempts (both directed to the owner QA mailbox). Do not enter real customer information. The email provider's acceptance is not proof of inbox delivery.</p>
 <div class="controls">
 <label>Test provider
 <select id="provider"><option value="frontier">Frontier — no identity requirement</option><option value="spectrum">Spectrum — mandatory identity requirement</option></select>
@@ -43,6 +43,7 @@ pre{background:#13273b;color:#e9f3ff;padding:15px;border-radius:10px;white-space
 <div class="card"><small>HTTP + application status</small><strong id="api" class="pending">Not run</strong></div>
 <div class="card"><small>Matching receipt and saved row</small><strong id="sheet" class="pending">Not run</strong></div>
 <div class="card"><small>Internal email handoff</small><strong id="email" class="pending">Not run</strong></div>
+<div class="card"><small>Customer confirmation handoff</small><strong id="customer" class="pending">Not run</strong></div>
 <div class="card"><small>Duplicate prevention</small><strong id="duplicate" class="pending">Not run</strong></div>
 </div>
 <h2>Diagnostic output</h2>
@@ -63,7 +64,7 @@ function payload(){
  const body={
   form_type:'signup',order_ref:makeReference(),source:'FindInternetNow',site_source:'FindInternetNow',
   name:'Synthetic QA DO NOT PROCESS',firstName:'Synthetic QA',lastName:'DO NOT PROCESS',
-  email:'qa@example.com',phone:'5135550100',street:'123 Example Street',unit:'',
+  email:'gamblerspassion@gmail.com',phone:'5135550100',street:'123 Example Street',unit:'',
   city:'Cincinnati',state:'OH',zip:'45240',dob:'1990-01-01',install_date:'',
   provider,providerId,request_program_id:providerId,planName:spectrum?'QA Internet Advantage 100':'QA Fiber',
   need:'Synthetic test — do not process',consent:true,website:'',
@@ -91,13 +92,16 @@ async function request(replay=false){
   const mail=String(data.internal_email_status||'unavailable');
   const mailOK=['accepted','gmail_sent'].includes(mail);
   mark('email',mailOK?'ACCEPTED: '+mail:'NOT CONFIRMED: '+mail,mailOK);
+  const customer=String(data.customer_email_status||'unavailable');
+  const customerOK=['accepted','gmail_sent'].includes(customer);
+  mark('customer',customerOK?'ACCEPTED: '+customer:'NOT CONFIRMED: '+customer,customerOK);
   if(replay){
     const same=valid&&data.sheet_row===savedRow;
     mark('duplicate',same?'PASS: same row '+savedRow:'FAIL: row changed or request failed',same);
   }else if(valid){savedRow=data.sheet_row;$('replay').disabled=false;}
-  output.textContent=JSON.stringify({http:response.status,status:data.status,receiptMatches:data.receipt===savedPayload.order_ref,savedRow:data.sheet_row??null,savedConfirmed:data.sheet_write_confirmed===true,email:mail,duplicateTest:replay?'replayed':'not yet'},null,2);
+  output.textContent=JSON.stringify({http:response.status,status:data.status,receiptMatches:data.receipt===savedPayload.order_ref,savedRow:data.sheet_row??null,savedConfirmed:data.sheet_write_confirmed===true,email:mail,customerEmail:customer,duplicateTest:replay?'replayed':'not yet'},null,2);
  }catch(error){
-  mark('api','ERROR',false);mark('sheet','NOT CONFIRMED',false);mark('email','NOT CONFIRMED',false);
+  mark('api','ERROR',false);mark('sheet','NOT CONFIRMED',false);mark('email','NOT CONFIRMED',false);mark('customer','NOT CONFIRMED',false);
   output.textContent=String(error.message||error);
  }finally{running=false;$('run').disabled=false;if(savedRow!==null)$('replay').disabled=false;}
 }
