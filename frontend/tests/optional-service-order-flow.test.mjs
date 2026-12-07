@@ -16,7 +16,7 @@ const event=input=>({httpMethod:'POST',headers:{origin:'https://findinternetnow.
 
 test('internet-only lead sends without any companion services',()=>{
  const lead=makeLead(base,{receipt:'FIN-EXAM1234'});
- assert.doesNotMatch(lead.message,/Additional opt-in services/);
+ assert.doesNotMatch(lead.message,/Additional opt-in services/);assert.doesNotMatch(lead.message,/Session:|Device:|Plan ID:|Map assisted:/);
  assert.deepEqual(selectedAdditionalServices(undefined),[]);
  assert.deepEqual(selectedAdditionalServices(add(false,false)),[]);
 });

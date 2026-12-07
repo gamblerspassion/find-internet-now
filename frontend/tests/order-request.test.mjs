@@ -77,7 +77,7 @@ test('malformed ZIP or state cannot become a valid order; empty acknowledgement 
   for(const input of [{zip:'752019'},{zip:'75201abc'},{state:'TXbad'},{state:'XX'}])assert.equal((await parse(order,event({...data,...input}))).code,400);
   assert.equal(calls,0);
   assert.equal((await parse(order,event())).code,503);assert.equal(calls,1);
-  assert.match(makeLead(data,{receipt:'FIN-TEST1234'}).message,/Plan ID: fiber-500/);
+  assert.doesNotMatch(makeLead(data,{receipt:'FIN-TEST1234'}).message,/Plan ID|Session:|Traffic:|Compared:|Map assisted:/);
  }finally{globalThis.fetch=old;if(prev===undefined)delete process.env.FIN_INTERNET4ALL_WEBHOOK_URL;else process.env.FIN_INTERNET4ALL_WEBHOOK_URL=prev;}
 });
 test('concurrent and sequential repeats use the same receiver reference and write only one row',async()=>{

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {signupReceiverPayload,submitSignupReceiver} from '../../netlify/functions/i4a-signup-receiver.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {signupReceiverPayload,submitSignupReceiver,parseSignupAcknowledgement} from '../../netlify/functions/i4a-signup-receiver.mjs';
 const ref='IA-1234567890ABCDEF1234567890ABCDEF';
 const input={order_ref:ref,name:'Example Test',dob:'1990-01-01',email:'test@example.com',phone:'5135550100',street:'Example Street',city:'Cincinnati',state:'OH',zip:'45240',provider:'Frontier',providerId:'frontier',planName:'Fiber',consent:true};
 const endpoint='https://script.google.com/macros/s/TEST_ONLY/exec';
@@ -22,4 +22,17 @@ test('receiver requires exact acknowledgement and reports internal/customer mail
  }});
  assert.equal(count,1);assert.equal(result.statusCode,202);const ack=JSON.parse(result.body);assert.equal(ack.internal_email_status,'accepted');assert.equal(ack.customer_email_status,'accepted');
 });
-test('unknown or mismatched receipt cannot show success',async()=>{for(const value of [{ok:true},{status:'ok',version:'i4a-safe-v2',order_ref:'wrong'}]){const r=await submitSignupReceiver(signupReceiverPayload(input),{endpoint,fetcher:async()=>({ok:true,json:async()=>value})});assert.equal(r.statusCode,503);assert.equal(JSON.parse(r.body).receipt,ref);}});
+test('unknown or mismatched receipt cannot show success',async()=>{for(const value of [{}, {status:'ok',version:'i4a-safe-v2',order_ref:'wrong'}]){const r=await submitSignupReceiver(signupReceiverPayload(input),{endpoint,fetcher:async()=>({ok:true,json:async()=>value})});assert.equal(r.statusCode,503);assert.equal(JSON.parse(r.body).receipt,ref);}});
+
+test('legacy positive receiver acknowledgements correctly advance to confirmation',async()=>{
+ const lead=signupReceiverPayload(input);
+ for(const body of ['{"status":"ok"}','{"status":"success"}','{"success":true}','{"ok":true}','OK']){
+  const r=await submitSignupReceiver(lead,{endpoint,fetcher:async()=>({ok:true,text:async()=>body})});
+  assert.equal(r.statusCode,202,body);assert.equal(JSON.parse(r.body).receipt,lead.order_ref);
+ }
+});
+test('empty, error, HTML, and mismatched receipt responses never show false confirmation',()=>{
+ for(const body of ['', '<html>Sign in</html>', '{"status":"error"}','{"status":"ok","order_ref":"OTHER"}','{"status":"ok","version":"i4a-safe-v2"}','{}','{"success":false}']){
+  assert.equal(parseSignupAcknowledgement(body,ref).acknowledged,false,body);
+ }
+});

@@ -100,6 +100,12 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const palette=branded?providerProfilePresentation(selectedProviderId).style:{};
   const brandAction=selectedProviderId==="att"?"#74d7ed":selectedProviderId==="metronet"?"#d60069":selectedProviderId==="spectrum"?"#176cc4":palette["--fin-brand-deep"]||"#176cc4";
   const brandInk=selectedProviderId==="att"?"#102b3b":"#fff";
+  const identityPalette=providerProfilePresentation(selectedProviderId).style;
+  const identityStyle={
+   "--fin-identity-accent":identityPalette["--fin-brand"]||brandAction,
+   "--fin-identity-surface":identityPalette["--fin-profile-surface"]||"#172c3e",
+   "--fin-identity-ink":(["att","brightspeed"].includes(selectedProviderId)?"#10283e":"#fff"),
+  };
   const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;if(step===2&&identityRequired&&!identityComplete){setIdentityOpen(true);return;}setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
@@ -190,20 +196,20 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
             <label className="block text-sm font-semibold text-ink">Phone<input type="tel" value={form.phone} onChange={e=>setForm(f=>({...f,phone:formatRequestPhone(e.target.value)}))} required inputMode="tel" maxLength={18} autoComplete="tel-national" placeholder="(513) 555-0123" aria-invalid={Boolean(form.phone&&!validRequestPhone(form.phone))} className={field} data-testid="request-phone" />{form.phone&&!validRequestPhone(form.phone)&&<span className="fin-request-field-hint" role="status">Enter a valid 10-digit US phone number.</span>}</label>
           </div>
           <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3">
             <label className="block text-sm font-semibold text-ink">Apartment / unit<input value={form.unit} onChange={set("unit")} maxLength={50} autoComplete="address-line2" className={field} /></label>
-            <label className="block text-sm font-semibold text-ink">ZIP<input value={form.zip} onChange={e=>setForm(f=>({...f,zip:e.target.value.replace(/\D/g,"").slice(0,5),planId:planOnLocationEdit(f,f.state,e.target.value.replace(/\D/g,"").slice(0,5)),consent:false}))} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" className={field} data-testid="request-zip" /></label>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="block text-sm font-semibold text-ink">City<input value={form.city} onChange={set("city")} required maxLength={100} autoComplete="address-level2" className={field} /></label>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <label className="block text-sm font-semibold text-ink sm:col-span-2">City<input value={form.city} onChange={set("city")} required maxLength={100} autoComplete="address-level2" className={field} /></label>
             <label className="block text-sm font-semibold text-ink">State<input value={form.state} onChange={e=>setForm(f=>({...f,state:e.target.value.toUpperCase().slice(0,2),planId:planOnLocationEdit(f,e.target.value.toUpperCase().slice(0,2)),consent:false}))} required pattern="[A-Za-z]{2}" maxLength={2} autoComplete="address-level1" className={field} /></label>
+            <label className="block text-sm font-semibold text-ink">ZIP<input value={form.zip} onChange={e=>setForm(f=>({...f,zip:e.target.value.replace(/\D/g,"").slice(0,5),planId:planOnLocationEdit(f,f.state,e.target.value.replace(/\D/g,"").slice(0,5)),consent:false}))} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" className={field} data-testid="request-zip" /></label>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold text-ink">Date of birth <span aria-hidden="true">*</span><input type="text" inputMode="numeric" autoComplete="bday" placeholder="MM/DD/YYYY" maxLength={10} value={form.dob} onChange={e=>setForm(f=>({...f,dob:formatDobInput(e.target.value)}))} required aria-invalid={Boolean(form.dob&&!validAdultDobInput(form.dob))} className={field} data-testid="request-dob" />{form.dob&&!validAdultDobInput(form.dob)&&<span className="fin-request-field-hint" role="status">Enter a valid date of birth (18 or older).</span>}</label>
             <PreferredInstallDate value={form.installDate} onChange={value=>setForm(f=>({...f,installDate:value,consent:false}))} fieldClass={field}/>
           </div>
           
-          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity details" data-testid="request-identity-step"><strong>Identity details <span aria-hidden="true">*</span></strong><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);}}/></section>}
+          {identityRequired&&<section className="fin-request-verification-note" aria-label="Identity details" data-testid="request-identity-step"><strong>Identity details <span aria-hidden="true">*</span></strong><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} identityStyle={identityStyle} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);}}/></section>}
           {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
@@ -231,7 +237,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         <div className="fin-request-actions flex gap-2">
           {step>1&&<button type="button" className="fin-btn-secondary fin-request-back flex min-h-11 items-center gap-1 px-4" onClick={back} disabled={busy}><ArrowLeft className="h-4 w-4"/> Back</button>}
           {step<3?<button type="button" onClick={next} disabled={(step===1&&!canChooseRequestPath(selectedProviderId,guided))||(step===2&&!completeContact)} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-next">{step===1?"Continue":"Review request"}<ArrowRight className="h-4 w-4"/></button>
-            :<button type="submit" disabled={busy||!form.consent||!completeContact} className="fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2" data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
+            :<button type="submit" disabled={busy||!form.consent||!completeContact||Boolean(identityRequired&&!identityComplete)} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${!busy&&form.consent&&completeContact&&(!identityRequired||identityComplete)?" fin-request-submit-ready":""}`} data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
         </div>
         {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-request-external flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
         {step===3&&<p className="text-xs text-dim">Plans and prices vary by address.</p>}

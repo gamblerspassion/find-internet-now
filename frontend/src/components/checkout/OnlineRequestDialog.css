@@ -237,3 +237,21 @@
 .fin-identity-trigger{display:flex;align-items:center;gap:8px}.fin-identity-modal{max-width:min(92vw,400px);border:1px solid #7890a6;border-radius:14px;background:#172c3e;color:#f4f8fc;padding:24px;gap:16px;z-index:60}.fin-identity-modal [data-state]{color:inherit}.fin-identity-modal p{color:#d7e4ef}.fin-identity-lock{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#c2f3d7;color:#07532f;margin-bottom:10px}.fin-identity-provider{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px;background:#a8f1d4;color:#102d26;border-radius:7px;font-weight:700;text-align:center}.fin-identity-cancel{min-height:42px;text-decoration:underline;color:#d7e4ef}
 
 .fin-identity-entry-label{display:block;font-weight:700;font-size:14px}.fin-identity-entry-label input{width:100%;min-height:46px;background:#24394e;color:#f7faff;border:1px solid #7890a6;border-radius:6px;padding:10px 12px;font-size:18px;letter-spacing:.06em}.fin-identity-preview-note{font-size:12px;color:#d7e4ef}.fin-identity-modal .fin-identity-provider:disabled{opacity:.55;cursor:not-allowed}
+
+/* Provider-colored identity verification, including the portaled modal. */
+.fin-identity-trigger{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 13px;min-height:62px;border:1px solid var(--fin-identity-accent,#12846b);border-radius:12px;background:color-mix(in srgb,var(--fin-identity-accent,#12846b) 12%,#13283d);color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fin-identity-accent,#12846b) 24%,transparent);transition:border-color .16s,box-shadow .16s,transform .16s}
+.fin-identity-trigger:hover{border-color:var(--fin-identity-accent,#12846b);box-shadow:0 0 0 2px color-mix(in srgb,var(--fin-identity-accent,#12846b) 22%,transparent);transform:translateY(-1px)}
+.fin-identity-trigger-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;background:var(--fin-identity-accent,#12846b);color:var(--fin-identity-ink,#fff);border-radius:11px}
+.fin-identity-trigger-copy{display:flex;flex:1;flex-direction:column;gap:2px;line-height:1.25;min-width:0}
+.fin-identity-trigger-copy strong{font-size:14px;font-weight:800;color:#fff}
+.fin-identity-trigger-copy small{font-size:12px;color:#cbd9e5;font-weight:500}
+.fin-identity-trigger-arrow{font-size:23px;line-height:1;color:var(--fin-identity-accent,#a8f1d4);font-weight:700}
+.fin-identity-modal{border:2px solid var(--fin-identity-accent,#12846b);background:var(--fin-identity-surface,#172c3e);box-shadow:0 22px 75px #0009}
+.fin-identity-modal .fin-identity-lock{background:var(--fin-identity-accent,#12846b);color:var(--fin-identity-ink,#fff)}
+.fin-identity-modal .fin-identity-provider{background:var(--fin-identity-accent,#12846b);color:var(--fin-identity-ink,#fff);border:1px solid var(--fin-identity-accent,#12846b);border-radius:10px}
+.fin-identity-modal .fin-identity-provider:not(:disabled):hover{filter:brightness(1.13)}
+.fin-identity-modal .fin-identity-entry-label input:focus-visible{outline:2px solid var(--fin-identity-accent,#12846b);outline-offset:2px}
+.fin-request-dialog .fin-request-actions .fin-btn-primary.fin-request-submit-ready:not(:disabled),
+.fin-request-dialog.fin-request-branded .fin-request-actions .fin-btn-primary.fin-request-submit-ready:not(:disabled){background:#0a965c!important;border-color:#0a965c!important;color:#fff!important;box-shadow:0 5px 15px #0a965c40!important;font-weight:800}
+.fin-request-dialog .fin-request-actions .fin-btn-primary.fin-request-submit-ready:not(:disabled):hover{background:#08774a!important;border-color:#08774a!important}
+@media(max-width:639px){.fin-identity-trigger{min-height:60px;padding:10px 12px;gap:9px}.fin-identity-modal{padding:18px;max-width:calc(100vw - 20px)}}
