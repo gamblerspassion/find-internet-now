@@ -20,8 +20,8 @@ export async function submitFinReceiver(lead,{endpoint=process.env.FIN_LEAD_WEBH
  const result=await fetcher(url.href,{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:JSON.stringify(lead),redirect:'follow',signal:AbortSignal.timeout(25000)});
  verdict=classifyReceiverResponse(result.status??(result.ok?200:500),await result.text());
  if(verdict.category==='fin_ack'){const ack=verdict.ack;
- if(ack.order_ref===lead.order_ref&&ack.sheet_saved===true&&Number.isInteger(ack.sheet_row)&&ack.sheet_row>=2&&ack.customer_email_status==='disabled'){
- return response(202,{status:lead.form_type==='signup'?'request_received':'received',receipt:lead.order_ref,sheet_row:ack.sheet_row,order_status:'not_placed',destination:'find_internet_now_sheet',sheet_acknowledged:true,sheet_write_confirmed:true,internal_email_status:ack.internal_email_status||null,customer_email_status:'disabled'});
+ if(ack.order_ref===lead.order_ref&&ack.sheet_saved===true&&Number.isInteger(ack.sheet_row)&&ack.sheet_row>=2&&['accepted','gmail_sent','uncertain','failed','not_applicable'].includes(ack.customer_email_status)){
+ return response(202,{status:lead.form_type==='signup'?'request_received':'received',receipt:lead.order_ref,sheet_row:ack.sheet_row,order_status:'not_placed',destination:'find_internet_now_sheet',sheet_acknowledged:true,sheet_write_confirmed:true,internal_email_status:ack.internal_email_status||null,customer_email_status:ack.customer_email_status});
  }
  verdict={category:'ack_receipt_or_save_mismatch',httpStatus:verdict.httpStatus};
  }
