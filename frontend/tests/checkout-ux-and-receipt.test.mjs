@@ -10,7 +10,7 @@ test('checkout location fields present City and State before ZIP and final valid
 });
 test('identity trigger and popup inherit selected provider colors',()=>{
  const form=src('components/checkout/OnlineRequestDialog.jsx'),modal=src('components/checkout/IdentityEntryPreview.jsx'),css=src('components/checkout/OnlineRequestDialog.css');
- assert.ok(form.includes('identityStyle={identityStyle}'));assert.ok(modal.includes('className="fin-identity-modal" style={identityStyle}'));
+ assert.ok(form.includes('identityStyle={identityStyle}'));assert.ok(modal.includes('className="fin-identity-modal fin-identity-viewport"'));assert.ok(modal.includes("...identityStyle,...viewport"));
  assert.ok(modal.includes('fin-identity-bar'));assert.ok(css.includes('--fin-identity-accent'));
  assert.ok(modal.includes('Identity Verification'));
 });
@@ -27,4 +27,11 @@ test('approved v4 form layout, native state select and floating date picker',()=
  assert.ok(form.includes('US_STATES.map'));assert.ok(form.includes('data-testid="request-state"'));
  assert.ok(date.includes('<Popover.Portal>'));assert.ok(date.includes('side="top"'));assert.ok(date.includes('avoidCollisions={true}'));
  assert.ok(modal.includes('fin-identity-bar'));assert.ok(css.includes('background:#d5b569!important'));assert.ok(css.includes('min-height:32px'));
+});
+
+test('mobile refinement prevents keyboard auto-open, keeps valid selected plan, and shows all ready actions green',()=>{
+ const f=src('components/checkout/OnlineRequestDialog.jsx'),m=src('components/checkout/IdentityEntryPreview.jsx'),c=src('components/checkout/OnlineRequestDialog.css');
+ assert.ok(f.includes('resolveRequestPlan(plans,form.planId,planPreference,selectedProviderId)'));
+ assert.ok(f.includes('step===1&&stepOneReady'));assert.ok(!f.includes('Please recommend a plan'));assert.ok(!f.includes('(masked)'));assert.ok(!f.includes('(opt.)'));
+ assert.ok(m.includes('window.visualViewport'));assert.ok(m.includes('onOpenAutoFocus'));assert.ok(c.includes('background:#baf0d1!important'));assert.ok(f.includes('fin-success-done'));assert.ok(f.includes('fin-review-refined'));
 });

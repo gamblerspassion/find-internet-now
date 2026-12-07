@@ -36,3 +36,9 @@ test('empty, error, HTML, and mismatched receipt responses never show false conf
   assert.equal(parseSignupAcknowledgement(body,ref).acknowledged,false,body);
  }
 });
+
+test('provider-selected request requires an actual plan; guided request may omit it',()=>{
+ assert.equal(signupReceiverPayload({...input,planName:''}),null);
+ assert.equal(signupReceiverPayload({...input,planName:'Please recommend a plan'}),null);
+ assert.ok(signupReceiverPayload({...input,providerId:'',provider:'',planName:''}));
+});

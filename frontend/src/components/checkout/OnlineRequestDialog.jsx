@@ -14,7 +14,7 @@ import { shopEvent, currentShopAttribution, currentShopSession } from "@/analyti
 import { getAddressDraft, forgetAddressDraft } from "@/data/client/addressDraft.mjs";
 import { getProviderPlanExamples, checkoutRequestPlans, appendVerifiedCheckoutTiers } from "@/content/providerPlans.mjs";
 import { PARTNER_PROGRAMS } from "@/data/commercial/partnerCatalog.mjs";
-import { requestPreferenceChoices, canChooseRequestPath, scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope } from "@/content/requestOfferScope.mjs";
+import { requestPreferenceChoices, canChooseRequestPath, scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope, resolveRequestPlan, requestPlanReady } from "@/content/requestOfferScope.mjs";
 import { needForIntent } from "@/content/requestIntent.mjs";
 import { customerPlanTerms, customerPlanPrice } from "@/content/customerPlanPresentation.mjs";
 import PreferredInstallDate from "./PreferredInstallDate";
@@ -35,6 +35,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const [form,setForm]=useState(()=>newForm(city,state,zip,providerId,intent));
   const [additionalServices,setAdditionalServices]=useState(emptyAdditionalServices);
   const [step,setStep]=useState(1);
+  const [planPreference,setPlanPreference]=useState(null);
   const [editProvider,setEditProvider]=useState(false);
   const [guided,setGuided]=useState(Boolean(initialGuided&&!providerId));
   const [busy,setBusy]=useState(false);
@@ -59,7 +60,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   useEffect(()=>{if(!open)return;
     const draft=getAddressDraft(zip);
     setForm({...newForm(city,state,zip,providerId,intent),planId:initialPlanId||"",street:draft?.street||initialStreet||"",city:draft?.city||city||"",state:draft?.state||state||""});
-    reference.current="";confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
+    setPlanPreference(null);reference.current="";confirmedSsn.current="";setIdentityOpen(false);setIdentityComplete(false);setStep(1);setEditProvider(false);setGuided(Boolean(initialGuided&&!providerId));setResult(null);setFeed(null);submitting.current=false;setBusy(false);setAdditionalServices(emptyAdditionalServices());
   },[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet]);
   const planOnLocationEdit=(f,newState,nextZip=f.zip)=>planAfterMarketEdit({initialZip:zip,initialState:state,initialPlanId,planId:f.planId,offer,state:newState,zip:nextZip,previousZip:f.zip,previousState:f.state});
   const set=(key)=>(event)=>setForm(f=>({...f,[key]:key==='consent'?event.target.checked:event.target.value}));
@@ -76,7 +77,12 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
   const sameMarket=sameRequestMarket(zip,state,form.zip,form.state);
   const {programId:initialProgram,technology:selectedTechnology}=requestProgramScope({selectedId:selectedProviderId,initialId:providerId,activeOffer,initialOffer:offer,sameMarket,initialZip:zip,zip:form.zip});
   const plans=useMemo(() => {
-    if(!activeOffer)return [];
+    if(!activeOffer){
+      if(!selectedProviderId)return [];
+      const original=selectedProviderId===providerId?offer?.plans||[]:[];
+      const known=getProviderPlanExamples(selectedProviderId,form.state,selectedProviderId===providerId?offer?.technology||'':'');
+      return appendVerifiedCheckoutTiers(checkoutRequestPlans(original.filter(p=>!p.isHistoricalExample&&!p.isDemo),[...known,...original.filter(p=>p.isHistoricalExample)]),selectedProviderId===providerId?offer?.technology:null);
+    }
     if(activeOffer?.requestScope)return appendVerifiedCheckoutTiers(checkoutRequestPlans(activeOffer.plans.filter(p=>!p.isHistoricalExample),activeOffer.plans.filter(p=>p.isHistoricalExample)),selectedTechnology);
     const partnerPlans = selectedProviderId ? getProviderPlanExamples(selectedProviderId, form.state, selectedTechnology).filter(
       p => (initialProgram ? p.programId === initialProgram : (!activeOffer?.programId || p.programId === activeOffer.programId)) && (!selectedTechnology || !p.technology || p.technology === selectedTechnology)
@@ -88,8 +94,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
       ...localPlans.filter(p=>p.isHistoricalExample),
       ...partnerPlans.filter(p=>p.isHistoricalExample),
     ]),selectedTechnology);
-  },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology]);
-  const selected=plans.find(p=>p.planId===form.planId)||null;
+  },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology,providerId,offer]);
+  const selected=resolveRequestPlan(plans,form.planId,planPreference,selectedProviderId);
+  const stepOneReady=requestPlanReady(selectedProviderId,guided,selected);
+  const planChoices=selected&&!plans.some(p=>p.planId===selected.planId)?[selected,...plans]:plans;
   const selectedPromo=usePromotion({programId:selected?.programId,speed:selected?.downloadMbps,state:form.state,eligible:Boolean(selected&&!selected.isHistoricalExample&&!selected.isDemo&&selected.programId!=="starlink")});
   // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);
@@ -107,13 +115,13 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
    "--fin-identity-surface":identityPalette["--fin-profile-surface"]||"#172c3e",
    "--fin-identity-ink":(["att","brightspeed"].includes(selectedProviderId)?"#10283e":"#fff"),
   };
-  const next=()=>{if(step===1&&!canChooseRequestPath(selectedProviderId,guided))return;if(step===2&&identityRequired&&!identityComplete){setIdentityOpen(true);return;}setStep(n=>Math.min(3,n+1));}
+  const next=()=>{if(step===1){if(!canChooseRequestPath(selectedProviderId,guided)||!stepOneReady)return;if(selected)setPlanPreference({providerId:selectedProviderId,plan:selected});}if(step===2&&identityRequired&&!identityComplete){setIdentityOpen(true);return;}if(step===2&&!stepOneReady){setStep(1);return;}setStep(n=>Math.min(3,n+1));}
   const back=()=>setStep(n=>Math.max(1,n-1));
   const contactName=[form.firstName.trim(),form.lastName.trim()].filter(Boolean).join(" ");
   const completeContact=Boolean(form.firstName.trim()&&form.lastName.trim()&&contactName.length<=100&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())&&validRequestPhone(form.phone)&&form.street.trim().length>=5&&form.city.trim().length>=2&&/^[A-Za-z]{2}$/.test(form.state.trim())&&/^\d{5}$/.test(form.zip)&&validAdultDobInput(form.dob)&&(!form.installDate||validInstallDate(form.installDate)));
   const validOrderHref=Boolean(sameMarket&&activeOffer?.sellable&&selected&&!selected.isDemo&&!selected.informationalOnly&&activeOffer.plans?.some(p=>p.planId===selected.planId&&!p.isHistoricalExample&&!p.isDemo&&!p.informationalOnly)&&activeOffer?.orderHref&&/^https:\/\//.test(activeOffer.orderHref)&&activeOffer.orderHref!=="#");
   async function submit(e){
-    e.preventDefault();if(identityRequired&&(!identityComplete||!/^[0-9]{9}$/.test(confirmedSsn.current))){setIdentityOpen(true);return;}if(!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
+    e.preventDefault();if(identityRequired&&(!identityComplete||!/^[0-9]{9}$/.test(confirmedSsn.current))){setIdentityOpen(true);return;}if(!stepOneReady||!canSubmitRequest({step,busy,completeContact,consent:form.consent})||submitting.current)return;
     submitting.current=true;
     if(!reference.current)reference.current=newI4aSignupReference();
     setBusy(true);setResult(null);
@@ -149,13 +157,15 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         <DialogTitle className="font-display text-2xl font-bold text-ink">{branded?`Start your ${selectedProviderId==="metronet"?"T-Mobile Fiber":selectedProviderName} service`:selectedProviderId?`Request service — ${selectedProviderName}`:'Request internet service'}</DialogTitle>
         <DialogDescription>{branded?["Select your preferred plan.","Enter your contact and service information.","Review your information and submit your request."][step-1]:"Complete your service request below."}</DialogDescription>
       </DialogHeader>
-      {result?.ok?<div role="status" className="fin-request-success rounded-lg border-2 border-electric bg-ice p-6" data-testid="request-received">
-        <CheckCircle2 className="h-8 w-8 text-electric-deep" aria-hidden="true"/>
-        <h3 className="mt-2 font-display text-xl font-extrabold text-ink">Request received!</h3>
-        <p className="mt-2 text-sm text-slate">Your service request has been received. A specialist will confirm availability, pricing and installation with you.</p>
-        <p className="mt-3 text-sm font-semibold text-electric-deep">Reference: {result.receipt}</p><div className="fin-request-next-steps"><strong>What happens next</strong><ol><li>We review your service request.</li><li>A specialist confirms your plan and installation.</li><li>Your provider confirms activation.</li></ol></div>
-        {result.verificationNote&&<p className="fin-request-verification-note mt-3" data-testid="request-verification-received">{result.verificationNote}</p>}
-        {(result.mobile||result.security)&&<p className="mt-2 text-sm text-slate">You also requested information about {result.mobile&&result.security ? "wireless phone plans and home security" : result.mobile ? "wireless phone plans" : "home security"}.</p>}
+      {result?.ok?<div role="status" className="fin-request-success fin-success-refined" data-testid="request-received">
+        <div className="fin-success-icon"><CheckCircle2 aria-hidden="true"/></div>
+        <span className="fin-success-kicker">SERVICE REQUEST COMPLETE</span>
+        <h3>Request received!</h3>
+        <p>Thank you, {form.firstName}. Your request is in. A specialist will contact you to confirm service at your address.</p>
+        <div className="fin-success-reference"><small>YOUR REFERENCE NUMBER</small><strong>{result.receipt}</strong></div>
+        <div className="fin-request-next-steps"><strong>What happens next</strong><ol><li>We review your service request.</li><li>We confirm your plan, price and installation options.</li><li>Your provider confirms activation.</li></ol></div>
+        {(result.mobile||result.security)&&<p className="fin-review-terms">Additional interest: {result.mobile&&result.security?"wireless phone plans and home security":result.mobile?"wireless phone plans":"home security"}.</p>}
+        <DialogClose asChild><button type="button" className="fin-success-done">Done</button></DialogClose>
       </div>:<form className="mt-2 space-y-4" onSubmit={submit} data-testid="online-request-form">
         <h3 ref={stepHeading} tabIndex={-1} className="fin-request-step-title text-lg font-bold text-ink">{[branded?"Internet plan":"Choose your internet plan", "Your service details", "Review and confirm"][step-1]}</h3>
         <ol aria-label="Order request steps" className="fin-request-progress grid grid-cols-3 gap-1 text-center text-xs font-semibold">
@@ -165,7 +175,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {selected&&!branded&&<div className="fin-request-plan-summary" data-testid="request-selected-plan-summary">{!branded&&<div className="fin-request-logo-tile"><ProviderMark profile={{id:selectedProviderId,name:selectedProviderName}} size="hero"/></div>}<div><span className={`fin-request-plan-kicker${selectedPromo?" fin-request-promo":""}`}>{selectedPromo?.label||"Selected plan"}</span><strong>{selected.shortName||selected.name}</strong>{selected.marketSpecificPromotion&&<span className="fin-request-plan-note">Select-market promotion (address verification required)</span>}</div><strong className="fin-request-plan-price">{selected.isHistoricalExample ? `Previously advertised ${customerPlanPrice(selected.priceMonthly)}` : customerPlanPrice(selected.priceMonthly)}</strong></div>}
           
           <label hidden={branded&&!editProvider} className="block text-sm font-semibold text-ink">Preferred provider
-            <select className={field} value={guided?"__guided__":selectedProviderId} onChange={e=>{const value=e.target.value;const help=value==="__guided__";setGuided(help);setEditProvider(false);setForm(f=>({...f,providerId:help?"":value,planId:"",consent:false}));}} data-testid="request-provider">
+            <select className={field} value={guided?"__guided__":selectedProviderId} onChange={e=>{const value=e.target.value;const help=value==="__guided__";setGuided(help);setEditProvider(false);setPlanPreference(null);setForm(f=>({...f,providerId:help?"":value,planId:"",consent:false}));}} data-testid="request-provider">
               <option value="">Select a provider</option>
               <option value="__guided__">Not sure — help me choose</option>
               {selectedProviderId&&offers.every(x=>x.providerId!==selectedProviderId)&&preferences.every(x=>x.providerId!==selectedProviderId)&&<option value={selectedProviderId}>{selectedProviderName}</option>}
@@ -176,16 +186,17 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           {guided&&<p className="fin-request-guided-note">Tell us where you need service. We’ll help narrow down providers and plans.</p>}
           {!guided&&selectedProviderId&&!activeOffer&&<p className="fin-request-guided-note">Check your address for available plans and offers. We’ll confirm whether your preferred provider serves it.</p>}
           {loading&&<p className="text-xs text-slate" role="status">Finding internet plan options for ZIP {form.zip}…</p>}
-          {plans.length>0?<div className={branded?"fin-request-plan-picker":undefined} data-testid={branded&&selected?"request-selected-plan-summary":undefined}><label className="block text-sm font-semibold text-ink">Preferred plan <span className="font-normal text-dim">(optional)</span>
-            <select className={field} value={form.planId} onChange={e=>setForm(f=>({...f,planId:e.target.value,consent:false}))} data-testid="request-plan">
-              <option value="">Please recommend a plan</option>
-              {plans.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.isHistoricalExample ? ` — previously advertised ${customerPlanPrice(p.priceMonthly)}` : p.marketSpecificPromotion ? ` — select-market offer ${customerPlanPrice(p.priceMonthly)}` : ` — ${customerPlanPrice(p.priceMonthly)}`}</option>)}
+          {planChoices.length>0&&!guided?<div className={branded?"fin-request-plan-picker":undefined} data-testid={branded&&selected?"request-selected-plan-summary":undefined}><label className="block text-sm font-semibold text-ink">Select your plan <span aria-hidden="true">*</span>
+            <select className={field} value={selected?.planId||""} required onChange={e=>{const choice=planChoices.find(p=>p.planId===e.target.value);setPlanPreference(choice?{providerId:selectedProviderId,plan:choice}:null);setForm(f=>({...f,planId:e.target.value,consent:false}));}} data-testid="request-plan">
+              <option value="" disabled>Select a plan</option>
+              {planChoices.map(p=><option key={p.planId} value={p.planId}>{p.shortName||p.name||p.planId}{p.isHistoricalExample ? ` — previously advertised ${customerPlanPrice(p.priceMonthly)}` : p.marketSpecificPromotion ? ` — select-market offer ${customerPlanPrice(p.priceMonthly)}` : ` — ${customerPlanPrice(p.priceMonthly)}`}</option>)}
             </select>
           </label>{branded&&selected&&(selectedPromo||selected.marketSpecificPromotion)&&<p className="fin-request-plan-picker-note">{selectedPromo&&<strong>{selectedPromo.label}</strong>}{selected.marketSpecificPromotion&&<span> Select-market offer — address verification required.</span>}</p>}</div>:null}
 
           <label className="block text-sm font-semibold text-ink">What do you need?
             <select className={field} value={form.need} onChange={set("need")}>{purposes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
           </label>
+          {!guided&&selectedProviderId&&!planChoices.length&&!loading&&<p className="fin-request-guided-note" role="status">No plan is listed for this provider. Choose another provider or change your service location.</p>}
           {branded&&<button type="button" className="fin-request-change-provider" onClick={()=>setEditProvider(v=>!v)} aria-expanded={editProvider}>Change provider</button>}
           {branded&&<p className="fin-request-brand-disclosure">Service request through Find Internet Now. Plans and prices vary by address.</p>}
         </div>}
@@ -198,7 +209,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           </div>
           <div className="fin-request-address-grid">
             <label className="block text-sm font-semibold text-ink">Service street address<input value={form.street} onChange={set("street")} required maxLength={200} autoComplete="address-line1" className={field} data-testid="request-street" /></label>
-            <label className="block text-sm font-semibold text-ink">Apt / unit <span className="font-normal text-dim">(opt.)</span><input value={form.unit} onChange={set("unit")} maxLength={50} placeholder="Apt 2" autoComplete="address-line2" className={field} /></label>
+            <label className="block text-sm font-semibold text-ink">Apt / unit<input value={form.unit} onChange={set("unit")} maxLength={50} placeholder="Apt 2" autoComplete="address-line2" className={field} /></label>
           </div>
           <div className="fin-request-location-grid">
             <label className="block text-sm font-semibold text-ink">City<input value={form.city} onChange={set("city")} required maxLength={100} autoComplete="address-level2" className={field} /></label>
@@ -211,23 +222,24 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           </div>
           
           {identityRequired&&<section className="fin-request-identity-bar" aria-label="Required identity details" data-testid="request-identity-step"><IdentityEntryPreview open={identityOpen} onOpenChange={setIdentityOpen} provider={selectedProviderName} identityStyle={identityStyle} completed={identityComplete} onComplete={digits=>{confirmedSsn.current=digits;setIdentityComplete(true);}}/></section>}
-          {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your service location changed. Your provider preference is retained. Any ZIP-specific plan is cleared; go back to review plan choices for the new location.</p>}
+          {zip && !sameMarket && <p role="status" className="rounded bg-ice p-3 text-xs text-ink">Your selected plan is retained as a preference. Availability and final pricing will be confirmed at your new address.</p>}
           {!completeContact&&<p className="text-xs text-slate">Complete the required fields to continue.</p>}
         </div>}
         {step===3&&<div className="space-y-3" data-testid="request-step-confirm">
-          <div className="fin-request-review text-sm text-slate">
-            <h3 className="mb-2 font-semibold text-ink">Review your service request</h3>
-            <p><strong>Provider:</strong> {selectedProviderName}</p>
-            <p><strong>Plan:</strong> {selected?.name||"Request a recommendation"}</p>
-            {selected && customerPlanPrice(selected.priceMonthly) && <p data-testid="request-review-plan-price"><strong>{selected.isHistoricalExample?"Previously advertised price:":"Plan price:"}</strong> {customerPlanPrice(selected.priceMonthly)}</p>}
-            {selectedPromo&&<p className="text-xs leading-relaxed"><strong>{selectedPromo.headline}:</strong> {selectedPromo.terms}</p>}
-            {selected && customerPlanTerms(selected.terms) && <p className="mt-1 text-xs leading-relaxed" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
-            <p><strong>Name:</strong> {contactName}</p>
-            <p><strong>Contact:</strong> {form.phone} · {form.email}</p>
-            <p><strong>Service address:</strong> {form.street}{form.unit?`, ${form.unit}`:""}, {form.city}, {form.state} {form.zip}</p>
-            {form.installDate&&<p><strong>Preferred install:</strong> {displayRequestDate(form.installDate)}</p>}
+          <div className="fin-request-review fin-review-refined" data-testid="request-review-summary">
+            <div className="fin-review-plan">
+              <div><small>YOUR INTERNET PLAN</small><h3>{selectedProviderName}</h3><p data-testid="request-review-plan-name">{selected?.shortName||selected?.name||"Help me choose a provider"}</p></div>
+              {selected&&customerPlanPrice(selected.priceMonthly)&&<strong data-testid="request-review-plan-price">{customerPlanPrice(selected.priceMonthly)}</strong>}
+            </div>
+            {selected?.isHistoricalExample&&<p className="fin-review-terms">Previously advertised price. Confirm current pricing at your address.</p>}
+            {selectedPromo&&<p className="fin-review-terms"><strong>{selectedPromo.headline}:</strong> {selectedPromo.terms}</p>}
+            {selected&&customerPlanTerms(selected.terms)&&<p className="fin-review-terms" data-testid="request-review-plan-terms">{customerPlanTerms(selected.terms)}</p>}
+            <div className="fin-review-section"><div className="fin-review-section-title"><strong>Contact details</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p>{contactName}</p><p>{form.phone}</p><p>{form.email}</p></div>
+            <div className="fin-review-section"><div className="fin-review-section-title"><strong>Service address</strong><button type="button" onClick={()=>setStep(2)}>Edit</button></div><p>{form.street}{form.unit?`, ${form.unit}`:""}</p><p>{form.city}, {form.state} {form.zip}</p></div>
+            <div className="fin-review-section fin-review-install"><div><strong>Preferred installation</strong><p>{form.installDate?displayRequestDate(form.installDate):"To be arranged"}</p></div><button type="button" onClick={()=>setStep(2)}>Edit</button></div>
+            <p className="fin-review-terms">Plan availability, pricing and installation are subject to address verification.</p>
           </div>
-          {identityRequired&&identityComplete?<p className="fin-request-verification-note" data-testid="request-review-identity">Identity information provided (masked).</p>:verificationNote&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
+          {!identityComplete&&verificationNote&&!identityRequired&&<p className="fin-request-verification-note" data-testid="request-verification-follow-up">{verificationNote}</p>}
           <OptionalServiceInterests value={additionalServices} onChange={setAdditionalServices} />
           <label className="fin-request-consent flex items-start gap-3 text-sm text-slate">
             <input type="checkbox" className="mt-1" checked={form.consent} onChange={set("consent")} required data-testid="request-consent" />
@@ -237,8 +249,8 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
         {result&&!result.ok&&<p role="alert" className="rounded border border-red-700 bg-red-50 px-3 py-2 text-sm text-ink" data-testid="request-error">{result.message}</p>}
         <div className="fin-request-actions flex gap-2">
           {step>1&&<button type="button" className="fin-btn-secondary fin-request-back flex min-h-11 items-center gap-1 px-4" onClick={back} disabled={busy}><ArrowLeft className="h-4 w-4"/> Back</button>}
-          {step<3?<button type="button" onClick={next} disabled={(step===1&&!canChooseRequestPath(selectedProviderId,guided))||(step===2&&(!completeContact||(identityRequired&&!identityComplete)))} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${step===2&&completeContact&&(!identityRequired||identityComplete)?" fin-request-submit-ready":""}`} data-testid="request-next">{step===1?"Continue":"Review request"}<ArrowRight className="h-4 w-4"/></button>
-            :<button type="submit" disabled={busy||!form.consent||!completeContact||Boolean(identityRequired&&!identityComplete)} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${!busy&&form.consent&&completeContact&&(!identityRequired||identityComplete)?" fin-request-submit-ready":""}`} data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
+          {step<3?<button type="button" onClick={next} disabled={(step===1&&!stepOneReady)||(step===2&&(!stepOneReady||!completeContact||(identityRequired&&!identityComplete)))} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${(step===1&&stepOneReady||step===2&&stepOneReady&&completeContact&&(!identityRequired||identityComplete))?" fin-request-submit-ready":""}`} data-testid="request-next">{step===1?"Continue":"Review request"}<ArrowRight className="h-4 w-4"/></button>
+            :<button type="submit" disabled={busy||!stepOneReady||!form.consent||!completeContact||Boolean(identityRequired&&!identityComplete)} className={`fin-btn-primary flex min-h-11 flex-1 items-center justify-center gap-2${!busy&&form.consent&&completeContact&&stepOneReady&&(!identityRequired||identityComplete)?" fin-request-submit-ready":""}`} data-testid="request-submit">{busy?<><Loader2 className="h-4 w-4 animate-spin"/>Sending…</>:"Submit Service Request"}</button>}
         </div>
         {validOrderHref&&<a href={activeOffer.orderHref} target="_blank" rel="noopener noreferrer sponsored" className="fin-request-external flex w-full items-center justify-center gap-2" data-testid="request-provider-checkout">Continue to provider checkout <ArrowUpRight className="h-4 w-4"/></a>}
         {step===3&&<p className="text-xs text-dim">Plans and prices vary by address.</p>}

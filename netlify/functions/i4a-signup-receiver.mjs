@@ -13,7 +13,8 @@ export function signupReceiverPayload(input){
  if(input.identity_verification_required!==undefined&&input.identity_verification_required!==String(requiresVerification))return null;
  if(requiresVerification?!/^[0-9]{9}$/.test(input.ssn||'')||input.identity_entry_complete!==true:input.ssn!==undefined)return null;
  const lead=makeLead(input,{formType:'signup',receipt:input.order_ref});
- return {...lead,provider:brand?lead.provider:'Other / Not sure yet',plan:lead.plan||(brand?'Please recommend a plan':''),requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:String(requiresVerification),identity_verification_status:requiresVerification?'provided':'not_required',...(requiresVerification?{ssn:input.ssn}:{})};
+ if(brand&&(!lead.plan||/^(please recommend a plan|request a recommendation|select a plan)$/i.test(lead.plan)))return null;
+ return {...lead,provider:brand?lead.provider:'Other / Not sure yet',plan:lead.plan,requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:String(requiresVerification),identity_verification_status:requiresVerification?'provided':'not_required',...(requiresVerification?{ssn:input.ssn}:{})};
 }
 
 export function parseSignupAcknowledgement(body,expectedRef){

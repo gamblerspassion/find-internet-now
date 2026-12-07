@@ -14,7 +14,7 @@ export default function PreferredInstallDate({value,onChange,fieldClass,theme}){
  <div className="fin-install-header"><button type="button" aria-label="Previous month" disabled={month<=min.slice(0,7)} onClick={()=>setMonth(m=>monthOffset(m,-1))}><ChevronLeft size={18}/></button><strong aria-live="polite">{label}</strong><button type="button" aria-label="Next month" disabled={month>=max.slice(0,7)} onClick={()=>setMonth(m=>monthOffset(m,1))}><ChevronRight size={18}/></button></div>
  <div className="fin-install-grid">{['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=><span key={d} className="fin-install-weekday">{d}</span>)}{requestMonthDays(month).map(date=>{const available=validInstallDate(date,today);return <button type="button" key={date} aria-label={displayRequestDate(date)+(available?', available':', unavailable')} aria-pressed={value===date} disabled={!available} className={available?'fin-install-available':'fin-install-unavailable'} data-testid={'install-day-'+date} onClick={()=>{onChange(date);setOpen(false);document.getElementById('fin-install-date')?.focus();}}>{Number(date.slice(8))}</button>;})}</div>
  <div className="fin-install-legend"><span><i className="fin-install-available"/> Available</span><span><i className="fin-install-unavailable"/> Unavailable</span></div>
- <p className="text-xs text-dim">Choose {displayRequestDate(min)}–{displayRequestDate(max)}. Your provider will confirm the date.</p>
+ <p className="fin-install-caption">Preferred date only. Provider confirmation required.</p>
  {value&&<button type="button" className="fin-install-clear" onClick={()=>{onChange('');setOpen(false);}}>Clear date</button>}
  </Popover.Content></Popover.Portal></Popover.Root>
  </div>;
