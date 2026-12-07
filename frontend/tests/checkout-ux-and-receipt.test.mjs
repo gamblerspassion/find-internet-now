@@ -3,7 +3,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 const src=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8');
 test('checkout location fields present City and State before ZIP and final valid submit turns green',()=>{
  const form=src('components/checkout/OnlineRequestDialog.jsx');
- const ci=form.indexOf('>City<input value={form.city}'),st=form.indexOf('>State<input value={form.state}'),zip=form.indexOf('>ZIP<input value={form.zip}');
+ const ci=form.indexOf('>City<input value={form.city}'),st=form.indexOf('>State<select value={form.state}'),zip=form.indexOf('>ZIP<input value={form.zip}');
  assert.ok(ci>=0&&ci<st&&st<zip);
  assert.ok(form.includes('fin-request-submit-ready'));assert.ok(form.includes('!busy&&form.consent&&completeContact'));
  const css=src('components/checkout/OnlineRequestDialog.css');assert.ok(css.includes('fin-request-submit-ready:not(:disabled)'));assert.ok(css.includes('#0a965c'));
@@ -11,11 +11,20 @@ test('checkout location fields present City and State before ZIP and final valid
 test('identity trigger and popup inherit selected provider colors',()=>{
  const form=src('components/checkout/OnlineRequestDialog.jsx'),modal=src('components/checkout/IdentityEntryPreview.jsx'),css=src('components/checkout/OnlineRequestDialog.css');
  assert.ok(form.includes('identityStyle={identityStyle}'));assert.ok(modal.includes('className="fin-identity-modal" style={identityStyle}'));
- assert.ok(modal.includes('fin-identity-trigger-copy'));assert.ok(css.includes('--fin-identity-accent'));
+ assert.ok(modal.includes('fin-identity-bar'));assert.ok(css.includes('--fin-identity-accent'));
  assert.ok(modal.includes('Identity Verification'));
 });
 test('email source summary is readable and does not list tracking diagnostics',()=>{
  const f=readFileSync(new URL('../../netlify/functions/internet4all-sheet.mjs',import.meta.url),'utf8');
  assert.ok(f.includes('Find Internet Now service request. '));assert.ok(f.includes('Additional opt-in services:'));
  assert.ok(f.includes('Internet service only.'));assert.ok(!f.includes('message:`Submission source:'));assert.ok(f.includes('Submission source: FindInternetNow'));
+});
+
+test('approved v4 form layout, native state select and floating date picker',()=>{
+ const form=src('components/checkout/OnlineRequestDialog.jsx'),date=src('components/checkout/PreferredInstallDate.jsx'),modal=src('components/checkout/IdentityEntryPreview.jsx'),css=src('components/checkout/OnlineRequestDialog.css');
+ for(const name of ['fin-request-address-grid','fin-request-contact-grid','fin-request-location-grid','fin-request-date-grid'])assert.ok(form.includes(name));
+ assert.ok(form.includes('placeholder="(___) ___-____"'));assert.ok(!form.includes('placeholder="(513) 555-0123"'));
+ assert.ok(form.includes('US_STATES.map'));assert.ok(form.includes('data-testid="request-state"'));
+ assert.ok(date.includes('<Popover.Portal>'));assert.ok(date.includes('side="top"'));assert.ok(date.includes('avoidCollisions={true}'));
+ assert.ok(modal.includes('fin-identity-bar'));assert.ok(css.includes('background:#d5b569!important'));assert.ok(css.includes('min-height:32px'));
 });

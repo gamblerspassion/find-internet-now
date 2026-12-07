@@ -255,3 +255,41 @@
 .fin-request-dialog.fin-request-branded .fin-request-actions .fin-btn-primary.fin-request-submit-ready:not(:disabled){background:#0a965c!important;border-color:#0a965c!important;color:#fff!important;box-shadow:0 5px 15px #0a965c40!important;font-weight:800}
 .fin-request-dialog .fin-request-actions .fin-btn-primary.fin-request-submit-ready:not(:disabled):hover{background:#08774a!important;border-color:#08774a!important}
 @media(max-width:639px){.fin-identity-trigger{min-height:60px;padding:10px 12px;gap:9px}.fin-identity-modal{padding:18px;max-width:calc(100vw - 20px)}}
+
+/* Owner-approved FIN checkout v4: compact responsive fields, verification bar and floating installation calendar. */
+.fin-request-dialog [data-testid=request-step-person] .fin-request-contact-grid,
+.fin-request-dialog [data-testid=request-step-person] .fin-request-date-grid,
+.fin-request-dialog [data-testid=request-step-person] .fin-request-address-grid,
+.fin-request-dialog [data-testid=request-step-person] .fin-request-location-grid{display:grid;gap:12px;min-width:0;align-items:start}
+.fin-request-dialog .fin-request-contact-grid,.fin-request-dialog .fin-request-date-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fin-request-dialog .fin-request-address-grid{grid-template-columns:minmax(0,1fr) 100px}
+.fin-request-dialog .fin-request-location-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1.15fr) minmax(0,.9fr)}
+.fin-request-dialog [data-testid=request-step-person] label{min-width:0;font-size:12.5px;line-height:1.35}
+.fin-request-dialog [data-testid=request-step-person] .fin-input{height:44px;min-height:44px;width:100%;min-width:0;max-width:100%;padding:0 10px;border-radius:7px}
+.fin-request-dialog .fin-request-state-select{color-scheme:dark;padding-right:4px!important}
+.fin-request-dialog .fin-request-identity-bar{margin-top:12px}
+.fin-request-dialog .fin-identity-trigger.fin-identity-bar{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%;min-height:32px;height:auto;padding:5px 10px;margin:0;border:1px solid #c7a24d!important;border-radius:5px;background:#d5b569!important;color:#30220b!important;text-align:center;box-shadow:none!important;transform:none;font-size:14px;line-height:1.2}
+.fin-request-dialog .fin-identity-trigger.fin-identity-bar strong{font-size:14px;font-weight:700;color:inherit;line-height:1.2}
+.fin-request-dialog .fin-identity-trigger.fin-identity-bar svg{flex:0 0 14px;width:14px;height:14px;color:inherit}
+.fin-request-dialog .fin-identity-trigger.fin-identity-bar:hover{background:#e3c67e!important;border-color:#e3c67e!important}
+.fin-request-dialog .fin-identity-trigger.fin-identity-bar.is-complete,.fin-request-dialog .fin-identity-trigger.fin-identity-bar.is-complete:hover{background:#12382b!important;border-color:#50b88b!important;color:#d9f9e8!important}
+.fin-install-calendar.fin-install-floating{position:relative;z-index:70;margin:0;padding:12px;width:294px;max-width:calc(100vw - 20px);max-height:min(calc(100dvh - 20px),var(--radix-popover-content-available-height,100dvh));overflow:auto;overscroll-behavior:contain;background:var(--fin-identity-surface,#172c3e);border:1px solid var(--fin-identity-accent,#7890a6);color:#fff;border-radius:11px;box-shadow:0 14px 48px #000a}
+.fin-install-floating .fin-install-grid{gap:4px}
+.fin-install-floating .fin-install-grid button{height:32px;border-radius:6px}
+.fin-install-floating .fin-install-unavailable{color:#a59ba5;background:#ffffff05;border-color:transparent}
+.fin-install-floating .fin-install-available{background:#ffffff10;color:#fff;border-color:#8a7a86}
+.fin-install-floating .fin-install-grid button[aria-pressed=true],.fin-install-floating .fin-install-grid button:not(:disabled):hover{background:var(--fin-identity-accent,#176cc4);color:var(--fin-identity-ink,#fff);border-color:var(--fin-identity-accent,#176cc4)}
+.fin-install-floating .text-dim{color:#d5cbd4}
+.fin-request-dialog [data-testid=request-step-person] .fin-install-trigger svg{flex-shrink:0}
+.fin-request-dialog .fin-request-actions .fin-btn-primary:disabled{background:#493b45!important;border-color:#5f525b!important;color:#c2b7c2!important;opacity:1!important}
+@media(max-width:520px){
+ .fin-request-dialog [data-testid=request-step-person] .fin-request-contact-grid,.fin-request-dialog [data-testid=request-step-person] .fin-request-date-grid,.fin-request-dialog [data-testid=request-step-person] .fin-request-address-grid,.fin-request-dialog [data-testid=request-step-person] .fin-request-location-grid{gap:8px}
+ .fin-request-dialog .fin-request-address-grid{grid-template-columns:minmax(0,1fr) 77px}
+ .fin-request-dialog .fin-request-location-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,.8fr)}
+ .fin-request-dialog [data-testid=request-step-person] label{font-size:12px}
+ .fin-request-dialog [data-testid=request-step-person] .fin-input{font-size:16px;height:43px;min-height:43px;padding:0 8px}
+ .fin-request-dialog .fin-install-long-label{display:none}
+ .fin-request-dialog .fin-install-trigger svg{width:16px}
+ .fin-request-dialog .fin-identity-trigger.fin-identity-bar{min-height:34px;padding:5px 8px}
+}
+@media(max-width:360px){.fin-request-dialog .fin-request-contact-grid{grid-template-columns:minmax(0,1fr)}.fin-request-dialog .fin-request-date-grid{grid-template-columns:minmax(0,1fr)}}
