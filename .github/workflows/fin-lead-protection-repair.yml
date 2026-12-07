@@ -1,0 +1,39 @@
+name: FIN lead protection repair verification
+on:
+  push:
+    branches: [fin-launch-lead-protection-repair-2026-12-07]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm ci --no-audit --no-fund
+      - run: npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund
+      - name: Check pinned Blobs package Lambda initialization and all local request contracts
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {connectLambda,getStore} from '@netlify/blobs';
+          assert.equal(typeof connectLambda,'function');
+          // Synthetic Lambda event: never make a network request with this fixture.
+          const event={blobs:Buffer.from(JSON.stringify({siteID:'fin-qa-site',token:'synthetic-test-token',edgeURL:'https://example.invalid'})).toString('base64'),headers:{}};
+          connectLambda(event);
+          const store=getStore({name:'fin-lead-receipts-v1',consistency:'strong'});
+          assert.equal(typeof store.getWithMetadata,'function');
+          assert.equal(typeof store.setJSON,'function');
+          console.log('LAMBDA_BLOBS_INITIALIZATION_PASS');
+          JS
+          npm test
+      - name: Full existing frontend regression tests
+        working-directory: frontend
+        run: |
+          npm run build:shopping-index
+          npm test

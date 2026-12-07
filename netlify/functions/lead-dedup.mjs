@@ -18,7 +18,17 @@ export async function coalesceLead(event,lead,send){
  if(process.env.FIN_LEAD_DEDUP_MODE==='durable'||process.env.CONTEXT==='production'||process.env.REVIEW_ID||process.env.NETLIFY_BLOBS_CONTEXT||process.env.NETLIFY==='true'||process.env.AWS_LAMBDA_FUNCTION_NAME){
   const shared=process.env.FIN_LEAD_DEDUP_SECRET;
   if(!shared||shared.length<32)return response(503,{status:'error',message:'Request protection is not configured.'});
-  try{const {getStore}=await import('@netlify/blobs');return await durableLead(getStore({name:'fin-lead-receipts-v1',consistency:'strong'}),digest(identity,shared),lead.order_ref,send);}catch{return response(503,{status:'error',message:'Request protection is temporarily unavailable.'});}
+  try{
+   const {connectLambda,getStore}=await import('@netlify/blobs');
+   // These endpoints export legacy Lambda handlers. Initialize the invocation's
+   // Netlify Blobs context before opening the site-scoped strongly consistent store.
+   if(event.blobs)connectLambda(event);
+   return await durableLead(getStore({name:'fin-lead-receipts-v1',consistency:'strong'}),digest(identity,shared),lead.order_ref,send);
+  }catch(error){
+   // Report only a fixed error classification, never event/contact data or credentials.
+   console.error('FIN durable protection initialization failed:',error?.name||'UnknownError');
+   return response(503,{status:'error',message:'Request protection is temporarily unavailable.'});
+  }
  }
  if(entries.has(key))return entries.get(key).promise;
  const ip=event.headers?.['x-nf-client-connection-ip'];
