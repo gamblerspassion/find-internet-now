@@ -17,6 +17,6 @@ export async function handler(event) {
   const dob=clean(input.dob,20),install=clean(input.install_date||input.installDate,25);
   if(dob&&(!validIsoDate(dob)||dob>requestToday()||dob<'1900-01-01')||install&&!validInstallDate(install))return response(400,{status:'error',message:'Enter a valid birth date and choose an installation date within the available window.'});
   const lead=signupReceiverPayload(input);
-  if(!lead)return response(400,{status:'error',message:'Complete the required signup details. Any provider-required identity verification must be completed through the provider’s secure process.'});
+  if(!lead)return response(400,{status:'error',message:'Complete the required signup details and provider-specific entry step.'});
   return submitSignupReceiver(lead);
 }

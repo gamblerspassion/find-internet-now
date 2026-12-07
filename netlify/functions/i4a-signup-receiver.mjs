@@ -10,6 +10,7 @@ export function signupReceiverPayload(input){
  // This intake does not collect identity numbers or claim completed verification.
  if(input.ssn||input.pin||input.social_security_number)return null;
  const requiresVerification=requiresI4aIdentity(program,brand);
+ if(requiresVerification&&input.identity_entry_complete!==true)return null;
  const lead=makeLead(input,{formType:'signup',receipt:input.order_ref});
  return {...lead,provider:brand?lead.provider:'Other / Not sure yet',plan:lead.plan||(brand?'Please recommend a plan':''),requested_provider_slug:program||brand,provider_slug:brand,adult_confirmed:'true',consent_version:'fin-signup-v1',identity_verification_required:requiresVerification?'true':'false',identity_verification_status:requiresVerification?'pending_provider':'not_required'};
 }
