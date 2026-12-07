@@ -54,7 +54,7 @@ test('intent never becomes new-service in selected provider, empty ZIP or search
  assert.match(zip,/offer=\{offer\} intent=\{requestedIntent\}/);
  assert.match(search,/sourceParams\.get\("intent"\)/);assert.match(search,/shoppingSearchDestination\(s\.href, \{ providerId: brand, intent \}\)/);
  assert.match(checkout,/need:needForIntent\(intent\)/);
- assert.match(checkout,/\[open,provider,providerId,city,state,zip,initialPlanId,intent,initialGuided,initialStreet\]/);
+ assert.match(checkout,/\[open,provider,providerId,city,state,zip,initialPlanId,intent,initialStreet\]/);
 });
 
 test('comparison pair survives from start through accepted request and existing Sheet message',()=>{
