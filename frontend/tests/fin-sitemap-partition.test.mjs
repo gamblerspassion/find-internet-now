@@ -5,7 +5,7 @@ const origin='https://findinternetnow.com';
 test('staging mode never exposes a public sitemap and explicitly blocks crawlers',()=>{
  const files=releaseCrawlerFiles(null);
  assert.equal(Object.keys(files).length,1);
- assert.match(files['robots.txt'],/Disallow: \\//);
+ assert.ok(files['robots.txt'].includes('Disallow: /'));
  assert.equal(files['sitemap.xml'],undefined);
 });
 test('public family sitemap is an exact deduplicated partition with an index and canonical URLs',()=>{
@@ -16,7 +16,7 @@ test('public family sitemap is an exact deduplicated partition with an index and
  assert.equal((result['sitemap.xml'].match(/<sitemap>/g)||[]).length,4);
  const seen=new Set();
  for(const name of ['sitemap-static.xml','sitemap-zip.xml','sitemap-city.xml','sitemap-provider.xml']){
-  const urls=[...result[name].matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x=>x[1]);
+  const urls=result[name].split('<loc>').slice(1).map(x=>x.split('</loc>')[0]);
   assert.equal(urls.length,1);
   assert.ok(urls[0].startsWith(origin+'/'));
   seen.add(urls[0].slice(origin.length));
