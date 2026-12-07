@@ -132,6 +132,7 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
           request_origin:attribution.entryPoint, map_assisted:attribution.mapAssisted, request_device:attribution.device,
           request_comparison_a:attribution.compareA||"", request_comparison_b:attribution.compareB||"",
           request_session_id:session.sessionId, request_traffic_source:session.trafficSource, request_landing_family:session.landingFamily,
+          request_referral_source:session.referralSource||"Unknown (not recorded)",
           page_url:typeof window!=="undefined"?window.location.href:"https://findinternetnow.com/",website:"",
         }),
       });

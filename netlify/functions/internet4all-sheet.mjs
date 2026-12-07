@@ -80,6 +80,8 @@ export function makeLead(input,{formType='signup',receipt}={}) {
   const rawSession=clean(input.request_session_id,36);
   const session=/^[a-f0-9-]{16,36}$/i.test(rawSession)?rawSession:'';
   const traffic=['organic','paid','referral','direct','unknown'].includes(input.request_traffic_source)?input.request_traffic_source:'unknown';
+  // No raw referrer URL, only a short first-touch source label, sanitized for the saved Sheet note.
+  const referredBy=clean(input.request_referral_source,100).replace(/[;\\r\\n\\x00-\\x1f]/g,'')||'Unknown (not recorded)';
   const family=safeLandingFamily(input.request_landing_family);
   return {
     form_type:formType,
@@ -94,7 +96,7 @@ export function makeLead(input,{formType='signup',receipt}={}) {
     requested_provider:provider ? `FindInternetNow | ${provider}`:'FindInternetNow',
     requested_provider_slug:clean(input.providerId,100),
     subject:'FindInternetNow internet service submission',
-    message:`Find Internet Now service request. ${selectedExtras.length?`Additional opt-in services: ${selectedExtras.join(' | ')}`:'Internet service only.'} \n\nSubmission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Landing: ${family}${comparisonPair}${programContext}${planContext}${verificationContext}${extrasMessage}`,
+    message:`Find Internet Now service request. ${selectedExtras.length?`Additional opt-in services: ${selectedExtras.join(' | ')}`:'Internet service only.'} \n\nSubmission source: FindInternetNow; Reference: ${receipt}; Provider: ${provider||'Not sure'}; Plan: ${plan||'Not selected'}; Entry: ${origin}; Map assisted: ${mapAssisted}; Device: ${device}; Session: ${session || 'untracked'}; Traffic: ${traffic}; Referred by: ${referredBy}; Landing: ${family}${comparisonPair}${programContext}${planContext}${verificationContext}${extrasMessage}`,
     page_url:safePage,
     source:'FindInternetNow',site_source:'FindInternetNow',
     geoLocation:clean(input.geoLocation,160).replace(/[\r\n\x00-\x1f]/g,''),
