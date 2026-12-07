@@ -1,0 +1,31 @@
+name: FIN isolated live receiver verification
+on:
+  push:
+    branches: [fin-receiver-live-proof-2026-12-07]
+    paths: ['.github/workflows/fin-receiver-live-proof.yml']
+permissions:
+  contents: read
+jobs:
+  live-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read deployed receiver health and submit one synthetic order only if healthy
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {randomUUID} from 'node:crypto';
+          const origin='https://6b16c1434c06523d1ff05995--findinternetnow.netlify.app';
+          const check=await fetch(origin+'/.netlify/functions/fin-receiver-health',{signal:AbortSignal.timeout(20000)});
+          let h;try{h=await check.json();}catch{console.log('Health endpoint HTTP '+check.status+'; non-JSON response');process.exit(1);}
+          console.log(JSON.stringify({healthHttp:check.status,category:h.category,googleHttp:h.httpStatus,code:h.code,health:h.health}));
+          if(!check.ok||h.health!==true||h.category!=='fin_ack')process.exit(1);
+          const geo=await fetch(origin+'/.netlify/functions/fin-visitor-location',{signal:AbortSignal.timeout(10000)}).then(r=>r.json()).catch(()=>({}));
+          const ref='IA-'+randomUUID().replace(/-/g,'').toUpperCase();
+          const payload={order_ref:ref,firstName:'Synthetic QA',lastName:'DO NOT PROCESS',name:'Synthetic QA DO NOT PROCESS',email:'qa@example.com',phone:'513-555-0100',street:'123 Example Street',unit:'',city:'Cincinnati',state:'OH',zip:'45240',dob:'1990-01-01',provider:'Frontier',providerId:'frontier',planId:'fiber-500',planName:'Fiber 500',request_program_id:'frontier',need:'new-service',consent:true,website:'',identity_entry_complete:false,identity_verification_required:'false',geoLocation:typeof geo.geoLocation==='string'?geo.geoLocation:'',additionalServices:{mobile:{interested:false},security:{interested:false}},page_url:'https://findinternetnow.com/zip/45240'};
+          console.log('Synthetic QA reference: '+ref);
+          const res=await fetch(origin+'/api/order-request',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(40000)});
+          let b;try{b=await res.json();}catch{console.log('Order HTTP '+res.status+'; non-JSON response');process.exit(1);}
+          console.log(JSON.stringify({http:res.status,status:b.status,receipt:b.receipt,matchingReceipt:b.receipt===ref,destination:b.destination,sheetWrite:b.sheet_write_confirmed,internalEmail:b.internal_email_status,customerEmail:b.customer_email_status,geoPresent:!!payload.geoLocation}));
+          if(res.status!==202||b.receipt!==ref||b.sheet_write_confirmed!==true||b.internal_email_status!=='accepted'||b.customer_email_status!=='disabled')process.exit(1);
+          JS
