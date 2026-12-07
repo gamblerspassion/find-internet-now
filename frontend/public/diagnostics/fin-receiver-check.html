@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FIN Service Request — Receiver Verification</title>
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#102943;background:#eaf0f6}*{box-sizing:border-box}
+main{max-width:760px;margin:30px auto;padding:24px;background:white;border-radius:16px;box-shadow:0 14px 45px #08294b20}
+h1{margin:0 0 4px;font-size:24px}p{line-height:1.55}.muted{color:#526579;font-size:14px}
+.notice{padding:12px 14px;background:#fff7dc;border-left:4px solid #b78112;border-radius:7px}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:18px 0}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;flex:1;min-width:220px}
+select,input{padding:12px;border:1px solid #a4b7cb;border-radius:7px;font:inherit}
+button{border:0;border-radius:8px;padding:12px 18px;background:#078452;color:white;font-weight:800;cursor:pointer}
+button.secondary{background:#0751a3}button:disabled{opacity:.45;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.card{border:1px solid #d0dce8;padding:12px;border-radius:9px;background:#f7f9fc}
+.card small{display:block;color:#50647b}.card strong{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+.pass{color:#08733e}.fail{color:#9e2835}.pending{color:#526579}
+pre{background:#13273b;color:#e9f3ff;padding:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:560px){main{margin:10px;padding:16px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Find Internet Now — Receiver Verification</h1>
+<p class="muted">Standalone, same-origin QA page. Does not place a carrier order. Requires the updated FIN Apps Script and Netlify function on a <strong>non-production preview</strong>.</p>
+<p class="notice"><strong>Real test, synthetic information.</strong> This sends a marked QA submission into the configured Google Sheet and triggers an internal notification attempt. Do not enter real customer information. The email provider's acceptance is not proof of inbox delivery.</p>
+<div class="controls">
+<label>Test provider
+<select id="provider"><option value="frontier">Frontier — no identity requirement</option><option value="spectrum">Spectrum — mandatory identity requirement</option></select>
+</label>
+<label>Endpoint (same origin only)
+<input id="endpoint" value="/api/order-request" spellcheck="false" autocomplete="off">
+</label>
+</div>
+<div class="controls">
+<button id="run" type="button">Send synthetic service request</button>
+<button class="secondary" id="replay" type="button" disabled>Replay identical reference</button>
+</div>
+<div class="cards">
+<div class="card"><small>HTTP + application status</small><strong id="api" class="pending">Not run</strong></div>
+<div class="card"><small>Matching receipt and saved row</small><strong id="sheet" class="pending">Not run</strong></div>
+<div class="card"><small>Internal email handoff</small><strong id="email" class="pending">Not run</strong></div>
+<div class="card"><small>Duplicate prevention</small><strong id="duplicate" class="pending">Not run</strong></div>
+</div>
+<h2>Diagnostic output</h2>
+<pre id="output">No request sent.</pre>
+<p class="muted">PASS means the receiver acknowledged a saved row, not that the sheet was independently read in this browser. Run Apps Script's <code>testEmail()</code> for direct spreadsheet readback, and inspect the owner inbox to verify delivery.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let savedPayload=null,savedRow=null,running=false;
+const mark=(id,value,good=null)=>{const el=$(id);el.textContent=value;el.className=good===null?'pending':good?'pass':'fail';};
+function makeReference(){
+ const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);
+ return 'IA-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function payload(){
+ const spectrum=$('provider').value==='spectrum';
+ const provider=spectrum?'Spectrum':'Frontier',providerId=spectrum?'spectrum':'frontier';
+ const body={
+  form_type:'signup',order_ref:makeReference(),source:'FindInternetNow',site_source:'FindInternetNow',
+  name:'Synthetic QA DO NOT PROCESS',firstName:'Synthetic QA',lastName:'DO NOT PROCESS',
+  email:'qa@example.com',phone:'5135550100',street:'123 Example Street',unit:'',
+  city:'Cincinnati',state:'OH',zip:'45240',dob:'1990-01-01',install_date:'',
+  provider,providerId,request_program_id:providerId,planName:spectrum?'QA Internet Advantage 100':'QA Fiber',
+  need:'Synthetic test — do not process',consent:true,website:'',
+  identity_verification_required:String(spectrum),identity_entry_complete:spectrum,
+  page_url:location.origin+location.pathname
+ };
+ if(spectrum)body.ssn='000000000'; // synthetic QA fixture, never use real identity data
+ return body;
+}
+async function request(replay=false){
+ if(running)return;
+ if(!replay){savedPayload=payload();savedRow=null;$('replay').disabled=true;mark('duplicate','Not tested');}
+ if(!savedPayload)return;
+ running=true;$('run').disabled=true;$('replay').disabled=true;
+ const output=$('output');output.textContent='Sending...';
+ const endpoint=$('endpoint').value.trim();
+ try{
+  const url=new URL(endpoint,location.href);
+  if(location.protocol==='file:'||url.origin!==location.origin)throw Error('Host this page on the same Netlify preview origin. Cross-origin/file:// tests cannot validate this endpoint.');
+  const response=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(savedPayload),cache:'no-store'});
+  const data=await response.json().catch(()=>({status:'invalid_json'}));
+  const valid=response.status===202&&data.status==='request_received'&&data.receipt===savedPayload.order_ref&&data.sheet_write_confirmed===true&&Number.isInteger(data.sheet_row)&&data.sheet_row>=2;
+  mark('api',response.status+' / '+String(data.status||'no status'),response.ok&&data.status==='request_received');
+  mark('sheet',valid?'PASS: row '+data.sheet_row:'FAIL: no confirmed matching saved row',valid);
+  const mail=String(data.internal_email_status||'unavailable');
+  const mailOK=['accepted','gmail_sent'].includes(mail);
+  mark('email',mailOK?'ACCEPTED: '+mail:'NOT CONFIRMED: '+mail,mailOK);
+  if(replay){
+    const same=valid&&data.sheet_row===savedRow;
+    mark('duplicate',same?'PASS: same row '+savedRow:'FAIL: row changed or request failed',same);
+  }else if(valid){savedRow=data.sheet_row;$('replay').disabled=false;}
+  output.textContent=JSON.stringify({http:response.status,status:data.status,receiptMatches:data.receipt===savedPayload.order_ref,savedRow:data.sheet_row??null,savedConfirmed:data.sheet_write_confirmed===true,email:mail,duplicateTest:replay?'replayed':'not yet'},null,2);
+ }catch(error){
+  mark('api','ERROR',false);mark('sheet','NOT CONFIRMED',false);mark('email','NOT CONFIRMED',false);
+  output.textContent=String(error.message||error);
+ }finally{running=false;$('run').disabled=false;if(savedRow!==null)$('replay').disabled=false;}
+}
+$('run').addEventListener('click',()=>request(false));
+$('replay').addEventListener('click',()=>request(true));
+</script>
+</body></html>
