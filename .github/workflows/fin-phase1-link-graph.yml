@@ -72,7 +72,7 @@ jobs:
           path: ${{ runner.temp }}/fin-rendered-graph
           retention-days: 14
   focused-guide-acceptance:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[guide-audit]') }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[guide-audit]') || contains(github.event.head_commit.message, '[final-link-audit]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
