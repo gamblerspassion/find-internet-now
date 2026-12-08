@@ -19,7 +19,7 @@ import { Seo, ld } from "@/seo/Seo";
 import { LocationSearch } from "@/components/search/LocationSearch";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { getProviderPlanExamples, providerPageRequestOffer } from "@/content/providerPlans.mjs";
-import { comparisonPath, isComparisonIndexEligible, comparisonPlanHighlights, labelSpeed, comparisonBuyingChecks } from "@/content/comparisonSeo.mjs";
+import { comparisonPath, isComparisonIndexEligible, comparisonPlanHighlights, labelSpeed, comparisonBuyingChecks, comparisonPlanServiceLabel, comparisonFastestPlan } from "@/content/comparisonSeo.mjs";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 import { comparisonBrandTheme } from "@/content/comparisonVisualTheme.mjs";
 import "./CompareMatchup.css";
@@ -63,7 +63,8 @@ const quickLine = (profile,plans) => plans.length
 function MatchupCorner({ profile, plans, side, onChoose }) {
   const theme = comparisonBrandTheme(profile.id);
   const lowest = comparisonPlanHighlights(plans)[0];
-  const maxSpeed = Math.max(0, ...plans.map(p => Number(p.downloadMbps) || 0));
+  const fastest = comparisonFastestPlan(plans);
+  const maxSpeed = fastest?.downloadMbps||0;
   return <article
     className={`fin-matchup-corner fin-matchup-corner--${side}`}
     style={{ "--fin-match-accent": theme.accent, "--fin-match-soft": theme.soft }}
@@ -71,10 +72,10 @@ function MatchupCorner({ profile, plans, side, onChoose }) {
     <span className="fin-matchup-corner-kicker">{side === "a" ? "01 / CORNER A" : "02 / CORNER B"}</span>
     <div className="fin-matchup-brand-logo"><ProviderMark profile={profile} size="hero" /></div>
     <h2>{profile.name}</h2>
-    <p className="fin-matchup-tech">{profile.technologies?.slice(0, 3).join(" · ") || "Internet service"}</p>
+    <p className="fin-matchup-tech">{plans.length?[...new Set(plans.map(comparisonPlanServiceLabel))].join(' / '):'Check service type at your address'}</p>
     <div className="fin-matchup-corner-stats">
-      <div><span>Plans from</span><strong>{lowest ? `$${Number(lowest.priceMonthly).toFixed(2)}` : "Get pricing"}<small>{lowest ? "/mo" : ""}</small></strong></div>
-      <div><span>Top listed tier</span><strong>{maxSpeed ? labelSpeed(maxSpeed) : "See plans"}</strong></div>
+      <div><span>Plans from</span><strong>{lowest ? `$${Number(lowest.priceMonthly).toFixed(2)}` : "Get pricing"}<small>{lowest ? "/mo" : ""}</small></strong>{lowest&&<span>{comparisonPlanServiceLabel(lowest)}</span>}</div>
+      <div><span>Top listed tier</span><strong>{maxSpeed ? labelSpeed(maxSpeed) : "See plans"}</strong>{fastest&&<span>{comparisonPlanServiceLabel(fastest)}</span>}</div>
     </div>
     <button type="button" className="fin-matchup-cta" onClick={() => onChoose(profile, "")}
       data-testid={`compare-matchup-request-${profile.id}`}>
@@ -89,7 +90,7 @@ function MatchupHero({ pa, pb, aPlans, bPlans, sharedCount, providers, onChoose 
       <div className="fin-matchup-eyebrow"><GitCompare size={16} aria-hidden="true" /> THE INTERNET MATCHUP</div>
       <h1 data-testid="compare-title"><span>{pa.name}</span><span className="fin-matchup-title-vs">vs</span><span>{pb.name}</span></h1>
       <p className="fin-matchup-subtitle" data-testid="compare-editorial-intro">
-        Compare plans, prices, network types and local options. Both providers report networks in {sharedCount.toLocaleString()} shared ZIP {sharedCount===1?'area':'areas'}.{[pa.id,pb.id].includes('spectrum')?' Spectrum comparison coverage reflects the Cincinnati–Dayton, Ohio service territory shown on this site.':''}
+        Compare plans, prices, network types and local options. Both providers report networks in {sharedCount.toLocaleString()} shared ZIP {sharedCount===1?'area':'areas'}. These are provider-level network reports, not evidence that a particular retail service or plan is available in every ZIP.{[pa.id,pb.id].includes('spectrum')?' Spectrum comparison coverage reflects the Cincinnati–Dayton, Ohio service territory shown on this site.':''}
       </p>
       <div className="fin-matchup-arena">
         <MatchupCorner profile={pa} plans={aPlans} side="a" onChoose={onChoose}/>
@@ -134,7 +135,7 @@ function ComparisonPlanCards({ profile, plans, onChoose }) {
     <div className="fin-matchup-plan-heading flex items-center gap-3"><ProviderMark profile={profile} size="hero" /><h3 className="font-display text-xl font-bold text-ink">{profile.name} plans & prices</h3></div>
     {selected.length ? <div className="mt-4 space-y-3">{selected.map((plan,index)=><div key={plan.planId} className="rounded-lg border border-line bg-mist p-4" data-testid={`compare-plan-${profile.id}-${index}`}>
       <span className="text-[11px] font-bold uppercase tracking-wide text-electric-deep">{index===0?'Starting price':'Fastest plan'}</span>
-      <p className="mt-1 font-semibold text-ink">{plan.shortName}</p>
+      <p className="mt-1 font-semibold text-ink">{plan.shortName}</p><p className="text-xs text-slate">{comparisonPlanServiceLabel(plan)}</p>
       <p className="mt-2 font-display text-2xl font-extrabold text-ink">${Number(plan.priceMonthly).toFixed(2)}<span className="ml-1 text-sm font-normal text-slate">/mo</span></p>
       <p className="mt-1 text-sm text-slate">{labelSpeed(plan.downloadMbps)} advertised download</p>
       {plan.terms && <p className="mt-2 text-xs text-slate">{plan.terms}</p>}
@@ -151,7 +152,7 @@ function ShopperSummary({pa,pb,aPlans,bPlans,sharedCount,onChoose}) {
   const facts=planComparisonFacts(aPlans,bPlans);
   const entries=[
     ['Plans starting at',priceText(aPlans),priceText(bPlans)],
-    ['Fastest listed plan',topA?labelSpeed(topA):'Ask about speeds',topB?labelSpeed(topB):'Ask about speeds'],
+    ['Fastest listed plan',topA?labelSpeed(topA)+' · '+comparisonPlanServiceLabel(comparisonFastestPlan(aPlans)):'Ask about speeds',topB?labelSpeed(topB)+' · '+comparisonPlanServiceLabel(comparisonFastestPlan(bPlans)):'Ask about speeds'],
     ['Connection types reported',pa.technologies.join(', ') || 'See local network',pb.technologies.join(', ') || 'See local network'],
     ['Reported ZIP overlap',`${sharedCount.toLocaleString()} shared areas`,`${sharedCount.toLocaleString()} shared areas`]
   ];
@@ -171,7 +172,7 @@ function ComparableTiers({pa,pb,aPlans,bPlans}) {
   const a=valid(aPlans),b=valid(bPlans);
   const speeds=[...new Set([...a,...b].map(p=>p.downloadMbps))].sort((x,y)=>x-y);
   const cheapest=(plans,speed)=>plans.filter(p=>p.downloadMbps===speed).sort((x,y)=>x.priceMonthly-y.priceMonthly)[0];
-  const display=p=>p?<><strong>{'$'+p.priceMonthly.toLocaleString('en-US',{maximumFractionDigits:2})}/mo</strong>{p.shortName&&<span className="block text-xs text-slate">{p.shortName}</span>}{p.terms&&<span className="mt-1 block text-xs text-slate">{p.terms}</span>}{p.sourceUrl?.startsWith('https://')&&<a className="fin-link mt-1 block text-xs" href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Plan source{p.checkedOn?' ('+p.checkedOn+')':''}</a>}</>:<span className="text-slate">No matching listed tier</span>;
+  const display=p=>p?<><strong>{'$'+p.priceMonthly.toLocaleString('en-US',{maximumFractionDigits:2})}/mo</strong>{p.shortName&&<span className="block text-xs text-slate">{p.shortName}</span>}<span className="block text-xs text-slate">{comparisonPlanServiceLabel(p)}</span>{p.terms&&<span className="mt-1 block text-xs text-slate">{p.terms}</span>}{p.sourceUrl?.startsWith('https://')&&<a className="fin-link mt-1 block text-xs" href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Plan source{p.checkedOn?' ('+p.checkedOn+')':''}</a>}</>:<span className="text-slate">No matching listed tier</span>;
   const matched=speeds.filter(speed=>cheapest(a,speed)&&cheapest(b,speed));
   return <Section title={'Compare '+pa.name+' and '+pb.name+' at the same download speed'} eyebrow="Side-by-side plan prices">
     <p className="mb-4 text-sm text-slate">{matched.length?'Our current listings include '+matched.length+' matching advertised download speed '+(matched.length===1?'tier':'tiers')+'. Compare listed monthly prices and terms; upload speeds and connection types may differ.':'Our current listings do not show an identical advertised download tier for both providers. Compare the tiers below instead of treating different speeds as equivalent.'}</p>
@@ -202,7 +203,7 @@ function ComparisonGuidance({pa,pb,aPlans,bPlans,sharedStates,onChoose}) {
         ['For moving or switching',`Both providers report networks in ${sharedStates} states or territories with some ZIP overlap. Start with your actual service address so we can check alternatives if your first choice is not a fit.`],
       ].map(([title,body])=><article key={title} className="rounded-lg border border-line bg-white p-5"><CheckCircle2 className="h-6 w-6 text-electric-deep"/><h3 className="mt-3 font-display text-lg font-bold text-ink">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate">{body}</p></article>)}
     </div>
-    <div className="mt-5 rounded-xl border border-line bg-white p-5" data-testid="compare-product-specific-guidance"><h3 className="font-display text-lg font-bold text-ink">What makes these providers different?</h3><p className="mt-2 text-sm text-slate">{buying.contrast}</p><div className="mt-4 grid gap-4 md:grid-cols-2">{buying.checks.map(([name,body])=><article key={name}><h4 className="font-bold text-ink">{name}: what to verify</h4><p className="mt-1 text-sm text-slate">{body}</p></article>)}</div><p className="mt-4 text-sm"><Link to="/internet-cost-calculator" className="fin-link">Compare first-year costs</Link> · <Link to="/internet-speed-calculator" className="fin-link">Estimate your household speed needs</Link></p></div>
+    <div className="mt-5 rounded-xl border border-line bg-white p-5" data-testid="compare-product-specific-guidance"><h3 className="font-display text-lg font-bold text-ink">What makes these providers different?</h3><p className="mt-2 text-sm text-slate">{buying.contrast}</p><div className="mt-4 grid gap-4 md:grid-cols-2">{buying.checks.map(([name,body])=><article key={name}><h4 className="font-bold text-ink">{name}: what to verify</h4><p className="mt-1 text-sm text-slate">{body}</p></article>)}</div>{[pa.id,pb.id].includes('verizon')&&[pa.id,pb.id].includes('tmobile')&&<p className="mt-3 text-sm"><Link to="/compare/verizon-5g-vs-t-mobile-5g" className="fin-link">Compare Verizon 5G Home and T-Mobile 5G Home specifically</Link></p>}<p className="mt-4 text-sm"><Link to="/internet-cost-calculator" className="fin-link">Compare first-year costs</Link> · <Link to="/internet-speed-calculator" className="fin-link">Estimate your household speed needs</Link></p></div>
     <button type="button" className="fin-btn-primary mt-6 inline-flex min-h-11 items-center gap-2" onClick={()=>onChoose(null,'')} data-testid="compare-ask-alternatives">Help me compare both providers <ArrowRight className="h-4 w-4" /></button>
   </Section>;
 }
