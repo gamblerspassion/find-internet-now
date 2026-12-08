@@ -2,9 +2,11 @@ import {selectCityPartnerPrograms} from './cityPartnerPrograms.mjs';
 import {commercialTechnology} from '../data/commercial/allSpeedMarketPolicy.mjs';
 import {DEAL_EVIDENCE} from './commercialOfferEvidence.mjs';
 import { getPublishedPartnerGuide } from '../data/commercial/shoppingPriceCatalog.mjs';
-export const LOCAL_GUIDE_MARKETS=Object.freeze(["nv/las-vegas","tx/houston","tx/dallas","tx/san-antonio","ca/los-angeles","co/denver","fl/jacksonville","wa/seattle","tx/austin","pa/philadelphia","nc/charlotte","ca/san-diego","il/chicago","ca/san-francisco","ga/atlanta","oh/columbus"]);
+import {LOCAL_GUIDE_EXPANSION} from './localGuidePilot.mjs';
+const ORIGINAL_GUIDE_MARKETS=Object.freeze(["nv/las-vegas","tx/houston","tx/dallas","tx/san-antonio","ca/los-angeles","co/denver","fl/jacksonville","wa/seattle","tx/austin","pa/philadelphia","nc/charlotte","ca/san-diego","il/chicago","ca/san-francisco","ga/atlanta","oh/columbus"]);
 export const LOCAL_TOPICS=Object.freeze({'cheap-internet':{label:'Affordable internet',heading:'Compare local prices and first-year costs'},'fiber-internet':{label:'Fiber internet',heading:'Compare fiber tiers and local network reach',technology:'fiber'},'cable-internet':{label:'Cable internet',heading:'Compare cable tiers and local network reach',technology:'cable'},'fastest-internet':{label:'High-speed internet',heading:'Compare advertised speed tiers',fast:true},'internet-deals':{label:'Internet deals',heading:'Compare published promotions and qualifying terms',deals:true}});
-export const LOCAL_GUIDE_PATHS=Object.freeze(LOCAL_GUIDE_MARKETS.flatMap(x=>Object.keys(LOCAL_TOPICS).map(topic=>'/local-guides/'+x+'/'+topic)));
+export const LOCAL_GUIDE_PATHS=Object.freeze([...new Set([...ORIGINAL_GUIDE_MARKETS.flatMap(x=>Object.keys(LOCAL_TOPICS).map(topic=>'/local-guides/'+x+'/'+topic)),...LOCAL_GUIDE_EXPANSION.map(r=>r.path)])]);
+export const LOCAL_GUIDE_MARKETS=Object.freeze([...new Set(LOCAL_GUIDE_PATHS.map(p=>p.split('/').slice(2,4).join('/')))]);
 export function localGuidePath(state,city,topic='cheap-internet'){const p='/local-guides/'+String(state||'').toLowerCase()+'/'+city+'/'+topic;return LOCAL_GUIDE_PATHS.includes(p)?p:null;}
 export function localShoppingEvidence(programs=[],rows=[],zips=[],state=''){
  const valid=new Set(zips.map(z=>String(typeof z==='string'?z:z?.zip||'')).filter(z=>/^\d{5}$/.test(z)));
