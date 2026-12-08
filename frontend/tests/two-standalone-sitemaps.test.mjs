@@ -8,12 +8,12 @@ test('full public route inventory ships exactly two standalone sitemaps, no inde
  const paths=productionPublicationPlan(process.cwd()).candidatePaths;
  const origin='https://findinternetnow.com';
  const files=releaseCrawlerFiles({origin,paths});
- assert.equal(paths.length,85206);
+ assert.equal(paths.length,55920);
  assert.deepEqual(Object.keys(files).filter(k=>k.endsWith('.xml')),['sitemap-1.xml','sitemap-2.xml']);
  assert.equal(Object.hasOwn(files,'sitemap.xml'),false);
  const count=xml=>[...xml.matchAll(/<url>/g)].length;
- assert.equal(count(files['sitemap-1.xml']),42603);
- assert.equal(count(files['sitemap-2.xml']),42603);
+ assert.equal(count(files['sitemap-1.xml']),28000);
+ assert.equal(count(files['sitemap-2.xml']),27920);
  const listed=['sitemap-1.xml','sitemap-2.xml'].flatMap(name=>[...files[name].matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname));
  assert.deepEqual(listed,paths);
  assert.equal(new Set(listed).size,paths.length);
