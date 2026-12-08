@@ -47,10 +47,11 @@ try{
  const ssr=createRequire(import.meta.url)(bundle);
  ssr.setJsonFetcher(async url=>{if(/^https?:\/\//i.test(url))throw Error('Unexpected external fetch');const file=path.resolve(publicDir,'.'+(url.startsWith('/')?url:'/'+url).split('?')[0]);if(!file.startsWith(publicDir+path.sep))throw Error('Unsafe data path');if(!fs.existsSync(file))throw new ssr.DataNotFoundError(url);const bytes=fs.readFileSync(file);return JSON.parse(file.endsWith('.gz')?gunzipSync(bytes).toString('utf8'):bytes.toString('utf8'));});
  const stream=fs.createWriteStream(path.join(out,'edges.ndjson')),adj=Array.from({length:paths.length},()=>null),incoming=new Uint32Array(paths.length),bodyIncoming=new Uint32Array(paths.length);
- const errors=[],outside=new Map(),queryTargets=new Map(),stateChecks=[],guideEvidence=[],opaqueAreas=new Map();let success=0,edgeCount=0,querySources=0;
+ const errors=[],outside=new Map(),queryTargets=new Map(),stateChecks=[],guideEvidence=[],opaqueAreas=new Map(),titles=new Map(),descriptions=new Map(),metadataIssues=[];let success=0,edgeCount=0,querySources=0;
  for(const route of requested){try{
   const page=await ssr.render(route);if(page.notFound||page.head.noindex!==false||page.head.canonical!==origin+route)throw Error('Not found, wrong canonical or noindex');
   const {byTarget,other,queries}=links(page.html,route),i=ids.get(route);
+  if(!targeted){for(const [field,store] of [['title',titles],['description',descriptions]]){const value=String(page.head[field]||'').trim();if(!value)metadataIssues.push({route,field,issue:'missing'});else{const k=value.toLowerCase().replace(/\s+/g,' '),rows=store.get(k)||[];rows.push(route);store.set(k,rows);}}}
   if(!statesOnly&&!guidesOnly&&family.get(route)==='neighborhood'){const opaque=ssr.auditOpaqueAreaIdentity(route,page);if(opaque)opaqueAreas.set(route,opaque);}
   if(guidesOnly&&route.startsWith('/local-guides/')){const e=ssr.auditLocalGuideEvidence(route,page);guideEvidence.push({...e,linkedFromParent:Boolean(adj[ids.get(e.parent)]?.includes(i)),hasShoppingDashboard:page.html.includes('data-testid="local-shopping-dashboard"')});}
   adj[i]=Uint32Array.from(byTarget.keys());success++;if(queries.size)querySources++;for(const p of queries){const r=queryTargets.get(p)||{count:0,canonical:ids.has(p),examples:[]};r.count++;if(r.examples.length<3)r.examples.push(route);queryTargets.set(p,r);}
@@ -74,7 +75,11 @@ try{
   const unreachable=paths.filter((p,i)=>depth[i]===-1),orphans=paths.filter((p,i)=>!incoming[i]&&p!=='/'),unexpected=unreachable.filter(p=>!opaqueAreas.has(p));
   const exceptions=unreachable.filter(p=>opaqueAreas.has(p)).map(p=>opaqueAreas.get(p));
   const byParent={};for(const e of exceptions)byParent[e.parent]=(byParent[e.parent]||0)+1;
-  const maxDepth=Math.max(...depth),failed=errors.length!==0||success!==paths.length||paths.length!==55920||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)||unexpected.length>0||orphans.some(p=>!opaqueAreas.has(p))||exceptions.length>255||maxDepth>3;
+  const duplicateGroups=store=>[...store].filter(([,rows])=>rows.length>1).map(([value,routes])=>({value,routes}));
+  const duplicateTitles=duplicateGroups(titles),duplicateDescriptions=duplicateGroups(descriptions);
+  fs.writeFileSync(path.join(out,'metadata-review.json'),JSON.stringify({missing:metadataIssues,duplicateTitles,duplicateDescriptions},null,2));
+  console.log('FINAL_METADATA_REVIEW '+JSON.stringify({missing:metadataIssues.length,duplicateTitleGroups:duplicateTitles.length,duplicateDescriptionGroups:duplicateDescriptions.length,duplicateTitleSample:duplicateTitles.slice(0,5)}));
+  const maxDepth=Math.max(...depth),failed=metadataIssues.length>0||errors.length!==0||success!==paths.length||paths.length!==55920||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)||unexpected.length>0||orphans.some(p=>!opaqueAreas.has(p))||exceptions.length>255||maxDepth>3;
   const gate={passed:!failed,total:paths.length,reachable:paths.length-unreachable.length,maxDepth,opaqueExceptions:exceptions.length,byParent,unexpectedUnreachable:unexpected,unexpectedOrphans:orphans.filter(p=>!opaqueAreas.has(p)),renderErrors:errors.length};
   fs.writeFileSync(path.join(out,'known-opaque-exceptions.json'),JSON.stringify(exceptions,null,2));
   fs.writeFileSync(path.join(out,'release-link-gate.json'),JSON.stringify(gate,null,2));
