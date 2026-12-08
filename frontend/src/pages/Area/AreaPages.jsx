@@ -243,7 +243,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
       {kind === 'city' && citySupplement && <CitySupplementResearch content={citySupplement} onRequest={()=>chooseLocal(null,'')} />}
       {kind === 'city' && cityContent && <CityResearchSections content={cityContent} stateName={overview.stateName} programs={cityPrograms} onSelectZip={selectMapZip} />}
       {kind === 'city' && zipDeepDive && <CityZipDeepDive content={zipDeepDive} canSelectZip={z=>overview.zips.some(x=>x.zip===z)} onSelectZip={z=>{selectMapZip(z);document.getElementById("city-shopping-plans")?.scrollIntoView({behavior:"smooth"});}} actionLabel="Compare plans for this ZIP" />}
-      {kind === 'city' && <MarketPeerLinks links={peerLinks} title="Explore internet in nearby cities and communities"/>}
+      {kind === 'city' && <MarketPeerLinks links={peerLinks} title="Explore internet in related cities and communities"/>}
       {kind === 'city' && namedAreas.length>0 && <NationalLocalAreaDirectory city={overview.city} areas={namedAreas} onSelectZip={selectMapZip} />}
       {(kind !== 'city' || rows.length > 0) && <Section id="networks" eyebrow="Local network research" title={`Reported internet networks around ${place}`}
         lede={kind === 'city' ? `Networks reported by ZIP area${total>1?` across ${total} city-associated ZIP areas`:''}. Explore providers and connection types below.` : 'Explore reported connections across the state, then review the shopping options above.'}>
