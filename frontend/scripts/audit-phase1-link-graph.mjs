@@ -1,0 +1,51 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {productionPublicationPlan} from './production-publication-plan.mjs';
+import {PRIMARY_NAV} from '../src/content/primaryNavigation.mjs';
+import {DISCOVERY_SOURCE_PATHS,discoveryLinks} from '../src/content/discoveryLinks.mjs';
+import {isNamedLocalityLabel} from '../src/content/namedLocalityLabel.mjs';
+import {directoryParentSlugs} from '../src/seo/localParentAliases.mjs';
+const root=path.resolve(import.meta.dirname,'..'),data=path.join(root,'public/data');
+const read=p=>{const f=path.join(data,p);return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null;};
+const plan=productionPublicationPlan(root),allowed=new Set(plan.candidatePaths);
+const family=new Map(Object.entries(plan.familyPaths).flatMap(([k,rows])=>rows.map(p=>[p,k])));
+const states=[...new Set(plan.familyPaths.city.map(p=>p.split('/')[2].toUpperCase()))].sort();
+const towns=JSON.parse(fs.readFileSync(path.join(root,'src/seo/independent-town-route-map.json'),'utf8'));
+const cityFix={},stateRows=[],missingSources=[],neighborhoodTargets=new Set(),neighborhoodOutside=new Set(),providerParentMissing=[],outsideState=[];
+const edges=new Map(),outside=new Map();
+const edge=(from,to,kind)=>{if(from===to)return;if(!allowed.has(from)||!allowed.has(to)){if(!outside.has(kind))outside.set(kind,new Set());outside.get(kind).add(from+' -> '+to);return;}if(!edges.has(from))edges.set(from,new Map());edges.get(from).set(to,kind);};
+for(const p of plan.candidatePaths)for(const g of PRIMARY_NAV)for(const l of g.links)edge(p,l.to,'global_navigation');
+for(const p of DISCOVERY_SOURCE_PATHS)for(const l of discoveryLinks(p))edge(p,l.to,'contextual_discovery');
+for(const st of states){
+ const state='/internet/'+st.toLowerCase(),expected=plan.familyPaths.city.filter(p=>p.startsWith(state+'/')),d=read('national-city-first/state-city-directories/'+st+'.json');
+ const rows=new Map([...(d?.cities||[]),...(d?.phase2DraftCities||[]),...(d?.phase2AdditionalDraftCities||[])].map(r=>[r.url,r]));
+ const missing=expected.filter(p=>!rows.has(p)),extra=[...rows.keys()].filter(p=>!allowed.has(p));
+ const overview=read('overviews/cities_by_state/'+st+'.json')?.cities||{},census=read('phase2-census-guides/'+st+'.json')?.cities||{},additional=read('phase2-additional-guides/'+st+'.json')?.cities||{};
+ for(const url of missing){
+  const slug=url.split('/')[3],guide=additional[slug]||census[slug],o=guide?.newOverview?guide.overview:overview[slug];
+  const name=o?.city||guide?.name;
+  if(!name||!o){missingSources.push(url);continue;}
+  const row={slug,name,url,residentialZipCount:Array.isArray(o.zips)?o.zips.length:0,connectionFocus:'COMPETITIVE_OR_GENERAL'};
+  (cityFix[st]??=[]).push(row);
+ }
+ stateRows.push({state:st,canonical:expected.length,linked:expected.length-missing.length,missing:missing.length,extra:extra.length});
+ outsideState.push(...extra);
+ for(const url of rows.keys())edge(state,url,'state_directory');
+ edge('/explore',state,'state_directory');
+ const a=read('named-local-areas/state-city-index/'+st+'.json'),b=read('phase3-neighborhoods/state-city-index/'+st+'.json');
+ for(const city of expected){
+  const slug=city.split('/')[3],all=x=>directoryParentSlugs(st,slug).flatMap(s=>x?.cities?.[s]||[]);
+  const entries=[...new Map([...all(b),...all(a)].map(r=>[r.url,r])).values()].filter(r=>isNamedLocalityLabel(r.name));
+  for(const row of entries){const dest=towns[row.url]||row.url;if(allowed.has(dest))neighborhoodTargets.add(dest);else neighborhoodOutside.add(dest);edge(city,dest,'city_neighborhood_directory');}
+ }
+}
+for(const p of plan.familyPaths.neighborhood){const parent=p.split('/').slice(0,4).join('/');edge(p,parent,'neighborhood_parent');}
+for(const p of plan.familyPaths.provider_city){const [,,st,slug,brand]=p.split('/'),city='/internet/'+st+'/'+slug,provider='/providers/'+brand,state='/providers/'+brand+'/'+st;edge(p,city,'provider_city_parent');if(!allowed.has(city))providerParentMissing.push({route:p,parent:city});}
+for(const p of plan.familyPaths.provider_state){const [,,brand,st]=p.split('/');edge(p,'/providers/'+brand,'provider_state_parent');edge(p,'/internet/'+st,'provider_state_geography');}
+const missingNeighborhood=plan.familyPaths.neighborhood.filter(p=>!neighborhoodTargets.has(p));
+const summary={publicationTotal:allowed.size,stateDirectory:{states:states.length,canonical:plan.familyPaths.city.length,linked:stateRows.reduce((a,b)=>a+b.linked,0),missing:stateRows.reduce((a,b)=>a+b.missing,0),outsideCanonical:outsideState.length,missingSource:missingSources,statesAffected:stateRows.filter(r=>r.missing||r.extra)},neighborhoodDirectory:{canonical:plan.familyPaths.neighborhood.length,linked:plan.familyPaths.neighborhood.length-missingNeighborhood.length,missing:missingNeighborhood.length,outsideCanonical:neighborhoodOutside.size},providerCityParentsMissing:providerParentMissing.length,contextualSources:DISCOVERY_SOURCE_PATHS.length};
+console.log('PHASE1_SOURCE_SUMMARY '+JSON.stringify(summary));
+console.log('CITY_DIRECTORY_SUPPLEMENT '+JSON.stringify(cityFix));
+console.log('MISSING_NEIGHBORHOOD_SAMPLE '+JSON.stringify(missingNeighborhood.slice(0,30)));
+console.log('OUTSIDE_CANONICAL_DIRECTORY_SAMPLE '+JSON.stringify(outsideState.slice(0,30)));
+const out=process.env.FIN_GRAPH_REPORT_DIR;if(out){fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'source-summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'city-directory-supplement.json'),JSON.stringify(cityFix,null,2));fs.writeFileSync(path.join(out,'missing-neighborhoods.json'),JSON.stringify(missingNeighborhood,null,2));fs.writeFileSync(path.join(out,'source-edges.ndjson'),[...edges].flatMap(([from,rows])=>[...rows].map(([to,kind])=>JSON.stringify({from,to,kind}))).join('\n')+'\n');}
