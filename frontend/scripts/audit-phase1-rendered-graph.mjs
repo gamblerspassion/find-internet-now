@@ -20,7 +20,10 @@ if(approval.approvedPaths?.length!==paths.length||approval.approvedPaths.some((p
 process.env.NODE_ENV='production';process.env.REACT_APP_SEO_INDEX_MODE='public';process.env.REACT_APP_SITE_URL=origin;process.env.REACT_APP_MARKET_DATA_BASE_URL='/data';
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'fin-link-graph-')),bundle=path.join(temp,'ssr.cjs');
 const statesOnly=process.argv.includes('--states-only');
-const requested=statesOnly?paths.filter(p=>/^\/internet\/[a-z]{2}$/.test(p)):paths;
+const guidesOnly=process.argv.includes('--guides-only');
+const guidePaths=plan.familyPaths.local_guide||[];
+const guideParents=[...new Set(guidePaths.map(p=>p.replace('/local-guides/','/internet/').split('/').slice(0,4).join('/')))];
+const requested=statesOnly?paths.filter(p=>/^\/internet\/[a-z]{2}$/.test(p)):guidesOnly?[...guideParents,...guidePaths]:paths;
 const attr=(tag,name)=>{const re=/\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;for(const m of tag.matchAll(re))if(m[1].toLowerCase()===name)return (m[2]??m[3]??m[4]??'').replaceAll('&amp;','&');return null;};
 function links(html,route){
  const clean=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style|template|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
@@ -44,10 +47,11 @@ try{
  const ssr=createRequire(import.meta.url)(bundle);
  ssr.setJsonFetcher(async url=>{if(/^https?:\/\//i.test(url))throw Error('Unexpected external fetch');const file=path.resolve(publicDir,'.'+(url.startsWith('/')?url:'/'+url).split('?')[0]);if(!file.startsWith(publicDir+path.sep))throw Error('Unsafe data path');if(!fs.existsSync(file))throw new ssr.DataNotFoundError(url);const bytes=fs.readFileSync(file);return JSON.parse(file.endsWith('.gz')?gunzipSync(bytes).toString('utf8'):bytes.toString('utf8'));});
  const stream=fs.createWriteStream(path.join(out,'edges.ndjson')),adj=Array.from({length:paths.length},()=>null),incoming=new Uint32Array(paths.length),bodyIncoming=new Uint32Array(paths.length);
- const errors=[],outside=new Map(),stateChecks=[];let success=0,edgeCount=0,querySources=0;
+ const errors=[],outside=new Map(),stateChecks=[],guideEvidence=[];let success=0,edgeCount=0,querySources=0;
  for(const route of requested){try{
   const page=await ssr.render(route);if(page.notFound||page.head.noindex!==false||page.head.canonical!==origin+route)throw Error('Not found, wrong canonical or noindex');
   const {byTarget,other,queries}=links(page.html,route),i=ids.get(route);
+  if(guidesOnly&&route.startsWith('/local-guides/')){const e=ssr.auditLocalGuideEvidence(route,page);guideEvidence.push({...e,linkedFromParent:Boolean(adj[ids.get(e.parent)]?.includes(i)),hasShoppingDashboard:page.html.includes('data-testid="local-shopping-dashboard"')});}
   adj[i]=Uint32Array.from(byTarget.keys());success++;if(queries.size)querySources++;
   for(const [j,flag] of byTarget){incoming[j]++;if(flag&4)bodyIncoming[j]++;edgeCount++;}
   for(const p of other){const r=outside.get(p)||{count:0,examples:[]};r.count++;if(r.examples.length<3)r.examples.push(route);outside.set(p,r);}
@@ -60,9 +64,11 @@ try{
  const depth=new Int32Array(paths.length).fill(-1),queue=[ids.get('/')];depth[queue[0]]=0;
  for(let i=0;i<queue.length;i++){const n=queue[i];for(const j of adj[n]||[]){if(depth[j]===-1){depth[j]=depth[n]+1;queue.push(j);}}}
  const grouped={},hist={};for(let i=0;i<paths.length;i++){const f=family.get(paths[i]),g=grouped[f]??={total:0,rendered:0,withoutIncoming:0,withoutBodyIncoming:0,unreachable:0};g.total++;if(adj[i])g.rendered++;if(!incoming[i]&&paths[i]!=='/')g.withoutIncoming++;if(!bodyIncoming[i]&&paths[i]!=='/')g.withoutBodyIncoming++;if(depth[i]===-1)g.unreachable++;hist[depth[i]]=(hist[depth[i]]||0)+1;}
- const summary={scope:statesOnly?'state hubs only':'all canonical routes',expected:requested.length,success,errors:errors.length,distinctCanonicalEdges:edgeCount,querySources,stateChecks:stateChecks.map(x=>({...x,missingCount:x.missing.length,missing:x.missing.slice(0,10)})),...(statesOnly?{}:{depthHistogram:hist,byFamily:grouped,unreachable:paths.filter((p,i)=>depth[i]===-1).length,withoutIncoming:paths.filter((p,i)=>!incoming[i]&&p!=='/').length,unresolvedOutside:outside.size})};
+ const targeted=statesOnly||guidesOnly;
+ const summary={scope:statesOnly?'state hubs only':guidesOnly?'local shopping guides and parent cities':'all canonical routes',expected:requested.length,success,errors:errors.length,distinctCanonicalEdges:edgeCount,querySources,stateChecks:stateChecks.map(x=>({...x,missingCount:x.missing.length,missing:x.missing.slice(0,10)})),...(targeted?{}:{depthHistogram:hist,byFamily:grouped,unreachable:paths.filter((p,i)=>depth[i]===-1).length,withoutIncoming:paths.filter((p,i)=>!incoming[i]&&p!=='/').length,unresolvedOutside:outside.size})};
  fs.writeFileSync(path.join(out,'routes.json'),JSON.stringify(paths));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(errors,null,2));fs.writeFileSync(path.join(out,'outside-canonical.json'),JSON.stringify([...outside],null,2));
- if(!statesOnly)fs.writeFileSync(path.join(out,'route-metrics.ndjson'),paths.map((route,i)=>JSON.stringify({route,family:family.get(route),rendered:Boolean(adj[i]),incoming:incoming[i],bodyIncoming:bodyIncoming[i],depth:depth[i]})).join('\n')+'\n');
+ if(!targeted)fs.writeFileSync(path.join(out,'route-metrics.ndjson'),paths.map((route,i)=>JSON.stringify({route,family:family.get(route),rendered:Boolean(adj[i]),incoming:incoming[i],bodyIncoming:bodyIncoming[i],depth:depth[i]})).join('\n')+'\n');
  console.log('PHASE1_RENDERED_GRAPH '+JSON.stringify(summary));
+ if(guidesOnly){const result={total:guideEvidence.length,ready:guideEvidence.filter(r=>r.ready).length,linked:guideEvidence.filter(r=>r.linkedFromParent).length,held:guideEvidence.filter(r=>!r.ready).length,heldDetails:guideEvidence.filter(r=>!r.ready||!r.linkedFromParent),errors};fs.writeFileSync(path.join(out,'guide-evidence.json'),JSON.stringify(guideEvidence,null,2));console.log('RENDERED_LOCAL_GUIDE_EVIDENCE '+JSON.stringify(result));if(errors.length||guideEvidence.length!==guidePaths.length||guideEvidence.some(r=>!r.hasShoppingDashboard))process.exitCode=1;}
  if(statesOnly&&(errors.length||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)))process.exitCode=1;
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

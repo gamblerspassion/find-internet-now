@@ -71,3 +71,27 @@ jobs:
           name: fin-phase1-rendered-national-graph
           path: ${{ runner.temp }}/fin-rendered-graph
           retention-days: 14
+  focused-guide-acceptance:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[guide-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Prepare local publication inventory
+        working-directory: frontend
+        run: REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/authorize-publication.mjs
+      - name: Verify guide evidence with production route loaders
+        working-directory: frontend
+        run: FIN_RENDER_GRAPH_DIR="$RUNNER_TEMP/fin-guide-graph" node --max-old-space-size=4096 scripts/audit-phase1-rendered-graph.mjs --guides-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-focused-guide-evidence
+          path: ${{ runner.temp }}/fin-guide-graph
+          retention-days: 14

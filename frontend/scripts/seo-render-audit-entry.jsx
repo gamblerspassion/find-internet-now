@@ -17,6 +17,20 @@ import {comparisonPath} from '../src/content/comparisonSeo.mjs';
 import {TECH_GUIDES} from '../src/content/editorial';
 import independentTownRoutes from '../src/seo/independent-town-route-map.json';
 import reconciledTownRoutes from '../src/seo/reconciled-town-directory-links.json';
+import {LOCAL_TOPICS,exactTechnologyPrograms,localShoppingEvidence,localTopicEvidence,localGuideReady} from '../src/content/localShoppingSeo.mjs';
+export function auditLocalGuideEvidence(route,page){
+ const key=loaderForPath(route)?.key||'',d=page.preload[key]||{};
+ const [,,st,slug,topic]=route.split('/'),state=st.toUpperCase(),t=LOCAL_TOPICS[topic];
+ if(!d.overview||!t)return {route,ready:false,reasons:['missing_rendered_overview']};
+ const e=localShoppingEvidence(exactTechnologyPrograms(d.partnerCityEvidence||{},d.localShoppingZips||[],state),d.localNetworkRows||[],d.localShoppingZips||[],state),x=localTopicEvidence(e,topic);
+ const brands=new Set(x.priced.map(p=>p.brandId)).size,reasons=[];
+ if(brands<2)reasons.push('fewer_than_two_priced_brands');
+ if(x.zipPrices.length<2)reasons.push('fewer_than_two_priced_zips');
+ if(t.technology&&!x.networks.some(n=>n.zips>0))reasons.push('missing_relevant_network_evidence');
+ if(t.deals&&x.deals.length<2)reasons.push('fewer_than_two_published_promotions');
+ if(d.censusGuide?.newOverview)reasons.push('reconstructed_overview');
+ return {route,parent:'/internet/'+st+'/'+slug,ready:localGuideReady(e,topic)&&!d.censusGuide?.newOverview,brands,pricedZips:x.zipPrices.length,pricedTiers:x.priced.length,networkTypes:x.networks.map(n=>n.type),deals:x.deals.length,reasons};
+}
 export function expectedContent(route,page){
  const key=loaderForPath(route)?.key||'',d=page.preload[key]||{},ids=[],links=[],textById={};
  if([...TOOL_PATHS,...STUDY_PATHS].includes(route))return {ids:['tools-and-studies-page'],links:['/find','/research'],textById:{}};
