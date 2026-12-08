@@ -72,15 +72,11 @@ export const INFO_PAGES = {
   ] },
   contact: { title: "Contact Find Internet Now", body: [
     "For help finding an internet option, search your ZIP code and select Check my address on the relevant provider page.",
-    "You can submit your address and email through our online service-request form. Our team will use your submitted email address to respond about the request.",
-    "Please do not include payment-card numbers, Social Security numbers or passwords in a service request."
+    "You can submit your address and contact details through our online service-request form. Our team will use your submitted contact information to respond to your request."
   ] },
-  privacy: { title: "How Your Service Request Information Is Used", body: [
-    "When you send an online service request, we collect the name, email address, street address, ZIP code, and provider or plan selection you enter.",
-    "When you submit a street address to the location search, that address is sent to the U.S. Census Geocoder for an approximate ZIP-area match. The geographic match is not a serviceability check. The search response does not echo your full street address, and we do not put it in the destination URL. When your entry has separate street, city and state fields, an in-memory copy can prefill the service-request form; it is not saved to browser storage.",
-    "The request is transmitted to our service team using an email delivery provider so we can review the information and respond to your inquiry.",
-    "Submitting the form does not place an internet order, confirm eligibility, or authorize a payment. Do not include banking details, Social Security numbers or passwords.",
-    "This page describes how the current request form works. A complete privacy policy covering hosting, retention, rights and any additional providers must be approved before public launch."
+  privacy: { title: "Privacy Policy", body: [
+    "We collect personal information to help customers explore, request, and establish internet services. This may include contact information, service addresses, and information needed for identity verification or account setup. Information may be shared with internet service providers and authorized service partners as necessary to process requests and coordinate services.",
+    "When you use the address search, we may use the U.S. Census Geocoder to identify an approximate ZIP area. Service requests are transmitted to our service team through a delivery provider."
   ] },
   terms: { title: "Using Find Internet Now", body: [
     "Find Internet Now presents reported network information to help you compare internet service options. Your provider may not offer service at every address in a listed ZIP area.",
