@@ -21,7 +21,11 @@ export function discoveryLinks(path){
  if(d?.kind==='brand')targets=['/providers',...new Set((d.technologyReported||[]).map(t=>techGuide[t]).filter(Boolean)),cost,plans];
  if(d?.kind==='service')targets=[techGuide[d.tech],...PROVIDER_EXPANSION_PATHS.filter(q=>{const c=expansion.get(q);return c?.kind==='comparison'&&[c.left.path,c.right.path].includes(p);}),cost,plans];
  if(d?.kind==='comparison')targets=[...new Set([techGuide[d.left.tech],techGuide[d.right.tech]]),cost,speed,plans];
+ // Link regional providers from genuinely relevant national technology guides
+ // and each expanded provider from peers with a shared reported technology.
+ const guideTech=Object.keys(techGuide).find(t=>techGuide[t]===p);
+ const related=guideTech?[...expansion].filter(([,x])=>x.kind==='brand'&&x.ready&&x.technologyReported?.includes(guideTech)).map(([q])=>q):d?.kind==='brand'?[...expansion].filter(([q,x])=>q!==p&&x.kind==='brand'&&x.ready&&x.technologyReported?.some(t=>d.technologyReported?.includes(t))).map(([q])=>q):[];
  const contextual=researchShoppingLinks(p);const combined=[...contextual.map(([to])=>to),...targets];const contextualLabels=new Map(contextual);
- return [...new Set(combined)].filter(q=>q&&q!==p&&(labels[q]||contextualLabels.has(q))&&(!expansion.has(q)||expansion.get(q).ready)).slice(0,6).map(to=>({to,label:contextualLabels.get(to)||labels[to]}));
+ return [...new Set([...combined,...related])].filter(q=>q&&q!==p&&(labels[q]||contextualLabels.has(q))&&(!expansion.has(q)||expansion.get(q).ready)).slice(0,related.length?combined.length+related.length:6).map(to=>({to,label:contextualLabels.get(to)||labels[to]}));
 }
 export const DISCOVERY_SOURCE_PATHS=Object.freeze([...new Set([...Object.keys(routes),...researchShoppingSources,...PROVIDER_EXPANSION_PATHS])]);
