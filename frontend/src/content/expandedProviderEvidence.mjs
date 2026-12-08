@@ -1173,7 +1173,7 @@ export const EXPANDED_PROVIDER_EVIDENCE = {
     "name": "GoNetspeed",
     "path": "/providers/gonetspeed",
     "technology": "fiber",
-    "decision": "Compare current fiber tiers and construction readiness in your community; the older Missouri 3 Gig promotional figure is not a verified current rate.",
+    "decision": "Compare GoNetspeed residential fiber tiers listed by the provider (500 Mbps, 1 Gig, 3 Gig and 6 Gig, subject to local availability). Verify installation, equipment and address-specific pricing directly at gonetspeed.com/home-internet/; do not rely on expired promotions.",
     "operatorIds": [
       "0003713906",
       "0003731791",
