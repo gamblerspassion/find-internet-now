@@ -1,4 +1,5 @@
 /** Curated page-to-page shopping journeys. Only known destinations; never manufacture local routes. */
+import {researchShoppingLinks,researchShoppingSources} from './researchShoppingLinks.mjs';
 import {COMMERCIAL_LANDINGS} from './commercialLandingPages.mjs';
 import {TOOL_PAGES} from './consumerTools.mjs';
 import {STUDIES} from './originalBroadbandStudies.mjs';
@@ -20,6 +21,7 @@ export function discoveryLinks(path){
  if(d?.kind==='brand')targets=['/providers',...new Set((d.technologyReported||[]).map(t=>techGuide[t]).filter(Boolean)),cost,plans];
  if(d?.kind==='service')targets=[techGuide[d.tech],...PROVIDER_EXPANSION_PATHS.filter(q=>{const c=expansion.get(q);return c?.kind==='comparison'&&[c.left.path,c.right.path].includes(p);}),cost,plans];
  if(d?.kind==='comparison')targets=[...new Set([techGuide[d.left.tech],techGuide[d.right.tech]]),cost,speed,plans];
- return [...new Set(targets)].filter(q=>q&&q!==p&&labels[q]&&(!expansion.has(q)||expansion.get(q).ready)).slice(0,6).map(to=>({to,label:labels[to]}));
+ const contextual=researchShoppingLinks(p);const combined=[...contextual.map(([to])=>to),...targets];const contextualLabels=new Map(contextual);
+ return [...new Set(combined)].filter(q=>q&&q!==p&&(labels[q]||contextualLabels.has(q))&&(!expansion.has(q)||expansion.get(q).ready)).slice(0,6).map(to=>({to,label:contextualLabels.get(to)||labels[to]}));
 }
-export const DISCOVERY_SOURCE_PATHS=Object.freeze([...new Set([...Object.keys(routes),...PROVIDER_EXPANSION_PATHS])]);
+export const DISCOVERY_SOURCE_PATHS=Object.freeze([...new Set([...Object.keys(routes),...researchShoppingSources,...PROVIDER_EXPANSION_PATHS])]);

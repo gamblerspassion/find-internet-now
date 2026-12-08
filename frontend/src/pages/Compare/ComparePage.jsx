@@ -1,3 +1,5 @@
+import {comparisonDecisionLinks} from '@/content/researchShoppingLinks.mjs';
+import {canonicalNavigation} from '@/seo/approvedNavigation.mjs';
 import { comparisonShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import {PRODUCT_COMPARISON_PATHS,expansionPage} from "@/content/providerExpansion.mjs";
@@ -270,6 +272,7 @@ export default function ComparePage() {
           <LocationSearch variant="compact" testPrefix="compare-local-search"/>
         </div>
       </Section>
+      <Section title="Compare more internet options" eyebrow="Find the right plan"><div className="flex flex-wrap gap-3" data-testid="comparison-decision-links">{comparisonDecisionLinks([...(pa.technologies||[]),...(pb.technologies||[])],canonicalNavigation.has).map(([to,label])=><Link key={to} to={to} className="rounded-lg border border-line bg-white px-4 py-3 font-semibold text-electric-deep">{label} →</Link>)}</div></Section>
       <Section id="faq" eyebrow="Frequently asked questions" title={`${pa.name} vs ${pb.name} FAQs`}>
         <div className="mx-auto max-w-4xl divide-y divide-line overflow-hidden rounded-xl border border-line bg-white" data-testid="compare-faq-list">{faqs.map(([q,answer],i)=><details key={q} open={i===0} className="p-5"><summary className="cursor-pointer font-semibold text-ink">{q}</summary><p className="mt-3 text-sm leading-relaxed text-slate">{answer}</p></details>)}</div>
         <button type="button" className="fin-btn-primary mx-auto mt-6 flex min-h-11 items-center gap-2" onClick={()=>openRequest(null,'')}>Request Service <ArrowRight className="h-4 w-4"/></button>

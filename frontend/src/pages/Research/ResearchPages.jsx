@@ -1,3 +1,5 @@
+import {researchShoppingLinks} from '@/content/researchShoppingLinks.mjs';
+import {canonicalNavigation} from '@/seo/approvedNavigation.mjs';
 import {STUDIES} from "@/content/originalBroadbandStudies.mjs";
 import "../NationalShopping.css";
 import "./ResearchPresentation.css";
@@ -94,6 +96,7 @@ export function ResearchArticle() {
             <h2 className="font-display text-xl font-bold">Apply this research to your area</h2>
             <p className="my-3 text-sm text-slate">National research describes reported network patterns, not a quote for your home. Search a ZIP to view its actual provider records, local comparisons, and address-check options.</p>
             <LocationSearch variant="compact" testPrefix="research-to-local" />
+            <nav aria-label="Related internet shopping and research" className="mt-4 grid gap-2 sm:grid-cols-2" data-testid="research-contextual-shopping-links">{researchShoppingLinks(`/research/${a.slug}`,canonicalNavigation.has).map(([to,label])=><Link key={to} to={to} className="fin-link text-sm font-semibold">{label} →</Link>)}</nav>
           </div>
         </div>
         <aside id="sources" className="space-y-6 min-w-0 lg:sticky lg:top-24 lg:self-start">

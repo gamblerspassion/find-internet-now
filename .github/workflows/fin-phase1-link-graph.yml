@@ -152,3 +152,15 @@ jobs:
       - name: Test existing market and national topic navigation
         working-directory: frontend
         run: node --experimental-strip-types --test tests/phase4-5-market-clusters.test.mjs tests/phase3-canonical-navigation.test.mjs
+  phase6-research-authority:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[research-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Verify contextual research and shopping links
+        working-directory: frontend
+        run: node --experimental-strip-types --test tests/phase6-research-shopping-links.test.mjs tests/phase4-5-market-clusters.test.mjs tests/phase3-canonical-navigation.test.mjs
