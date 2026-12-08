@@ -16,10 +16,11 @@ export function releaseCrawlerFiles(release){
  if(new Set(paths).size!==paths.length||paths.some(p=>canonicalPath(p)!==p))throw new Error('Invalid, duplicate or missing canonical sitemap route');
  const header='<?xml version="1.0" encoding="UTF-8"?>\n';
  const urlset=rows=>header+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows.map(p=>`<url><loc>${origin}${p}</loc></url>`).join('\n')+'\n</urlset>\n';
- // Production's 55,917 URLs are divided into 28,000 and 27,917.
- // Keep both sitemap batches valid if the inventory changes in future.
- const firstCount=paths.length>28000?28000:Math.ceil(paths.length/2);
- const parts=[paths.slice(0,firstCount),paths.slice(firstCount)].filter(x=>x.length);
+ // Preserve two balanced standalone sitemaps as the source inventory grows.
+ // Each sitemap must stay below the protocol's 50,000-URL maximum.
+ const batches=Math.max(2,Math.ceil(paths.length/50000));
+ const size=paths.length<=78000&&paths.length>28000?28000:Math.ceil(paths.length/batches);
+ const parts=Array.from({length:Math.ceil(paths.length/size)},(_,i)=>paths.slice(i*size,(i+1)*size));
  const names=parts.map((_,i)=>`sitemap-${i+1}.xml`);
  const files={'robots.txt':`User-agent: *
 Allow: /
