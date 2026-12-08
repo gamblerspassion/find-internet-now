@@ -19,8 +19,8 @@ export function releaseCrawlerFiles(release){
  // Preserve two balanced standalone sitemaps as the source inventory grows.
  // Each sitemap must stay below the protocol's 50,000-URL maximum.
  const batches=Math.max(2,Math.ceil(paths.length/50000));
- const size=paths.length<=78000&&paths.length>28000?28000:Math.ceil(paths.length/batches);
- const parts=Array.from({length:Math.ceil(paths.length/size)},(_,i)=>paths.slice(i*size,(i+1)*size));
+ const size=Math.ceil(paths.length/batches);
+ const parts=paths.length>28000&&paths.length<=78000?[paths.slice(0,28000),paths.slice(28000)]:Array.from({length:Math.ceil(paths.length/size)},(_,i)=>paths.slice(i*size,(i+1)*size));
  const names=parts.map((_,i)=>`sitemap-${i+1}.xml`);
  const files={'robots.txt':`User-agent: *
 Allow: /
