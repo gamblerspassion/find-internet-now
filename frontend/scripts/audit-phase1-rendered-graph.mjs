@@ -21,6 +21,7 @@ process.env.NODE_ENV='production';process.env.REACT_APP_SEO_INDEX_MODE='public';
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'fin-link-graph-')),bundle=path.join(temp,'ssr.cjs');
 const statesOnly=process.argv.includes('--states-only');
 const guidesOnly=process.argv.includes('--guides-only');
+const targeted=statesOnly||guidesOnly;
 const guidePaths=plan.familyPaths.local_guide||[];
 const guideParents=[...new Set(guidePaths.map(p=>p.replace('/local-guides/','/internet/').split('/').slice(0,4).join('/')))];
 const requested=statesOnly?paths.filter(p=>/^\/internet\/[a-z]{2}$/.test(p)):guidesOnly?[...guideParents,...guidePaths]:paths;
@@ -66,7 +67,6 @@ try{
  const depth=new Int32Array(paths.length).fill(-1),queue=[ids.get('/')];depth[queue[0]]=0;
  for(let i=0;i<queue.length;i++){const n=queue[i];for(const j of adj[n]||[]){if(depth[j]===-1){depth[j]=depth[n]+1;queue.push(j);}}}
  const grouped={},hist={};for(let i=0;i<paths.length;i++){const f=family.get(paths[i]),g=grouped[f]??={total:0,rendered:0,withoutIncoming:0,withoutBodyIncoming:0,unreachable:0};g.total++;if(adj[i])g.rendered++;if(!incoming[i]&&paths[i]!=='/')g.withoutIncoming++;if(!bodyIncoming[i]&&paths[i]!=='/')g.withoutBodyIncoming++;if(depth[i]===-1)g.unreachable++;hist[depth[i]]=(hist[depth[i]]||0)+1;}
- const targeted=statesOnly||guidesOnly;
  const summary={scope:statesOnly?'state hubs only':guidesOnly?'local shopping guides and parent cities':'all canonical routes',expected:requested.length,success,errors:errors.length,distinctCanonicalEdges:edgeCount,querySources,distinctParameterizedTargets:queryTargets.size,canonicalParameterizedTargets:[...queryTargets.values()].filter(r=>r.canonical).length,stateChecks:stateChecks.map(x=>({...x,missingCount:x.missing.length,missing:x.missing.slice(0,10)})),...(targeted?{}:{depthHistogram:hist,byFamily:grouped,unreachable:paths.filter((p,i)=>depth[i]===-1).length,withoutIncoming:paths.filter((p,i)=>!incoming[i]&&p!=='/').length,unresolvedOutside:outside.size})};
  fs.writeFileSync(path.join(out,'routes.json'),JSON.stringify(paths));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(errors,null,2));fs.writeFileSync(path.join(out,'outside-canonical.json'),JSON.stringify([...outside],null,2));fs.writeFileSync(path.join(out,'parameterized-destinations.json'),JSON.stringify([...queryTargets],null,2));
  if(!targeted)fs.writeFileSync(path.join(out,'route-metrics.ndjson'),paths.map((route,i)=>JSON.stringify({route,family:family.get(route),rendered:Boolean(adj[i]),incoming:incoming[i],bodyIncoming:bodyIncoming[i],depth:depth[i]})).join('\n')+'\n');
