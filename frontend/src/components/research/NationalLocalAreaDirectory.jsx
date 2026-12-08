@@ -1,4 +1,5 @@
 import independentTownRoutes from '@/seo/independent-town-route-map.json';
+import reconciledTownRoutes from '@/seo/reconciled-town-directory-links.json';
 import { compareGeographicPages } from '@/content/geographicPagePriority.mjs';
 import { Link } from 'react-router-dom';
 import { Section } from '@/components/layout/Primitives';
@@ -14,7 +15,7 @@ export function NationalLocalAreaDirectory({city,areas=[],onSelectZip}) {
     {list.map(a=>{
       const scopedZips=a.phase1ReconciledDiscoveryZctas?.length ? a.phase1ReconciledDiscoveryZctas
         : a.phase1VerifiedZctaOverlaps?.length ? a.phase1VerifiedZctaOverlaps : [];
-      const cityDestination=independentTownRoutes[a.url];
+      const cityDestination=independentTownRoutes[a.url]||reconciledTownRoutes[a.url];
       const separatelyRecognized=Boolean(a.phase1SeparateCensusPlace||cityDestination);
       const historicMergedCommunity=Boolean(a.phase1HistoricalMergedCommunity);
       const mappedAssociation=Boolean(a.phase1AssociationFootprint);

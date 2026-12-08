@@ -13,6 +13,9 @@ const plan=productionPublicationPlan(root),allowed=new Set(plan.candidatePaths);
 const family=new Map(Object.entries(plan.familyPaths).flatMap(([k,rows])=>rows.map(p=>[p,k])));
 const states=[...new Set(plan.familyPaths.city.map(p=>p.split('/')[2].toUpperCase()))].sort();
 const towns=JSON.parse(fs.readFileSync(path.join(root,'src/seo/independent-town-route-map.json'),'utf8'));
+const replacements=JSON.parse(fs.readFileSync(path.join(root,'src/seo/reconciled-town-directory-links.json'),'utf8'));
+const usedReplacements=new Set();
+for(const [from,to] of Object.entries(replacements)){if(allowed.has(from)||!allowed.has(to)||family.get(to)!=='city'||towns[from]||from.split('/')[2]!==to.split('/')[2])throw Error('Invalid canonical directory replacement: '+from);}
 const committedSupplement=JSON.parse(fs.readFileSync(path.join(root,'src/content/stateCityDirectorySupplement.json'),'utf8'));
 const cityFix={},stateRows=[],missingSources=[],neighborhoodTargets=new Set(),neighborhoodOutside=new Set(),providerParentMissing=[],outsideState=[],neighborhoodOutsideSources=new Map(),providerHierarchy=[],outsideIdentity=new Map();
 const edges=new Map(),outside=new Map();
@@ -41,16 +44,18 @@ for(const st of states){
  for(const city of expected){
   const slug=city.split('/')[3],all=x=>directoryParentSlugs(st,slug).flatMap(s=>x?.cities?.[s]||[]);
   const entries=[...new Map([...all(b),...all(a)].map(r=>[r.url,r])).values()].filter(r=>isNamedLocalityLabel(r.name));
-  for(const row of entries){const dest=towns[row.url]||row.url;if(allowed.has(dest))neighborhoodTargets.add(dest);else {neighborhoodOutside.add(dest);const origins=neighborhoodOutsideSources.get(dest)||new Set();origins.add(city);neighborhoodOutsideSources.set(dest,origins);
+  for(const row of entries){const originalDest=towns[row.url]||row.url;let dest=originalDest;if(!allowed.has(originalDest)){
    const choices=new Map();const add=(p,reason)=>{if(typeof p==='string'&&p!==city&&allowed.has(p)){const reasons=choices.get(p)||new Set();reasons.add(reason);choices.set(p,reasons);}};
    add(VERIFIED_GEOGRAPHIC_ALTERNATES[row.url],'verified_alternate');
    if(row.phase1SeparateCensusPlace){for(const p of guideSource.get(row.url)||[])add(p,'exact_source_draft_url');if(row.phase1CensusPlace2025Geoid)for(const p of guideIdentity.get(String(row.phase1CensusPlace2025Geoid))||[])add(p,'exact_census_geoid');add(canonicalCensusGuideRoute(row.phase1AlternateCityRoute),'explicit_alternate_city_route');}
-   outsideIdentity.set(dest,{name:row.name,separateCensusPlace:!!row.phase1SeparateCensusPlace,sourceGeoid:row.phase1CensusPlace2025Geoid||null,candidates:[...choices].map(([route,reasons])=>({route,reasons:[...reasons]}))});}edge(city,dest,'city_neighborhood_directory');}
+   if(replacements[originalDest]){const proposed=replacements[originalDest];if(choices.size!==1||!choices.has(proposed)||!row.phase1SeparateCensusPlace)throw Error('Directory replacement no longer uniquely source-verified: '+originalDest);dest=proposed;usedReplacements.add(originalDest);}else{neighborhoodOutside.add(dest);const origins=neighborhoodOutsideSources.get(dest)||new Set();origins.add(city);neighborhoodOutsideSources.set(dest,origins);outsideIdentity.set(dest,{name:row.name,separateCensusPlace:!!row.phase1SeparateCensusPlace,sourceGeoid:row.phase1CensusPlace2025Geoid||null,candidates:[...choices].map(([route,reasons])=>({route,reasons:[...reasons]}))});}}if(allowed.has(dest))neighborhoodTargets.add(dest);edge(city,dest,'city_neighborhood_directory');}
  }
 }
 for(const p of plan.familyPaths.neighborhood){const parent=canonicalLocalParent(p.split('/').slice(0,4).join('/'));edge(p,parent,'neighborhood_parent');}
 for(const p of plan.familyPaths.provider_city){const [,,st,slug,brand]=p.split('/'),city='/internet/'+st+'/'+slug,provider='/providers/'+brand,state='/providers/'+brand+'/'+st;edge(p,city,'provider_city_parent');if(!allowed.has(city))providerParentMissing.push({route:p,parent:city});providerHierarchy.push({route:p,city,cityCanonical:allowed.has(city),provider,providerCanonical:allowed.has(provider),providerState:state,providerStateCanonical:allowed.has(state)});}
 for(const p of plan.familyPaths.provider_state){const [,,brand,st]=p.split('/');edge(p,'/providers/'+brand,'provider_state_parent');edge(p,'/internet/'+st,'provider_state_geography');}
+if(usedReplacements.size!==Object.keys(replacements).length)throw Error('Unused neighborhood directory replacement');
+console.log('VERIFIED_DIRECTORY_REPLACEMENTS_APPLIED '+usedReplacements.size);
 const missingNeighborhood=plan.familyPaths.neighborhood.filter(p=>!neighborhoodTargets.has(p));
 const areaFiles=new Map(),neighborhoodClassification={};
 const areaDoc=(folder,st,city)=>{const key=folder+'/'+st+'/'+city;if(!areaFiles.has(key))areaFiles.set(key,read(folder+'/by-city/'+st+'/'+city+'.json'));return areaFiles.get(key);};

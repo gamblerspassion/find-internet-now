@@ -16,6 +16,7 @@ import {US_STATES} from '../src/config/states';
 import {comparisonPath} from '../src/content/comparisonSeo.mjs';
 import {TECH_GUIDES} from '../src/content/editorial';
 import independentTownRoutes from '../src/seo/independent-town-route-map.json';
+import reconciledTownRoutes from '../src/seo/reconciled-town-directory-links.json';
 export function expectedContent(route,page){
  const key=loaderForPath(route)?.key||'',d=page.preload[key]||{},ids=[],links=[],textById={};
  if([...TOOL_PATHS,...STUDY_PATHS].includes(route))return {ids:['tools-and-studies-page'],links:['/find','/research'],textById:{}};
@@ -44,7 +45,7 @@ export function expectedContent(route,page){
  }else if(key.startsWith('city:')||key.startsWith('state:')){
   const city=key.startsWith('city:'),o=d.overview;
   if(o){const techs=city?['fiber','cable','dsl','fixed_wireless','satellite']:['fiber','cable','dsl','fixed_wireless'];for(const r of o.networkRollup||[])if(r.technologies.some(t=>techs.includes(t)))ids.push(`area-network-${r.providerId}`);}
-  if(city&&o){for(const p of selectCityPartnerPrograms(d.partnerCityEvidence||{},o.zips,o.state))ids.push(`city-program-${p.id}`);for(const a of d.namedAreas||[])links.push(independentTownRoutes[a.url]||a.url);}
+  if(city&&o){for(const p of selectCityPartnerPrograms(d.partnerCityEvidence||{},o.zips,o.state))ids.push(`city-program-${p.id}`);for(const a of d.namedAreas||[])links.push(independentTownRoutes[a.url]||reconciledTownRoutes[a.url]||a.url);}
   else if(d.stateCityDirectory){for(const a of [...(d.stateCityDirectory.cities||[]),...(d.stateCityDirectory.phase2DraftCities||[]),...(d.stateCityDirectory.phase2AdditionalDraftCities||[])])links.push(a.url);}
  }else if(key.startsWith('provider:')&&d.profile){
   ids.push('provider-hero');for(const p of getProviderPlanExamples(d.profile.id).filter(p=>!p.isHistoricalExample&&!p.isDemo))ids.push(`provider-plan-${p.planId}`);
