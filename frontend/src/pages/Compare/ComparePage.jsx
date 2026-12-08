@@ -19,7 +19,7 @@ import { Seo, ld } from "@/seo/Seo";
 import { LocationSearch } from "@/components/search/LocationSearch";
 import { OnlineRequestDialog } from "@/components/checkout/DeferredRequestDialog";
 import { getProviderPlanExamples, providerPageRequestOffer } from "@/content/providerPlans.mjs";
-import { comparisonPath, isComparisonIndexEligible, comparisonPlanHighlights, labelSpeed } from "@/content/comparisonSeo.mjs";
+import { comparisonPath, isComparisonIndexEligible, comparisonPlanHighlights, labelSpeed, comparisonBuyingChecks } from "@/content/comparisonSeo.mjs";
 import { shopEvent } from "@/analytics/shopEvents.mjs";
 import { comparisonBrandTheme } from "@/content/comparisonVisualTheme.mjs";
 import "./CompareMatchup.css";
@@ -190,6 +190,7 @@ function ComparisonAlternatives({pa,pb,providers}) {
 function ComparisonGuidance({pa,pb,aPlans,bPlans,sharedStates,onChoose}) {
   const aMin=comparisonPlanHighlights(aPlans)[0]?.priceMonthly ?? null;
   const bMin=comparisonPlanHighlights(bPlans)[0]?.priceMonthly ?? null;
+  const buying=comparisonBuyingChecks(pa,pb);
   const budgetTip=aMin!==null && bMin!==null
     ? `${aMin<bMin?pa.name:bMin<aMin?pb.name:'Both providers'} ${aMin===bMin?'have the same listed starting price':`has the lower listed starting price ($${Math.min(aMin,bMin).toFixed(2)}/mo)`}. Compare the complete plan terms before choosing.`
     : `Explore plans for your area, then choose the price and speed that fit your budget.`;
@@ -201,6 +202,7 @@ function ComparisonGuidance({pa,pb,aPlans,bPlans,sharedStates,onChoose}) {
         ['For moving or switching',`Both providers report networks in ${sharedStates} states or territories with some ZIP overlap. Start with your actual service address so we can check alternatives if your first choice is not a fit.`],
       ].map(([title,body])=><article key={title} className="rounded-lg border border-line bg-white p-5"><CheckCircle2 className="h-6 w-6 text-electric-deep"/><h3 className="mt-3 font-display text-lg font-bold text-ink">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate">{body}</p></article>)}
     </div>
+    <div className="mt-5 rounded-xl border border-line bg-white p-5" data-testid="compare-product-specific-guidance"><h3 className="font-display text-lg font-bold text-ink">What makes these providers different?</h3><p className="mt-2 text-sm text-slate">{buying.contrast}</p><div className="mt-4 grid gap-4 md:grid-cols-2">{buying.checks.map(([name,body])=><article key={name}><h4 className="font-bold text-ink">{name}: what to verify</h4><p className="mt-1 text-sm text-slate">{body}</p></article>)}</div><p className="mt-4 text-sm"><Link to="/internet-cost-calculator" className="fin-link">Compare first-year costs</Link> · <Link to="/internet-speed-calculator" className="fin-link">Estimate your household speed needs</Link></p></div>
     <button type="button" className="fin-btn-primary mt-6 inline-flex min-h-11 items-center gap-2" onClick={()=>onChoose(null,'')} data-testid="compare-ask-alternatives">Help me compare both providers <ArrowRight className="h-4 w-4" /></button>
   </Section>;
 }
@@ -225,7 +227,7 @@ export default function ComparePage() {
   const [request,setRequest]=useState({open:false,provider:null,planId:''});
   if(res.status!=="success") return <Loading />;
   const {providers,pa,pb,markets=[],sharedCount=0,sharedStates=0,sharedByState={},suggestedPairs=[],providerInsights=[]}=res.data;
-  const priority=['/compare/verizon-vs-tmobile','/compare/att-vs-xfinity','/compare/hughesnet-vs-starlink','/compare/verizon-vs-xfinity','/compare/starlink-vs-tmobile','/compare/frontier-vs-brightspeed'];
+  const priority=['/compare/verizon-vs-tmobile','/compare/att-vs-verizon','/compare/att-vs-xfinity','/compare/hughesnet-vs-starlink','/compare/verizon-vs-xfinity','/compare/starlink-vs-tmobile','/compare/frontier-vs-brightspeed'];
   const order=p=>{const n=priority.indexOf(comparisonPath(p.a,p.b));return n<0?priority.length:n;};
   const publishedPairs=suggestedPairs.filter(({a,b})=>canonicalNavigation.has(comparisonPath(a,b))).sort((a,b)=>order(a)-order(b));
   const title=pa&&pb?`${pa.name} vs ${pb.name}`:'Compare internet providers';
@@ -243,7 +245,7 @@ export default function ComparePage() {
   const requestOffer=choice?providerPageRequestOffer(choice.id,choice.name,choicePlans):null;
   const crumbs=[{label:'Home',href:'/'},{label:'Compare',href:'/compare'},...(pa&&pb?[{label:title,href:canonical}]:[])];
   return <>
-    <Seo shopping={comparisonShoppingMeta(pa?.name,pb?.name,aPlans,bPlans)} title={pa&&pb?`${pa.name} vs ${pb.name}: Plans, Prices & Availability`:'Compare Internet Providers'}
+    <Seo shopping={comparisonShoppingMeta(pa?.name,pb?.name,aPlans,bPlans,sharedCount)} title={pa&&pb?`${pa.name} vs ${pb.name}: Plans, Prices & Availability`:'Compare Internet Providers'}
       description={pa&&pb?comparisonEvidenceMeta(pa,pb,sharedCount):'Compare popular home internet providers side by side. Review plans, starting prices, technology and options near your address.'}
       path={canonical} noindex={!indexEligible}
       jsonLd={[ld.breadcrumbs(crumbs),ld.faq(faqs.map(([q,a])=>({q,a})))]} />
