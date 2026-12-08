@@ -53,9 +53,25 @@ jobs:
             await page.locator(selector).click();
             if(viewport.width<500)await page.locator('#mobile-nav button:has-text("Locations")').click();
             const target=viewport.width<500?'#mobile-nav a[href="/internet/ny"]':'#header-menu-locations a[href="/internet/ny"]';
-            assert.ok(await page.locator(target).isVisible());await page.locator(target).click();await page.waitForURL('**/internet/ny');await page.locator('h1').first().waitFor();assert.match(await page.locator('h1').first().innerText(),/New York/i);
-            assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://findinternetnow.com/internet/ny');assert.deepEqual(errors,[]);
+            assert.ok(await page.locator(target).isVisible());await page.locator(target).click();await page.waitForURL('**/internet/ny');await page.getByRole('heading',{level:1,name:/New York/i}).waitFor({timeout:45000});assert.match(await page.locator('h1').first().innerText(),/New York/i);
+            await page.waitForFunction(()=>document.querySelector('link[rel="canonical"]')?.href==='https://findinternetnow.com/internet/ny');assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://findinternetnow.com/internet/ny');assert.deepEqual(errors,[]);
             console.log('CHROME_NAVIGATION_PASS',viewport.width);await page.close();
           }
           await browser.close();
           NODE
+  zip-publication-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fin-phase0-zip-publication-2026-12-08
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Verify expanded production route policy
+        working-directory: frontend
+        run: |
+          node --experimental-strip-types --test tests/full-direct-zip-publication.test.mjs
+          REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/authorize-publication.mjs
+          REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/check-phase7-publication.mjs
