@@ -119,7 +119,7 @@ test('actual page templates expose the eligibility decisions and lead evidence i
  const ssr=txt('src/ssr/entry-server.jsx');const prerender=txt('scripts/prerender.mjs');
  assert.ok(ssr.includes('seo/release-manifest.json'));
  assert.ok(ssr.includes('approvedPaths:plan.candidatePaths'));
- assert.ok(ssr.includes('approval.approvedPaths.every(p=>candidates.has(p)&&eligible.has(p)&&!lookupOnly.has(p)&&(geographic.has(p)||historical.has(p)))'));
+ assert.ok(ssr.includes('expanded.candidatePaths.some(p=>!publicPaths.has(p))'));assert.ok(ssr.includes('approval.approvedPaths.some(p=>canonicalPath(p)!==p'));assert.ok(ssr.includes('approval.sourceShortlistSha256!==digest'));
  assert.ok(prerender.includes('result.head.canonical!==expectedCanonical'));
  assert.ok(prerender.includes('ok!==(release?.approvedTotal ?? retained.candidateTotal)'));
  assert.ok(prerender.includes('release?.paths || await ssr.collectPaths()'));
