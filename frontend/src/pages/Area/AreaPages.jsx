@@ -1,3 +1,4 @@
+import {canonicalNavigation} from '@/seo/approvedNavigation.mjs';
 import {MarketPeerLinks} from '@/components/research/MarketPeerLinks';
 import { areaShoppingMeta, stateShoppingMeta, localGuideShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { LocalShoppingSeo } from '@/components/providers/LocalShoppingSeo';
@@ -83,7 +84,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
   const path=localGuide?localGuidePath(overview.state,overview.citySlug,localGuide):cityPath;
   const crumbs = [{ label: "Home", href: "/" }, { label: overview.stateName, href: `/internet/${overview.state.toLowerCase()}` }, ...(kind === "city" ? [{ label: overview.city, href: cityPath }] : []), ...(localGuide?[{label:LOCAL_TOPICS[localGuide].label,href:path}]:[])];
   const total = overview.zips.length || 1;
-  const approvedStateCities = kind === "state" ? orderFeaturedStateCities(overview.cities, approvedCitySlugs, stateCityDirectory, overview.state) : [];
+  const approvedStateCities = kind === "state" ? orderFeaturedStateCities(overview.cities, approvedCitySlugs, stateCityDirectory, overview.state).filter(c=>canonicalNavigation.has(`/internet/${overview.state.toLowerCase()}/${c.slug}`)) : [];
   // On city pages, satellite is a genuine category of local internet options.
   // A Starlink-led city must not display an empty "no networks" block merely
   // because it has no wired FCC reporters.
@@ -242,7 +243,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
       {kind === 'city' && citySupplement && <CitySupplementResearch content={citySupplement} onRequest={()=>chooseLocal(null,'')} />}
       {kind === 'city' && cityContent && <CityResearchSections content={cityContent} stateName={overview.stateName} programs={cityPrograms} onSelectZip={selectMapZip} />}
       {kind === 'city' && zipDeepDive && <CityZipDeepDive content={zipDeepDive} canSelectZip={z=>overview.zips.some(x=>x.zip===z)} onSelectZip={z=>{selectMapZip(z);document.getElementById("city-shopping-plans")?.scrollIntoView({behavior:"smooth"});}} actionLabel="Compare plans for this ZIP" />}
-      {kind === 'city' && <MarketPeerLinks links={peerLinks} title="Explore internet in nearby cities"/>}
+      {kind === 'city' && <MarketPeerLinks links={peerLinks} title="Explore internet in nearby cities and communities"/>}
       {kind === 'city' && namedAreas.length>0 && <NationalLocalAreaDirectory city={overview.city} areas={namedAreas} onSelectZip={selectMapZip} />}
       {(kind !== 'city' || rows.length > 0) && <Section id="networks" eyebrow="Local network research" title={`Reported internet networks around ${place}`}
         lede={kind === 'city' ? `Networks reported by ZIP area${total>1?` across ${total} city-associated ZIP areas`:''}. Explore providers and connection types below.` : 'Explore reported connections across the state, then review the shopping options above.'}>

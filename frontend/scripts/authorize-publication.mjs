@@ -1,5 +1,5 @@
-import {spawnSync} from 'node:child_process';
 #!/usr/bin/env node
+import {spawnSync} from 'node:child_process';
 /**
  * Full public release: publish every canonical route in the existing
  * national website inventory. Do not confuse ZIP lookup records with pages.

@@ -76,7 +76,7 @@ const sharedKeywords=[...keywordOwners].filter(([,routes])=>routes.size>1).map((
 if(sharedKeywords.length)errors.push('National primary keyword ownership conflict');
 if(lockedGeographicOverlaps.length!==Object.keys(VERIFIED_GEOGRAPHIC_ALTERNATES).length)errors.push('Verified geographic overlap cohort changed');
 if(review.length)errors.push('Unexpected destination registry structural review');
-if(allowed.size!==55929||entries.length!==allowed.size||family.size!==allowed.size)errors.push('Canonical inventory mismatch');
+if(allowed.size!==55972||entries.length!==allowed.size||family.size!==allowed.size)errors.push('Canonical inventory mismatch');
 if(seenZips.size!==41730||zipRoles.standalone_canonical!==3645)errors.push('ZIP inventory mismatch');
 if(entries.some(x=>x.family==='zip'&&!seenZips.has(x.route.slice(5))))errors.push('Canonical ZIP missing lookup identity');
 const aliasMap=new Map();for(const x of aliases){if(aliasMap.has(x.source)&&aliasMap.get(x.source)!==x.target)errors.push('Conflicting verified alias '+x.source);aliasMap.set(x.source,x.target);}

@@ -204,6 +204,7 @@ export default function ComparePage() {
   const [request,setRequest]=useState({open:false,provider:null,planId:''});
   if(res.status!=="success") return <Loading />;
   const {providers,pa,pb,markets=[],sharedCount=0,sharedStates=0,sharedByState={},suggestedPairs=[],providerInsights=[]}=res.data;
+  const publishedPairs=suggestedPairs.filter(({a,b})=>canonicalNavigation.has(comparisonPath(a,b)));
   const title=pa&&pb?`${pa.name} vs ${pb.name}`:'Compare internet providers';
   const aPlans=pa?getProviderPlanExamples(pa.id).filter(isCurrentShoppingPlan):[];
   const bPlans=pb?getProviderPlanExamples(pb.id).filter(isCurrentShoppingPlan):[];
@@ -278,7 +279,7 @@ export default function ComparePage() {
         <button type="button" className="fin-btn-primary mx-auto mt-6 flex min-h-11 items-center gap-2" onClick={()=>openRequest(null,'')}>Request Service <ArrowRight className="h-4 w-4"/></button>
       </Section>
     </>:<Section id="popular" eyebrow="Popular matchups" title="Compare popular internet providers" lede="Pick two providers to review their reported networks, advertised plan examples and local options.">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="compare-approved-pairs">{suggestedPairs.filter(({a,b})=>canonicalNavigation.has(comparisonPath(a,b))).map(({a,b,nameA,nameB,sharedCount})=><li key={a+b}>
+      <div data-testid="compare-approved-pairs">{[publishedPairs.slice(0,12),publishedPairs.slice(12)].map((group,i)=>{const cards=<ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{group.map(({a,b,nameA,nameB,sharedCount})=><li key={a+b}>
         <Link to={comparisonPath(a,b)}
           className="fin-matchup-discovery-card block h-full rounded-xl border-2 border-line bg-white p-4 text-ink"
           style={{ "--fin-match-accent-a": comparisonBrandTheme(a).accent, "--fin-match-accent-b": comparisonBrandTheme(b).accent }}
@@ -291,7 +292,7 @@ export default function ComparePage() {
           <span className="mt-3 block text-xs font-normal text-slate">{sharedCount.toLocaleString()} shared ZIP areas</span>
           <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-ink">View head-to-head comparison <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
         </Link>
-      </li>)}</ul>
+      </li>)}</ul>;return i===0?<div key={i}>{cards}</div>:group.length?<details key={i} className="mt-5 rounded-xl border border-line p-4"><summary className="cursor-pointer font-semibold text-electric-deep">Explore {group.length} more provider comparisons</summary><div className="mt-4">{cards}</div></details>:null;})}</div>
     </Section>}
     <OnlineRequestDialog open={request.open} onOpenChange={open=>setRequest(v=>({...v,open}))}
       provider={choice?.name||''} providerId={choice?.id||''} operatorIds={choice?.sourceOperatorIds||[]}
