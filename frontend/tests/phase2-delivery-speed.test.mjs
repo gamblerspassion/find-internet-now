@@ -32,6 +32,6 @@ test('durable caching cannot bypass publication or query privacy rules',()=>{
  for(const status of [404,405,503])assert.ok(!documentResponseHeaders(status,{noindex:false})['Netlify-CDN-Cache-Control']);
  for(const opts of [{noindex:true},{noindex:false,query:{zip:'45240'}},{noindex:false,query:{intent:'moving'}},{noindex:false,query:{lookup:'1'}}]){const h=documentResponseHeaders(200,opts);assert.equal(h['Cache-Control'],'private, no-store');assert.ok(!h['Netlify-CDN-Cache-Control']);}
  const h=documentResponseHeaders(200,{noindex:false,query:{path:'/'}});
- assert.equal(h['Cache-Control'],'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400');
- assert.equal(h['Netlify-CDN-Cache-Control'],'public, durable, max-age=3600, stale-while-revalidate=86400');
+ assert.equal(h['Cache-Control'],'public, max-age=60, s-maxage=14400, stale-while-revalidate=86400');
+ assert.equal(h['Netlify-CDN-Cache-Control'],'public, durable, max-age=14400, stale-while-revalidate=86400');
 });
