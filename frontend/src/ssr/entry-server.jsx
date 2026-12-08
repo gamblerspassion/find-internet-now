@@ -47,7 +47,7 @@ export async function collectPaths() {
     const digest=createHash('sha256').update(approval.approvedPaths.join('\n')+'\n').digest('hex');
     if(approval.sourceShortlistSha256!==digest)throw new Error('Public SEO blocked: source inventory digest mismatch');
     const publicPaths=new Set(approval.approvedPaths),baseline=new Set(expanded.candidatePaths);
-    if(expanded.candidatePaths.some(p=>!publicPaths.has(p))||approval.approvedPaths.some(p=>canonicalPath(p)!==p||(!baseline.has(p)&&!/^\\/zip\\/\\d{5}$/.test(p))))
+    if(expanded.candidatePaths.some(p=>!publicPaths.has(p))||approval.approvedPaths.some(p=>canonicalPath(p)!==p||(!baseline.has(p)&&!/^\/zip\/\d{5}$/.test(p))))
       throw new Error('Public route inventory mismatch');
     return [...approval.approvedPaths];
   }
