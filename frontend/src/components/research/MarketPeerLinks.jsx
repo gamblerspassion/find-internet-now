@@ -1,0 +1,3 @@
+import {Link} from 'react-router-dom';
+import {canonicalNavigation} from '@/seo/approvedNavigation.mjs';
+export function MarketPeerLinks({links=[],title}){const items=links.filter(x=>canonicalNavigation.has(x.to));if(!items.length)return null;return <nav className="fin-container py-5" aria-label={title} data-testid="market-peer-links"><div className="rounded-xl border border-line bg-white p-4"><h2 className="font-display text-lg font-bold text-ink">{title}</h2><div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">{items.map(x=><Link key={x.to} to={x.to} className="font-semibold text-electric-deep hover:underline">{x.label} →</Link>)}</div></div></nav>}

@@ -1,3 +1,4 @@
+import {MarketPeerLinks} from '@/components/research/MarketPeerLinks';
 import { areaShoppingMeta } from '@/content/commercialMetadata.mjs';
 import {LocalShoppingSeo} from '@/components/providers/LocalShoppingSeo';
 import {exactTechnologyPrograms} from '@/content/localShoppingSeo.mjs';
@@ -119,6 +120,7 @@ export default function NamedLocalAreaPage() {
         <a className="fin-local-shopping-primary" href="#named-area-address-check">See My Options</a>
       </div>
     </nav>
+    <MarketPeerLinks links={res.data.peerLinks} title="Explore other local communities"/>
     <LocalShoppingSeo key={`${a.name}:${scopedZip}`} place={a.name} state={a.state} programs={outsideParentCity||separateCensusPlace||historicMergedCommunity?[]:exactTechnologyPrograms(res.data.partnerCityEvidence,scopedZip?[scopedZip]:areaZips,a.state)} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan}/>
     <AreaProviderCompare place={a.name} state={a.state} programs={programs} rows={res.data.localNetworkRows} zips={scopedZip?[scopedZip]:areaZips} onChoose={openPlan} selectedZip={scopedZip}/>
     <div className="fin-local-research-flow">

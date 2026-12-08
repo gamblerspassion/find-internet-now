@@ -5,35 +5,8 @@ import { getProviderPlanExamples } from './providerPlans.mjs';
  * ZIP evidence before entering the sitemap. Reversed URLs stay viewable but
  * canonicalize to the single selected route and are not indexed.
  */
-export const EDITORIAL_COMPARISON_PAIRS = Object.freeze([
-  ['att','xfinity'],
-  ['att','spectrum'],
-  ['spectrum','frontier'],
-  ['spectrum','xfinity'],
-  ['att','frontier'],
-  ['frontier','brightspeed'],
-  ['spectrum','brightspeed'],
-  ['xfinity','frontier'],
-  ['xfinity','brightspeed'],
-  ['att','brightspeed'],
-  ['att','optimum'],
-  ['frontier','optimum'],
-  ['spectrum','optimum'],
-  ['xfinity','optimum'],
-  ['verizon','tmobile'],
-  ['verizon','xfinity'],
-  ['spectrum','verizon'],
-  ['kinetic','spectrum'],
-  ['brightspeed','kinetic'],
-  ['optimum','kinetic'],
-  ['att','kinetic'],
-  ['metronet','spectrum'],
-  ['metronet','frontier'],
-  ['metronet','brightspeed'],
-  ['metronet','att'],
-  ['kinetic','frontier'],
-  ['starlink','tmobile'],
-]);
+import {EDITORIAL_COMPARISON_PAIRS} from './comparisonRoutes.mjs';
+export {EDITORIAL_COMPARISON_PAIRS} from './comparisonRoutes.mjs';
 
 export const comparisonPath = (a,b) => {
   const selected = EDITORIAL_COMPARISON_PAIRS.find(([x,y]) =>
@@ -41,28 +14,18 @@ export const comparisonPath = (a,b) => {
   return `/compare/${(selected || [a,b]).join('-vs-')}`;
 };
 
-/** Only a pair with a demonstrable, source-labelled difference in its
- * listed plan examples earns an organic landing page. Overlap alone never
- * qualifies. Historical price examples are not live/address-qualified offers. */
-// Three formerly unqualified comparisons gained price evidence after the
-// November partner pricing refresh. Keep the 18-page editorially approved
-// comparison release stable until these new pages receive their own review.
-// This guard applies only to SEO selection, not to provider price shopping.
-const PENDING_NEW_COMPARISON_REVIEW = new Set([
-  'verizon|tmobile', 'verizon|xfinity', 'spectrum|verizon',
-]);
+/** Use actual reported overlap and clearly labeled plan examples when present. Historical price examples are not live/address-qualified offers. */
+// Existing consumer matchups are useful when real scoped network overlap exists.
 export function comparisonEligibility(a,b,sharedCount,plansA=getProviderPlanExamples(a),plansB=getProviderPlanExamples(b)) {
   if (!EDITORIAL_COMPARISON_PAIRS.some(([x,y])=>x===a&&y===b))
     return {eligible:false,reason:'pair_not_editorially_selected'};
-  if (PENDING_NEW_COMPARISON_REVIEW.has(`${a}|${b}`))
-    return {eligible:false,reason:'pending_pair_editorial_review'};
-  if (!Number.isFinite(sharedCount) || sharedCount<40)
+  if (!Number.isFinite(sharedCount) || sharedCount<1)
     return {eligible:false,reason:'insufficient_reported_shared_zip_evidence'};
   const usable=plans=>plans.filter(p=>!p.marketSpecificPromotion && Number.isFinite(p.priceMonthly)&&p.priceMonthly>0 &&
       Number.isFinite(p.downloadMbps)&&p.downloadMbps>0 && p.checkedOn && p.sourceType);
   const left=usable(plansA||[]),right=usable(plansB||[]);
   if (!left.length || !right.length)
-    return {eligible:false,reason:'missing_comparable_sourced_plan_examples'};
+    return {eligible:true,reason:'reported_overlap_address_check_no_comparable_price_examples'};
   const cheapestA=[...left].sort((x,y)=>x.priceMonthly-y.priceMonthly)[0];
   const cheapestB=[...right].sort((x,y)=>x.priceMonthly-y.priceMonthly)[0];
   const speedsA=Math.max(...left.map(x=>x.downloadMbps));
@@ -74,7 +37,7 @@ export function comparisonEligibility(a,b,sharedCount,plansA=getProviderPlanExam
   const sharedSpeeds=[...new Set(left.map(p=>p.downloadMbps))].filter(speed=>right.some(p=>p.downloadMbps===speed));
   const differentTier=sharedSpeeds.find(speed=>lowestPriceAtSpeed(left,speed)!==lowestPriceAtSpeed(right,speed));
   if (cheapestA.priceMonthly===cheapestB.priceMonthly && speedsA===speedsB && !differentTier)
-    return {eligible:false,reason:'no_material_pair_specific_difference'};
+    return {eligible:true,reason:'reported_overlap_similar_listed_tiers'};
   return {eligible:true,reason:'distinct_sourced_plan_price_or_speed',
     evidence:{priceA:cheapestA.priceMonthly,priceB:cheapestB.priceMonthly,
       speedA:speedsA,speedB:speedsB,asOfA:cheapestA.checkedOn,asOfB:cheapestB.checkedOn}};
@@ -85,7 +48,6 @@ export const isComparisonIndexEligible=(a,b,sharedCount,plansA,plansB)=>
 const zipSet = (record,index) => new Set((record?.sourceOperatorIds || record?.operator_ids || [])
   .flatMap(op=>index.providers?.[op]?.zips || []));
 
-const EXISTING_PUBLISHED_PAIR_KEYS = new Set(['att|xfinity','att|spectrum','att|frontier','frontier|brightspeed','xfinity|frontier','xfinity|brightspeed','att|brightspeed','att|optimum','frontier|optimum','xfinity|optimum','brightspeed|kinetic','optimum|kinetic','att|kinetic','metronet|frontier','metronet|brightspeed','metronet|att','kinetic|frontier','starlink|tmobile']);
 export function buildApprovedComparisons(brands,index) {
   const records = Array.isArray(brands) ? Object.fromEntries(brands.map(b=>[b.id,b])) : brands;
   const indexCache = new Map();
@@ -94,7 +56,7 @@ export function buildApprovedComparisons(brands,index) {
     return indexCache.get(id);
   };
   return EDITORIAL_COMPARISON_PAIRS.flatMap(([a,b]) => {
-    if(!EXISTING_PUBLISHED_PAIR_KEYS.has(`${a}|${b}`) || !records?.[a] || !records?.[b] || a===b) return [];
+    if(!records?.[a] || !records?.[b] || a===b) return [];
     const aa=zipsFor(a),bb=zipsFor(b);
     let sharedCount=0;
     const [small,large]=aa.size < bb.size ? [aa,bb] : [bb,aa];

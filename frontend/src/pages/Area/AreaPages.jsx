@@ -1,3 +1,4 @@
+import {MarketPeerLinks} from '@/components/research/MarketPeerLinks';
 import { areaShoppingMeta, stateShoppingMeta, localGuideShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { LocalShoppingSeo } from '@/components/providers/LocalShoppingSeo';
 import { localGuidePath, localGuideReady, localGuidePresentation, localShoppingEvidence, exactTechnologyPrograms, localTopicEvidence, LOCAL_TOPICS } from '@/content/localShoppingSeo.mjs';
@@ -60,7 +61,7 @@ function CitySectionNavigation({research,hasPartnerPrograms,namedAreasCount=0,ha
   </nav>;
 }
 
-function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = {}, partnerCityEvidence = {}, approvedCitySlugs = [], approvedProviderStateBrands = [], stateBrandZipCounts = {}, stateCityDirectory = null, cityContent = null, namedAreas = [], zipDeepDive = null, censusGuide = null, citySupplement = null, localNetworkRows = [], localShoppingZips = [], localGuide = '' }) {
+function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = {}, partnerCityEvidence = {}, approvedCitySlugs = [], approvedProviderStateBrands = [], stateBrandZipCounts = {}, stateCityDirectory = null, cityContent = null, namedAreas = [], zipDeepDive = null, censusGuide = null, citySupplement = null, localNetworkRows = [], localShoppingZips = [], localGuide = '', peerLinks = [] }) {
   const navigate = useNavigate();
   const location = useLocation();
   const routeParams = useParams();
@@ -241,6 +242,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
       {kind === 'city' && citySupplement && <CitySupplementResearch content={citySupplement} onRequest={()=>chooseLocal(null,'')} />}
       {kind === 'city' && cityContent && <CityResearchSections content={cityContent} stateName={overview.stateName} programs={cityPrograms} onSelectZip={selectMapZip} />}
       {kind === 'city' && zipDeepDive && <CityZipDeepDive content={zipDeepDive} canSelectZip={z=>overview.zips.some(x=>x.zip===z)} onSelectZip={z=>{selectMapZip(z);document.getElementById("city-shopping-plans")?.scrollIntoView({behavior:"smooth"});}} actionLabel="Compare plans for this ZIP" />}
+      {kind === 'city' && <MarketPeerLinks links={peerLinks} title="Explore internet in nearby cities"/>}
       {kind === 'city' && namedAreas.length>0 && <NationalLocalAreaDirectory city={overview.city} areas={namedAreas} onSelectZip={selectMapZip} />}
       {(kind !== 'city' || rows.length > 0) && <Section id="networks" eyebrow="Local network research" title={`Reported internet networks around ${place}`}
         lede={kind === 'city' ? `Networks reported by ZIP area${total>1?` across ${total} city-associated ZIP areas`:''}. Explore providers and connection types below.` : 'Explore reported connections across the state, then review the shopping options above.'}>
@@ -370,5 +372,5 @@ export function CityPage({localGuide=false}={}) {
   if (res.status !== "success") return <Loading />;
   if (!res.data.overview) return <div className="fin-container py-20"><EmptyState title={`No markets found for this city in ${stateName(state)}.`} testId="city-not-found" /></div>;
   if(localGuide&&(!guideTopic||!localGuidePath(state,city,guideTopic)))return <div className="fin-container py-20"><EmptyState title="Local shopping guide not found." /></div>;
-  return <AreaView key={`${state}/${city}/${guideTopic}`} localGuide={guideTopic} overview={res.data.overview} registry={res.data.registry} cityBrands={res.data.cityBrands} partnerCityEvidence={res.data.partnerCityEvidence} cityContent={res.data.cityContent} namedAreas={res.data.namedAreas||[]} zipDeepDive={res.data.zipDeepDive} censusGuide={res.data.censusGuide} citySupplement={res.data.citySupplement} localNetworkRows={res.data.localNetworkRows} localShoppingZips={res.data.localShoppingZips} kind="city" />;
+  return <AreaView key={`${state}/${city}/${guideTopic}`} localGuide={guideTopic} overview={res.data.overview} registry={res.data.registry} cityBrands={res.data.cityBrands} partnerCityEvidence={res.data.partnerCityEvidence} cityContent={res.data.cityContent} namedAreas={res.data.namedAreas||[]} zipDeepDive={res.data.zipDeepDive} censusGuide={res.data.censusGuide} citySupplement={res.data.citySupplement} localNetworkRows={res.data.localNetworkRows} localShoppingZips={res.data.localShoppingZips} peerLinks={res.data.peerLinks} kind="city" />;
 }

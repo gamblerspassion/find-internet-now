@@ -29,7 +29,7 @@ for p in ['/sitemap-1.xml','/sitemap-2.xml']:
  except Exception as e:report['errors'].append(p+': '+str(e))
  report['sitemaps'].append(row)
 report['urlTotal']=len(all_urls);report['uniqueUrls']=len(set(all_urls))
-if len(all_urls)!=55920 or len(set(all_urls))!=55920 or not all(u.startswith(origin+'/') for u in all_urls):report['errors'].append('Unexpected canonical sitemap cohort')
+if len(all_urls)!=55929 or len(set(all_urls))!=55929 or not all(u.startswith(origin+'/') for u in all_urls):report['errors'].append('Unexpected canonical sitemap cohort')
 for p in ['/','/internet/oh','/internet/tx','/internet/tx/houston','/internet/wi/kohler','/internet/nc/lake-toxaway','/internet/ny/sandy-creek','/internet/fl/jacksonville/areas/se17','/providers/frontier','/cheap-internet','/research','/zip/45240']:
  status,url,h,body=get(p);head=Head();head.feed(body);listed=origin+p in all_urls
  row={'path':p,'status':status,'listed':listed,'canonical':head.canonical,'robots':head.robots,'h1':head.h1,'finalUrl':url,'cache':h.get('Cache-Control',h.get('cache-control',''))};report['routes'].append(row)

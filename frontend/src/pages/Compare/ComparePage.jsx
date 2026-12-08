@@ -89,7 +89,7 @@ function MatchupHero({ pa, pb, aPlans, bPlans, sharedCount, providers, onChoose 
       <div className="fin-matchup-eyebrow"><GitCompare size={16} aria-hidden="true" /> THE INTERNET MATCHUP</div>
       <h1 data-testid="compare-title"><span>{pa.name}</span><span className="fin-matchup-title-vs">vs</span><span>{pb.name}</span></h1>
       <p className="fin-matchup-subtitle" data-testid="compare-editorial-intro">
-        Compare plans, prices, network types and local options. Both providers report networks in {sharedCount.toLocaleString()} shared ZIP areas.
+        Compare plans, prices, network types and local options. Both providers report networks in {sharedCount.toLocaleString()} shared ZIP {sharedCount===1?'area':'areas'}.{[pa.id,pb.id].includes('spectrum')?' Spectrum comparison coverage reflects the Cincinnati–Dayton, Ohio service territory shown on this site.':''}
       </p>
       <div className="fin-matchup-arena">
         <MatchupCorner profile={pa} plans={aPlans} side="a" onChoose={onChoose}/>
@@ -278,7 +278,7 @@ export default function ComparePage() {
         <button type="button" className="fin-btn-primary mx-auto mt-6 flex min-h-11 items-center gap-2" onClick={()=>openRequest(null,'')}>Request Service <ArrowRight className="h-4 w-4"/></button>
       </Section>
     </>:<Section id="popular" eyebrow="Popular matchups" title="Compare popular internet providers" lede="Pick two providers to review their reported networks, advertised plan examples and local options.">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="compare-approved-pairs">{suggestedPairs.map(({a,b,nameA,nameB,sharedCount})=><li key={a+b}>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="compare-approved-pairs">{suggestedPairs.filter(({a,b})=>canonicalNavigation.has(comparisonPath(a,b))).map(({a,b,nameA,nameB,sharedCount})=><li key={a+b}>
         <Link to={comparisonPath(a,b)}
           className="fin-matchup-discovery-card block h-full rounded-xl border-2 border-line bg-white p-4 text-ink"
           style={{ "--fin-match-accent-a": comparisonBrandTheme(a).accent, "--fin-match-accent-b": comparisonBrandTheme(b).accent }}

@@ -79,7 +79,7 @@ try{
   const duplicateTitles=duplicateGroups(titles),duplicateDescriptions=duplicateGroups(descriptions);
   fs.writeFileSync(path.join(out,'metadata-review.json'),JSON.stringify({missing:metadataIssues,duplicateTitles,duplicateDescriptions},null,2));
   console.log('FINAL_METADATA_REVIEW '+JSON.stringify({missing:metadataIssues.length,duplicateTitleGroups:duplicateTitles.length,duplicateDescriptionGroups:duplicateDescriptions.length,duplicateTitleSample:duplicateTitles.slice(0,5)}));
-  const maxDepth=Math.max(...depth),failed=metadataIssues.length>0||errors.length!==0||success!==paths.length||paths.length!==55920||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)||unexpected.length>0||orphans.some(p=>!opaqueAreas.has(p))||exceptions.length>255||maxDepth>3;
+  const maxDepth=Math.max(...depth),failed=metadataIssues.length>0||errors.length!==0||success!==paths.length||paths.length!==55929||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)||unexpected.length>0||orphans.some(p=>!opaqueAreas.has(p))||exceptions.length>255||maxDepth>3;
   const gate={passed:!failed,total:paths.length,reachable:paths.length-unreachable.length,maxDepth,opaqueExceptions:exceptions.length,byParent,unexpectedUnreachable:unexpected,unexpectedOrphans:orphans.filter(p=>!opaqueAreas.has(p)),renderErrors:errors.length};
   fs.writeFileSync(path.join(out,'known-opaque-exceptions.json'),JSON.stringify(exceptions,null,2));
   fs.writeFileSync(path.join(out,'release-link-gate.json'),JSON.stringify(gate,null,2));

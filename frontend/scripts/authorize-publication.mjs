@@ -1,3 +1,4 @@
+import {spawnSync} from 'node:child_process';
 #!/usr/bin/env node
 /**
  * Full public release: publish every canonical route in the existing
@@ -16,6 +17,7 @@ const origin=canonicalOrigin(process.env.REACT_APP_SITE_URL);
 if(origin!=='https://findinternetnow.com')throw Error('Expected the production site origin');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const plan=productionPublicationPlan(root);
+const peerBuild=spawnSync(process.execPath,[path.join(root,'scripts/build-market-peer-links.mjs')],{cwd:root,stdio:'inherit'});if(peerBuild.status!==0)throw Error('Market peer graph generation failed');
 const paths=[...plan.candidatePaths];
 if(paths.length===0||new Set(paths).size!==paths.length)throw Error('Missing or duplicate website routes');
 const approval={
