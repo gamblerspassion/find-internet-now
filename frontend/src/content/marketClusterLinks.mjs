@@ -5,7 +5,7 @@ import {KEYWORD_MARKETS,keywordMarket} from './keywordMarketPriorities.mjs';
 import {LOCAL_GUIDE_MARKETS,LOCAL_TOPICS,localGuidePath} from './localShoppingSeo.mjs';
 const names={'nv/las-vegas':'Las Vegas','tx/houston':'Houston','tx/dallas':'Dallas','tx/san-antonio':'San Antonio','ca/los-angeles':'Los Angeles','co/denver':'Denver','fl/jacksonville':'Jacksonville','wa/seattle':'Seattle','tx/austin':'Austin','pa/philadelphia':'Philadelphia','nc/charlotte':'Charlotte','ca/san-diego':'San Diego','il/chicago':'Chicago','ca/san-francisco':'San Francisco','ga/atlanta':'Atlanta','oh/columbus':'Columbus','ny/new-york':'New York','id/boise':'Boise','or/portland':'Portland','az/phoenix':'Phoenix','ne/omaha':'Omaha','nm/albuquerque':'Albuquerque','fl/miami':'Miami','az/tucson':'Tucson','co/colorado-springs':'Colorado Springs'};
 const rank=(route)=>KEYWORD_MARKETS[route]?.rank??10000;
-const cityLabel=route=>names[route]+' , '+route.split('/')[0].toUpperCase();
+const cityLabel=route=>(names[route]||route.split('/')[1].split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' '))+' , '+route.split('/')[0].toUpperCase();
 const label=route=>cityLabel(route).replace(' ,',',');
 export function priorityCityLinks(isAllowed,limit=12){
  return Object.keys(names).filter(r=>isAllowed('/internet/'+r)).sort((a,b)=>rank(a)-rank(b)).slice(0,limit).map(r=>({to:'/internet/'+r,label:label(r)}));
