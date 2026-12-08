@@ -115,8 +115,9 @@ export const loaders = {
           marketZipCount:new Set(ops.flatMap(op=>scopedIndex.providers[op].zips || [])).size};
         return (id!=="spectrum" || st==="OH") && Boolean(stateGuides.providers?.[id]&&profile.verifiedNetworkBrand&&canonicalNavigation.providerState(id,st));
       });
+    const peerLinks=await getMarketPeerLinks(st,'/internet/'+st.toLowerCase());
     const scopedOverview=scopeAreaOverview(overview,"state");
-    return { overview:scopedOverview, registry:projectStateRegistry(scopedOverview,registry), consumerBrands, stateBrandZipCounts:stateBrandCounts, approvedCitySlugs: approvedCities?.slugs || [], stateCityDirectory, approvedProviderStateBrands };
+    return { overview:scopedOverview, registry:projectStateRegistry(scopedOverview,registry), consumerBrands, stateBrandZipCounts:stateBrandCounts, approvedCitySlugs: approvedCities?.slugs || [], stateCityDirectory, approvedProviderStateBrands, peerLinks };
   } }),
   city: (st, slug) => ({ key: `city:${st}:${slug}`, load: async () => {
     const [overview, registry, providerCityIndex, partnerCityEvidence, cityContent, censusGuide, citySupplement] = await Promise.all([getCityOverview(st, slug), getProviderRegistry(), getProviderCityIndexForState(st), getPartnerCityEvidence(st, slug), getCityResearch(st, slug), getPhase2CensusCity(st, slug), getPhase2CitySupplement(st, slug)]);
