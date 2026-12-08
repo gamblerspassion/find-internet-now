@@ -80,10 +80,10 @@ export function localGuideShoppingMeta(topic,place,evidence=[]){
 }
 export function comparisonShoppingMeta(a,b,aPlans=[],bPlans=[],sharedCount=0){
   if(!a||!b)return null;
-  const rowsA=planMetadataRows(aPlans),rowsB=planMetadataRows(bPlans);
+  const rowsA=planMetadataRows(aPlans).filter(p=>positive(p.amount)),rowsB=planMetadataRows(bPlans).filter(p=>positive(p.amount));
   if(!rowsA.length||!rowsB.length)return null;
   const minA=Math.min(...rowsA.map(p=>p.amount)),minB=Math.min(...rowsB.map(p=>p.amount));
   const names=a+' vs '+b;
-  const desc=names+': listed plans from '+money(minA)+' and '+money(minB)+'/mo, respectively. Compare speeds, terms and availability'+(sharedCount>0?' in '+sharedCount.toLocaleString('en-US')+' shared ZIP areas.':'.');
+  const desc=names+': listed plans from '+money(minA)+'/mo and '+money(minB)+'/mo, respectively. Compare speeds, terms and availability'+(sharedCount>0?' in '+sharedCount.toLocaleString('en-US')+' shared ZIP areas.':'.');
   return shoppingMeta(names,desc.length<=160?desc:names+': compare plan prices, speed tiers, terms and local coverage.',[...rowsA,...rowsB]);
 }
