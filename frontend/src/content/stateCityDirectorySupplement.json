@@ -1,0 +1,616 @@
+{
+  "AL": [
+    {
+      "slug": "choccolocco",
+      "name": "Choccolocco",
+      "url": "/internet/al/choccolocco",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "clay",
+      "name": "Clay",
+      "url": "/internet/al/clay",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "AR": [
+    {
+      "slug": "bethel-heights",
+      "name": "Bethel Heights",
+      "url": "/internet/ar/bethel-heights",
+      "residentialZipCount": 2,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "diaz",
+      "name": "Diaz",
+      "url": "/internet/ar/diaz",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "elm-springs",
+      "name": "Elm Springs",
+      "url": "/internet/ar/elm-springs",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "gosnell",
+      "name": "Gosnell",
+      "url": "/internet/ar/gosnell",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "johnson",
+      "name": "Johnson",
+      "url": "/internet/ar/johnson",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "tontitown",
+      "name": "Tontitown",
+      "url": "/internet/ar/tontitown",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "AZ": [
+    {
+      "slug": "catalina",
+      "name": "Catalina",
+      "url": "/internet/az/catalina",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "CA": [
+    {
+      "slug": "boyes-hot-springs",
+      "name": "Boyes Hot Springs",
+      "url": "/internet/ca/boyes-hot-springs",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "cedar-ridge",
+      "name": "Cedar Ridge",
+      "url": "/internet/ca/cedar-ridge",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "cutten",
+      "name": "Cutten",
+      "url": "/internet/ca/cutten",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "el-verano",
+      "name": "El Verano",
+      "url": "/internet/ca/el-verano",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "mission-hills",
+      "name": "Mission Hills",
+      "url": "/internet/ca/mission-hills",
+      "residentialZipCount": 2,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "piedmont",
+      "name": "Piedmont",
+      "url": "/internet/ca/piedmont",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "san-anselmo",
+      "name": "San Anselmo",
+      "url": "/internet/ca/san-anselmo",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "talmage",
+      "name": "Talmage",
+      "url": "/internet/ca/talmage",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "westlake-village",
+      "name": "Westlake Village",
+      "url": "/internet/ca/westlake-village",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "FL": [
+    {
+      "slug": "clarcona",
+      "name": "Clarcona",
+      "url": "/internet/fl/clarcona",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "elfers",
+      "name": "Elfers",
+      "url": "/internet/fl/elfers",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "nokomis",
+      "name": "Nokomis",
+      "url": "/internet/fl/nokomis",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "roseland",
+      "name": "Roseland",
+      "url": "/internet/fl/roseland",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "tangerine",
+      "name": "Tangerine",
+      "url": "/internet/fl/tangerine",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "winter-garden",
+      "name": "Winter Garden",
+      "url": "/internet/fl/winter-garden",
+      "residentialZipCount": 2,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "woodville",
+      "name": "Woodville",
+      "url": "/internet/fl/woodville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "GA": [
+    {
+      "slug": "experiment",
+      "name": "Experiment",
+      "url": "/internet/ga/experiment",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "HI": [
+    {
+      "slug": "pukalani",
+      "name": "Pukalani",
+      "url": "/internet/hi/pukalani",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "IL": [
+    {
+      "slug": "centreville",
+      "name": "Centreville",
+      "url": "/internet/il/centreville",
+      "residentialZipCount": 5,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "cahokia",
+      "name": "Cahokia",
+      "url": "/internet/il/cahokia",
+      "residentialZipCount": 4,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "alorton",
+      "name": "Alorton",
+      "url": "/internet/il/alorton",
+      "residentialZipCount": 2,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "KS": [
+    {
+      "slug": "edwardsville",
+      "name": "Edwardsville",
+      "url": "/internet/ks/edwardsville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "KY": [
+    {
+      "slug": "hillview",
+      "name": "Hillview",
+      "url": "/internet/ky/hillview",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "LA": [
+    {
+      "slug": "shenandoah",
+      "name": "Shenandoah",
+      "url": "/internet/la/shenandoah",
+      "residentialZipCount": 2,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "oak-hills-place",
+      "name": "Oak Hills Place",
+      "url": "/internet/la/oak-hills-place",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "village-saint-george",
+      "name": "Village Saint George",
+      "url": "/internet/la/village-saint-george",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "old-jefferson",
+      "name": "Old Jefferson",
+      "url": "/internet/la/old-jefferson",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "baker",
+      "name": "Baker",
+      "url": "/internet/la/baker",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "cecilia",
+      "name": "Cecilia",
+      "url": "/internet/la/cecilia",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "new-sarpy",
+      "name": "New Sarpy",
+      "url": "/internet/la/new-sarpy",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "swartz",
+      "name": "Swartz",
+      "url": "/internet/la/swartz",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "westwego",
+      "name": "Westwego",
+      "url": "/internet/la/westwego",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "MD": [
+    {
+      "slug": "oxon-hill",
+      "name": "Oxon Hill",
+      "url": "/internet/md/oxon-hill",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "pasadena",
+      "name": "Pasadena",
+      "url": "/internet/md/pasadena",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "MI": [
+    {
+      "slug": "benton-harbor",
+      "name": "Benton Harbor",
+      "url": "/internet/mi/benton-harbor",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "tawas-city",
+      "name": "Tawas City",
+      "url": "/internet/mi/tawas-city",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "MO": [
+    {
+      "slug": "cottleville",
+      "name": "Cottleville",
+      "url": "/internet/mo/cottleville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "NC": [
+    {
+      "slug": "dana",
+      "name": "Dana",
+      "url": "/internet/nc/dana",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "swepsonville",
+      "name": "Swepsonville",
+      "url": "/internet/nc/swepsonville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "toast",
+      "name": "Toast",
+      "url": "/internet/nc/toast",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "wallburg",
+      "name": "Wallburg",
+      "url": "/internet/nc/wallburg",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "white-plains",
+      "name": "WHITE PLAINS",
+      "url": "/internet/nc/white-plains",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "NJ": [
+    {
+      "slug": "eatontown",
+      "name": "Eatontown",
+      "url": "/internet/nj/eatontown",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "navesink",
+      "name": "Navesink",
+      "url": "/internet/nj/navesink",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "whitesboro",
+      "name": "Whitesboro",
+      "url": "/internet/nj/whitesboro",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "NY": [
+    {
+      "slug": "newburgh",
+      "name": "Newburgh",
+      "url": "/internet/ny/newburgh",
+      "residentialZipCount": 3,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "plattekill",
+      "name": "Plattekill",
+      "url": "/internet/ny/plattekill",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "shenorock",
+      "name": "Shenorock",
+      "url": "/internet/ny/shenorock",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "vails-gate",
+      "name": "Vails Gate",
+      "url": "/internet/ny/vails-gate",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "OH": [
+    {
+      "slug": "fairlawn",
+      "name": "Fairlawn",
+      "url": "/internet/oh/fairlawn",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "ontario",
+      "name": "Ontario",
+      "url": "/internet/oh/ontario",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "OR": [
+    {
+      "slug": "odell",
+      "name": "Odell",
+      "url": "/internet/or/odell",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "PA": [
+    {
+      "slug": "castanea",
+      "name": "Castanea",
+      "url": "/internet/pa/castanea",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "gastonville",
+      "name": "Gastonville",
+      "url": "/internet/pa/gastonville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "kulpsville",
+      "name": "Kulpsville",
+      "url": "/internet/pa/kulpsville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "lampeter",
+      "name": "Lampeter",
+      "url": "/internet/pa/lampeter",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "lionville",
+      "name": "Lionville",
+      "url": "/internet/pa/lionville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "SC": [
+    {
+      "slug": "clearwater",
+      "name": "Clearwater",
+      "url": "/internet/sc/clearwater",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "TN": [
+    {
+      "slug": "ridgetop",
+      "name": "Ridgetop",
+      "url": "/internet/tn/ridgetop",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "TX": [
+    {
+      "slug": "mauriceville",
+      "name": "Mauriceville",
+      "url": "/internet/tx/mauriceville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "VA": [
+    {
+      "slug": "southern-gateway",
+      "name": "Southern Gateway",
+      "url": "/internet/va/southern-gateway",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "fort-lee",
+      "name": "Fort Lee",
+      "url": "/internet/va/fort-lee",
+      "residentialZipCount": 2,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "centreville",
+      "name": "Centreville",
+      "url": "/internet/va/centreville",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "haymarket",
+      "name": "Haymarket",
+      "url": "/internet/va/haymarket",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "merrifield",
+      "name": "Merrifield",
+      "url": "/internet/va/merrifield",
+      "residentialZipCount": 5,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "newington",
+      "name": "Newington",
+      "url": "/internet/va/newington",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "WA": [
+    {
+      "slug": "wauna",
+      "name": "Wauna",
+      "url": "/internet/wa/wauna",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "WI": [
+    {
+      "slug": "merton",
+      "name": "Merton",
+      "url": "/internet/wi/merton",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "powers-lake",
+      "name": "Powers Lake",
+      "url": "/internet/wi/powers-lake",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ],
+  "WV": [
+    {
+      "slug": "mount-hope",
+      "name": "Mount Hope",
+      "url": "/internet/wv/mount-hope",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    },
+    {
+      "slug": "stanaford",
+      "name": "Stanaford",
+      "url": "/internet/wv/stanaford",
+      "residentialZipCount": 1,
+      "connectionFocus": "COMPETITIVE_OR_GENERAL"
+    }
+  ]
+}
