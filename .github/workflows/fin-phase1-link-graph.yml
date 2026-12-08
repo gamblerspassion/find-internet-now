@@ -22,3 +22,49 @@ jobs:
           name: fin-phase1-link-graph
           path: ${{ runner.temp }}/fin-link-graph
           retention-days: 14
+  rendered-state-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Install production dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Authorize canonical route cohort locally
+        working-directory: frontend
+        run: REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/authorize-publication.mjs
+      - name: Verify actual rendered state directories
+        working-directory: frontend
+        run: FIN_RENDER_GRAPH_DIR="$RUNNER_TEMP/fin-state-graph" node --max-old-space-size=4096 scripts/audit-phase1-rendered-graph.mjs --states-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-phase1-rendered-state-graph
+          path: ${{ runner.temp }}/fin-state-graph
+          retention-days: 14
+  rendered-national-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Install production dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Authorize canonical route cohort locally
+        working-directory: frontend
+        run: REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/authorize-publication.mjs
+      - name: Render the canonical inventory and preserve actual links
+        working-directory: frontend
+        run: FIN_RENDER_GRAPH_DIR="$RUNNER_TEMP/fin-rendered-graph" node --max-old-space-size=4096 scripts/audit-phase1-rendered-graph.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-phase1-rendered-national-graph
+          path: ${{ runner.temp }}/fin-rendered-graph
+          retention-days: 14
