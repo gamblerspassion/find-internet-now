@@ -97,7 +97,7 @@ export const COMMERCIAL_LANDINGS = {
     "intentTerms": [
       "fastest internet providers",
       "high speed internet",
-      "multi-gig internet"
+      "fastest available internet plans"
     ],
     "sectionHeadings": {
       "shopping": "Compare the fastest advertised internet plans",

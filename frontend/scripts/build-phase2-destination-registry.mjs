@@ -57,19 +57,32 @@ for(const name of fs.readdirSync(decisionDir).filter(n=>/^\d{3}\.json$/.test(n))
   lookup.push({zip,route,role,parent,relatedCanonical:preferred,sourceRole:r.seoRole||null,customerLookupPreserved:true,redirectAuthorized:false});
  }
 }
-const aliases=[];
-const addAlias=(source,target,basis)=>{if(source===target||allowed.has(source)||!allowed.has(target)){review.push({route:source,target,issue:'alias_not_safe_for_canonical_link',basis});return;}aliases.push({source,target,basis,redirectAuthorized:false});};
+const aliases=[],lockedGeographicOverlaps=[];
+const addAlias=(source,target,basis)=>{
+ if(source!==target&&allowed.has(source)&&allowed.has(target)&&basis==='verified_geographic_alternate'){
+  const row={route:source,preferredRoute:target,issue:'locked_duplicate_geographic_identity',basis,publication:'both_retained',redirectAuthorized:false};
+  lockedGeographicOverlaps.push(row);
+  Object.assign(byRoute.get(source),{geographicIdentityRole:'historical_alternate',preferredResearchRoute:target});
+  const preferred=byRoute.get(target);preferred.geographicIdentityRole='preferred_research_destination';(preferred.historicalAlternates??=[]).push(source);
+  return;
+ }
+ if(source===target||allowed.has(source)||!allowed.has(target)){review.push({route:source,target,issue:'alias_not_safe_for_canonical_link',basis});return;}
+ aliases.push({source,target,basis,redirectAuthorized:false});
+};
 for(const [s,t] of Object.entries(VERIFIED_GEOGRAPHIC_ALTERNATES))addAlias(s,t,'verified_geographic_alternate');
 for(const file of ['independent-town-route-map.json','reconciled-town-directory-links.json'])for(const [s,t] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'src/seo',file),'utf8'))))addAlias(s,t,file);
 const intentCollisions=[...intentOwners].filter(([,routes])=>routes.length>1).map(([intentKey,routes])=>({intentKey,routes}));
 const sharedKeywords=[...keywordOwners].filter(([,routes])=>routes.size>1).map(([term,routes])=>({term,routes:[...routes].sort()}));
+if(sharedKeywords.length)errors.push('National primary keyword ownership conflict');
+if(lockedGeographicOverlaps.length!==Object.keys(VERIFIED_GEOGRAPHIC_ALTERNATES).length)errors.push('Verified geographic overlap cohort changed');
+if(review.length)errors.push('Unexpected destination registry structural review');
 if(allowed.size!==55920||entries.length!==allowed.size||family.size!==allowed.size)errors.push('Canonical inventory mismatch');
 if(seenZips.size!==41730||zipRoles.standalone_canonical!==3645)errors.push('ZIP inventory mismatch');
 if(entries.some(x=>x.family==='zip'&&!seenZips.has(x.route.slice(5))))errors.push('Canonical ZIP missing lookup identity');
 const aliasMap=new Map();for(const x of aliases){if(aliasMap.has(x.source)&&aliasMap.get(x.source)!==x.target)errors.push('Conflicting verified alias '+x.source);aliasMap.set(x.source,x.target);}
-const summary={schema:'fin.authoritative-destination-registry.v1',scope:'intended production publication and source-backed relationships, not live HTTP or Google indexing',canonicalTotal:entries.length,canonicalHash:createHash('sha256').update(plan.candidatePaths.join('\n')+'\n').digest('hex'),families:Object.fromEntries(Object.entries(plan.familyPaths).map(([f,v])=>[f,v.length])),zipLookupTotal:seenZips.size,zipRoles,verifiedAliasSources:aliasMap.size,exactIntentKeyCollisions:intentCollisions.length,sharedNationalKeywordTerms:sharedKeywords.length,structuralReview:review.length,errors};
+const summary={schema:'fin.authoritative-destination-registry.v1',scope:'intended production publication and source-backed relationships, not live HTTP or Google indexing',canonicalTotal:entries.length,canonicalHash:createHash('sha256').update(plan.candidatePaths.join('\n')+'\n').digest('hex'),families:Object.fromEntries(Object.entries(plan.familyPaths).map(([f,v])=>[f,v.length])),zipLookupTotal:seenZips.size,zipRoles,verifiedAliasSources:aliasMap.size,exactIntentKeyCollisions:intentCollisions.length,sharedNationalKeywordTerms:sharedKeywords.length,lockedGeographicOverlaps:lockedGeographicOverlaps.length,structuralReview:review.length,errors};
 const out=process.env.FIN_DESTINATION_REGISTRY_DIR||path.join(root,'reports/destination-registry');fs.mkdirSync(out,{recursive:true});
-for(const [name,value] of Object.entries({summary,canonical:entries,zipLookup:lookup,aliases,intentCollisions,sharedKeywords,structuralReview:review}))fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify(value,null,2)+'\n');
+for(const [name,value] of Object.entries({summary,canonical:entries,zipLookup:lookup,aliases,intentCollisions,sharedKeywords,lockedGeographicOverlaps,structuralReview:review}))fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify(value,null,2)+'\n');
 console.log('PHASE2_DESTINATION_REGISTRY '+JSON.stringify(summary));
-console.log('PHASE2_INTENT_REVIEW '+JSON.stringify({intentCollisions,sharedKeywords,structuralReviewSample:review.slice(0,20)}));
+console.log('PHASE2_INTENT_REVIEW '+JSON.stringify({intentCollisions,sharedKeywords,lockedGeographicOverlaps,structuralReviewSample:review.slice(0,20)}));
 if(errors.length)process.exitCode=1;
