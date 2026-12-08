@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: f4b53879c110e48239ad81dc6156e61388178412
       - uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
@@ -19,11 +21,16 @@ jobs:
           node --experimental-strip-types --input-type=module <<'NODE'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
-          import {expansionPublicationPlan} from './src/seo/expansionPublication.mjs';
+          import {productionPublicationPlan} from './scripts/production-publication-plan.mjs';
           const origin='https://findinternetnow.com';
-          const expected=expansionPublicationPlan(JSON.parse(fs.readFileSync('public/data/seo/locked-city-first-manifest.json','utf8'))).candidatePaths;
-          const counts={};let direct=0,canonicalOverrides=0;const directPaths=[];for(const file of fs.readdirSync('public/data/markets').filter(x=>/^\d{3}\.json$/.test(x))){for(const [zip,record] of Object.entries(JSON.parse(fs.readFileSync('public/data/markets/'+file)).markets||{})){const s=record.network_data_status;counts[s]=(counts[s]||0)+1;if(s==='DIRECT'&&Array.isArray(record.networks)&&record.networks.length){direct++;directPaths.push('/zip/'+zip);if(record.seo?.canonical_path&&record.seo.canonical_path!=='/zip/'+zip)canonicalOverrides++;}}}console.log('ZIP_INVENTORY',JSON.stringify({counts,direct,canonicalOverrides,missingDirect:directPaths.filter(p=>!expected.includes(p)).length}));
+          const expected=productionPublicationPlan(process.cwd()).candidatePaths;
+          assert.equal(expected.length,85206);
           const get=async path=>{const response=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(25000)});return {status:response.status,headers:response.headers,body:await response.text()};};
+          // The public deploy may still be building when this isolated test starts.
+          // Bound retries to the build transition; never certify the previous sitemap.
+          let ready=false;
+          for(let i=0;i<15;i++){const f=await get('/sitemap-1.xml');if(f.status===200&&[...f.body.matchAll(/<loc>/g)].length===42603){ready=true;break;}await new Promise(resolve=>setTimeout(resolve,10000));}
+          assert.ok(ready,'Expanded production sitemap has not become public');
           const robots=await get('/robots.txt');
           assert.equal(robots.status,200);assert.match(robots.body,/^Allow: \/$/m);assert.doesNotMatch(robots.body,/^Disallow: \/$/m);
           const sitemapNames=[...robots.body.matchAll(/^Sitemap: (.*)$/gm)].map(x=>x[1]);
@@ -31,9 +38,8 @@ jobs:
           const actual=[];
           for(const name of sitemapNames){const page=await get(name.slice(origin.length));assert.equal(page.status,200);const urls=[...page.body.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.ok(urls.length>0&&urls.length<=50000);actual.push(...urls);console.log('SITEMAP',name,urls.length);}
           assert.equal(new Set(actual).size,actual.length);assert.deepEqual(actual.slice().sort(),expected.map(p=>origin+p).sort());console.log('EXACT_SITEMAP_MATCH',actual.length);
-          const paths=['/','/explore','/internet/la','/internet/ny','/internet/nc/lake-toxaway','/internet/ny/sandy-creek','/internet/fl/jacksonville/areas/se17','/internet/wi/kohler','/zip/78253','/providers/spectrum','/internet-deals'];
+          const paths=['/','/explore','/internet/la','/internet/ny','/internet/nc/lake-toxaway','/internet/ny/sandy-creek','/internet/fl/jacksonville/areas/se17','/internet/wi/kohler','/zip/78253','/zip/45240','/zip/45231','/zip/10001','/providers/spectrum','/internet-deals'];
           for(const path of paths){const p=await get(path);assert.equal(p.status,200,path);assert.ok(!/noindex/i.test(p.headers.get('x-robots-tag')||''),path);assert.ok(p.body.includes('<link rel="canonical" href="'+origin+path+'">'),path+' canonical');assert.ok(p.body.includes('<meta name="robots" content="index,follow">'),path+' robots');assert.match(p.body,/<h1\b/i);assert.match(p.body,/<a[^>]+href="\/internet\/ny"/i);console.log('LIVE_DOCUMENT',path,p.status,p.headers.get('cache-control'),p.headers.get('cache-status'));}
-          const legacyZip=await get('/zip/45240');console.log('LEGACY_ZIP',legacyZip.status,legacyZip.headers.get('x-robots-tag'),legacyZip.body.match(/<meta name="robots"[^>]*>/)?.[0]);
           const bad=await get('/phase-zero-nonexistent-document-check');assert.equal(bad.status,404);console.log('UNKNOWN_ROUTE',bad.status);
           NODE
       - name: Install isolated Chrome test runner
@@ -65,13 +71,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fin-phase0-zip-publication-2026-12-08
+          ref: f4b53879c110e48239ad81dc6156e61388178412
       - uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
       - name: Verify expanded production route policy
         working-directory: frontend
         run: |
-          node --experimental-strip-types --test tests/full-direct-zip-publication.test.mjs
+          node --experimental-strip-types --test tests/full-direct-zip-publication.test.mjs tests/two-standalone-sitemaps.test.mjs tests/seo-expansion-release-inventory.test.mjs tests/phase2-delivery-speed.test.mjs tests/phase7-crawler-access.test.mjs
           REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/authorize-publication.mjs
           REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/check-phase7-publication.mjs
