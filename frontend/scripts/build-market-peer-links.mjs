@@ -21,6 +21,25 @@ for(const st of states){
  for(let i=0;i<ordered.length;i++){const a=ordered[i],near=[];for(let j=i-1;j>=0&&a.point[1]-ordered[j].point[1]<=0.75;j--){const b=ordered[j],d=km(a.point,b.point);if(d<=80)near.push({b,d});}for(let j=i+1;j<ordered.length&&ordered[j].point[1]-a.point[1]<=0.75;j++){const b=ordered[j],d=km(a.point,b.point);if(d<=80)near.push({b,d});}near.sort((x,y)=>x.d-y.d||x.b.route.localeCompare(y.b.route));candidates.set(a.route,near.slice(0,18));for(const {b} of near.slice(0,3))emit(map,a.route,b.route,b.name+', '+st);}
  // Fill low-incoming markets with real nearby peers; cap each source at six.
  for(const a of ordered)for(const {b} of candidates.get(a.route)||[]){if((incoming.get(a.route)||0)>=2)break;if((map[b.route]?.length||0)<6)emit(map,b.route,a.route,a.name+', '+st);}
+ // Every named city has a state-directory link. Strengthen underlinked cities
+ // with actual source coordinates, prioritizing shared ZIPs and then distance.
+ // Regional fallback links are explicitly labeled as other markets in the state,
+ // not a claim of adjacent geography or shared provider availability.
+ const zipPeers=new Map();for(const a of ordered)for(const z of a.zips){const arr=zipPeers.get(z)||[];arr.push(a);zipPeers.set(z,arr);}
+ for(const a of ordered){
+  if((incoming.get(a.route)||0)>=2)continue;
+  const shared=new Set([...a.zips].flatMap(z=>zipPeers.get(z)||[]));
+  const ranked=ordered.filter(b=>b.route!==a.route).map(b=>({b,d:km(a.point,b.point),shared:shared.has(b)})).sort((x,y)=>Number(y.shared)-Number(x.shared)||x.d-y.d||x.b.route.localeCompare(y.b.route));
+  for(const {b,d,shared:hasShared} of ranked){
+   if((incoming.get(a.route)||0)>=2)break;
+   if((map[b.route]?.length||0)>=12)continue;
+   emit(map,b.route,a.route,a.name+', '+st+(d>80&&!hasShared?' (regional market)':''));
+  }
+ }
+ // Use independent source ZIP membership to connect existing canonical ZIP
+ // pages without opening any lookup-only URLs or creating new geographic pages.
+ const canonicalZips=new Set(plan.familyPaths.zip);
+ for(const a of ordered)for(const z of a.zips){const p='/zip/'+z;if(canonicalZips.has(p)&&(incoming.get(p)||0)<2&&(map[a.route]?.length||0)<14)emit(map,a.route,p,'Internet options in ZIP '+z);}
  const areas=new Map();for(const folder of ['named-local-areas','phase3-neighborhoods']){const doc=read(folder+'/state-city-index/'+st+'.json');for(const rows of Object.values(doc?.cities||{}))for(const a of rows||[]){if(allowed.has(a.url)&&isNamedLocalityLabel(a.name))areas.set(a.url,a);}}
  const groups=new Map();for(const a of areas.values()){const parent=a.url.split('/').slice(0,4).join('/');if(!allowed.has(parent))continue;const list=groups.get(parent)||[];list.push(a);groups.set(parent,list);}
  for(const [parent,group] of groups){group.sort((a,b)=>a.url.localeCompare(b.url));const parentName=directory.get(parent)?.name||overview[parent.split('/')[3]]?.city||census[parent.split('/')[3]]?.name;for(let i=0;i<group.length;i++){const a=group[i];if(group.length>1){for(let k=1;k<=Math.min(2,group.length-1);k++){const b=group[(i+k)%group.length];emit(map,a.url,b.url,b.name);}}else if(parentName){const peers=map[parent]||[];for(const b of peers.slice(0,2))emit(map,a.url,b.to,b.label);}if(parentName&&group.length===1){for(const {b} of (candidates.get(parent)||[]).slice(0,4)){if((map[b.route]?.length||0)<8&&emit(map,b.route,a.url,a.name+', '+parentName+', '+st))break;}}}}
@@ -28,4 +47,4 @@ for(const st of states){
  fs.writeFileSync(path.join(out,lower+'.json'),JSON.stringify(payload)+'\n');summaries.push({state:st,cityTotal:cityRoutes.length,cityWithCoordinates:cityRows.length,citySources:cityRoutes.filter(p=>map[p]?.length).length,neighborhoodSources:[...areas.keys()].filter(p=>map[p]?.length).length,edges:Object.values(map).reduce((n,a)=>n+a.length,0)});
 }
 fs.writeFileSync(path.join(out,'index.mjs'),"const loaders={"+states.map(st=>JSON.stringify(st)+":()=>import('./"+st.toLowerCase()+".json')").join(',')+"};\nconst cache=new Map();export async function getMarketPeerLinks(state,route){const st=String(state||'').toUpperCase();if(!loaders[st])return [];if(!cache.has(st))cache.set(st,loaders[st]().then(m=>m.default||m));return (await cache.get(st))[route]||[];}\n");
-const report={cityTotal:plan.familyPaths.city.length,neighborhoodTotal:plan.familyPaths.neighborhood.length,cityWithPeers:plan.familyPaths.city.filter(p=>incoming.has(p)).length,neighborhoodWithPeers:plan.familyPaths.neighborhood.filter(p=>incoming.has(p)).length,edges:summaries.reduce((n,s)=>n+s.edges,0),states:summaries};console.log('MARKET_PEER_LINKS '+JSON.stringify(report));if(!report.edges||report.cityWithPeers<20000||report.neighborhoodWithPeers<10000)throw Error('Geographic peer coverage below release floor');
+const report={cityTotal:plan.familyPaths.city.length,neighborhoodTotal:plan.familyPaths.neighborhood.length,cityWithPeers:plan.familyPaths.city.filter(p=>incoming.has(p)).length,cityWithTwoPeers:plan.familyPaths.city.filter(p=>(incoming.get(p)||0)>=2).length,canonicalZipWithPeers:plan.familyPaths.zip.filter(p=>incoming.has(p)).length,neighborhoodWithPeers:plan.familyPaths.neighborhood.filter(p=>incoming.has(p)).length,edges:summaries.reduce((n,s)=>n+s.edges,0),states:summaries};console.log('MARKET_PEER_LINKS '+JSON.stringify(report));if(!report.edges||report.cityWithPeers<20000||report.neighborhoodWithPeers<10000)throw Error('Geographic peer coverage below release floor');
