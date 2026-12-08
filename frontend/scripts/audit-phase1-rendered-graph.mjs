@@ -1,0 +1,68 @@
+/** Render actual React HTML offline and preserve directed canonical link edges.
+ * No live crawl, deploy, customer traffic or checkout activity. */
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createRequire} from 'node:module';
+import {gunzipSync} from 'node:zlib';
+import {once} from 'node:events';
+import {build} from 'esbuild';
+import {productionPublicationPlan} from './production-publication-plan.mjs';
+import {validPublicPagePath} from '../src/ssr/publicPaths.mjs';
+const root=path.resolve(import.meta.dirname,'..'),publicDir=path.join(root,'public');
+const out=process.env.FIN_RENDER_GRAPH_DIR||path.join(root,'phase1-rendered-graph');
+fs.mkdirSync(out,{recursive:true});
+const origin='https://findinternetnow.com',plan=productionPublicationPlan(root),paths=plan.candidatePaths,ids=new Map(paths.map((p,i)=>[p,i]));
+const family=new Map(Object.entries(plan.familyPaths).flatMap(([k,v])=>v.map(p=>[p,k])));
+const supplement=JSON.parse(fs.readFileSync(path.join(root,'src/content/stateCityDirectorySupplement.json'),'utf8'));
+const approval=JSON.parse(fs.readFileSync(path.join(root,'src/seo/publication-approval.json'),'utf8'));
+if(approval.approvedPaths?.length!==paths.length||approval.approvedPaths.some((p,i)=>p!==paths[i]))throw Error('Run production authorization locally before auditing');
+process.env.NODE_ENV='production';process.env.REACT_APP_SEO_INDEX_MODE='public';process.env.REACT_APP_SITE_URL=origin;process.env.REACT_APP_MARKET_DATA_BASE_URL='/data';
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'fin-link-graph-')),bundle=path.join(temp,'ssr.cjs');
+const statesOnly=process.argv.includes('--states-only');
+const requested=statesOnly?paths.filter(p=>/^\/internet\/[a-z]{2}$/.test(p)):paths;
+const attr=(tag,name)=>{const re=/\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;for(const m of tag.matchAll(re))if(m[1].toLowerCase()===name)return (m[2]??m[3]??m[4]??'').replaceAll('&amp;','&');return null;};
+function links(html,route){
+ const clean=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style|template|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
+ const byTarget=new Map(),other=new Set(),queries=new Set(),brokenSyntax=new Set();let region='body';
+ for(const [tag] of clean.matchAll(/<\/?(?:header|footer|main)\b[^>]*>|<a\b(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)){
+  if(/^<header\b/i.test(tag)){region='header';continue;}if(/^<footer\b/i.test(tag)){region='footer';continue;}if(/^<\/(?:header|footer)>/i.test(tag)||/^<main\b/i.test(tag)){region='body';continue;}
+  if(!/^<a\b/i.test(tag))continue;
+  const href=attr(tag,'href');if(!href||href.startsWith('#')||/\bnofollow\b/i.test(attr(tag,'rel')||''))continue;
+  let u;try{u=new URL(href,origin+route);}catch{brokenSyntax.add(href);continue;}if(u.origin!==origin||!/^https?:$/.test(u.protocol))continue;
+  const p=u.pathname.replace(/\/+$/,'')||'/';if(!validPublicPagePath(p))continue;
+  if(u.search)queries.add(p);
+  // Parameterized shopping links are preserved separately; do not count them as direct canonical links.
+  if(u.search){other.add(p);continue;}
+  if(p===route)continue;const target=ids.get(p);if(target===undefined){other.add(p);continue;}
+  const flag=region==='header'?1:region==='footer'?2:4;byTarget.set(target,(byTarget.get(target)||0)|flag);
+ }
+ return {byTarget,other,queries,brokenSyntax};
+}
+try{
+ await build({absWorkingDir:root,entryPoints:[path.join(root,'scripts/seo-render-audit-entry.jsx')],bundle:true,platform:'node',format:'cjs',target:'node20',outfile:bundle,jsx:'automatic',loader:{'.js':'jsx','.css':'empty','.svg':'empty','.png':'empty','.webp':'empty'},plugins:[{name:'offline-ssr',setup(b){b.onResolve({filter:/^@\//},a=>b.resolve('./'+a.path.slice(2),{resolveDir:path.join(root,'src'),kind:a.kind}));b.onResolve({filter:/^(?:maplibre-gl|pmtiles)$/},a=>({path:a.path,namespace:'map-stub'}));b.onLoad({filter:/.*/,namespace:'map-stub'},()=>({contents:'module.exports={};',loader:'js'}));}}],define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});
+ const ssr=createRequire(import.meta.url)(bundle);
+ ssr.setJsonFetcher(async url=>{if(/^https?:\/\//i.test(url))throw Error('Unexpected external fetch');const file=path.resolve(publicDir,'.'+(url.startsWith('/')?url:'/'+url).split('?')[0]);if(!file.startsWith(publicDir+path.sep))throw Error('Unsafe data path');if(!fs.existsSync(file))throw new ssr.DataNotFoundError(url);const bytes=fs.readFileSync(file);return JSON.parse(file.endsWith('.gz')?gunzipSync(bytes).toString('utf8'):bytes.toString('utf8'));});
+ const stream=fs.createWriteStream(path.join(out,'edges.ndjson')),adj=Array.from({length:paths.length},()=>null),incoming=new Uint32Array(paths.length),bodyIncoming=new Uint32Array(paths.length);
+ const errors=[],outside=new Map(),stateChecks=[];let success=0,edgeCount=0,querySources=0;
+ for(const route of requested){try{
+  const page=await ssr.render(route);if(page.notFound||page.head.noindex!==false||page.head.canonical!==origin+route)throw Error('Not found, wrong canonical or noindex');
+  const {byTarget,other,queries}=links(page.html,route),i=ids.get(route);
+  adj[i]=Uint32Array.from(byTarget.keys());success++;if(queries.size)querySources++;
+  for(const [j,flag] of byTarget){incoming[j]++;if(flag&4)bodyIncoming[j]++;edgeCount++;}
+  for(const p of other){const r=outside.get(p)||{count:0,examples:[]};r.count++;if(r.examples.length<3)r.examples.push(route);outside.set(p,r);}
+  if(!stream.write(JSON.stringify({source:i,targets:[...byTarget]})+'\n'))await once(stream,'drain');
+  if(/^\/internet\/[a-z]{2}$/.test(route)){const st=route.split('/')[2].toUpperCase(),expected=plan.familyPaths.city.filter(p=>p.startsWith(route+'/')),missing=expected.filter(p=>!byTarget.has(ids.get(p)));const restored=(supplement[st]||[]).map(x=>x.url);stateChecks.push({state:st,expected:expected.length,missing,restored:restored.filter(p=>byTarget.has(ids.get(p))).length,restoredExpected:restored.length});}
+ }catch(e){errors.push({route,error:String(e.message||e).slice(0,250)});}
+ if((success+errors.length)%5000===0)console.log('RENDER_PROGRESS',success,errors.length);
+ }
+ stream.end();await once(stream,'finish');
+ const depth=new Int32Array(paths.length).fill(-1),queue=[ids.get('/')];depth[queue[0]]=0;
+ for(let i=0;i<queue.length;i++){const n=queue[i];for(const j of adj[n]||[]){if(depth[j]===-1){depth[j]=depth[n]+1;queue.push(j);}}}
+ const grouped={},hist={};for(let i=0;i<paths.length;i++){const f=family.get(paths[i]),g=grouped[f]??={total:0,rendered:0,withoutIncoming:0,withoutBodyIncoming:0,unreachable:0};g.total++;if(adj[i])g.rendered++;if(!incoming[i]&&paths[i]!=='/')g.withoutIncoming++;if(!bodyIncoming[i]&&paths[i]!=='/')g.withoutBodyIncoming++;if(depth[i]===-1)g.unreachable++;hist[depth[i]]=(hist[depth[i]]||0)+1;}
+ const summary={scope:statesOnly?'state hubs only':'all canonical routes',expected:requested.length,success,errors:errors.length,distinctCanonicalEdges:edgeCount,querySources,stateChecks:stateChecks.map(x=>({...x,missingCount:x.missing.length,missing:x.missing.slice(0,10)})),...(statesOnly?{}:{depthHistogram:hist,byFamily:grouped,unreachable:paths.filter((p,i)=>depth[i]===-1).length,withoutIncoming:paths.filter((p,i)=>!incoming[i]&&p!=='/').length,unresolvedOutside:outside.size})};
+ fs.writeFileSync(path.join(out,'routes.json'),JSON.stringify(paths));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(errors,null,2));fs.writeFileSync(path.join(out,'outside-canonical.json'),JSON.stringify([...outside],null,2));
+ if(!statesOnly)fs.writeFileSync(path.join(out,'route-metrics.ndjson'),paths.map((route,i)=>JSON.stringify({route,family:family.get(route),rendered:Boolean(adj[i]),incoming:incoming[i],bodyIncoming:bodyIncoming[i],depth:depth[i]})).join('\n')+'\n');
+ console.log('PHASE1_RENDERED_GRAPH '+JSON.stringify(summary));
+ if(statesOnly&&(errors.length||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)))process.exitCode=1;
+}finally{fs.rmSync(temp,{recursive:true,force:true});}
