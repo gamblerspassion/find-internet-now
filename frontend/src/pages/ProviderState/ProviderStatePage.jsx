@@ -1,3 +1,4 @@
+import {canonicalNavigation} from '@/seo/approvedNavigation.mjs';
 import { providerShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
 import { useState } from 'react';
@@ -36,7 +37,7 @@ export default function ProviderStatePage() {
     return <div className="fin-container py-16"><Seo title="Provider state guide not available" description="Search a ZIP code to see local internet network reports." path={path} noindex /><EmptyState title="No supported provider-state guide for this location." body="Try a ZIP code to see available local comparisons." /><LocationSearch variant="compact" /></div>;
   const area=stateName(record.state), provider=record.brand_name;
   const crumbs=[{label:'Home',href:'/'},{label:'Providers',href:'/providers'},{label:provider,href:`/providers/${providerId}`},{label:area,href:path}];
-  const isIndexCandidate=record.seo_publication_approved===true && isProviderStateIndexEligible(record,profile);
+  const isIndexCandidate=canonicalNavigation.has(path);
   const reliableZipVariations=(record.within_city_variations||[]).filter(v=>v.sample_status==='supported');
   const planExamples=getProviderPlanExamples(record.brand_id,record.state);
   const displayPlans=scopedPublishedPlans(planExamples,{brandId:record.brand_id,technologies:record.technologies});
@@ -82,7 +83,7 @@ export default function ProviderStatePage() {
       </div>
       <p className="mt-3 text-xs text-slate">FCC network reporting period: {record.source_period}.</p>
     </Section>}
-    {isIndexCandidate && record.multi_city_evidence_case==='multiple_city_network_overlaps' && record.multi_city_overlap_evidence?.length>=2 && <Section
+    {isIndexCandidate && new Set((record.multi_city_overlap_evidence||[]).map(e=>e.city_slug)).size>=2 && <Section
       id="multi-city-network-options" eyebrow="Local competition" title={`Other network reports near ${provider} in ${area}`}
       lede="See which network operators report service in the same ZIP areas.">
       <div className="grid gap-4 md:grid-cols-2" data-testid="provider-state-multi-city-overlap">

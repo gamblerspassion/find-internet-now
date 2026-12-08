@@ -15,6 +15,9 @@ export function productionPublicationPlan(frontendRoot){
  const zips=Object.fromEntries(Object.entries(brands).map(([id,b])=>[id,new Set(b.operator_ids.flatMap(op=>index[op]?.zips||[]))]));
  for(const [a,b] of EDITORIAL_COMPARISON_PAIRS){if(!zips[a]||!zips[b]||![...zips[a]].some(z=>zips[b].has(z)))throw Error('Comparison missing scoped overlap: '+a+'/'+b);}
  if(plan.familyPaths.comparison.length!==EDITORIAL_COMPARISON_PAIRS.length)throw Error('Comparison cohort mismatch');
+ const stateManifest=JSON.parse(fs.readFileSync(path.join(data,'provider-states/manifest.json'),'utf8'));
+ const publishedStates=new Set(plan.familyPaths.provider_state);if(stateManifest.paths.some(p=>!publishedStates.has(p)))throw Error('Source-eligible provider-state route missing');
+ const wi=JSON.parse(fs.readFileSync(path.join(data,'provider-states/WI.json'),'utf8')).providers.xfinity;if(!wi?.index_candidate||wi.city_count<2||wi.multi_city_overlap_evidence?.length<2)throw Error('Restored Wisconsin source evidence missing');
  const lockedZip=new Set(base.familyPaths.zip),publicZip=plan.candidatePaths.filter(p=>p.startsWith('/zip/'));
  if(publicZip.length!==lockedZip.size||publicZip.some(p=>!lockedZip.has(p)))throw Error('City-first publication must preserve the exact standalone ZIP cohort');
  return plan;

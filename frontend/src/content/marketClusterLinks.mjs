@@ -24,13 +24,14 @@ export function localNationalResources(topic,networks=[],priced=[]){
  const result=[['/cheap-internet','Compare budget internet plans']];
  const max=Math.max(0,...networks.map(n=>n.max||0),...priced.map(p=>p.speed||0));
  const brands=new Set(priced.map(p=>p.brandId).filter(Boolean));
- if(brands.size>=2)result.push(['/best-internet','Compare leading internet providers']);
+ if(brands.size>=2||networks.some(n=>n.providers>=2))result.push(['/best-internet','Compare leading internet providers']);
  if(max>=1000)result.push(['/gigabit-internet','Compare gigabit internet plans'],['/fastest-internet','Compare high-speed internet plans']);
  if(priced.length)result.push(['/internet-deals','Explore internet deals and offer terms'],['/internet-cost-calculator','Calculate your total internet cost']);
+ if(priced.some(p=>/\bunlimited data\b/i.test(p.terms||'')&&!/\b(?:not|no) unlimited data\b/i.test(p.terms||'')))result.push(['/unlimited-internet','Compare unlimited data options']);
  const types=new Set(networks.map(n=>n.type));
  if(types.has('fiber'))result.push(['/fiber-internet','Compare fiber internet plans']);
  if(types.has('cable'))result.push(['/cable-internet','Compare cable internet plans']);
  if(types.has('fixed_wireless'))result.push(['/5g-home-internet','Compare wireless home internet']);
  if(types.has('satellite'))result.push(['/satellite-internet','Compare satellite internet']);
- return result.slice(0,8);
+ return result.slice(0,11);
 }

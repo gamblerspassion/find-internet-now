@@ -204,7 +204,9 @@ export default function ComparePage() {
   const [request,setRequest]=useState({open:false,provider:null,planId:''});
   if(res.status!=="success") return <Loading />;
   const {providers,pa,pb,markets=[],sharedCount=0,sharedStates=0,sharedByState={},suggestedPairs=[],providerInsights=[]}=res.data;
-  const publishedPairs=suggestedPairs.filter(({a,b})=>canonicalNavigation.has(comparisonPath(a,b)));
+  const priority=['/compare/verizon-vs-tmobile','/compare/att-vs-xfinity','/compare/hughesnet-vs-starlink','/compare/verizon-vs-xfinity','/compare/starlink-vs-tmobile','/compare/frontier-vs-brightspeed'];
+  const order=p=>{const n=priority.indexOf(comparisonPath(p.a,p.b));return n<0?priority.length:n;};
+  const publishedPairs=suggestedPairs.filter(({a,b})=>canonicalNavigation.has(comparisonPath(a,b))).sort((a,b)=>order(a)-order(b));
   const title=pa&&pb?`${pa.name} vs ${pb.name}`:'Compare internet providers';
   const aPlans=pa?getProviderPlanExamples(pa.id).filter(isCurrentShoppingPlan):[];
   const bPlans=pb?getProviderPlanExamples(pb.id).filter(isCurrentShoppingPlan):[];
@@ -259,7 +261,7 @@ export default function ComparePage() {
         <div className="mb-6 rounded-lg border-2 border-line bg-white p-5" data-testid="compare-full-market-count">
           <p className="font-display text-3xl font-bold text-ink">{sharedCount.toLocaleString()} shared ZIP areas</p>
           <p className="mt-2 text-sm text-slate">Both providers report networks in ZIP areas across {sharedStates} states or territories. See selected local examples and then check your service address.</p>
-          {Object.keys(sharedByState).length>0&&<div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-4" data-testid="compare-shared-state-directory">{Object.entries(sharedByState).sort((a,b)=>b[1]-a[1]).slice(0,24).map(([state,count])=><Link key={state} to={`/internet/${state.toLowerCase()}`} className="rounded-md border border-line px-3 py-2 text-sm font-semibold text-electric-deep hover:border-electric">{state} · {count.toLocaleString()} ZIPs</Link>)}</div>}
+          {Object.keys(sharedByState).length>0&&<div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-4" data-testid="compare-shared-state-directory">{Object.entries(sharedByState).filter(([state])=>canonicalNavigation.has(`/internet/${state.toLowerCase()}`)).sort((a,b)=>b[1]-a[1]).slice(0,24).map(([state,count])=><Link key={state} to={`/internet/${state.toLowerCase()}`} className="rounded-md border border-line px-3 py-2 text-sm font-semibold text-electric-deep hover:border-electric">{state} · {count.toLocaleString()} ZIPs</Link>)}</div>}
         </div>
         {markets.length?<div className="grid gap-6 lg:grid-cols-2" data-testid="compare-markets">{markets.map(m=>{
           const pick=profile=>m.networks.filter(n=>(profile.sourceOperatorIds||[profile.id]).includes(n.providerId)).sort((x,y)=>(y.maxDownMbps??0)-(x.maxDownMbps??0))[0];

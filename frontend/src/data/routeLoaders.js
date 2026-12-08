@@ -1,3 +1,4 @@
+import {canonicalNavigation} from '../seo/approvedNavigation.mjs';
 import {getMarketPeerLinks} from '../seo/generated-market-peers/index.mjs';
 import {TOOL_PATHS} from "../content/consumerTools.mjs";
 import {STUDY_PATHS} from "../content/originalBroadbandStudies.mjs";
@@ -113,7 +114,7 @@ export const loaders = {
         const ops=(brand?.operator_ids || []).filter(op=>scopedIndex.providers[op]);
         const profile={verifiedNetworkBrand:Boolean(brand),sourceOperatorIds:ops,
           marketZipCount:new Set(ops.flatMap(op=>scopedIndex.providers[op].zips || [])).size};
-        return (id!=="spectrum" || st==="OH") && isProviderStateIndexEligible(stateGuides.providers?.[id],profile);
+        return (id!=="spectrum" || st==="OH") && Boolean(stateGuides.providers?.[id]&&profile.verifiedNetworkBrand&&canonicalNavigation.providerState(id,st));
       });
     const scopedOverview=scopeAreaOverview(overview,"state");
     return { overview:scopedOverview, registry:projectStateRegistry(scopedOverview,registry), consumerBrands, stateBrandZipCounts:stateBrandCounts, approvedCitySlugs: approvedCities?.slugs || [], stateCityDirectory, approvedProviderStateBrands };
@@ -194,7 +195,7 @@ export const loaders = {
       // Example rows are deliberately sampled; the full national footprint is represented
       // in fullMarket and must never be misrepresented by the 30 older profile examples.
       const providerStateManifest=await getProviderStateManifest();
-      const stateGuideCodes=new Set((providerStateManifest.by_brand?.[id]||[]).filter(s=>s.seo_publication_approved===true).map(s=>s.state));
+      const stateGuideCodes=new Set((providerStateManifest.by_brand?.[id]||[]).filter(s=>canonicalNavigation.providerState(id,s.state)).map(s=>s.state));
       return { profile, fullMarket, providerInsight, consumerComparisons, stateGuideCodes:[...stateGuideCodes], markets: await loadMarkets(fullMarket.zips.slice(0, 18)), localCities: scopeSpectrumDirectory((await getProviderCityDirectory(id))?.cities || [],id) };
     },
   }),
