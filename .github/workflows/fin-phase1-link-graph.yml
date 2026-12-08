@@ -110,3 +110,21 @@ jobs:
       - name: Verify publication, ZIP lookup, geographic and checkout contracts
         working-directory: frontend
         run: node --experimental-strip-types --test tests/locked-city-first-restoration.test.mjs tests/full-direct-zip-publication.test.mjs tests/phase1-geographic-alternates.test.mjs tests/phase4-locked-zip-transfers.test.mjs tests/commercial-metadata.test.mjs tests/checkout-visible-prices-and-branding.test.mjs tests/mandatory-identity-dob-checkout-2026-12-07.test.mjs tests/phase1-guide-metadata.test.mjs
+  phase2-destination-registry:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[registry-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Build and verify read-only destination registry
+        working-directory: frontend
+        run: FIN_DESTINATION_REGISTRY_DIR="$RUNNER_TEMP/fin-registry" node scripts/build-phase2-destination-registry.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-phase2-destination-registry
+          path: ${{ runner.temp }}/fin-registry
+          retention-days: 14
