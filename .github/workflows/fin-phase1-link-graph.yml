@@ -140,3 +140,15 @@ jobs:
       - name: Verify canonical navigation and ZIP shopping preservation
         working-directory: frontend
         run: node --experimental-strip-types --test tests/phase3-canonical-navigation.test.mjs tests/phase4-locked-zip-transfers.test.mjs
+  phase4-5-market-clusters:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[cluster-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Test existing market and national topic navigation
+        working-directory: frontend
+        run: node --experimental-strip-types --test tests/phase4-5-market-clusters.test.mjs tests/phase3-canonical-navigation.test.mjs

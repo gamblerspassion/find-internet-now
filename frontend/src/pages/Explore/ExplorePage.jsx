@@ -1,3 +1,5 @@
+import {priorityCityLinks} from '@/content/marketClusterLinks.mjs';
+import {canonicalNavigation} from '@/seo/approvedNavigation.mjs';
 import "../NationalShopping.css";
 import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -97,6 +99,7 @@ export default function ExplorePage({mode="find"}) {
     </div></section>
     <section className="fin-container fin-state-directory py-8 sm:py-12"><h2 className="fin-h2">Browse internet by state</h2><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{Object.entries(US_STATES).filter(([code])=>code!=='AS').sort((a,b)=>String(a[1]).localeCompare(String(b[1]))).map(([code,name])=><Link key={code} to={`/internet/${code.toLowerCase()}`} className="fin-state-directory-link rounded-lg border border-line bg-white px-3 py-2 font-semibold text-ink hover:border-electric">{name}</Link>)}</div>
     {coverage&&<div className="fin-coverage-note"><h2>Interactive coverage map</h2><p>Explore reported network coverage on the map, or choose a state above for local providers and plans.</p><button type="button" onClick={()=>setShowMap(v=>!v)} className="fin-btn-secondary mt-8" aria-expanded={showMap}><MapPinned size={18} aria-hidden="true"/> {showMap?'Close interactive map':'Open interactive map'}</button></div>}</section>
+    {coverage&&priorityCityLinks(canonicalNavigation.has).length>0&&<section className="fin-container pb-8 sm:pb-12" data-testid="priority-city-links"><h2 className="fin-h2">Explore internet plans in popular cities</h2><div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{priorityCityLinks(canonicalNavigation.has).map(x=><Link key={x.to} to={x.to} className="rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-ink hover:border-electric">{x.label} →</Link>)}</div></section>}
     {coverage&&showMap&&<InteractiveCoverage mode="explore"/>}
   </>;
 }

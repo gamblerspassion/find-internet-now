@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {nationalLocalGuideLinks,priorityCityLinks,compareMarketPriority,localNationalResources} from '../src/content/marketClusterLinks.mjs';
+import {LOCAL_GUIDE_PATHS,LOCAL_GUIDE_MARKETS,LOCAL_TOPICS} from '../src/content/localShoppingSeo.mjs';
+const set=new Set([...LOCAL_GUIDE_PATHS,...LOCAL_GUIDE_MARKETS.map(r=>'/internet/'+r)]);
+test('all eighty audited shopping guides are reachable from national topic pages',()=>{const rows=Object.keys(LOCAL_TOPICS).flatMap(t=>nationalLocalGuideLinks(t,p=>set.has(p)));assert.equal(rows.length,80);assert.equal(new Set(rows.map(r=>r.to)).size,80);assert.equal(nationalLocalGuideLinks('unknown',()=>true).length,0);assert.equal(nationalLocalGuideLinks('fiber-internet',()=>false).length,0);});
+test('popular city shortcuts preserve canonical membership and demand order',()=>{const rows=priorityCityLinks(p=>set.has(p));assert.equal(rows.length,12);assert.equal(rows[0].to,'/internet/nv/las-vegas');assert.ok(rows.every(r=>set.has(r.to)));assert.ok(compareMarketPriority('TX',{slug:'houston'},{slug:'dallas'})<0);});
+test('contextual resources reflect local connections or shopping intent',()=>{assert.ok(localNationalResources('fiber-internet').some(([p])=>p==='/compare/fiber-vs-cable'));assert.ok(!localNationalResources('',[{type:'cable'}]).some(([p])=>p==='/fiber-internet'));assert.ok(localNationalResources('internet-deals').some(([p])=>p==='/internet-cost-calculator'));});

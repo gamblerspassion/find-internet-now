@@ -1,3 +1,4 @@
+import {compareMarketPriority} from '@/content/marketClusterLinks.mjs';
 import { providerShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { usePromotion } from "@/components/providers/PromotionTerms";
 import { CommissionDisclosure } from "@/components/layout/CommissionDisclosure";
@@ -195,7 +196,7 @@ export function ProviderPage() {
   const starlinkPromo=usePromotion({programId:providerId==="starlink"?"starlink":"",providerLevel:true});
   if (res.status !== "success") return <Loading />;
   const { profile, markets, fullMarket, providerInsight, localCities = [], stateGuideCodes = [], consumerComparisons = [] } = res.data;
-  const editorialCities = localCities.filter(c => c.seo_eligible === true);
+  const editorialCities = localCities.filter(c => c.seo_eligible === true).sort((a,b)=>compareMarketPriority(null,a,b));
   if (!profile) return <div className="fin-container py-20"><EmptyState title="Provider not found in the registry." testId="provider-not-found" /></div>;
   const crumbs = [{ label: "Home", href: "/" }, { label: "Providers", href: "/providers" }, { label: profile.name, href: `/providers/${profile.id}` }];
   const partnerProgram = getProgramForBrand(profile.id, profile.technologies || []);
