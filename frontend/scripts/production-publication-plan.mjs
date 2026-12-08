@@ -14,6 +14,14 @@ export function productionPublicationPlan(frontendRoot){
  const index=scopeSpectrumIndex(JSON.parse(fs.readFileSync(path.join(data,'providers/market-zip-index.json'),'utf8'))).providers;
  const zips=Object.fromEntries(Object.entries(brands).map(([id,b])=>[id,new Set(b.operator_ids.flatMap(op=>index[op]?.zips||[]))]));
  for(const [a,b] of EDITORIAL_COMPARISON_PAIRS){if(!zips[a]||!zips[b]||![...zips[a]].some(z=>zips[b].has(z)))throw Error('Comparison missing scoped overlap: '+a+'/'+b);}
+ const pairKey=(a,b)=>[a,b].sort().join(':');
+ const listed=new Set(EDITORIAL_COMPARISON_PAIRS.map(([a,b])=>pairKey(a,b)));
+ const brandIds=Object.keys(brands).sort();
+ if(listed.size!==EDITORIAL_COMPARISON_PAIRS.length)throw Error('Duplicate canonical comparison pair');
+ for(let i=0;i<brandIds.length;i++)for(let j=i+1;j<brandIds.length;j++){
+  const a=brandIds[i],b=brandIds[j],overlap=[...zips[a]].some(z=>zips[b].has(z));
+  if(overlap&&!listed.has(pairKey(a,b)))throw Error('Missing source-backed comparison: '+a+'/'+b);
+ }
  if(plan.familyPaths.comparison.length!==EDITORIAL_COMPARISON_PAIRS.length)throw Error('Comparison cohort mismatch');
  const stateManifest=JSON.parse(fs.readFileSync(path.join(data,'provider-states/manifest.json'),'utf8'));
  const publishedStates=new Set(plan.familyPaths.provider_state);if(stateManifest.paths.some(p=>!publishedStates.has(p)))throw Error('Source-eligible provider-state route missing');
