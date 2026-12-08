@@ -1,3 +1,4 @@
+import stateCityDirectorySupplement from '@/content/stateCityDirectorySupplement.json';
 import { compareGeographicPages } from '@/content/geographicPagePriority.mjs';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -20,7 +21,7 @@ export function StateCityDirectory({ state, stateName, directory }) {
   const [search, setSearch] = useState('');
   const [show, setShow] = useState(PAGE_SIZE);
   const [focus, setFocus] = useState('all');
-  const cities = useMemo(() => [...new Map([...(directory?.cities || []),...(directory?.phase2DraftCities || []),...(directory?.phase2AdditionalDraftCities || [])].map(c=>[c.url,c])).values()].sort(compareGeographicPages), [directory]);
+  const cities = useMemo(() => [...new Map([...(stateCityDirectorySupplement[String(state||'').toUpperCase()]||[]),...(directory?.cities || []),...(directory?.phase2DraftCities || []),...(directory?.phase2AdditionalDraftCities || [])].map(c=>[c.url,c])).values()].sort(compareGeographicPages), [directory,state]);
   const matches = useMemo(() => {
     const term = search.trim().toLowerCase();
     return cities.filter(city =>
