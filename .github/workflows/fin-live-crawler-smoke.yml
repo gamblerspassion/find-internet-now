@@ -1,0 +1,21 @@
+name: FIN live read-only crawler smoke
+on:
+  push:
+    branches: [fin-phase1-link-graph-2026-12-08]
+permissions:
+  contents: read
+jobs:
+  live-crawler-smoke:
+    if: ${{ contains(github.event.head_commit.message, '[live-probe]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check actual public robots, both sitemap files and representative pages
+        run: python3 frontend/scripts/audit-live-crawler-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-live-crawler-probe
+          path: live-probe/
+          retention-days: 14
