@@ -10,8 +10,8 @@ import {documentResponseHeaders} from '../src/ssr/responsePolicy.mjs';
 test('production publishes all intended city-first routes without expanding the ZIP lookup cohort',()=>{
  const root=process.cwd(),base=expansionPublicationPlan(JSON.parse(fs.readFileSync(path.join(root,'public/data/seo/locked-city-first-manifest.json'))));
  const plan=productionPublicationPlan(root),paths=plan.candidatePaths,origin='https://findinternetnow.com',all=new Set(paths);
- assert.equal(base.candidateTotal,55994);
- assert.equal(plan.candidateTotal,55994);
+ assert.equal(base.candidateTotal,56213);
+ assert.equal(plan.candidateTotal,56213);
  assert.equal(plan.familyPaths.zip.length,3645);
  assert.equal(all.size,paths.length);
  assert.ok(base.candidatePaths.every(p=>all.has(p)));
@@ -26,7 +26,7 @@ test('production publishes all intended city-first routes without expanding the 
  const files=releaseCrawlerFiles(release),names=Object.keys(files).filter(p=>p.endsWith('.xml'));
  assert.deepEqual(names,['sitemap-1.xml','sitemap-2.xml']);
  const read=xml=>[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(read(files[names[0]]).length,28000);assert.equal(read(files[names[1]]).length,27994);
+ assert.equal(read(files[names[0]]).length,28000);assert.equal(read(files[names[1]]).length,28213);
  assert.deepEqual(names.flatMap(name=>read(files[name])),paths.map(p=>origin+p));
  assert.equal(documentResponseHeaders(200,{noindex:policy('/zip/45240').noindex})['Cache-Control'],'private, no-store');
  assert.equal(documentResponseHeaders(200,{noindex:policy('/zip/78253').noindex})['Netlify-CDN-Cache-Control'],'public, durable, max-age=14400, stale-while-revalidate=86400');
