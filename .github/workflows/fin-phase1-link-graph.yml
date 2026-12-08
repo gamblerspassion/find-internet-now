@@ -1,0 +1,24 @@
+name: FIN Phase 1 canonical internal-link graph
+on:
+  push:
+    branches: [fin-phase1-link-graph-2026-12-08]
+permissions:
+  contents: read
+jobs:
+  national-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Audit canonical source links
+        working-directory: frontend
+        run: FIN_GRAPH_REPORT_DIR="$RUNNER_TEMP/fin-link-graph" node --max-old-space-size=4096 scripts/audit-phase1-link-graph.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-phase1-link-graph
+          path: ${{ runner.temp }}/fin-link-graph
+          retention-days: 14
