@@ -47,10 +47,11 @@ try{
  const ssr=createRequire(import.meta.url)(bundle);
  ssr.setJsonFetcher(async url=>{if(/^https?:\/\//i.test(url))throw Error('Unexpected external fetch');const file=path.resolve(publicDir,'.'+(url.startsWith('/')?url:'/'+url).split('?')[0]);if(!file.startsWith(publicDir+path.sep))throw Error('Unsafe data path');if(!fs.existsSync(file))throw new ssr.DataNotFoundError(url);const bytes=fs.readFileSync(file);return JSON.parse(file.endsWith('.gz')?gunzipSync(bytes).toString('utf8'):bytes.toString('utf8'));});
  const stream=fs.createWriteStream(path.join(out,'edges.ndjson')),adj=Array.from({length:paths.length},()=>null),incoming=new Uint32Array(paths.length),bodyIncoming=new Uint32Array(paths.length);
- const errors=[],outside=new Map(),stateChecks=[],guideEvidence=[];let success=0,edgeCount=0,querySources=0;
+ const errors=[],outside=new Map(),stateChecks=[],guideEvidence=[],opaqueAreas=new Map();let success=0,edgeCount=0,querySources=0;
  for(const route of requested){try{
   const page=await ssr.render(route);if(page.notFound||page.head.noindex!==false||page.head.canonical!==origin+route)throw Error('Not found, wrong canonical or noindex');
   const {byTarget,other,queries}=links(page.html,route),i=ids.get(route);
+  if(!statesOnly&&!guidesOnly&&family.get(route)==='neighborhood'){const opaque=ssr.auditOpaqueAreaIdentity(route,page);if(opaque)opaqueAreas.set(route,opaque);}
   if(guidesOnly&&route.startsWith('/local-guides/')){const e=ssr.auditLocalGuideEvidence(route,page);guideEvidence.push({...e,linkedFromParent:Boolean(adj[ids.get(e.parent)]?.includes(i)),hasShoppingDashboard:page.html.includes('data-testid="local-shopping-dashboard"')});}
   adj[i]=Uint32Array.from(byTarget.keys());success++;if(queries.size)querySources++;
   for(const [j,flag] of byTarget){incoming[j]++;if(flag&4)bodyIncoming[j]++;edgeCount++;}
@@ -69,6 +70,17 @@ try{
  fs.writeFileSync(path.join(out,'routes.json'),JSON.stringify(paths));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(errors,null,2));fs.writeFileSync(path.join(out,'outside-canonical.json'),JSON.stringify([...outside],null,2));
  if(!targeted)fs.writeFileSync(path.join(out,'route-metrics.ndjson'),paths.map((route,i)=>JSON.stringify({route,family:family.get(route),rendered:Boolean(adj[i]),incoming:incoming[i],bodyIncoming:bodyIncoming[i],depth:depth[i]})).join('\n')+'\n');
  console.log('PHASE1_RENDERED_GRAPH '+JSON.stringify(summary));
+ if(!targeted){
+  const unreachable=paths.filter((p,i)=>depth[i]===-1),orphans=paths.filter((p,i)=>!incoming[i]&&p!=='/'),unexpected=unreachable.filter(p=>!opaqueAreas.has(p));
+  const exceptions=unreachable.filter(p=>opaqueAreas.has(p)).map(p=>opaqueAreas.get(p));
+  const byParent={};for(const e of exceptions)byParent[e.parent]=(byParent[e.parent]||0)+1;
+  const maxDepth=Math.max(...depth),failed=errors.length!==0||success!==paths.length||paths.length!==55920||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)||unexpected.length>0||orphans.some(p=>!opaqueAreas.has(p))||exceptions.length>255||maxDepth>3;
+  const gate={passed:!failed,total:paths.length,reachable:paths.length-unreachable.length,maxDepth,opaqueExceptions:exceptions.length,byParent,unexpectedUnreachable:unexpected,unexpectedOrphans:orphans.filter(p=>!opaqueAreas.has(p)),renderErrors:errors.length};
+  fs.writeFileSync(path.join(out,'known-opaque-exceptions.json'),JSON.stringify(exceptions,null,2));
+  fs.writeFileSync(path.join(out,'release-link-gate.json'),JSON.stringify(gate,null,2));
+  console.log('PHASE1_RELEASE_LINK_GATE '+JSON.stringify(gate));
+  if(failed)process.exitCode=1;
+ }
  if(guidesOnly){const result={total:guideEvidence.length,ready:guideEvidence.filter(r=>r.ready).length,usable:guideEvidence.filter(r=>r.usable).length,linked:guideEvidence.filter(r=>r.linkedFromParent).length,held:guideEvidence.filter(r=>!r.ready).length,heldDetails:guideEvidence.filter(r=>!r.ready||!r.linkedFromParent),errors};fs.writeFileSync(path.join(out,'guide-evidence.json'),JSON.stringify(guideEvidence,null,2));console.log('RENDERED_LOCAL_GUIDE_EVIDENCE '+JSON.stringify(result));if(errors.length||guideEvidence.length!==guidePaths.length||guideEvidence.some(r=>!r.hasShoppingDashboard||(r.usable&&!r.linkedFromParent)))process.exitCode=1;}
  if(statesOnly&&(errors.length||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)))process.exitCode=1;
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

@@ -24,7 +24,7 @@ jobs:
           path: ${{ runner.temp }}/fin-link-graph
           retention-days: 14
   rendered-state-acceptance:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[final-link-audit]') }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -95,3 +95,18 @@ jobs:
           name: fin-focused-guide-evidence
           path: ${{ runner.temp }}/fin-guide-graph
           retention-days: 14
+  final-regression-contracts:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[final-link-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Verify publication, ZIP lookup, geographic and checkout contracts
+        working-directory: frontend
+        run: node --experimental-strip-types --test tests/locked-city-first-restoration.test.mjs tests/full-direct-zip-publication.test.mjs tests/phase1-geographic-alternates.test.mjs tests/phase4-locked-zip-transfers.test.mjs tests/commercial-metadata.test.mjs tests/checkout-visible-prices-and-branding.test.mjs tests/mandatory-identity-dob-checkout-2026-12-07.test.mjs tests/phase1-guide-metadata.test.mjs

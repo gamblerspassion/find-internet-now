@@ -18,6 +18,12 @@ import {TECH_GUIDES} from '../src/content/editorial';
 import independentTownRoutes from '../src/seo/independent-town-route-map.json';
 import reconciledTownRoutes from '../src/seo/reconciled-town-directory-links.json';
 import {LOCAL_TOPICS,exactTechnologyPrograms,localShoppingEvidence,localTopicEvidence,localGuideReady,localGuidePresentation} from '../src/content/localShoppingSeo.mjs';
+/** Preserve opaque source records without pretending they are named communities. */
+export function auditOpaqueAreaIdentity(route,page){
+ const key=loaderForPath(route)?.key||'',a=page.preload[key]?.area;
+ if(!a||a.url!==route||!/^\{?[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\}?$/i.test(String(a.name||'').trim()))return null;
+ return {route,parent:a.parentCityUrl,source:a.source,identityStatus:a.phase1Identity?.status||null,reason:'opaque_source_identifier'};
+}
 export function auditLocalGuideEvidence(route,page){
  const key=loaderForPath(route)?.key||'',d=page.preload[key]||{};
  const [,,st,slug,topic]=route.split('/'),state=st.toUpperCase(),t=LOCAL_TOPICS[topic];
