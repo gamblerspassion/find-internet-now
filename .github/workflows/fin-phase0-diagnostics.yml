@@ -1,0 +1,59 @@
+name: FIN production integrity diagnostics (read only)
+on:
+  push:
+    branches: [fin-phase0-diagnostics-2026-12-08]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production crawler responses and sitemap inventory
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, time, json, hashlib, xml.etree.ElementTree as ET, re
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          origin='https://findinternetnow.com'
+          def fetch(url):
+              start=time.monotonic()
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'FIN owner production integrity audit/1.0','Accept':'text/html,application/xml,text/plain,application/json'}),timeout=25) as r:
+                      body=r.read()
+                      return {'status':r.status,'final':r.geturl(),'seconds':round(time.monotonic()-start,3),'bytes':len(body),'headers':{k:v for k,v in r.headers.items() if k.lower() in ['cache-control','netlify-cdn-cache-control','x-robots-tag','server-timing','content-type','cache-status','x-nf-request-id']}},body
+              except urllib.error.HTTPError as e:
+                  return {'status':e.code,'seconds':round(time.monotonic()-start,3),'final':e.geturl()},e.read()
+              except Exception as e:
+                  return {'error':str(e),'seconds':round(time.monotonic()-start,3)},b''
+          class Head(HTMLParser):
+              def __init__(self): super().__init__(); self.canonical=[]; self.robots=[]; self.h1=0; self.links=set()
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
+                  if tag=='meta' and a.get('name','').lower()=='robots': self.robots.append(a.get('content'))
+                  if tag=='h1': self.h1+=1
+                  if tag=='a' and a.get('href','').startswith('/'): self.links.add(a['href'])
+          results={}
+          for p in ['/internet/nc/lake-toxaway','/internet/ny/sandy-creek','/internet/fl/jacksonville/areas/se17','/internet/wi/kohler','/internet/ny','/internet/la','/','/internet/oh/cincinnati']:
+              m,b=fetch(origin+p); h=Head(); h.feed(b.decode(errors='replace')); m.update(canonical=h.canonical,robots=h.robots,h1=h.h1,links=len(h.links)); results[p]=m; print('PAGE',p,json.dumps(m),flush=True)
+          m,b=fetch(origin+'/robots.txt'); print('ROBOTS',json.dumps(m),b.decode(errors='replace'),flush=True)
+          all_urls=[]; sitemap=[]
+          for p in ['/sitemap-1.xml','/sitemap-2.xml']:
+              m,b=fetch(origin+p)
+              try:
+                  urls=[x.text for x in ET.fromstring(b).findall('.//{*}loc')]; all_urls+=urls
+                  m.update(url_count=len(urls),sha256=hashlib.sha256(b).hexdigest())
+              except Exception as e: m['parse_error']=str(e)
+              sitemap.append(m); print('SITEMAP',p,json.dumps(m),flush=True)
+          paths=[urlsplit(x).path for x in all_urls]
+          summary={'total':len(paths),'unique':len(set(paths)),'wrong_origin':sum(not x.startswith(origin+'/') for x in all_urls),'state_hubs':{p:p in paths for p in ['/internet/ny','/internet/la']}}
+          raw='https://raw.githubusercontent.com/gamblerspassion/find-internet-now/9e65f3555cf6688534180aad6a2baa60171d2003/frontend/public/data/seo/locked-city-first-manifest.json'
+          m,b=fetch(raw)
+          try:
+              plan=json.loads(b); base=set(plan['candidatePaths']); actual=set(paths); summary.update(base_count=len(base),base_missing_count=len(base-actual),base_missing_sample=sorted(base-actual)[:20],additional_count=len(actual-base),additional_sample=sorted(actual-base)[:20])
+          except Exception as e: summary['manifest_error']=str(e)
+          print('RECONCILIATION',json.dumps(summary),flush=True)
+          print('DIAGNOSTICS_END',flush=True)
+          PY
