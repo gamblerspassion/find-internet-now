@@ -239,3 +239,19 @@ jobs:
           name: fin-missing-commercial-destinations
           path: ${{ runner.temp }}/fin-expansion
           retention-days: 14
+
+  live-release-readback:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[postpublish-readback]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live sitemaps, crawler rules and canonical pages
+        working-directory: frontend
+        run: python3 scripts/audit-live-crawler-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-live-release-readback
+          path: frontend/live-probe/report.json
+          retention-days: 14
