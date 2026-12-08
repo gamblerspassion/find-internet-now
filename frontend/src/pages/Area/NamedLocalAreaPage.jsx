@@ -4,6 +4,7 @@ import {exactTechnologyPrograms} from '@/content/localShoppingSeo.mjs';
 import { AreaShopping,AreaProviderCompare } from "@/components/providers/AreaShopping";
 import { neighborhoodShoppingZips } from "@/content/localProviderVisibility.mjs";
 import {VERIFIED_GEOGRAPHIC_ALTERNATES} from '@/seo/verifiedGeographicAlternates.mjs';
+import reconciledTownRoutes from '@/seo/reconciled-town-directory-links.json';
 import {canonicalLocalParent} from '@/seo/localParentAliases.mjs';
 import {isNamedLocalityLabel} from '@/content/namedLocalityLabel.mjs';
 import { NamedAreaPeerComparison } from '@/components/research/NamedAreaPeerComparison';
@@ -52,6 +53,7 @@ export default function NamedLocalAreaPage() {
   const separateCensusPlace=['MATCHED_CENSUS_PLACE_SEPARATE_IDENTITY_REVIEW','CONFIRMED_2025_SEPARATE_CENSUS_PLACE_WITH_2025_TILE'].includes(a.censusPlaceIdentityStatus);
   const historicMergedCommunity=a.censusPlaceIdentityStatus==='HISTORIC_PLACE_2020_CONSOLIDATED_INTO_CURRENT_CITY';
   const path=a.url;
+  const primaryLocalGuide=VERIFIED_GEOGRAPHIC_ALTERNATES[path]||reconciledTownRoutes[path];
   // Use geographic ZIP overlap when an independently verified neighborhood
   // outline exists. Preserve older ZIP-wide research separately, without
   // presenting its entire footprint as neighborhood coverage.
@@ -83,14 +85,14 @@ export default function NamedLocalAreaPage() {
     <Seo shopping={areaShoppingMeta((!outsideParentCity&&!separateCensusPlace?a.name+", "+a.parentCity:a.name)+", "+a.state,(outsideParentCity||separateCensusPlace||historicMergedCommunity)?[]:selectCityPartnerPrograms(res.data.partnerCityEvidence,areaZips.map(zip=>({zip})),a.state,res.data.localNetworkRows||[]),a.state,outsideParentCity)} title={separateCensusPlace?`Internet providers in ${a.name}, ${a.state}`:outsideParentCity?`Internet providers near ${a.name}, ${a.state}`:`Internet providers near ${a.name}, ${a.parentCity}, ${a.state}`}
       description={separateCensusPlace?`Research internet service around ${a.name}, ${a.state} and compare local provider programs by address.`:`Explore ZIP-specific fiber, cable, wireless and satellite network research associated with ${a.name} near ${contextualParentCity}. Compare programs by address.`}
       path={path} noindex={!namedFirstSourceEvidence(originalArea)} jsonLd={[ld.breadcrumbs(crumbs)]}/>
-    {VERIFIED_GEOGRAPHIC_ALTERNATES[path]&&<div className="fin-container py-3 text-sm"><Link className="fin-link" to={VERIFIED_GEOGRAPHIC_ALTERNATES[path]}>View the primary local internet guide for {a.name} →</Link></div>}
+    {primaryLocalGuide&&<div className="fin-container py-3 text-sm"><Link className="fin-link" to={primaryLocalGuide}>View the primary local internet guide for {a.name} →</Link></div>}
     <section className="fin-area-hero fin-city-shopping-hero fin-map-hero" data-testid="named-area-hero">
       <div className="fin-map-hero-header min-w-0">
         <div className="fin-city-hero-heading-row fin-map-hero-heading-row"><Breadcrumbs items={crumbs}/><MapHeroLocationSearch id="named-area-address-check" testId="named-area-hero-change-location"><LocationSearch variant="compact" placeholder="City, neighborhood, ZIP or address" buttonLabel="Search" preferredState={a.state} testPrefix="named-area-search"/></MapHeroLocationSearch></div>
         <p className="text-xs font-bold uppercase tracking-[.16em] text-electric-deep">Local internet options</p>
         <h1 className="mt-3 fin-results-h1 font-display font-extrabold text-ink">Internet providers {outsideParentCity&&!separateCensusPlace?"near":"in"} {a.name}</h1>
         <p className="fin-map-hero-meta text-sm text-slate">{separateCensusPlace?`${stateName(a.state)}`:outsideParentCity?`Source location in ${contextualParentCity}, ${stateName(a.state)}`:`${a.parentCity}, ${stateName(a.state)}`} · {(a.phase1Identity?.verifiedNeighborhoodZctaOverlap?.length||a.phase1Identity?.verifiedAssociationZctaOverlap?.length||a.phase1Identity?.verifiedCensusPlaceZctaOverlap?.length) ? `${mappedAreaZipLabel}: ${areaZips.join(', ')}` : verifiedSourcePointZctas.length ? `Local ZIP: ${verifiedSourcePointZctas.join(', ')}` : a.associatedZips.length ? `Related ZIP research: ${a.associatedZips.join(', ')}` : 'Address-level check needed'}</p>
-        {a.phase2StandaloneCityGuide && <Link className="mt-4 inline-block font-bold text-electric-deep underline" to={a.phase2StandaloneCityGuide}>Explore the independent {a.name} city guide →</Link>}
+        {a.phase2StandaloneCityGuide && !primaryLocalGuide && <Link className="mt-4 inline-block font-bold text-electric-deep underline" to={a.phase2StandaloneCityGuide}>Explore the independent {a.name} city guide →</Link>}
         {historicMergedCommunity && <p className="mt-2 text-sm leading-relaxed text-slate">Bethel Heights was consolidated into Springdale in August 2020. This is retained as historical local-community research, not a separate current municipality. <a href={a.phase1Identity?.consolidationSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Benton County consolidation order</a>.</p>}
         {areaZips.length>1&&<div className="mt-2 flex flex-wrap items-center gap-2" data-testid="named-area-zip-scope"><label htmlFor="named-area-zip-focus" className="block text-sm font-semibold text-ink">Explore by ZIP area</label><select id="named-area-zip-focus" value={scopedZip} onChange={e=>focusZip(e.target.value)} className="rounded-lg border border-line bg-white px-3 py-2.5 font-semibold text-ink sm:max-w-xs"><option value="">All nearby ZIP areas</option>{[...new Set(areaZips)].map(z=><option key={z} value={z}>ZIP {z}</option>)}</select>{scopedZip&&<Link to={`/zip/${scopedZip}`} className="block text-sm font-semibold text-electric-deep underline">View ZIP {scopedZip} options →</Link>}</div>}
         {scopedZip&&areaZips.length===1&&<p className="mt-3 rounded-lg border border-line px-3 py-2 text-sm">Focusing on ZIP {scopedZip} · <Link className="underline" to={`/zip/${scopedZip}`}>Full ZIP research</Link></p>}
