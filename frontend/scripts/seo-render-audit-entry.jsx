@@ -25,7 +25,8 @@ export function auditOpaqueAreaIdentity(route,page){
  return {route,parent:a.parentCityUrl,source:a.source,identityStatus:a.phase1Identity?.status||null,reason:'opaque_source_identifier'};
 }
 export function auditLocalGuideEvidence(route,page){
- const key=loaderForPath(route)?.key||'',d=page.preload[key]||{};
+ const parent=route.replace('/local-guides/','/internet/').split('/').slice(0,4).join('/');
+ const key=loaderForPath(parent)?.key||'',d=page.preload[key]||{};
  const [,,st,slug,topic]=route.split('/'),state=st.toUpperCase(),t=LOCAL_TOPICS[topic];
  if(!d.overview||!t)return {route,ready:false,reasons:['missing_rendered_overview']};
  const e=localShoppingEvidence(exactTechnologyPrograms(d.partnerCityEvidence||{},d.localShoppingZips||[],state),d.localNetworkRows||[],d.localShoppingZips||[],state),x=localTopicEvidence(e,topic);
