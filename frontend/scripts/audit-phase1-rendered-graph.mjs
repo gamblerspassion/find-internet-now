@@ -36,7 +36,7 @@ function links(html,route){
   const p=u.pathname.replace(/\/+$/,'')||'/';if(!validPublicPagePath(p))continue;
   if(u.search)queries.add(p);
   // Parameterized shopping links are preserved separately; do not count them as direct canonical links.
-  if(u.search){other.add(p);continue;}
+  if(u.search)continue;
   if(p===route)continue;const target=ids.get(p);if(target===undefined){other.add(p);continue;}
   const flag=region==='header'?1:region==='footer'?2:4;byTarget.set(target,(byTarget.get(target)||0)|flag);
  }
@@ -47,13 +47,13 @@ try{
  const ssr=createRequire(import.meta.url)(bundle);
  ssr.setJsonFetcher(async url=>{if(/^https?:\/\//i.test(url))throw Error('Unexpected external fetch');const file=path.resolve(publicDir,'.'+(url.startsWith('/')?url:'/'+url).split('?')[0]);if(!file.startsWith(publicDir+path.sep))throw Error('Unsafe data path');if(!fs.existsSync(file))throw new ssr.DataNotFoundError(url);const bytes=fs.readFileSync(file);return JSON.parse(file.endsWith('.gz')?gunzipSync(bytes).toString('utf8'):bytes.toString('utf8'));});
  const stream=fs.createWriteStream(path.join(out,'edges.ndjson')),adj=Array.from({length:paths.length},()=>null),incoming=new Uint32Array(paths.length),bodyIncoming=new Uint32Array(paths.length);
- const errors=[],outside=new Map(),stateChecks=[],guideEvidence=[],opaqueAreas=new Map();let success=0,edgeCount=0,querySources=0;
+ const errors=[],outside=new Map(),queryTargets=new Map(),stateChecks=[],guideEvidence=[],opaqueAreas=new Map();let success=0,edgeCount=0,querySources=0;
  for(const route of requested){try{
   const page=await ssr.render(route);if(page.notFound||page.head.noindex!==false||page.head.canonical!==origin+route)throw Error('Not found, wrong canonical or noindex');
   const {byTarget,other,queries}=links(page.html,route),i=ids.get(route);
   if(!statesOnly&&!guidesOnly&&family.get(route)==='neighborhood'){const opaque=ssr.auditOpaqueAreaIdentity(route,page);if(opaque)opaqueAreas.set(route,opaque);}
   if(guidesOnly&&route.startsWith('/local-guides/')){const e=ssr.auditLocalGuideEvidence(route,page);guideEvidence.push({...e,linkedFromParent:Boolean(adj[ids.get(e.parent)]?.includes(i)),hasShoppingDashboard:page.html.includes('data-testid="local-shopping-dashboard"')});}
-  adj[i]=Uint32Array.from(byTarget.keys());success++;if(queries.size)querySources++;
+  adj[i]=Uint32Array.from(byTarget.keys());success++;if(queries.size)querySources++;for(const p of queries){const r=queryTargets.get(p)||{count:0,canonical:ids.has(p),examples:[]};r.count++;if(r.examples.length<3)r.examples.push(route);queryTargets.set(p,r);}
   for(const [j,flag] of byTarget){incoming[j]++;if(flag&4)bodyIncoming[j]++;edgeCount++;}
   for(const p of other){const r=outside.get(p)||{count:0,examples:[]};r.count++;if(r.examples.length<3)r.examples.push(route);outside.set(p,r);}
   if(!stream.write(JSON.stringify({source:i,targets:[...byTarget]})+'\n'))await once(stream,'drain');
@@ -66,8 +66,8 @@ try{
  for(let i=0;i<queue.length;i++){const n=queue[i];for(const j of adj[n]||[]){if(depth[j]===-1){depth[j]=depth[n]+1;queue.push(j);}}}
  const grouped={},hist={};for(let i=0;i<paths.length;i++){const f=family.get(paths[i]),g=grouped[f]??={total:0,rendered:0,withoutIncoming:0,withoutBodyIncoming:0,unreachable:0};g.total++;if(adj[i])g.rendered++;if(!incoming[i]&&paths[i]!=='/')g.withoutIncoming++;if(!bodyIncoming[i]&&paths[i]!=='/')g.withoutBodyIncoming++;if(depth[i]===-1)g.unreachable++;hist[depth[i]]=(hist[depth[i]]||0)+1;}
  const targeted=statesOnly||guidesOnly;
- const summary={scope:statesOnly?'state hubs only':guidesOnly?'local shopping guides and parent cities':'all canonical routes',expected:requested.length,success,errors:errors.length,distinctCanonicalEdges:edgeCount,querySources,stateChecks:stateChecks.map(x=>({...x,missingCount:x.missing.length,missing:x.missing.slice(0,10)})),...(targeted?{}:{depthHistogram:hist,byFamily:grouped,unreachable:paths.filter((p,i)=>depth[i]===-1).length,withoutIncoming:paths.filter((p,i)=>!incoming[i]&&p!=='/').length,unresolvedOutside:outside.size})};
- fs.writeFileSync(path.join(out,'routes.json'),JSON.stringify(paths));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(errors,null,2));fs.writeFileSync(path.join(out,'outside-canonical.json'),JSON.stringify([...outside],null,2));
+ const summary={scope:statesOnly?'state hubs only':guidesOnly?'local shopping guides and parent cities':'all canonical routes',expected:requested.length,success,errors:errors.length,distinctCanonicalEdges:edgeCount,querySources,distinctParameterizedTargets:queryTargets.size,canonicalParameterizedTargets:[...queryTargets.values()].filter(r=>r.canonical).length,stateChecks:stateChecks.map(x=>({...x,missingCount:x.missing.length,missing:x.missing.slice(0,10)})),...(targeted?{}:{depthHistogram:hist,byFamily:grouped,unreachable:paths.filter((p,i)=>depth[i]===-1).length,withoutIncoming:paths.filter((p,i)=>!incoming[i]&&p!=='/').length,unresolvedOutside:outside.size})};
+ fs.writeFileSync(path.join(out,'routes.json'),JSON.stringify(paths));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(errors,null,2));fs.writeFileSync(path.join(out,'outside-canonical.json'),JSON.stringify([...outside],null,2));fs.writeFileSync(path.join(out,'parameterized-destinations.json'),JSON.stringify([...queryTargets],null,2));
  if(!targeted)fs.writeFileSync(path.join(out,'route-metrics.ndjson'),paths.map((route,i)=>JSON.stringify({route,family:family.get(route),rendered:Boolean(adj[i]),incoming:incoming[i],bodyIncoming:bodyIncoming[i],depth:depth[i]})).join('\n')+'\n');
  console.log('PHASE1_RENDERED_GRAPH '+JSON.stringify(summary));
  if(!targeted){

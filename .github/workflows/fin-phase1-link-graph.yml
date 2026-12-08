@@ -128,3 +128,15 @@ jobs:
           name: fin-phase2-destination-registry
           path: ${{ runner.temp }}/fin-registry
           retention-days: 14
+  phase3-technical-link-contracts:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[technical-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Verify canonical navigation and ZIP shopping preservation
+        working-directory: frontend
+        run: node --experimental-strip-types --test tests/phase3-canonical-navigation.test.mjs tests/phase4-locked-zip-transfers.test.mjs

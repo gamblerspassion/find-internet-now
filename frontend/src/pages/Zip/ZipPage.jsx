@@ -1,3 +1,4 @@
+import {canonicalNavigation} from "@/seo/approvedNavigation.mjs";
 import { zipShoppingMeta } from '@/content/commercialMetadata.mjs';
 import { LocalProviderCompare,LocalShoppingSummary } from "@/components/providers/LocalShoppingControls";
 import { phase4DestinationLinks } from "@/content/phase4ZipTransfer.mjs";
@@ -63,10 +64,11 @@ function MarketView({ market, offers, registry, blueprint, commercialCandidates,
   const providerNames = Object.fromEntries(options.map((o) => [o.providerId, o.name]));
   const evidenceDescription = zipLocalMeta(market, editorialDecision);
   const editorialIntro = zipLocalIntro(market, editorialDecision);
+  const canonicalCityHub=canonicalNavigation.zipCity(zipDisposition?.cityHub,market.state);
   const crumbs = [
     { label: "Home", href: "/" },
     { label: stateName(market.state), href: `/internet/${market.state.toLowerCase()}` },
-    ...(zipDisposition?.cityHub ? [{ label: market.city || 'City guide', href: zipDisposition.cityHub }] : []),
+    ...(canonicalCityHub ? [{ label: market.city || 'City guide', href: canonicalCityHub }] : []),
     { label: market.zip, href: `/zip/${market.zip}` },
   ];
   const onCheck = (providerId) => {
