@@ -8,15 +8,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {canonicalOrigin} from '../src/seo/publicationPolicy.mjs';
-import {expansionPublicationPlan} from '../src/seo/expansionPublication.mjs';
+import {productionPublicationPlan} from './production-publication-plan.mjs';
 import {shortlistHash} from './publication-release.mjs';
 
 if(process.env.REACT_APP_SEO_INDEX_MODE!=='public')throw Error('Full publication requires public build mode');
 const origin=canonicalOrigin(process.env.REACT_APP_SITE_URL);
 if(origin!=='https://findinternetnow.com')throw Error('Expected the production site origin');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const locked=JSON.parse(fs.readFileSync(path.join(root,'public/data/seo/locked-city-first-manifest.json'),'utf8'));
-const plan=expansionPublicationPlan(locked);
+const plan=productionPublicationPlan(root);
 const paths=[...plan.candidatePaths];
 if(paths.length===0||new Set(paths).size!==paths.length)throw Error('Missing or duplicate website routes');
 const approval={
@@ -27,4 +26,4 @@ const approval={
  approvedZipRedirectPaths:[]
 };
 fs.writeFileSync(path.join(root,'src/seo/publication-approval.json'),JSON.stringify(approval)+'\n');
-console.log('PUBLIC_SEO_ALL_ROUTES',JSON.stringify({origin,urls:paths.length,byFamily:Object.fromEntries(Object.entries(plan.familyPaths).map(([name,rows])=>[name,rows.length]))}));
+console.log('PUBLIC_SEO_ALL_ROUTES',JSON.stringify({origin,urls:paths.length,sourceZipInventory:plan.sourceZipInventory,byFamily:Object.fromEntries(Object.entries(plan.familyPaths).map(([name,rows])=>[name,rows.length]))}));
