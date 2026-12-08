@@ -8,6 +8,8 @@ import {gunzipSync} from 'node:zlib';
 import {once} from 'node:events';
 import {build} from 'esbuild';
 import {productionPublicationPlan} from './production-publication-plan.mjs';
+import {KEYWORD_MARKETS} from '../src/content/keywordMarketPriorities.mjs';
+import {LOCAL_TOPICS} from '../src/content/localShoppingSeo.mjs';
 import {validPublicPagePath} from '../src/ssr/publicPaths.mjs';
 const root=path.resolve(import.meta.dirname,'..'),publicDir=path.join(root,'public');
 const out=process.env.FIN_RENDER_GRAPH_DIR||path.join(root,'phase1-rendered-graph');
@@ -47,6 +49,23 @@ try{
  await build({absWorkingDir:root,entryPoints:[path.join(root,'scripts/seo-render-audit-entry.jsx')],bundle:true,platform:'node',format:'cjs',target:'node20',outfile:bundle,jsx:'automatic',loader:{'.js':'jsx','.css':'empty','.svg':'empty','.png':'empty','.webp':'empty'},plugins:[{name:'offline-ssr',setup(b){b.onResolve({filter:/^@\//},a=>b.resolve('./'+a.path.slice(2),{resolveDir:path.join(root,'src'),kind:a.kind}));b.onResolve({filter:/^(?:maplibre-gl|pmtiles)$/},a=>({path:a.path,namespace:'map-stub'}));b.onLoad({filter:/.*/,namespace:'map-stub'},()=>({contents:'module.exports={};',loader:'js'}));}}],define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});
  const ssr=createRequire(import.meta.url)(bundle);
  ssr.setJsonFetcher(async url=>{if(/^https?:\/\//i.test(url))throw Error('Unexpected external fetch');const file=path.resolve(publicDir,'.'+(url.startsWith('/')?url:'/'+url).split('?')[0]);if(!file.startsWith(publicDir+path.sep))throw Error('Unsafe data path');if(!fs.existsSync(file))throw new ssr.DataNotFoundError(url);const bytes=fs.readFileSync(file);return JSON.parse(file.endsWith('.gz')?gunzipSync(bytes).toString('utf8'):bytes.toString('utf8'));});
+ if(process.argv.includes('--expansion-candidates')){
+  const routes=Object.values(KEYWORD_MARKETS).filter(x=>x.route.includes('/')).sort((a,b)=>a.rank-b.rank);
+  const results=[];
+  for(const market of routes){const parent='/internet/'+market.route;
+   if(!ids.has(parent)){results.push({parent,rank:market.rank,status:'MISSING_CANONICAL_CITY'});continue;}
+   try{const page=await ssr.render(parent);if(page.notFound)throw Error('parent not found');
+    for(const topic of Object.keys(LOCAL_TOPICS)){const route='/local-guides/'+market.route+'/'+topic;
+      const evidence=ssr.auditLocalGuideEvidence(route,page);
+      results.push({...evidence,rank:market.rank,alreadyCanonical:ids.has(route)});
+    }
+   }catch(e){results.push({parent,rank:market.rank,status:'RENDER_ERROR',error:String(e.message||e)});}
+  }
+  const eligible=results.filter(r=>r.ready&&!r.alreadyCanonical);
+  const summary={markets:routes.length,candidates:results.filter(r=>r.route).length,existing:results.filter(r=>r.alreadyCanonical).length,newEvidenceReady:eligible.length,byTopic:Object.fromEntries(Object.keys(LOCAL_TOPICS).map(t=>[t,eligible.filter(r=>r.route.endsWith('/'+t)).length])),missingParents:results.filter(r=>r.status==='MISSING_CANONICAL_CITY'),errors:results.filter(r=>r.status==='RENDER_ERROR')};
+  fs.writeFileSync(path.join(out,'expansion-candidates.json'),JSON.stringify({summary,results},null,2));console.log('LOCAL_EXPANSION_CANDIDATES '+JSON.stringify(summary));console.log('LOCAL_EXPANSION_READY '+JSON.stringify(eligible.map(r=>({route:r.route,rank:r.rank,brands:r.brands,pricedZips:r.pricedZips,pricedTiers:r.pricedTiers}))));
+  if(summary.errors.length)process.exitCode=1;
+ }else{
  const stream=fs.createWriteStream(path.join(out,'edges.ndjson')),adj=Array.from({length:paths.length},()=>null),incoming=new Uint32Array(paths.length),bodyIncoming=new Uint32Array(paths.length);
  const errors=[],outside=new Map(),queryTargets=new Map(),stateChecks=[],guideEvidence=[],opaqueAreas=new Map(),titles=new Map(),descriptions=new Map(),metadataIssues=[];let success=0,edgeCount=0,querySources=0;
  for(const route of requested){try{
@@ -88,4 +107,4 @@ try{
  }
  if(guidesOnly){const duplicateGuideDescriptions=[...descriptions].filter(([,routes])=>routes.length>1).map(([description,routes])=>({description,routes}));console.log('LOCAL_GUIDE_METADATA_GATE '+JSON.stringify({missing:metadataIssues.length,duplicateDescriptionGroups:duplicateGuideDescriptions.length,duplicates:duplicateGuideDescriptions}));if(metadataIssues.length||duplicateGuideDescriptions.length)process.exitCode=1;const result={total:guideEvidence.length,ready:guideEvidence.filter(r=>r.ready).length,usable:guideEvidence.filter(r=>r.usable).length,linked:guideEvidence.filter(r=>r.linkedFromParent).length,held:guideEvidence.filter(r=>!r.ready).length,heldDetails:guideEvidence.filter(r=>!r.ready||!r.linkedFromParent),errors};fs.writeFileSync(path.join(out,'guide-evidence.json'),JSON.stringify(guideEvidence,null,2));console.log('RENDERED_LOCAL_GUIDE_EVIDENCE '+JSON.stringify(result));if(errors.length||guideEvidence.length!==guidePaths.length||guideEvidence.some(r=>!r.hasShoppingDashboard||(r.usable&&!r.linkedFromParent)))process.exitCode=1;}
  if(statesOnly&&(errors.length||stateChecks.some(s=>s.missing.length||s.restored!==s.restoredExpected)))process.exitCode=1;
-}finally{fs.rmSync(temp,{recursive:true,force:true});}
+} }finally{fs.rmSync(temp,{recursive:true,force:true});}
