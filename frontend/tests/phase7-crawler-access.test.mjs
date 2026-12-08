@@ -35,6 +35,8 @@ test('public robots permits standard and AI crawlers and leaves render resources
  for(const path of ['/api/order-request','/api/internet-inquiry','/.netlify/functions/order-request'])assert.ok(blocked.some(p=>path.startsWith(p)),path);
  assert.equal(fs.readFileSync('public/robots.txt','utf8'),releaseCrawlerFiles(null)['robots.txt']);
 });
-test('both build paths require exact rendered public cohort before sitemap emission',()=>{
- for(const name of ['build-national.mjs','prerender.mjs']){const s=fs.readFileSync('scripts/'+name,'utf8');assert.ok(s.indexOf("'--release'")>=0);assert.ok(s.indexOf("'--release'")<s.lastIndexOf('releaseCrawlerFiles('));}
+test('both build paths validate complete public inventory before sitemap emission; static prerender also checks rendered cohort',()=>{
+ for(const name of ['build-national.mjs','prerender.mjs']){const s=fs.readFileSync('scripts/'+name,'utf8');assert.ok(s.indexOf('assertPublicationBuild()')>=0);assert.ok(s.indexOf('assertPublicationBuild()')<s.lastIndexOf('releaseCrawlerFiles('));}
+ const prerender=fs.readFileSync('scripts/prerender.mjs','utf8');assert.ok(prerender.indexOf("'--release'")>=0&&prerender.indexOf("'--release'")<prerender.lastIndexOf('releaseCrawlerFiles('));
+ const policy=fs.readFileSync('scripts/check-phase7-publication.mjs','utf8');assert.match(policy,/productionPublicationPlan\(root\)/);assert.match(policy,/release\.approvedTotal!==plan\.candidateTotal/);
 });
