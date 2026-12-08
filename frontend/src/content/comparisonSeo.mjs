@@ -116,3 +116,12 @@ export function comparisonBuyingChecks(a,b){
  const contrast=pairNotes[key]||((x.has('satellite')&&!y.has('satellite'))||(y.has('satellite')&&!x.has('satellite'))?'If a suitable wired or fixed-wireless alternative exists, compare satellite latency, equipment and installation against that exact local offer.':(x.has('fiber')&&y.has('fiber'))?'If both addresses qualify for fiber, compare the same advertised tier, upload performance, installation and full recurring bill. Do not treat legacy network coverage as proof of fiber.':(x.has('fixed_wireless')||y.has('fixed_wireless'))?'For a wireless option, check the address-qualified speed range and gateway placement against the wired or other wireless alternative.':'Compare the actual local connection type and like-for-like speed tiers, including upload and recurring charges.');
  return {contrast,checks:[[a?.name,brandChecks[ids[0]]],[b?.name,brandChecks[ids[1]]]].filter(([name,body])=>name&&body)};
 }
+
+/** Keep retail product and connection labels separate from aggregate FCC reporting. */
+export function comparisonPlanServiceLabel(p){
+ if(!p)return '';
+ const products={'verizon-fios':'Verizon Fios','verizon-5g-home':'Verizon 5G Home','att-fiber':'AT&T Fiber','att-internet-air':'AT&T Internet Air','t-mobile-home-internet':'T-Mobile 5G Home Internet','t-mobile-fiber':'T-Mobile Fiber'};
+ const tech={fiber:'Fiber',fixed_wireless:'Fixed wireless',cable:'Cable',dsl:'DSL',satellite:'Satellite','cable-or-fiber':'Cable or fiber'};
+ return products[p.programId]||[p.programName,tech[p.technology]].filter(Boolean).join(' · ')||'Check service type';
+}
+export function comparisonFastestPlan(plans=[]){return [...plans].filter(p=>Number.isFinite(p.downloadMbps)&&p.downloadMbps>0).sort((a,b)=>b.downloadMbps-a.downloadMbps||a.priceMonthly-b.priceMonthly)[0]||null;}
