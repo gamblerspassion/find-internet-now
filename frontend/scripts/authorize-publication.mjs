@@ -26,4 +26,4 @@ const approval={
  approvedZipRedirectPaths:[]
 };
 fs.writeFileSync(path.join(root,'src/seo/publication-approval.json'),JSON.stringify(approval)+'\n');
-console.log('PUBLIC_SEO_ALL_ROUTES',JSON.stringify({origin,urls:paths.length,sourceZipInventory:plan.sourceZipInventory,byFamily:Object.fromEntries(Object.entries(plan.familyPaths).map(([name,rows])=>[name,rows.length]))}));
+console.log('PUBLIC_SEO_ALL_ROUTES',JSON.stringify({origin,urls:paths.length,byFamily:Object.fromEntries(Object.entries(plan.familyPaths).map(([name,rows])=>[name,rows.length]))}));
