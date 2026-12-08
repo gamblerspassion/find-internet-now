@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import {checkoutRequestPlans,getProviderPlanExamples} from '../src/content/providerPlans.mjs';
 const source=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('Spectrum and Xfinity request menus use current catalog prices only',()=>{
- for(const [id,prices] of [['spectrum',[30,40,60]],['xfinity',[45,50,60]]]){
+ for(const [id,prices] of [['spectrum',[30,40,60,80]],['xfinity',[45,50,60,85,90]]]){
   const rows=checkoutRequestPlans([],getProviderPlanExamples(id,'OH'));
   assert.deepEqual(rows.map(p=>p.priceMonthly),prices);
   assert.ok(rows.every(p=>!p.isHistoricalExample));
+  if(id==='xfinity')assert.deepEqual(rows.filter(p=>p.marketSpecificPromotion).map(p=>p.downloadMbps),[1200,2000]);
  }
 });
 test('current matching local offer wins and archive duplicates are excluded',()=>{
