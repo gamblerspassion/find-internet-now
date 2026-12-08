@@ -1,0 +1,59 @@
+name: FIN live crawl and Chrome verification
+on:
+  push:
+    branches: [fin-phase0-live-verification-2026-12-08]
+permissions:
+  contents: read
+jobs:
+  production-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Verify live sitemap and representative crawler documents
+        working-directory: frontend
+        run: |
+          node --experimental-strip-types --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {expansionPublicationPlan} from './src/seo/expansionPublication.mjs';
+          const origin='https://findinternetnow.com';
+          const expected=expansionPublicationPlan(JSON.parse(fs.readFileSync('public/data/seo/locked-city-first-manifest.json','utf8'))).candidatePaths;
+          const get=async path=>{const response=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(25000)});return {status:response.status,headers:response.headers,body:await response.text()};};
+          const robots=await get('/robots.txt');
+          assert.equal(robots.status,200);assert.match(robots.body,/^Allow: \/$/m);assert.doesNotMatch(robots.body,/^Disallow: \/$/m);
+          const sitemapNames=[...robots.body.matchAll(/^Sitemap: (.*)$/gm)].map(x=>x[1]);
+          assert.deepEqual(sitemapNames,[origin+'/sitemap-1.xml',origin+'/sitemap-2.xml']);
+          const actual=[];
+          for(const name of sitemapNames){const page=await get(name.slice(origin.length));assert.equal(page.status,200);const urls=[...page.body.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.ok(urls.length>0&&urls.length<=50000);actual.push(...urls);console.log('SITEMAP',name,urls.length);}
+          assert.equal(new Set(actual).size,actual.length);assert.deepEqual(actual.slice().sort(),expected.map(p=>origin+p).sort());console.log('EXACT_SITEMAP_MATCH',actual.length);
+          const paths=['/','/explore','/internet/la','/internet/ny','/internet/nc/lake-toxaway','/internet/ny/sandy-creek','/internet/fl/jacksonville/areas/se17','/internet/wi/kohler','/zip/45240','/providers/spectrum','/internet-deals'];
+          for(const path of paths){const p=await get(path);assert.equal(p.status,200,path);assert.ok(!/noindex/i.test(p.headers.get('x-robots-tag')||''),path);assert.ok(p.body.includes('<link rel="canonical" href="'+origin+path+'">'),path+' canonical');assert.ok(p.body.includes('<meta name="robots" content="index,follow">'),path+' robots');assert.match(p.body,/<h1\b/i);assert.match(p.body,/<a[^>]+href="\/internet\/ny"/i);console.log('LIVE_DOCUMENT',path,p.status,p.headers.get('cache-control'),p.headers.get('cache-status'));}
+          const bad=await get('/phase-zero-nonexistent-document-check');assert.equal(bad.status,404);console.log('UNKNOWN_ROUTE',bad.status);
+          NODE
+      - name: Install isolated Chrome test runner
+        run: npm install --prefix "$RUNNER_TEMP/fin-chrome" --no-audit --no-fund playwright@1.58.2
+      - name: Verify desktop and mobile Chrome navigation
+        run: |
+          cd "$RUNNER_TEMP/fin-chrome"
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+            const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+            const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+            const response=await page.goto('https://findinternetnow.com/',{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response.status(),200);
+            const selector=viewport.width<500?'[data-testid="mobile-menu-toggle"]':'nav[aria-label="Primary"] button:has-text("Locations")';
+            await page.locator(selector).click();
+            if(viewport.width<500)await page.locator('#mobile-nav button:has-text("Locations")').click();
+            const target=viewport.width<500?'#mobile-nav a[href="/internet/ny"]':'#header-menu-locations a[href="/internet/ny"]';
+            assert.ok(await page.locator(target).isVisible());await page.locator(target).click();await page.waitForURL('**/internet/ny');await page.locator('h1').first().waitFor();assert.match(await page.locator('h1').first().innerText(),/New York/i);
+            assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://findinternetnow.com/internet/ny');assert.deepEqual(errors,[]);
+            console.log('CHROME_NAVIGATION_PASS',viewport.width);await page.close();
+          }
+          await browser.close();
+          NODE
