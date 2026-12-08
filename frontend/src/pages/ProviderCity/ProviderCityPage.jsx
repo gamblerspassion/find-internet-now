@@ -100,6 +100,7 @@ export default function ProviderCityPage() {
           <h3 className="flex items-center gap-2 font-display text-xl font-bold text-ink"><Wifi className="h-5 w-5" /> Connection options</h3>
           <div className="mt-4 flex flex-wrap gap-2">{types.map(t=><TechTag key={t} tech={t} />)}</div>
           {r.service_note && <p className="mt-4 text-sm text-slate">{r.service_note}</p>}
+          <Link className="fin-link mt-4 inline-flex items-center gap-1 text-sm" to={`/providers/${r.brand_id}`} data-testid="provider-city-national-guide">Explore {r.brand_name} plans and coverage <ArrowRight className="h-4 w-4" /></Link>
           {partnerProgram?.id === "starlink" && localCandidateZips.length ? <PartnerCheckoutLink program={partnerProgram} className="fin-btn-primary mt-5 inline-flex w-full justify-center">Check on Starlink</PartnerCheckoutLink> : <button type="button" className="fin-btn-primary mt-5 w-full" onClick={() => choose(null,'')}>Check {r.brand_name}</button>}
         </div>
       </div>
