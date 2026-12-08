@@ -48,7 +48,7 @@ export function SiteHeader() {
    <nav aria-label="Primary" className="fin-grouped-desktop hidden items-center lg:flex">
     {GROUPED_PRIMARY_NAV.map(group=><div className="fin-nav-group" key={group.label} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setActiveMenu(v=>v===group.label?'':v);}}>
      <button className="fin-menu-trigger" type="button" aria-expanded={activeMenu===group.label} aria-controls={`header-menu-${group.label.toLowerCase()}`} onClick={()=>{setActiveMenu(v=>v===group.label?'':group.label);setSearchOpen(false);setOpen(false);}}>{group.label}<ChevronDown size={15} aria-hidden="true"/></button>
-     {activeMenu===group.label&&<div id={`header-menu-${group.label.toLowerCase()}`} data-menu-group={group.label} className="fin-grouped-dropdown"><GroupLinks group={group} onChoose={closeAll}/></div>}
+     <div id={`header-menu-${group.label.toLowerCase()}`} data-menu-group={group.label} className="fin-grouped-dropdown" hidden={activeMenu!==group.label} style={activeMenu!==group.label?{display:"none"}:undefined}><GroupLinks group={group} onChoose={closeAll}/></div>
     </div>)}
    </nav>
    <div className="fin-header-actions flex items-center">
@@ -57,11 +57,11 @@ export function SiteHeader() {
    </div>
   </div>
   {searchOpen&&<div id="site-location-search" className="fin-header-search-panel" data-testid="global-location-search"><div className="fin-container py-4"><div className="mx-auto flex max-w-3xl items-start gap-3"><div className="min-w-0 flex-1"><LocationSearch variant="compact" placeholder="City, ZIP code or address" buttonLabel="See My Options" autoFocus testPrefix="global-search"/></div><button type="button" className="fin-btn-ghost h-11 shrink-0 px-3" aria-label="Close search" onClick={()=>setSearchOpen(false)}><X size={20}/></button></div></div></div>}
-  {open&&<nav id="mobile-nav" aria-label="Mobile" className="fin-grouped-mobile lg:hidden" data-testid="mobile-nav">
+  <nav id="mobile-nav" aria-label="Mobile" className="fin-grouped-mobile lg:hidden" data-testid="mobile-nav" hidden={!open} style={!open?{display:"none"}:undefined}>
    <div className="fin-container">
     <section className="fin-mobile-quick"><h3>What are you looking for?</h3>{GROUPED_PRIMARY_NAV[0].sections[0].links.map(n=><NavLink key={n.to} to={n.to} onClick={closeAll} data-testid={`mobile-nav-${navId(n.to)}`}>{n.label}<ArrowRight size={16} aria-hidden="true"/></NavLink>)}</section>
-    {GROUPED_PRIMARY_NAV.map(group=><div className="fin-mobile-menu-group" key={group.label}><button className="fin-mobile-menu-trigger" type="button" aria-expanded={mobileGroup===group.label} aria-controls={`mobile-menu-${group.label.toLowerCase()}`} onClick={()=>setMobileGroup(v=>v===group.label?'':group.label)}>{group.label}<ChevronDown size={18} aria-hidden="true"/></button>{mobileGroup===group.label&&<div className="fin-mobile-menu-links" id={`mobile-menu-${group.label.toLowerCase()}`}><GroupLinks group={group} mobile onChoose={closeAll}/></div>}</div>)}
+    {GROUPED_PRIMARY_NAV.map(group=><div className="fin-mobile-menu-group" key={group.label}><button className="fin-mobile-menu-trigger" type="button" aria-expanded={mobileGroup===group.label} aria-controls={`mobile-menu-${group.label.toLowerCase()}`} onClick={()=>setMobileGroup(v=>v===group.label?'':group.label)}>{group.label}<ChevronDown size={18} aria-hidden="true"/></button><div className="fin-mobile-menu-links" id={`mobile-menu-${group.label.toLowerCase()}`} hidden={mobileGroup!==group.label} style={mobileGroup!==group.label?{display:"none"}:undefined}><GroupLinks group={group} mobile onChoose={closeAll}/></div></div>)}
    </div>
-  </nav>}
+  </nav>
  </header>;
 }
