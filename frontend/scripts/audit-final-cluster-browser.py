@@ -8,7 +8,7 @@ allowed=set(approval['approvedPaths'])
 base='http://127.0.0.1:4173'
 routes=['/','/explore','/internet/oh','/internet/tx','/internet/tx/houston','/internet/nv/las-vegas','/internet/oh/forest-park','/zip/45240','/internet/oh/cincinnati/areas/avondale','/providers/frontier','/compare/att-vs-xfinity','/compare/verizon-vs-tmobile','/compare/hughesnet-vs-starlink','/compare','/cheap-internet','/fiber-internet','/cable-internet','/fastest-internet','/internet-deals','/local-guides/tx/houston/fiber-internet','/local-guides/nv/las-vegas/cable-internet','/research/fiber-vs-cable-zip-footprint-comparison','/research/gigabit-tier-reporting-depth','/internet-speed-calculator','/internet-cost-calculator','/internet-plan-comparison']
 provider_city=next(p for p in sorted(allowed) if re.fullmatch(r'/internet/oh/[^/]+/spectrum',p) and '/providers/spectrum/oh' in allowed)
-routes.extend([provider_city,'/providers/spectrum/oh','/providers/xfinity/wi'])
+routes.extend(['/compare/att-vs-verizon','/compare/spectrum-vs-tmobile','/compare/frontier-vs-verizon',provider_city,'/providers/spectrum/oh','/providers/xfinity/wi'])
 # The ZIP is a valid lookup even if not in the standalone canonical cohort.
 assert all(p in allowed for p in routes if not p.startswith('/zip/')), [p for p in routes if p not in allowed and not p.startswith('/zip/')]
 selectors={'/explore':'[data-testid="priority-city-links"]','/internet/oh':'#state-city-directory','/internet/tx':'#state-city-directory','/cheap-internet':'[data-testid="national-local-shopping-guides"]','/fiber-internet':'[data-testid="national-local-shopping-guides"]','/cable-internet':'[data-testid="national-local-shopping-guides"]','/fastest-internet':'[data-testid="national-local-shopping-guides"]','/internet-deals':'[data-testid="national-local-shopping-guides"]','/local-guides/tx/houston/fiber-internet':'[data-testid="local-shopping-dashboard"]','/local-guides/nv/las-vegas/cable-internet':'[data-testid="local-shopping-dashboard"]','/research/fiber-vs-cable-zip-footprint-comparison':'[data-testid="research-contextual-shopping-links"]','/research/gigabit-tier-reporting-depth':'[data-testid="tool-contextual-shopping-links"]','/internet-speed-calculator':'[data-testid="tool-contextual-shopping-links"]','/internet-cost-calculator':'[data-testid="tool-contextual-shopping-links"]','/internet-plan-comparison':'[data-testid="tool-contextual-shopping-links"]','/compare/att-vs-xfinity':'[data-testid="comparison-decision-links"]','/compare/verizon-vs-tmobile':'[data-testid="comparison-decision-links"]','/compare/hughesnet-vs-starlink':'[data-testid="comparison-decision-links"]','/compare':'[data-testid="compare-approved-pairs"]','/internet/tx/houston':'[data-testid="market-peer-links"]','/internet/oh/cincinnati/areas/avondale':'[data-testid="market-peer-links"]','/providers/xfinity/wi':'[data-testid="provider-state-multi-city-overlap"]',provider_city:'[data-testid="provider-city-state-guide"]'}
@@ -42,7 +42,7 @@ with sync_playwright() as p:
      node=page.locator(selectors[path]).first;node.wait_for(state='visible',timeout=15000)
      if path in ('/cheap-internet','/fiber-internet','/cable-internet','/fastest-internet','/internet-deals'):
       assert node.locator('a[href^="/local-guides/"]').count()==16,'National topic missing local guide destinations'
-     if path=='/compare':assert node.locator('a[href^="/compare/"]').count()==70,'Comparison directory incomplete'
+     if path=='/compare':assert node.locator('a[href^="/compare/"]').count()==91,'Comparison directory incomplete'
      if path=='/explore':assert node.locator('a[href^="/internet/"]').count()==12,'Missing priority city shortcuts'
      if path in ('/internet/oh','/internet/tx'):
       state=path.rsplit('/',1)[-1];expected=sum(1 for q in allowed if re.fullmatch('/internet/'+state+'/[^/]+',q));actual=set(node.locator('a[href^="/internet/"]').evaluate_all('(a)=>a.map(x=>x.getAttribute("href"))'));assert len(actual & allowed)==expected,(expected,len(actual & allowed))
@@ -50,6 +50,11 @@ with sync_playwright() as p:
       colors=page.locator('[data-testid="breadcrumbs"] ol').first.evaluate('(e)=>({color:getComputedStyle(e).color})');assert colors['color'] in ('rgb(226, 232, 240)','rgb(241, 245, 249)'),colors
      node.scroll_into_view_if_needed(timeout=15000)
      page.screenshot(path=str(out/(name+'-context.png')),timeout=30000)
+    if path.startswith('/compare/') and path not in ('/compare/fiber-vs-cable',):
+     guidance=page.locator('[data-testid="compare-product-specific-guidance"]');assert guidance.count()==1,'Product-specific guidance missing'
+     assert guidance.locator('h4').count()==2,'Missing provider-specific checks'
+     assert page.locator('h2').filter(has_text='Compare other providers').count()==1,'Related comparison links missing'
+     assert page.locator('h2').filter(has_text='at the same download speed').count()==1,'Equivalent-speed section missing'
     assert not errors,errors
     row['status']='pass'
    except Exception as e:
