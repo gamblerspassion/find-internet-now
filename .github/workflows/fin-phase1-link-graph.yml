@@ -214,3 +214,28 @@ jobs:
           name: fin-final-browser-screenshots
           path: ${{ runner.temp }}/fin-final-browser
           retention-days: 14
+
+  missing-commercial-destinations:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[expansion-audit]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Prepare canonical inventory locally
+        working-directory: frontend
+        run: REACT_APP_SEO_INDEX_MODE=public REACT_APP_SITE_URL=https://findinternetnow.com node scripts/authorize-publication.mjs
+      - name: Audit real loader evidence across the keyword market inventory
+        working-directory: frontend
+        run: FIN_RENDER_GRAPH_DIR="$RUNNER_TEMP/fin-expansion" node --max-old-space-size=4096 scripts/audit-phase1-rendered-graph.mjs --expansion-candidates
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fin-missing-commercial-destinations
+          path: ${{ runner.temp }}/fin-expansion
+          retention-days: 14
