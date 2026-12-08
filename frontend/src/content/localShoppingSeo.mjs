@@ -29,6 +29,18 @@ export function localTopicEvidence(e,topic='cheap-internet'){
  return {...e,priced,networks,zipPrices,deals};
 }
 export const localGuideReady=(e,topic='cheap-internet')=>{const t=LOCAL_TOPICS[topic],x=localTopicEvidence(e,topic);return !!t&&new Set(x.priced.map(p=>p.brandId)).size>=2&&x.zipPrices.length>=2&&(!t.technology||x.networks.some(n=>n.zips>0))&&(!t.deals||x.deals.length>=2);};
+/** Navigation may surface useful single-provider or network-only evidence without
+ * claiming the guide meets the stronger multi-provider comparison standard. */
+export function localGuidePresentation(e,topic){
+ const t=LOCAL_TOPICS[topic];if(!t)return null;
+ const x=localTopicEvidence(e,topic);
+ if(localGuideReady(e,topic))return {...t,comparisonReady:true};
+ if(t.technology&&x.networks.some(n=>n.zips>0))return {label:t.label,heading:x.priced.length?'Explore available plan examples and local network coverage':'Explore reported local network coverage',comparisonReady:false};
+ if(t.fast&&(x.priced.length||x.networks.some(n=>n.zips>0)))return {label:'High-speed internet',heading:'Explore reported high-speed connections and listed tiers',comparisonReady:false};
+ if(t.deals&&x.priced.length)return {label:x.deals.length?'Internet offers and prices':'Internet prices and offer terms',heading:x.deals.length?'Review published offers and plan prices':'Review plan prices and potential savings',comparisonReady:false};
+ if(topic==='cheap-internet'&&x.priced.length)return {label:t.label,heading:'Review listed prices and estimate first-year costs',comparisonReady:false};
+ return null;
+}
 export function firstYearCost({intro,regular,months,fees=0,monthlyFees=0}){if([intro,regular,months,fees,monthlyFees].some(x=>!Number.isFinite(x)||x<0)||months>12||!Number.isInteger(months))return null;return intro*months+regular*(12-months)+fees+monthlyFees*12;}
 
 /** Counts describe the selected sample and never estimate household availability. */
