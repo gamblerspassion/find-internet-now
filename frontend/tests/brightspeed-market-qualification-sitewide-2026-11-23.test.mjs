@@ -10,18 +10,18 @@ const source = path => readFileSync(new URL('../src/' + path, import.meta.url), 
 
 test('select-market Brightspeed 200 remains a priced optional plan but never supplies an unqualified starting-price headline', () => {
   const guide = CURRENT_PARTNER_PRICE_GUIDE.brightspeed;
-  assert.equal(guide.plans.length, 4);
-  assert.deepEqual(guide.plans.map(p=>p.monthlyUsd), [29.99,59.99,79.99,89.99]);
+  assert.equal(guide.plans.length, 6);
+  assert.deepEqual(guide.plans.map(p=>p.monthlyUsd), [29.99,59.99,79.99,89.99,89.99,119.99]);
   assert.equal(guide.plans.find(p=>p.downloadMbps===200).marketSpecificPromotion,true);
   assert.match(guide.plans.find(p=>p.downloadMbps===200).marketScope,/select qualifying markets/i);
   assert.equal(getPartnerStartingPrice('brightspeed','OH').amount,59.99);
   assert.equal(getPartnerStartingPrice('frontier','OH').amount,29.99);
   for(const state of ['AL','OH','TX','VA']) {
     const plans = getProviderPlanExamples('brightspeed',state).filter(p=>p.programId==='brightspeed'&&!p.isHistoricalExample);
-    assert.equal(plans.length,4);
-    assert.deepEqual(plans.map(p=>p.downloadMbps),[500,1000,2000,200]);
+    assert.equal(plans.length,6);
+    assert.deepEqual(plans.map(p=>p.downloadMbps),[500,1000,2000,8000,200,5000]);
     assert.equal(plans[0].priceMonthly,59.99);
-    assert.equal(plans.at(-1).marketSpecificPromotion,true);
+    assert.deepEqual(plans.filter(p=>p.marketSpecificPromotion).map(p=>p.downloadMbps),[200,5000]);
     assert.equal(providerPriceHeadline(plans).from,59.99);
     assert.equal(comparisonPlanHighlights(plans)[0].priceMonthly,59.99);
     assert.equal(providerPriceSummary({partnerProgram:{id:'brightspeed'},offer:{sellable:false}},state).amount,59.99);
