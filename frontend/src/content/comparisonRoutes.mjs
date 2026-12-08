@@ -70,6 +70,28 @@ export const EDITORIAL_COMPARISON_PAIRS = Object.freeze([
   ['xfinity','hughesnet'],
   ['xfinity','starlink'],
   ['xfinity','tmobile'],
+  // Remaining consumer-brand pairs, verified against the territory-scoped source index.
+  ['att','verizon'],
+  ['frontier','verizon'],
+  ['brightspeed','verizon'],
+  ['kinetic','verizon'],
+  ['optimum','verizon'],
+  ['metronet','viasat'],
+  ['kinetic','xfinity'],
+  ['brightspeed','optimum'],
+  ['metronet','xfinity'],
+  ['altafiber','viasat'],
+  ['altafiber','att'],
+  ['spectrum','tmobile'],
+  ['altafiber','spectrum'],
+  ['metronet','optimum'],
+  ['kinetic','metronet'],
+  ['altafiber','frontier'],
+  ['altafiber','brightspeed'],
+  ['altafiber','xfinity'],
+  ['altafiber','metronet'],
+  ['altafiber','kinetic'],
+  ['altafiber','optimum'],
 ]);
 export const comparisonRoutes=Object.freeze(EDITORIAL_COMPARISON_PAIRS.map(([a,b])=>`/compare/${a}-vs-${b}`));
 
