@@ -243,6 +243,7 @@ function AreaView({ overview, registry, kind, cityBrands = {}, consumerBrands = 
       {kind === 'city' && citySupplement && <CitySupplementResearch content={citySupplement} onRequest={()=>chooseLocal(null,'')} />}
       {kind === 'city' && cityContent && <CityResearchSections content={cityContent} stateName={overview.stateName} programs={cityPrograms} onSelectZip={selectMapZip} />}
       {kind === 'city' && zipDeepDive && <CityZipDeepDive content={zipDeepDive} canSelectZip={z=>overview.zips.some(x=>x.zip===z)} onSelectZip={z=>{selectMapZip(z);document.getElementById("city-shopping-plans")?.scrollIntoView({behavior:"smooth"});}} actionLabel="Compare plans for this ZIP" />}
+      {kind === 'state' && <MarketPeerLinks links={peerLinks} title="Explore standalone ZIP reports and local communities"/>}
       {kind === 'city' && <MarketPeerLinks links={peerLinks} title="Explore internet in related cities and communities"/>}
       {kind === 'city' && namedAreas.length>0 && <NationalLocalAreaDirectory city={overview.city} areas={namedAreas} onSelectZip={selectMapZip} />}
       {(kind !== 'city' || rows.length > 0) && <Section id="networks" eyebrow="Local network research" title={`Reported internet networks around ${place}`}
@@ -363,7 +364,7 @@ export function StatePage() {
   const res = useResource(loaders.state(st));
   if (!US_STATES[st]) return <div className="fin-container py-20"><EmptyState title="Unknown state." testId="state-unknown" /></div>;
   if (res.status !== "success") return <Loading />;
-  return <AreaView overview={res.data.overview} registry={res.data.registry} consumerBrands={res.data.consumerBrands} approvedCitySlugs={res.data.approvedCitySlugs} approvedProviderStateBrands={res.data.approvedProviderStateBrands} stateBrandZipCounts={res.data.stateBrandZipCounts} stateCityDirectory={res.data.stateCityDirectory} kind="state" />;
+  return <AreaView overview={res.data.overview} registry={res.data.registry} consumerBrands={res.data.consumerBrands} approvedCitySlugs={res.data.approvedCitySlugs} approvedProviderStateBrands={res.data.approvedProviderStateBrands} stateBrandZipCounts={res.data.stateBrandZipCounts} stateCityDirectory={res.data.stateCityDirectory} peerLinks={res.data.peerLinks} kind="state" />;
 }
 
 export function CityPage({localGuide=false}={}) {
