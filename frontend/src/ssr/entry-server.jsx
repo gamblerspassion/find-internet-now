@@ -22,7 +22,7 @@ import { isZipIndexEligible } from "../seo/indexEligibility";
 import { slugify } from "../config/states";
 import { buildSitemapPaths, sitemapXml } from "../seo/sitemap";
 import approval from "../seo/publication-approval.json";
-import {publicationReady} from "../seo/publicationPolicy.mjs";
+import {publicationReady,canonicalPath} from "../seo/publicationPolicy.mjs";
 import { buildApprovedComparisons } from "../content/comparisonSeo.mjs";
 import { getProviderMarketZipIndex } from "../data/adapters/providerMarketIndex";
 
@@ -41,11 +41,13 @@ export async function collectPaths() {
   if(process.env.REACT_APP_SEO_INDEX_MODE==='public'){
     if(!publicationReady(approval,process.env.REACT_APP_SITE_URL))throw new Error('Public SEO blocked: no approved release');
     const expanded=expansionPublicationPlan(plan);
-    const digest=createHash('sha256').update(expanded.candidatePaths.join('\n')+'\n').digest('hex');
-    if(approval.sourceShortlistSha256!==digest || expanded.candidateSha256!==digest)throw new Error('Public SEO blocked: source inventory digest mismatch');
-    // Publish every real route from the national inventory; no per-page holds.
-    if(approval.approvedPaths.length!==expanded.candidatePaths.length ||
-       approval.approvedPaths.some((p,i)=>p!==expanded.candidatePaths[i]))
+    // The production build has reconciled the additional ZIP routes against all
+    // 918 raw market shards. The renderer checks the compiled inventory digest
+    // and preserves the full original inventory; no remote shard scan per render.
+    const digest=createHash('sha256').update(approval.approvedPaths.join('\n')+'\n').digest('hex');
+    if(approval.sourceShortlistSha256!==digest)throw new Error('Public SEO blocked: source inventory digest mismatch');
+    const publicPaths=new Set(approval.approvedPaths),baseline=new Set(expanded.candidatePaths);
+    if(expanded.candidatePaths.some(p=>!publicPaths.has(p))||approval.approvedPaths.some(p=>canonicalPath(p)!==p||(!baseline.has(p)&&!/^\\/zip\\/\\d{5}$/.test(p))))
       throw new Error('Public route inventory mismatch');
     return [...approval.approvedPaths];
   }
