@@ -107,8 +107,7 @@ export const loaders = {
     const [registry, consumerBrands, approvedCities, stateManifest, providerIndex, stateGuides, stateCityDirectory] = await Promise.all([ getProviderRegistry(), getConsumerBrands(), getJson(joinUrl(siteConfig.marketDataBaseUrl, `provider-cities/seo-cities/${st}.json`)), getProviderStateManifest(), getProviderMarketZipIndex(), getJson(joinUrl(siteConfig.marketDataBaseUrl, `provider-states/${st}.json`)), getStateCityDirectory(st)]);
     const scopedIndex=scopeSpectrumIndex(providerIndex);
     const stateBrandCounts=stateBrandZipCounts(overview,consumerBrands,scopedIndex);
-    const approvedProviderStateBrands=(stateManifest.paths || [])
-      .filter(p=>p.endsWith(`/${st.toLowerCase()}`)).map(p=>p.split('/')[2])
+    const approvedProviderStateBrands=Object.keys(stateGuides.providers||{})
       .filter(id=>{
         const brand=consumerBrands[id];
         const ops=(brand?.operator_ids || []).filter(op=>scopedIndex.providers[op]);
@@ -195,7 +194,7 @@ export const loaders = {
       // Example rows are deliberately sampled; the full national footprint is represented
       // in fullMarket and must never be misrepresented by the 30 older profile examples.
       const providerStateManifest=await getProviderStateManifest();
-      const stateGuideCodes=new Set((providerStateManifest.by_brand?.[id]||[]).filter(s=>canonicalNavigation.providerState(id,s.state)).map(s=>s.state));
+      const stateGuideCodes=new Set(Object.keys(US_STATES).filter(st=>canonicalNavigation.providerState(id,st)));
       return { profile, fullMarket, providerInsight, consumerComparisons, stateGuideCodes:[...stateGuideCodes], markets: await loadMarkets(fullMarket.zips.slice(0, 18)), localCities: scopeSpectrumDirectory((await getProviderCityDirectory(id))?.cities || [],id) };
     },
   }),
