@@ -43,6 +43,12 @@ for(const st of states){
  const areas=new Map();for(const folder of ['named-local-areas','phase3-neighborhoods']){const doc=read(folder+'/state-city-index/'+st+'.json');for(const rows of Object.values(doc?.cities||{}))for(const a of rows||[]){if(allowed.has(a.url)&&isNamedLocalityLabel(a.name))areas.set(a.url,a);}}
  const groups=new Map();for(const a of areas.values()){const parent=a.url.split('/').slice(0,4).join('/');if(!allowed.has(parent))continue;const list=groups.get(parent)||[];list.push(a);groups.set(parent,list);}
  for(const [parent,group] of groups){group.sort((a,b)=>a.url.localeCompare(b.url));const parentName=directory.get(parent)?.name||overview[parent.split('/')[3]]?.city||census[parent.split('/')[3]]?.name;for(let i=0;i<group.length;i++){const a=group[i];if(group.length>1){for(let k=1;k<=Math.min(2,group.length-1);k++){const b=group[(i+k)%group.length];emit(map,a.url,b.url,b.name);}}else if(parentName){const peers=map[parent]||[];for(const b of peers.slice(0,2))emit(map,a.url,b.to,b.label);}if(parentName&&group.length===1){for(const {b} of (candidates.get(parent)||[]).slice(0,4)){if((map[b.route]?.length||0)<8&&emit(map,b.route,a.url,a.name+', '+parentName+', '+st))break;}}}}
+ // State-level ZIP directories link only actual canonical postal reports in
+ // that state. This supports standalone ZIPs with few city relationships.
+ const stateRoute='/internet/'+lower;
+ for(const p of canonicalZips){const z=p.slice(5),record=lookup.get(z);if(record?.state===st&&(incoming.get(p)||0)<2)emit(map,stateRoute,p,'Internet options in ZIP '+z);}
+ // An isolated named area still has a valid regional discovery path.
+ for(const [parent,group] of groups)if(group.length===1){const a=group[0];if((incoming.get(a.url)||0)===0){const name=directory.get(parent)?.name||overview[parent.split('/')[3]]?.city||census[parent.split('/')[3]]?.name;if(name)emit(map,stateRoute,a.url,a.name+', '+name);}}
  const routes=Object.keys(map).sort();const payload=Object.fromEntries(routes.map(p=>[p,map[p]]));
  fs.writeFileSync(path.join(out,lower+'.json'),JSON.stringify(payload)+'\n');summaries.push({state:st,cityTotal:cityRoutes.length,cityWithCoordinates:cityRows.length,citySources:cityRoutes.filter(p=>map[p]?.length).length,neighborhoodSources:[...areas.keys()].filter(p=>map[p]?.length).length,edges:Object.values(map).reduce((n,a)=>n+a.length,0)});
 }
