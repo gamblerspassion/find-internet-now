@@ -1,7 +1,7 @@
 name: FIN Phase 1 canonical internal-link graph
 on:
   push:
-    branches: [fin-phase1-link-graph-2026-12-08]
+    branches: [fin-phase1-link-graph-2026-12-08, fin-seo-completion-2026-12-08]
   workflow_dispatch:
 permissions:
   contents: read
