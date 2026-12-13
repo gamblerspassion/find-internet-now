@@ -88,3 +88,12 @@ test('provider page has visible price cards, FAQs, consumer comparisons and orde
   assert.match(form,/source:"FindInternetNow"/);
   assert.match(form,/siteConfig\.orderRequestEndpoint/);
 });
+
+// National cards must use current, selectable tiers; historical rows alone are insufficient.
+test('all authorized partner national pages return visible current plans and starting price',()=>{
+ for (const p of PARTNER_PROGRAMS) {
+  const plans=getProviderPlanExamples(p.brandId).filter(x=>x.programId===p.id&&!x.isHistoricalExample&&!x.isDemo);
+  assert.ok(plans.length,p.id+' has no visible current plans');
+  assert.ok(providerPriceHeadline(plans),p.id+' has no current price');
+ }
+});

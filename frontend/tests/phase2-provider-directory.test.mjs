@@ -100,10 +100,10 @@ test('featured section includes only configured shopping-program consumer brands
  const supported=new Set(PARTNER_PROGRAMS.filter(p=>p.checkout).map(p=>p.brandId));
  const expected=entries.filter(p=>p.profileId && supported.has(p.profileId));
  assert.equal(featured.length,expected.length);
- assert.equal(featured.length,11);
+ assert.equal(featured.length,12);
  assert.deepEqual(new Set(featured.map(p=>p.profileId)),new Set(expected.map(p=>p.profileId)));
  for (const row of featured) assert.ok(row.profileId && brands[row.profileId]);
- for (const nonPartner of ['altafiber','hughesnet','viasat']) {
+ for (const nonPartner of ['altafiber','hughesnet']) {
    assert.ok(!featured.some(p=>p.profileId===nonPartner), `${nonPartner} incorrectly promoted as supported shopping option`);
  }
 });

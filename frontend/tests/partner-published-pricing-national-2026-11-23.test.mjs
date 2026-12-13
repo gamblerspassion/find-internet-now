@@ -7,14 +7,14 @@ import { getProviderPlanExamples } from '../src/content/providerPlans.mjs';
 
 const states = 'AL AR FL GA IA KY MN MO MS NC NE NM NY OH OK PA SC TX'.split(' ');
 
-test('all 13 commercial partner programs have provider-sourced current advertised pricing', () => {
-  assert.equal(PARTNER_CATALOG.programs.length, 13);
-  assert.equal(Object.keys(CURRENT_PARTNER_PRICE_GUIDE).length, 13);
+test('all 14 commercial partner programs have provider-sourced current advertised pricing', () => {
+  assert.equal(PARTNER_CATALOG.programs.length, 14);
+  assert.equal(Object.keys(CURRENT_PARTNER_PRICE_GUIDE).length, 14);
   for (const program of PARTNER_CATALOG.programs) {
     const guide = CURRENT_PARTNER_PRICE_GUIDE[program.id];
     assert.ok(guide, `${program.id} has no current price guide`);
     assert.match(guide.sourceUrl, /^https:\/\//);
-    assert.equal(guide.verifiedOn, '2026-11-23');
+    assert.equal(guide.verifiedOn, program.id==='viasat'?'2026-12-13':'2026-11-23');
     assert.ok(guide.plans.length >= 1);
     for (const plan of guide.plans) {
       assert.ok(Number.isFinite(plan.monthlyUsd) && plan.monthlyUsd > 0, `${program.id} invalid price`);

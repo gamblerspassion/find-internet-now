@@ -8,12 +8,12 @@ import { getProviderPlanExamples, providerPageRequestOffer } from '../src/conten
 const source = name => readFileSync(new URL('../src/'+name,import.meta.url),'utf8');
 
 test('every partner program has an explicit independently sourced pricing guide, with no fabricated quote status',()=>{
- assert.equal(PARTNER_PROGRAMS.length,13);
+ assert.equal(PARTNER_PROGRAMS.length,14);
  for(const program of PARTNER_PROGRAMS){
   const guide=CURRENT_PARTNER_PRICE_GUIDE[program.id];
   assert.ok(guide,program.id);
   assert.match(guide.sourceUrl,/^https:\/\//);
-  assert.match(guide.verifiedOn,/^2026-11-23$/);
+  assert.equal(guide.verifiedOn,program.id==='viasat'?'2026-12-13':'2026-11-23');
   assert.ok(guide.terms.length>15);
   assert.ok(guide.plans.length>=1,program.id);
   assert.ok(guide.plans.every(p=>p.monthlyUsd>0),program.id);

@@ -18,7 +18,7 @@
         {
           "name": "Fiber 300 Mbps",
           "downloadMbps": 300,
-          "monthlyUsd": 35.0,
+          "monthlyUsd": 35,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.t-mobile.com/home-internet/fiber/plans",
@@ -29,7 +29,7 @@
         {
           "name": "Fiber 1 Gig",
           "downloadMbps": 1000,
-          "monthlyUsd": 50.0,
+          "monthlyUsd": 50,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.t-mobile.com/home-internet/fiber/plans",
@@ -40,7 +40,7 @@
         {
           "name": "Fiber 2 Gig",
           "downloadMbps": 2000,
-          "monthlyUsd": 70.0,
+          "monthlyUsd": 70,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.t-mobile.com/home-internet/fiber/plans",
@@ -266,7 +266,7 @@
         {
           "name": "Internet 300",
           "downloadMbps": 300,
-          "monthlyUsd": 50.0,
+          "monthlyUsd": 50,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.att.com/internet/fiber/",
@@ -277,7 +277,7 @@
         {
           "name": "Internet 500",
           "downloadMbps": 500,
-          "monthlyUsd": 60.0,
+          "monthlyUsd": 60,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.att.com/internet/fiber/",
@@ -288,7 +288,7 @@
         {
           "name": "Internet 1000",
           "downloadMbps": 1000,
-          "monthlyUsd": 70.0,
+          "monthlyUsd": 70,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.att.com/internet/fiber/",
@@ -299,7 +299,7 @@
         {
           "name": "Internet 5000",
           "downloadMbps": 5000,
-          "monthlyUsd": 110.0,
+          "monthlyUsd": 110,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.att.com/internet/fiber/",
@@ -392,7 +392,7 @@
         {
           "name": "Internet 100",
           "downloadMbps": 100,
-          "monthlyUsd": 30.0,
+          "monthlyUsd": 30,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.spectrum.com/internet/plans",
@@ -403,7 +403,7 @@
         {
           "name": "Internet 500",
           "downloadMbps": 500,
-          "monthlyUsd": 40.0,
+          "monthlyUsd": 40,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.spectrum.com/internet/plans",
@@ -414,7 +414,7 @@
         {
           "name": "Internet 1 Gig",
           "downloadMbps": 1000,
-          "monthlyUsd": 60.0,
+          "monthlyUsd": 60,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.spectrum.com/internet/plans",
@@ -425,7 +425,7 @@
         {
           "name": "Internet 2 Gig",
           "downloadMbps": 2000,
-          "monthlyUsd": 80.0,
+          "monthlyUsd": 80,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.spectrum.com/internet/plans",
@@ -449,7 +449,7 @@
         {
           "name": "Fiber 300",
           "downloadMbps": 300,
-          "monthlyUsd": 35.0,
+          "monthlyUsd": 35,
           "checkedOn": "2026-10-26",
           "sourceType": "ARCHIVED_RETAIL_CATALOG",
           "sourceUrl": null,
@@ -460,7 +460,7 @@
         {
           "name": "Fiber 500",
           "downloadMbps": 500,
-          "monthlyUsd": 45.0,
+          "monthlyUsd": 45,
           "checkedOn": "2026-10-26",
           "sourceType": "ARCHIVED_RETAIL_CATALOG",
           "sourceUrl": null,
@@ -471,7 +471,7 @@
         {
           "name": "Fiber 1 Gig",
           "downloadMbps": 1000,
-          "monthlyUsd": 55.0,
+          "monthlyUsd": 55,
           "checkedOn": "2026-10-26",
           "sourceType": "ARCHIVED_RETAIL_CATALOG",
           "sourceUrl": null,
@@ -482,7 +482,7 @@
         {
           "name": "Fiber 2 Gig",
           "downloadMbps": 2000,
-          "monthlyUsd": 65.0,
+          "monthlyUsd": 65,
           "checkedOn": "2026-10-26",
           "sourceType": "ARCHIVED_RETAIL_CATALOG",
           "sourceUrl": null,
@@ -493,7 +493,7 @@
         {
           "name": "Fiber 8 Gig",
           "downloadMbps": 8000,
-          "monthlyUsd": 90.0,
+          "monthlyUsd": 90,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.optimum.com/internet/fiber",
@@ -517,7 +517,7 @@
         {
           "name": "Internet 300",
           "downloadMbps": 300,
-          "monthlyUsd": 45.0,
+          "monthlyUsd": 45,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.xfinity.com/learn/deals/internet",
@@ -528,7 +528,7 @@
         {
           "name": "Internet 500",
           "downloadMbps": 500,
-          "monthlyUsd": 60.0,
+          "monthlyUsd": 60,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.xfinity.com/learn/deals/internet",
@@ -539,7 +539,7 @@
         {
           "name": "Internet 1 Gig",
           "downloadMbps": 1000,
-          "monthlyUsd": 70.0,
+          "monthlyUsd": 70,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.xfinity.com/learn/deals/internet",
@@ -599,7 +599,7 @@
         {
           "name": "5G Home",
           "downloadMbps": null,
-          "monthlyUsd": 60.0,
+          "monthlyUsd": 60,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.verizon.com/home/internet/5g/",
@@ -610,7 +610,7 @@
         {
           "name": "5G Home Plus",
           "downloadMbps": null,
-          "monthlyUsd": 70.0,
+          "monthlyUsd": 70,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.verizon.com/home/internet/5g/",
@@ -621,7 +621,7 @@
         {
           "name": "5G Home Ultimate",
           "downloadMbps": null,
-          "monthlyUsd": 85.0,
+          "monthlyUsd": 85,
           "checkedOn": "2026-10-24",
           "sourceType": "PUBLIC_PRICE_SNAPSHOT",
           "sourceUrl": "https://www.verizon.com/home/internet/5g/",
@@ -630,6 +630,18 @@
           "status": "historical_price_example_not_orderable"
         }
       ]
+    },
+    {
+      "id": "viasat",
+      "brandId": "viasat",
+      "name": "Viasat",
+      "rank": 13,
+      "featuredInSearch": true,
+      "checkout": {
+        "type": "address_check_request",
+        "href": null
+      },
+      "priceExamples": []
     }
   ]
 }

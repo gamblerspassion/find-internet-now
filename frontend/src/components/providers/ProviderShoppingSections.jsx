@@ -35,7 +35,8 @@ export function ProviderPlanCards({ profile, plans = [], program = null, onChoos
           </div>
           <h4 className="mt-4 font-display text-xl font-extrabold leading-tight text-ink">{p.shortName}</h4>
           <div className="mt-3 flex items-baseline gap-1"><span className="fin-premium-plan-price font-display text-3xl font-extrabold text-ink">${Number(p.priceMonthly).toFixed(2)}</span><span className="text-sm text-slate">/mo</span></div>
-          <p className="mt-2 text-sm font-semibold text-electric-deep">{speedLabel(p.downloadMbps)} advertised download speed</p>
+          <p className="mt-2 text-sm font-semibold text-electric-deep">{p.cardHeadline || `${speedLabel(p.downloadMbps)} advertised download speed`}</p>
+          {p.priceNote&&<p className="mt-1 text-xs text-slate">{p.priceNote}</p>}
           <div className="mt-3 flex-1 border-t border-line pt-3">
             {(p.terms||p.sourceUrl)&&<PromotionTerms className="fin-provider-offer-terms" programId={p.programId} speed={p.downloadMbps} planId={p.planId} eligible={!p.isHistoricalExample&&!p.isDemo} terms={p.terms} sourceUrl={p.sourceUrl}/>}
 

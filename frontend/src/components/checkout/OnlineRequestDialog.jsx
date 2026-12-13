@@ -13,7 +13,7 @@ import {startVisitorLocation,awaitVisitorLocation} from "@/content/visitorLocati
 import { getMarketOffers } from "@/data";
 import { shopEvent, currentShopAttribution, currentShopSession } from "@/analytics/shopEvents.mjs";
 import { getAddressDraft, forgetAddressDraft } from "@/data/client/addressDraft.mjs";
-import { getProviderPlanExamples, checkoutRequestPlans, appendVerifiedCheckoutTiers } from "@/content/providerPlans.mjs";
+import { getProviderPlanExamples, checkoutRequestPlans, appendVerifiedCheckoutTiers, planMatchesRequestState } from "@/content/providerPlans.mjs";
 import { PARTNER_PROGRAMS } from "@/data/commercial/partnerCatalog.mjs";
 import { requestPreferenceChoices, canChooseRequestPath, scopedRequestOffers, requestProviderName, canSubmitRequest, sameRequestMarket, planAfterMarketEdit, requestProgramScope, resolveRequestPlan, requestPlanReady } from "@/content/requestOfferScope.mjs";
 import { needForIntent } from "@/content/requestIntent.mjs";
@@ -99,9 +99,10 @@ export function OnlineRequestDialog({open,onOpenChange,provider="",providerId=""
       ...partnerPlans.filter(p=>p.isHistoricalExample),
     ]),selectedTechnology);
   },[activeOffer,selectedProviderId,form.state,initialProgram,selectedTechnology,providerId,offer]);
-  const selected=resolveRequestPlan(plans,form.planId,planPreference,selectedProviderId);
+  const eligiblePlans=plans.filter(p=>planMatchesRequestState(p,form.state));
+  const selected=resolveRequestPlan(eligiblePlans,form.planId,planMatchesRequestState(planPreference?.plan,form.state)?planPreference:null,selectedProviderId);
   const stepOneReady=requestPlanReady(selectedProviderId,false,selected);
-  const planChoices=selected&&!plans.some(p=>p.planId===selected.planId)?[selected,...plans]:plans;
+  const planChoices=selected&&!eligiblePlans.some(p=>p.planId===selected.planId)?[selected,...eligiblePlans]:eligiblePlans;
   const selectedPromo=usePromotion({programId:selected?.programId,speed:selected?.downloadMbps,state:form.state,eligible:Boolean(selected&&!selected.isHistoricalExample&&!selected.isDemo&&selected.programId!=="starlink")});
   // A feed refresh can invalidate the selected ID. Never keep an invisible selection.
   useEffect(()=>{if(open&&!loading&&form.planId&&!plans.some(p=>p.planId===form.planId))setForm(f=>f.planId===form.planId&&f.providerId===form.providerId?({...f,planId:"",consent:false}):f);},[open,loading,form.planId,form.providerId,plans]);

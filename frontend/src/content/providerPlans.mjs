@@ -23,7 +23,7 @@ export function getProviderPlanExamples(brandId, state = "", technology = "") {
     const guide=getPublishedPartnerGuide(program.id,state,'dsl');
     return (guide?.plans || []).map((p,index)=>({planId:`published-${program.id}-dsl-${index}`,programId:program.id,programName:program.name,
       name:`${program.name} · Home Internet`,shortName:'Unlimited Data',technology:'dsl',downloadMbps:null,priceMonthly:p.monthlyUsd,
-      checkedOn:guide.verifiedOn,sourceUrl:guide.sourceUrl,terms:guide.terms,sourceType:'PROVIDER_PUBLISHED_OFFER',isDemo:false,isHistoricalExample:false}));
+      checkedOn:guide.verifiedOn,sourceUrl:guide.sourceUrl,terms:guide.terms,cardHeadline:p.cardHeadline,sourceType:'PROVIDER_PUBLISHED_OFFER',isDemo:false,isHistoricalExample:false}));
   });
   const programs = PARTNER_PROGRAMS.filter(p => p.brandId === brandId);
   const seenNames = new Set();
@@ -32,7 +32,7 @@ export function getProviderPlanExamples(brandId, state = "", technology = "") {
   const plans = [];
   // Fresh provider-published plans take precedence over October Internet4All snapshots.
   for (const program of programs) {
-    const published = getPublishedPartnerGuide(program.id, state);
+    const published = getPublishedPartnerGuide(program.id, state, '', {allowNationalExample: !state});
     if (!published) continue;
     for (const [index, p] of published.plans.entries()) {
       const price = dollars(p.monthlyUsd);
@@ -45,7 +45,8 @@ export function getProviderPlanExamples(brandId, state = "", technology = "") {
         technology:program.technology || p.technology || null, downloadMbps:p.downloadMbps, priceMonthly:price, checkedOn:p.verifiedOn || published.verifiedOn,
         sourceUrl:p.sourceUrl || published.sourceUrl, terms:p.terms || published.terms,
         marketSpecificPromotion:p.marketSpecificPromotion === true,
-        marketScope:p.marketScope || '',
+        marketScope:p.marketScope || (published.states.length ? `Select eligible addresses in ${published.states.join(', ')}` : ''),
+        availableStates:published.states.length ? [...published.states] : undefined, cardHeadline:p.cardHeadline, priceNote:p.priceNote,
         sourceType:"PROVIDER_PUBLISHED_OFFER", isDemo:false, isHistoricalExample:false });
     }
   }
@@ -99,6 +100,8 @@ export function getProviderPlanExamples(brandId, state = "", technology = "") {
       });
     }
   }
+  // National Kinetic profile also shows the separately verified copper product.
+  if (brandId === 'kinetic' && !state && !technology) plans.push(...getProviderPlanExamples(brandId, '', 'dsl'));
   // Standard current plan examples first; address-dependent promo examples next;
   // archived/historical plans last. Never auto-preselect a select-market promo.
   plans.sort((a,b) => Number(a.isHistoricalExample)-Number(b.isHistoricalExample) ||
@@ -157,6 +160,10 @@ export function providerPriceHeadline(plans) {
 /** Checkout is a request, not a live carrier quote. Prefer current priced tiers
  * within the already-authorized service scope. Never offer duplicate archive
  * rows alongside current prices; exclude dated examples from checkout. Retain original plan IDs and terms. */
+export function planMatchesRequestState(plan,state='') {
+  const st=String(state||'').trim().toUpperCase();
+  return Boolean(plan) && (!st || !plan.availableStates?.length || plan.availableStates.includes(st));
+}
 export function checkoutRequestPlans(localPlans=[],retailPlans=[]){
   // Prefer verified provider-published records over local snapshot rows for the same tier.
   const priced=p=>Number.isFinite(p.priceMonthly)&&p.priceMonthly>0;

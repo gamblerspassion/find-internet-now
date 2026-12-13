@@ -42,7 +42,7 @@ export function areaShoppingMeta(place,programs=[],state='',near=false){
 const STATE_PROGRAM_TECHNOLOGIES={
   't-mobile-fiber':['fiber'],frontier:['fiber','dsl'],kinetic:['fiber','dsl'],brightspeed:['fiber','dsl'],
   'att-fiber':['fiber'],'verizon-fios':['fiber'],xfinity:['fiber','cable'],optimum:['fiber','cable'],
-  't-mobile-home-internet':['fixed_wireless'],'att-internet-air':['fixed_wireless'],starlink:['satellite'],
+  't-mobile-home-internet':['fixed_wireless'],'att-internet-air':['fixed_wireless'],starlink:['satellite'],viasat:['satellite'],
 };
 export function stateShoppingMeta(place,state,brands=[]){
   const programs=brands.flatMap(b=>{

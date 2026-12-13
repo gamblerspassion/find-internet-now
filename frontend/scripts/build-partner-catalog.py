@@ -11,7 +11,7 @@ arch='NEW_NATIONAL_SITE_FOUNDATION_STEPS_1-5_2026-11-14/data/'
 with zipfile.ZipFile(src) as z:
   raw=json.loads(z.read(arch+'ROUTING_RANKED_PUBLIC.json'))
   history=list(csv.DictReader(io.StringIO(z.read(arch+'PRICE_EXAMPLES_RECHECK_REQUIRED.csv').decode('utf-8-sig'))))
-brand_by_name={'T-Mobile Fiber':'metronet','Frontier':'frontier','Kinetic':'kinetic','AT&T Fiber':'att','Brightspeed':'brightspeed','Verizon Fios':'verizon','Spectrum':'spectrum','Optimum':'optimum','Xfinity':'xfinity','T-Mobile Home Internet':'tmobile','AT&T Internet Air':'att','Starlink':'starlink','Verizon 5G Home':'verizon'}
+brand_by_name={'T-Mobile Fiber':'metronet','Frontier':'frontier','Kinetic':'kinetic','AT&T Fiber':'att','Brightspeed':'brightspeed','Verizon Fios':'verizon','Spectrum':'spectrum','Optimum':'optimum','Xfinity':'xfinity','T-Mobile Home Internet':'tmobile','AT&T Internet Air':'att','Starlink':'starlink','Verizon 5G Home':'verizon','Viasat':'viasat'}
 program_slug={'T-Mobile Fiber':'t-mobile-fiber','AT&T Fiber':'att-fiber','Verizon Fios':'verizon-fios','T-Mobile Home Internet':'t-mobile-home-internet','AT&T Internet Air':'att-internet-air','Verizon 5G Home':'verizon-5g-home'}
 # Customer-facing fields may contain a mixture of public price conditions and
 # internal sales-channel notes in the original research source. Never publish
@@ -57,6 +57,10 @@ for r in raw:
    'name':name,'rank':rank,'featuredInSearch':rank is not None and status not in ['NO_VERIFIED_CURRENT_UPSTREAM'],
    'checkout':{'type':'tracked_provider_handoff' if href else 'address_check_request','href':href},
    'priceExamples':prices})
+# Owner confirmed Viasat as a supported FIN partner on 2026-12-13.
+# Append without reordering existing programs; price evidence is maintained in the current guide.
+if not any(p['id']=='viasat' for p in programs):
+ programs.append({'id':'viasat','brandId':'viasat','name':'Viasat','rank':13,'featuredInSearch':True,'checkout':{'type':'address_check_request','href':None},'priceExamples':[]})
 # No hidden commission figures, upstream names, agent routing, internal conversion economics, or commercial contract text.
 obj={'schema':'fin-partner-programs-v1','sourceDate':'2026-11-14','priceHistoryDate':'2026-10-24 to 2026-10-26',
      'priceDisclaimer':'Previously published plan prices are examples, not live offers; enter your address to check current plans and terms.',
@@ -101,6 +105,7 @@ export function getProgramForCandidate(candidate, networks = [], brandId = null)
   if (["t-mobile-fiber","att-fiber","verizon-fios"].includes(program.id) && !tech.includes("fiber")) return null;
   if (["t-mobile-home-internet","att-internet-air","verizon-5g-home"].includes(program.id) && !tech.includes("fixed_wireless")) return null;
   if (["spectrum","xfinity"].includes(program.id) && !tech.some(t => t === "fiber" || t === "cable")) return null;
+  if (program.id === "viasat" && !tech.includes("satellite")) return null;
   return program;
 }
 export function getPublicCheckoutHref(program, candidate) {

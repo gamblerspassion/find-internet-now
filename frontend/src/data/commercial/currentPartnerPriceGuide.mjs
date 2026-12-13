@@ -4,6 +4,43 @@
  * City and ZIP cards use the same guide; no commissions enter public prices.
  */
 export const CURRENT_PARTNER_PRICE_GUIDE = {
+  "viasat": {
+    "programId": "viasat",
+    "verifiedOn": "2026-12-13",
+    "sourceUrl": "https://www.viasat.com/perspectives/satellite-internet/residential/plans-for-every-household/",
+    "sourceKind": "provider_public_website",
+    "terms": "Introductory price for the first 12 months for eligible new residential customers; $15/mo equipment lease extra; taxes, surcharges and possible activation fees apply. Standard professional installation advertised free. Confirm exact service address.",
+    "states": [],
+    "plans": [
+      {
+        "name": "Essentials",
+        "technology": "satellite",
+        "downloadMbps": null,
+        "monthlyUsd": 39.99,
+        "cardHeadline": "150 GB high-speed data",
+        "priceNote": "12-month intro rate · $15/mo equipment lease extra",
+        "terms": "Introductory price for the first 12 months for eligible new residential customers; $15/mo equipment lease extra; taxes, surcharges and possible activation fees apply. Standard professional installation advertised free. Confirm exact service address. Then $69.99/mo; 24-month agreement. Unlimited standard data after the high-speed allowance."
+      },
+      {
+        "name": "Unleashed",
+        "technology": "satellite",
+        "downloadMbps": null,
+        "monthlyUsd": 69.99,
+        "cardHeadline": "Unlimited high-speed data",
+        "priceNote": "12-month intro rate · $15/mo equipment lease extra",
+        "terms": "Introductory price for the first 12 months for eligible new residential customers; $15/mo equipment lease extra; taxes, surcharges and possible activation fees apply. Standard professional installation advertised free. Confirm exact service address. Then $99.99/mo; no long-term agreement. Network prioritization applies during congestion."
+      },
+      {
+        "name": "Unleashed Max",
+        "technology": "satellite",
+        "downloadMbps": null,
+        "monthlyUsd": 109.99,
+        "cardHeadline": "Priority unlimited high-speed data",
+        "priceNote": "12-month intro rate · $15/mo equipment lease extra",
+        "terms": "Introductory price for the first 12 months for eligible new residential customers; $15/mo equipment lease extra; taxes, surcharges and possible activation fees apply. Standard professional installation advertised free. Confirm exact service address. Then $179.99/mo; no long-term agreement. EasyCare included; network prioritization applies."
+      }
+    ]
+  },
   "t-mobile-fiber": {
     "programId": "t-mobile-fiber",
     "verifiedOn": "2026-11-23",
@@ -535,11 +572,11 @@ const KINETIC_STATE_SOURCES = new Set('AL AR FL GA IA KY MN MO MS NC NE NM NY OH
 /** Resolve the actual provider state price list for Kinetic rather than
  * reusing an Ohio page as the source for customers in other states.
  */
-export function getPublishedPartnerGuide(programId, state = '', technology = '') {
+export function getPublishedPartnerGuide(programId, state = '', technology = '', {allowNationalExample=false} = {}) {
   const guide = isCopper(technology) ? DSL_PARTNER_PRICE_GUIDE[programId] : CURRENT_PARTNER_PRICE_GUIDE[programId];
   if (!guide || !guide.plans.length) return null;
   const normalizedState = String(state || '').toUpperCase();
-  if (guide.states.length && !guide.states.includes(normalizedState)) return null;
+  if (guide.states.length && !guide.states.includes(normalizedState) && !(allowNationalExample && !normalizedState && programId==='kinetic')) return null;
   if (!isCopper(technology) && programId === 'kinetic' && KINETIC_STATE_SOURCES.has(normalizedState)) {
     return { ...guide, sourceUrl: `https://www.gokinetic.com/locations/${normalizedState.toLowerCase()}` };
   }
