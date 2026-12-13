@@ -37,6 +37,30 @@ const release=assertPublicationBuild();
 const origin=configuredDataOrigin(),inventory=publicDataInventory(data);
 const remoteAudit=await verifyRemoteRelease({origin,inventory});
 console.log('Verified immutable data release:',JSON.stringify(remoteAudit));
+// IndexNow's dynamic-route revision tracks source and verified public data, not a
+// timestamp or deploy ID. Shared material changes can affect the entire inventory.
+// This intentionally errs toward notifying potentially affected dynamic pages.
+if(process.env.CONTEXT==='production'){
+ const {createHash}=await import('node:crypto');
+ const h=createHash('sha256');
+ h.update('fin-indexnow-v1\0'+remoteAudit.source_sha256+'\0'+origin+'\0');
+ const walk=(dir)=>{
+  for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
+   const p=path.join(dir,e.name);
+   if(e.isDirectory())walk(p);
+   else if(e.isFile()&&/\.(?:js|jsx|mjs|cjs|ts|tsx|json|md|mdx)$/i.test(e.name)&&!/\.(?:test|spec)\./i.test(e.name)){
+    h.update(path.relative(root,p).split(path.sep).join('/')+'\0');
+    h.update(createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'\n');
+   }
+  }
+ };
+ walk(path.join(root,'src'));
+ for(const f of ['scripts/ssr-function-entry.mjs','scripts/build-render-function.mjs','scripts/production-publication-plan.mjs']){
+  h.update(f+'\0'+createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')+'\n');
+ }
+ fs.writeFileSync(path.join(root,'.indexnow-content-revision'),h.digest('hex'));
+}
+
 fs.renameSync(data,temp);
 try{exec('npm',['run','build:spa']);}
 finally{fs.renameSync(temp,data);}
