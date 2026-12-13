@@ -1,1 +1,9 @@
-{"name":"netlify-plugin-indexnow","version":"1.0.0","type":"commonjs","main":"index.js"}
+{
+  "name": "netlify-plugin-indexnow",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "index.js",
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  }
+}
