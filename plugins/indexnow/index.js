@@ -105,10 +105,10 @@ async function onSuccess({utils}){
    await verifyLive(m);
    await saveLedger(m.deployId,prior,'submitting',previous?.deployId,urls);
    posting=true;
-   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host,key,keyLocation:keyURL(),urlList:urls}),signal:AbortSignal.timeout(30000)});
+   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host,key,urlList:urls}),signal:AbortSignal.timeout(30000)});
    if(![200,202].includes(r.status)){
     posting=false;await saveLedger(m.deployId,prior,'retryable',previous?.deployId);
-    throw Error('HTTP '+r.status+' after '+accepted+' URLs received; stopped')
+    throw Error('HTTP '+r.status+' after '+accepted+' URLs received; stopped. '+(await r.text()).slice(0,1000))
    }
    for(const u of urls){if(Object.hasOwn(current,u))prior[u]=current[u];else delete prior[u]}
    await saveLedger(m.deployId,prior,'ready',previous?.deployId);
