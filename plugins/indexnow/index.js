@@ -4,59 +4,100 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {collect,diff,batches,hash}=require('./core.cjs');
 const origin='https://'+host;
-const ledger='.indexnow-submission-state.json';
 const prod=()=>process.env.CONTEXT==='production'&&process.env.NETLIFY==='true'&&process.env.SITE_ID===siteId;
-const get=(url)=>fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
+const markerFile='indexnow-release.txt', stateKey='accepted-urls-v1';
+const get=url=>fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
+const markerURL=()=>origin+'/'+markerFile;
+const keyURL=()=>origin+'/'+key+'.txt';
 const log=s=>console.log('[IndexNow] '+s);
-let ready=false,prior={},current={},marker='';
+let prepared=null;
+const isId=s=>typeof s==='string'&&/^[a-f0-9]{24}$/i.test(s);
+function validateMarker(m){if(!m||m.host!==host||m.version!==1||!isId(m.deployId))throw Error('Invalid deployment marker');return m}
+function validateState(s){if(!s||s.version!==1||s.host!==host||!s.urls||Array.isArray(s.urls)||typeof s.urls!=='object')throw Error('Missing or invalid accepted-URL ledger');for(const [url,digest] of Object.entries(s.urls)){const u=new URL(url);if(u.origin!==origin||u.search||u.hash||typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest))throw Error('Invalid ledger entry')}return s}
+async function store(id){const {getDeployStore}=await import('@netlify/blobs');return getDeployStore({name:'indexnow-receipts',deployID:id,consistency:'strong'})}
+async function readPrevious(){
+ const r=await get(markerURL());
+ if(r.ok){const body=await r.text();try{return validateMarker(JSON.parse(body))}catch(e){if(!/text\/html/i.test(r.headers.get('content-type')||''))throw Error('Unrecognized existing IndexNow marker: '+e.message)}}
+ else if(![404,410].includes(r.status))throw Error('Prior marker HTTP '+r.status);
+ const k=await get(keyURL());
+ if(k.ok){if((await k.text()).trim()===key)throw Error('Public key exists without deployment ledger; recover state before submitting')}
+ else if(![404,410].includes(k.status))throw Error('Prior key HTTP '+k.status);
+ return null;
+}
+async function readLedger(id){return validateState(await (await store(id)).get(stateKey,{type:'json',consistency:'strong'}))}
+async function saveLedger(id,urls,status,previousId){await (await store(id)).setJSON(stateKey,{version:1,host,urls,status,previousId:previousId??null})}
+async function verifyLive(m){const [k,r]=await Promise.all([get(keyURL()),get(markerURL()+'?deploy='+m.deployId)]);if(!k.ok||!r.ok||(await k.text()).trim()!==key)throw Error('Public key or marker is unavailable');const live=validateMarker(JSON.parse(await r.text()));if(live.deployId!==m.deployId)throw Error('A different deployment is now live')}
 async function onPostBuild({constants,utils}){
  if(!prod())return;
- ready=false;
+ prepared=null;
  const root=path.resolve(constants.PUBLISH_DIR);
+ let previous=null;
  try{
-  const restored=await utils.cache.restore(ledger);
-  if(restored&&fs.existsSync(ledger)){
-   const s=JSON.parse(fs.readFileSync(ledger,'utf8'));
-   if(s.host!==host||s.version!==1||!s.urls||typeof s.urls!=='object'||Array.isArray(s.urls))throw Error('Invalid submission ledger');
-   prior=s.urls;
-  }else{
-   const r=await get(origin+'/'+key+'.txt');
-   if(r.ok){
-    const body=await r.text();
-    if(body.trim()===key){fs.writeFileSync(path.join(root,key+'.txt'),key);throw Error('Public key exists but submission ledger is missing; restore accepted ledger before submitting')}
-    if(!/text\/html/i.test(r.headers.get('content-type')||''))throw Error('Unexpected key response');
-   }else if(![404,410].includes(r.status))throw Error('Cannot check key: HTTP '+r.status);
-   prior={};
-  }
+  if(!isId(process.env.DEPLOY_ID))throw Error('Missing Netlify deployment identity');
+  previous=await readPrevious();
+  let prior={};
+  if(previous){const state=await readLedger(previous.deployId);if(state.status==='submitting')throw Error('Prior submission still in progress or interrupted; reconcile its receipt before another run');prior=state.urls}
   const manualPath=path.resolve('indexnow-changes.json');
   const manual=fs.existsSync(manualPath)?JSON.parse(fs.readFileSync(manualPath,'utf8')):{};
-  current=collect(root,origin,manual);
+  // FIN publishes on-demand HTML. Use the stable material-data and renderer fingerprint,
+  // generated during its build, rather than the deploy timestamp.
+  let dynamicRevision='';
+  if(host==='findinternetnow.com'){
+   dynamicRevision=fs.readFileSync(path.resolve('frontend/.indexnow-content-revision'),'utf8').trim();
+   if(!/^[a-f0-9]{64}$/.test(dynamicRevision))throw Error('Missing FIN material content revision');
+  }
+  const current=collect(root,origin,manual,dynamicRevision);
   const count=Object.keys(prior).length;
   if(count&&Object.keys(prior).filter(u=>!(u in current)).length/count>0.25)throw Error('Over 25% of previously submitted URLs removed; review before notifying');
-  if(!process.env.DEPLOY_ID)throw Error('Missing deploy identity');
-  marker=hash(JSON.stringify([process.env.DEPLOY_ID,current]));
+  const m={version:1,host,deployId:process.env.DEPLOY_ID};
+  // A deploy-specific store persists independently of Netlify's disposable build cache.
+  // Initialize the accepted ledger before the public marker can point at this deployment.
+  await saveLedger(m.deployId,prior,'prepared',previous?.deployId);
   fs.writeFileSync(path.join(root,key+'.txt'),key);
-  fs.writeFileSync(path.join(root,'indexnow-release.txt'),marker);
-  ready=true;log('Prepared '+Object.keys(current).length+' canonical sitemap URLs');
- }catch(e){log('Preparation skipped: '+e.message);utils.status.show({title:'IndexNow not prepared',summary:e.message})}
+  fs.writeFileSync(path.join(root,markerFile),JSON.stringify(m));
+  prepared={m,current,previous,prior};log('Prepared '+Object.keys(current).length+' canonical sitemap URLs');
+ }catch(e){
+  // Preserve a known previous marker during a skipped notification; later deploys can
+  // still recover the last accepted URL set. Do not allow unknown state to cause a
+  // blind repeat initial submission.
+  if(previous){fs.writeFileSync(path.join(root,key+'.txt'),key);fs.writeFileSync(path.join(root,markerFile),JSON.stringify(previous));}
+  else{
+   log('Cannot safely establish initial/previous submission state: '+e.message);
+   return utils.build.failBuild('IndexNow state preservation check failed: '+e.message);
+  }
+  log('Preparation skipped: '+e.message);utils.status.show({title:'IndexNow not prepared',summary:e.message});
+ }
 }
 async function onSuccess({utils}){
- if(!prod()||!ready)return;
+ if(!prod()||!prepared)return;
+ const {m,current,previous}=prepared;
+ let prior={...prepared.prior},accepted=0,posting=false;
  try{
-  const [k,m]=await Promise.all([get(origin+'/'+key+'.txt'),get(origin+'/indexnow-release.txt?deploy='+marker)]);
-  if(!k.ok||!m.ok||(await k.text()).trim()!==key||(await m.text()).trim()!==marker)throw Error('Production key or deployment marker not verified; no URLs submitted');
+  await verifyLive(m);
+  if(previous){const old=await readLedger(previous.deployId);if(old.status==='submitting')throw Error('Previous submission still active; no new notifications sent');prior={...old.urls}}
   const pending=diff(prior,current);
-  const save=async()=>{fs.writeFileSync(ledger,JSON.stringify({version:1,host,urls:prior}));if(!await utils.cache.save(ledger))throw Error('Could not cache submission ledger')};
-  await save();
-  let accepted=0;
+  await saveLedger(m.deployId,prior,'ready',previous?.deployId);
   for(const urls of batches(pending)){
-   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host,key,keyLocation:origin+'/'+key+'.txt',urlList:urls}),signal:AbortSignal.timeout(30000)});
-   if(![200,202].includes(r.status))throw Error('HTTP '+r.status+' after '+accepted+' URLs received; stopped');
+   await verifyLive(m);
+   await saveLedger(m.deployId,prior,'submitting',previous?.deployId);
+   posting=true;
+   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host,key,keyLocation:keyURL(),urlList:urls}),signal:AbortSignal.timeout(30000)});
+   if(![200,202].includes(r.status)){
+    posting=false;await saveLedger(m.deployId,prior,'retryable',previous?.deployId);
+    throw Error('HTTP '+r.status+' after '+accepted+' URLs received; stopped')
+   }
    for(const u of urls){if(Object.hasOwn(current,u))prior[u]=current[u];else delete prior[u]}
-   accepted+=urls.length;log('HTTP '+r.status+' for '+urls.length+' URLs (receipt only)');
-   await save();
+   await saveLedger(m.deployId,prior,'ready',previous?.deployId);
+   posting=false;accepted+=urls.length;log('HTTP '+r.status+' for '+urls.length+' URLs (receipt only)');
   }
+  await saveLedger(m.deployId,prior,'complete',previous?.deployId);
   utils.status.show({title:'IndexNow',summary:accepted+' URLs notified; '+Object.keys(current).length+' current sitemap URLs'});
- }catch(e){log('Submission incomplete: '+e.message);utils.status.show({title:'IndexNow incomplete',summary:e.message})}
+ }catch(e){
+  // If a request timed out or its receipt could not be persisted, its acceptance
+  // is unknown. Keep submitting status for manual reconciliation rather than
+  // automatically repeating the same batch.
+  log('Submission incomplete: '+e.message+(posting?' (receipt uncertain; reconcile before retry)':''));
+  utils.status.show({title:'IndexNow incomplete',summary:e.message});
+ }
 }
 module.exports={onPostBuild,onSuccess};
