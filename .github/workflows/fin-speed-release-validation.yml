@@ -1,11 +1,11 @@
 name: FIN legacy analytics removal release validation
 on:
   push:
-    branches: [fin-speed-release-2026-12-06]
+    branches: [fin-speed-release-2026-12-06, fin-kinetic-viasat-completion-2026-12-13]
 permissions:
   contents: read
 concurrency:
-  group: fin-speed-release-validation
+  group: fin-speed-release-validation-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
