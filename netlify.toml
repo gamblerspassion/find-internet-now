@@ -1,3 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
   command = "npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund && npm --prefix frontend run build:national"
   publish = "frontend/build"
@@ -16,3 +17,7 @@
 # Branch previews and development retain the staging noindex posture.
 [context.production.environment]
   REACT_APP_SEO_INDEX_MODE = "public"
+
+# IndexNow submits only after successful production publication.
+[[plugins]]
+  package = "./plugins/indexnow"
