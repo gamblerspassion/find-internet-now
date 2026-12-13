@@ -2,7 +2,7 @@ import { siteConfig, joinUrl } from "../../config/site";
 import { getJsonOrNull } from "../client/http";
 import {retryData} from "../client/retryData.mjs";
 import { isZip } from "../schemas/guards";
-import { mergeZipCommercialCandidates, expandXfinityFootprint } from "../commercial/allSpeedMarketPolicy.mjs";
+import { mergeZipCommercialCandidates, expandXfinityFootprint, expandViasatFootprint } from "../commercial/allSpeedMarketPolicy.mjs";
 
 /**
  * These are FCC/ZIP signals with current owner turf authorization applied.
@@ -43,5 +43,5 @@ export async function getCommercialCandidates(zip: string, market?: any): Promis
   const change = delta?.schema === 'fin-all-speed-zip-overlay-v1' ? delta.markets?.[zip] : null;
   const state = String(row?.state || change?.state || market?.state || "");
   const direct = market?.zip === zip && market?.state === state && market?.dataStatus === 'DIRECT' && !market.isFixture ? market.networks || [] : [];
-  return { state, city: String(row?.city || change?.city || market?.city || ""), candidates: expandXfinityFootprint(mergeZipCommercialCandidates(candidates, change, state), direct) as CommercialCandidate[] };
+  return { state, city: String(row?.city || change?.city || market?.city || ""), candidates: expandViasatFootprint(expandXfinityFootprint(mergeZipCommercialCandidates(candidates, change, state), direct), direct) as CommercialCandidate[] };
 }

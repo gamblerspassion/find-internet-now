@@ -76,7 +76,7 @@ export const loaders = {
     // Homepage content does not use the national ZIP search index. Load it on search only.
     const [profiles, articles] = await Promise.all([listConsumerBrandProfiles(), listResearchArticles()]);
     const allProviders = profiles.map(scopeSpectrumProfile);
-    const preferred = ["metronet", "frontier", "kinetic", "att", "brightspeed", "verizon", "optimum", "xfinity", "starlink", "tmobile", "hughesnet"];
+    const preferred = ["metronet", "frontier", "kinetic", "att", "brightspeed", "verizon", "viasat", "optimum", "xfinity", "starlink", "tmobile", "hughesnet"];
     const heroProviders = preferred.map((id) => allProviders.find((p) => p.id === id)).filter(Boolean);
     const others = allProviders.filter((p) => p.logoUrl && !preferred.includes(p.id) && (p.marketZipCount ?? 0) > 0)
       .sort((a,b) => (b.marketZipCount ?? 0) - (a.marketZipCount ?? 0));
@@ -154,7 +154,7 @@ export const loaders = {
     const eligibleAlternativeBrandIds=Object.entries(cityIndex?.cities?.[slug]?.brands||{})
       .filter(([id,r])=>id!==brand && isProviderCityIndexEligible(scopeProviderCityRecord(r)))
       .map(([id])=>id);
-    const evidence = brand==='xfinity' ? (await loadLocalShopping(record.reported_zips||[],String(st).toUpperCase(),partnerCityEvidence)).partnerCityEvidence : partnerCityEvidence;
+    const evidence = ['xfinity','viasat'].includes(brand) ? (await loadLocalShopping(record.reported_zips||[],String(st).toUpperCase(),partnerCityEvidence)).partnerCityEvidence : partnerCityEvidence;
     return { record:scoped, brand: info || null, profile: profile || null, eligibleAlternativeBrandIds,
       partnerCityPrograms: scopePartnerCityEvidence(evidence,st,slug)[brand] || [] };
   } }),

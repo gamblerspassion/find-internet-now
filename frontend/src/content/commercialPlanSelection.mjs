@@ -2,7 +2,7 @@ import {PARTNER_PROGRAMS} from '../data/commercial/partnerCatalog.mjs';
 import {getProviderPlanExamples} from './providerPlans.mjs';
 import {CONTRACT_EVIDENCE,BUNDLE_EVIDENCE,DEAL_EVIDENCE,ADDITIONAL_FIBER_EVIDENCE} from './commercialOfferEvidence.mjs';
 export const isCurrentShoppingPlan = p => Boolean(p && !p.isHistoricalExample && !p.marketSpecificPromotion && !p.isDemo && Number.isFinite(p.priceMonthly) && p.priceMonthly>0 && p.checkedOn && p.sourceType);
-const serviceTypes={'t-mobile-fiber':'fiber',frontier:'fiber',kinetic:'fiber','att-fiber':'fiber',brightspeed:'fiber','verizon-fios':'fiber',spectrum:'cable-or-fiber',optimum:'cable-or-fiber',xfinity:'cable-or-fiber','t-mobile-home-internet':'fixed_wireless','att-internet-air':'fixed_wireless',starlink:'satellite','verizon-5g-home':'fixed_wireless'};
+const serviceTypes={'t-mobile-fiber':'fiber',frontier:'fiber',kinetic:'fiber','att-fiber':'fiber',brightspeed:'fiber','verizon-fios':'fiber',spectrum:'cable-or-fiber',optimum:'cable-or-fiber',xfinity:'cable-or-fiber','t-mobile-home-internet':'fixed_wireless','att-internet-air':'fixed_wireless',starlink:'satellite',viasat:'satellite','verizon-5g-home':'fixed_wireless'};
 export const connectionLabel = t => ({fiber:'Fiber internet','cable-or-fiber':'Cable or fiber internet',fixed_wireless:'Wireless home internet',satellite:'Satellite internet'}[t]||'Home internet');
 const programs=PARTNER_PROGRAMS.filter(p=>p.featuredInSearch),byId=new Map(programs.map(p=>[p.id,p]));
 // A provider's archived, partner-approved rate is not a freshly verified national offer.

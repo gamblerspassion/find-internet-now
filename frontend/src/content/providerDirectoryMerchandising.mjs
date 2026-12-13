@@ -9,7 +9,7 @@ export function featuredDirectoryProviders(providers = []) {
     if (!program.brandId || !program.checkout) continue;
     // Search-featured programs are ordered first; other supported brands remain
     // eligible for the directory, without implying they are featured in search.
-    const rank = program.featuredInSearch && Number.isInteger(program.rank)
+    const rank = program.featuredInSearch && Number.isFinite(program.rank)
       ? program.rank : 1000;
     brandRank.set(program.brandId, Math.min(brandRank.get(program.brandId) ?? Infinity, rank));
   }

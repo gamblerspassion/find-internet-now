@@ -58,9 +58,9 @@ for r in raw:
    'checkout':{'type':'tracked_provider_handoff' if href else 'address_check_request','href':href},
    'priceExamples':prices})
 # Owner confirmed Viasat as a supported FIN partner on 2026-12-13.
-# Append without reordering existing programs; price evidence is maintained in the current guide.
-if not any(p['id']=='viasat' for p in programs):
- programs.append({'id':'viasat','brandId':'viasat','name':'Viasat','rank':13,'featuredInSearch':True,'checkout':{'type':'address_check_request','href':None},'priceExamples':[]})
+# Owner priority: insert Viasat immediately above Optimum without changing existing ranks.
+programs=[p for p in programs if p['id']!='viasat']
+programs.insert(next(i for i,p in enumerate(programs) if p['id']=='optimum'),{'id':'viasat','brandId':'viasat','name':'Viasat','rank':7.5,'featuredInSearch':True,'checkout':{'type':'address_check_request','href':None},'priceExamples':[]})
 # No hidden commission figures, upstream names, agent routing, internal conversion economics, or commercial contract text.
 obj={'schema':'fin-partner-programs-v1','sourceDate':'2026-11-14','priceHistoryDate':'2026-10-24 to 2026-10-26',
      'priceDisclaimer':'Previously published plan prices are examples, not live offers; enter your address to check current plans and terms.',

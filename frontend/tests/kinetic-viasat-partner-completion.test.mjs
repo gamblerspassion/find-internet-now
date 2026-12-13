@@ -27,3 +27,21 @@ test('Viasat uses the three current provider rates, with request-only checkout a
  assert.equal(getProgramForCandidate({provider:'Viasat',provider_id:'viasat'},[{providerId:'viasat',technology:'satellite'}],'viasat').id,'viasat');
  assert.ok(!PARTNER_PROGRAMS.some(p=>['altafiber','hughesnet'].includes(p.brandId)));
 });
+
+import {expandViasatFootprint} from '../src/data/commercial/allSpeedMarketPolicy.mjs';
+import {readLocalShoppingIndex} from '../src/content/localShoppingIndex.mjs';
+import {selectCityPartnerPrograms} from '../src/content/cityPartnerPrograms.mjs';
+import {featuredDirectoryProviders} from '../src/content/providerDirectoryMerchandising.mjs';
+test('Viasat becomes an address-request partner from positive satellite evidence only',()=>{
+ const optimum={provider:'Optimum',provider_id:'optimum',technology:'cable',address_qualified:false,status:'area_candidate'};
+ const net={providerId:'viasat',technology:'satellite',reportedCoveragePct:99};
+ const result=expandViasatFootprint([optimum],[net]);
+ assert.deepEqual(result.map(x=>x.provider),['Viasat','Optimum']);
+ assert.equal(result[0].address_qualified,false);assert.equal(result[0].order_href,null);
+ assert.deepEqual(expandViasatFootprint(result,[net]),result);
+ for(const n of [{...net,reportedCoveragePct:0},{...net,technology:'cable'},{...net,providerId:'hughesnet'}])assert.deepEqual(expandViasatFootprint([optimum],[n]),[optimum]);
+ const review={...result[0],status:'territory_review_required'};assert.deepEqual(expandViasatFootprint([review],[net]),[review]);
+ const compact=readLocalShoppingIndex({schema:'fin.local-shopping.v1',state:'TX',zips:{'75001':{n:[['viasat','viasat','Viasat','satellite',100,99],['optimum','optimum','Optimum','cable',1000,90]],p:[['Optimum','cable',8,'area_candidate',null]]}}},['75001'],'TX');
+ assert.deepEqual(selectCityPartnerPrograms(compact.partnerCityEvidence,['75001'],'TX',compact.localNetworkRows).map(x=>x.id),['viasat','optimum']);
+ assert.deepEqual(featuredDirectoryProviders([{profileId:'optimum',name:'Optimum'},{profileId:'viasat',name:'Viasat'}]).map(x=>x.profileId),['viasat','optimum']);
+});

@@ -88,3 +88,16 @@ export function mergeCityCommercialEvidence(base = {}, update = {}, state = '') 
   }
   return output;
 }
+
+/** Promote Viasat only on positive, direct satellite evidence for its own identity. */
+export function expandViasatFootprint(candidates = [], networks = []) {
+  const program = getProgramById('viasat');
+  if (!program?.featuredInSearch) return candidates;
+  const positive = n => typeof n === 'number' && Number.isFinite(n) && n > 0;
+  const found = networks.some(n => (n.providerId ?? n.id) === program.brandId && commercialTechnology(n.technology) === 'satellite' && (positive(n.reportedCoveragePct ?? n.reach) || positive(n.locationCount)));
+  if (!found) return candidates;
+  const prior = candidates.find(c => getProgramByName(c.provider)?.id === program.id);
+  if (prior?.status === 'territory_review_required') return candidates;
+  const added = { provider:program.name, provider_id:program.brandId, technology:'satellite', rank:program.rank, status:'area_candidate', address_qualified:false, order_href:null, source_basis:'Owner-authorized Viasat partner; positive direct FCC satellite area evidence; address request only' };
+  return [...candidates.filter(c => getProgramByName(c.provider)?.id !== program.id),added].sort((a,b)=>candidateRank(getProgramByName(a.provider),a)-candidateRank(getProgramByName(b.provider),b));
+}

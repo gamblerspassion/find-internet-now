@@ -7,9 +7,9 @@ import { PARTNER_PROGRAMS, getProgramForBrand, getProgramForCandidate, getPublic
 const cwd = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const getCandidate = (zip, name) => JSON.parse(fs.readFileSync(path.join(cwd, 'public/data/commercial-candidates',zip.slice(0,3)+'.json'))).markets[zip]?.candidates?.find(x=>x.provider===name);
 
-test('owner program sequence uses the 12 named priorities, not generic FCC ranking',()=>{
+test('owner program sequence uses the owner-approved priorities, not generic FCC ranking',()=>{
  const names=PARTNER_PROGRAMS.filter(x=>x.rank).sort((a,b)=>a.rank-b.rank).map(x=>x.name);
- assert.deepEqual(names.slice(0,9),['T-Mobile Fiber','Frontier','Kinetic','AT&T Fiber','Brightspeed','Verizon Fios','Spectrum','Optimum','Xfinity']);
+ assert.deepEqual(names.slice(0,10),['T-Mobile Fiber','Frontier','Kinetic','AT&T Fiber','Brightspeed','Verizon Fios','Spectrum','Viasat','Optimum','Xfinity']);
  assert.equal(new Set(PARTNER_PROGRAMS.map(x=>x.id)).size,PARTNER_PROGRAMS.length);
  assert.equal(PARTNER_PROGRAMS.find(x=>x.name==='T-Mobile Home Internet').featuredInSearch,true);
  assert.equal(partnerBrandRank('altafiber'),1000);

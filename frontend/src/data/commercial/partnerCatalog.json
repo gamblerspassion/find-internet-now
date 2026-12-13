@@ -436,6 +436,18 @@
       ]
     },
     {
+      "id": "viasat",
+      "brandId": "viasat",
+      "name": "Viasat",
+      "rank": 7.5,
+      "featuredInSearch": true,
+      "checkout": {
+        "type": "address_check_request",
+        "href": null
+      },
+      "priceExamples": []
+    },
+    {
       "id": "optimum",
       "brandId": "optimum",
       "name": "Optimum",
@@ -630,18 +642,6 @@
           "status": "historical_price_example_not_orderable"
         }
       ]
-    },
-    {
-      "id": "viasat",
-      "brandId": "viasat",
-      "name": "Viasat",
-      "rank": 13,
-      "featuredInSearch": true,
-      "checkout": {
-        "type": "address_check_request",
-        "href": null
-      },
-      "priceExamples": []
     }
   ]
 }
