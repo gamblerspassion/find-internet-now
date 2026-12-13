@@ -6,7 +6,7 @@ const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);/gi,x=>({'&
 const field=(s,k)=>{const m=s.match(new RegExp('<'+k+'\\b[^>]*>([\\s\\S]*?)</'+k+'>','i'));return m?decode(m[1].trim()):''};
 function canonical(s,origin){const u=new URL(s);if(u.origin!==origin||u.username||u.password||u.search||u.hash)throw Error('Unexpected sitemap URL: '+s);return u.href}
 function safePath(root,url){const p=path.resolve(root,'.'+decodeURIComponent(new URL(url).pathname));if(p!==root&&!p.startsWith(root+path.sep))throw Error('Unsafe path');return p}
-function collect(root,origin,manual={}){
+function collect(root,origin,manual={},dynamicRevision=''){
  root=path.resolve(root);const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');
  const roots=[...robots.matchAll(/^\s*Sitemap:\s*(\S+)\s*$/gim)].map(m=>canonical(m[1],origin));
  if(!roots.length)throw Error('No public sitemap in robots.txt');
@@ -16,18 +16,19 @@ function collect(root,origin,manual={}){
   if(!/<urlset\b/i.test(xml))throw Error('Invalid sitemap XML '+url);
   for(const m of xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)){
    const loc=canonical(field(m[1],'loc'),origin);if(rows.has(loc))throw Error('Duplicate canonical '+loc);
-   const p=safePath(root,loc), candidates=[path.join(p,'index.html'),p+'.html'];
+   const p=safePath(root,loc), candidates=[path.join(p,'index.html'),p+'.html',p];
    const htmlFile=candidates.find(x=>fs.existsSync(x)&&fs.statSync(x).isFile());
    let digest='';
    if(htmlFile){const html=fs.readFileSync(htmlFile,'utf8');
     // Ignore asset hashes and non-content script/style changes. SPA shells are not actual documents.
     if(/<h1(?:\s|>)/i.test(html)){
-     const stable=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<link\b[^>]*>/gi,'').replace(/\s+/g,' ');
+     const stable=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,tag=>/type\s*=\s*['"]application\/ld\+json['"]/i.test(tag)?tag:'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<link\b[^>]*>/gi,tag=>/rel\s*=\s*['"]canonical['"]/i.test(tag)?tag:'').replace(/\s+/g,' ');
      digest=hash(stable)
     }
    }
    const lastmod=field(m[1],'lastmod');const explicit=manual[loc]??manual[new URL(loc).pathname]??'';
-   rows.set(loc,hash(JSON.stringify([digest,lastmod,explicit])));
+   if(!digest&&!dynamicRevision)throw Error('Missing indexable static HTML: '+loc);
+   rows.set(loc,hash(JSON.stringify([digest||dynamicRevision,lastmod,explicit])));
   }
  }
  for(const u of roots)visit(u);if(!rows.size)throw Error('No indexable sitemap URLs');
