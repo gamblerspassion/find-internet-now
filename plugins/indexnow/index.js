@@ -14,7 +14,7 @@ const planKey='submission-plan-v1';
 const isId=s=>typeof s==='string'&&/^[a-f0-9]{24}$/i.test(s);
 function validateMarker(m){if(!m||m.host!==host||m.version!==1||!isId(m.deployId))throw Error('Invalid deployment marker');return m}
 function validateState(s){if(!s||s.version!==1||s.host!==host||!s.urls||Array.isArray(s.urls)||typeof s.urls!=='object')throw Error('Missing or invalid accepted-URL ledger');for(const [url,digest] of Object.entries(s.urls)){const u=new URL(url);if(u.origin!==origin||u.search||u.hash||typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest))throw Error('Invalid ledger entry')}return s}
-async function store(id){const {getDeployStore}=await import('@netlify/blobs');return getDeployStore({name:'indexnow-receipts',deployID:id,consistency:'strong'})}
+async function store(id){const {getDeployStore}=await import('@netlify/blobs');return getDeployStore({name:'indexnow-receipts',deployID:id,region:'us-east-2',consistency:'strong',...(process.env.INDEXNOW_RECOVERY==='true'?{siteID:siteId,token:process.env.NETLIFY_AUTH_TOKEN}:{})})}
 async function readPrevious(){
  const r=await get(markerURL());
  if(r.ok){const body=await r.text();try{return validateMarker(JSON.parse(body))}catch(e){if(!/text\/html/i.test(r.headers.get('content-type')||''))throw Error('Unrecognized existing IndexNow marker: '+e.message)}}
