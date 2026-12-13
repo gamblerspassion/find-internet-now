@@ -11,6 +11,7 @@ import {assertPublicationBuild} from './check-phase7-publication.mjs';
 import {releaseCrawlerFiles} from './publication-release.mjs';
 import {clearGeneratedGuard,installHosting} from './install-static-hosting.mjs';
 import {configuredDataOrigin,publicDataInventory,verifyRemoteRelease} from './public-data-release-identity.mjs';
+import {routeRevisions} from './indexnow-route-revisions.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 clearGeneratedGuard();
@@ -43,7 +44,7 @@ console.log('Verified immutable data release:',JSON.stringify(remoteAudit));
 if(process.env.CONTEXT==='production'){
  const {createHash}=await import('node:crypto');
  const h=createHash('sha256');
- h.update('fin-indexnow-v1\0'+remoteAudit.source_sha256+'\0'+origin+'\0');
+ h.update('fin-indexnow-v2\0'+origin+'\0');
  const walk=(dir)=>{
   for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
    const p=path.join(dir,e.name);
@@ -58,7 +59,9 @@ if(process.env.CONTEXT==='production'){
  for(const f of ['scripts/ssr-function-entry.mjs','scripts/build-render-function.mjs','scripts/production-publication-plan.mjs']){
   h.update(f+'\0'+createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')+'\n');
  }
- fs.writeFileSync(path.join(root,'.indexnow-content-revision'),h.digest('hex'));
+ const zipStates=new Map(JSON.parse(fs.readFileSync(path.join(data,'lookup/locations.json'),'utf8')).zips.map(r=>[r.zip,r.state]));
+ const revisions=routeRevisions({paths:release.paths,records:inventory.records,sourceRevision:h.digest('hex'),zipStates});
+ fs.writeFileSync(path.join(root,'.indexnow-content-revision'),JSON.stringify(revisions));
 }
 
 fs.renameSync(data,temp);
