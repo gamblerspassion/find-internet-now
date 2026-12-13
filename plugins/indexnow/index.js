@@ -10,7 +10,7 @@ const get=url=>fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.t
 const markerURL=()=>origin+'/'+markerFile;
 const keyURL=()=>origin+'/'+key+'.txt';
 const log=s=>console.log('[IndexNow] '+s);
-let prepared=null;
+const planKey='submission-plan-v1';
 const isId=s=>typeof s==='string'&&/^[a-f0-9]{24}$/i.test(s);
 function validateMarker(m){if(!m||m.host!==host||m.version!==1||!isId(m.deployId))throw Error('Invalid deployment marker');return m}
 function validateState(s){if(!s||s.version!==1||s.host!==host||!s.urls||Array.isArray(s.urls)||typeof s.urls!=='object')throw Error('Missing or invalid accepted-URL ledger');for(const [url,digest] of Object.entries(s.urls)){const u=new URL(url);if(u.origin!==origin||u.search||u.hash||typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest))throw Error('Invalid ledger entry')}return s}
@@ -25,11 +25,10 @@ async function readPrevious(){
  return null;
 }
 async function readLedger(id){return validateState(await (await store(id)).get(stateKey,{type:'json',consistency:'strong'}))}
-async function saveLedger(id,urls,status,previousId){await (await store(id)).setJSON(stateKey,{version:1,host,urls,status,previousId:previousId??null})}
+async function saveLedger(id,urls,status,previousId,pendingBatch=[]){await (await store(id)).setJSON(stateKey,{version:1,host,urls,status,previousId:previousId??null,pendingBatch})}
 async function verifyLive(m){const [k,r]=await Promise.all([get(keyURL()),get(markerURL()+'?deploy='+m.deployId)]);if(!k.ok||!r.ok||(await k.text()).trim()!==key)throw Error('Public key or marker is unavailable');const live=validateMarker(JSON.parse(await r.text()));if(live.deployId!==m.deployId)throw Error('A different deployment is now live')}
 async function onPostBuild({constants,utils}){
  if(!prod())return;
- prepared=null;
  const root=path.resolve(constants.PUBLISH_DIR);
  let previous=null;
  try{
@@ -53,9 +52,10 @@ async function onPostBuild({constants,utils}){
   // A deploy-specific store persists independently of Netlify's disposable build cache.
   // Initialize the accepted ledger before the public marker can point at this deployment.
   await saveLedger(m.deployId,prior,'prepared',previous?.deployId);
+  await (await store(m.deployId)).setJSON(planKey,{version:1,host,m,current,previous});
   fs.writeFileSync(path.join(root,key+'.txt'),key);
   fs.writeFileSync(path.join(root,markerFile),JSON.stringify(m));
-  prepared={m,current,previous,prior};log('Prepared '+Object.keys(current).length+' canonical sitemap URLs');
+  log('Prepared '+Object.keys(current).length+' canonical sitemap URLs');
  }catch(e){
   // Preserve a known previous marker during a skipped notification; later deploys can
   // still recover the last accepted URL set. Do not allow unknown state to cause a
@@ -69,17 +69,32 @@ async function onPostBuild({constants,utils}){
  }
 }
 async function onSuccess({utils}){
- if(!prod()||!prepared)return;
- const {m,current,previous}=prepared;
- let prior={...prepared.prior},accepted=0,posting=false;
+ if(!prod())return;
+ let accepted=0,posting=false;
  try{
+  const id=process.env.DEPLOY_ID;
+  if(!isId(id))throw Error('Missing deployment ID');
+  const plan=await (await store(id)).get(planKey,{type:'json',consistency:'strong'});
+  if(!plan){log('No submission plan for this deploy');return}
+  const m=validateMarker(plan.m);
+  if(plan.version!==1||plan.host!==host||m.deployId!==id)throw Error('Invalid submission plan');
+  const current=validateState({version:1,host,urls:plan.current}).urls;
+  const previous=plan.previous?validateMarker(plan.previous):null;
   await verifyLive(m);
-  if(previous){const old=await readLedger(previous.deployId);if(old.status==='submitting')throw Error('Previous submission still active; no new notifications sent');prior={...old.urls}}
+  const saved=await readLedger(id);
+  if(saved.status==='complete'){log('Deployment already processed');return}
+  if(saved.status==='submitting')throw Error('Previous batch receipt is uncertain; reconcile ledger before retry');
+  let prior={...saved.urls};
+  if(saved.status==='prepared'&&previous){
+   const old=await readLedger(previous.deployId);
+   if(old.status==='submitting')throw Error('Previous submission still active; no new notifications sent');
+   prior={...old.urls};
+  }
   const pending=diff(prior,current);
   await saveLedger(m.deployId,prior,'ready',previous?.deployId);
   for(const urls of batches(pending)){
    await verifyLive(m);
-   await saveLedger(m.deployId,prior,'submitting',previous?.deployId);
+   await saveLedger(m.deployId,prior,'submitting',previous?.deployId,urls);
    posting=true;
    const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host,key,keyLocation:keyURL(),urlList:urls}),signal:AbortSignal.timeout(30000)});
    if(![200,202].includes(r.status)){
