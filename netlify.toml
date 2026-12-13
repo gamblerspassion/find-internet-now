@@ -1,6 +1,6 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
-  command = "npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund && npm --prefix frontend run build:national"
+  command = '''if [ "$CONTEXT" = production ]; then (node -e "require.resolve('@netlify/blobs',{paths:[require('node:path').resolve('plugins/indexnow')]})" >/dev/null 2>&1 || npm --prefix plugins/indexnow install --no-audit --no-fund --ignore-scripts --package-lock=false); fi && npm --prefix frontend ci --legacy-peer-deps --no-audit --no-fund && npm --prefix frontend run build:national'''
   publish = "frontend/build"
   functions = "netlify/functions"
   [build.environment]
