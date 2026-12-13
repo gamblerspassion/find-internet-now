@@ -42,8 +42,8 @@ async function onPostBuild({constants,utils}){
   // generated during its build, rather than the deploy timestamp.
   let dynamicRevision='';
   if(host==='findinternetnow.com'){
-   dynamicRevision=fs.readFileSync(path.resolve('frontend/.indexnow-content-revision'),'utf8').trim();
-   if(!/^[a-f0-9]{64}$/.test(dynamicRevision))throw Error('Missing FIN material content revision');
+   dynamicRevision=JSON.parse(fs.readFileSync(path.resolve('frontend/.indexnow-content-revision'),'utf8'));
+   if(!dynamicRevision||typeof dynamicRevision!=='object'||Array.isArray(dynamicRevision))throw Error('Missing FIN route-level content revisions');
   }
   const current=collect(root,origin,manual,dynamicRevision);
   const count=Object.keys(prior).length;
@@ -91,6 +91,15 @@ async function onSuccess({utils}){
    prior={...old.urls};
   }
   const pending=diff(prior,current);
+  const oldCount=Object.keys(prior).length;
+  const changedExisting=pending.filter(u=>Object.hasOwn(prior,u)&&Object.hasOwn(current,u)).length;
+  // A shared renderer/data edit may legitimately affect the entire site, but do not
+  // silently issue another full submission because a global dependency changed.
+  // Approval binds to the exact current inventory hash, not a permanent switch.
+  if(oldCount&&changedExisting>10000&&changedExisting/oldCount>0.25){
+   const approval=hash(JSON.stringify(current));
+   if(process.env.INDEXNOW_APPROVED_BROAD_REVISION!==approval)throw Error('Broad revision requires review: '+changedExisting+' existing URLs; approval digest '+approval);
+  }
   await saveLedger(m.deployId,prior,'ready',previous?.deployId);
   for(const urls of batches(pending)){
    await verifyLive(m);
