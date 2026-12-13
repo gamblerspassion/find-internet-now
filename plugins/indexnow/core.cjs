@@ -27,8 +27,9 @@ function collect(root,origin,manual={},dynamicRevision=''){
     }
    }
    const lastmod=field(m[1],'lastmod');const explicit=manual[loc]??manual[new URL(loc).pathname]??'';
-   if(!digest&&!dynamicRevision)throw Error('Missing indexable static HTML: '+loc);
-   rows.set(loc,hash(JSON.stringify([digest||dynamicRevision,lastmod,explicit])));
+   const revision=typeof dynamicRevision==='string'?dynamicRevision:dynamicRevision[new URL(loc).pathname];
+   if(!digest&&(!revision||!/^[a-f0-9]{64}$/.test(revision)))throw Error('Missing indexable static HTML or route revision: '+loc);
+   rows.set(loc,hash(JSON.stringify([digest||revision,lastmod,explicit])));
   }
  }
  for(const u of roots)visit(u);if(!rows.size)throw Error('No indexable sitemap URLs');
