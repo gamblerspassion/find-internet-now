@@ -18,7 +18,7 @@ test('unchanged location preserves selected plan, even after changing provider; 
 test('commercial filters can find actual faster tiers hidden by the default cheapest shortlist',()=>{
  const shortlist=commercialPlans('fiber');assert.equal(selectGuidePlans(shortlist,{minSpeed:1000,budget:100}).length,0);
  const all=commercialPlans('fiber',{allTiers:true});const matches=selectGuidePlans(all,{minSpeed:1000,budget:100,onePerProgram:true});
- assert.deepEqual(new Set(matches.map(p=>p.programId)),new Set(['t-mobile-fiber','frontier','att-fiber','verizon-fios']));
+ assert.deepEqual(new Set(matches.map(p=>p.programId)),new Set(['t-mobile-fiber','frontier','att-fiber','verizon-fios','kinetic']));
  assert.ok(matches.every(p=>p.downloadMbps>=1000&&p.priceMonthly<=100));
 });
 test('all 12 commercial modes preserve initial shortlist and match the full eligible catalog for each filter combination',()=>{

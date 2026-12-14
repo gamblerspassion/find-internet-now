@@ -19,7 +19,7 @@ test('Spectrum regional sales presence is Cincinnati / Dayton only, preserving o
  const mock={market:{data:{networks:[{operator_key:'spectrum'},{operator_key:'xfinity'},{operator_key:'frontier'}],findings:[],research:{faqs:[],buyingGuidance:[]}}},shoppingIntelligence:{cards:[]},registry:{spectrum:{name:'Spectrum'},xfinity:{name:'Xfinity'}}};
  assert.deepEqual(scopeZipMarketingResult(mock,'10001').market.data.networks.map(n=>n.operator_key),['xfinity','frontier']);
  assert.deepEqual(scopeZipMarketingResult(mock,'45240').market.data.networks.map(n=>n.operator_key),['spectrum','xfinity','frontier']);
- assert.deepEqual(PARTNER_BRAND_ORDER.slice(0,9),['metronet','frontier','kinetic','att','brightspeed','verizon','spectrum','optimum','xfinity']);
+ assert.deepEqual(PARTNER_BRAND_ORDER.slice(0,10),['metronet','frontier','kinetic','att','brightspeed','verizon','spectrum','viasat','optimum','xfinity']);
 });
 
 test('territory limits indexable Spectrum city profiles without altering its raw FCC records',()=>{

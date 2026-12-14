@@ -45,7 +45,7 @@ export function selectedAdditionalServices(raw) {
   return notes;
 }
 
-const PROGRAM_BRAND=Object.freeze({'t-mobile-fiber':'metronet','frontier':'frontier','kinetic':'kinetic','att-fiber':'att','att-internet-air':'att','brightspeed':'brightspeed','verizon-fios':'verizon','verizon-5g-home':'verizon','spectrum':'spectrum','optimum':'optimum','xfinity':'xfinity','t-mobile-home-internet':'tmobile','starlink':'starlink'});
+const PROGRAM_BRAND=Object.freeze({'t-mobile-fiber':'metronet','frontier':'frontier','kinetic':'kinetic','att-fiber':'att','att-internet-air':'att','brightspeed':'brightspeed','verizon-fios':'verizon','verizon-5g-home':'verizon','spectrum':'spectrum','optimum':'optimum','xfinity':'xfinity','t-mobile-home-internet':'tmobile','starlink':'starlink','viasat':'viasat'});
 export function knownRequestProgram(brand,program){return typeof program==='string'&&Object.hasOwn(PROGRAM_BRAND,program)&&(brand===PROGRAM_BRAND[program]||brand===program)?program:'';}
 
 /** Form fields are deliberately matched to original Internet4All LeadData. */
