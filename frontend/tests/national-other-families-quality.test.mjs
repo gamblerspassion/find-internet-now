@@ -70,7 +70,7 @@ test('all source-approved comparison snippets use measured overlap instead of ge
   const index=scopeSpectrumIndex(read('public/data/providers/market-zip-index.json'));
   const brands=read('public/data/providers/consumer-brands.json').brands;
   const pairs=buildApprovedComparisons(brands,index);
-  assert.equal(pairs.length,18);
+  assert.equal(pairs.length,91);
   const descriptions=new Set();
   for(const c of pairs){
     const meta=comparisonEvidenceMeta({name:c.nameA},{name:c.nameB},c.sharedCount);

@@ -31,7 +31,7 @@ test('approved v4 form layout, native state select and floating date picker',()=
 
 test('mobile refinement prevents keyboard auto-open, keeps valid selected plan, and shows all ready actions green',()=>{
  const f=src('components/checkout/OnlineRequestDialog.jsx'),m=src('components/checkout/IdentityEntryPreview.jsx'),c=src('components/checkout/OnlineRequestDialog.css');
- assert.ok(f.includes('resolveRequestPlan(plans,form.planId,planPreference,selectedProviderId)'));
+ assert.ok(f.includes('resolveRequestPlan(eligiblePlans,form.planId,planMatchesRequestState(planPreference?.plan,form.state)?planPreference:null,selectedProviderId)'));
  assert.ok(f.includes('step===1&&stepOneReady'));assert.ok(!f.includes('Please recommend a plan'));assert.ok(!f.includes('(masked)'));assert.ok(!f.includes('(opt.)'));
  assert.ok(m.includes('window.visualViewport'));assert.ok(m.includes('onOpenAutoFocus'));assert.ok(c.includes('background:#baf0d1!important'));assert.ok(f.includes('fin-success-done'));assert.ok(f.includes('fin-review-refined'));
 });

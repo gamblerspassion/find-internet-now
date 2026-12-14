@@ -40,7 +40,7 @@ test('each discovery card has two different brand color bindings and a VS label'
 test('discovery navigation stays within canonical website comparison routes',()=>{
   for(const route of approved) assert.match(route,/^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+$/);
   assert.ok(source.includes('to={comparisonPath(a,b)}'));
-  assert.doesNotMatch(source,/target="_blank"/);
+  for(const link of source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)){assert.match(link[0],/href=\{p\.sourceUrl\}/);assert.match(link[0],/rel="noopener noreferrer"/);}
 });
 test('discovery cards retain the existing source-backed overlap measurement',()=>{
   assert.ok(source.includes('sharedCount.toLocaleString()'));

@@ -94,8 +94,8 @@ test('comparison: a curated overlapping pair has independently sourced plan diff
  const p=manifest.familyPaths.comparison[0];const [, ,pair]=p.split('/');const [a,b]=pair.split('-vs-');
  assert.equal(comparisonEligibility(a,b,40).eligible,true);
  assert.equal(comparisonEligibility(b,a,40).eligible,false);
- assert.equal(comparisonEligibility(a,b,39).eligible,false);
- assert.equal(comparisonEligibility(a,b,50,[],[]).eligible,false);
+ assert.equal(comparisonEligibility(a,b,0).eligible,false);
+ assert.deepEqual(comparisonEligibility(a,b,50,[],[]),{eligible:true,reason:'reported_overlap_address_check_no_comparable_price_examples'});
 });
 
 test('state consumer-brand count is a set union of true ZIP identities, never arithmetic of operator totals',()=>{

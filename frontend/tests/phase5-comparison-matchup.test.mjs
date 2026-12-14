@@ -41,7 +41,7 @@ test('existing comparison canonicals and index eligibility remain connected',()=
 });
 test('on-page navigation links to sections instead of sending visitors away',()=>{
   for(const s of ['href="#quick-compare"','href="#plans"','href="#shared"','href="#faq"']) assert.ok(page.includes(s),s);
-  assert.doesNotMatch(page,/target="_blank"/);
+  for(const link of page.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)){assert.match(link[0],/href=\{p\.sourceUrl\}/);assert.match(link[0],/rel="noopener noreferrer"/);}
 });
 test('CSS is comparison-scoped and responsive without ZIP or map overrides',()=>{
   for(const s of ['.fin-matchup-hero','.fin-matchup-corner','.fin-matchup-search-panel','.fin-matchup-speed-bars','@media(max-width:767px)','@media(max-width:360px)']) assert.ok(css.includes(s),s);

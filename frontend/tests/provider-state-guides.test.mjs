@@ -82,7 +82,7 @@ test('public R2 release compiler and Worker both include provider-state data saf
 test('state shopping cards link to evidence-qualified provider-state guides, not only generic profiles',()=>{
  const loader=code('src/data/routeLoaders.js');
  const page=code('src/pages/Area/AreaPages.jsx');
- assert.match(loader,/approvedProviderStateBrands=\(stateManifest.paths/);
+ assert.match(loader,/approvedProviderStateBrands=Object\.keys\(stateGuides\.providers\|\|\{\}\)/);assert.match(loader,/canonicalNavigation\.providerState\(id,st\)/);
  assert.match(page,/approvedProviderStateBrands\.includes\(b\.brandId\)/);
  assert.match(page,/approvedProviderStateBrands=\{res\.data\.approvedProviderStateBrands\}/);
 });

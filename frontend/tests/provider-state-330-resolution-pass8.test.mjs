@@ -75,7 +75,7 @@ test('unreliable small sample percentages are not displayed as primary provider-
  assert.equal(flagged,491);
  const page=src('src/pages/ProviderState/ProviderStatePage.jsx');
  assert.match(page,/reliableZipVariations=\(record\.within_city_variations\|\|\[\]\)\.filter\(v=>v\.sample_status==='supported'\)/);
- assert.match(page,/record\.seo_publication_approved===true/);
+ assert.match(page,/isIndexCandidate=canonicalNavigation\.has\(path\)/);
  assert.match(page,/provider-state-multi-city-evidence/);
 });
 test('approved page metadata remains unique, short and source-specific after wider release',()=>{

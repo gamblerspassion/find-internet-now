@@ -56,8 +56,10 @@ for(const width of [320,390,1440]){
   if(await next.isEnabled())throw Error('An unselected generic request must require a choice');
   const disabledColor=await next.evaluate(e=>getComputedStyle(e).backgroundColor);
   await capture(p,'dark-checkout-inactive-'+width);
-  await provider.selectOption('__guided__');
-  if(!await next.isEnabled())throw Error('Guided choice must permit continuation');
+  if(await provider.locator('option[value="__guided__"]').count())throw Error('Removed recommendation option reappeared');
+  await provider.selectOption(choices.includes('metronet')?'metronet':choices[0]);
+  const genericPlan=p.getByTestId('request-plan');await genericPlan.waitFor();const availablePlan=await genericPlan.locator('option').evaluateAll(es=>es.find(e=>e.value)?.value);if(!availablePlan)throw Error('Selected provider has no available plan');await genericPlan.selectOption(availablePlan);
+  if(!await next.isEnabled())throw Error('Explicit provider and plan must permit continuation');
   await p.waitForTimeout(250);
   if(await next.evaluate(e=>getComputedStyle(e).backgroundColor)===disabledColor)throw Error('Enabled Continue is not visually distinct');
   await capture(p,'guided-choice-'+width);
@@ -69,9 +71,11 @@ for(const width of [320,390,1440]){
   await p.getByTestId('request-street').fill('1000 Test Street');
   await p.getByTestId('request-zip').fill('45240');
   await d.locator('input[autocomplete="address-level2"]').fill('Cincinnati');
-  await d.locator('input[autocomplete="address-level1"]').fill('OH');
+  await d.getByTestId('request-state').selectOption('OH');
+  await p.getByTestId('request-dob').fill('01/15/1985');
   if(await next.isEnabled())throw Error('Missing last name allowed');
   await p.getByTestId('request-last-name').fill('Example');
+  if(await p.getByTestId('request-identity-trigger').isVisible()){await p.getByTestId('request-identity-trigger').click();await p.getByTestId('request-identity-entry').fill('000-00-0000');await p.getByTestId('request-identity-confirm').click();}
   if(!await next.isEnabled())throw Error('Valid first and last names did not enable review');
   await next.click();
   const review=p.getByTestId('request-step-confirm');await review.waitFor();
@@ -79,7 +83,7 @@ for(const width of [320,390,1440]){
   await capture(p,'guided-review-'+width);
   await d.getByRole('button',{name:'Back',exact:true}).click();
   const back=p.getByRole('button',{name:'Back',exact:true});await back.click();
-  await provider.selectOption(choices[0]);await capture(p,'explicit-provider-'+width);
+  if(!await provider.isVisible())await d.getByRole('button',{name:'Change provider',exact:true}).click();await provider.selectOption(choices[0]);await capture(p,'explicit-provider-'+width);
   const dims=await d.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:document.documentElement.clientWidth}));
   if(dims.scrollWidth>dims.width+3||dims.left< -2||dims.right>dims.viewport+2)throw Error('Checkout still overflows '+JSON.stringify(dims));
   checks.push({width,ok:true,choices:choices.length,dims});
@@ -190,13 +194,15 @@ for(const width of [390,1440]){
   await p.getByTestId('request-street').waitFor();
   const street=await p.getByTestId('request-street').inputValue();
   if(!/Main/i.test(street)||await p.getByTestId('request-zip').inputValue()!==zip)throw Error('Address not retained in checkout');
-  const city=await dialog.locator('input[autocomplete="address-level2"]').inputValue(),state=await dialog.locator('input[autocomplete="address-level1"]').inputValue();
+  const city=await dialog.locator('input[autocomplete="address-level2"]').inputValue(),state=await dialog.getByTestId('request-state').inputValue();
   if(!city||state!=='OH')throw Error('Address city/state not populated');
   await shot(p,'address-checkout-prefill-'+width);
   await p.getByTestId('request-first-name').fill('Audit');
   await p.getByTestId('request-last-name').fill('Only');
   await p.getByTestId('request-email').fill('audit@example.com');
   await p.getByTestId('request-phone').fill('2025550100');
+  await p.getByTestId('request-dob').fill('01/15/1985');
+  if(await p.getByTestId('request-identity-trigger').isVisible()){await p.getByTestId('request-identity-trigger').click();await p.getByTestId('request-identity-entry').fill('000-00-0000');await p.getByTestId('request-identity-confirm').click();}
   await p.getByTestId('request-next').click();
   await p.getByTestId('request-step-confirm').waitFor();
   if(await p.getByTestId('request-submit').isEnabled())throw Error('Consent gate missing');
@@ -274,7 +280,7 @@ for(const width of [320,390,1440]){
   await p.locator('#plans .fin-profile-plan-card:visible button').first().click();
   const d=p.getByTestId('online-request-dialog');await d.waitFor();
   if(await d.locator('.fin-request-choice button').count())throw Error('Redundant choice controls remain');
-  if(!await d.locator('select[data-testid=request-provider] option[value=__guided__]').count())throw Error('Guided option missing');
+  if(await d.locator('select[data-testid=request-provider] option[value=__guided__]').count())throw Error('Removed guided option reappeared');
   if(!await d.getByTestId('request-brand-header').isVisible()||await d.getAttribute('data-brand')!=='metronet')throw Error('Provider-branded checkout missing');
   if(await d.getByTestId('request-provider').isVisible())throw Error('Preselected provider must not require repeated choice');
   if(await d.locator('ol li').evaluateAll(es=>es.some(e=>getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)')))throw Error('Progress looks like buttons');
@@ -289,8 +295,8 @@ for(const width of [320,390,1440]){
   await p.getByTestId('request-next').click();await p.getByTestId('request-step-person').waitFor();
   const expected=['request-first-name','request-last-name','request-email','request-phone','request-street','request-zip'];
   for(const t of expected)if(!await p.getByTestId(t).isVisible())throw Error('Missing contact field '+t);
-  for(const ac of ['address-line2','address-level2','address-level1'])if(!await d.locator('input[autocomplete="'+ac+'"]').isVisible())throw Error('Missing address field '+ac);
-  if(await d.locator('input[type=date]').count()!==2)throw Error('Missing date fields');
+  for(const ac of ['address-line2','address-level2'])if(!await d.locator('input[autocomplete="'+ac+'"]').isVisible())throw Error('Missing address field '+ac);
+  if(!await d.getByTestId('request-state').isVisible()||!await d.getByTestId('request-dob').isVisible()||!await d.getByTestId('request-install-date').isVisible())throw Error('Missing state dropdown, DOB, or installation calendar');
   await shot(p,'clean-checkout-details-'+width);
   checks.push({label:'clean-checkout',width,ok:true,selectedPlan:id});
  }catch(e){checks.push({label:'clean-checkout',width,ok:false,error:String(e)});await shot(p,'clean-checkout-failed-'+width).catch(()=>{});}
