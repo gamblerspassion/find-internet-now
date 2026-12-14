@@ -169,7 +169,7 @@ for(const width of [390,1440]){
   await p.route('**/.netlify/functions/location-suggest',async route=>{const result=await suggestAddress({httpMethod:'POST',body:route.request().postData()});await route.fulfill({status:result.statusCode,headers:result.headers,body:result.body});});
   await p.route('**/api/location-resolve',async route=>{const result=await resolveAddress({httpMethod:'POST',body:route.request().postData()});await route.fulfill({status:result.statusCode,headers:result.headers,body:result.body});});
   let submitted=null;
-  await p.route('**/api/order-request',async route=>{submitted=route.request().postDataJSON();await route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({status:'request_received',receipt:'FIN-AUDIT-ONLY',sheet_acknowledged:false})});});
+  await p.route('**/api/order-request',async route=>{submitted=route.request().postDataJSON();await route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({status:'request_received',receipt:submitted.order_ref,sheet_acknowledged:false})});});
   await p.goto(base+'/',{waitUntil:'domcontentloaded',timeout:25000});await ready(p);
   const input=p.locator('input[data-testid$="-input"]').first();
   await input.fill(sample);
@@ -211,7 +211,7 @@ for(const width of [390,1440]){
   await p.getByTestId('request-submit').click();
   await p.getByTestId('request-received').waitFor({timeout:8000});
   if(submitted?.name!=='Audit Only'||submitted.zip!==zip||submitted.street!==street||submitted.consent!==true)throw Error('Order payload mismatch');
-  if(!/FIN-AUDIT-ONLY/.test(await p.getByTestId('request-received').innerText()))throw Error('Receipt missing');
+  if(!/^IA-[A-F0-9]{32}$/.test(submitted?.order_ref||'')||!(await p.getByTestId('request-received').innerText()).includes(submitted.order_ref))throw Error('Matching receipt missing');
   await shot(p,'address-checkout-receipt-'+width);
   checks.push({label:'live-address-to-simulated-order',width,ok:true,zip});
  }catch(e){checks.push({label:'live-address-to-simulated-order',width,ok:false,error:String(e).slice(0,500)});await shot(p,'address-journey-failed-'+width).catch(()=>{});}
